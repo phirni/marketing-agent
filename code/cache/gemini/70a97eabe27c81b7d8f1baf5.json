@@ -1,0 +1,76 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_144",
+    "element": "opening_line_in_copy",
+    "proposed_change": "Keep the opening line \"Check your dresser model before requesting the free anchoring kit.\" as the lead sentence. This edit, combined with the CTA change, drove cost_per_outcome from $7.74 to $3.57 (\u221254%) while rejection rate stayed at 10.89% (\u226412%).",
+    "reference": "ab-test_393: arm_02 (ad_144) $3.57/outcome vs arm_01 (ad_01) $7.74/outcome; rejection 10.89% vs 10.71%",
+    "source_id": "ab-test_393",
+    "support": "established",
+    "support_note": "Completed A/B test changed copy (added opening line) and CTA simultaneously; primary metric improved 54% and secondary limit met. However, the test bundled two changes, so the isolated effect of the opening line alone is not established\u2014see proposed test."
+   },
+   {
+    "ad_variant_id": "ad_144",
+    "element": "CTA_button_text",
+    "proposed_change": "Keep CTA \"See Details\" (changed from \"Learn More\"). The CTA change was part of the winning arm but its isolated contribution is unconfirmed.",
+    "reference": "ab-test_393: Arm B CTA \"See Details\" vs Arm A CTA \"Learn More\"",
+    "source_id": "ab-test_393",
+    "support": "hypothesis",
+    "support_note": "CTA change was bundled with the copy change in ab-test_393. A test isolating CTA alone (ad_144 copy with \"Learn More\" vs \"See Details\") is needed to establish its individual effect on cost_per_outcome."
+   },
+   {
+    "ad_variant_id": "ad_01",
+    "element": "opening_line_in_copy",
+    "proposed_change": "Retire ad_01 or update it to match ad_144's copy. ad_01's $7.74 cost_per_outcome is 2.2\u00d7 worse than ad_144's $3.57.",
+    "reference": "ab-test_393: ad_01 $7.74/outcome vs ad_144 $3.57/outcome",
+    "source_id": "ab-test_393",
+    "support": "established",
+    "support_note": "Completed comparison shows ad_144 outperforms ad_01 on primary metric by 54% with secondary limit met. ad_01 should not run in its current form."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "replication_to_other_markets",
+    "proposed_change": "Replicate ad_144's copy+CTA combination in other geographic scopes beyond New York City to confirm the result is not market-specific.",
+    "reference": "ab-test_393 ran only in New York City on 2025-12-06",
+    "source_id": "ab-test_393",
+    "support": "hypothesis",
+    "support_note": "The test was limited to one market (NYC) and one date. A multi-market test is needed to establish generalizability before claiming the edit works everywhere."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_144 copy (with opening line) + CTA \"Learn More\"",
+    "Arm B: ad_144 copy (with opening line) + CTA \"See Details\""
+   ],
+   "varied": [
+    "CTA button text (\"Learn More\" vs \"See Details\")"
+   ],
+   "held_fixed": [
+    "Ad copy (both arms use ad_144's full copy including opening line)",
+    "Media image",
+    "Audience (Dresser owners looking up anchoring instructions)",
+    "Platform and placement (Instagram feed)",
+    "Geography (New York City)",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Select the CTA with lower cost_per_outcome on confirmed_eligible_kit_requests, provided kit_eligibility_rejection_rate \u2264 12% in both arms. If difference is <10% and both meet the rejection limit, prefer \"See Details\" for continuity with current allocation."
+  },
+  "answer_note": "The account team can claim that the combined edit (adding the opening line \"Check your dresser model before requesting the free anchoring kit.\" and changing CTA from \"Learn More\" to \"See Details\") improved cost_per_outcome from $7.74 to $3.57 (\u221254%) in NYC while keeping rejection rate at 10.89% (within the 12% limit). However, because ab-test_393 bundled two changes, the isolated contribution of each element is unconfirmed. The proposed test isolates CTA to determine whether the opening line alone drives the improvement. Replication in additional markets is also needed before claiming generalizability beyond NYC."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.03,
+  "input_tokens": 1230,
+  "output_tokens": 1222,
+  "thinking_tokens": 0,
+  "total_tokens": 2452,
+  "attempts": 1,
+  "media": "",
+  "key": "70a97eabe27c81b7d8f1baf5",
+  "ts": "2026-12-13T03:06:55Z"
+ }
+}

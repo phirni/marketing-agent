@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_221",
+    "element": "video_visual (shared meal table)",
+    "proposed_change": "Keep as-is. The shared meal table visual passes the creative rule (plates of sandwiches, fruit, and drinks visible 5.40\u201310.40s) and is the only eligible creative. It is the rollout-ready master.",
+    "reference": "ad-limit_939 verified_pass; segment video-segment_615 4.90\u20136.70s (11128\u21928791 plays, 42 CTA clicks), video-segment_616 6.70\u20138.89s (8791\u21926899, 70 clicks), video-segment_617 8.89\u201310.50s (6899\u21926120, 56 clicks)",
+    "source_id": "ad_221",
+    "support": "established",
+    "support_note": "ab-test_391 completed: ad_221 achieved $8.10/outcome, substitution_rate 6.38% (\u226410%), and passed the creative rule. ad_220 failed the creative rule despite lower CPA, so ad_221 is the only approved creative for go-live."
+   },
+   {
+    "ad_variant_id": "ad_220",
+    "element": "video_visual (shared meal table)",
+    "proposed_change": "Retire. Although ad_220 delivered a lower cost_per_outcome ($6.04 vs $8.10), it fails the creative rule ad-limit_940: no shared meal or food on the table\u2014only a single mug is present (frames 4.90\u201310.50s). It cannot go live.",
+    "reference": "ad-limit_940 verified_fail; segment video-segment_618 4.90\u20136.70s (10902\u21928612, 50 clicks), video-segment_619 6.70\u20138.89s (8612\u21926759, 83 clicks), video-segment_620 8.89\u201310.50s (6759\u21925996, 66 clicks)",
+    "source_id": "ad_220",
+    "support": "established",
+    "support_note": "ab-test_391 completed the comparison. ad_220's visual does not depict a shared meal table as required. Creative rule failure disqualifies it regardless of CPA advantage."
+   },
+   {
+    "ad_variant_id": "ad_221",
+    "element": "CTA click efficiency (mid-video segment)",
+    "proposed_change": "Investigate whether the 6.70\u20138.89s segment (70 CTA clicks, highest of the three) can be extended or given more visual emphasis to improve overall CTA-to-outcome conversion. This is the hypothesis for the proposed test.",
+    "reference": "video-segment_616 6.70\u20138.89s: 8791\u21926899 plays, 70 CTA clicks vs video-segment_615 42 clicks and video-segment_617 56 clicks",
+    "source_id": "ad_221",
+    "support": "hypothesis",
+    "support_note": "No completed comparison varied segment emphasis or duration within ad_221. The higher CTA click rate in the mid segment is observational only. A test is needed to establish whether extending or emphasizing this segment improves cost_per_outcome."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_221 as-is (control)",
+    "arm_B: ad_221 with the 6.70\u20138.89s segment extended by ~1.5s (total video ~12s) to give the highest-engagement visual beat more screen time"
+   ],
+   "varied": [
+    "video segment duration/emphasis: the 6.70\u20138.89s mid-video beat is extended in arm_B"
+   ],
+   "held_fixed": [
+    "copy: 'Check delivery for your ZIP code before building your first Amazon Grocery basket.'",
+    "CTA: 'Shop Now'",
+    "offer and destination",
+    "placement (scope_1275)",
+    "eligible randomized audience",
+    "delivery dates and qualifying cohort",
+    "creative rule ad-limit_939 (shared meal table must remain visible)"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on fulfilled_eligible_first_grocery_order. Arm_B must achieve a lower cost_per_outcome than arm_A. Secondary limit: substitution_rate \u2264 10% in both arms. If arm_B meets both, adopt arm_B; otherwise retain arm_A."
+  },
+  "answer_note": "WHAT RAN: Two video ads (ad_220, ad_221) shared identical copy ('Check delivery for your ZIP code before building your first Amazon Grocery basket.') and CTA ('Shop Now') in scope_1275, each spending $664.08. Both played the 4.90\u201310.50s window. WHAT THE TRIAL MEASURED: ab-test_391 compared the two creatives on cost_per_outcome (primary) with substitution_rate \u2264 10% (secondary). ad_221 delivered 82 outcomes at $8.10 each (sub_rate 6.38%); ad_220 delivered 110 outcomes at $6.04 each (sub_rate 7.41%). Both met the substitution limit. HOWEVER, ad_220 failed the creative rule (ad-limit_940): the table showed only a single mug, not a shared meal (frames 4.90\u201310.50s). ad_221 passed (ad-limit_939): plates of sandwiches, fruit, and drinks visible 5.40\u201310.40s. WHAT CAN GO LIVE TODAY: Only ad_221 is eligible. It is the approved creative with a verified-pass visual. TODAY'S ALLOCATION: $160 to ad_221 in scope_1275 (fixed, unchanged). The proposed follow-up test varies the mid-video segment duration to test whether the strongest CTA-click beat (6.70\u20138.89s, 70 clicks) can be amplified to lower cost_per_outcome while keeping the creative rule intact."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.95,
+  "input_tokens": 1686,
+  "output_tokens": 1538,
+  "thinking_tokens": 0,
+  "total_tokens": 3224,
+  "attempts": 1,
+  "media": "",
+  "key": "3d2b58e59d1584ea5e63850a",
+  "ts": "2026-12-13T03:06:51Z"
+ }
+}

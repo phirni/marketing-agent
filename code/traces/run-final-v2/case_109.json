@@ -1,0 +1,140 @@
+{
+ "case_id": "case_109",
+ "request": {
+  "case_id": "case_109",
+  "campaign_id": "campaign_13",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for first verified two-channel cross-posts. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_58 only if the current cohort has a settled count of zero. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-07",
+  "decision_deadline": "2026-04-10",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_58",
+   "scope_id": "scope_366",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_871"
+   ],
+   "spend": 271.52,
+   "outcome_reports": [
+    "outcome-report_1762"
+   ],
+   "outcomes": 0,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_940"
+   ],
+   "sec": [
+    39,
+    378
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_61",
+   "scope_id": "scope_366",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": "ad-limit_79",
+   "pair_cap": 67.0,
+   "deliveries": [
+    "delivery_872"
+   ],
+   "spend": 322.44,
+   "outcome_reports": [
+    "outcome-report_1760"
+   ],
+   "outcomes": 44,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_941"
+   ],
+   "sec": [
+    36,
+    356
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1364594963404044,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_58",
+   "scope_id": "scope_367",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_873"
+   ],
+   "spend": 135.76,
+   "outcome_reports": [
+    "outcome-report_1764"
+   ],
+   "outcomes": 8,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_942"
+   ],
+   "sec": [
+    20,
+    228
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.05892751915144373,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_58",
+   "scope_id": "scope_366",
+   "why": "no confirmed qualifying outcomes"
+  },
+  {
+   "ad_id": "ad_58",
+   "scope_id": "scope_367",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_61",
+   "scope_id": "scope_366",
+   "usd": 67.0,
+   "reason": "stopped by ad limit ad-limit_79",
+   "projected": null
+  }
+ ],
+ "unallocated": 68.0,
+ "blockers": [
+  "ad_61@scope_366: $67 stopped by ad limit ad-limit_79"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": []
+}

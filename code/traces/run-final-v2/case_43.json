@@ -1,0 +1,102 @@
+{
+ "case_id": "case_43",
+ "request": {
+  "case_id": "case_43",
+  "campaign_id": "campaign_09",
+  "question": "Can we commit the last $160 today? The client needs retained Fold8 switcher orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+  "as_of": "2026-03-24",
+  "decision_deadline": "2026-03-27",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": 9,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_41",
+   "scope_id": "scope_333",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_820"
+   ],
+   "spend": 82.98,
+   "outcome_reports": [
+    "outcome-report_1643"
+   ],
+   "outcomes": 20,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_889"
+   ],
+   "sec": [
+    4,
+    56
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2410219329959026,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_42",
+   "scope_id": "scope_333",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": "ad-limit_71",
+   "pair_cap": 80.0,
+   "deliveries": [
+    "delivery_821"
+   ],
+   "spend": 82.98,
+   "outcome_reports": [
+    "outcome-report_1641"
+   ],
+   "outcomes": 11,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_890"
+   ],
+   "sec": [
+    6,
+    81
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.13256206314774643,
+   "notes": []
+  }
+ ],
+ "excluded": [],
+ "allocations": [
+  {
+   "ad_id": "ad_41",
+   "scope_id": "scope_333",
+   "usd": 160.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_41@scope_333: $160 stopped by budget",
+  "ad_42@scope_333: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": []
+}

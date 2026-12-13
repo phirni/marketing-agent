@@ -1,0 +1,65 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_64",
+    "element": "copy",
+    "proposed_change": "Keep copy as-is: \"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\" This is the only eligible creative and passes the football-season first-app-session explainer theme match.",
+    "reference": "Creative observation confirms verified_pass: \"Copy explicitly states 'see what the first session looks like,' which matches the required first-app-session explainer message.\"",
+    "source_id": "case_61",
+    "support": "established",
+    "support_note": "Side-by-side comparison in the brief confirmed ad_64 passes the theme_match rule while ad_63 fails. ad_64 is the only fundable creative under the placement review."
+   },
+   {
+    "ad_variant_id": "ad_63",
+    "element": "copy",
+    "proposed_change": "Do not fund. Copy \"Want to see how Battle Royale works?\" focuses on a specific game mode rather than a general first-session explainer, failing the required theme_match rule.",
+    "reference": "Creative observation confirms verified_fail: \"Copy focuses on explaining a specific game mode ('Want to see how Battle Royale works?') rather than a general first session explainer.\"",
+    "source_id": "case_61",
+    "support": "established",
+    "support_note": "Side-by-side comparison verified the fail. ad_63 cannot be shipped under the placement review regardless of its cost_per_outcome ($8.14)."
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "element": "CTA",
+    "proposed_change": "Keep CTA \"Install Now\" unchanged. No evidence in the brief suggests CTA is a drag on performance.",
+    "reference": "No observation flags CTA as an issue; ad_64 is the eligible creative with 2.27% rejection rate, well under the 5% limit.",
+    "source_id": "case_61",
+    "support": "hypothesis",
+    "support_note": "No completed comparison varied the CTA. A test would be needed to confirm CTA wording impact on cost_per_outcome."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_64 copy as-is \u2014 \"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\"",
+    "Arm B (treatment): ad_64 copy rewritten to explain the first session more plainly \u2014 e.g., \"New to the DraftKings fantasy app? Eligible adults can download it and your first session walks you through setting a lineup step by step.\""
+   ],
+   "varied": [
+    "ad_64 copy (level of plainness in first-session explanation)"
+   ],
+   "held_fixed": [
+    "CTA (\"Install Now\")",
+    "media image",
+    "scope_1087 placement",
+    "daily budget ($140)",
+    "theme_match requirement (football-season first-app-session explainer)"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on eligible_attributed_first_app_open. Arm B wins if it achieves a lower cost_per_outcome than Arm A while install_eligibility_rejection_rate stays \u2264 5% and theme_match still passes. If Arm B fails theme_match or exceeds 5% rejection, retain Arm A copy."
+  },
+  "answer_note": "Only ad_64 can be funded under the placement review; it is the sole creative that passes the football-season first-app-session explainer theme_match rule (verified_pass). Its copy \u2014 \"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like\" \u2014 should remain visible as-is. ad_63 is excluded despite identical cost_per_outcome ($8.14) because its Battle Royale-specific copy fails the rule. Whether explaining the first session more plainly would improve verified opens is untested; the proposed A/B test would vary ad_64's copy to a plainer first-session walkthrough while holding CTA, image, and placement fixed, with a decision rule on cost_per_outcome subject to the \u22645% rejection-rate limit."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 8.17,
+  "input_tokens": 1079,
+  "output_tokens": 984,
+  "thinking_tokens": 0,
+  "total_tokens": 2063,
+  "attempts": 1,
+  "media": "",
+  "key": "d443177c863e547d84c35c92",
+  "ts": "2026-12-13T03:01:12Z"
+ }
+}

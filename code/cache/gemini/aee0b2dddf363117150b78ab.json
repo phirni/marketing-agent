@@ -1,0 +1,60 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_174",
+    "element": "ad_copy_opening_line",
+    "proposed_change": "Keep the added opening line 'Check the PUMA app for products you can order during the drop.' in ad_174. It drove a 43% lower cost per outcome ($3.24 vs $5.68) at equal spend.",
+    "reference": "ab-test_85: arm_02 (ad_174) $3.24/outcome vs arm_01 (ad_97) $5.68/outcome on equal $476.84 spend.",
+    "source_id": "ab-test_85",
+    "support": "hypothesis",
+    "support_note": "Primary metric (cost_per_outcome) strongly favors ad_174, but seven_day_uninstall_rate is pending for ad_174. The secondary limit (\u226410%) cannot be confirmed. A completed read of the uninstall metric is needed before the edit can be applied with confidence."
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "element": "ad_copy_opening_line",
+    "proposed_change": "Add the opening line 'Check the PUMA app for products you can order during the drop.' to ad_97's copy to match ad_174, pending secondary metric confirmation.",
+    "reference": "ad_97 copy currently starts with 'Looking for early-access drops?\u2026'; ad_174 adds a preceding line about ordering during the drop.",
+    "source_id": "ab-test_85",
+    "support": "hypothesis",
+    "support_note": "Same evidence as above: primary metric supports the edit, but seven_day_uninstall_rate for ad_174 is pending. Test must confirm uninstall rate stays \u226410% before rollout."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_97 (control) \u2014 copy starts with 'Looking for early-access drops? Check what's available in the PUMA app before placing your first order.'",
+    "Arm B: ad_174 (treatment) \u2014 copy adds opening line 'Check the PUMA app for products you can order during the drop.' before the existing body."
+   ],
+   "varied": [
+    "ad_copy_opening_line (presence of 'Check the PUMA app for products you can order during the drop.')"
+   ],
+   "held_fixed": [
+    "audience eligibility",
+    "platform and placement (Instagram feed)",
+    "delivery dates",
+    "media asset",
+    "offer",
+    "original body copy",
+    "CTA label ('Install Now')",
+    "total arm spend",
+    "geography (Colorado)"
+   ],
+   "decision_rule": "Adopt the added opening line (ad_174 variant) if cost_per_outcome on fulfilled_first_app_order_from_new_install is lower than control AND seven_day_uninstall_rate \u2264 10%. If uninstall rate exceeds 10%, retain control regardless of cost advantage. Run until both metrics are statistically significant at 95% confidence with minimum 200 outcomes per arm."
+  },
+  "answer_note": "The team cannot yet apply the proposed creative edit in Colorado before the next flight. ab-test_85 shows ad_174 (with the added opening line) achieved a 43% lower cost_per_outcome ($3.24 vs $5.68) at equal spend, which is a strong primary-metric signal. However, the secondary limit\u2014seven_day_uninstall_rate \u2264 10%\u2014is still pending for ad_174 at the cutoff. Until that metric is read and confirmed within the limit, the edit cannot be approved. The proposed test above is designed to close this gap: it replicates the ab-test_85 setup with sufficient sample size and an explicit decision rule that protects the uninstall ceiling. If the pending uninstall data from ab-test_85 arrives before the next flight and reads \u2264 10%, the team can apply the edit immediately without a new test."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.51,
+  "input_tokens": 1189,
+  "output_tokens": 940,
+  "thinking_tokens": 0,
+  "total_tokens": 2129,
+  "attempts": 1,
+  "media": "",
+  "key": "aee0b2dddf363117150b78ab",
+  "ts": "2026-12-13T02:44:12Z"
+ }
+}

@@ -1,0 +1,181 @@
+{
+ "case_id": "case_257",
+ "request": {
+  "case_id": "case_257",
+  "campaign_id": "campaign_14",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would explaining the first session more plainly improve verified opens? Placement approval requires the shipped creative to use Battle Royale first-session explainer. Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-17",
+  "decision_deadline": "2026-09-19",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "5"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_63",
+   "scope_id": "scope_1192",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2116"
+   ],
+   "spend": 604.38,
+   "outcome_reports": [
+    "outcome-report_4445"
+   ],
+   "outcomes": 78,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2164"
+   ],
+   "sec": [
+    6,
+    360
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12905787749429168,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_64",
+   "scope_id": "scope_1192",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2117"
+   ],
+   "spend": 604.38,
+   "outcome_reports": [
+    "outcome-report_4447"
+   ],
+   "outcomes": 78,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2165"
+   ],
+   "sec": [
+    6,
+    264
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12905787749429168,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_164",
+   "scope_id": "scope_1193",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2118"
+   ],
+   "spend": 736.08,
+   "outcome_reports": [
+    "outcome-report_4449"
+   ],
+   "outcomes": 114,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2166"
+   ],
+   "sec": [
+    18,
+    804
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.15487447016628628,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_64",
+   "scope_id": "scope_1192",
+   "why": "creative rule fails: theme_match 'Battle Royale first-session explainer' -> fail (The image promotes a '$50,000' prize contest with a lineup screenshot, and the copy mentions 'first session' generically without referencing Battle Royale. (side-by-side comparison))"
+  },
+  {
+   "ad_id": "ad_164",
+   "scope_id": "scope_1193",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_63",
+   "scope_id": "scope_1192",
+   "usd": 140.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_63@scope_1192: $140 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {
+  "ad_63@scope_1192": {
+   "status": "verified_pass",
+   "window": null,
+   "checks": [
+    {
+     "source": "case_257",
+     "rule": "The shipped creative must use Battle Royale first-session explainer.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "Battle Royale first-session explainer",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The image displays 'INTRODUCING BATTLE ROYALE' and the copy asks 'Want to see how Battle Royale works?', directly matching the Battle Royale first-session explainer requirement. (side-by-side comparison)",
+     "method": "gemini:C"
+    }
+   ]
+  },
+  "ad_64@scope_1192": {
+   "status": "verified_fail",
+   "window": null,
+   "checks": [
+    {
+     "source": "case_257",
+     "rule": "The shipped creative must use Battle Royale first-session explainer.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "Battle Royale first-session explainer",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The image promotes a '$50,000' prize contest with a lineup screenshot, and the copy mentions 'first session' generically without referencing Battle Royale. (side-by-side comparison)",
+     "method": "gemini:C"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_63\", \"element\": \"copy_headline\", \"proposed_change\": \"Keep as-is. The copy 'Want to see how Battle Royale works?' directly names the required theme and passes the placement rule.\", \"reference\": \"Creative observation: theme_match 'Battle Royale first-session explainer' -> pass\", \"source_id\": \"case_257\", \"support\": \"hypothesis\", \"support_note\": \"Side-by-side comparison confirmed ad_63 passes the theme_match rule while ad_64 fails. ad_63 is the only eligible ad; its copy already satisfies the placement requirement. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_63\", \"element\": \"media_image\", \"proposed_change\": \"Keep the 'INTRODUCING BATTLE ROYALE' image visible. It is the visual anchor that satisfies the Battle Royale first-session explainer requirement.\", \"reference\": \"Creative observation: 'The image displays INTRODUCING BATTLE ROYALE'\", \"source_id\": \"case_257\", \"support\": \"hypothesis\", \"support_note\": \"The image detail was directly observed and confirmed to match the placement rule. Removing or replacing it would risk failing the theme_match check. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_63\", \"element\": \"copy_clarity\", \"proposed_change\": \"Consider adding a plain-language sentence explaining what happens in the first session (e.g., 'Your first session walks you through building a lineup step by step') to test whether clearer first-session context improves verified opens.\", \"reference\": \"Current copy: 'Eligible adults can open the DraftKings fantasy app and explore the format.' \\u2014 'explore the format' is vague about what the first session actually involves.\", \"source_id\": \"case_257\", \"support\": \"hypothesis\", \"support_note\": \"No completed comparison in the brief tested a plainer first-session explanation vs. the current copy. A/B test needed to establish whether added clarity improves cost_per_outcome on eligible_attributed_first_app_open.\"}, {\"ad_variant_id\": \"ad_64\", \"element\": \"creative_theme\", \"proposed_change\": \"Do not fund. ad_64 fails the placement rule \\u2014 its image promotes a '$50,000' prize contest and copy references 'first session' generically without mentioning Battle Royale.\", \"reference\": \"Creative observation: theme_match -> fail; copy: 'Eligible adults can download it and see what the first session looks like.'\", \"source_id\": \"case_257\", \"support\": \"hypothesis\", \"support_note\": \"Side-by-side comparison explicitly failed ad_64 on the required theme_match rule. It cannot be shipped under the placement review regardless of performance. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_63\", \"element\": \"Battle Royale first-session explainer\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"The image displays 'INTRODUCING BATTLE ROYALE' and the copy asks 'Want to see how Battle Royale works?', directly matchi\", \"source_id\": \"case_257\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [], \"answer_note\": \"Fund ad_63 in scope_1192 \\u2014 it is the only candidate that passes the Battle Royale first-session explainer placement rule. Keep visible: the 'INTRODUCING BATTLE ROYALE' image and the copy headline 'Want to see how Battle Royale works?' (source: case_257). ad_64 is excluded because its '$50,000' prize-contest image and generic 'first session' copy fail the theme_match rule (source: case_257). On whether a plainer first-session explanation would improve verified opens: the current copy's 'explore the format' is vague, but no completed test in the brief isolates that element. A two-arm A/B test is proposed above to establish whether adding a plain-language first-session walkthrough sentence lowers cost_per_outcome while keeping install_eligibility_rejection_rate <= 5%.\"}}"
+ ]
+}

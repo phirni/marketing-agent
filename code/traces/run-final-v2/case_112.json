@@ -1,0 +1,140 @@
+{
+ "case_id": "case_112",
+ "request": {
+  "case_id": "case_112",
+  "campaign_id": "campaign_19",
+  "question": "The account team credits a single creative edit for the improvement in first paid delivered eligible app orders. What can we claim and where could we repeat it? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-20",
+  "decision_deadline": "2026-11-23",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_172",
+   "scope_id": "scope_204",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_641"
+   ],
+   "spend": 863.12,
+   "outcome_reports": [
+    "outcome-report_1338"
+   ],
+   "outcomes": 224,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_735"
+   ],
+   "sec": [
+    80,
+    904
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.25952358884048565,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_85",
+   "scope_id": "scope_204",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_640"
+   ],
+   "spend": 863.12,
+   "outcome_reports": [
+    "outcome-report_1336"
+   ],
+   "outcomes": 112,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_734"
+   ],
+   "sec": [
+    55,
+    605
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12976179442024283,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_86",
+   "scope_id": "scope_205",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_642"
+   ],
+   "spend": 733.6,
+   "outcome_reports": [
+    "outcome-report_1340"
+   ],
+   "outcomes": 264,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_736"
+   ],
+   "sec": [
+    72,
+    776
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.35986913849509267,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_86",
+   "scope_id": "scope_205",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_172",
+   "scope_id": "scope_204",
+   "usd": 120.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_172@scope_204: $120 stopped by budget",
+  "ad_85@scope_204: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_112"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_172\", \"element\": \"Opening copy line\", \"proposed_change\": \"Keep the opening line \\\"Check delivery for your PIN code before browsing the first-order offer.\\\" as the standard pattern for new-user acquisition creatives.\", \"reference\": \"ab-test_112: ad_172 achieved $3.85/outcome vs ad_85 at $7.71/outcome (50% reduction) with delivery failure rate 8.85% (within 10% limit).\", \"source_id\": \"ab-test_112\", \"support\": \"established\", \"support_note\": \"Completed A/B test ab-test_112 changed exactly the opening copy line (and CTA) in a single randomized comparison. Primary metric cost_per_outcome improved from $7.71 to $3.85; secondary limit first_order_delivery_failure_rate 8.85% <= 10% met.\"}, {\"ad_variant_id\": \"ad_172\", \"element\": \"CTA button text\", \"proposed_change\": \"Keep CTA \\\"Learn More\\\" rather than \\\"Shop Now\\\" for first-order acquisition ads targeting new users.\", \"reference\": \"ab-test_112: CTA changed from \\\"Shop Now\\\" (ad_85) to \\\"Learn More\\\" (ad_172) alongside the copy edit; ad_172 outperformed on cost_per_outcome.\", \"source_id\": \"ab-test_112\", \"support\": \"established\", \"support_note\": \"CTA change was part of the single creative edit in ab-test_112. The test changed the opening line and CTA together as one creative edit; the combined change produced a 50% cost_per_outcome improvement with delivery failure rate within limit. Note: the two sub-elements were not individually isolated.\"}, {\"ad_variant_id\": null, \"element\": \"Opening copy line \\u2014 repeat in other scopes\", \"proposed_change\": \"Replicate the PIN-code delivery-check opening line in new-user acquisition ads across other geographic scopes and audiences to confirm the effect generalizes beyond Hyderabad.\", \"reference\": \"ab-test_112 was run only in Hyderabad on Google Display. The improvement may be geography- or platform-specific.\", \"source_id\": \"ab-test_112\", \"support\": \"hypothesis\", \"support_note\": \"The established test covers only Hyderabad on Google Display. To establish generalizability, run a two-arm test in at least one additional scope (different geo or platform) varying only the opening copy line, holding CTA, media, audience, and offer fixed. Decision rule: adopt if cost_per_outcome improves \\u226520% and delivery failure rate stays \\u226410%.\"}, {\"ad_variant_id\": null, \"element\": \"Isolate copy vs CTA contribution\", \"proposed_change\": \"Run a follow-up test to determine whether the opening copy line, the CTA change, or both drove the improvement, so each can be independently replicated.\", \"reference\": \"ab-test_112 changed two elements simultaneously (opening line + CTA). Without isolation, we cannot attribute the 50% improvement to either element alone.\", \"source_id\": \"ab-test_112\", \"support\": \"hypothesis\", \"support_note\": \"No completed comparison in the brief isolates the copy edit from the CTA edit. A three-arm test (control, copy-only change, CTA-only change) would establish which element drives the result.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_172\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Check delivery for your PIN code before browsing the first-order offer.\", \"source_id\": \"ad_172\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"The account team can claim that the single creative edit\\u2014adding the opening line \\\"Check delivery for your PIN code before browsing the first-order offer\\\" and changing the CTA from \\\"Shop Now\\\" to \\\"Learn More\\\"\\u2014is associated with a 50% reduction in cost_per_outcome ($7.71 \\u2192 $3.85) on first paid delivered eligible app orders, with delivery failure rate within the 10% limit (8.85%). This is established by the completed randomized test ab-test_112 in Hyderabad. However, because two elements changed simultaneously, the individual contribution of the copy line vs the CTA is not isolated. The effect has only been observed in one geography on one platform; repeating it in other scopes requires a new test. Today's allocation ($120 to ad_172 in scope_204) is fixed and already reflects the winning variant.\"}}"
+ ]
+}

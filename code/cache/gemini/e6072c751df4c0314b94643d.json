@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_168",
+    "element": "Opening copy line",
+    "proposed_change": "Keep the opening line \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\" as the lead sentence. This is the single edit that drove the cost-per-outcome improvement from $9.61 to $4.44 (54% reduction) in ab-test_632.",
+    "reference": "ab-test_632: ad_168 added opening line vs ad_75 control; $4.44 vs $9.61 per outcome; dealer_no_show_rate 17.14% vs 16.67% (both \u226418%).",
+    "source_id": "ab-test_632",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly one element (added opening line). ad_168 outperformed ad_75 on primary metric (cost_per_outcome $4.44 vs $9.61) and met secondary limit (17.14% \u2264 18%)."
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "element": "Opening copy line",
+    "proposed_change": "Add the opening line \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\" to ad_75 to replicate the improvement seen in ad_168.",
+    "reference": "ab-test_632 showed adding this line reduced cost_per_outcome by 54%.",
+    "source_id": "ab-test_632",
+    "support": "established",
+    "support_note": "The same completed comparison that established the edit's value on ad_168 directly supports applying it to ad_75; the element and result are identical."
+   },
+   {
+    "ad_variant_id": "ad_168",
+    "element": "CTA label",
+    "proposed_change": "Test changing CTA from \"Learn More\" to \"Book Now\" (inspired by peer ad_77's \"Book Now\" CTA for a test-drive offer). The opening line already references booking, so a booking-oriented CTA may reinforce intent.",
+    "reference": "Peer ad_77 (Ford Pro UK) uses \"Book Now\" CTA for a test-drive offer; ad_168 copy references booking but CTA says \"Learn More\".",
+    "source_id": "ad_77",
+    "support": "hypothesis",
+    "support_note": "No completed comparison in the brief tested CTA label. Peer ad is inspiration only. A test would be needed to establish whether a booking-oriented CTA improves cost_per_outcome while keeping dealer_no_show_rate \u2264 18%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_168 copy with CTA \"Learn More\" (current winner)",
+    "Arm B: ad_168 copy with CTA \"Book Now\""
+   ],
+   "varied": [
+    "CTA label (\"Learn More\" vs \"Book Now\")"
+   ],
+   "held_fixed": [
+    "Opening line: \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\"",
+    "Body copy: \"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\"",
+    "Media image",
+    "Audience: Small fleet buyers planning a van replacement",
+    "Platform and placement",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Select the arm with lower cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, provided dealer_no_show_rate \u2264 18%. If difference is not statistically significant at p < 0.05, retain current CTA \"Learn More\"."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_632 isolated a single creative edit\u2014adding the opening line \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\"\u2014and showed it reduced cost_per_outcome from $9.61 (ad_75) to $4.44 (ad_168), a 54% improvement, while both arms met the dealer_no_show_rate \u2264 18% limit. The improvement can be repeated by ensuring this opening line is present in all Kangoo E-Tech test-drive ads. The test is scoped to Greater London / Instagram feed / small fleet buyers; replication in other geographies or audiences would require validation. A follow-up test on CTA label is proposed but not yet established."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.44,
+  "input_tokens": 1352,
+  "output_tokens": 1088,
+  "thinking_tokens": 0,
+  "total_tokens": 2440,
+  "attempts": 1,
+  "media": "",
+  "key": "e6072c751df4c0314b94643d",
+  "ts": "2026-12-13T03:11:37Z"
+ }
+}

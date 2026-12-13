@@ -1,0 +1,44 @@
+{
+ "response": {
+  "slots": [
+   {
+    "name": "Standard",
+    "start_date": "2026-02-22",
+    "media_per_arm_usd": null,
+    "total_media_usd": 28,
+    "one_time_fee_usd": null,
+    "required_per_arm": 24,
+    "available_per_arm": 30,
+    "per_arm_per_day": 12,
+    "review_days": 2
+   },
+   {
+    "name": "Accelerated",
+    "start_date": "2026-02-22",
+    "media_per_arm_usd": null,
+    "total_media_usd": 22,
+    "one_time_fee_usd": null,
+    "required_per_arm": 16,
+    "available_per_arm": 13,
+    "per_arm_per_day": 16,
+    "review_days": 2
+   }
+  ],
+  "result_needed_by": "2026-02-25",
+  "min_media_per_arm_usd": null
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "test_terms",
+  "latency_s": 0.92,
+  "input_tokens": 665,
+  "output_tokens": 168,
+  "thinking_tokens": 0,
+  "total_tokens": 833,
+  "attempts": 1,
+  "media": "",
+  "key": "8e1d1104a0e5816f99ef6621",
+  "ts": "2026-12-13T02:53:05Z"
+ }
+}

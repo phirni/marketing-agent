@@ -1,0 +1,65 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_123",
+    "element": "copy",
+    "proposed_change": "Keep copy as-is: \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\" It passes the creative rule and correctly identifies the product.",
+    "reference": "Creative observation confirms copy explicitly mentions 'Bose Sport Open Earbuds in the Coastal Collection' and image shows open-ear earbuds with on-screen text 'Sport Open Earbuds'.",
+    "source_id": "case_610",
+    "support": "established",
+    "support_note": "ad_123 is the only eligible candidate; ad_124 was excluded for failing the creative rule. No completed comparison tested copy variants within ad_123, but the current copy is the sole passing variant and should be retained."
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "element": "image",
+    "proposed_change": "Keep the current image showing open-ear earbuds with on-screen text 'Sport Open Earbuds' visible. This image detail is required to satisfy the creative rule.",
+    "reference": "Observation: 'the image shows the open-ear earbuds with on-screen text Sport Open Earbuds' \u2014 this is the visual evidence that passes theme_match.",
+    "source_id": "case_610",
+    "support": "established",
+    "support_note": "The image is integral to passing the creative rule. Removing or altering it risks failing the same rule that excluded ad_124."
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "element": "copy_order",
+    "proposed_change": "Test moving SKU availability ('Check availability') before the collection message. Current order is collection message first, then availability. No completed comparison in the brief tested this reordering.",
+    "reference": "Current copy: 'Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.' Proposed variant: 'Bose Sport Open Earbuds in the Coastal Collection. Check availability now.'",
+    "source_id": "case_610",
+    "support": "hypothesis",
+    "support_note": "No test in the brief varied copy order. A/B test needed (see proposed_test) to determine if front-loading availability improves net_value on retained_eligible_coastal_collection_order while keeping return rate \u2264 8%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_123 current copy \u2014 'Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.'",
+    "Arm B (variant): ad_123 reordered copy \u2014 'Bose Sport Open Earbuds in the Coastal Collection. Check availability now.'"
+   ],
+   "varied": [
+    "Copy order: availability message position (first vs. last sentence)"
+   ],
+   "held_fixed": [
+    "Image (open-ear earbuds with on-screen text 'Sport Open Earbuds')",
+    "CTA ('Shop Now')",
+    "Placement (scope_1369)",
+    "Creative rule compliance (Coastal Collection open-ear earbuds still)",
+    "Budget per outcome ($4.63)"
+   ],
+   "decision_rule": "Select the arm with higher net_value on retained_eligible_coastal_collection_order, provided coastal_collection_return_rate \u2264 8%. If Arm B does not outperform Arm A on net_value, retain Arm A."
+  },
+  "answer_note": "Only ad_123 is fundable under the placement review \u2014 it is the sole candidate that passes the creative rule requiring Coastal Collection open-ear earbuds still (ad_124 was excluded because its copy and on-screen text identify QuietComfort Headphones, over-ear headphones, not open-ear earbuds). Keep visible: (1) the copy mentioning 'Bose Sport Open Earbuds in the Coastal Collection', (2) the image showing open-ear earbuds with on-screen text 'Sport Open Earbuds', and (3) the 'Shop Now' CTA. ad_123's return rate of 5.00% is well within the 8% secondary limit. Regarding putting actual SKU availability before the collection message: no completed comparison in the brief tested this, so it remains a hypothesis. A two-arm A/B test is proposed above to establish whether reordering copy improves net_value while maintaining return rate \u2264 8%."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.79,
+  "input_tokens": 1162,
+  "output_tokens": 1049,
+  "thinking_tokens": 0,
+  "total_tokens": 2211,
+  "attempts": 1,
+  "media": "",
+  "key": "0d7aa054200064b58e216de8",
+  "ts": "2026-12-13T03:11:06Z"
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_183",
+    "element": "ad_copy_opening_line",
+    "proposed_change": "Keep the added opening line 'Look for the Affogato Creme Bar in your retailer's current stock.' \u2014 it correlates with 39% lower cost_per_outcome ($3.55 vs $5.83) and 64% more outcomes (184 vs 112) at equal spend.",
+    "reference": "ab-test_437 result: arm_02 (ad_183) $3.55/outcome vs arm_01 (ad_127) $5.83/outcome; 184 vs 112 qualifying outcomes on identical $652.88 spend.",
+    "source_id": "ab-test_437",
+    "support": "hypothesis",
+    "support_note": "The completed comparison changed exactly the opening line and the primary metric (cost_per_outcome) favors ad_183, but the secondary limit (featured_bar_substitution_rate \u2264 10%) is pending for ad_183. Cannot confirm eligibility. Test: complete the substitution-rate measurement for ad_183; if it resolves \u2264 10%, the edit is established."
+   },
+   {
+    "ad_variant_id": "ad_127",
+    "element": "ad_copy",
+    "proposed_change": "Add the opening line 'Look for the Affogato Creme Bar in your retailer's current stock.' before the existing body copy, matching ad_183's structure.",
+    "reference": "ad_127 copy begins 'Pick up an Affogato HERSHEY'S Creme Bar\u2026'; ad_183 prepends a stock-availability line. ab-test_437 shows ad_183 outperforms on cost_per_outcome.",
+    "source_id": "ab-test_437",
+    "support": "hypothesis",
+    "support_note": "Same evidence as above \u2014 primary metric favors the edit but secondary metric (substitution rate) is pending for ad_183. Once substitution rate is confirmed \u2264 10%, this edit is established."
+   },
+   {
+    "ad_variant_id": "ad_127",
+    "element": "CTA_label",
+    "proposed_change": "No change needed \u2014 'Shop Now' is shared across both arms and is not the varied element.",
+    "reference": "ab-test_437 held fixed: CTA label identical in both arms.",
+    "source_id": "ab-test_437",
+    "support": "established",
+    "support_note": "CTA was held constant; no evidence it drives the performance gap. No edit warranted."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_127 copy (no opening line) \u2014 control",
+    "Arm B: ad_183 copy (opening line 'Look for the Affogato Creme Bar in your retailer's current stock.') \u2014 treatment"
+   ],
+   "varied": [
+    "ad_copy_opening_line (presence vs absence of stock-availability line)"
+   ],
+   "held_fixed": [
+    "audience eligibility (Shoppers looking for Creme Bars at participating retailers)",
+    "platform and placement (Facebook feed)",
+    "region (Northeast)",
+    "media asset (video)",
+    "CTA label (Shop Now)",
+    "offer",
+    "total arm spend",
+    "delivery dates"
+   ],
+   "decision_rule": "Run until both arms reach \u2265 300 qualifying retained orders with featured Creme Bar (post-returns/substitutions). Primary: adopt ad_183 copy if cost_per_outcome is statistically lower (p < 0.05) for the treatment arm. Secondary gate: featured_bar_substitution_rate for the treatment arm must be \u2264 10%; if it exceeds 10%, reject the edit regardless of primary metric and retain ad_127 copy."
+  },
+  "answer_note": "The team cannot yet apply the proposed creative edit in Northeast before the next flight. The completed A/B test (ab-test_437) shows ad_183's added opening line delivers a 39% lower cost_per_outcome ($3.55 vs $5.83) on the primary metric, but the secondary limit \u2014 featured_bar_substitution_rate \u2264 10% \u2014 is still pending for ad_183 at the 2026-05-08 cutoff. Until that metric resolves within the 10% threshold, the edit does not meet both criteria. Recommended action: expedite the substitution-rate measurement for ad_183; if it clears \u2264 10%, the edit can be applied immediately. If the next flight begins before data resolves, retain ad_127 (currently eligible at 8.79% substitution rate) and re-run the proposed test with the decision rule above."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.68,
+  "input_tokens": 1209,
+  "output_tokens": 1134,
+  "thinking_tokens": 0,
+  "total_tokens": 2343,
+  "attempts": 1,
+  "media": "",
+  "key": "fc65fecc3d24e43bd004b1a2",
+  "ts": "2026-12-13T02:52:13Z"
+ }
+}

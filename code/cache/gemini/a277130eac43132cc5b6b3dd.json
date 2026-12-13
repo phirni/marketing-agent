@@ -1,0 +1,49 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_68",
+    "element": "copy \u2014 weekend retailer availability framing",
+    "proposed_change": "Keep exactly as-is: \"Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.\" This copy satisfies the placement rule and must remain visible in the shipped creative.",
+    "reference": "Copy explicitly states 'Picking up drinks for the weekend?' and 'Check whether the featured Red Bull multipack is available from your retailer.' (side-by-side comparison) (frames checked 0.00-6.02s)",
+    "source_id": "ad_68",
+    "support": "established",
+    "support_note": "ad_68 passed theme_match 'weekend retailer availability multipack video' (verified_pass). ad_67 failed the same rule (verified_fail). Completed side-by-side comparison confirms ad_68's copy is the only variant meeting the placement requirement. ad_68 also meets the secondary limit at 6.00% stock_related_cancellation_rate (\u22648%)."
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "element": "CTA button",
+    "proposed_change": "Keep \"Learn more\" CTA unchanged. No evidence in the brief suggests an alternative CTA outperforms it.",
+    "reference": "CTA \"Learn more\"; media video",
+    "source_id": "ad_68",
+    "support": "hypothesis",
+    "support_note": "No test varied the CTA element. To establish an improvement, a test would need to compare 'Learn more' vs. an alternative (e.g., 'Check availability') on cost_per_outcome while holding stock_related_cancellation_rate \u22648%."
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "element": "copy \u2014 holiday framing",
+    "proposed_change": "Do not fund. Copy references 'holidays' not 'weekend' and frames show holiday-themed reindeer and Christmas decorations, failing the placement rule. If repurposed for a non-weekend placement, the copy could be retained, but it is ineligible here.",
+    "reference": "Copy references 'holidays' not 'weekend', and frames show holiday-themed reindeer and Christmas decorations. (side-by-side comparison) (frames checked 0.00-6.02s)",
+    "source_id": "ad_67",
+    "support": "established",
+    "support_note": "verified_fail on theme_match rule. ad_67 is excluded from this placement review regardless of its identical $4.60 cost_per_outcome."
+   }
+  ],
+  "proposed_test": null,
+  "answer_note": "Fund ad_68 in scope_1151 at the fixed $145 allocation. It is the only eligible creative: its copy (\"Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.\") passes the weekend retailer availability multipack video rule, and its stock_related_cancellation_rate of 6.00% is within the 8% secondary limit. ad_67 is excluded because its holiday-themed copy and visuals fail the same placement rule. On the question of whether retailer availability should appear before the festive montage: ad_68 already leads with retailer availability language (\"Check whether the featured Red Bull multipack is available from your retailer\") and passes; ad_67's festive montage (reindeer, Christmas decorations) is the variant that fails. No test is proposed because the brief contains no completed comparison that varied a single element within ad_68 to inform further changes."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.09,
+  "input_tokens": 1132,
+  "output_tokens": 830,
+  "thinking_tokens": 0,
+  "total_tokens": 1962,
+  "attempts": 1,
+  "media": "",
+  "key": "a277130eac43132cc5b6b3dd",
+  "ts": "2026-12-13T02:48:14Z"
+ }
+}

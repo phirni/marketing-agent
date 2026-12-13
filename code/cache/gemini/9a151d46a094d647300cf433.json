@@ -1,0 +1,65 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_177",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Keep the opening line \"Open the assigned Payment Link in test mode before starting checkout.\" as the lead sentence. It halved cost per outcome ($8.21 \u2192 $4.11) and misrouting stayed at 1.18% (\u22642%).",
+    "reference": "ab-test_531: Arm B (ad_177) added this opening line; cost_per_outcome dropped from $8.21 to $4.11 at equal spend ($689.70 each).",
+    "source_id": "ab-test_531",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_531 changed exactly this element (added opening line). Primary metric cost_per_outcome improved 50% ($8.21\u2192$4.11). Secondary limit live_mode_misrouting_rate 1.18% \u2264 2%. Both conditions met."
+   },
+   {
+    "ad_variant_id": "ad_177",
+    "element": "CTA label",
+    "proposed_change": "Test an alternative CTA (e.g., \"Start Test Checkout\") against the current \"Sign Up\" to see if a more action-specific CTA compounds the opening-line gain.",
+    "reference": "Both ad_107 and ad_177 use CTA \"Sign Up\"; the opening line was the only varied element in ab-test_531, so CTA effect is untested.",
+    "source_id": "ab-test_531",
+    "support": "hypothesis",
+    "support_note": "No completed comparison varied the CTA. A two-arm test (Arm A: CTA \"Sign Up\"; Arm B: CTA \"Start Test Checkout\") on the ad_177 copy, holding opening line, media, audience, and spend fixed, would establish whether CTA wording further reduces cost_per_outcome while keeping misrouting \u22642%."
+   },
+   {
+    "ad_variant_id": "ad_177",
+    "element": "Media format",
+    "proposed_change": "Test a static image variant of the ad_177 copy to check whether video is necessary for the outcome lift or if image can match it at lower production cost.",
+    "reference": "ad_177 uses video media; peer ads ad_110 and ad_109 (Square) use image media, but those are different brands/goals and not benchmarks.",
+    "source_id": "ab-test_531",
+    "support": "hypothesis",
+    "support_note": "Media format was held fixed in ab-test_531, so its contribution is unknown. A two-arm test (Arm A: video; Arm B: static image) with identical ad_177 copy, audience, and spend would establish whether image can achieve comparable cost_per_outcome at \u22642% misrouting."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_177 copy with CTA \"Sign Up\" (current control)",
+    "Arm B: ad_177 copy with CTA \"Start Test Checkout\" (treatment)"
+   ],
+   "varied": [
+    "CTA label (\"Sign Up\" vs. \"Start Test Checkout\")"
+   ],
+   "held_fixed": [
+    "Opening line and body copy (ad_177 text)",
+    "Media asset (video)",
+    "Audience eligibility (Small merchants working through their assigned Payment Link exercise)",
+    "Platform and placement (LinkedIn feed, US Eastern)",
+    "Total arm spend (equal split)"
+   ],
+   "decision_rule": "Adopt Arm B if cost_per_outcome on first_completed_assigned_test_mode_checkout is lower than Arm A and live_mode_misrouting_rate \u2264 2%. If Arm B cost_per_outcome is not lower, retain Arm A CTA."
+  },
+  "answer_note": "The account team's credit is justified. Completed A/B test ab-test_531 isolated a single creative edit\u2014adding the opening line \"Open the assigned Payment Link in test mode before starting checkout.\" to the ad copy\u2014and demonstrated a 50% reduction in cost_per_outcome ($8.21 \u2192 $4.11) at equal spend, with misrouting well within the 2% limit. This is an established finding. The same opening-line pattern could be repeated in other Payment Link onboarding ads targeting small merchants, but its generalizability beyond this audience and platform remains a hypothesis until tested elsewhere. The proposed test would explore whether a more specific CTA compounds the opening-line gain."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 7.96,
+  "input_tokens": 1325,
+  "output_tokens": 1082,
+  "thinking_tokens": 0,
+  "total_tokens": 2407,
+  "attempts": 1,
+  "media": "",
+  "key": "9a151d46a094d647300cf433",
+  "ts": "2026-12-13T03:10:02Z"
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "case_id": "case_568",
+ "request": {
+  "case_id": "case_568",
+  "campaign_id": "campaign_02",
+  "question": "Can we commit the last $125 today? The client needs net fulfilled featured Apple units and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": "125",
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "6"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": 10,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_09",
+   "scope_id": "scope_627",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1270"
+   ],
+   "spend": 95.06,
+   "outcome_reports": [
+    "outcome-report_2669"
+   ],
+   "outcomes": 21,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1339"
+   ],
+   "sec": [
+    4,
+    135
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.22091310751104565,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_11",
+   "scope_id": "scope_627",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": "ad-limit_122",
+   "pair_cap": 62.0,
+   "deliveries": [
+    "delivery_1271"
+   ],
+   "spend": 95.06,
+   "outcome_reports": [
+    "outcome-report_2667"
+   ],
+   "outcomes": 12,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1340"
+   ],
+   "sec": [
+    4,
+    113
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12623606143488322,
+   "notes": []
+  }
+ ],
+ "excluded": [],
+ "allocations": [
+  {
+   "ad_id": "ad_09",
+   "scope_id": "scope_627",
+   "usd": 125.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_09@scope_627: $125 stopped by budget",
+  "ad_11@scope_627: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": []
+}

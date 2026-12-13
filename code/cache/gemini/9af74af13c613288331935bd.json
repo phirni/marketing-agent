@@ -1,0 +1,66 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_158",
+    "element": "Opening hook line in ad copy",
+    "proposed_change": "Keep the opening line \"Start here if you are planning AI factory infrastructure.\" as the permanent copy structure for this ad. Do not revert to the ad_46 copy.",
+    "reference": "ab-test_77: ad_158 achieved $4.45/outcome vs ad_46 $9.23/outcome \u2014 a 51.8% cost reduction \u2014 with failed_guide_delivery_rate 7.14% (\u22648%) in both arms.",
+    "source_id": "ab-test_77",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_77 changed exactly the opening line (and CTA) on the same audience, platform, placement, dates, media, offer, and spend. Ad_158 (with opening line) outperformed ad_46 (without) on cost_per_outcome while meeting the secondary limit."
+   },
+   {
+    "ad_variant_id": "ad_158",
+    "element": "CTA button text",
+    "proposed_change": "Keep CTA \"See Details\" rather than reverting to \"Learn more\". The CTA change is confounded with the copy change in ab-test_77; its individual contribution is unproven.",
+    "reference": "ab-test_77 changed two elements simultaneously: opening line added AND CTA changed from \"Learn more\" to \"See Details\". Cannot isolate CTA effect.",
+    "source_id": "ab-test_77",
+    "support": "hypothesis",
+    "support_note": "The CTA change was bundled with the copy change in ab-test_77. A separate test varying only the CTA (\"See Details\" vs \"Learn more\") on identical copy would be needed to establish its individual contribution."
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "element": "Opening hook line in ad copy",
+    "proposed_change": "Add the opening line \"Start here if you are planning AI factory infrastructure.\" to ad_46's copy to match ad_158's winning structure, if ad_46 is ever reactivated.",
+    "reference": "ad_46 at $9.23/outcome vs ad_158 at $4.45/outcome; the only copy difference is the opening line (plus CTA).",
+    "source_id": "ab-test_77",
+    "support": "established",
+    "support_note": "The completed comparison directly shows that adding the opening line (with CTA change) reduced cost_per_outcome by 51.8% while meeting the secondary limit. Ad_46 currently lacks this line."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_158 copy with opening line + CTA \"See Details\" (current winner)",
+    "Arm B: ad_158 copy with opening line + CTA \"Learn more\""
+   ],
+   "varied": [
+    "CTA button text (\"See Details\" vs \"Learn more\")"
+   ],
+   "held_fixed": [
+    "Ad copy (including opening line \"Start here if you are planning AI factory infrastructure.\" and body)",
+    "Media image",
+    "Audience eligibility (Infrastructure leads planning their first AI factory build)",
+    "Platform and placement",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Select the CTA with lower cost_per_outcome on unique_confirmed_ai_factory_guide_download, provided failed_guide_delivery_rate \u2264 8% in both arms. If difference is not statistically significant at 95% confidence, retain \"See Details\" as incumbent."
+  },
+  "answer_note": "The account team can claim that adding the opening line \"Start here if you are planning AI factory infrastructure.\" to the ad copy (along with a CTA change from \"Learn more\" to \"See Details\") reduced cost_per_outcome from $9.23 to $4.45 (\u221251.8%) while keeping failed_guide_delivery_rate at 7.14% (within the \u22648% limit). This is established by the completed ab-test_77. However, because two elements changed simultaneously, the individual contribution of the CTA change is unconfirmed. The opening-line edit can be repeated across other AI-factory-guide campaigns targeting infrastructure leads. To isolate the CTA effect, a follow-up test varying only the CTA on identical copy is proposed."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.33,
+  "input_tokens": 1203,
+  "output_tokens": 1053,
+  "thinking_tokens": 0,
+  "total_tokens": 2256,
+  "attempts": 1,
+  "media": "",
+  "key": "9af74af13c613288331935bd",
+  "ts": "2026-12-13T02:46:09Z"
+ }
+}

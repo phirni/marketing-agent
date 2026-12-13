@@ -1,0 +1,76 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_161",
+    "element": "Opening hook line",
+    "proposed_change": "Keep the opening line \"See which team owns a charge before your next AI-spend review.\" \u2014 it is the element that drove the improvement.",
+    "reference": "ab-test_250 compared ad_54 (no opening line) vs ad_161 (with opening line) at equal spend ($291.06 each). ad_161 achieved $3.88/outcome vs ad_54 at $8.82/outcome (56% reduction). No-show rate 19.09% met the \u226420% limit.",
+    "source_id": "ab-test_250",
+    "support": "established",
+    "support_note": "Completed randomized comparison changed exactly the opening hook line (and CTA text). Primary metric cost_per_outcome improved from $8.82 to $3.88; secondary limit qualified_demo_no_show_rate 19.09% \u2264 20%."
+   },
+   {
+    "ad_variant_id": "ad_161",
+    "element": "CTA text",
+    "proposed_change": "Keep CTA \"See Details\" \u2014 changed alongside the hook in the winning arm; cannot isolate its individual contribution.",
+    "reference": "ab-test_250 changed both the opening line and CTA from \"Learn More\" to \"See Details\" simultaneously.",
+    "source_id": "ab-test_250",
+    "support": "hypothesis",
+    "support_note": "CTA change was bundled with the hook change in ab-test_250. A separate test holding the hook constant and varying only CTA text would be needed to establish its individual effect."
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "element": "Opening hook line",
+    "proposed_change": "Add the opening line \"See which team owns a charge before your next AI-spend review.\" to ad_54's copy to replicate the improvement.",
+    "reference": "ad_54 lacks the opening hook present in ad_161. ab-test_250 showed the hook (with CTA change) reduced cost_per_outcome from $8.82 to $3.88.",
+    "source_id": "ab-test_250",
+    "support": "established",
+    "support_note": "The completed comparison directly tested adding the hook line (plus CTA change) and showed a 56% cost-per-outcome reduction with no-show rate within limit. Applying the same edit to ad_54 is the repeat opportunity."
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "element": "CTA text",
+    "proposed_change": "Change CTA from \"Learn More\" to \"See Details\" alongside the hook addition.",
+    "reference": "ab-test_250 Arm B used \"See Details\" as part of the winning combination.",
+    "source_id": "ab-test_250",
+    "support": "hypothesis",
+    "support_note": "CTA was changed simultaneously with the hook. Its standalone contribution is unproven; a separate CTA-only test would establish it."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_54 copy + opening hook \"See which team owns a charge before your next AI-spend review.\" + CTA \"Learn More\" (isolates hook effect)",
+    "Arm B: ad_54 copy + opening hook \"See which team owns a charge before your next AI-spend review.\" + CTA \"See Details\" (isolates CTA effect)"
+   ],
+   "varied": [
+    "CTA text (\"Learn More\" vs \"See Details\")"
+   ],
+   "held_fixed": [
+    "Opening hook line (present in both arms)",
+    "Body copy",
+    "Media asset",
+    "Audience eligibility",
+    "Platform and placement",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Select the arm with lower cost_per_outcome on attended_qualified_token_spend_demo, provided qualified_demo_no_show_rate \u2264 20%. If difference is not statistically significant at p<0.05, retain \"Learn More\" (no evidence of harm)."
+  },
+  "answer_note": "The account team can claim the improvement in attended qualified demos is attributable to the creative edit tested in ab-test_250, which added an opening hook line (\"See which team owns a charge before your next AI-spend review.\") and changed the CTA from \"Learn More\" to \"See Details.\" The completed randomized test showed cost_per_outcome dropped from $8.82 to $3.88 (56% reduction) with no-show rate within the 20% limit. However, because two elements changed simultaneously, only the combined edit is established \u2014 the individual contribution of the CTA change remains a hypothesis. The repeat opportunity is to apply the same hook+CTA edit to ad_54 (currently $8.82/outcome) and to run a follow-up test isolating CTA effect."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 8.35,
+  "input_tokens": 1217,
+  "output_tokens": 1198,
+  "thinking_tokens": 0,
+  "total_tokens": 2415,
+  "attempts": 1,
+  "media": "",
+  "key": "f262d33ca05f7c6e14a71a61",
+  "ts": "2026-12-13T02:49:38Z"
+ }
+}

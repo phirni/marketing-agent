@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_195",
+    "element": "Cast-led opening with 'SAMSUNG presents' text overlay",
+    "proposed_change": "Keep as-is; renew ad_195. The cast-led opening (0.00\u20135.20s) with 'SAMSUNG presents' text (0.00\u20131.00s) passes all creative rules and delivers $8.34/outcome at 6.56% return rate.",
+    "reference": "ad-limit_783 theme_match pass at 0.00-5.20s; ad-limit_783 onscreen_text_present pass at 0.00-1.00s; ab-test_216 arm_02 result",
+    "source_id": "ab-test_216",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_216 changed the creative presentation between ad_194 and ad_195. ad_195 won on primary metric ($8.34 vs $11.24 cost_per_outcome, 26% lower) and met secondary limit (6.56% <= 10%). ad_195 also passes both creative rules; ad_194 fails both."
+   },
+   {
+    "ad_variant_id": "ad_194",
+    "element": "Feature-demonstration opening (Quick Share) without cast or brand intro",
+    "proposed_change": "Do not renew. ad_194 fails both creative rules (no cast-led opening, no 'Samsung presents' text) and costs 35% more per outcome ($11.24 vs $8.34).",
+    "reference": "ad-limit_784 theme_match fail at 7.80-12.00s; ad-limit_784 onscreen_text_present fail at 7.80-12.00s; ab-test_216 arm_01 result",
+    "source_id": "ab-test_216",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_216 confirms ad_194 is inferior on primary metric and fails creative compliance. The feature-demonstration approach (Quick Share at 7.80-12.00s) underperformed the cast-led opening."
+   },
+   {
+    "ad_variant_id": "ad_195",
+    "element": "CTA click efficiency in first 3.70s",
+    "proposed_change": "Investigate whether the 1.67\u20133.70s segment (78 CTA clicks, highest of any segment) can be extended or emphasized to drive further efficiency gains.",
+    "reference": "video-segment_523 1.67-3.70s plays 9384->7364, CTA clicks 78",
+    "source_id": "ab-test_216",
+    "support": "hypothesis",
+    "support_note": "Segment-level CTA click data shows 1.67-3.70s is the peak engagement window (78 clicks), but no completed comparison isolated this element. A follow-up test varying the pacing or duration of this segment would establish whether extending it improves cost_per_outcome."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_195 as-is (cast-led opening 0.00-5.20s, 'SAMSUNG presents' 0.00-1.00s, copy 'Explore what you can do on the Galaxy Z Fold8.', CTA 'Learn More')",
+    "arm_B: ad_195 with extended cast-led opening (0.00-7.00s) to capitalize on the 1.67-3.70s peak CTA engagement window, retaining 'SAMSUNG presents' text, same copy, same CTA"
+   ],
+   "varied": [
+    "Cast-led opening segment duration (5.20s vs 7.00s)"
+   ],
+   "held_fixed": [
+    "Audience (eligible randomized Fold8 switchers)",
+    "Placement (scope_1169)",
+    "Offer and destination",
+    "CTA ('Learn More')",
+    "Copy ('Explore what you can do on the Galaxy Z Fold8.')",
+    "'SAMSUNG presents' text overlay",
+    "Delivery dates and qualifying cohort"
+   ],
+   "decision_rule": "Renew the extended-opening variant (arm_B) if cost_per_outcome on retained_eligible_fold8_switcher_order is at or below arm_A's $8.34 AND eligible_fold8_return_rate remains <= 10%. Otherwise retain ad_195 as-is."
+  },
+  "answer_note": "Completed comparison ab-test_216 changed the creative presentation (cast-led opening vs feature demonstration). ad_195 (cast-led, 0.00-5.20s) is the rollout-ready creative: it passes both creative rules, achieves $8.34/outcome (26% better than ad_194's $11.24), and meets the 10% return-rate limit at 6.56%. The team can use the full observed lift from ad_195. The follow-up test isolates whether extending the cast-led opening beyond 5.20s\u2014targeting the peak CTA window at 1.67-3.70s (78 clicks)\u2014can further reduce cost_per_outcome while keeping returns under 10%."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.27,
+  "input_tokens": 1915,
+  "output_tokens": 1305,
+  "thinking_tokens": 0,
+  "total_tokens": 3220,
+  "attempts": 1,
+  "media": "",
+  "key": "5b20db0098b3e7c033ac6385",
+  "ts": "2026-12-13T03:03:50Z"
+ }
+}

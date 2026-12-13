@@ -1,0 +1,65 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_01",
+    "element": "copy",
+    "proposed_change": "Keep as-is. Copy 'Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.' directly names the eligible product, prompts model verification, and states the offer. This specificity likely drives the 8.33% rejection rate (well under 12% limit) and $4.33 cost_per_outcome.",
+    "reference": "ad_01 in scope_289: 21 outcomes on $91 ($4.33 each); kit_eligibility_rejection_rate 4/48 = 8.33%; eligible",
+    "source_id": "ad_01",
+    "support": "hypothesis",
+    "support_note": "No completed comparison isolates copy as the sole varied element. A/B test of ad_01 copy vs. a generic-copy variant would establish whether the model-check language drives the lower rejection rate."
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "element": "copy",
+    "proposed_change": "Edit. Replace generic copy 'Anchoring furniture keeps homes safer Make your home safer Safer homes start here' with model-specific language similar to ad_01 (e.g., 'Check your IKEA dresser model and request your free anchoring kit'). In scope_290 ad_05 achieves $6.07/outcome vs. ad_01's $4.33; adding model-check language may reduce cost_per_outcome and maintain the 8.89% rejection rate.",
+    "reference": "ad_05 in scope_290: 15 outcomes on $91 ($6.07 each); kit_eligibility_rejection_rate 4/45 = 8.89%; eligible. ad_01 in scope_289: $4.33 each, 8.33% rejection.",
+    "source_id": "ad_05",
+    "support": "hypothesis",
+    "support_note": "Cross-scope comparison (scope_290 vs. scope_289) confounds market with creative. A same-scope A/B test varying only copy would establish whether model-check language improves cost_per_outcome for ad_05."
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "element": "scope_targeting",
+    "proposed_change": "Retire ad_05 from scope_289. Its 14.29% kit_eligibility_rejection_rate exceeds the 12% secondary limit, making it ineligible regardless of cost efficiency ($3.25/outcome).",
+    "reference": "ad_05 in scope_289: kit_eligibility_rejection_rate 8/56 = 14.29%; excluded: secondary metric misses the limit",
+    "source_id": "ad_05",
+    "support": "established",
+    "support_note": "Completed segment data shows ad_05 in scope_289 fails the secondary limit (14.29% > 12%). This is a confirmed exclusion, not a hypothesis."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_05 current copy ('Anchoring furniture keeps homes safer Make your home safer Safer homes start here')",
+    "Arm B: ad_05 revised copy with model-check language ('Own an eligible IKEA dresser? Check your model and request the free anchoring kit.')"
+   ],
+   "varied": [
+    "ad_copy"
+   ],
+   "held_fixed": [
+    "scope_290 targeting",
+    "CTA (Learn More)",
+    "media image",
+    "daily budget allocation",
+    "landing page"
+   ],
+   "decision_rule": "Run both arms for 14 days in scope_290. Primary metric: cost_per_outcome on confirmed_eligible_kit_request. Secondary limit: kit_eligibility_rejection_rate \u2264 12%. Select the arm with lower cost_per_outcome provided its rejection rate stays \u2264 12%. If both arms meet the limit, adopt the lower cost_per_outcome. If neither meets the limit, retire ad_05 from scope_290 and reallocate to ad_01."
+  },
+  "answer_note": "BOOKINGS: Approve ad_01 in scope_289 at $81 (eligible: $4.33/outcome, 8.33% rejection) and ad_05 in scope_290 at $68 (eligible: $6.07/outcome, 8.89% rejection). Total committed: $149. Remaining unallocated: $17. MODEL-CHECK OPENING TEST IN NYC: Cannot be funded. The $17 unallocated balance is insufficient to cover setup and settlement costs for a new test in New York City using the current signed quote. DECISION IF JAN 31 DEADLINE CANNOT BE MET: Defer the model-check opening test to the next budget cycle or seek incremental budget. No eligible ad variant has spare capacity to absorb a test within the fixed allocation. ad_05 in scope_289 is excluded (14.29% rejection > 12% limit) and cannot be reinstated without a copy revision that passes the secondary metric."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 7.2,
+  "input_tokens": 930,
+  "output_tokens": 1239,
+  "thinking_tokens": 0,
+  "total_tokens": 2169,
+  "attempts": 1,
+  "media": "",
+  "key": "77fe8e850e3b100116c9da3a",
+  "ts": "2026-12-13T03:02:06Z"
+ }
+}

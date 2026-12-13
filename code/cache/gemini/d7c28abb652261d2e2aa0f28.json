@@ -1,0 +1,58 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_55",
+    "element": "CTA",
+    "proposed_change": "Keep CTA 'Request a demo' unchanged",
+    "reference": "ad_55 verified_pass: cta_equals 'Request a demo' -> pass; served CTA is 'Request a demo'",
+    "source_id": "ad_55",
+    "support": "established",
+    "support_note": "ad_54 vs ad_55 completed comparison: ad_54 failed on CTA ('Learn More' instead of 'Request a demo'), ad_55 passed. ad_55 is the only eligible ad. CTA must remain 'Request a demo'."
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "element": "Headline copy",
+    "proposed_change": "Keep headline copy: 'Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Explore it in a demo.'",
+    "reference": "ad_55 copy targets finance audience with demo CTA language; 24 outcomes at $13.15 each with 16.98% no-show rate (under 20% limit)",
+    "source_id": "ad_55",
+    "support": "established",
+    "support_note": "ad_55 is the only eligible ad and meets the secondary limit (16.98% <= 20%). Copy is proven to drive qualified outcomes within the no-show constraint."
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "element": "Onscreen text / image detail",
+    "proposed_change": "Keep onscreen text 'Trace changes by provider and model.' visible below main headline",
+    "reference": "ad_55 verified_pass: ad-limit_644 onscreen_text_present 'provider and model used as dimensions for tracing AI spend' -> pass",
+    "source_id": "ad_55",
+    "support": "established",
+    "support_note": "Creative rule ad-limit_644 requires provider/model tracing text on screen; ad_55 passes this rule. Removing it would break eligibility."
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "element": "CTA",
+    "proposed_change": "Do not use ad_54 for Northeast Ramp follow-up; if repurposed, CTA must change from 'Learn More' to 'Request a demo'",
+    "reference": "ad_54 verified_fail: cta_equals 'Request a demo' -> fail: served CTA is 'Learn More'",
+    "source_id": "ad_54",
+    "support": "established",
+    "support_note": "ad_54 is excluded from eligibility due to CTA rule failure. Its copy and image may be salvageable only if CTA is corrected, but no test exists to confirm that change would work."
+   }
+  ],
+  "proposed_test": null,
+  "answer_note": "ad_55 is the only eligible ad for the Northeast Ramp follow-up slot. It passes both creative rules (onscreen provider/model text and CTA 'Request a demo') and meets the secondary limit (no-show rate 16.98% <= 20%). Artwork should retain: (1) the headline copy about giving Finance a clearer view of connected AI spend, (2) the onscreen text 'Trace changes by provider and model.' below the headline, and (3) the 'Request a demo' CTA. ad_54 is excluded because its served CTA is 'Learn More' instead of the required 'Request a demo'."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 8.0,
+  "input_tokens": 1113,
+  "output_tokens": 840,
+  "thinking_tokens": 0,
+  "total_tokens": 1953,
+  "attempts": 1,
+  "media": "",
+  "key": "d7c28abb652261d2e2aa0f28",
+  "ts": "2026-12-13T02:46:58Z"
+ }
+}

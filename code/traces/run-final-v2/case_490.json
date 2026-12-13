@@ -1,0 +1,143 @@
+{
+ "case_id": "case_490",
+ "request": {
+  "case_id": "case_490",
+  "campaign_id": "campaign_17",
+  "question": "Renault wants small-fleet buyers to arrive for the right electric van at a participating dealer. Recommend an A/B test of a clearer booking cue. Use the mature evidence to fund the approved rollout placements in Greater London and West Midlands up to their applicable caps. Assess a separate test slot in Greater London using the balance after those rollout allocations. A useful comparison requires at least $28 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+  "as_of": "2026-04-22",
+  "decision_deadline": "2026-04-26",
+  "budget_usd": "204",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "18"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_75",
+   "scope_id": "scope_317",
+   "eligible": true,
+   "scope_cap": 103.0,
+   "limit_id": "ad-limit_55",
+   "pair_cap": 85.0,
+   "deliveries": [
+    "delivery_795"
+   ],
+   "spend": 104.0,
+   "outcome_reports": [
+    "outcome-report_1589"
+   ],
+   "outcomes": 23,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_864"
+   ],
+   "sec": [
+    8,
+    50
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.22115384615384615,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_76",
+   "scope_id": "scope_317",
+   "eligible": true,
+   "scope_cap": 103.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_797"
+   ],
+   "spend": 104.0,
+   "outcome_reports": [
+    "outcome-report_1593"
+   ],
+   "outcomes": 30,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_866"
+   ],
+   "sec": [
+    12,
+    58
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": false,
+   "efficiency": 0.28846153846153844,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_76",
+   "scope_id": "scope_318",
+   "eligible": true,
+   "scope_cap": 78.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_796"
+   ],
+   "spend": 104.0,
+   "outcome_reports": [
+    "outcome-report_1591"
+   ],
+   "outcomes": 16,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_865"
+   ],
+   "sec": [
+    7,
+    46
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.15384615384615385,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_76",
+   "scope_id": "scope_317",
+   "why": "secondary metric misses the limit"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_75",
+   "scope_id": "scope_317",
+   "usd": 85.0,
+   "reason": "stopped by ad limit ad-limit_55",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_76",
+   "scope_id": "scope_318",
+   "usd": 78.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  }
+ ],
+ "unallocated": 41.0,
+ "blockers": [
+  "ad_75@scope_317: $85 stopped by ad limit ad-limit_55",
+  "ad_76@scope_318: $78 stopped by placement cap"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": []
+}

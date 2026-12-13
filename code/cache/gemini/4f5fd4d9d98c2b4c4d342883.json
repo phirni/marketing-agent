@@ -1,0 +1,66 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_209",
+    "element": "Legible flavor label on wrapper",
+    "proposed_change": "Keep as-is. The 'Salted Caramel Creme' text is clearly visible on the front of the wrapper from 0.00\u20131.25s, satisfying the creative rule. This is the rollout-ready creative.",
+    "reference": "ad-limit_874 pass: \"The text 'Salted Caramel Creme' is clearly visible on the front of the wrapper. at 0.00-1.25s\"",
+    "source_id": "ad_209",
+    "support": "established",
+    "support_note": "ab-test_397 completed: ad_209 ($10.55/outcome) vs ad_208 ($7.84/outcome). ad_208 is ineligible (creative rule fail), so ad_209 is the only compliant creative. Its substitution rate 7.41% meets the \u226410% limit. ad_209 is the sole rollout-ready option."
+   },
+   {
+    "ad_variant_id": "ad_208",
+    "element": "Legible flavor label on wrapper",
+    "proposed_change": "Do not use. The flavor label is illegible due to motion blur and angle at 0.00\u20130.25s; the 'HERSHEY'S' logo is visible 0.50\u20131.00s but 'Salted Caramel Creme' text is never legible. Creative rule fails.",
+    "reference": "ad-limit_873 fail: \"the flavor label on the wrapper is illegible due to motion blur and the angle. at 0.00-0.25s\"",
+    "source_id": "ad_208",
+    "support": "established",
+    "support_note": "ad_208 fails creative rule ad-limit_873 on two counts (onscreen_text_present and visual_absent). Despite lower cost_per_outcome ($7.84), it is ineligible for placement. Cannot be recommended regardless of performance."
+   },
+   {
+    "ad_variant_id": "ad_209",
+    "element": "CTA click efficiency in mid-video segment",
+    "proposed_change": "Investigate why video-segment_613 (1.00\u20132.22s) drives the highest CTA clicks (102) but overall cost_per_outcome is $10.55. Consider testing a longer hold on the product/wrapper display to convert mid-video interest into retained orders.",
+    "reference": "video-segment_613 1.00-2.22s plays 12391->9724, CTA clicks 102",
+    "source_id": "ad_209",
+    "support": "hypothesis",
+    "support_note": "No completed comparison tested video duration or pacing. The high CTA click count in the 1.00\u20132.22s segment suggests strong mid-video engagement, but the gap between clicks and retained outcomes ($10.55 each) warrants a test. Proposed test below."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_209 as-is (3.10s video, current pacing)",
+    "Arm B: ad_209 with extended product-display hold \u2014 add 1.0s freeze-frame on the clearly legible 'Salted Caramel Creme' wrapper at 2.22s, extending total to ~4.10s"
+   ],
+   "varied": [
+    "Video duration / product-display hold length (3.10s vs ~4.10s)"
+   ],
+   "held_fixed": [
+    "Copy: \"Check which featured HERSHEY'S Creme Bars are available at a participating retailer.\"",
+    "CTA: \"Shop Now\"",
+    "Audience: same eligible randomized cohort",
+    "Placement: scope_1277",
+    "Offer and destination",
+    "Wrapper flavor-label visibility (both arms must pass ad-limit_874)"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on retained_order_with_featured_creme_bar. Secondary limit: featured_bar_substitution_rate \u2264 10%. Select the arm with lower cost_per_outcome provided its substitution rate stays \u2264 10%. If both arms meet the limit, prefer the lower cost_per_outcome. If neither meets the limit, retain the current ad_209 and iterate."
+  },
+  "answer_note": "Completed A/B (ab-test_397) compared ad_208 vs ad_209 on the same audience, placement, and dates. ad_208 achieved $7.84/outcome (101 outcomes, $791.44 spend) but is ineligible: the 'Salted Caramel Creme' flavor label is illegible at 0.00\u20130.25s due to motion blur (ad-limit_873 fail). ad_209 achieved $10.55/outcome (75 outcomes, $791.44 spend) and passes all creative rules \u2014 the flavor label is clearly visible 0.00\u20131.25s. Both arms meet the \u226410% substitution limit (6.52% and 7.41% respectively). Because ad_208 cannot go live, ad_209 is the only rollout-ready creative for the Northeast retail partner. Today's $160 allocation to ad_209 in scope_1277 is confirmed. The proposed follow-up test extends the product-display hold to improve conversion from the strong mid-video CTA engagement (102 clicks in segment 613, 1.00\u20132.22s) toward lower cost_per_outcome."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.92,
+  "input_tokens": 1946,
+  "output_tokens": 1348,
+  "thinking_tokens": 0,
+  "total_tokens": 3294,
+  "attempts": 1,
+  "media": "",
+  "key": "4f5fd4d9d98c2b4c4d342883",
+  "ts": "2026-12-13T03:07:07Z"
+ }
+}

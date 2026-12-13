@@ -1,0 +1,140 @@
+{
+ "case_id": "case_80",
+ "request": {
+  "case_id": "case_80",
+  "campaign_id": "campaign_23",
+  "question": "The account team credits a single creative edit for the improvement in first completed assigned test-mode checkouts. What can we claim and where could we repeat it? Credit the merchant\u2019s first completed checkout on the assigned Payment Link in test mode.",
+  "as_of": "2026-10-24",
+  "decision_deadline": "2026-10-27",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_assigned_test_mode_checkout",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "live_mode_misrouting_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "2"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_107",
+   "scope_id": "scope_221",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_666"
+   ],
+   "spend": 369.9,
+   "outcome_reports": [
+    "outcome-report_1388"
+   ],
+   "outcomes": 42,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_761"
+   ],
+   "sec": [
+    3,
+    303
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.11354420113544202,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_178",
+   "scope_id": "scope_221",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_667"
+   ],
+   "spend": 369.9,
+   "outcome_reports": [
+    "outcome-report_1390"
+   ],
+   "outcomes": 84,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_762"
+   ],
+   "sec": [
+    3,
+    315
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.22708840227088403,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_108",
+   "scope_id": "scope_222",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_668"
+   ],
+   "spend": 314.4,
+   "outcome_reports": [
+    "outcome-report_1392"
+   ],
+   "outcomes": 99,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_763"
+   ],
+   "sec": [
+    3,
+    267
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3148854961832061,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_108",
+   "scope_id": "scope_222",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_178",
+   "scope_id": "scope_221",
+   "usd": 140.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_178@scope_221: $140 stopped by budget",
+  "ad_107@scope_221: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_80"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_178\", \"element\": \"Opening copy line\", \"proposed_change\": \"Keep the opening line \\\"Open the assigned Payment Link in test mode before starting checkout.\\\" \\u2014 it was the sole copy change in ab-test_80 and is associated with a 50% cost-per-outcome reduction ($8.81 \\u2192 $4.40) and a 2\\u00d7 outcome increase (42 \\u2192 84) at equal spend.\", \"reference\": \"ab-test_80: Arm B added an opening line to existing ad copy; cost_per_outcome dropped from $8.81 to $4.40; misrouting stayed under 2%.\", \"source_id\": \"ab-test_80\", \"support\": \"established\", \"support_note\": \"Completed A/B test ab-test_80 changed exactly this element (added opening line). Primary metric cost_per_outcome improved from $8.81 to $4.40. Secondary limit live_mode_misrouting_rate 0.95% \\u2264 2%. Both conditions met.\"}, {\"ad_variant_id\": \"ad_178\", \"element\": \"CTA text\", \"proposed_change\": \"Keep CTA \\\"Learn More\\\" \\u2014 it changed alongside the copy edit in ab-test_80 (from \\\"Sign Up\\\" to \\\"Learn More\\\"), so its individual contribution cannot be isolated. Do not revert to \\\"Sign Up\\\" without testing.\", \"reference\": \"ab-test_80: CTA changed from \\\"Sign Up\\\" to \\\"Learn More\\\" simultaneously with the copy edit.\", \"source_id\": \"ab-test_80\", \"support\": \"hypothesis\", \"support_note\": \"CTA change was bundled with the copy edit in ab-test_80; no completed comparison isolates CTA alone. A test holding copy fixed and varying only CTA (\\\"Learn More\\\" vs \\\"Sign Up\\\") would establish its independent effect.\"}, {\"ad_variant_id\": \"ad_107\", \"element\": \"Opening copy line\", \"proposed_change\": \"Add the opening line \\\"Open the assigned Payment Link in test mode before starting checkout.\\\" to ad_107 to replicate the improvement seen in ad_178.\", \"reference\": \"ab-test_80 showed this line drove cost_per_outcome from $8.81 to $4.40 in the same audience and placement.\", \"source_id\": \"ab-test_80\", \"support\": \"established\", \"support_note\": \"The completed comparison ab-test_80 changed exactly this element and the result supports the recommendation on the primary metric (cost_per_outcome $8.81 \\u2192 $4.40) while meeting the secondary limit (misrouting 0.95% \\u2264 2%).\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_178\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Open the assigned Payment Link in test mode before starting checkout.\", \"source_id\": \"ad_178\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"The account team can claim that adding the opening line \\\"Open the assigned Payment Link in test mode before starting checkout.\\\" to the ad copy is associated with a 50% reduction in cost_per_outcome ($8.81 \\u2192 $4.40) and a doubling of qualifying outcomes (42 \\u2192 84) at equal spend ($369.90 per arm). This claim is established by ab-test_80, which changed exactly that element (plus CTA) and met the secondary misrouting limit. The CTA change from \\\"Sign Up\\\" to \\\"Learn More\\\" was bundled and cannot be independently credited; a follow-up test isolating CTA is proposed. The improvement can be repeated by applying the same opening-line edit to ad_107 or any new ad targeting the same audience.\"}}"
+ ]
+}

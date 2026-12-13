@@ -1,0 +1,181 @@
+{
+ "case_id": "case_572",
+ "request": {
+  "case_id": "case_572",
+  "campaign_id": "campaign_28",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the draft-to-publish step appear before the high-level benefit? Placement approval requires the shipped creative to use first sandbox publish walkthrough copy. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+  "as_of": "2026-08-27",
+  "decision_deadline": "2026-08-30",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_131",
+   "scope_id": "scope_1337",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2315"
+   ],
+   "spend": 457.8,
+   "outcome_reports": [
+    "outcome-report_4863"
+   ],
+   "outcomes": 54,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2332"
+   ],
+   "sec": [
+    24,
+    306
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.11795543905635648,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_132",
+   "scope_id": "scope_1337",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2316"
+   ],
+   "spend": 457.8,
+   "outcome_reports": [
+    "outcome-report_4865"
+   ],
+   "outcomes": 54,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2333"
+   ],
+   "sec": [
+    24,
+    378
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.11795543905635648,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_134",
+   "scope_id": "scope_1338",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2317"
+   ],
+   "spend": 557.58,
+   "outcome_reports": [
+    "outcome-report_4867"
+   ],
+   "outcomes": 90,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2334"
+   ],
+   "sec": [
+    66,
+    852
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.16141181534488325,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_132",
+   "scope_id": "scope_1337",
+   "why": "creative rule fails: theme_match 'first sandbox publish walkthrough copy' -> fail (Copy focuses on '3M+ views and no conversions' and 'bullspend', with no mention of sandbox or first publish walkthrough. (side-by-side comparison))"
+  },
+  {
+   "ad_id": "ad_134",
+   "scope_id": "scope_1338",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_131",
+   "scope_id": "scope_1337",
+   "usd": 120.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_131@scope_1337: $120 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {
+  "ad_131@scope_1337": {
+   "status": "verified_pass",
+   "window": null,
+   "checks": [
+    {
+     "source": "case_572",
+     "rule": "The shipped creative must use first sandbox publish walkthrough copy.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "first sandbox publish walkthrough copy",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "Copy explicitly mentions 'sandbox exercise' and 'first campaign from draft to published', matching the required walkthrough message. (side-by-side comparison)",
+     "method": "gemini:C"
+    }
+   ]
+  },
+  "ad_132@scope_1337": {
+   "status": "verified_fail",
+   "window": null,
+   "checks": [
+    {
+     "source": "case_572",
+     "rule": "The shipped creative must use first sandbox publish walkthrough copy.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "first sandbox publish walkthrough copy",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "Copy focuses on '3M+ views and no conversions' and 'bullspend', with no mention of sandbox or first publish walkthrough. (side-by-side comparison)",
+     "method": "gemini:C"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_131\", \"element\": \"copy\", \"proposed_change\": \"Keep as-is. Copy 'New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.' passes the theme_match rule for 'first sandbox publish walkthrough copy' and is the only eligible creative.\", \"reference\": \"theme_match 'first sandbox publish walkthrough copy' -> pass: Copy explicitly mentions 'sandbox exercise' and 'first campaign from draft to published', matching the required walkthrough message.\", \"source_id\": \"case_572\", \"support\": \"hypothesis\", \"support_note\": \"Side-by-side comparison confirmed ad_131 passes the creative rule; ad_132 fails the same rule. ad_131 is the only fundable ad under the placement review. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_131\", \"element\": \"copy_sequence\", \"proposed_change\": \"Keep 'draft to published' sequence as-is. The copy already presents the draft-to-publish step before the high-level benefit (sandbox exercise), which aligns with the walkthrough narrative and the required theme.\", \"reference\": \"Copy explicitly mentions 'sandbox exercise' and 'first campaign from draft to published', matching the required walkthrough message.\", \"source_id\": \"case_572\", \"support\": \"hypothesis\", \"support_note\": \"No completed comparison in the brief tested a reordered copy (benefit-first vs. walkthrough-first). To establish: run an A/B test with ad_131 copy reordered to lead with the benefit ('Take your first campaign from draft to published') vs. current walkthrough-first order, measuring cost_per_outcome with failure_rate \\u2264 10%.\"}, {\"ad_variant_id\": \"ad_132\", \"element\": \"copy\", \"proposed_change\": \"Do not fund. Copy '3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads' fails the required theme_match for 'first sandbox publish walkthrough copy'. No sandbox or first-publish-walkthrough language present.\", \"reference\": \"theme_match 'first sandbox publish walkthrough copy' -> fail: Copy focuses on '3M+ views and no conversions' and 'bullspend', with no mention of sandbox or first publish walkthrough.\", \"source_id\": \"case_572\", \"support\": \"hypothesis\", \"support_note\": \"Side-by-side comparison confirmed ad_132 fails the creative rule. It is excluded from the placement review regardless of its cost_per_outcome ($8.48) or failure rate (6.35%). (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_131\", \"element\": \"first sandbox publish walkthrough copy\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"Copy explicitly mentions 'sandbox exercise' and 'first campaign from draft to published', matching the required walkthro\", \"source_id\": \"case_572\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [], \"answer_note\": \"Fund ad_131 only \\u2014 it is the sole creative passing the 'first sandbox publish walkthrough copy' theme_match rule. Keep visible: the full copy referencing 'sandbox exercise' and 'first campaign from draft to published', plus the 'Learn More' CTA and media image. The draft-to-publish step already appears before the high-level benefit in ad_131's copy; no completed test in the brief validates reordering, so a hypothesis-level test is proposed. ad_132 is excluded despite identical cost_per_outcome ($8.48) and a lower failure rate (6.35%) because it fails the mandatory creative rule.\"}}"
+ ]
+}

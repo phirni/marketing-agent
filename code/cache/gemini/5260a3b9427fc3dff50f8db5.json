@@ -1,0 +1,76 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_197",
+    "element": "CTA",
+    "proposed_change": "Keep CTA 'Shop Now' \u2014 it is the winning arm's CTA and drove the lower cost per outcome ($23.07 vs $31.57).",
+    "reference": "ab-test_612 result: arm_01 (ad_197) $23.07/outcome vs arm_02 (ad_196) $31.57/outcome; ad_197 CTA is 'Shop Now'",
+    "source_id": "ab-test_612",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_612 compared ad_197 (CTA 'Shop Now') against ad_196 (CTA 'Learn More') with same audience, placement, offer, and destination. ad_197 won on primary metric (cost_per_outcome $23.07 vs $31.57) and met secondary limit (6.45% <= 10%). The CTA difference is the only verified creative change between arms."
+   },
+   {
+    "ad_variant_id": "ad_197",
+    "element": "onscreen_text \u2014 starting monthly price",
+    "proposed_change": "Keep onscreen text '$25 mo per line' visible from 7.70s onward. This element is present in the winning arm and absent in the failing arm.",
+    "reference": "ad-limit_802 observation: '$25 mo per line' clearly visible starting at 7.70s at 7.70-11.50s; ad_196 failed same rule (no monthly price visible in frames 1.70-5.40s)",
+    "source_id": "ad-limit_802",
+    "support": "established",
+    "support_note": "The completed comparison ab-test_612 changed both the CTA and the onscreen text presentation between arms. ad_197 passed both creative rules (price and four-line qualifier visible) while ad_196 failed both. The winning arm's lower cost_per_outcome ($23.07) and compliant transfer failure rate (6.45%) support keeping this element. However, because the test changed multiple elements simultaneously, isolating the price text alone as the driver is not fully established \u2014 see proposed test."
+   },
+   {
+    "ad_variant_id": "ad_197",
+    "element": "onscreen_text \u2014 four-line qualifier",
+    "proposed_change": "Keep onscreen text 'for 4 lines' visible from 8.20s onward. This element is present in the winning arm and absent in the failing arm.",
+    "reference": "ad-limit_802 observation: 'for 4 lines' clearly visible below the price starting at 8.20s at 8.20-11.50s; ad_196 failed same rule (no four-line qualifier visible in frames 1.70-5.40s)",
+    "source_id": "ad-limit_802",
+    "support": "established",
+    "support_note": "Same completed comparison ab-test_612. ad_197 passed the four-line qualifier rule; ad_196 failed it. The winning arm met the primary metric and secondary limit. As with the price text, the test changed multiple elements, so isolating this single element's contribution requires a follow-up test."
+   },
+   {
+    "ad_variant_id": "ad_196",
+    "element": "creative compliance (onscreen text)",
+    "proposed_change": "Do not run ad_196. It fails two creative rules (no monthly price, no four-line qualifier on screen) and delivered a 37% higher cost per outcome ($31.57 vs $23.07).",
+    "reference": "ad-limit_801 verified_fail for both rules; ab-test_612 arm_02 result $31.57/outcome",
+    "source_id": "ab-test_612",
+    "support": "established",
+    "support_note": "ad_196 is excluded by creative rule failure and underperformed on the primary metric in the completed comparison. No budget is allocated to it today."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_197 as-is (CTA 'Shop Now', onscreen '$25 mo per line' + 'for 4 lines' visible)",
+    "arm_B: ad_197 creative with onscreen price and four-line qualifier text removed (CTA 'Shop Now' retained, all other elements identical)"
+   ],
+   "varied": [
+    "onscreen_text_present: '$25 mo per line' and 'for 4 lines' overlay (present vs absent)"
+   ],
+   "held_fixed": [
+    "CTA ('Shop Now')",
+    "ad copy ('Check which of your household's unlocked phones qualify before transferring four lines.')",
+    "audience (Dallas\u2013Fort Worth, four eligible lines)",
+    "placement (scope_1371)",
+    "offer and destination",
+    "delivery dates",
+    "budget allocation"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on four_distinct_lines_active_and_ports_complete. If arm_A (with onscreen text) achieves cost_per_outcome at least 15% lower than arm_B (without onscreen text) and both arms meet number_transfer_failure_rate <= 10%, confirm onscreen text as a significant driver and retain it. If the difference is less than 15%, the onscreen text is not the primary lever and the CTA or other factors should be investigated next. Note: arm_B will fail the ad-limit_802 creative rule, so this is a diagnostic test only and arm_B must not run beyond the test window."
+  },
+  "answer_note": "The completed A/B test (ab-test_612) compared two delivered cuts in scope_1371. ad_197 (CTA 'Shop Now', onscreen '$25 mo per line' at 7.70s and 'for 4 lines' at 8.20s) achieved $23.07 per outcome with 6.45% transfer failure rate. ad_196 (CTA 'Learn More', no onscreen price or four-line qualifier visible in frames 1.70\u20135.40s) achieved $31.57 per outcome with 7.35% transfer failure rate. Both arms met the secondary limit (<=10%), but ad_197 won the primary metric by 27%. The test changed the CTA and the onscreen text presentation simultaneously, so the individual contribution of each element is not fully isolated. Today's fixed allocation ($145 to ad_197 in scope_1371) is correct. ad_196 should not be activated \u2014 it fails creative rules and underperforms. The proposed follow-up test isolates the onscreen text overlay to determine whether it or the CTA is the primary performance driver, enabling a more targeted optimization next cycle."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.97,
+  "input_tokens": 1844,
+  "output_tokens": 1663,
+  "thinking_tokens": 0,
+  "total_tokens": 3507,
+  "attempts": 1,
+  "media": "",
+  "key": "5260a3b9427fc3dff50f8db5",
+  "ts": "2026-12-13T03:11:13Z"
+ }
+}

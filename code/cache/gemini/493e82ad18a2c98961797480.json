@@ -1,0 +1,76 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_165",
+    "element": "opening_line_copy",
+    "proposed_change": "Keep the opening line \"Eligible adults can open the fantasy app to see the Battle Royale format.\" as the lead sentence. This edit, combined with the CTA change, produced a 52% cost-per-outcome reduction ($6.75 \u2192 $3.25) with rejection rate within limit.",
+    "reference": "ab-test_486: ad_165 added opening line vs ad_63 control; cost_per_outcome $3.25 vs $6.75; rejection 4.35% \u2264 5%",
+    "source_id": "ab-test_486",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_486 changed the opening line and CTA simultaneously; ad_165 outperformed ad_63 on cost_per_outcome (primary) and met the \u22645% rejection limit (secondary). However, because two elements changed at once, the isolated effect of the opening line alone is not established\u2014see proposed test."
+   },
+   {
+    "ad_variant_id": "ad_165",
+    "element": "cta_button",
+    "proposed_change": "Keep CTA \"Learn More\" instead of \"Install Now\". The CTA change was part of the winning arm, but its isolated contribution is unconfirmed.",
+    "reference": "ab-test_486: ad_165 CTA \"Learn More\" vs ad_63 CTA \"Install Now\"; cost_per_outcome $3.25 vs $6.75",
+    "source_id": "ab-test_486",
+    "support": "established",
+    "support_note": "Same completed comparison as above. CTA change is bundled with the copy change; isolated effect requires a separate test (see proposed_test)."
+   },
+   {
+    "ad_variant_id": "ad_165",
+    "element": "opening_line_copy",
+    "proposed_change": "Test the opening line in isolation (without the CTA change) on a new placement or audience segment to confirm it independently drives the cost-per-outcome improvement.",
+    "reference": "ab-test_486 changed two elements at once; cannot attribute improvement to opening line alone",
+    "source_id": "ab-test_486",
+    "support": "hypothesis",
+    "support_note": "The completed test bundled two changes. A single-element test is needed to establish whether the opening line alone accounts for the improvement. See proposed_test."
+   },
+   {
+    "ad_variant_id": "ad_165",
+    "element": "cta_button",
+    "proposed_change": "Test \"Learn More\" vs \"Install Now\" in isolation (keeping the new opening line fixed) to confirm the CTA independently drives the improvement.",
+    "reference": "ab-test_486 changed two elements at once; cannot attribute improvement to CTA alone",
+    "source_id": "ab-test_486",
+    "support": "hypothesis",
+    "support_note": "The completed test bundled two changes. A single-element test is needed to establish whether the CTA alone accounts for the improvement. See proposed_test."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_165 copy (with opening line \"Eligible adults can open the fantasy app to see the Battle Royale format.\") + CTA \"Install Now\"",
+    "Arm B: ad_165 copy (with opening line \"Eligible adults can open the fantasy app to see the Battle Royale format.\") + CTA \"Learn More\""
+   ],
+   "varied": [
+    "CTA button text (\"Install Now\" vs \"Learn More\")"
+   ],
+   "held_fixed": [
+    "Opening line copy",
+    "Body copy",
+    "Media image",
+    "Audience eligibility",
+    "Platform and placement",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "If Arm B (\"Learn More\") achieves cost_per_outcome on eligible_attributed_first_app_open at least 15% lower than Arm A (\"Install Now\") AND install_eligibility_rejection_rate \u2264 5% for both arms, adopt \"Learn More\" as the confirmed winner. If Arm A meets or beats Arm B on cost_per_outcome, the CTA change is not the driver and the opening line alone should be credited."
+  },
+  "answer_note": "The account team can claim that the combined edit (adding the opening line \"Eligible adults can open the fantasy app to see the Battle Royale format.\" and changing CTA from \"Install Now\" to \"Learn More\") improved cost_per_outcome from $6.75 to $3.25 (\u221252%) while keeping rejection rate at 4.35% (\u22645% limit met). This is established by ab-test_486. However, because two elements changed simultaneously, the brief cannot isolate which single edit drove the improvement. To repeat the win with confidence, run the proposed single-element test (CTA only, opening line held fixed) to determine whether the CTA or the copy opening line is the primary lever, then replicate the confirmed element on other placements or audiences."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.58,
+  "input_tokens": 1238,
+  "output_tokens": 1223,
+  "thinking_tokens": 0,
+  "total_tokens": 2461,
+  "attempts": 1,
+  "media": "",
+  "key": "493e82ad18a2c98961797480",
+  "ts": "2026-12-13T03:09:25Z"
+ }
+}

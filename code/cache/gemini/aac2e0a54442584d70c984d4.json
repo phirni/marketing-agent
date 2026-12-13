@@ -1,0 +1,77 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_147",
+    "element": "Opening copy line",
+    "proposed_change": "Keep the opening line \"Find a participating Secret Santa poster to start your gift claim.\" as the first line of copy. This is the single edit that drove the improvement.",
+    "reference": "ab-test_41: ad_147 (arm_02) added this opening line vs ad_21 (arm_01) control. Cost per outcome dropped from $8.64 to $3.80 (\u221256%). Rejected-eligible-area-claim rate 6.86% vs 7.27%, both within \u22648%.",
+    "source_id": "ab-test_41",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_41 changed exactly one element (added opening line). Primary metric (cost_per_outcome) improved from $8.64 to $3.80. Secondary limit (rejected_eligible_area_claim_rate \u22648%) met by both arms. Result directly supports keeping this edit."
+   },
+   {
+    "ad_variant_id": "ad_147",
+    "element": "CTA label",
+    "proposed_change": "Keep CTA as \"Learn More\". No evidence in the brief that changing the CTA would help or hurt; the test held it fixed.",
+    "reference": "ab-test_41 held CTA label fixed at \"Learn More\" across both arms.",
+    "source_id": "ab-test_41",
+    "support": "hypothesis",
+    "support_note": "CTA was not varied in the completed test. To establish whether a different CTA (e.g., \"Claim Your Gift\") improves cost_per_outcome, a new two-arm test varying only the CTA label would be needed."
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "element": "Opening copy line",
+    "proposed_change": "Add the opening line \"Find a participating Secret Santa poster to start your gift claim.\" to ad_21's copy to replicate the improvement seen in ad_147.",
+    "reference": "ad_21 is the control without the opening line ($8.64/outcome). ad_147 with the line achieved $3.80/outcome in ab-test_41.",
+    "source_id": "ab-test_41",
+    "support": "established",
+    "support_note": "The completed test directly compared ad_21 (no opening line) vs ad_147 (with opening line) under identical conditions. The edit reduced cost_per_outcome by 56% while keeping rejected_eligible_area_claim_rate within the \u22648% limit."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening copy line \u2014 repeat in other scopes",
+    "proposed_change": "Replicate the opening-line edit (\"Find a participating Secret Santa poster to start your gift claim.\") in any future or existing Cadbury gift-claim ads in other scopes/regions to test generalizability beyond Greater London.",
+    "reference": "ab-test_41 was run only in Greater London (2026-11-23). No evidence yet on whether the edit generalizes to other regions or audiences.",
+    "source_id": "ab-test_41",
+    "support": "hypothesis",
+    "support_note": "The test was geographically limited to Greater London. To establish generalizability, run the same A/B (with vs. without opening line) in at least one additional scope/region. Decision rule: adopt if cost_per_outcome improves and rejected_eligible_area_claim_rate stays \u22648%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_147 copy with opening line \"Find a participating Secret Santa poster to start your gift claim.\" (control \u2014 current winner)",
+    "Arm B: ad_147 copy with opening line replaced by a new action-oriented line, e.g., \"Claim your free gift now \u2014 look for a poster near you.\""
+   ],
+   "varied": [
+    "Opening copy line only"
+   ],
+   "held_fixed": [
+    "Body copy (\"What if you could send a free gift, in secret, to someone special? Look out for a poster near you\u2026\")",
+    "CTA label (\"Learn More\")",
+    "Media asset (video)",
+    "Audience eligibility (Adults near participating Secret Santa posters)",
+    "Platform and placement (Facebook feed)",
+    "Delivery dates",
+    "Total arm spend",
+    "Offer"
+   ],
+   "decision_rule": "Adopt Arm B's opening line only if cost_per_outcome on confirmed_eligible_gift_claim is equal to or lower than Arm A's AND rejected_eligible_area_claim_rate remains \u22648%. Otherwise retain Arm A (current ad_147 copy)."
+  },
+  "answer_note": "The single creative edit credited for the improvement is the addition of the opening line \"Find a participating Secret Santa poster to start your gift claim.\" to the ad copy. Completed test ab-test_41 (Greater London, 2026-11-23) isolated this change: ad_147 with the line achieved $3.80/outcome vs ad_21 without it at $8.64/outcome \u2014 a 56% reduction \u2014 while both arms met the \u22648% rejected-eligible-area-claim limit. This is an established finding. The edit can be repeated in other scopes/regions, but generalizability is currently a hypothesis since the test was limited to Greater London. The proposed test would explore whether an alternative opening line could further improve cost_per_outcome while holding the secondary limit."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.56,
+  "input_tokens": 1294,
+  "output_tokens": 1324,
+  "thinking_tokens": 0,
+  "total_tokens": 2618,
+  "attempts": 1,
+  "media": "",
+  "key": "aac2e0a54442584d70c984d4",
+  "ts": "2026-12-13T03:00:39Z"
+ }
+}

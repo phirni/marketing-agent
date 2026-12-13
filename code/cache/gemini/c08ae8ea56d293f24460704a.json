@@ -1,0 +1,58 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_68",
+    "element": "copy \u2014 weekend retailer availability framing",
+    "proposed_change": "Keep exactly as-is: \"Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.\" This copy satisfies the placement rule and must remain visible.",
+    "reference": "Copy explicitly states 'Picking up drinks for the weekend?' and 'Check whether the featured Red Bull multipack is available from your retailer.' (side-by-side comparison) (frames checked 0.00-6.02s)",
+    "source_id": "ad_68",
+    "support": "established",
+    "support_note": "ad_68 passed theme_match 'weekend retailer availability multipack video' (verified_pass). ad_67 failed the same rule. The completed side-by-side comparison confirms ad_68's copy is the compliant variant. ad_68 also meets the secondary limit at 6.00% cancellation rate (\u22648%)."
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "element": "CTA button",
+    "proposed_change": "Keep 'Learn more' CTA visible. No evidence of a better alternative; no test conducted on CTA wording.",
+    "reference": "CTA 'Learn more' listed in ad_68 spec",
+    "source_id": "ad_68",
+    "support": "hypothesis",
+    "support_note": "No comparison of CTA variants exists in the brief. To establish: A/B test 'Learn more' vs. 'Check availability' on cost_per_outcome while holding cancellation rate \u22648%."
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "element": "video \u2014 retailer availability before festive montage",
+    "proposed_change": "Keep retailer availability messaging (copy and any retailer visuals) in the opening frames (0.00\u20136.02s) before any montage content. The verified_pass observation confirms the current ordering satisfies the placement rule.",
+    "reference": "theme_match pass confirmed at frames 0.00-6.02s with copy referencing weekend and retailer availability",
+    "source_id": "ad_68",
+    "support": "established",
+    "support_note": "The side-by-side comparison at 0.00-6.02s verified that ad_68's current frame order (retailer availability copy first) passes the theme_match rule. ad_67's holiday-themed frames (reindeer, Christmas decorations) failed. The brief establishes that retailer availability content must lead; ad_68 already does this."
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "element": "copy \u2014 holiday framing",
+    "proposed_change": "Do not fund. Copy \"Getting together over the holidays?\" fails the weekend retailer availability multipack video rule. Retire or rework entirely if a holiday variant is ever needed under a different placement rule.",
+    "reference": "theme_match 'weekend retailer availability multipack video' -> fail: Copy references 'holidays' not 'weekend', and frames show holiday-themed reindeer and Christmas decorations.",
+    "source_id": "ad_67",
+    "support": "established",
+    "support_note": "Verified fail in side-by-side comparison (frames 0.00-6.02s). ad_67 cannot be shipped under this placement review regardless of its cost_per_outcome ($4.60) or cancellation rate (5.00%)."
+   }
+  ],
+  "proposed_test": null,
+  "answer_note": "Fund ad_68 in scope_1151 at the fixed $145 allocation. It is the only eligible creative: it passes the weekend retailer availability multipack video rule (verified_pass), delivers $4.60 cost_per_outcome on fulfilled featured multipack orders, and holds stock_related_cancellation_rate at 6.00% (within the 8% limit). Keep visible: (1) the copy \"Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.\", (2) the 'Learn more' CTA, and (3) retailer availability messaging in the opening frames before any montage. Retailer availability must appear before any festive montage \u2014 ad_67's failure demonstrates that holiday-themed visuals (reindeer, Christmas decorations) and 'holidays' copy violate the placement rule. No test proposed: ad_68 is the sole eligible variant and budget is fixed at $145 with $0 unallocated."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.6,
+  "input_tokens": 1132,
+  "output_tokens": 1046,
+  "thinking_tokens": 0,
+  "total_tokens": 2178,
+  "attempts": 1,
+  "media": "",
+  "key": "c08ae8ea56d293f24460704a",
+  "ts": "2026-12-13T03:03:26Z"
+ }
+}

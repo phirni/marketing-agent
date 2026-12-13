@@ -1,0 +1,59 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_173",
+    "element": "caption",
+    "proposed_change": "Keep the added caption \"Check available Air Monarch IV sizes before ordering.\" as the live size message. It produced $5.32/outcome vs $9.83 and a lower return rate (9.17% vs 9.35%), both within limits.",
+    "reference": "ab-test_449 result: arm_02 (ad_173) $5.32/outcome, return rate 9.17%; arm_01 (ad_92) $9.83/outcome, return rate 9.35%",
+    "source_id": "ab-test_449",
+    "support": "hypothesis",
+    "support_note": "The completed comparison ab-test_449 had a dirty assignment (roster reconciliation flagged non-clean assignment), so the result cannot be credited to the caption change. A clean re-test is needed to establish causality."
+   },
+   {
+    "ad_variant_id": "ad_92",
+    "element": "caption",
+    "proposed_change": "Retain ad_92 as control arm in the follow-up test. Its copy (\"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\") serves as the baseline without the size-check prefix.",
+    "reference": "ad_92 copy and ab-test_449 arm_01 baseline",
+    "source_id": "ab-test_449",
+    "support": "hypothesis",
+    "support_note": "No completed clean comparison exists; ad_92 is the control reference until a valid test confirms the caption lift."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_173 copy (\"Check available Air Monarch IV sizes before ordering. A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\")",
+    "arm_B: ad_92 copy (\"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\")"
+   ],
+   "varied": [
+    "caption opening line (presence or absence of \"Check available Air Monarch IV sizes before ordering.\")"
+   ],
+   "held_fixed": [
+    "media image",
+    "CTA (\"Shop Now\")",
+    "offer",
+    "market (California)",
+    "channel",
+    "delivery dates",
+    "spend per arm ($638.85)",
+    "mutually exclusive assignment roster with clean one-assignment-per-subject reconciliation"
+   ],
+   "decision_rule": "Ship ad_173 caption if cost_per_outcome on retained_eligible_air_monarch_iv_order is lower in arm_A than arm_B AND eligible_air_monarch_iv_return_rate <= 10% in arm_A. If return rate exceeds 10% in arm_A, do not ship; instead test a follow-up variant that adds a size-guide link or fit-finder CTA to reduce returns while keeping the caption."
+  },
+  "answer_note": "The completed comparison (ab-test_449) showed ad_173's added caption \"Check available Air Monarch IV sizes before ordering.\" associated with a 46% lower cost per outcome ($5.32 vs $9.83) and a lower return rate (9.17% vs 9.35%), both within the 10% secondary limit. However, the assignment was not clean per the post-flight roster reconciliation, so the result cannot be credited to the caption change. The proposed change (the size-check caption) should go live only after a clean re-test confirms the lift. To reduce return risk in a follow-up, add a size-guide or fit-finder element (e.g., a link to Nike's size chart or a fit-finder CTA) so shoppers self-select correct sizes before purchase, lowering the eligible_air_monarch_iv_return_rate while preserving the caption's conversion lift."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.81,
+  "input_tokens": 1243,
+  "output_tokens": 790,
+  "thinking_tokens": 0,
+  "total_tokens": 2033,
+  "attempts": 1,
+  "media": "",
+  "key": "d01273e332482fb08ed057ab",
+  "ts": "2026-12-13T02:52:20Z"
+ }
+}

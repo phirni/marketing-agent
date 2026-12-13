@@ -1,0 +1,77 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_169",
+    "element": "Opening copy line + CTA",
+    "proposed_change": "Keep as-is. The added opening line \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\" and CTA \"See Details\" drove a 54% cost-per-outcome reduction ($10.20 \u2192 $4.71) with dealer_no_show_rate within limit (17.36% \u2264 18%).",
+    "reference": "ab-test_184: Arm B (ad_169) $4.71/outcome vs Arm A (ad_75) $10.20/outcome; dealer_no_show_rate 17.36% meets \u226418%.",
+    "source_id": "ab-test_184",
+    "support": "established",
+    "support_note": "Completed A/B test changed the opening line and CTA simultaneously; result on primary metric (cost_per_outcome) improved 54% and secondary limit (dealer_no_show_rate \u226418%) was met. However, two elements changed at once, so the individual contribution of each is not isolated."
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "element": "Opening copy line + CTA",
+    "proposed_change": "Retire or update ad_75 copy to match ad_169's opening line and CTA. Current $10.20/outcome is 2.2\u00d7 the cost of ad_169.",
+    "reference": "ab-test_184: ad_75 at $10.20/outcome vs ad_169 at $4.71/outcome.",
+    "source_id": "ab-test_184",
+    "support": "established",
+    "support_note": "Direct comparison in ab-test_184 shows ad_75's copy/CTA combination is significantly more expensive per outcome. No reason to continue running the inferior variant."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening line replication to other regions",
+    "proposed_change": "Replicate ad_169's opening line (\"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\") and \"See Details\" CTA in other eligible regions beyond Greater London.",
+    "reference": "ab-test_184 was run only in Greater London on Instagram feed. No evidence yet for other geographies.",
+    "source_id": "ab-test_184",
+    "support": "hypothesis",
+    "support_note": "Test was limited to Greater London / Instagram feed. A multi-region test would be needed to confirm the copy+CTA edit generalizes. Design a test across at least two additional regions."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "CTA wording (\"See Details\" vs \"Book Now\")",
+    "proposed_change": "Test whether a more action-oriented CTA like \"Book Now\" (inspired by peer ad_77) outperforms \"See Details\" for attended test-drive outcomes.",
+    "reference": "Peer ad_77 (Ford Pro UK) uses \"Book Now\" for a test-drive offer; ad_169 uses \"See Details\". No direct comparison exists.",
+    "source_id": "ad_77",
+    "support": "hypothesis",
+    "support_note": "Peer ad is from a different brand and campaign; no completed comparison in the brief isolates CTA wording. A dedicated CTA test would be needed."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_169 copy with CTA \"See Details\" (current winner)",
+    "Arm B: ad_169 copy with CTA \"Book Now\""
+   ],
+   "varied": [
+    "CTA text only (\"See Details\" vs \"Book Now\")"
+   ],
+   "held_fixed": [
+    "Opening line (\"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\")",
+    "Body copy",
+    "Media asset",
+    "Audience (Small fleet buyers planning a van replacement)",
+    "Platform and placement",
+    "Delivery dates",
+    "Spend per arm",
+    "Regions (expand to at least 2 regions beyond Greater London)"
+   ],
+   "decision_rule": "Primary: adopt \"Book Now\" CTA if cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive is \u226410% higher than \"See Details\" arm (non-inferiority) AND dealer_no_show_rate \u226418%. If \"Book Now\" achieves lower cost_per_outcome with dealer_no_show_rate \u226418%, adopt immediately. If \"See Details\" wins on primary metric, retain it."
+  },
+  "answer_note": "The account team can claim that the creative edit in ab-test_184\u2014adding the opening line \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\" and changing the CTA from \"Learn More\" to \"See Details\"\u2014is associated with a 54% reduction in cost per attended eligible Kangoo E-Tech test drive ($10.20 \u2192 $4.71) in Greater London on Instagram feed, with dealer_no_show_rate within the 18% limit. However, the test changed two elements simultaneously (opening line + CTA), so individual attribution is not established. The result is geographically limited to Greater London. To repeat the win, the copy+CTA combination should be deployed in additional regions, and a follow-up test isolating each element (and testing a stronger CTA like \"Book Now\") would establish which specific edit drives the improvement."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.68,
+  "input_tokens": 1358,
+  "output_tokens": 1323,
+  "thinking_tokens": 0,
+  "total_tokens": 2681,
+  "attempts": 1,
+  "media": "",
+  "key": "9fa893ffbb9ebd8ad54cfe9f",
+  "ts": "2026-12-13T03:03:30Z"
+ }
+}

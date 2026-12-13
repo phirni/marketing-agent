@@ -1,0 +1,66 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_210",
+    "element": "Guide cover edition / destination",
+    "proposed_change": "Keep the 'Platform Engineering for Financial Services' edition cover and its matching destination. This arm delivered 92 outcomes at $6.07 each vs. ad_211's 68 at $8.21, a 26% cost-per-outcome advantage, with failed_guide_delivery_rate 5.88% (within 8% limit).",
+    "reference": "ab-test_579 arm_02: $6.07/outcome, 92 outcomes, 5.88% failure rate; ad-limit_886 confirms edition name visible in delivered artwork.",
+    "source_id": "ab-test_579",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_579 changed the advertised PDF edition and destination. ad_210 won on the primary metric (cost_per_outcome $6.07 vs $8.21) while meeting the secondary limit (5.88% <= 8%). The single varied element (edition/destination) directly supports this recommendation."
+   },
+   {
+    "ad_variant_id": "ad_211",
+    "element": "Guide cover edition / destination",
+    "proposed_change": "Retire or pause. The 'API Platform Engineering' edition cover and destination produced 68 outcomes at $8.21 each \u2014 35% more expensive per outcome than ad_210 \u2014 despite a comparable failure rate (5.56%).",
+    "reference": "ab-test_579 arm_01: $8.21/outcome, 68 outcomes, 5.56% failure rate; ad-limit_885 confirms edition name visible in orange text.",
+    "source_id": "ab-test_579",
+    "support": "established",
+    "support_note": "Same completed comparison. ad_211 lost on the primary metric. Its edition/destination is the inferior treatment; no further spend is warranted on this variant."
+   },
+   {
+    "ad_variant_id": "ad_210",
+    "element": "Ad copy",
+    "proposed_change": "Test a copy variant that names the winning edition ('Platform Engineering for Financial Services') in the ad copy instead of the generic 'assigned Postman guide to managing API sprawl.' Current copy is identical across both arms and may dilute the edition-specific advantage.",
+    "reference": "Both ads share identical copy: 'Download the assigned Postman guide to managing API sprawl.' \u2014 no edition signal in the copy itself.",
+    "source_id": "ad_210",
+    "support": "hypothesis",
+    "support_note": "No completed comparison varied ad copy. To establish: run a two-arm test on ad_210's placement varying only the copy line (generic vs. edition-named), holding cover, destination, CTA, audience, and placement fixed. Primary metric: cost_per_outcome; secondary limit: failed_guide_delivery_rate <= 8%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_210 as-is \u2014 cover 'Platform Engineering for Financial Services', copy 'Download the assigned Postman guide to managing API sprawl.', CTA 'Download', destination matching the Financial Services edition.",
+    "Arm B (treatment): ad_210 with copy changed to 'Download the Postman guide to Platform Engineering for Financial Services.' \u2014 all other elements (cover image, CTA, destination, audience, placement) identical to Arm A."
+   ],
+   "varied": [
+    "Ad copy line (generic 'assigned guide to managing API sprawl' vs. edition-specific 'Platform Engineering for Financial Services')"
+   ],
+   "held_fixed": [
+    "Guide cover image (Platform Engineering for Financial Services edition)",
+    "CTA ('Download')",
+    "Destination URL (Financial Services edition PDF)",
+    "Audience (US engineering, eligible randomized cohort)",
+    "Placement (guide placement, scope_1342)",
+    "Offer (free guide download)"
+   ],
+   "decision_rule": "Run until each arm reaches \u2265 80 qualifying outcomes or 14 calendar days, whichever comes first. If Arm B cost_per_outcome is lower than Arm A and Arm B failed_guide_delivery_rate <= 8%, adopt Arm B copy. If Arm B cost_per_outcome is not lower, retain Arm A copy. If Arm B failed_guide_delivery_rate exceeds 8%, halt and retain Arm A regardless of cost."
+  },
+  "answer_note": "Completed comparison ab-test_579 varied the advertised PDF edition and its destination while holding audience, placement, dates, and cohort fixed. ad_210 ('Platform Engineering for Financial Services' edition, confirmed visible per ad-limit_886) won decisively on cost_per_outcome ($6.07 vs. $8.21, a 26% improvement) with both arms meeting the 8% failure-rate limit. Today's $140 allocation to ad_210 in scope_1342 is correct and should continue. ad_211 ('API Platform Engineering' edition, ad-limit_885) should be retired. The proposed follow-up test isolates whether naming the edition in the ad copy \u2014 currently generic and identical across both arms \u2014 can further reduce cost_per_outcome on the winning creative."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.43,
+  "input_tokens": 1364,
+  "output_tokens": 1240,
+  "thinking_tokens": 0,
+  "total_tokens": 2604,
+  "attempts": 1,
+  "media": "",
+  "key": "c40bfd923ed72decff390b15",
+  "ts": "2026-12-13T03:10:41Z"
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_38",
+    "element": "copy",
+    "proposed_change": "Keep as-is for California (scope_118). Copy 'Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.' achieves $3.28/outcome at 5.26% disqualification \u2014 best eligible cost in scope_118.",
+    "reference": "ad_38 in scope_118: 18 outcomes on $59 ($3.28 each); disqualification 5.26%",
+    "source_id": "ad_38_scope_118",
+    "support": "established",
+    "support_note": "Completed comparison across all eligible variants in scope_118 shows ad_38 has the lowest cost_per_outcome ($3.28) while meeting the \u226412% disqualification limit."
+   },
+   {
+    "ad_variant_id": "ad_40",
+    "element": "copy",
+    "proposed_change": "Keep as-is for New York (scope_90). Copy 'Save on a new iPhone 18 Pro by trading in your current iPhone.' achieves $4.29/outcome at 5.56% disqualification \u2014 best eligible cost in scope_90.",
+    "reference": "ad_40 in scope_90: 17 outcomes on $73 ($4.29 each); disqualification 5.56%",
+    "source_id": "ad_40_scope_90",
+    "support": "established",
+    "support_note": "Completed comparison across all eligible variants in scope_90 shows ad_40 has the lowest cost_per_outcome ($4.29) while meeting the \u226412% disqualification limit."
+   },
+   {
+    "ad_variant_id": "ad_37",
+    "element": "copy",
+    "proposed_change": "Retire. Copy 'Save on a new iPhone 18 Pro by trading in your Android phone.' drives 20% disqualification in both scopes, far exceeding the 12% limit.",
+    "reference": "ad_37 in scope_90 and scope_118: disqualification 20.00% in both",
+    "source_id": "ad_37_scope_90",
+    "support": "established",
+    "support_note": "Completed data in both scopes confirms the secondary metric (20.00%) exceeds the 12% limit; no eligible-market scenario supports reuse."
+   },
+   {
+    "ad_variant_id": "ad_39",
+    "element": "copy",
+    "proposed_change": "Hold pending data. Copy 'Save on a new iPhone 18 Pro by trading in your Android phone.' with CTA 'Shop Now' has pending disqualification data at cutoff; cannot be recommended until resolved.",
+    "reference": "ad_39 in scope_90 and scope_118: disqualification pending at cutoff",
+    "source_id": "ad_39_scope_90",
+    "support": "hypothesis",
+    "support_note": "Disqualification rate is pending; a completed measurement is needed before any recommendation. If it mirrors ad_37's 20% rate (same Android-trade-in copy), it will likely fail the limit."
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "element": "CTA",
+    "proposed_change": "Test changing CTA from 'Shop Now' to 'Check trade-in value' to align CTA with the estimate-focused copy and reduce disqualification.",
+    "reference": "ad_38 copy emphasizes checking estimate; CTA 'Shop Now' may attract users not ready for a trade-in estimate",
+    "source_id": "ad_38_scope_118",
+    "support": "hypothesis",
+    "support_note": "No completed test varies CTA alone. A/B test needed: ad_38 copy with 'Check trade-in value' CTA vs. current 'Shop Now' CTA, measuring cost_per_outcome with \u226412% disqualification."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_38 copy ('Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.') + CTA 'Shop Now' (control)",
+    "ad_38 copy + CTA 'Check trade-in value' (treatment)"
+   ],
+   "varied": [
+    "CTA text"
+   ],
+   "held_fixed": [
+    "ad copy",
+    "media image",
+    "scope_118 targeting",
+    "daily budget $98"
+   ],
+   "decision_rule": "Run until each arm reaches \u226530 impressions. Select the arm with lower cost_per_outcome on first_completed_eligible_trade_in_estimate, provided its trade_in_estimate_disqualification_rate \u2264 12%. If both pass, pick the lower cost. If neither passes, retire the variant."
+  },
+  "answer_note": "Market selections: California (scope_118) \u2192 ad_38 at $3.28/outcome, 5.26% disqualification; New York (scope_90) \u2192 ad_40 at $4.29/outcome, 5.56% disqualification. The two selected messages emphasize different angles: ad_38 (CA) emphasizes a personalized, condition-based estimate check ('Check the trade-in estimate for your current iPhone based on its model and condition'), framing the action as informational and low-commitment. ad_40 (NY) emphasizes a direct savings proposition tied to a specific product ('Save on a new iPhone 18 Pro by trading in your current iPhone'), framing the trade-in as a deal. The Android-specific copy (ad_37/ad_39) fails the disqualification limit in both markets and should not be reused. The single-message reuse goal is not achievable with one variant performing best in both scopes; ad_38 is second-best in NY ($4.46 vs $4.29) and ad_40 is second-best in CA ($3.85 vs $3.28), so if forced to one message, ad_38 has the smaller cross-market cost penalty."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.55,
+  "input_tokens": 1215,
+  "output_tokens": 1442,
+  "thinking_tokens": 0,
+  "total_tokens": 2657,
+  "attempts": 1,
+  "media": "",
+  "key": "0a0b492ff7ead59077cc46e7",
+  "ts": "2026-12-13T03:12:21Z"
+ }
+}

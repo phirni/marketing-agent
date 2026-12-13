@@ -1,0 +1,64 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_09",
+    "element": "media_image",
+    "proposed_change": "Keep visible: Apple Watch Series 12 close-up with heart rate display. This is the only creative that passes the placement approval rule ('Apple Watch close-up creative').",
+    "reference": "case_132: theme_match 'Apple Watch close-up creative' -> pass: Image shows a close-up of an Apple Watch Series 12 with heart rate display",
+    "source_id": "ad_09 in scope_1127 [verified_pass]",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_09 passes the creative rule while ad_11 fails. ad_09 is the only eligible candidate."
+   },
+   {
+    "ad_variant_id": "ad_09",
+    "element": "copy_headline",
+    "proposed_change": "Keep visible: 'Apple Watch Series 12.' as the lead headline. Do NOT lead with holiday pickup availability\u2014no evidence in the brief supports that change, and the current copy already aligns with the approved Apple Watch close-up creative.",
+    "reference": "ad_09 copy: 'Apple Watch Series 12. Buy now & save 5% with Target Circle Card.'",
+    "source_id": "ad_09",
+    "support": "hypothesis",
+    "support_note": "No test in the brief compared holiday-pickup-availability-led copy vs. product-led copy. To establish this, run a two-arm test (see proposed_test)."
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "element": "media_image",
+    "proposed_change": "Do not fund. Creative shows AirPods Max 2 headphones, not an Apple Watch. Fails placement approval rule.",
+    "reference": "case_132: theme_match 'Apple Watch close-up creative' -> fail: Image shows AirPods Max 2 headphones, not an Apple Watch",
+    "source_id": "ad_11 in scope_1127 [verified_fail]",
+    "support": "established",
+    "support_note": "Verified fail on creative rule. Despite identical cost-per-outcome ($4.65) and lower late_gift_fulfillment_rate (2.94%), ad_11 is excluded by placement approval."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_09 as-is \u2014 headline 'Apple Watch Series 12.' with Apple Watch close-up image",
+    "Arm B (variant): ad_09 with headline changed to lead with holiday pickup availability, e.g., 'Holiday pickup available. Apple Watch Series 12. Buy now & save 5% with Target Circle Card.' \u2014 same Apple Watch close-up image"
+   ],
+   "varied": [
+    "copy_headline (product-led vs. holiday-pickup-availability-led)"
+   ],
+   "held_fixed": [
+    "media_image (Apple Watch Series 12 close-up with heart rate display)",
+    "CTA ('Shop Now')",
+    "Target Circle Card offer and restrictions language",
+    "placement (scope_1127)"
+   ],
+   "decision_rule": "Primary metric: max_confirmed_outcomes on net_fulfilled_featured_apple_unit. Arm B must produce equal or greater confirmed outcomes than Arm A at equal or lower cost-per-outcome. Secondary limit: late_gift_fulfillment_rate must remain <= 6% in both arms. If Arm B does not beat Arm A on the primary metric while holding the secondary limit, keep Arm A copy unchanged."
+  },
+  "answer_note": "Only ad_09 can be funded under the placement review\u2014it is the sole creative that passes the 'Apple Watch close-up creative' rule (verified_pass). The Apple Watch Series 12 close-up image with heart rate display must remain visible. ad_11 is excluded despite strong performance metrics because its image shows AirPods Max 2, not an Apple Watch. Regarding holiday pickup availability as the lead: no completed comparison in the brief tested this change, so the recommendation is to keep the current product-led headline ('Apple Watch Series 12.') and run the proposed two-arm test before making any copy change. Net fulfilled featured Apple units: the brief does not provide unit-level fulfillment data to compute a final count; the 170 outcomes for ad_09 are the available proxy, with canceled/returned units not separately itemized in the brief."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.51,
+  "input_tokens": 1090,
+  "output_tokens": 1022,
+  "thinking_tokens": 0,
+  "total_tokens": 2112,
+  "attempts": 1,
+  "media": "",
+  "key": "cec46c3040cdb00b73896585",
+  "ts": "2026-12-13T02:47:49Z"
+ }
+}

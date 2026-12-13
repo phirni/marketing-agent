@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_209",
+    "element": "creative_video",
+    "proposed_change": "Keep ad_209 as the sole creative for the next placement. It is the only eligible variant (verified_pass on ad-limit_874) and is already receiving the full $160 allocation.",
+    "reference": "ad_209 passed both creative rules: 'Salted Caramel Creme' legible 0.00-1.25s; flavor labels clearly legible throughout 0.00-3.10s. Cost per outcome $10.55; substitution rate 7.41% (within 10% limit).",
+    "source_id": "ab-test_397",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_397 compared ad_208 vs ad_209 on cost_per_outcome. ad_209 is the only variant that passes creative compliance (ad-limit_874 verified_pass). It is the sole rollout-ready creative."
+   },
+   {
+    "ad_variant_id": "ad_208",
+    "element": "creative_video",
+    "proposed_change": "Retire ad_208. Do not use for any future placement.",
+    "reference": "ad_208 failed ad-limit_873 on two rules: (1) 'Salted Caramel Creme' flavor text not legible on wrapper (frames 0.00-1.00s); (2) lifestyle shot at 0.00-0.25s shows illegible flavor label due to motion blur and angle. Despite lower cost_per_outcome ($7.84), the creative is non-compliant.",
+    "source_id": "ab-test_397",
+    "support": "established",
+    "support_note": "Creative rule verification (ad-limit_873) returned verified_fail on both onscreen_text_present and visual_absent checks. Non-compliant creatives cannot go live regardless of performance metrics."
+   },
+   {
+    "ad_variant_id": "ad_209",
+    "element": "video_segment_613 (1.00-2.22s)",
+    "proposed_change": "Test a tighter mid-video edit to reduce play drop-off. Segment 613 loses 2,667 plays (12,391\u21929,724, ~21.5% drop) yet generates the highest CTA clicks (102). Investigate whether a shorter or re-edited 1.00-2.22s segment can retain more viewers while preserving click intent.",
+    "reference": "video-segment_613 1.00-2.22s: plays 12391\u21929724, CTA clicks 102. Compare to segment 612 (0.00-1.00s): plays 15685\u219212391, CTA clicks 61.",
+    "source_id": "ab-test_397",
+    "support": "hypothesis",
+    "support_note": "No completed comparison varied the mid-video edit. The 21.5% drop-off in segment 613 is the largest single-segment loss. A test would need two arms: current edit vs. a tightened 1.00-2.22s segment, holding all else fixed, measuring cost_per_outcome with substitution rate \u226410%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_209_current (control: existing creative as delivered)",
+    "ad_209_tight_mid (treatment: re-edit video-segment_613 1.00-2.22s to reduce drop-off while retaining the same flavor-label visibility and CTA)"
+   ],
+   "varied": [
+    "video-segment_613 edit length/pacing (1.00-2.22s)"
+   ],
+   "held_fixed": [
+    "copy: 'Check which featured HERSHEY'S Creme Bars are available at a participating retailer.'",
+    "CTA: 'Shop Now'",
+    "audience: same eligible randomized cohort",
+    "placement: scope_1277",
+    "offer and destination",
+    "creative compliance: legible 'Salted Caramel Creme' flavor label throughout (ad-limit_874)",
+    "delivery dates and qualifying cohort"
+   ],
+   "decision_rule": "Select the arm with lower cost_per_outcome on retained_order_with_featured_creme_bar, provided featured_bar_substitution_rate \u2264 10%. If the difference is not statistically significant at p < 0.05, retain the current creative (ad_209_current) to avoid unnecessary production cost."
+  },
+  "answer_note": "COMPLETED ARMS: ab-test_397 compared two creative treatments delivered via delivery_2232 (ad_208) and delivery_2233 (ad_209) to the same eligible randomized audience, placement, offer, destination, and CTA. The single changed element was the creative presentation (video treatment). RESULT: ad_208 achieved $7.84/outcome (101 outcomes, $791.44 spend) but FAILED creative compliance\u2014'Salted Caramel Creme' flavor text was not legible on the wrapper (0.00-1.00s) and the lifestyle shot at 0.00-0.25s showed an illegible label due to motion blur. ad_209 achieved $10.55/outcome (75 outcomes, $791.44 spend) and PASSED all creative rules\u2014flavor labels clearly legible throughout 0.00-3.10s. Both arms met the substitution-rate limit (6.52% and 7.41%, both \u226410%). ROLLOUT DECISION: ad_209 is the only compliant creative and goes live today at the fixed $160 allocation in scope_1277. ad_208 is retired despite its lower cost_per_outcome because it cannot pass creative compliance. The 34.8% cost-per-outcome advantage of ad_208 is not actionable. NEXT TEST: The mid-video segment (613, 1.00-2.22s) in ad_209 shows the steepest play drop-off (21.5%) yet the highest CTA clicks (102), suggesting the content resonates but the pacing may cause abandonment. A two-arm test on a tightened mid-video edit is proposed to reduce drop-off while preserving the compliant flavor-label visibility and click-driving content."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.16,
+  "input_tokens": 1946,
+  "output_tokens": 1547,
+  "thinking_tokens": 0,
+  "total_tokens": 3493,
+  "attempts": 1,
+  "media": "",
+  "key": "65c3fdab68d741e9fdacf436",
+  "ts": "2026-12-13T02:51:38Z"
+ }
+}

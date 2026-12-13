@@ -1,0 +1,73 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_72",
+    "element": "copy \u2014 city name placement",
+    "proposed_change": "Keep 'Parbhani' as the first geographic token in the copy. Current copy 'Near a participating Amul parlour in Parbhani?' already leads with the correct city; do not move it after a generic phrase.",
+    "reference": "ad_72 copy: 'Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.'",
+    "source_id": "ad_72",
+    "support": "hypothesis",
+    "support_note": "No completed comparison in the brief varied city-name position within a passing ad. To establish: run a two-arm test (city-first vs. city-mid) on ad_72 copy and measure invalid_campaign_code_rate."
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "element": "image \u2014 storefront text overlay",
+    "proposed_change": "Keep the image text 'AMUL PARLOUR NOW OPEN AT ... PARBHANI, MAHARASHTRA' visible and legible in the creative. This is the verified storefront creative element that satisfies the placement approval rule.",
+    "reference": "Creative observation: 'the image text explicitly states AMUL PARLOUR NOW OPEN AT ... PARBHANI, MAHARASHTRA'",
+    "source_id": "ad_72",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed this element as the differentiator between pass (ad_72) and fail (ad_71) on theme_match. ad_72 passed; ad_71 failed on the same rule."
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "element": "copy \u2014 city / region reference",
+    "proposed_change": "Retire ad_71. Its copy references 'Panchvati, Nashik' and image address 'WALUJ MAHANAGAR, MAHARASHTRA-431136' \u2014 both wrong geography. No edit can rescue it under the Parbhani-only placement rule.",
+    "reference": "Creative observation: 'The copy and the address on the image (WALUJ MAHANAGAR, MAHARASHTRA-431136) refer to Nashik, not Parbhani.'",
+    "source_id": "ad_71",
+    "support": "established",
+    "support_note": "Verified fail on theme_match rule. ad_71 is ineligible for this placement regardless of performance metrics."
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "element": "CTA",
+    "proposed_change": "Keep CTA 'Learn more' unchanged. No evidence in the brief that CTA wording impacted cost_per_outcome or invalid_campaign_code_rate.",
+    "reference": "ad_72 CTA: 'Learn more'",
+    "source_id": "ad_72",
+    "support": "hypothesis",
+    "support_note": "No test varied CTA in the brief. If cost_per_outcome needs further optimisation, a CTA test could be designed, but current data does not flag it."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_72 copy as-is \u2014 'Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.'",
+    "Arm B: ad_72 copy with city name moved to opening position \u2014 'Parbhani? A participating Amul parlour is near you. Drop in to see the scoops and treats available in store.'"
+   ],
+   "varied": [
+    "copy \u2014 position of 'Parbhani' within the sentence (first token vs. mid-sentence)"
+   ],
+   "held_fixed": [
+    "image (storefront creative with 'AMUL PARLOUR NOW OPEN AT ... PARBHANI, MAHARASHTRA' overlay)",
+    "CTA ('Learn more')",
+    "placement / scope",
+    "budget allocation"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on verified_eligible_in_store_purchase. Arm B must not increase cost_per_outcome by more than 5% vs. Arm A. Secondary limit: invalid_campaign_code_rate must remain \u2264 10% in both arms. If Arm B meets both, adopt the city-first copy; otherwise retain Arm A."
+  },
+  "answer_note": "Fund ad_72 in scope_1297 ($150, fixed). It is the only eligible candidate: verified_pass on theme_match, $5.09 cost_per_outcome, and 8.00% invalid_campaign_code_rate (within the 10% limit). Keep visible: (1) the copy's reference to 'Parbhani' and 'participating Amul parlour', and (2) the image text 'AMUL PARLOUR NOW OPEN AT ... PARBHANI, MAHARASHTRA'. ad_71 is ineligible \u2014 its Nashik references fail the Parbhani placement rule. Regarding whether showing the correct parlour name first reduces location errors: the brief contains no completed test that varied city-name position within a passing ad, so this remains a hypothesis. The proposed two-arm test above would establish it."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.2,
+  "input_tokens": 1132,
+  "output_tokens": 1224,
+  "thinking_tokens": 0,
+  "total_tokens": 2356,
+  "attempts": 1,
+  "media": "",
+  "key": "fc5953f4c4000450035f5b2f",
+  "ts": "2026-12-13T02:52:32Z"
+ }
+}

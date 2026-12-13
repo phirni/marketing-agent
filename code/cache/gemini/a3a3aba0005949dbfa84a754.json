@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_61",
+    "element": "copy_line_2_scheduled_post_preview",
+    "proposed_change": "Keep visible: 'Open on the scheduled post preview' \u2014 this line satisfies the theme_match rule for scheduled-post preview wording and is the only copy line that does so.",
+    "reference": "ad_61 copy: 'Schedule a test post / Open on the scheduled post preview / Scheduling checklist'; verified_pass on theme_match 'scheduled-post preview wording'",
+    "source_id": "case_326",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_61 passes theme_match while ad_58 fails the same rule. ad_61's two_channel_publication_failure_rate (8.20%) is within the 12% secondary limit."
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "element": "copy_line_3_scheduling_checklist",
+    "proposed_change": "Keep visible: 'Scheduling checklist' \u2014 this line satisfies the visual_present 'checklist' rule via text content.",
+    "reference": "ad_61 copy: 'Scheduling checklist'; verified_pass on visual_present 'checklist'",
+    "source_id": "case_326",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_61 passes visual_present 'checklist' while ad_58 fails (text only, no checklist). Both creative rules are satisfied by ad_61's current copy."
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "element": "copy_line_1_cta",
+    "proposed_change": "Keep visible: 'Schedule a test post' as the CTA and opening line \u2014 shared with ad_58, no evidence it hurts performance.",
+    "reference": "ad_61 CTA 'Schedule a test post'; identical CTA in ad_58 which also achieved 45 outcomes",
+    "source_id": "case_326",
+    "support": "hypothesis",
+    "support_note": "No test varied the CTA line independently. A test removing or rewording the CTA would establish whether it contributes to outcomes."
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "element": "copy_line_2_calendar_wording",
+    "proposed_change": "Do not fund ad_58. If revisiting, replace 'Open on the calendar' with 'Open on the scheduled post preview' to pass theme_match.",
+    "reference": "ad_58 verified_fail: Copy says 'Open on the calendar' with no mention of a scheduled-post preview",
+    "source_id": "case_326",
+    "support": "established",
+    "support_note": "Side-by-side comparison directly showed ad_58 fails the scheduled-post preview wording rule. Replacing the line would need a new test to confirm it passes and maintains cost_per_outcome."
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "element": "media_checklist_visual",
+    "proposed_change": "Do not fund ad_58. If revisiting, add a checklist visual element to satisfy visual_present 'checklist'.",
+    "reference": "ad_58 verified_fail: Media type is text only; no checklist visual is present",
+    "source_id": "case_326",
+    "support": "established",
+    "support_note": "Side-by-side comparison directly showed ad_58 fails the checklist visual rule. Adding a visual would need a new test to confirm it passes and maintains cost_per_outcome."
+   }
+  ],
+  "proposed_test": null,
+  "answer_note": "Fund ad_61 under the placement review. It is the only eligible candidate: it passes both creative rules (scheduled-post preview wording and checklist) and its two_channel_publication_failure_rate of 8.20% is well within the 12% secondary limit. Keep all three copy lines visible: 'Schedule a test post', 'Open on the scheduled post preview', and 'Scheduling checklist'. The instruction should point to the preview and both publishing statuses because the workspace counts once its first announcement is confirmed live on both assigned channels \u2014 ad_61's lower failure rate (8.20% vs 9.68%) gives it a better chance of achieving confirmed two-channel cross-post outcomes. ad_58 is excluded on two creative-rule failures and should not be funded. No test is needed because ad_61 is the sole eligible creative and today's allocation ($135 to ad_61) is fixed."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.42,
+  "input_tokens": 1117,
+  "output_tokens": 1067,
+  "thinking_tokens": 0,
+  "total_tokens": 2184,
+  "attempts": 1,
+  "media": "",
+  "key": "a3a3aba0005949dbfa84a754",
+  "ts": "2026-12-13T02:50:54Z"
+ }
+}

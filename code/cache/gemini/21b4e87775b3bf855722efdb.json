@@ -1,0 +1,94 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_167",
+    "element": "opening_line",
+    "proposed_change": "Remove the added opening line 'Visit the Panchvati parlour in Nashik for this campaign.' and revert to ad_71's single-line copy until a clean test is run.",
+    "reference": "ab-test_52 result shows arm_02 at $4.35/outcome vs arm_01 at $7.34/outcome, but assignment is not clean (refill delivery under treatment label, no cross-list receipt sign-off), so the improvement cannot be credited to the opening line.",
+    "source_id": "ab-test_52",
+    "support": "hypothesis",
+    "support_note": "The comparison failed assignment audit: arm_02 received a refill delivery (delivery_622+623) while arm_01 had only delivery_621, and no cross-list receipt or shopper key was signed off. A clean A/B with balanced delivery windows and reconciled receipt keys is needed to establish whether the opening line drives the cost difference."
+   },
+   {
+    "ad_variant_id": "ad_167",
+    "element": "store_address_in_image",
+    "proposed_change": "Replace the Sambhajinagar address ('PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA-431136') with the correct Nashik/Panchvati storefront address.",
+    "reference": "Creative observation ad-limit_704 visual_absent 'a store address other than the Nashik address' -> fail",
+    "source_id": "ad_167",
+    "support": "established",
+    "support_note": "The observation directly confirms the image displays a Sambhajinagar address instead of the Nashik address, violating the creative rule. This is a factual mismatch, not a performance hypothesis."
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "element": "store_address_in_image",
+    "proposed_change": "Replace the Sambhajinagar address with the correct Nashik/Panchvati storefront address.",
+    "reference": "Creative observation ad-limit_703 visual_absent 'a store address other than the Nashik address' -> fail",
+    "source_id": "ad_71",
+    "support": "established",
+    "support_note": "Same address mismatch as ad_167. The image shows a Sambhajinagar address, not the Nashik address required by the creative rule."
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "element": "cta",
+    "proposed_change": "Change CTA from 'Learn more' to the supplied CTA text as required by the creative rule.",
+    "reference": "Creative observation ad-limit_703 cta_equals 'supplied CTA unchanged' -> fail: served CTA is 'Learn more'",
+    "source_id": "ad_71",
+    "support": "established",
+    "support_note": "The creative rule requires the supplied CTA unchanged; the served CTA 'Learn more' does not match. This is a compliance fix, not a performance hypothesis."
+   },
+   {
+    "ad_variant_id": "ad_167",
+    "element": "cta",
+    "proposed_change": "Change CTA from 'Learn more' to the supplied CTA text as required by the creative rule.",
+    "reference": "Creative observation ad-limit_704 cta_equals 'supplied CTA unchanged' -> fail: served CTA is 'Learn more'",
+    "source_id": "ad_167",
+    "support": "established",
+    "support_note": "Same CTA compliance failure as ad_71. The served CTA does not match the supplied CTA."
+   },
+   {
+    "ad_variant_id": "ad_167",
+    "element": "caption_text",
+    "proposed_change": "If funding ad_167, ensure the supplied Nashik caption 'Visit the Panchvati parlour in Nashik for this campaign. In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' is displayed verbatim in the ad copy or on the image.",
+    "reference": "Creative observation ad-limit_704 text_anywhere 'supplied Nashik caption unchanged' -> fail",
+    "source_id": "ad_167",
+    "support": "established",
+    "support_note": "The observation confirms the supplied caption text was not found in the ad copy or image, violating the creative rule. Must be displayed exactly if this variant is funded."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_71 copy (single line 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.') with corrected Nashik address in image and supplied CTA",
+    "arm_B: ad_167 copy (added opening line 'Visit the Panchvati parlour in Nashik for this campaign.' before the original sentence) with corrected Nashik address in image and supplied CTA"
+   ],
+   "varied": [
+    "ad copy opening line (present vs absent)"
+   ],
+   "held_fixed": [
+    "storefront image (corrected Nashik address)",
+    "CTA (supplied CTA unchanged)",
+    "offer",
+    "market (Nashik/Panchvati)",
+    "channel",
+    "delivery dates (same window, balanced split)",
+    "campaign code batch (single reconciled list with cross-list receipt key signed off)"
+   ],
+   "decision_rule": "Primary: cost_per_outcome on verified_eligible_in_store_purchase. Fund the arm with lower cost_per_outcome provided its invalid_campaign_code_rate <= 10%. If difference is not statistically significant at p<0.05, default to the lower-cost arm only if it also meets the secondary limit; otherwise hold unallocated."
+  },
+  "answer_note": "The Nashik receipt pilot (ab-test_52) cannot be credited to the new opening line because the assignment audit failed: arm_02 received a refill delivery (delivery_622+623) under the treatment label while arm_01 had only delivery_621, and no cross-list receipt or shopper key was signed off. The apparent $4.35 vs $7.34 cost-per-outcome gap is confounded by unequal delivery windows. Both ads also fail multiple creative rules: wrong store address (Sambhajinagar instead of Nashik), wrong CTA ('Learn more' instead of supplied CTA), and ad_167 additionally fails the caption-text rule. The storefront artwork clearance for the next booking requires: (1) the correct Nashik/Panchvati address displayed in the image, (2) the supplied CTA unchanged, and (3) if either supplied caption is funded, it must appear verbatim \u2014 ad_71's caption 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' or ad_167's full two-line caption. A clean two-arm test with balanced delivery, corrected artwork, and reconciled receipt keys is needed before any budget is committed."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.16,
+  "input_tokens": 1981,
+  "output_tokens": 1529,
+  "thinking_tokens": 0,
+  "total_tokens": 3510,
+  "attempts": 1,
+  "media": "",
+  "key": "21b4e87775b3bf855722efdb",
+  "ts": "2026-12-13T02:45:33Z"
+ }
+}

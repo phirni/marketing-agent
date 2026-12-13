@@ -1,0 +1,77 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_174",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Keep the added opening line 'Check the PUMA app for products you can order during the drop.' as the lead sentence, followed by the original body copy. This is the winning variant.",
+    "reference": "ad_174 copy: \"Check the PUMA app for products you can order during the drop. Looking for early-access drops? Check what's available in the PUMA app before placing your first order.\"",
+    "source_id": "ab-test_528",
+    "support": "established",
+    "support_note": "ab-test_528 compared ad_174 (Arm B, added opening line) vs ad_97 (Arm A, control). ad_174 achieved $3.31/outcome vs $5.80/outcome (43% lower cost_per_outcome) with seven_day_uninstall_rate 8.85% <= 10%. Both arms shared equal spend ($486.92), audience, platform, placement, dates, media asset, offer, body copy, and CTA. The only varied element was the added opening line, and the result on the primary metric supports the edit while the secondary limit is met."
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Add the opening line 'Check the PUMA app for products you can order during the drop.' before the existing copy to match ad_174's winning structure.",
+    "reference": "ad_97 copy: \"Looking for early-access drops? Check what's available in the PUMA app before placing your first order.\"",
+    "source_id": "ab-test_528",
+    "support": "established",
+    "support_note": "Same completed comparison ab-test_528. ad_97 as control yielded $5.80/outcome; adding the opening line (ad_174) reduced cost_per_outcome to $3.31 with uninstall rate 8.85% <= 10%. The edit is established as superior on the primary metric."
+   },
+   {
+    "ad_variant_id": "ad_174",
+    "element": "CTA label",
+    "proposed_change": "No change recommended. CTA 'Install Now' was held fixed across both arms and the winning arm still performed best; no evidence to alter it.",
+    "reference": "Both arms used CTA 'Install Now'",
+    "source_id": "ab-test_528",
+    "support": "hypothesis",
+    "support_note": "CTA was not varied in the completed test. A future test varying CTA (e.g., 'Shop the Drop' vs 'Install Now') would be needed to establish whether CTA wording impacts cost_per_outcome."
+   },
+   {
+    "ad_variant_id": "ad_174",
+    "element": "Media image",
+    "proposed_change": "No change recommended. Media asset was held fixed and the winning arm performed best; no evidence to alter it.",
+    "reference": "Both arms shared the same media asset",
+    "source_id": "ab-test_528",
+    "support": "hypothesis",
+    "support_note": "Media was not varied in the completed test. A future test swapping the media image would be needed to establish whether a different visual improves cost_per_outcome."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_174 copy with opening line 'Check the PUMA app for products you can order during the drop.' + CTA 'Install Now' + current media image",
+    "Arm B: ad_174 copy with opening line 'Check the PUMA app for products you can order during the drop.' + CTA 'Shop the Drop' + current media image"
+   ],
+   "varied": [
+    "CTA label ('Install Now' vs 'Shop the Drop')"
+   ],
+   "held_fixed": [
+    "Audience eligibility (Mobile shoppers checking early access in the PUMA app)",
+    "Platform and placement (Instagram feed)",
+    "Geo (Colorado)",
+    "Delivery dates",
+    "Media asset",
+    "Offer",
+    "Ad copy body",
+    "Total arm spend"
+   ],
+   "decision_rule": "Select the arm with lower cost_per_outcome on fulfilled_first_app_order_from_new_install, provided its seven_day_uninstall_rate remains <= 10%. If both arms meet the uninstall limit, adopt the arm with the lower cost_per_outcome. If neither meets the uninstall limit, retain the current control (Arm A) and investigate further."
+  },
+  "answer_note": "Yes, the team can apply the proposed creative edit in Colorado before the next flight. The completed A/B test (ab-test_528) established that adding the opening line 'Check the PUMA app for products you can order during the drop.' to the ad copy (ad_174) reduced cost_per_outcome from $5.80 to $3.31 (a 43% improvement) while keeping seven_day_uninstall_rate at 8.85%, well within the 10% secondary limit. The edit is supported by a completed comparison that varied exactly one element (the added opening line) with all other factors held fixed. Today's allocation ($130 to ad_174 in scope_211) already reflects the winning creative. The proposed test would explore CTA optimization as a next step."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 7.92,
+  "input_tokens": 1222,
+  "output_tokens": 1284,
+  "thinking_tokens": 0,
+  "total_tokens": 2506,
+  "attempts": 1,
+  "media": "",
+  "key": "df254f084653e9ca85e01d9b",
+  "ts": "2026-12-13T02:53:54Z"
+ }
+}

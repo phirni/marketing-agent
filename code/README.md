@@ -108,7 +108,18 @@ model request (tokens, latency).
    the test, its terms are extracted (model) and Python computes the cost of both arms plus fees, the
    budget left after rollout, sample feasibility, and the result date against any requested date. Proposed
    tests never change today's allocation.
-7. **Output** (`agent/compose.py`): allocations, unallocated budget, decision metrics for every eligible pair
+7. **Creative answers** (`agent/creative_answers.py`). When a request genuinely asks about the creative
+   (what to keep, an edit to apply, a brief, a cue, a peer idea) or for a test, and the deterministic steps
+   produced nothing, Qwen writes recommendations from a case brief that holds only cutoff-visible evidence:
+   the fixed plan and metrics, ad copy/CTA, peer ads of the campaign, saved creative observations with
+   timestamps, video segment engagement, and completed comparisons with both arms and their assignment
+   method. Python validates every answer: ad ids belong to the case, source ids exist, quoted text and
+   timestamps match the evidence, and a recommendation may be labelled **established** only when a clean
+   (randomized, uncontaminated) completed comparison changed that element and met the secondary limit;
+   otherwise it is a **hypothesis**. Completed comparisons with contaminated assignment are reported as
+   not creditable. Which requests need these fields is decided by `evaluation/requirements_audit.py`
+   (audit in `evaluation/omissions_audit.md`; examples in `evaluation/creative_answers_review.md`).
+8. **Output** (`agent/compose.py`): allocations, unallocated budget, decision metrics for every eligible pair
    (with creative check evidence), creative keep/avoid notes from verified checks, comparisons, evidence
    references and a templated rationale.
 
@@ -123,6 +134,8 @@ model request (tokens, latency).
   one block, and **every funded pair under a creative rule has a verified pass** (unverified or failed →
   FAIL). It independently re-checks slot length, caption-only placements, CTA and silent cuts without a
   model. It also warns when money is left while a passing pair still has room.
+It warns when a request that genuinely needs creative recommendations or a test (same audit rules) has
+none, and fails any recommendation labelled established without a clean completed comparison.
 Verdict per case: PASS, WARN (soft issues) or FAIL. `evaluation/compare_runs.py` lists allocation and
 eligibility changes between two runs.
 

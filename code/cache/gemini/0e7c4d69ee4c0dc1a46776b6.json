@@ -1,0 +1,74 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_73",
+    "element": "copy",
+    "proposed_change": "Keep as-is. Copy \"Milky Goodness. Creamy Treats. Have it all at Amul Parlour near you. Visit us to add a wide range of Amul Products to your cart.\" is city-agnostic and can travel between markets. Best cost_per_outcome in scope_114 ($3.11) and within rejection limit in both scopes.",
+    "reference": "ad_73 in scope_114: 18 outcomes on $56 ($3.11 each); rejection 5.26%. ad_73 in scope_63: 13 outcomes on $52 ($4.00 each); rejection 7.14%.",
+    "source_id": "ad_73",
+    "support": "established",
+    "support_note": "Completed comparison across scope_114 and scope_63 shows ad_73 is the lowest cost_per_outcome eligible ad in scope_114 ($3.11) and passes the 12% rejection limit in both scopes. No element change needed."
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "element": "copy",
+    "proposed_change": "Keep copy but do NOT port to scope_114. Copy \"In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\" is city-specific (Nashik). Hard stop: ad-limit_02 allows $0 in scope_114.",
+    "reference": "ad_71 in scope_114 excluded: ad limit ad-limit_02 allows $0. Copy names Panchvati, Nashik explicitly.",
+    "source_id": "ad_71",
+    "support": "established",
+    "support_note": "Ad limit ad-limit_02 is a hard stop \u2014 $0 allowed in scope_114. Additionally, rejection rate is pending at cutoff. Copy is city-specific and cannot travel."
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "element": "copy",
+    "proposed_change": "Do not port. Copy \"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\" is city-specific (Parbhani) and rejection rate exceeds 12% in both scopes (17.86% scope_63, 18.52% scope_114).",
+    "reference": "ad_72 in scope_63: rejection 17.86%; ad_72 in scope_114: rejection 18.52%. Both exceed 12% limit.",
+    "source_id": "ad_72",
+    "support": "established",
+    "support_note": "Completed comparison shows rejection rate misses the 12% secondary limit in both scopes. Copy is city-specific (Parbhani) and cannot travel."
+   },
+   {
+    "ad_variant_id": "ad_74",
+    "element": "copy",
+    "proposed_change": "Do not port. Copy \"A feast for all ice cream lovers at Panchvati, Nashik Scoop up your joys. Amul Scooping Parlour makes it's way to your next door.\" is city-specific (Nashik). Hard stop: ad-limit_03 allows $0 in scope_114. In scope_63, rejection rate is pending at cutoff.",
+    "reference": "ad_74 in scope_114 excluded: ad limit ad-limit_03 allows $0. ad_74 in scope_63: rejection rate pending at cutoff.",
+    "source_id": "ad_74",
+    "support": "established",
+    "support_note": "Ad limit ad-limit_03 is a hard stop \u2014 $0 allowed in scope_114. Copy is city-specific (Panchvati, Nashik). Cannot travel."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_73 copy (city-agnostic) \"Milky Goodness. Creamy Treats. Have it all at Amul Parlour near you. Visit us to add a wide range of Amul Products to your cart.\"",
+    "Arm B: ad_71 copy adapted to scope_114 \u2014 replace \"Panchvati, Nashik\" with a generic or scope_114-local reference, e.g., \"Visit the Amul Scooping Parlour near you and pick a flavour at the counter.\""
+   ],
+   "varied": [
+    "ad copy (city-specific vs. city-agnostic wording)"
+   ],
+   "held_fixed": [
+    "CTA (\"Learn more\")",
+    "media image type",
+    "budget per ad",
+    "placement slot",
+    "campaign code"
+   ],
+   "decision_rule": "Select the arm with lower cost_per_outcome on verified_eligible_in_store_purchase, provided its parlour_code_rejection_rate stays <= 12%. If both pass, pick the lower cost_per_outcome. If neither passes the 12% limit, retain ad_73 (current best at $3.11 in scope_114) and investigate rejection causes before re-testing."
+  },
+  "answer_note": "Only ad_73's copy can travel between markets \u2014 it is city-agnostic (\"Amul Parlour near you\") and is the sole eligible ad in scope_114 at $3.11/outcome with 5.26% rejection. ad_71, ad_72, and ad_74 all contain city-specific references (Panchvati/Nashik or Parbhani) and face hard stops (ad-limit_02 and ad-limit_03 allow $0 in scope_114) or rejection-rate failures. City bookings using receipt-verified purchases: scope_63 \u2192 ad_73 at $4.00/outcome (13 outcomes, 7.14% rejection); scope_114 \u2192 ad_73 at $3.11/outcome (18 outcomes, 5.26% rejection). Today's fixed allocation ($69 ad_73 scope_114; $59 ad_71 scope_63) is unchanged. The proposed test would determine whether an adapted ad_71 copy could outperform ad_73 in scope_114 while staying within the 12% rejection limit."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.19,
+  "input_tokens": 1291,
+  "output_tokens": 1503,
+  "thinking_tokens": 0,
+  "total_tokens": 2794,
+  "attempts": 1,
+  "media": "",
+  "key": "0e7c4d69ee4c0dc1a46776b6",
+  "ts": "2026-12-13T03:12:24Z"
+ }
+}

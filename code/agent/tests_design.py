@@ -91,6 +91,9 @@ def feasibility(gem, ds: Dataset, cp: CasePlan) -> tuple[dict | None, list[dict]
         key = gem.key_for("terms-v1", gem.model, TERMS_SYSTEM, TERMS_SCHEMA, text)
         terms = gem.generate_json(key=key, payload={"text": text}, system=TERMS_SYSTEM,
                                   schema=TERMS_SCHEMA, purpose="test_terms", thinking="low")
+    if terms is not None and not any((x.get("media_per_arm_usd") or x.get("total_media_usd")) for x in terms.get("slots", [])) \
+            and not terms.get("min_media_per_arm_usd"):
+        terms = None  # extraction found no price; use the request's own stated minimum below
     if terms is None:  # regex fallback for the plain per-arm template
         m = (re.search(r"at least \$(\d+(?:\.\d+)?) of media per arm", req["question"])
              or re.search(r"\$(\d+(?:\.\d+)?)[ -]per[ -]arm", req["question"])
@@ -100,6 +103,9 @@ def feasibility(gem, ds: Dataset, cp: CasePlan) -> tuple[dict | None, list[dict]
             return {"status": "terms_unavailable"}, refs
         terms = {"slots": [{"name": "test slot", "media_per_arm_usd": float(m.group(1)), "one_time_fee_usd": float(f.group(1)) if f else 0}],
                  "result_needed_by": None, "min_media_per_arm_usd": float(m.group(1))}
+    if not terms.get("slots") and terms.get("min_media_per_arm_usd"):
+        f = re.search(r"one-time \$(\d+(?:\.\d+)?)", req["question"])
+        terms["slots"] = [{"name": "test slot", "media_per_arm_usd": terms["min_media_per_arm_usd"], "one_time_fee_usd": float(f.group(1)) if f else 0}]
     avail = cp.plan.unallocated
     out_slots = []
     for s in terms.get("slots", []):

@@ -1,0 +1,58 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_216",
+    "element": "body_copy_language",
+    "proposed_change": "Keep English body copy as-is. The English version delivered 26% lower cost_per_outcome ($5.47 vs $7.38) with a lower delivery failure rate (7.46% vs 7.81%).",
+    "reference": "ab-test_388 arm_02: ad_216 English copy 'New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.' achieved $5.47/outcome on $509.04 spend, 93 outcomes, failure rate 7.46%.",
+    "source_id": "ab-test_388",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_388 changed exactly the body-copy language (English vs Telugu). English arm won on primary metric (cost_per_outcome $5.47 vs $7.38) and met secondary limit (7.46% <= 10%). Same audience, placement, offer, destination, CTA, and image held fixed."
+   },
+   {
+    "ad_variant_id": "ad_217",
+    "element": "body_copy_language",
+    "proposed_change": "Do not release. Telugu body copy failed the creative language rule (ad-limit_916) and underperformed on cost_per_outcome ($7.38 vs $5.47). Retire or rewrite in approved language.",
+    "reference": "ad-limit_916: copy_language 'body copy' -> fail on Telugu text '\u0c2b\u0c4d\u0c32\u0c3f\u0c2a\u0c4d\u200c\u0c15\u0c3e\u0c30\u0c4d\u0c1f\u0c4d\u200c\u0c32\u0c4b \u0c15\u0c4a\u0c24\u0c4d\u0c24\u0c35\u0c3e\u0c30\u0c3e? \u0c2f\u0c3e\u0c2a\u0c4d\u200c\u0c32\u0c4b \u0c2e\u0c4a\u0c26\u0c1f\u0c3f \u0c06\u0c30\u0c4d\u0c21\u0c30\u0c4d \u0c06\u0c2b\u0c30\u0c4d \u0c1a\u0c42\u0c38\u0c3f, \u0c2e\u0c40 \u0c2a\u0c3f\u0c28\u0c4d\u200c\u0c15\u0c4b\u0c21\u0c4d\u200c\u0c15\u0c41 \u0c21\u0c46\u0c32\u0c3f'. ab-test_388 arm_01 confirmed higher cost_per_outcome.",
+    "source_id": "ab-test_388",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_388 changed exactly the body-copy language. Telugu arm lost on primary metric ($7.38 vs $5.47) and also failed the creative compliance rule. Both signals point to retirement."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_216 body copy as-is \u2014 'New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.'",
+    "arm_B: ad_216 body copy rewritten with urgency hook \u2014 'New to Flipkart? Grab your first-order app offer now and shop styles delivered to your PIN code.'"
+   ],
+   "varied": [
+    "body_copy_wording (urgency framing added: 'Grab' and 'now' replace 'Check')"
+   ],
+   "held_fixed": [
+    "audience (scope_1273 eligible randomized cohort)",
+    "placement",
+    "CTA ('Shop Now')",
+    "media image",
+    "offer (first-order app offer)",
+    "destination (app)",
+    "copy_language (English)"
+   ],
+   "decision_rule": "Run until each arm reaches >=80 outcomes or 14 calendar days, whichever comes first. Promote arm_B only if cost_per_outcome is at least 10% lower than arm_A AND first_order_delivery_failure_rate stays <=10%. Otherwise keep arm_A copy unchanged."
+  },
+  "answer_note": "Completed comparison ab-test_388 changed exactly one element: body-copy language (English vs Telugu). English ad_216 won decisively on the primary metric \u2014 $5.47 per first_paid_delivered_eligible_app_order vs $7.38 for Telugu ad_217 \u2014 a 26% cost reduction, while both arms met the secondary limit (7.46% and 7.81% delivery failure, both <=10%). ad_217 also failed the creative compliance rule (ad-limit_916, copy_language check on Telugu body copy), making it ineligible for release regardless of performance. Today's $120 allocation to ad_216 in scope_1273 is correct and should proceed. ad_217 should not go live. The proposed follow-up test isolates urgency framing within the approved English copy to see if a stronger action verb can further reduce cost_per_outcome on the rollout-ready creative."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.93,
+  "input_tokens": 1575,
+  "output_tokens": 1044,
+  "thinking_tokens": 0,
+  "total_tokens": 2619,
+  "attempts": 1,
+  "media": "",
+  "key": "d44da52c7d06c09f69bd7758",
+  "ts": "2026-12-13T02:51:21Z"
+ }
+}

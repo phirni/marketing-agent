@@ -1,0 +1,64 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_64",
+    "element": "copy",
+    "proposed_change": "Keep copy as-is: \"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\" This is the only creative that passes the football-season first-app-session explainer theme rule.",
+    "reference": "Creative observation: theme_match 'football-season first-app-session explainer' -> pass: Copy explicitly states 'see what the first session looks like,' which matches the required first-app-session explainer message.",
+    "source_id": "case_61",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_64 passes the theme rule while ad_63 fails. ad_64 delivers $8.14/cost_per_outcome with 2.27% rejection rate (under 5% limit). No completed test varied copy wording within ad_64, so keep current copy unchanged."
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "element": "CTA",
+    "proposed_change": "Keep CTA \"Install Now\" visible. It is the only CTA observed and is paired with the passing copy.",
+    "reference": "ad_64 CTA listed as \"Install Now\" in ADS section.",
+    "source_id": "case_61",
+    "support": "established",
+    "support_note": "No alternative CTA was tested; current CTA ships with the only eligible creative. No evidence to change."
+   },
+   {
+    "ad_variant_id": "ad_63",
+    "element": "copy",
+    "proposed_change": "Do not fund ad_63. Its copy \"Want to see how Battle Royale works?\" focuses on a specific game mode rather than a general first-session explainer and fails the placement creative rule.",
+    "reference": "Creative observation: theme_match 'football-season first-app-session explainer' -> fail: Copy focuses on explaining a specific game mode ('Want to see how Battle Royale works?') rather than a general first session explainer.",
+    "source_id": "case_61",
+    "support": "established",
+    "support_note": "Verified fail in side-by-side comparison. Despite identical cost_per_outcome ($8.14), ad_63 is ineligible for this placement."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_64 copy as-is \u2014 \"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\"",
+    "Arm B (treatment): ad_64 copy rewritten to explain the first session more plainly \u2014 e.g., \"New to the DraftKings fantasy app? Here's what happens in your first session: pick players, set your lineup, and compete. Eligible adults can download and try it.\""
+   ],
+   "varied": [
+    "copy (level of plainness/detail in first-session explanation)"
+   ],
+   "held_fixed": [
+    "CTA (\"Install Now\")",
+    "media image",
+    "placement (scope_1087)",
+    "budget per arm (split today's $140 evenly: $70 each)"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on eligible_attributed_first_app_open. Fund the arm with lower cost_per_outcome provided install_eligibility_rejection_rate stays \u2264 5%. If difference is < 10% relative, keep the control (ad_64 current copy) for simplicity. Both arms must pass the football-season first-app-session explainer theme rule before launch."
+  },
+  "answer_note": "Fund ad_64 only \u2014 it is the sole creative passing the football-season first-app-session explainer rule. Keep visible: the copy \"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\" and CTA \"Install Now.\" ad_63 is excluded (theme_match fail). Whether a plainer first-session explanation improves verified opens has not been tested; the proposed A/B test above would establish it. Today's $140 allocation to ad_64 in scope_1087 is maintained."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 7.15,
+  "input_tokens": 1079,
+  "output_tokens": 979,
+  "thinking_tokens": 0,
+  "total_tokens": 2058,
+  "attempts": 1,
+  "media": "",
+  "key": "f9ab584241280af6ce94918c",
+  "ts": "2026-12-13T02:45:40Z"
+ }
+}

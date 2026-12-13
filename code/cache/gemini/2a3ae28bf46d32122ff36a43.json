@@ -1,0 +1,58 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_166",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Keep the added opening line 'Check participating retailers for the featured multipack before the holidays.' before the existing body copy. This edit reduced cost_per_outcome from $6.54 to $3.98 (\u221239%) at equal spend ($641.41 each).",
+    "reference": "ab-test_561: arm_02 (ad_166) achieved 161 outcomes at $3.98 vs arm_01 (ad_67) 98 outcomes at $6.54 on identical spend.",
+    "source_id": "ab-test_561",
+    "support": "hypothesis",
+    "support_note": "The completed comparison changed exactly the opening-line element and the primary metric (cost_per_outcome) improved, but the secondary limit (stock_related_cancellation_rate \u2264 8%) is pending for ad_166. A follow-up measurement of cancellation rate on fulfilled orders from ad_166 is needed to confirm eligibility before the edit can be applied."
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "element": "Ad copy (current control)",
+    "proposed_change": "Retain ad_67 as fallback if ad_166's stock_related_cancellation_rate exceeds 8% upon measurement. Current rate 7.29% meets the limit.",
+    "reference": "ab-test_561: arm_01 stock_related_cancellation_rate 49/672 = 7.29%.",
+    "source_id": "ab-test_561",
+    "support": "established",
+    "support_note": "ad_67 is the only eligible variant at cutoff; its secondary metric is confirmed within the \u22648% limit."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_67 copy (no opening line) \u2014 control",
+    "Arm B: ad_166 copy (opening line 'Check participating retailers for the featured multipack before the holidays.' added) \u2014 treatment"
+   ],
+   "varied": [
+    "Opening line in ad copy"
+   ],
+   "held_fixed": [
+    "Audience eligibility (Shoppers adding drinks to a festive grocery order)",
+    "Platform and placement (Instagram feed)",
+    "Geography (Greater London)",
+    "Media asset (video)",
+    "CTA label ('Learn more')",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Adopt ad_166 copy if cost_per_outcome is lower than ad_67 AND stock_related_cancellation_rate for ad_166 is \u2264 8%. If cancellation rate exceeds 8%, retain ad_67 copy regardless of cost_per_outcome advantage."
+  },
+  "answer_note": "The team cannot yet apply the proposed creative edit in Greater London before the next flight. The A/B test (ab-test_561) shows a strong primary-metric win for ad_166 ($3.98 vs $6.54 per outcome, \u221239%), but the secondary limit (stock_related_cancellation_rate \u2264 8%) is still pending at the 2026-12-19 cutoff. Per the brief's rules, ad_166 is excluded from eligibility. The proposed test above is designed to resolve this: re-run the same two-arm comparison with sufficient post-fulfillment window to measure cancellations, applying the decision rule that requires both a cost_per_outcome improvement and cancellation rate \u2264 8% before switching."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.79,
+  "input_tokens": 1177,
+  "output_tokens": 852,
+  "thinking_tokens": 0,
+  "total_tokens": 2029,
+  "attempts": 1,
+  "media": "",
+  "key": "2a3ae28bf46d32122ff36a43",
+  "ts": "2026-12-13T02:54:19Z"
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_193",
+    "element": "CTA",
+    "proposed_change": "Keep CTA 'Install Now' \u2014 no change",
+    "reference": "CTA 'Install Now' on ad_193 vs 'Learn More' on ad_192; ad_193 delivered $15.62/outcome vs $21.19 for ad_192 (36% lower cost_per_outcome) with uninstall rate 6.54% within 10% limit.",
+    "source_id": "ab-test_394",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_394 changed CTA (and presentation) between arms. ad_193 with 'Install Now' won on primary metric (cost_per_outcome $15.62 vs $21.19) while meeting secondary limit (6.54% \u2264 10%). However, the test confounded CTA with video presentation length (10.01s vs 3.90s), so the CTA effect alone is not isolated."
+   },
+   {
+    "ad_variant_id": "ad_192",
+    "element": "CTA",
+    "proposed_change": "Retire \u2014 do not run",
+    "reference": "ad_192 CTA 'Learn More' arm lost on primary metric ($21.19/outcome vs $15.62) and failed creative rule ad-limit_777 (no working pickup-time selector visible, frames 0.00\u20133.90s).",
+    "source_id": "ab-test_394",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_394 confirms ad_192 arm is inferior on cost_per_outcome and fails the visual compliance rule. Both findings independently disqualify it."
+   },
+   {
+    "ad_variant_id": "ad_193",
+    "element": "Video presentation / pickup-time selector visibility",
+    "proposed_change": "Keep the 10.01s cut showing the 'Pickup time' UI element with '3-6 mins or schedule' dropdown at 5.00\u20137.50s",
+    "reference": "Creative observation ad-limit_778: 'A UI element labeled Pickup time with a selector showing 3-6 mins or schedule and a dropdown list of times is visible. at 5.00-7.50s' \u2014 verified_pass.",
+    "source_id": "ad_193",
+    "support": "established",
+    "support_note": "The longer presentation in ad_193 passed the visual rule by showing the selector; ad_192's shorter cut failed the same rule. The comparison changed presentation and ad_193 won on primary metric with secondary limit met."
+   },
+   {
+    "ad_variant_id": "ad_193",
+    "element": "Copy",
+    "proposed_change": "Keep copy 'Order in the Starbucks app and choose a pickup time at a participating store.' unchanged",
+    "reference": "Identical copy on both ad_192 and ad_193; copy was held fixed in ab-test_394, so no evidence to change it.",
+    "source_id": "ab-test_394",
+    "support": "hypothesis",
+    "support_note": "Copy was not varied in the completed test. To establish whether copy drives performance, a future test would need to vary copy while holding CTA and presentation fixed."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_193 as-is (CTA 'Install Now', 10.01s video with pickup-time selector at 5.00\u20137.50s, copy 'Order in the Starbucks app and choose a pickup time at a participating store.')",
+    "Arm B: ad_193 with CTA changed to 'Learn More' (all other elements identical: same 10.01s video, same selector visible at 5.00\u20137.50s, same copy)"
+   ],
+   "varied": [
+    "CTA text ('Install Now' vs 'Learn More')"
+   ],
+   "held_fixed": [
+    "Video presentation (10.01s cut with pickup-time selector visible at 5.00\u20137.50s)",
+    "Copy ('Order in the Starbucks app and choose a pickup time at a participating store.')",
+    "Audience (eligible randomized, same scope_896)",
+    "Placement (Seattle pickup placement)",
+    "Offer",
+    "Destination",
+    "Delivery dates"
+   ],
+   "decision_rule": "Primary: select the arm with lower cost_per_outcome on first_fulfilled_attributed_app_order. Secondary gate: seven_day_uninstall_rate must be \u2264 10% for the winning arm; if the lower-cost arm exceeds 10%, default to the arm that meets the limit. If neither arm differs significantly (p < 0.05), retain 'Install Now' as the incumbent."
+  },
+  "answer_note": "The completed comparison (ab-test_394) changed two elements simultaneously \u2014 CTA ('Install Now' vs 'Learn More') and video presentation (10.01s with visible pickup-time selector vs 3.90s without) \u2014 so it established that the ad_193 package as a whole outperforms ad_192 on cost_per_outcome ($15.62 vs $21.19, a 26% improvement) while meeting the 10% uninstall limit. It did NOT isolate which single element drove the win. ad_193 is the only eligible creative and should run next in the Seattle pickup placement at the fixed $130 allocation. ad_192 is disqualified on both performance and creative-rule failure (ad-limit_777: no working pickup-time selector visible, frames 0.00\u20133.90s). The proposed follow-up A/B test isolates CTA on the rollout-ready ad_193 creative to determine whether 'Install Now' is independently superior to 'Learn More' when presentation is held constant."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.83,
+  "input_tokens": 1861,
+  "output_tokens": 1438,
+  "thinking_tokens": 0,
+  "total_tokens": 3299,
+  "attempts": 1,
+  "media": "",
+  "key": "5bc8d49eae6e77290619729a",
+  "ts": "2026-12-13T03:07:02Z"
+ }
+}

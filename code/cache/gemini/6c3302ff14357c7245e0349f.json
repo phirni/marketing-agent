@@ -1,0 +1,76 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_145",
+    "element": "Opening copy line (holiday pickup availability)",
+    "proposed_change": "Keep the opening line \"Check holiday pickup availability for this Apple Watch before you order.\" \u2014 it is the sole varied element in ab-test_550 and drove a 41% cost-per-outcome improvement.",
+    "reference": "ab-test_550: ad_145 delivered 154 outcomes at $5.61 each vs. ad_09's 91 outcomes at $9.50 each on identical $864.64 spend. Late fulfillment rate 5.36% (within 6% limit).",
+    "source_id": "ab-test_550",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_550 varied exactly this element (added opening line). Primary metric (net fulfilled featured Apple units / cost) improved from 91 to 154 outcomes on equal spend. Secondary limit (late_gift_fulfillment_rate \u2264 6%) met at 5.36%."
+   },
+   {
+    "ad_variant_id": "ad_09",
+    "element": "Opening copy line (missing)",
+    "proposed_change": "Add the holiday pickup availability opening line to ad_09's copy to match ad_145's winning variant before the next flight.",
+    "reference": "ad_09 copy begins directly with \"Apple Watch Series 12. Buy now & save 5%\u2026\" with no pickup-availability hook. ab-test_550 showed adding this line increased outcomes by 69%.",
+    "source_id": "ab-test_550",
+    "support": "established",
+    "support_note": "The test directly compared ad_09 (no opening line) vs. ad_145 (with opening line). The only difference was the added line; result favored ad_145 on primary metric and met secondary limit."
+   },
+   {
+    "ad_variant_id": "ad_145",
+    "element": "CTA label",
+    "proposed_change": "No change recommended. \"Shop Now\" performed adequately; no evidence in the brief that a different CTA would outperform.",
+    "reference": "Both arms used \"Shop Now\"; CTA was held fixed in ab-test_550 so no comparison exists.",
+    "source_id": "ab-test_550",
+    "support": "hypothesis",
+    "support_note": "No test varied the CTA. A future test could compare \"Shop Now\" vs. \"Check Availability\" or \"Order Now\" to see if aligning CTA with the pickup-availability hook improves outcomes further."
+   },
+   {
+    "ad_variant_id": "ad_145",
+    "element": "Media image",
+    "proposed_change": "No change recommended. Image was held fixed in the test; no evidence supports altering it.",
+    "reference": "Both arms shared the same media asset in ab-test_550.",
+    "source_id": "ab-test_550",
+    "support": "hypothesis",
+    "support_note": "No image variation was tested. A future test could compare the current product image against a lifestyle/holiday-gifting image to see if visual context amplifies the pickup-availability message."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_145 copy with opening line \"Check holiday pickup availability for this Apple Watch before you order.\" + CTA \"Shop Now\" (current winner)",
+    "Arm B: ad_145 copy with opening line \"Check holiday pickup availability for this Apple Watch before you order.\" + CTA \"Check Availability\" (CTA aligned to pickup hook)"
+   ],
+   "varied": [
+    "CTA label (\"Shop Now\" vs. \"Check Availability\")"
+   ],
+   "held_fixed": [
+    "Audience (Holiday shoppers browsing Apple gifts at Target)",
+    "Platform and placement (Facebook feed, Twin Cities)",
+    "Delivery dates",
+    "Media asset (same image)",
+    "Body copy (full ad_145 copy including opening line)",
+    "Offer (5% savings with Target Circle Card)",
+    "Total arm spend (equal budget per arm)"
+   ],
+   "decision_rule": "Primary metric: net fulfilled featured Apple units per dollar spent (outcomes / spend). Arm B must deliver \u2265 10% more outcomes per dollar than Arm A to adopt the new CTA. Secondary limit: late_gift_fulfillment_rate for the winning arm must remain \u2264 6%. If Arm B does not meet the 10% threshold or violates the secondary limit, retain \"Shop Now\"."
+  },
+  "answer_note": "Yes \u2014 the team can apply the proposed creative edit (adding the holiday pickup availability opening line) in Twin Cities before the next flight. The completed A/B test (ab-test_550) varied exactly that element, showed ad_145 delivering 154 net fulfilled featured Apple units at $5.61 each vs. ad_09's 91 units at $9.50 each on identical $864.64 spend, and the late_gift_fulfillment_rate of 5.36% is well within the 6% secondary limit. The evidence is established. Today's allocation ($125 to ad_145 in scope_131) is unchanged; the recommendation is to ensure ad_145's copy (with the opening line) is the version served in Twin Cities for the next flight."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.65,
+  "input_tokens": 1319,
+  "output_tokens": 1290,
+  "thinking_tokens": 0,
+  "total_tokens": 2609,
+  "attempts": 1,
+  "media": "",
+  "key": "6c3302ff14357c7245e0349f",
+  "ts": "2026-12-13T03:10:22Z"
+ }
+}

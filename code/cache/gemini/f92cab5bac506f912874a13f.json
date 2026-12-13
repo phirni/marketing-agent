@@ -1,0 +1,66 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_197",
+    "element": "on-screen text (video creative)",
+    "proposed_change": "Add 'Same phones.' or equivalent unlocked-phone proposition text to the video frames so it is visible during playback, matching the ad copy's reference to 'unlocked phones'. Currently the on-screen text only reads 'AT&T unlimited starting at $25 mo per line for 4 lines' (frames 7.20\u201311.60s), which fails the 'Same phones proposition visible' rule.",
+    "reference": "ad-limit_796 text_anywhere check: 'The ad copy mentions unlocked phones but the on-screen text only says AT&T unlimited starting at $25 mo per line for 4 lines without mentioning unlocked phones. (frames checked 7.20-11.60s)'",
+    "source_id": "ad_197",
+    "support": "established",
+    "support_note": "ab-test_127 completed: ad_197 achieved $23.07/outcome vs ad_196 $31.57/outcome (27% lower CPA) with transfer failure rate 6.45% \u2264 10%. The only barrier to using this creative is the compliance fix; once the on-screen text is corrected, the performance advantage is established."
+   },
+   {
+    "ad_variant_id": "ad_196",
+    "element": "CTA button text",
+    "proposed_change": "Change CTA from 'Learn More' to 'Shop Now' to match the higher-performing arm's CTA. ad_197's 'Shop Now' CTA coincided with 37% more outcomes at identical spend.",
+    "reference": "ad_196 CTA 'Learn More' vs ad_197 CTA 'Shop Now'; ab-test_127 result: arm_02 $23.07/outcome vs arm_01 $31.57/outcome",
+    "source_id": "ab-test_127",
+    "support": "hypothesis",
+    "support_note": "The A/B test changed both the video creative and the CTA simultaneously, so the CTA effect cannot be isolated. A follow-up test (see proposed_test) varying only the CTA on the rollout-ready creative would establish this."
+   },
+   {
+    "ad_variant_id": "ad_196",
+    "element": "video creative (on-screen text and visual treatment)",
+    "proposed_change": "Replace ad_196's video (1.70\u20135.40s window) with ad_197's video creative (7.20\u201311.60s window) after adding 'Same phones.' on-screen text to satisfy the compliance rule. ad_197's video drove 26 outcomes vs 19 at the same $599.76 spend.",
+    "reference": "ab-test_127: arm_01 (ad_196 video) 19 outcomes $31.57/ea; arm_02 (ad_197 video) 26 outcomes $23.07/ea. Segment CTA clicks: ad_196 total 141 clicks across segments 531\u2013533; ad_197 total 159 clicks across segments 534\u2013536.",
+    "source_id": "ab-test_127",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_127 changed the video creative presentation; ad_197's video produced 27% lower cost_per_outcome on the primary metric while meeting the \u226410% transfer failure secondary limit. The creative fix (adding 'Same phones.' text) is the prerequisite to deploying this video."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_197 video creative (corrected with 'Same phones.' on-screen text) + CTA 'Shop Now'",
+    "Arm B: ad_197 video creative (corrected with 'Same phones.' on-screen text) + CTA 'Learn More'"
+   ],
+   "varied": [
+    "CTA button text ('Shop Now' vs 'Learn More')"
+   ],
+   "held_fixed": [
+    "Video creative (ad_197 corrected version with 'Same phones.' text visible on screen)",
+    "Ad copy: 'Check which of your household's unlocked phones qualify before transferring four lines.'",
+    "Audience (Dallas\u2013Fort Worth four-line eligible households)",
+    "Placement (scope_1122)",
+    "Offer and destination",
+    "Delivery dates and budget ($599.76 per arm)"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on four_distinct_lines_active_and_ports_complete. Select the CTA arm with the lower cost_per_outcome. Secondary limit: number_transfer_failure_rate must be \u226410% for the winning arm; if both arms meet the limit, pick the lower CPA. If neither meets the limit, halt and investigate transfer flow."
+  },
+  "answer_note": "Two cuts were delivered in ab-test_127. ad_196 (delivery_2018) ran a 1.70\u20135.40s video with 'Same phones.' on-screen text, CTA 'Learn More', yielding 19 outcomes at $31.57 each (transfer failure 7.35%). ad_197 (delivery_2019) ran a 7.20\u201311.60s video showing only 'AT&T unlimited starting at $25 mo per line for 4 lines' on screen, CTA 'Shop Now', yielding 26 outcomes at $23.07 each (transfer failure 6.45%). ad_197 is 27% cheaper per outcome but fails the 'Same phones proposition visible' compliance rule (ad-limit_796) because the on-screen text does not mention unlocked phones. Today only ad_196 is eligible to serve (ad_197 is excluded). The historical result is established: the video creative change drove the CPA improvement, but the CTA change is confounded. The recommended path is to fix ad_197's on-screen text to include 'Same phones.', making it compliant, then run the proposed CTA-only A/B test to isolate whether 'Shop Now' independently outperforms 'Learn More'. Today's $145 allocation to ad_196 in scope_1122 remains unchanged."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 8.12,
+  "input_tokens": 1931,
+  "output_tokens": 1505,
+  "thinking_tokens": 0,
+  "total_tokens": 3436,
+  "attempts": 1,
+  "media": "",
+  "key": "f92cab5bac506f912874a13f",
+  "ts": "2026-12-13T02:47:31Z"
+ }
+}

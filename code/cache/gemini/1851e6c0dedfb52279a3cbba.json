@@ -1,0 +1,76 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_210",
+    "element": "Guide cover edition / destination",
+    "proposed_change": "Keep the 'Platform Engineering for Financial Services' edition cover and its matching destination. This arm delivered 92 outcomes at $6.07 each vs. 68 at $8.21 for ad_211, a 26% cost-per-outcome advantage, with failed_guide_delivery_rate 5.88% (within \u22648%).",
+    "reference": "ab-test_579 arm_02: spend $558.46, 92 qualifying outcomes, $6.07/outcome; ad-limit_886 confirms edition name 'Platform Engineering for Financial Services' visible on cover.",
+    "source_id": "ab-test_579",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_579 changed the advertised PDF edition and destination. ad_210 won on the primary metric (cost_per_outcome $6.07 vs $8.21) while meeting the secondary limit (5.88% \u2264 8%). Both arms met the delivery-rate cap, so the primary-metric difference is the decisive result."
+   },
+   {
+    "ad_variant_id": "ad_211",
+    "element": "Guide cover edition / destination",
+    "proposed_change": "Retire or pause. The 'API Platform Engineering' edition cover and destination produced 24% higher cost-per-outcome ($8.21 vs $6.07) with no compensating advantage on failed_guide_delivery_rate (5.56% vs 5.88%).",
+    "reference": "ab-test_579 arm_01: spend $558.46, 68 qualifying outcomes, $8.21/outcome; ad-limit_885 confirms edition name 'API Platform Engineering' visible in orange text on cover.",
+    "source_id": "ab-test_579",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_579 directly changed the edition/destination element. ad_211 lost on the primary metric. No secondary-metric benefit offsets the cost disadvantage."
+   },
+   {
+    "ad_variant_id": "ad_210",
+    "element": "Ad copy",
+    "proposed_change": "Keep copy unchanged: 'Download the assigned Postman guide to managing API sprawl.' Copy is identical across both arms and was not the varied element, so no evidence supports a change.",
+    "reference": "ADS section: ad_210 and ad_211 share identical copy and CTA 'Download'.",
+    "source_id": "ab-test_579",
+    "support": "hypothesis",
+    "support_note": "Copy was held fixed in ab-test_579; no completed comparison varied it. To establish whether copy affects cost_per_outcome, a new test would need to vary copy while holding the winning edition/destination fixed."
+   },
+   {
+    "ad_variant_id": "ad_210",
+    "element": "CTA button text",
+    "proposed_change": "Keep CTA 'Download' unchanged. CTA was identical across both arms and was not the varied element.",
+    "reference": "ADS section: both ads use CTA 'Download'.",
+    "source_id": "ab-test_579",
+    "support": "hypothesis",
+    "support_note": "CTA was held fixed in ab-test_579. No evidence to change or confirm it. A future test could vary CTA wording (e.g., 'Get the Guide') to test sensitivity."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_210 creative as-is \u2014 'Platform Engineering for Financial Services' cover, copy 'Download the assigned Postman guide to managing API sprawl.', CTA 'Download', destination matching that edition.",
+    "Arm B (variant): ad_210 creative with cover image swapped to show the guide's table-of-contents or chapter spread instead of the front cover, keeping the same edition name visible, same copy, same CTA, same destination."
+   ],
+   "varied": [
+    "Cover image detail: front-cover-only view (Arm A) vs. table-of-contents/chapter-spread view (Arm B)"
+   ],
+   "held_fixed": [
+    "Ad copy ('Download the assigned Postman guide to managing API sprawl.')",
+    "CTA ('Download')",
+    "Advertised edition ('Platform Engineering for Financial Services')",
+    "Destination URL",
+    "Placement (scope_1342)",
+    "Eligible randomized audience",
+    "Delivery dates and qualifying cohort rules"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on unique_confirmed_intended_guide_download. Declare a winner when one arm achieves \u226515% lower cost_per_outcome than the other at \u226595% confidence. Secondary limit: failed_guide_delivery_rate must remain \u22648% for the winning arm. If neither arm meets the 15% threshold, retain Arm A (current creative) and iterate on a different element."
+  },
+  "answer_note": "Completed comparison ab-test_579 changed one element \u2014 the advertised PDF edition and its matching destination \u2014 while holding audience, placement, copy, CTA, and delivery dates fixed. The two thumbnails look similar at a glance but carry different edition names: ad_210 shows 'Platform Engineering for Financial Services' (ad-limit_886, verified_pass) and ad_211 shows 'API Platform Engineering' in orange text (ad-limit_885, verified_pass). ad_210 won decisively on cost_per_outcome ($6.07 vs $8.21, a 26% advantage) with both arms meeting the \u22648% failed_guide_delivery_rate cap. Today's allocation ($140 to ad_210 in scope_1342) is already aligned with the winning arm and should remain unchanged. The proposed follow-up test isolates the cover-image detail (front cover vs. table-of-contents spread) on the rollout-ready ad_210 creative to explore whether a different visual treatment can further reduce cost_per_outcome."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 8.16,
+  "input_tokens": 1364,
+  "output_tokens": 1437,
+  "thinking_tokens": 0,
+  "total_tokens": 2801,
+  "attempts": 1,
+  "media": "",
+  "key": "1851e6c0dedfb52279a3cbba",
+  "ts": "2026-12-13T02:54:32Z"
+ }
+}

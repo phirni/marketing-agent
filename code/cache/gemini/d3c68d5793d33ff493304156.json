@@ -1,0 +1,77 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_148",
+    "element": "Opening copy line",
+    "proposed_change": "Keep the opening line \"Find a participating Secret Santa poster to start your gift claim.\" \u2014 it is the element that drove the improvement.",
+    "reference": "ab-test_134: ad_148 (arm_02) added this opening line vs ad_21 (arm_01) control; cost_per_outcome dropped from $7.67 to $3.37 (\u221256%), rejected_eligible_area_claim_rate 6.54% (\u22648%).",
+    "source_id": "ab-test_134",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_134 changed exactly this element (added opening line + CTA change) and the result on cost_per_outcome is decisive while the secondary limit is met."
+   },
+   {
+    "ad_variant_id": "ad_148",
+    "element": "CTA text",
+    "proposed_change": "Keep CTA \"See Details\" \u2014 it was changed alongside the opening line in the winning arm; its isolated contribution is unconfirmed.",
+    "reference": "ab-test_134: CTA changed from \"Learn More\" (ad_21) to \"See Details\" (ad_148) simultaneously with the copy edit.",
+    "source_id": "ab-test_134",
+    "support": "hypothesis",
+    "support_note": "CTA change was bundled with the copy edit in ab-test_134; a separate test isolating CTA alone would be needed to establish its individual effect."
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "element": "Opening copy line",
+    "proposed_change": "Add the opening line \"Find a participating Secret Santa poster to start your gift claim.\" to ad_21's copy to replicate the winning pattern.",
+    "reference": "ab-test_134: ad_148 with this line achieved $3.37/outcome vs ad_21 at $7.67/outcome.",
+    "source_id": "ab-test_134",
+    "support": "established",
+    "support_note": "The completed comparison directly tested adding this line; the result on cost_per_outcome is a 56% improvement with secondary limit met."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening copy line (replication to new scope/audience)",
+    "proposed_change": "Replicate the opening-line edit in any new scope or audience segment before scaling spend, to confirm the effect holds outside Greater London.",
+    "reference": "ab-test_134 was run only in Greater London on 2026-11-25; no cross-geo evidence exists.",
+    "source_id": "ab-test_134",
+    "support": "hypothesis",
+    "support_note": "The test was limited to Greater London. A new A/B test in a different geo or audience segment would be needed to establish generalisability."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_148 copy with opening line \"Find a participating Secret Santa poster to start your gift claim.\" + CTA \"See Details\" (current winner)",
+    "Arm B: ad_148 copy with opening line removed (body copy only) + CTA \"See Details\" (CTA held constant)"
+   ],
+   "varied": [
+    "Presence of the opening line \"Find a participating Secret Santa poster to start your gift claim.\""
+   ],
+   "held_fixed": [
+    "CTA text (\"See Details\" in both arms)",
+    "Body copy",
+    "Media asset (video)",
+    "Audience eligibility",
+    "Platform and placement",
+    "Delivery dates",
+    "Total arm spend",
+    "Geo (Greater London or new geo for replication)"
+   ],
+   "decision_rule": "Retain the opening line if cost_per_outcome in the arm with the line is at least 20% lower than the arm without it, and rejected_eligible_area_claim_rate stays \u22648% in both arms. If the difference is <20% or the secondary limit is breached, retain the simpler copy without the line."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_134 isolated the addition of the opening line \"Find a participating Secret Santa poster to start your gift claim.\" (plus a CTA change from \"Learn More\" to \"See Details\") and showed a 56% reduction in cost_per_outcome ($7.67 \u2192 $3.37) with the secondary limit met (6.54% \u2264 8%). Because the CTA changed simultaneously, the copy edit's effect cannot be fully separated from the CTA change \u2014 the proposed test would isolate the copy line. The pattern can be repeated in other geos or audiences, but no cross-geo evidence exists yet; a replication test is recommended before assuming the effect generalises beyond Greater London."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.4,
+  "input_tokens": 1300,
+  "output_tokens": 1184,
+  "thinking_tokens": 0,
+  "total_tokens": 2484,
+  "attempts": 1,
+  "media": "",
+  "key": "d3c68d5793d33ff493304156",
+  "ts": "2026-12-13T03:03:07Z"
+ }
+}

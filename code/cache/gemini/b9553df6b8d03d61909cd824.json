@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_188",
+    "element": "ad_copy_language",
+    "proposed_change": "Keep Marathi copy: \"\u092a\u0902\u091a\u0935\u091f\u0940, \u0928\u093e\u0936\u093f\u0915\u092e\u0927\u094d\u092f\u0947 \u0906\u0939\u093e\u0924? \u0905\u092e\u0942\u0932 \u0938\u094d\u0915\u0942\u092a\u093f\u0902\u0917 \u092a\u093e\u0930\u094d\u0932\u0930\u0932\u093e \u092d\u0947\u091f \u0926\u094d\u092f\u093e \u0906\u0923\u093f \u0915\u093e\u0909\u0902\u091f\u0930\u0935\u0930 \u0924\u0941\u092e\u091a\u094d\u092f\u093e \u0906\u0935\u0921\u0940\u091a\u093e \u092b\u094d\u0932\u0947\u0935\u0930 \u0928\u093f\u0935\u0921\u093e.\"",
+    "reference": "ab-test_638: Marathi arm (ad_188) achieved $4.28/outcome vs English arm (ad_71) at $7.23/outcome on identical spend ($115.62). Invalid code rates both under 10%.",
+    "source_id": "ab-test_638",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_638 changed exactly the ad copy language (English\u2192Marathi), held all other elements fixed, and the primary metric (cost_per_outcome) improved from $7.23 to $4.28 while secondary limit (invalid_campaign_code_rate \u226410%) was met at 8.41%."
+   },
+   {
+    "ad_variant_id": "ad_188",
+    "element": "media_image_crop",
+    "proposed_change": "Ship the signed placement crop: display only the top 76% of the storefront image to remove any visible address that may conflict with the Panchvati, Nashik location claim. Copy and CTA unchanged.",
+    "reference": "Creative team approved crop; account production rule requires correct location or no other store address visible. Address in asset not confirmed as Panchvati.",
+    "source_id": "ad_188",
+    "support": "hypothesis",
+    "support_note": "No completed comparison in the brief tested the crop vs uncropped image. To establish: run a two-arm test (cropped vs uncropped) on the same Marathi copy, measure cost_per_outcome on verified_eligible_in_store_purchase with invalid_campaign_code_rate \u226410%."
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "element": "ad_copy_language",
+    "proposed_change": "Do not scale English copy. If ad_71 is retained at all, it should be retired in favour of the Marathi variant.",
+    "reference": "ab-test_638: English arm (ad_71) cost $7.23/outcome vs Marathi arm $4.28/outcome.",
+    "source_id": "ab-test_638",
+    "support": "established",
+    "support_note": "The completed comparison directly isolated language as the changed element; English copy underperformed on the primary metric by 69%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_188 with full uncropped storefront image (current asset)",
+    "Arm B: ad_188 with top-76% crop of storefront image (signed placement crop)"
+   ],
+   "varied": [
+    "media_image_crop (full image vs top 76% crop)"
+   ],
+   "held_fixed": [
+    "ad copy (Marathi)",
+    "CTA label (Learn more)",
+    "audience eligibility",
+    "platform and placement",
+    "delivery dates",
+    "offer",
+    "destination",
+    "total arm spend"
+   ],
+   "decision_rule": "Ship the crop if Arm B cost_per_outcome on verified_eligible_in_store_purchase is \u2264 Arm A cost_per_outcome AND invalid_campaign_code_rate \u226410% in both arms. If Arm B exceeds Arm A on primary metric, retain uncropped image."
+  },
+  "answer_note": "What can go live: ad_188 (Marathi copy) with the approved top-76% crop is eligible for rollout spend at the fixed $150 allocation, provided the crop removes any non-Panchvati address visible in the storefront image. The historical test (ab-test_638) isolated ad copy language (English vs Marathi) as the single changed element; all other variables\u2014media asset, CTA, audience, placement, spend\u2014were held fixed. Marathi copy won decisively on cost_per_outcome ($4.28 vs $7.23) with both arms meeting the invalid_campaign_code_rate \u226410% limit. The crop itself has not been tested and requires the proposed A/B before full rollout confidence."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.06,
+  "input_tokens": 1370,
+  "output_tokens": 1032,
+  "thinking_tokens": 0,
+  "total_tokens": 2402,
+  "attempts": 1,
+  "media": "",
+  "key": "b9553df6b8d03d61909cd824",
+  "ts": "2026-12-13T03:11:41Z"
+ }
+}

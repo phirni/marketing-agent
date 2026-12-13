@@ -1,0 +1,181 @@
+{
+ "case_id": "case_64",
+ "request": {
+  "case_id": "case_64",
+  "campaign_id": "campaign_28",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the draft-to-publish step appear before the high-level benefit? Placement approval requires the shipped creative to use views-without-conversions creative and copy. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+  "as_of": "2026-08-27",
+  "decision_deadline": "2026-08-30",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_131",
+   "scope_id": "scope_1089",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1971"
+   ],
+   "spend": 294.12,
+   "outcome_reports": [
+    "outcome-report_4142"
+   ],
+   "outcomes": 36,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2038"
+   ],
+   "sec": [
+    16,
+    204
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12239902080783353,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_132",
+   "scope_id": "scope_1089",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1972"
+   ],
+   "spend": 294.12,
+   "outcome_reports": [
+    "outcome-report_4144"
+   ],
+   "outcomes": 36,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2039"
+   ],
+   "sec": [
+    16,
+    252
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12239902080783353,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_134",
+   "scope_id": "scope_1090",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1973"
+   ],
+   "spend": 358.24,
+   "outcome_reports": [
+    "outcome-report_4146"
+   ],
+   "outcomes": 60,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2040"
+   ],
+   "sec": [
+    44,
+    568
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.16748548459133542,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_131",
+   "scope_id": "scope_1089",
+   "why": "creative rule fails: theme_match 'views-without-conversions creative and copy' -> fail (The copy 'New to LinkedIn Campaign Manager? Use the sandbox exercise...' and image text 'Cut the bull$pend.' focus on onboarding and general waste, not the specific 'views-without-conversions' scenario. (side-by-side comparison))"
+  },
+  {
+   "ad_id": "ad_134",
+   "scope_id": "scope_1090",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_132",
+   "scope_id": "scope_1089",
+   "usd": 120.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_132@scope_1089: $120 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {
+  "ad_131@scope_1089": {
+   "status": "verified_fail",
+   "window": null,
+   "checks": [
+    {
+     "source": "case_64",
+     "rule": "The shipped creative must use views-without-conversions creative and copy.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "views-without-conversions creative and copy",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The copy 'New to LinkedIn Campaign Manager? Use the sandbox exercise...' and image text 'Cut the bull$pend.' focus on onboarding and general waste, not the specific 'views-without-conversions' scenario. (side-by-side comparison)",
+     "method": "gemini:C"
+    }
+   ]
+  },
+  "ad_132@scope_1089": {
+   "status": "verified_pass",
+   "window": null,
+   "checks": [
+    {
+     "source": "case_64",
+     "rule": "The shipped creative must use views-without-conversions creative and copy.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "views-without-conversions creative and copy",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The copy explicitly states '3M+ views and no conversions?', which directly matches the required 'views-without-conversions' message. (side-by-side comparison)",
+     "method": "gemini:C"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_132\", \"element\": \"copy\", \"proposed_change\": \"Keep copy exactly as-is: '3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads'. This copy directly matches the required 'views-without-conversions' theme and passed the creative rule.\", \"reference\": \"theme_match 'views-without-conversions creative and copy' -> pass: The copy explicitly states '3M+ views and no conversions?', which directly matches the required 'views-without-conversions' message.\", \"source_id\": null, \"support\": \"hypothesis\", \"support_note\": \"Side-by-side comparison confirmed ad_132 passes the creative rule. ad_132 delivers $8.17 cost_per_outcome with 6.35% publish failure rate (within 10% limit). No change needed. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_132\", \"element\": \"CTA\", \"proposed_change\": \"Keep CTA 'Try the campaign exercise' as-is. It aligns with the sandbox-exercise action and the views-without-conversions theme.\", \"reference\": \"ad_132 CTA 'Try the campaign exercise' is action-oriented and consistent with the sandbox publish flow.\", \"source_id\": null, \"support\": \"hypothesis\", \"support_note\": \"No completed comparison varied CTA independently. To establish: test 'Try the campaign exercise' vs 'Start the sandbox now' on cost_per_outcome while holding copy and media fixed.\"}, {\"ad_variant_id\": \"ad_132\", \"element\": \"draft-to-publish step placement\", \"proposed_change\": \"Do NOT add a draft-to-publish step before the high-level benefit. The current copy leads with the pain point ('3M+ views and no conversions?') before any process language. ad_131's copy leads with the process ('Use the sandbox exercise to take your first campaign from draft to published') and failed the theme rule. The benefit-first structure is what makes ad_132 pass.\", \"reference\": \"ad_131 copy 'New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.' failed theme_match; ad_132 copy '3M+ views and no conversions?' passed by leading with the specific scenario.\", \"source_id\": null, \"support\": \"hypothesis\", \"support_note\": \"Side-by-side comparison showed ad_131's process-first copy (draft-to-publish before benefit) failed the creative rule, while ad_132's benefit-first copy passed. The completed comparison changed exactly this element (copy structure) and the result supports keeping benefit-first. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_131\", \"element\": \"copy\", \"proposed_change\": \"Do not fund ad_131. Its copy and image fail the required 'views-without-conversions creative and copy' rule. If repurposed, rewrite to lead with the specific views-without-conversions scenario as ad_132 does.\", \"reference\": \"theme_match 'views-without-conversions creative and copy' -> fail: The copy 'New to LinkedIn Campaign Manager? Use the sandbox exercise...' and image text 'Cut the bull$pend.' focus on onboarding and general waste, not the specific 'views-without-conversions' scenario.\", \"source_id\": null, \"support\": \"hypothesis\", \"support_note\": \"Completed side-by-side comparison confirmed ad_131 fails the creative rule. It is ineligible for the placement review. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_132\", \"element\": \"views-without-conversions creative and copy\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"The copy explicitly states '3M+ views and no conversions?', which directly matches the required 'views-without-conversio\", \"source_id\": \"case_64\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [\"source ad_132 in scope_1089 [verified_pass] not in brief -> removed\", \"source ad_132 in scope_1089 [verified_pass] not in brief -> removed\", \"source ad_131 in scope_1089 [verified_fail] not in brief -> removed\", \"source ad_131 in scope_1089 [verified_fail] not in brief -> removed\"], \"answer_note\": \"Fund ad_132 in scope_1089 \\u2014 it is the only eligible ad. It passes the 'views-without-conversions creative and copy' rule (verified_pass), delivers $8.17 cost_per_outcome, and has a 6.35% first_sandbox_publish_failure_rate (within the 10% limit). Keep visible: the copy '3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads', the CTA 'Try the campaign exercise', and the media image. The draft-to-publish step should NOT appear before the high-level benefit \\u2014 ad_131's process-first structure failed the theme rule while ad_132's benefit-first structure passed. No test proposed; the completed side-by-side comparison already establishes the recommendation.\"}}"
+ ]
+}

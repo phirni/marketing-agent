@@ -1,0 +1,59 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_166",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Keep the opening line \"Check participating retailers for the featured multipack before the holidays.\" as the lead sentence. This variant outperformed the control on cost_per_outcome ($4.24 vs $6.96, \u221239%) and improved stock_related_cancellation_rate (6.60% vs 7.29%). Apply to Greater London before the next flight.",
+    "reference": "ab-test_415: arm_02 (ad_166) $4.24/outcome vs arm_01 (ad_67) $6.96/outcome; cancellation 6.60% vs 7.29%",
+    "source_id": "ab-test_415",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly the opening line. Ad_166 won on the primary metric (cost_per_outcome) and met the secondary limit (stock_related_cancellation_rate \u2264 8%). Both arms shared equal spend ($584.94), audience, platform, placement, delivery dates, media asset, offer, body copy, and CTA."
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "element": "Opening line (absent)",
+    "proposed_change": "Retire or replace ad_67's copy with the ad_166 variant that includes the opening line. The control copy without the opening line yielded 64% higher cost_per_outcome.",
+    "reference": "ab-test_415: arm_01 (ad_67) $6.96/outcome vs arm_02 (ad_166) $4.24/outcome",
+    "source_id": "ab-test_415",
+    "support": "established",
+    "support_note": "Same completed comparison. Ad_67 is the inferior arm on the primary metric; its copy lacks the opening line that drove the improvement."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_166 copy (with opening line \"Check participating retailers for the featured multipack before the holidays.\")",
+    "Arm B: ad_166 copy with a new opening line, e.g., \"Holiday gatherings? Stock up on the featured Red Bull multipack at a participating retailer.\" \u2014 varied element is the opening line wording only"
+   ],
+   "varied": [
+    "Opening line copy wording"
+   ],
+   "held_fixed": [
+    "Body copy (\"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\")",
+    "CTA label (\"Learn more\")",
+    "Media asset (video)",
+    "Audience eligibility (Shoppers adding drinks to a festive grocery order)",
+    "Platform and placement (Instagram feed)",
+    "Region (Greater London)",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Promote the arm with lower cost_per_outcome on fulfilled_featured_multipack_order, provided its stock_related_cancellation_rate remains \u2264 8%. If both arms meet the secondary limit, select the lower cost_per_outcome. If neither meets the secondary limit, retain the current ad_166 copy and investigate cancellation drivers."
+  },
+  "answer_note": "Yes \u2014 the team can apply the creative edit in Greater London before the next flight. The completed A/B test (ab-test_415) changed exactly one element (added opening line) and showed ad_166 at $4.24/outcome vs ad_67 at $6.96/outcome (\u221239% on the primary metric), with stock_related_cancellation_rate at 6.60% (within the \u2264 8% secondary limit). The proposed test above is designed to explore whether a different opening-line wording can further improve cost_per_outcome while holding all other elements fixed."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.1,
+  "input_tokens": 1205,
+  "output_tokens": 925,
+  "thinking_tokens": 0,
+  "total_tokens": 2130,
+  "attempts": 1,
+  "media": "",
+  "key": "fd7fd1026214a6eb1ec72145",
+  "ts": "2026-12-13T02:51:56Z"
+ }
+}

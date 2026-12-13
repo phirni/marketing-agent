@@ -31,9 +31,18 @@ def main():
     run = Path(a.run)
     rows = [json.loads(l) for l in (run / "usage.jsonl").read_text().splitlines() if l.strip()] if (run / "usage.jsonl").exists() else []
     by = defaultdict(lambda: defaultdict(lambda: {"calls": 0, "live": 0, "cached": 0, "in": 0, "out": 0, "think": 0, "lat": []}))
+    seen_share = set()
     for r in rows:
-        b = by[r.get("model", "?")][r.get("purpose", "?")]
-        b["calls"] += 1; b["cached" if r.get("cached") else "live"] += 1
+        purpose = r.get("purpose", "?")
+        if purpose.endswith("(share)"):  # one batched request split across the rule texts it parsed
+            purpose = "rule_parse_batch"
+            first = r.get("key") not in seen_share
+            seen_share.add(r.get("key"))
+        else:
+            first = True
+        b = by[r.get("model", "?")][purpose]
+        if first:
+            b["calls"] += 1; b["cached" if r.get("cached") else "live"] += 1
         b["in"] += r.get("input_tokens", 0); b["out"] += r.get("output_tokens", 0); b["think"] += r.get("thinking_tokens", 0)
         if not r.get("cached"):
             b["lat"].append(r.get("latency_s", 0))
@@ -42,7 +51,8 @@ def main():
          f"Run: `{run.name}` (the run that wrote the submitted `output.csv`). Requests in the run: **{n}**.", "",
          "Allocation, metrics, limits, budgets and the evaluator are deterministic Python and use no model.",
          "The model is used only for (1) parsing placement-rule text into typed checks, (2) observing creatives",
-         "(timestamped frames from the played window, or the image), and (3) extracting test-slot terms.", ""]
+         "(timestamped frames from the played window, or the image), (3) extracting test-slot terms, and (4) writing creative",
+         "recommendations / missing test designs for requests that ask for them (validated in Python).", ""]
     tot = {"calls": 0, "in": 0, "out": 0, "cost": 0.0}
     L += ["## Per model", "", "| provider | model | purpose | requests (live / from cache) | input tokens | output tokens | est. cost USD |", "|---|---|---|---|---|---|---|"]
     for model, purposes in sorted(by.items()):
@@ -51,15 +61,15 @@ def main():
         m_in = m_out = m_calls = 0
         for purpose, b in sorted(purposes.items()):
             cost = b["in"] * pin / 1e6 + (b["out"] + b["think"]) * pout / 1e6
-            L.append(f"| {prov} | `{model}` | {purpose} | {b['calls']} ({b['live']} / {b['cached']}) | {b['in']:,} | {b['out'] + b['think']:,} | {cost:.4f} |")
+            L.append(f"| {prov} | `{model}` | {purpose} | {b['calls']} ({b['live']} / {b['cached']}) | {round(b['in']):,} | {round(b['out'] + b['think']):,} | {cost:.4f} |")
             m_in += b["in"]; m_out += b["out"] + b["think"]; m_calls += b["calls"]
         mcost = m_in * pin / 1e6 + m_out * pout / 1e6
-        L.append(f"| **{prov}** | **`{model}` total** | | **{m_calls}** | **{m_in:,}** | **{m_out:,}** | **{mcost:.4f}** |")
+        L.append(f"| **{prov}** | **`{model}` total** | | **{m_calls}** | **{round(m_in):,}** | **{round(m_out):,}** | **{mcost:.4f}** |")
         tot["calls"] += m_calls; tot["in"] += m_in; tot["out"] += m_out; tot["cost"] += mcost
     tt = tot["in"] + tot["out"]
     L += ["", "## Overall", "",
           f"- Model requests: **{tot['calls']}**",
-          f"- Input tokens: **{tot['in']:,}** · Output tokens: **{tot['out']:,}** · Total tokens: **{tt:,}**",
+          f"- Input tokens: **{round(tot['in']):,}** · Output tokens: **{round(tot['out']):,}** · Total tokens: **{round(tt):,}**",
           f"- Average tokens per request in the run ({n} requests): **{tt / n:,.1f}**",
           f"- Estimated total cost: **${tot['cost']:.4f}** · per request: **${tot['cost'] / n:.6f}**", "",
           "Most of the 500 requests need no model call: only cases whose placement carries a creative rule, or that",

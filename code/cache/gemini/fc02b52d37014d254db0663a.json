@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_155",
+    "element": "Opening copy line",
+    "proposed_change": "Keep the opening line \"Check whether your Android model qualifies before starting an estimate.\" \u2014 it is the primary driver of the cost improvement.",
+    "reference": "ab-test_347 compared ad_37 (no opening line) vs ad_155 (with opening line). ad_155 achieved $3.17/outcome vs ad_37 at $7.21/outcome \u2014 a 56% reduction \u2014 with invalid_estimate_rate 6.80% (\u22648%).",
+    "source_id": "ab-test_347",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_347 changed the opening line (and CTA) and the result on the primary metric (cost_per_outcome) improved from $7.21 to $3.17 while the secondary limit (invalid_estimate_rate \u2264 8%) was met at 6.80%."
+   },
+   {
+    "ad_variant_id": "ad_155",
+    "element": "CTA text",
+    "proposed_change": "Keep CTA \"Learn More\" \u2014 it may contribute to the improvement, but its isolated effect is unconfirmed because the opening line and CTA changed together in ab-test_347.",
+    "reference": "ab-test_347 changed CTA from \"Check trade-in value\" to \"Learn More\" simultaneously with the opening line addition; cannot isolate CTA effect.",
+    "source_id": "ab-test_347",
+    "support": "hypothesis",
+    "support_note": "The CTA change was bundled with the opening-line change in ab-test_347. A follow-up test holding the opening line constant and varying only the CTA would establish whether \"Learn More\" independently outperforms \"Check trade-in value\"."
+   },
+   {
+    "ad_variant_id": "ad_155",
+    "element": "Opening copy line + CTA (replication)",
+    "proposed_change": "Replicate the winning creative (opening line + \"Learn More\" CTA) in additional geographies or audiences beyond the California / Google Display test to confirm generalizability.",
+    "reference": "ab-test_347 ran only in California on Google Display with audience \"Phone owners checking an upgrade trade-in estimate\" on 2026-10-20.",
+    "source_id": "ab-test_347",
+    "support": "hypothesis",
+    "support_note": "The test was limited to one geography, one platform, and one audience segment. Replication in other markets would establish whether the cost_per_outcome improvement holds outside California / Google Display."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_155 copy (opening line + \"Learn More\" CTA) \u2014 current winner",
+    "Arm B: ad_155 copy with opening line retained but CTA reverted to \"Check trade-in value\""
+   ],
+   "varied": [
+    "CTA text only (\"Learn More\" vs \"Check trade-in value\")"
+   ],
+   "held_fixed": [
+    "Opening copy line (\"Check whether your Android model qualifies before starting an estimate.\")",
+    "Body copy",
+    "Media asset",
+    "Audience eligibility",
+    "Platform and placement",
+    "Delivery dates",
+    "Offer",
+    "Total arm spend"
+   ],
+   "decision_rule": "Adopt Arm A's CTA (\"Learn More\") if its cost_per_outcome is at or below Arm B's and its invalid_estimate_rate remains \u2264 8%. If Arm B matches or beats Arm A on cost_per_outcome with invalid_estimate_rate \u2264 8%, the CTA is not a driver and can be chosen on other criteria."
+  },
+  "answer_note": "The account team can claim that the creative edit in ab-test_347 \u2014 adding the opening line \"Check whether your Android model qualifies before starting an estimate.\" and changing the CTA to \"Learn More\" \u2014 is associated with a 56% lower cost_per_outcome ($3.17 vs $7.21) on first completed eligible trade-in estimates, with invalid_estimate_rate well within the 8% limit. However, because two elements changed simultaneously, the isolated contribution of each is unconfirmed. The opening line is the most plausible driver (it pre-qualifies device compatibility, reducing invalid estimates), but a follow-up test varying only the CTA is needed to fully attribute the gain. Replication beyond California / Google Display is also needed before claiming generalizability."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.67,
+  "input_tokens": 1187,
+  "output_tokens": 1075,
+  "thinking_tokens": 0,
+  "total_tokens": 2262,
+  "attempts": 1,
+  "media": "",
+  "key": "fc02b52d37014d254db0663a",
+  "ts": "2026-12-13T02:51:03Z"
+ }
+}

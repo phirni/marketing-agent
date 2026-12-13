@@ -1,0 +1,58 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_174",
+    "element": "ad_copy_opening_line",
+    "proposed_change": "Keep the added opening line \"Check the PUMA app for products you can order during the drop.\" before the existing body copy. The edit reduced cost_per_outcome from $5.68 to $3.24 (\u221243%) at equal spend.",
+    "reference": "ab-test_85: arm_02 (ad_174) $3.24/outcome vs arm_01 (ad_97) $5.68/outcome on $476.84 each",
+    "source_id": "ab-test_85",
+    "support": "hypothesis",
+    "support_note": "Primary metric (cost_per_outcome) improved 43%, but secondary metric seven_day_uninstall_rate is pending for ad_174. Cannot confirm the edit meets the \u226410% uninstall limit. Test: complete the 7-day uninstall measurement for ad_174 cohort; if rate \u226410%, promote to established."
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "element": "ad_copy",
+    "proposed_change": "Retain as control baseline. Copy \"Looking for early-access drops? Check what's available in the PUMA app before placing your first order.\" is the current eligible variant but costs 75% more per outcome than the edited version.",
+    "reference": "ab-test_85: arm_01 (ad_97) $5.68/outcome, seven_day_uninstall_rate 9.47%",
+    "source_id": "ab-test_85",
+    "support": "established",
+    "support_note": "ad_97 is the only eligible variant (secondary metric confirmed at 9.47% \u2264 10%). It remains the fallback if ad_174's uninstall rate exceeds 10%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_97 (control copy, no opening line) \u2014 Instagram feed, Colorado, same audience",
+    "Arm B: ad_174 (copy with added opening line \"Check the PUMA app for products you can order during the drop.\") \u2014 Instagram feed, Colorado, same audience"
+   ],
+   "varied": [
+    "ad_copy: presence of opening line \"Check the PUMA app for products you can order during the drop.\""
+   ],
+   "held_fixed": [
+    "audience eligibility (Mobile shoppers checking early access in the PUMA app)",
+    "platform and placement (Instagram feed)",
+    "geo (Colorado)",
+    "media asset",
+    "CTA label (Install Now)",
+    "offer",
+    "total arm spend (equal split)"
+   ],
+   "decision_rule": "Promote ad_174 copy to full allocation only if cost_per_outcome is at or below $5.68 AND seven_day_uninstall_rate \u2264 10% at 7-day measurement close. If uninstall rate exceeds 10%, retain ad_97 copy and iterate on a different creative element."
+  },
+  "answer_note": "The team cannot yet apply the proposed creative edit in Colorado before the next flight. ab-test_85 shows ad_174's added opening line cut cost_per_outcome by 43% ($3.24 vs $5.68), but the secondary guardrail (seven_day_uninstall_rate \u2264 10%) is still pending for ad_174 at the 2026-10-17 cutoff. Today's allocation ($130 to ad_97) is fixed and ad_97 is the only eligible variant. Recommendation: wait for ad_174's 7-day uninstall data; if it clears \u226410%, the edit is ready to deploy. The proposed test above formalizes the confirmation run with a clear decision rule."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.18,
+  "input_tokens": 1189,
+  "output_tokens": 910,
+  "thinking_tokens": 0,
+  "total_tokens": 2099,
+  "attempts": 1,
+  "media": "",
+  "key": "0761aa7d14e55346fafe8589",
+  "ts": "2026-12-13T03:01:52Z"
+ }
+}

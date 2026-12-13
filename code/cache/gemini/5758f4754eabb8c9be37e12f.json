@@ -1,0 +1,66 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_01",
+    "element": "copy",
+    "proposed_change": "Keep copy as-is: \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\" \u2014 already surfaces the eligible-model check before the kit request CTA.",
+    "reference": "ad_01 in scope_287: 21 outcomes on $91 ($4.33 each); kit_eligibility_rejection_rate 4/48 = 8.33%; eligible",
+    "source_id": "ad_01",
+    "support": "established",
+    "support_note": "Completed comparison: ad_01 in scope_287 meets both primary metric ($4.33/outcome) and secondary limit (8.33% \u2264 12%). Copy already contains the model-check language the objective requires."
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "element": "copy",
+    "proposed_change": "Edit copy to add eligible-model check language before the kit request, e.g., prepend \"Own an eligible IKEA dresser? Check your model and\" before existing CTA. Current copy \"Anchoring furniture keeps homes safer Make your home safer Safer homes start here\" lacks any model-eligibility signal.",
+    "reference": "ad_05 in scope_287: kit_eligibility_rejection_rate 8/56 = 14.29% (excluded); ad_05 in scope_288: 8.89% (eligible) but $6.07/outcome",
+    "source_id": "ad_05",
+    "support": "hypothesis",
+    "support_note": "No completed test varied ad_05 copy to include model-check language. Test needed: run ad_05 with eligibility-check copy added vs. current copy in scope_288 and measure whether rejection rate drops below 12% while cost_per_outcome stays \u2264 $4.33."
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "element": "scope",
+    "proposed_change": "Use ad_05 only in scope_288 (eligible, 8.89% rejection rate). Do not run ad_05 in scope_287 where rejection rate hit 14.29%.",
+    "reference": "ad_05 in scope_287: 14.29% rejection (excluded); ad_05 in scope_288: 8.89% rejection (eligible)",
+    "source_id": "ad_05",
+    "support": "established",
+    "support_note": "Completed comparison across scopes shows ad_05 in scope_287 exceeds the 12% secondary limit while scope_288 does not. Scope restriction is supported."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_01 (copy with model-check language) in scope_287, $47/day",
+    "Arm B: ad_05 (copy edited to add \"Own an eligible IKEA dresser? Check your model and\" before existing CTA) in scope_288, $68/day"
+   ],
+   "varied": [
+    "ad copy (ad_01 model-check copy vs. ad_05 edited copy with model-check language added)"
+   ],
+   "held_fixed": [
+    "CTA (\"Learn More\")",
+    "media image format",
+    "landing page (eligible dresser model check before free kit request)",
+    "fulfillment confirmation counting rule (count each eligible anchoring-kit request once after fulfillment confirms it)",
+    "geography (New York City + Chicago)",
+    "daily budget per arm ($47 Arm A, $68 Arm B \u2014 today's fixed allocation)"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on confirmed_eligible_kit_request. Secondary limit: kit_eligibility_rejection_rate \u2264 12%. Run both arms until each reaches \u2265 30 confirmed outcomes or January 31, whichever comes first. Select the arm with the lower cost_per_outcome provided its rejection rate \u2264 12%. If both arms meet the secondary limit, pick the lower cost_per_outcome. If neither meets the secondary limit, halt and redesign copy. Roll out winning arm to New York City and Chicago first."
+  },
+  "answer_note": "The brief contains no completed test, so the proposed test is newly designed. ad_01 is the only candidate that is both eligible and cost-efficient ($4.33/outcome, 8.33% rejection). ad_05 in scope_288 is eligible but expensive ($6.07/outcome); its copy lacks model-check language, which likely drives the scope_287 rejection spike (14.29%). The test varies copy to see whether adding eligibility-check language to ad_05 can close the cost gap while keeping rejection \u2264 12%. The signed New York placement quote is referenced for pricing but not detailed in the brief; both arms use today's fixed allocation ($47 + $68 = $115/day). With \u2265 30 outcomes needed per arm and current rates (~$4\u20136/outcome), both arms should reach threshold well before January 31 at current spend levels."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.88,
+  "input_tokens": 930,
+  "output_tokens": 1235,
+  "thinking_tokens": 0,
+  "total_tokens": 2165,
+  "attempts": 1,
+  "media": "",
+  "key": "5758f4754eabb8c9be37e12f",
+  "ts": "2026-12-13T03:00:57Z"
+ }
+}

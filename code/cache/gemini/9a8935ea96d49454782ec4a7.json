@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_215",
+    "element": "Device image (light silver finish)",
+    "proposed_change": "Keep as-is. The light silver metallic finish on the back of the phone satisfies the active creative rule (ad-limit_910) and the ad is eligible for today's placement.",
+    "reference": "ad-limit_910: visual_present 'light silver device finish visible in the creative' -> pass: The back of the phone on the left clearly displays a light silver metallic finish.",
+    "source_id": "ad_215",
+    "support": "established",
+    "support_note": "ab-test_454 completed: ad_215 achieved $7.04/outcome vs ad_214 $9.51/outcome (26% lower cost_per_outcome) with invalid_estimate_rate 5.97% within the 8% limit. The only varied element was the creative presentation (device image/finish)."
+   },
+   {
+    "ad_variant_id": "ad_214",
+    "element": "Device image (black finish)",
+    "proposed_change": "Retire. The black device fails the active creative rule requiring a light silver finish visible in the creative, and it underperformed on cost_per_outcome ($9.51 vs $7.04).",
+    "reference": "ad-limit_909: visual_present 'light silver device finish visible in the creative' -> fail: The device shown is black; there is no light silver finish visible on the body or frame.",
+    "source_id": "ad_214",
+    "support": "established",
+    "support_note": "ab-test_454 completed: ad_214 failed creative rule ad-limit_909 and produced 35% higher cost_per_outcome. Both the compliance failure and the performance gap are confirmed."
+   },
+   {
+    "ad_variant_id": "ad_215",
+    "element": "Headline copy",
+    "proposed_change": "Test a shorter, benefit-led headline (e.g., 'Get your instant trade-in value') to see if reducing copy length lowers cost_per_outcome further.",
+    "reference": "Current copy: 'Check your current phone model and condition for an eligible trade-in estimate.'",
+    "source_id": "ad_215",
+    "support": "hypothesis",
+    "support_note": "No completed comparison in the brief varied headline copy. A/B test proposed below to establish whether a shorter headline improves cost_per_outcome."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_215 current copy 'Check your current phone model and condition for an eligible trade-in estimate.'",
+    "arm_B: ad_215 with shortened copy 'Get your instant trade-in value today.'"
+   ],
+   "varied": [
+    "Headline copy text"
+   ],
+   "held_fixed": [
+    "Device image (light silver finish, ad_215 media)",
+    "CTA 'Check trade-in value'",
+    "Audience (California trade-in eligible)",
+    "Placement (scope_1299)",
+    "Offer (trade-in estimate)",
+    "Destination",
+    "Budget allocation ($155 to ad_215)"
+   ],
+   "decision_rule": "Ship arm_B if cost_per_outcome is at or below arm_A's $7.04 and invalid_estimate_rate stays <=8%. Otherwise retain arm_A copy."
+  },
+  "answer_note": "SUMMARY OF PAST READOUT (ab-test_454): Two arms ran in scope_1299 with identical audience, placement, offer, destination, and CTA. The single varied element was the creative presentation (device image). arm_01 (ad_215, delivery_2263) showed a light silver metallic finish on the phone back (ad-limit_910 pass) and delivered 100 outcomes at $7.04 each with 5.97% invalid rate. arm_02 (ad_214, delivery_2262) showed a black device (ad-limit_909 fail) and delivered 74 outcomes at $9.51 each with 4.76% invalid rate. ad_215 wins on the primary metric (cost_per_outcome) by 26% while meeting the secondary limit. VERIFIED TRADE-IN ESTIMATE COUNT: 1 (ad_215, light silver device, eligible model/condition per ad-limit_910 pass). WHAT CAN GO LIVE TODAY: ad_215 at $155 in scope_1299 \u2014 it passes the creative rule and is the proven lower-cost arm. ad_214 is excluded (creative rule fail). The proposed follow-up A/B test varies only headline copy on the rollout-ready ad_215 creative."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.98,
+  "input_tokens": 1377,
+  "output_tokens": 1126,
+  "thinking_tokens": 0,
+  "total_tokens": 2503,
+  "attempts": 1,
+  "media": "",
+  "key": "9a8935ea96d49454782ec4a7",
+  "ts": "2026-12-13T02:52:37Z"
+ }
+}

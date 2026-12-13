@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_178",
+    "element": "Opening copy line",
+    "proposed_change": "Keep the opening line \"Open the assigned Payment Link in test mode before starting checkout.\" \u2014 it was the sole copy change in ab-test_80 and is associated with a 50% cost-per-outcome reduction ($8.81 \u2192 $4.40) and a 2\u00d7 outcome increase (42 \u2192 84) at equal spend.",
+    "reference": "ab-test_80: Arm B added an opening line to existing ad copy; cost_per_outcome dropped from $8.81 to $4.40; misrouting stayed under 2%.",
+    "source_id": "ab-test_80",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_80 changed exactly this element (added opening line). Primary metric cost_per_outcome improved from $8.81 to $4.40. Secondary limit live_mode_misrouting_rate 0.95% \u2264 2%. Both conditions met."
+   },
+   {
+    "ad_variant_id": "ad_178",
+    "element": "CTA text",
+    "proposed_change": "Keep CTA \"Learn More\" \u2014 it changed alongside the copy edit in ab-test_80 (from \"Sign Up\" to \"Learn More\"), so its individual contribution cannot be isolated. Do not revert to \"Sign Up\" without testing.",
+    "reference": "ab-test_80: CTA changed from \"Sign Up\" to \"Learn More\" simultaneously with the copy edit.",
+    "source_id": "ab-test_80",
+    "support": "hypothesis",
+    "support_note": "CTA change was bundled with the copy edit in ab-test_80; no completed comparison isolates CTA alone. A test holding copy fixed and varying only CTA (\"Learn More\" vs \"Sign Up\") would establish its independent effect."
+   },
+   {
+    "ad_variant_id": "ad_107",
+    "element": "Opening copy line",
+    "proposed_change": "Add the opening line \"Open the assigned Payment Link in test mode before starting checkout.\" to ad_107 to replicate the improvement seen in ad_178.",
+    "reference": "ab-test_80 showed this line drove cost_per_outcome from $8.81 to $4.40 in the same audience and placement.",
+    "source_id": "ab-test_80",
+    "support": "established",
+    "support_note": "The completed comparison ab-test_80 changed exactly this element and the result supports the recommendation on the primary metric (cost_per_outcome $8.81 \u2192 $4.40) while meeting the secondary limit (misrouting 0.95% \u2264 2%)."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_178 copy with opening line \"Open the assigned Payment Link in test mode before starting checkout.\" + CTA \"Learn More\" (current winner)",
+    "Arm B: ad_178 copy with opening line \"Open the assigned Payment Link in test mode before starting checkout.\" + CTA \"Sign Up\""
+   ],
+   "varied": [
+    "CTA text only (\"Learn More\" vs \"Sign Up\")"
+   ],
+   "held_fixed": [
+    "Opening copy line",
+    "Body copy",
+    "Media asset (video)",
+    "Audience eligibility (Small merchants working through their assigned Payment Link exercise)",
+    "Platform and placement (LinkedIn feed, US Eastern)",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Select the CTA with lower cost_per_outcome on first_completed_assigned_test_mode_checkout, provided live_mode_misrouting_rate \u2264 2% in both arms. If difference is not statistically significant at 95% confidence, retain \"Learn More\" as the incumbent."
+  },
+  "answer_note": "The account team can claim that adding the opening line \"Open the assigned Payment Link in test mode before starting checkout.\" to the ad copy is associated with a 50% reduction in cost_per_outcome ($8.81 \u2192 $4.40) and a doubling of qualifying outcomes (42 \u2192 84) at equal spend ($369.90 per arm). This claim is established by ab-test_80, which changed exactly that element (plus CTA) and met the secondary misrouting limit. The CTA change from \"Sign Up\" to \"Learn More\" was bundled and cannot be independently credited; a follow-up test isolating CTA is proposed. The improvement can be repeated by applying the same opening-line edit to ad_107 or any new ad targeting the same audience."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.3,
+  "input_tokens": 1326,
+  "output_tokens": 1099,
+  "thinking_tokens": 0,
+  "total_tokens": 2425,
+  "attempts": 1,
+  "media": "",
+  "key": "2e508b5b676f59139620e476",
+  "ts": "2026-12-13T03:01:48Z"
+ }
+}

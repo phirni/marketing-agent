@@ -1,0 +1,105 @@
+{
+ "case_id": "case_44",
+ "request": {
+  "case_id": "case_44",
+  "campaign_id": "campaign_11",
+  "question": "We can run one more $125 block for Barnes & Noble. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_50 and $25 for ad_51. These amounts already reflect returns and offer credits. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": "125",
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {
+  "ad_50": 22.0,
+  "ad_51": 25.0
+ },
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_50",
+   "scope_id": "scope_1380",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2374"
+   ],
+   "spend": 775.1,
+   "outcome_reports": [
+    "outcome-report_4984"
+   ],
+   "outcomes": 200,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2385"
+   ],
+   "sec": [
+    18,
+    420
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 4.676686879112372,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_51",
+   "scope_id": "scope_1380",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2375"
+   ],
+   "spend": 775.1,
+   "outcome_reports": [
+    "outcome-report_4986"
+   ],
+   "outcomes": 160,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2386"
+   ],
+   "sec": [
+    24,
+    496
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 4.160624435556702,
+   "notes": []
+  }
+ ],
+ "excluded": [],
+ "allocations": [
+  {
+   "ad_id": "ad_50",
+   "scope_id": "scope_1380",
+   "usd": 125.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_50@scope_1380: $125 stopped by budget",
+  "ad_51@scope_1380: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": []
+}

@@ -1,0 +1,69 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_159",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Keep the opening line \"Check when the Cozy Cottage playset can arrive before ordering.\" \u2014 it drove 64% more qualifying outcomes at 39% lower cost per outcome than the version without it.",
+    "reference": "ab-test_458: ad_159 (161 outcomes, $4.52/outcome) vs ad_50 (98 outcomes, $7.43/outcome); both meet late_gift_delivery_rate \u2264 8%.",
+    "source_id": "ab-test_458",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_458 changed exactly the opening line. Ad_159 (with opening line) outperformed ad_50 (without) on net_value ($4.52 vs $7.43 per outcome) and met the secondary limit (7.08% \u2264 8%). The comparison changed only the opening line; all other elements were held fixed."
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Add the opening line \"Check when the Cozy Cottage playset can arrive before ordering.\" to match ad_159's copy, which outperformed this variant on net_value.",
+    "reference": "ab-test_458: ad_50 lacked the opening line and produced 98 outcomes at $7.43 each vs ad_159's 161 outcomes at $4.52 each.",
+    "source_id": "ab-test_458",
+    "support": "established",
+    "support_note": "Same completed comparison ab-test_458. Ad_50 is the control without the opening line; adding it would align ad_50 with the winning arm. Result is established on the primary metric (net_value) with secondary limit met."
+   },
+   {
+    "ad_variant_id": "ad_159",
+    "element": "CTA label",
+    "proposed_change": "No change recommended. \"Shop now\" was held fixed across both arms and cannot be evaluated from this test.",
+    "reference": "ab-test_458 held CTA label fixed at \"Shop now\" in both arms.",
+    "source_id": "ab-test_458",
+    "support": "hypothesis",
+    "support_note": "CTA was not varied in ab-test_458. To evaluate CTA effectiveness, a new test would need to vary the CTA label (e.g., \"Shop now\" vs \"Order today\") while holding all other elements constant."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_159 copy with opening line \"Check when the Cozy Cottage playset can arrive before ordering.\" + CTA \"Shop now\" (current winner)",
+    "Arm B: ad_159 copy with opening line \"Check when the Cozy Cottage playset can arrive before ordering.\" + CTA \"Order today\""
+   ],
+   "varied": [
+    "CTA label (\"Shop now\" vs \"Order today\")"
+   ],
+   "held_fixed": [
+    "Opening ad copy line",
+    "Body copy",
+    "Media asset (video)",
+    "Audience eligibility (Gift shoppers browsing the Calico Critters playsets)",
+    "Platform and placement (Instagram feed)",
+    "Region (Northeast)",
+    "Delivery dates",
+    "Offer",
+    "Total arm spend"
+   ],
+   "decision_rule": "Select the arm with lower cost per qualifying outcome (net_value on retained_eligible_playset_order) provided its late_gift_delivery_rate remains \u2264 8%. If both arms meet the secondary limit, adopt the arm with the lower per-outcome cost. If the difference is not statistically significant at p < 0.05, retain the current CTA \"Shop now\" to avoid unnecessary change."
+  },
+  "answer_note": "Yes, the team can apply the proposed creative edit in Northeast before the next flight. The completed A/B test (ab-test_458) established that adding the opening line \"Check when the Cozy Cottage playset can arrive before ordering.\" (ad_159) significantly improved net_value \u2014 $4.52 per qualifying outcome vs $7.43 for the version without it (ad_50) \u2014 a 39% reduction in cost per outcome and 64% more outcomes on identical spend. Both arms met the secondary limit (late_gift_delivery_rate 7.08% and 7.14%, both \u2264 8%). The edit is supported by established evidence and is safe to deploy. Today's allocation ($125 to ad_159 in scope_169) already reflects the winning variant. The proposed test would explore CTA optimization as a next step, since CTA was held fixed in the completed comparison and remains untested."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.12,
+  "input_tokens": 1229,
+  "output_tokens": 1160,
+  "thinking_tokens": 0,
+  "total_tokens": 2389,
+  "attempts": 1,
+  "media": "",
+  "key": "89832ec355e670e47be05297",
+  "ts": "2026-12-13T03:08:58Z"
+ }
+}

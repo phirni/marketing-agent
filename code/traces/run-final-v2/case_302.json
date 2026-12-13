@@ -1,0 +1,144 @@
+{
+ "case_id": "case_302",
+ "request": {
+  "case_id": "case_302",
+  "campaign_id": "campaign_25",
+  "question": "Review the A/B report for retained Soundgear Clips orders. Can the team apply the proposed creative edit in California before the next flight? Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-17",
+  "decision_deadline": "2026-07-20",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_117",
+   "scope_id": "scope_229",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_678"
+   ],
+   "spend": 896.07,
+   "outcome_reports": [
+    "outcome-report_1412"
+   ],
+   "outcomes": 84,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_773"
+   ],
+   "sec": [
+    55,
+    590
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.09374267635340988,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_181",
+   "scope_id": "scope_229",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_679"
+   ],
+   "spend": 896.07,
+   "outcome_reports": [
+    "outcome-report_1414"
+   ],
+   "outcomes": 147,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_774"
+   ],
+   "sec": [
+    null,
+    721
+   ],
+   "sec_status": "pending",
+   "meets_limit": null,
+   "efficiency": 0.1640496836184673,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_118",
+   "scope_id": "scope_230",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_680"
+   ],
+   "spend": 761.6,
+   "outcome_reports": [
+    "outcome-report_1416"
+   ],
+   "outcomes": 182,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_776"
+   ],
+   "sec": [
+    63,
+    693
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2389705882352941,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_181",
+   "scope_id": "scope_229",
+   "why": "secondary metric pending at cutoff"
+  },
+  {
+   "ad_id": "ad_118",
+   "scope_id": "scope_230",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_117",
+   "scope_id": "scope_229",
+   "usd": 150.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_117@scope_229: $150 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_302"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_181\", \"element\": \"ad_copy_opening_line\", \"proposed_change\": \"Keep the added opening line 'See how the clip sits around your ear before choosing a pair.' before the existing body copy. This edit produced 43% more outcomes at 43% lower cost per outcome ($6.10 vs $10.67) at equal spend.\", \"reference\": \"ab-test_302: arm_02 (ad_181) delivered 147 outcomes at $6.10 each vs arm_01 (ad_117) 84 outcomes at $10.67 each, both on $896.07 spend.\", \"source_id\": \"ab-test_302\", \"support\": \"hypothesis\", \"support_note\": \"The completed A/B test changed exactly this element (added opening line) and the primary metric (cost_per_outcome) improved from $10.67 to $6.10. However, the secondary limit (eligible_soundgear_clips_return_rate \\u2264 10%) is still pending for ad_181 at cutoff. A completed return-rate measurement confirming \\u2264 10% would elevate this to 'established'.\"}, {\"ad_variant_id\": \"ad_117\", \"element\": \"ad_copy_opening_line\", \"proposed_change\": \"Add an opening line (e.g., 'See how the clip sits around your ear before choosing a pair.') before the current body copy, mirroring the ad_181 variant, to improve cost_per_outcome.\", \"reference\": \"ab-test_302: control ad_117 copy opens with 'Curious what open-ear clips look like on?' and achieved $10.67/outcome; ad_181 with added opening line achieved $6.10/outcome.\", \"source_id\": \"ab-test_302\", \"support\": \"hypothesis\", \"support_note\": \"Same evidence as above; cannot mark established until ad_181's return rate is confirmed \\u2264 10%. Once confirmed, this edit should be applied to ad_117 in California before the next flight.\"}, {\"ad_variant_id\": \"ad_181\", \"element\": \"secondary_metric_confirmation\", \"proposed_change\": \"Before applying the creative edit in California, confirm that ad_181's eligible_soundgear_clips_return_rate is \\u2264 10%. If it exceeds 10%, the copy edit cannot be adopted despite the cost advantage.\", \"reference\": \"Candidate table: ad_181 eligible_soundgear_clips_return_rate listed as 'pending'; excluded from eligibility at cutoff.\", \"source_id\": \"ab-test_302\", \"support\": \"hypothesis\", \"support_note\": \"The brief explicitly excludes ad_181 because the secondary metric is pending. No data yet confirms or denies compliance with the \\u2264 10% return-rate limit.\"}], \"test\": {\"arms\": [\"Arm A: ad_117 copy (control) \\u2014 'Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.' + CTA 'Shop now' + video\", \"Arm B: ad_181 copy (treatment) \\u2014 'See how the clip sits around your ear before choosing a pair. Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.' + CTA 'Shop now' + video\"], \"varied\": [\"Ad copy opening line (added 'See how the clip sits around your ear before choosing a pair.')\"], \"held_fixed\": [\"Audience eligibility (Shoppers comparing open-ear clips for daily use)\", \"Platform and placement (Instagram feed, California)\", \"Delivery dates\", \"Media asset (video)\", \"CTA label (Shop now)\", \"Total arm spend (equal budget per arm)\"], \"decision_rule\": \"Adopt the treatment (ad_181 copy) if cost_per_outcome is lower than control AND eligible_soundgear_clips_return_rate \\u2264 10%. If return rate exceeds 10%, retain control regardless of cost advantage. Run until both arms reach \\u2265 500 eligible orders to measure return rate with sufficient confidence.\"}, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_117\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Curious what open-ear clips look like on?\", \"source_id\": \"ad_117\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"The A/B test (ab-test_302) shows ad_181's added opening line reduced cost_per_outcome from $10.67 to $6.10 (\\u221243%) at equal spend. However, the team cannot yet apply the edit in California before the next flight because ad_181's eligible_soundgear_clips_return_rate is pending at cutoff and the secondary limit (\\u2264 10%) is unverified. Retained Soundgear Clips orders counted: 84 (ad_117) + 147 (ad_181) = 231 total qualifying outcomes across both arms. Recommendation: wait for ad_181's return-rate data to mature; if it confirms \\u2264 10%, apply the opening-line edit immediately. The proposed test above formalizes the decision gate.\"}}"
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_92",
+    "element": "caption",
+    "proposed_change": "Keep current copy unchanged: \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"",
+    "reference": "ad_92 return rate 9.35% meets the \u226410% secondary limit; cost_per_outcome $9.83 is higher but the only eligible candidate.",
+    "source_id": "ab-test_161",
+    "support": "established",
+    "support_note": "ab-test_161 completed the comparison. ad_92 is the only candidate meeting the secondary limit (9.35% \u2264 10%). The test result cannot be credited to the change because the assignment is not described as randomized for every arm, but ad_92 remains the compliant option."
+   },
+   {
+    "ad_variant_id": "ad_173",
+    "element": "caption",
+    "proposed_change": "Do not ship. The added line \"Check available Air Monarch IV sizes before ordering.\" produced a 10.46% return rate, exceeding the 10% limit.",
+    "reference": "ad_173 return rate 57/545 = 10.46% misses the \u226410% secondary limit.",
+    "source_id": "ab-test_161",
+    "support": "established",
+    "support_note": "ab-test_161 completed the comparison. ad_173's return rate of 10.46% exceeds the 10% limit, disqualifying it despite a lower cost_per_outcome of $5.65. The test supports that the size-check copy may attract orders with higher return propensity, but the result cannot be causally attributed because the assignment is not described as randomized for every arm."
+   },
+   {
+    "ad_variant_id": "ad_92",
+    "element": "caption",
+    "proposed_change": "Follow-up test: add a sizing-fit qualifier such as \"True to size. See available sizes for the Nike Air Monarch IV.\" to reduce return risk while retaining the size prompt.",
+    "reference": "ad_173's size-check line correlated with higher returns (10.46% vs 9.35%); a fit-clarifying phrase may reduce return propensity.",
+    "source_id": "ab-test_161",
+    "support": "hypothesis",
+    "support_note": "No completed test varied a fit-qualifier phrase. A new two-arm test is needed to establish whether adding a sizing-fit note reduces the return rate below 10% while preserving the cost advantage seen in ad_173."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Control: ad_92 copy \u2014 \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"",
+    "Treatment: ad_92 copy with fit qualifier \u2014 \"True to size. A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\""
+   ],
+   "varied": [
+    "Caption: add \"True to size.\" as a leading fit-clarifying phrase before the existing copy"
+   ],
+   "held_fixed": [
+    "CTA (\"Shop Now\")",
+    "Media image",
+    "Market (California)",
+    "Channel and delivery dates",
+    "Offer",
+    "Spend per arm ($638.85)",
+    "Mutually exclusive assignment roster with deduplication"
+   ],
+   "decision_rule": "Ship the treatment only if eligible_air_monarch_iv_return_rate \u2264 10% AND cost_per_outcome on retained_eligible_air_monarch_iv_order is lower than the control arm's $9.83. If the treatment return rate exceeds 10%, retain the control copy unchanged."
+  },
+  "answer_note": "Keep ad_92 live in scope_208 at $125 (fixed allocation). The completed comparison (ab-test_161) shows ad_173 achieved a lower cost_per_outcome ($5.65 vs $9.83) but its return rate of 10.46% breaches the \u226410% secondary limit, so it cannot ship. The test supports that the size-check caption may drive more outcomes at lower cost, but the assignment is not described as randomized for every arm, so the difference cannot be credited to the change. The proposed follow-up test adds a \"True to size\" fit qualifier to ad_92's copy to attempt to capture ad_173's cost advantage while keeping returns compliant."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.94,
+  "input_tokens": 1302,
+  "output_tokens": 1079,
+  "thinking_tokens": 0,
+  "total_tokens": 2381,
+  "attempts": 1,
+  "media": "",
+  "key": "a31818bb738ed5846da87ee0",
+  "ts": "2026-12-13T03:03:16Z"
+ }
+}

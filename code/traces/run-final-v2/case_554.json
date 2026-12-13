@@ -1,0 +1,136 @@
+{
+ "case_id": "case_554",
+ "request": {
+  "case_id": "case_554",
+  "campaign_id": "campaign_24",
+  "question": "The client asks why starter projects created and the final result disagree. Where should the next $145 go? Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-06",
+  "decision_deadline": "2026-02-09",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_113",
+   "scope_id": "scope_617",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1254"
+   ],
+   "spend": 689.76,
+   "outcome_reports": [
+    "outcome-report_2633"
+   ],
+   "outcomes": 96,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1323"
+   ],
+   "sec": [
+    63,
+    864
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.13917884481558804,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_114",
+   "scope_id": "scope_617",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1255"
+   ],
+   "spend": 689.76,
+   "outcome_reports": [
+    "outcome-report_2632"
+   ],
+   "outcomes": 144,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1324"
+   ],
+   "sec": [
+    84,
+    1200
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.20876826722338204,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_113",
+   "scope_id": "scope_618",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1256"
+   ],
+   "spend": 689.76,
+   "outcome_reports": [
+    "outcome-report_2635"
+   ],
+   "outcomes": 276,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1325"
+   ],
+   "sec": [
+    120,
+    1584
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.4001391788448156,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_113",
+   "scope_id": "scope_618",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_114",
+   "scope_id": "scope_617",
+   "usd": 145.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_114@scope_617: $145 stopped by budget",
+  "ad_113@scope_617: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": []
+}

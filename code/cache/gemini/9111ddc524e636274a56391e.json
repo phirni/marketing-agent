@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_180",
+    "element": "Opening copy line",
+    "proposed_change": "Keep the opening line \"Run the required workflow before publishing your first project.\" \u2014 it is the credited edit that drove cost_per_outcome from $10.17 to $4.48 (\u221256%) while post_publish_verification_failure_rate stayed under 10% (9.38%).",
+    "reference": "ab-test_613: arm_02 $4.48/outcome vs arm_01 $10.17/outcome; failure rate 9.38% \u2264 10%",
+    "source_id": "ab-test_613",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly this element (added opening line) and the result on the primary metric (cost_per_outcome) improved 56% while the secondary limit was met."
+   },
+   {
+    "ad_variant_id": "ad_180",
+    "element": "CTA label",
+    "proposed_change": "Keep the \"Learn More\" CTA \u2014 it was added alongside the opening line in the winning arm and cannot be isolated as independently beneficial.",
+    "reference": "ab-test_613: CTA changed from \"None\" to \"Learn More\" in Arm B; both changes shipped together",
+    "source_id": "ab-test_613",
+    "support": "hypothesis",
+    "support_note": "CTA change was bundled with the copy change in ab-test_613; no isolated test exists. A test of ad_180 copy with CTA removed vs. current would establish whether the CTA independently contributes."
+   },
+   {
+    "ad_variant_id": "ad_113",
+    "element": "Opening copy line",
+    "proposed_change": "Add the opening line \"Run the required workflow before publishing your first project.\" to ad_113 to replicate the winning pattern if ad_113 is ever reactivated.",
+    "reference": "ab-test_613: ad_113 lacks the opening line and delivered $10.17/outcome vs $4.48 for ad_180",
+    "source_id": "ab-test_613",
+    "support": "established",
+    "support_note": "The completed comparison directly shows that adding this line reduced cost_per_outcome by 56% while keeping failure rate under 10%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_180 copy with opening line + \"Learn More\" CTA (current winner)",
+    "Arm B: ad_180 copy with opening line + no CTA label"
+   ],
+   "varied": [
+    "CTA label (\"Learn More\" vs. none)"
+   ],
+   "held_fixed": [
+    "Opening copy line",
+    "Body copy",
+    "Media asset (video)",
+    "Audience eligibility",
+    "Platform and placement",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Adopt the arm with lower cost_per_outcome on verified_first_published_working_project, provided its post_publish_verification_failure_rate remains \u2264 10%. If the difference is not statistically significant at 95% confidence, retain the current CTA (\"Learn More\") as default."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_613 is a completed comparison that changed the opening copy line (and CTA) and showed a 56% reduction in cost_per_outcome ($10.17 \u2192 $4.48) with the secondary limit met (9.38% \u2264 10%). The claim is established for the bundled edit (opening line + CTA). To isolate the opening line's independent contribution, a follow-up test removing the CTA from ad_180 is proposed. The winning pattern can be repeated by applying the opening line to any future creative targeting new builders working from the supplied Lovable brief."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.48,
+  "input_tokens": 1218,
+  "output_tokens": 952,
+  "thinking_tokens": 0,
+  "total_tokens": 2170,
+  "attempts": 1,
+  "media": "",
+  "key": "9111ddc524e636274a56391e",
+  "ts": "2026-12-13T03:11:18Z"
+ }
+}

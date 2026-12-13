@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_188",
+    "element": "ad_copy_language",
+    "proposed_change": "Keep Marathi copy: \"\u092a\u0902\u091a\u0935\u091f\u0940, \u0928\u093e\u0936\u093f\u0915\u092e\u0927\u094d\u092f\u0947 \u0906\u0939\u093e\u0924? \u0905\u092e\u0942\u0932 \u0938\u094d\u0915\u0942\u092a\u093f\u0902\u0917 \u092a\u093e\u0930\u094d\u0932\u0930\u0932\u093e \u092d\u0947\u091f \u0926\u094d\u092f\u093e \u0906\u0923\u093f \u0915\u093e\u0909\u0902\u091f\u0930\u0935\u0930 \u0924\u0941\u092e\u091a\u094d\u092f\u093e \u0906\u0935\u0921\u0940\u091a\u093e \u092b\u094d\u0932\u0947\u0935\u0930 \u0928\u093f\u0935\u0921\u093e.\"",
+    "reference": "ab-test_638: Marathi arm (ad_188) achieved $4.28/outcome vs English arm (ad_71) at $7.23/outcome on identical spend ($115.62). Invalid code rates both under 10%.",
+    "source_id": "ab-test_638",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_638 changed exactly the ad copy language (English\u2192Marathi), held all other elements fixed, and Marathi won on primary metric (cost_per_outcome $4.28 vs $7.23) while secondary limit was met (8.41% \u2264 10%)."
+   },
+   {
+    "ad_variant_id": "ad_188",
+    "element": "media_image_crop",
+    "proposed_change": "Ship the signed placement crop: display only the top 76% of the storefront image to remove any visible address that may conflict with the Panchvati, Nashik location claim. Copy and CTA unchanged.",
+    "reference": "Creative team approved crop; request requires correct location or no other store address visible. No test in the brief isolates the crop effect.",
+    "source_id": null,
+    "support": "hypothesis",
+    "support_note": "No completed comparison in the brief tested the cropped image. To establish: run a two-arm test (full image vs top-76% crop) with Marathi copy, same audience, and measure cost_per_outcome on verified eligible in-store purchases with invalid_campaign_code_rate \u2264 10%."
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "element": "ad_copy_language",
+    "proposed_change": "Do not scale English copy. Retire or deprioritize ad_71 in favour of Marathi ad_188.",
+    "reference": "ab-test_638: English arm cost $7.23/outcome vs Marathi $4.28/outcome \u2014 69% higher cost per outcome.",
+    "source_id": "ab-test_638",
+    "support": "established",
+    "support_note": "The completed comparison directly isolated language as the changed element; English copy lost on the primary metric while meeting the secondary limit, so the evidence supports not scaling it."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_188 with full storefront image (current)",
+    "Arm B: ad_188 with top-76% crop (signed placement crop)"
+   ],
+   "varied": [
+    "media_image_crop (full vs top 76%)"
+   ],
+   "held_fixed": [
+    "ad copy (Marathi)",
+    "CTA (\"Learn more\")",
+    "audience eligibility",
+    "platform and placement",
+    "delivery dates",
+    "offer",
+    "destination",
+    "total arm spend"
+   ],
+   "decision_rule": "Ship the crop if Arm B cost_per_outcome \u2264 Arm A cost_per_outcome on verified eligible in-store purchases AND invalid_campaign_code_rate \u2264 10% in both arms. If Arm B is worse on primary metric, retain full image."
+  },
+  "answer_note": "What can go live: ad_188 (Marathi copy, $4.28/outcome, 8.41% invalid code rate) with the approved top-76% crop to ensure no conflicting address is visible. The historical test (ab-test_638) isolated ad copy language (English vs Marathi) as the single changed element; all other variables including media asset, CTA, audience, and spend were held fixed. Marathi copy won decisively on cost_per_outcome. The crop itself has not been tested and requires the proposed A/B test before confirming it does not degrade performance."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 7.34,
+  "input_tokens": 1370,
+  "output_tokens": 990,
+  "thinking_tokens": 0,
+  "total_tokens": 2360,
+  "attempts": 1,
+  "media": "",
+  "key": "c3f672579e5c05281be66ab7",
+  "ts": "2026-12-13T02:55:40Z"
+ }
+}

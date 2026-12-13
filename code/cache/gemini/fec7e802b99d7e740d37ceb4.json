@@ -1,0 +1,77 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_195",
+    "element": "Creative compliance \u2014 Fold8 screen visibility",
+    "proposed_change": "Cannot go live today. ad_195 fails two creative rules: the Fold8 screen is never visible to viewers (0.00\u20135.20s) and no 'Quick Share' label appears on screen. The screen must be angled toward camera and the Quick Share label must be legible before this edit can run.",
+    "reference": "ad-limit_789: visual_present 'Fold8 screen visible to viewers' -> fail; ad-limit_789: onscreen_text_present 'Quick Share label on the Fold8 screen' -> fail",
+    "source_id": "ad_195",
+    "support": "established",
+    "support_note": "ab-test_456 confirmed ad_195 achieves $8.34/outcome (25.8% lower CPA than ad_194's $11.24) with return rate 6.56% (\u226410%), but the creative is excluded from live delivery due to two rule failures. The performance lift is real but unusable until the screen-visibility and label issues are fixed."
+   },
+   {
+    "ad_variant_id": "ad_194",
+    "element": "Video playback window (opening segment)",
+    "proposed_change": "ad_194 is the only rollout-ready edit today. Its playback window starts at 7.80s, skipping the first 7.80s of the video. The team should investigate whether the opening segment (0.00\u20137.80s) contains a hook that, if included, could improve early-segment retention and lower CPA toward ad_195's level.",
+    "reference": "ad_194 played 7.80-12.00s; ad_195 played 0.00-5.20s",
+    "source_id": "ab-test_456",
+    "support": "hypothesis",
+    "support_note": "The two arms played different video windows, so the CPA difference conflates creative content with playback timing. A test that holds the playback window constant while varying one creative element would isolate the true driver."
+   },
+   {
+    "ad_variant_id": "ad_194",
+    "element": "CTA click efficiency in mid-segment (9.15\u201310.79s)",
+    "proposed_change": "Keep. Segment video-segment_526 (9.15\u201310.79s) generated 91 CTA clicks from 11,785\u21929,249 plays \u2014 the highest click count of any segment \u2014 coinciding with the 'Quick Share' label appearing on screen at 9.05\u201311.30s. This is the strongest engagement moment and should be preserved.",
+    "reference": "video-segment_526 9.15-10.79s plays 11785->9249, CTA clicks 91; ad-limit_790: 'Quick Share' text appears at 9.05-11.30s",
+    "source_id": "ad_194",
+    "support": "established",
+    "support_note": "Segment-level data from the live delivery of ad_194 shows the Quick Share demonstration segment drives the most CTA clicks. This is observed in the current live creative, not a comparison, so it is established as a keep."
+   },
+   {
+    "ad_variant_id": "ad_195",
+    "element": "CTA click efficiency in mid-segment (1.67\u20133.70s)",
+    "proposed_change": "If the screen-visibility and label issues are fixed, keep. Segment video-segment_529 (1.67\u20133.70s) generated 78 CTA clicks from 9,384\u21927,364 plays \u2014 the highest click count in ad_195's window \u2014 suggesting the early-video content resonates strongly with switchers.",
+    "reference": "video-segment_529 1.67-3.70s plays 9384->7364, CTA clicks 78",
+    "source_id": "ad_195",
+    "support": "hypothesis",
+    "support_note": "ad_195 cannot run today due to rule failures. The segment-level CTA data is promising but must be re-validated after creative fixes and under a controlled playback window to confirm the lift is attributable to content rather than timing."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_194 creative (current rollout-ready edit) with playback window extended to 0.00\u201312.00s (full video)",
+    "Arm B: ad_194 creative (current rollout-ready edit) with playback window held at 7.80\u201312.00s (current delivery)"
+   ],
+   "varied": [
+    "Video playback window start time (0.00s vs. 7.80s)"
+   ],
+   "held_fixed": [
+    "Creative (ad_194)",
+    "Audience (eligible Fold8 switchers, scope_1303)",
+    "Placement",
+    "Offer",
+    "Destination",
+    "CTA ('Learn More')",
+    "Copy ('Explore what you can do on the Galaxy Z Fold8.')",
+    "Budget allocation ($160)"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on retained_eligible_fold8_switcher_order. If the extended-window arm (0.00\u201312.00s) achieves CPA \u2264 $11.24 (ad_194's current CPA) with eligible_fold8_return_rate \u2264 10%, adopt the extended window. If CPA is higher or return rate exceeds 10%, keep the current 7.80\u201312.00s window. If CPA is lower but return rate exceeds 10%, reject. This isolates whether the playback window (not creative content) drives the CPA gap between ad_194 and ad_195."
+  },
+  "answer_note": "Of the two edits shown to switchers, only ad_194 is rollout-ready today \u2014 ad_195 is excluded because the Fold8 screen is never visible to viewers and no 'Quick Share' label appears on screen (ad-limit_789, frames 0.00\u20135.20s). The completed A/B test (ab-test_456) shows ad_195 at $8.34/outcome vs. ad_194 at $11.24/outcome (a 25.8% CPA advantage), with both arms meeting the \u226410% return-rate limit (7.46% and 6.56% respectively). However, the two arms played different video windows (ad_194: 7.80\u201312.00s; ad_195: 0.00\u20135.20s), so the CPA gap cannot be cleanly attributed to creative content alone. The team can use ad_194's full performance data today ($11.24 CPA, 7.46% return rate) and should fix ad_195's screen-visibility and label issues before considering it for renewal. The proposed follow-up test extends ad_194's playback window to 0.00\u201312.00s to isolate whether the opening segment content \u2014 which ad_195's window captured \u2014 is the driver of the observed CPA difference. Today's $160 allocation to ad_194 in scope_1303 is unchanged."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.88,
+  "input_tokens": 1922,
+  "output_tokens": 1800,
+  "thinking_tokens": 0,
+  "total_tokens": 3722,
+  "attempts": 1,
+  "media": "",
+  "key": "fec7e802b99d7e740d37ceb4",
+  "ts": "2026-12-13T03:08:43Z"
+ }
+}

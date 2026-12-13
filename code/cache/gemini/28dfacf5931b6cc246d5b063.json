@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_143",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Keep the opening line \"Check your dresser model before requesting the free anchoring kit.\" as the lead sentence. This is the only element changed in ab-test_539 and it is associated with a 53.8% cost-per-outcome reduction ($7.95 \u2192 $3.67) while rejection rate stayed under 12%.",
+    "reference": "ab-test_539: Arm B (ad_143) added opening line; cost_per_outcome $3.67 vs $7.95; rejection 11.02% vs 10.71%",
+    "source_id": "ab-test_539",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly one element (added opening line). Primary metric improved 53.8% and secondary limit (\u226412% rejection) met in both arms. Evidence supports keeping this edit."
+   },
+   {
+    "ad_variant_id": "ad_143",
+    "element": "Opening line \u2014 replication in other geographies",
+    "proposed_change": "Replicate the ad_143 copy structure (opening line + original body) in other city/region deliveries to test whether the cost-per-outcome improvement generalizes beyond New York City.",
+    "reference": "ab-test_539 ran only in New York City on 2025-12-06; no cross-geo evidence exists",
+    "source_id": "ab-test_539",
+    "support": "hypothesis",
+    "support_note": "Test was limited to NYC. A new two-arm test in a second geography (e.g., Los Angeles or Chicago) with the same copy split would establish generalizability."
+   },
+   {
+    "ad_variant_id": "ad_143",
+    "element": "CTA label",
+    "proposed_change": "No change recommended. CTA \"Learn More\" was held fixed in the test; no evidence supports altering it.",
+    "reference": "ab-test_539 held CTA label fixed across both arms",
+    "source_id": "ab-test_539",
+    "support": "hypothesis",
+    "support_note": "CTA was not varied, so no causal evidence exists. A future test could vary CTA (e.g., \"Request Kit\" vs \"Learn More\") but is not warranted by current data."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_01 copy (no opening line) in a new geography (e.g., Los Angeles)",
+    "Arm B: ad_143 copy (with opening line \"Check your dresser model before requesting the free anchoring kit.\") in same geography"
+   ],
+   "varied": [
+    "Opening line presence (ad_01 vs ad_143 copy)"
+   ],
+   "held_fixed": [
+    "Audience segment (Dresser owners looking up anchoring instructions)",
+    "Platform and placement (Instagram feed)",
+    "Media image asset",
+    "CTA label (Learn More)",
+    "Offer (free anchoring kit)",
+    "Delivery dates",
+    "Total arm spend (equal split)"
+   ],
+   "decision_rule": "Adopt ad_143 copy in the new geography if cost_per_outcome on confirmed_eligible_kit_request is at least 20% lower than ad_01 AND kit_eligibility_rejection_rate remains \u226412%. If either condition fails, retain ad_01 copy in that geography."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_539 changed exactly one element (added the opening line \"Check your dresser model before requesting the free anchoring kit.\") and produced a 53.8% reduction in cost_per_outcome ($7.95 \u2192 $3.67) with rejection rate still under 12% (11.02%). This is an established finding for New York City on Instagram feed. To repeat it, the proposed test would replicate the same copy split in a second geography to confirm generalizability before scaling the edit beyond NYC."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.56,
+  "input_tokens": 1228,
+  "output_tokens": 992,
+  "thinking_tokens": 0,
+  "total_tokens": 2220,
+  "attempts": 1,
+  "media": "",
+  "key": "28dfacf5931b6cc246d5b063",
+  "ts": "2026-12-13T02:54:06Z"
+ }
+}

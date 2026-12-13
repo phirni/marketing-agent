@@ -1,0 +1,83 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_76",
+    "element": "CTA",
+    "proposed_change": "Keep CTA as 'Book Now' \u2014 it is the only CTA that passes the creative rule and is present in the eligible unit.",
+    "reference": "ad_76 served CTA is 'Book Now' \u2192 pass; ad_75 served CTA 'Learn More' \u2192 fail",
+    "source_id": "ad-limit_692",
+    "support": "established",
+    "support_note": "Completed comparison: ad_76 (CTA 'Book Now') passed the creative rule and is eligible; ad_75 (CTA 'Learn More') failed. ad_76 is the only reservable unit."
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "element": "Artwork / visual",
+    "proposed_change": "Keep the 'RENAULT KANGOO E-TECH ELECTRIC' text overlay on the image to clearly identify the electric trim. This is the exact cue that belongs in future dealer-calendar artwork.",
+    "reference": "ad_76 artwork displays 'RENAULT KANGOO E-TECH ELECTRIC' above the vehicle \u2192 pass; ad_75 artwork shows a visible exhaust pipe (combustion model) \u2192 fail",
+    "source_id": "ad-limit_692",
+    "support": "established",
+    "support_note": "Completed comparison: ad_76's explicit E-Tech Electric text overlay passed the visual_present rule; ad_75's combustion-model image (visible exhaust pipe) failed. The text cue is the distinguishing element."
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "element": "Copy",
+    "proposed_change": "Keep the 'participating Renault dealer' language in the ad copy \u2014 it satisfies the participating-dealer invitation rule and is required for dealer-calendar eligibility.",
+    "reference": "ad_76 copy mentions 'participating Renault dealer' \u2192 pass; ad_75 copy has no dealer invitation \u2192 fail",
+    "source_id": "ad-limit_692",
+    "support": "established",
+    "support_note": "Completed comparison: ad_76's copy explicitly names a participating dealer and passed; ad_75 lacked any dealer invitation and failed."
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "element": "CTA",
+    "proposed_change": "If ad_75 is ever revised for dealer-calendar use, change CTA from 'Learn More' to 'Book Now'.",
+    "reference": "ad_75 served CTA 'Learn More' \u2192 fail on cta_equals rule",
+    "source_id": "ad-limit_695",
+    "support": "hypothesis",
+    "support_note": "No completed test varied CTA alone while holding other elements fixed. A/B test needed: same artwork and copy, CTA 'Learn More' vs. 'Book Now', measure cost_per_outcome with no_show_rate \u2264 18%."
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "element": "Artwork / visual",
+    "proposed_change": "If ad_75 is revised, replace the combustion-model image (visible exhaust pipe) with an image that explicitly labels or shows the E-Tech Electric trim.",
+    "reference": "ad_75 artwork has visible exhaust pipe \u2192 fail; ad_76 artwork has 'RENAULT KANGOO E-TECH ELECTRIC' text \u2192 pass",
+    "source_id": "ad-limit_695",
+    "support": "hypothesis",
+    "support_note": "No isolated test of artwork alone. A/B test needed: same copy and CTA, combustion image vs. E-Tech Electric labeled image, measure cost_per_outcome with no_show_rate \u2264 18%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_75 copy + 'Learn More' CTA + combustion-model artwork (current ad_75)",
+    "Arm B: ad_75 copy + 'Book Now' CTA + combustion-model artwork (CTA-only change)"
+   ],
+   "varied": [
+    "CTA text ('Learn More' vs. 'Book Now')"
+   ],
+   "held_fixed": [
+    "Ad copy wording",
+    "Artwork / image",
+    "Targeting (scope_1375, Greater London)",
+    "Daily budget per arm",
+    "Dealer-calendar placement"
+   ],
+   "decision_rule": "Select the arm with lower cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, provided dealer_no_show_rate \u2264 18%. If both arms meet the secondary limit, pick the lower cost_per_outcome. If neither meets the limit, no arm is bookable."
+  },
+  "answer_note": "Only ad_76 can be reserved for the dealer-calendar placement today. It passes all three creative rules (CTA 'Book Now', E-Tech Electric visual cue, participating-dealer invitation) with cost_per_outcome $6.27 and no_show_rate 14.29% (within the 18% limit). ad_75 fails all three rules. The exact cue that belongs in future dealer-calendar artwork is the explicit 'RENAULT KANGOO E-TECH ELECTRIC' text overlay on the image, as demonstrated in ad_76 \u2014 this distinguishes the electric trim from combustion models (ad_75's exhaust-pipe image failed). Today's fixed allocation ($128 to ad_76, $27 unallocated) is unchanged."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 12.96,
+  "input_tokens": 1255,
+  "output_tokens": 1307,
+  "thinking_tokens": 0,
+  "total_tokens": 2562,
+  "attempts": 1,
+  "media": "",
+  "key": "f1e3d47166910f20402cbc1c",
+  "ts": "2026-12-13T02:55:17Z"
+ }
+}

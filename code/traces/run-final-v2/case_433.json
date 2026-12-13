@@ -1,0 +1,169 @@
+{
+ "case_id": "case_433",
+ "request": {
+  "case_id": "case_433",
+  "campaign_id": "campaign_05",
+  "question": "Postman needs its US general-guide rollout and an A/B design for a first line aimed at platform engineering leads. Keep the general PDF and current CTA. Use the signed test inventory, choose the largest feasible slot with a settled result by February 25, or explain what inventory or timing change would make a trial possible. Credit the first confirmed delivery of the advertised guide per eligible person.",
+  "as_of": "2026-02-22",
+  "decision_deadline": "2026-02-25",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_24",
+   "scope_id": "scope_253",
+   "eligible": true,
+   "scope_cap": 110.0,
+   "limit_id": "ad-limit_698",
+   "pair_cap": 110.0,
+   "deliveries": [
+    "delivery_715"
+   ],
+   "spend": 90.0,
+   "outcome_reports": [
+    "outcome-report_1486"
+   ],
+   "outcomes": 17,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_813"
+   ],
+   "sec": [
+    1,
+    18
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.18888888888888888,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_25",
+   "scope_id": "scope_254",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_716"
+   ],
+   "spend": 90.0,
+   "outcome_reports": [
+    "outcome-report_1488"
+   ],
+   "outcomes": 13,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_814"
+   ],
+   "sec": [
+    1,
+    14
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.14444444444444443,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_27",
+   "scope_id": "scope_255",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_717"
+   ],
+   "spend": 214.0,
+   "outcome_reports": [],
+   "outcomes": null,
+   "outcome_status": "unavailable",
+   "secondary_reports": [],
+   "sec": [
+    null,
+    null
+   ],
+   "sec_status": "unavailable",
+   "meets_limit": null,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_24",
+   "scope_id": "scope_256",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_718"
+   ],
+   "spend": 75.0,
+   "outcome_reports": [
+    "outcome-report_1490"
+   ],
+   "outcomes": 30,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_815"
+   ],
+   "sec": [
+    1,
+    31
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.4,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_25",
+   "scope_id": "scope_254",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_27",
+   "scope_id": "scope_255",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_24",
+   "scope_id": "scope_256",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_24",
+   "scope_id": "scope_253",
+   "usd": 110.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  }
+ ],
+ "unallocated": 30.0,
+ "blockers": [
+  "ad_24@scope_253: $110 stopped by placement cap"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": []
+}

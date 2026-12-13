@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_200",
+    "element": "creative edit \u2014 extend video to include the 31.70\u201335.80s segment from ad_201",
+    "proposed_change": "Create a new cut of ad_200 that appends the 31.70\u201335.80s footage from ad_201 (which lacks training captions and shows side-profile fit shots) to the existing 0.40\u20134.40s forward-facing running footage, producing a longer video that combines ad_200's compliant opening with ad_201's higher-converting later segment.",
+    "reference": "ad_200 plays 0.40\u20134.40s with CTA clicks 49+82+66=197; ad_201 plays 31.70\u201335.80s with CTA clicks 47+78+63=188. ad_201 achieved $9.94/outcome vs ad_200 $13.45/outcome despite failing creative rules.",
+    "source_id": "ab-test_71",
+    "support": "hypothesis",
+    "support_note": "The completed comparison (ab-test_71) established ad_201's later segment delivers 26% lower cost_per_outcome ($9.94 vs $13.45) with a compliant return rate (6.35% vs 6.67%). However, ad_201 failed creative rules (no training caption, side-profile present at 33.45\u201335.20s). A new test must confirm the combined cut passes all creative rules while retaining ad_201's conversion advantage."
+   },
+   {
+    "ad_variant_id": "ad_200",
+    "element": "onscreen_text_present 'training caption'",
+    "proposed_change": "Keep the existing on-screen text 'Signed up for a 5K with my runner sister... accidentally joined training camp' at 0.40\u20134.40s. This is the only element that passes the training-caption rule and is required for eligibility.",
+    "reference": "ad_200 observation: onscreen_text_present 'training caption' -> pass at 0.40-4.40s; ad_201 observation: same rule -> fail at 31.70-35.80s ('No training-related captions or text overlays are visible').",
+    "source_id": "ad_200",
+    "support": "established",
+    "support_note": "ab-test_71 confirmed ad_200 passes all creative rules (verified_pass) while ad_201 fails two rules. The training caption is present in ad_200's 0.40\u20134.40s window and absent in ad_201's 31.70\u201335.80s window. Removing it would disqualify the creative."
+   },
+   {
+    "ad_variant_id": "ad_200",
+    "element": "visual_absent 'fit-only side profile'",
+    "proposed_change": "Keep the three_quarter/toward_camera framing at 0.40\u20134.40s. Do not introduce side-profile shots (as seen in ad_201 at 33.45\u201335.20s) into the approved creative.",
+    "reference": "ad_200 shot log: three_quarter 0.40-4.40s (pass); ad_201 shot log: side_profile at 33.45-34.70s, 34.70-35.20s (fail).",
+    "source_id": "ad_200",
+    "support": "established",
+    "support_note": "ab-test_71 confirmed ad_200 passes the visual_absent rule with three_quarter framing throughout. ad_201's side_profile shots at 33.45\u201335.20s caused a rule failure. Any edit must avoid side-profile-only framing."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_200 current creative (0.40\u20134.40s, three_quarter framing, training caption present) \u2014 control",
+    "arm_B: ad_200 extended cut (0.40\u20134.40s retained + appended 31.70\u201335.80s footage from ad_201 with training caption overlaid and side-profile shots replaced by three_quarter/toward_camera angles) \u2014 treatment"
+   ],
+   "varied": [
+    "video duration and appended footage segment (31.70\u201335.80s added to the creative)"
+   ],
+   "held_fixed": [
+    "copy: 'See how JBL Soundgear Clips sit on the ear during an everyday workout.'",
+    "CTA: 'Shop now'",
+    "audience: eligible randomized California open-ear placement",
+    "placement: scope_1094",
+    "offer and destination",
+    "training caption text: 'Signed up for a 5K with my runner sister... accidentally joined training camp' (must appear across full duration)",
+    "camera framing: three_quarter/toward_camera only (no side_profile)",
+    "daily budget: $150"
+   ],
+   "decision_rule": "Primary: cost_per_outcome on retained_eligible_soundgear_clips_order. Arm_B wins if its cost_per_outcome is at least 15% lower than arm_A's AND eligible_soundgear_clips_return_rate <= 10%. If arm_B fails the return-rate limit or does not beat arm_A by 15%, retain arm_A. Run until each arm reaches >=50 qualifying outcomes or 14 days, whichever comes first."
+  },
+  "answer_note": "COMPLETED TRIAL (ab-test_71): Two arms were compared on identical spend ($685.71 each). Arm 1 (ad_200, delivery_1978) delivered 51 outcomes at $13.45/outcome with 6.67% return rate. Arm 2 (ad_201, delivery_1979) delivered 69 outcomes at $9.94/outcome with 6.35% return rate. What changed: the presentation window \u2014 ad_200 played 0.40\u20134.40s (forward-facing running with training caption), ad_201 played 31.70\u201335.80s (later segment without training caption, with side-profile fit shots). ad_201 achieved 26% lower cost_per_outcome but FAILED two creative rules: (1) onscreen_text_present 'training caption' \u2014 no training-related captions visible at 31.70\u201335.80s; (2) visual_absent 'fit-only side profile' \u2014 side_profile shots at 33.45\u201334.70s and 34.70\u201335.20s. Only ad_200 is eligible to go live today (verified_pass on all rules). ad_201 is excluded. The proposed test extends ad_200's compliant creative to include the higher-converting later footage while overlaying the training caption and replacing side-profile angles with three_quarter framing to pass all rules."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.95,
+  "input_tokens": 2104,
+  "output_tokens": 1719,
+  "thinking_tokens": 0,
+  "total_tokens": 3823,
+  "attempts": 1,
+  "media": "",
+  "key": "27964c30d0e6aa580716884d",
+  "ts": "2026-12-13T03:01:27Z"
+ }
+}

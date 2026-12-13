@@ -1,0 +1,52 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_160",
+    "element": "Opening hook line",
+    "proposed_change": "Keep the opening line \"See which team owns a charge before your next AI-spend review.\" as the lead hook. This single addition reduced cost_per_outcome from $7.78 to $3.42 (\u221256%) while keeping no-show rate at 19.20% (\u226420%).",
+    "reference": "ab-test_48: ad_160 (Arm B) added opening line vs ad_54 (Arm A) control; $3.42 vs $7.78 per outcome on identical $342.36 spend.",
+    "source_id": "ab-test_48",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_48 varied exactly one element (added opening line). Ad_160 outperformed ad_54 on primary metric cost_per_outcome ($3.42 vs $7.78) and met secondary limit (19.20% \u2264 20%). Same audience, platform, placement, dates, media, offer, body copy, CTA, and spend."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening hook line \u2014 replication to other audiences or regions",
+    "proposed_change": "Replicate the opening-line edit (\"See which team owns a charge before your next AI-spend review.\") on ad_54's body copy in a new region or audience segment to confirm the lift generalizes beyond Northeast finance leads.",
+    "reference": "ab-test_48 was run only in Northeast on 2025-10-13 with one audience (\"Finance leads trying to trace AI charges to teams\").",
+    "source_id": "ab-test_48",
+    "support": "hypothesis",
+    "support_note": "The established test covers only one region and one audience. To establish generalizability, run a two-arm test in a second region or audience: Arm A = ad_54 copy as-is, Arm B = ad_54 copy with the opening line prepended. Hold all else fixed. Decision rule: adopt the opening line if cost_per_outcome improves \u226520% and no-show rate stays \u226420%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_54 copy (no opening line) in a new region (e.g., Southeast or West)",
+    "Arm B: ad_54 copy with opening line \"See which team owns a charge before your next AI-spend review.\" prepended, same new region"
+   ],
+   "varied": [
+    "Presence of opening hook line (same single element varied as in ab-test_48)"
+   ],
+   "held_fixed": [
+    "Audience eligibility, platform, placement, delivery dates, media asset, offer, body copy, CTA label, total arm spend"
+   ],
+   "decision_rule": "Adopt the opening line in the new region if Arm B cost_per_outcome is \u226520% lower than Arm A and Arm B qualified_demo_no_show_rate \u2264 20%. If either condition fails, retain original copy for that region."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_48 isolated one creative edit\u2014adding the opening line \"See which team owns a charge before your next AI-spend review.\"\u2014and it drove a 56% reduction in cost_per_outcome ($7.78 \u2192 $3.42) with no-show rate within the 20% limit. The claim is established for the tested region (Northeast) and audience (finance leads tracing AI charges). Replication in a second region or audience is recommended to confirm generalizability before scaling the edit beyond today's fixed allocation."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.2,
+  "input_tokens": 1212,
+  "output_tokens": 888,
+  "thinking_tokens": 0,
+  "total_tokens": 2100,
+  "attempts": 1,
+  "media": "",
+  "key": "34005d0ee9b366462a5b3577",
+  "ts": "2026-12-13T02:45:16Z"
+ }
+}

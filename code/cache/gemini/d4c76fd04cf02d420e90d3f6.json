@@ -1,0 +1,76 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_205",
+    "element": "CTA",
+    "proposed_change": "Keep CTA 'Sign Up' as-is; it is the approved version and outperformed 'Learn More' by 26% on cost_per_outcome ($7.87 vs $10.65).",
+    "reference": "ab-test_376: arm_02 (ad_205) $7.87/outcome vs arm_01 (ad_204) $10.65/outcome; misrouting 0% both arms.",
+    "source_id": "ab-test_376",
+    "support": "established",
+    "support_note": "Completed A/B changed CTA from 'Learn More' to 'Sign Up' (ad_204\u2192ad_205). ad_205 won on primary metric (cost_per_outcome $7.87 vs $10.65) and met secondary limit (misrouting 0% \u2264 2%). However, the test also changed visual content (see next item), so the CTA effect is confounded with the visual change."
+   },
+   {
+    "ad_variant_id": "ad_205",
+    "element": "Visual content (checkout interface + payment-method list)",
+    "proposed_change": "Keep the checkout-form visual with placeholder text ('email@example.com', '1234 1234 1234 1234') and payment-method list ('Card', 'AU BECS Direct Debit', 'WeChat', 'Alipay') visible at 21.00\u201325.80s.",
+    "reference": "ad_205 observation: visual_present 'readable example checkout' pass and 'visible payment-method list' pass at 21.00-25.80s; ad_204 failed both checks at 20.70-24.50s.",
+    "source_id": "ad_205",
+    "support": "hypothesis",
+    "support_note": "The A/B test changed both CTA and visual content simultaneously, so the visual improvement cannot be isolated. A follow-up test holding CTA constant and varying only the visual (checkout form + payment list vs. no checkout form) would establish the visual's independent contribution."
+   },
+   {
+    "ad_variant_id": "ad_204",
+    "element": "Visual content (checkout interface + payment-method list)",
+    "proposed_change": "Add a readable example checkout interface and visible payment-method list to the video frames; both are currently absent.",
+    "reference": "ad_204 observation: 'No example checkout interface, form, or product details are shown in the frames (20.70-24.50s)'; 'No list of payment methods is visible in the video (20.70-24.50s).'",
+    "source_id": "ad_204",
+    "support": "hypothesis",
+    "support_note": "ad_204 failed both creative-rule checks. Adding these elements may improve performance, but the A/B confound (CTA + visual changed together) means we cannot attribute ad_205's win to visuals alone. A controlled test is needed."
+   },
+   {
+    "ad_variant_id": "ad_205",
+    "element": "Ad copy",
+    "proposed_change": "Keep copy 'Use the assigned Stripe Payment Link to complete a test-mode checkout.' unchanged.",
+    "reference": "Both arms share identical copy; copy was held fixed in ab-test_376.",
+    "source_id": "ab-test_376",
+    "support": "established",
+    "support_note": "Copy was held constant across both arms in the completed comparison. No evidence to change it; retain as-is."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_205 creative as-is \u2014 CTA 'Sign Up', checkout-form visual with payment-method list visible at 21.00-25.80s, copy 'Use the assigned Stripe Payment Link to complete a test-mode checkout.'",
+    "Arm B (variant): ad_205 creative with CTA changed to 'Learn More' \u2014 all other elements identical (same checkout-form visual, same payment-method list, same copy, same placement, same audience, same destination)."
+   ],
+   "varied": [
+    "CTA text: 'Sign Up' (Arm A) vs. 'Learn More' (Arm B)"
+   ],
+   "held_fixed": [
+    "Ad copy ('Use the assigned Stripe Payment Link to complete a test-mode checkout.')",
+    "Visual content (checkout form with placeholder text + payment-method list)",
+    "Audience (US Eastern Payment Link placement, scope_1263)",
+    "Placement (video, US Eastern Payment Link)",
+    "Offer and destination (test-mode checkout on assigned Payment Link)",
+    "Delivery dates and qualifying cohort",
+    "Budget allocation ($140 ad_205 in scope_1263)"
+   ],
+   "decision_rule": "Select the arm with lower cost_per_outcome on first_completed_assigned_test_mode_checkout, provided live_mode_misrouting_rate \u2264 2% for both arms. If difference is <10% and both meet the secondary limit, retain Arm A ('Sign Up') as the incumbent for continuity."
+  },
+  "answer_note": "COMPLETED ARMS: Arm 1 (ad_204, delivery_2213): CTA 'Learn More', no checkout visual, no payment-method list \u2192 34 outcomes, $10.65/outcome, misrouting 0%. Arm 2 (ad_205, delivery_2212): CTA 'Sign Up', checkout form with 'email@example.com'/'1234 1234 1234 1234' placeholder text and payment-method list ('Card', 'AU BECS Direct Debit', 'WeChat', 'Alipay') visible at 21.00-25.80s \u2192 46 outcomes, $7.87/outcome, misrouting 0%. WHAT CHANGED: Two elements changed simultaneously \u2014 CTA ('Learn More'\u2192'Sign Up') and visual content (absent\u2192checkout form + payment list). The 26% cost-per-outcome improvement cannot be cleanly attributed to either element alone. VIDEO VIEWERS vs. CLEARANCE: ad_205 segments show 6,520\u21923,586 plays (21.00-25.80s) with 62 CTA clicks; ad_204 segments show 5,434\u21922,988 plays (20.70-24.50s) with 61 CTA clicks. ad_205 delivered ~20% more plays and matched CTA clicks with fewer plays, indicating stronger engagement. WHAT CAN GO LIVE TODAY: ad_205 is the only eligible creative (verified_pass on both creative rules, 0% misrouting). It should go live on the $140 allocation in scope_1263. ad_204 is excluded (creative rule fails). FOLLOW-UP TEST: Isolate the CTA effect by testing 'Sign Up' vs. 'Learn More' on the ad_205 visual, holding everything else fixed. This will establish whether the CTA or the visual (or both) drove the 26% improvement."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 10.19,
+  "input_tokens": 1971,
+  "output_tokens": 1723,
+  "thinking_tokens": 0,
+  "total_tokens": 3694,
+  "attempts": 1,
+  "media": "",
+  "key": "d4c76fd04cf02d420e90d3f6",
+  "ts": "2026-12-13T03:06:27Z"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_188",
+    "element": "Primary ad copy language",
+    "proposed_change": "Keep Marathi copy. Roll out ad_188 as-is.",
+    "reference": "Marathi copy '\u092a\u0902\u091a\u0935\u091f\u0940, \u0928\u093e\u0936\u093f\u0915\u092e\u0927\u094d\u092f\u0947 \u0906\u0939\u093e\u0924? \u0905\u092e\u0942\u0932 \u0938\u094d\u0915\u0942\u092a\u093f\u0902\u0917 \u092a\u093e\u0930\u094d\u0932\u0930\u0932\u093e \u092d\u0947\u091f \u0926\u094d\u092f\u093e\u2026' outperformed English ad_71 at $4.28 vs $7.23 per outcome (41% lower cost_per_outcome). Invalid_campaign_code_rate 8.41% \u2264 10%.",
+    "source_id": "ab-test_639",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_639 changed only copy language (English\u2192Marathi) with all other elements held fixed. Marathi arm (ad_188) won on primary metric (cost_per_outcome $4.28 vs $7.23) and met secondary limit (8.41% \u2264 10%)."
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "element": "Primary ad copy language",
+    "proposed_change": "Retire English copy. Do not roll out ad_71.",
+    "reference": "English copy 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' yielded $7.23 per outcome vs $4.28 for Marathi.",
+    "source_id": "ab-test_639",
+    "support": "established",
+    "support_note": "Same completed test ab-test_639. English arm lost on primary metric by 69% higher cost_per_outcome. No further test needed to confirm inferiority."
+   },
+   {
+    "ad_variant_id": "ad_188",
+    "element": "Storefront image / location verification",
+    "proposed_change": "Before authorizing spend, verify that the storefront image in ad_188 displays the Panchvati, Nashik address (or no other store address). If the image shows a different store's address, the ad cannot go live under the production rule.",
+    "reference": "Request states: 'A rollout ad can use confirmed Panchvati copy with a creative that shows the correct location or displays no other store address.' No alternate artwork, crop, or text-only version is approved.",
+    "source_id": null,
+    "support": "hypothesis",
+    "support_note": "The brief does not describe the address visible in the storefront image. A manual visual audit of the asset is required before spend authorization. If the image shows a non-Panchvati address, no compliant creative exists under current constraints (no alternate artwork approved)."
+   }
+  ],
+  "proposed_test": null,
+  "answer_note": "Historical test ab-test_639 isolated primary ad copy language (English vs. Marathi) as the single varied element, holding audience, platform, placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend fixed. Marathi (ad_188) won decisively on cost_per_outcome ($4.28 vs $7.23) while meeting the invalid_campaign_code_rate limit. Recommendation: roll out ad_188 (Marathi copy + storefront image) pending visual verification that the storefront image shows the correct Panchvati, Nashik location or no other store address. No new test is needed; the completed comparison already isolates the winning element."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.89,
+  "input_tokens": 1356,
+  "output_tokens": 815,
+  "thinking_tokens": 0,
+  "total_tokens": 2171,
+  "attempts": 1,
+  "media": "",
+  "key": "56fd6c50c9bc4e11a4283b74",
+  "ts": "2026-12-13T03:11:44Z"
+ }
+}

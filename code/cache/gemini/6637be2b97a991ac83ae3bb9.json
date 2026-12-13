@@ -1,0 +1,65 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_72",
+    "element": "copy \u2014 city name placement",
+    "proposed_change": "Keep 'Parbhani' as the first geographic token in the copy. Current copy 'Near a participating Amul parlour in Parbhani?' already leads with the correct city; do not reorder or replace.",
+    "reference": "ad_72 copy: 'Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.'",
+    "source_id": "case_452",
+    "support": "hypothesis",
+    "support_note": "No completed comparison in the brief varied city-name position within a passing ad. To establish: run a two-arm test (city-first vs. generic-first copy) on cost_per_outcome with invalid_campaign_code_rate \u2264 10%."
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "element": "image \u2014 storefront creative",
+    "proposed_change": "Keep the current image. It explicitly states 'AMUL PARLOUR NOW OPEN AT ... PARBHANI, MAHARASHTRA', satisfying the storefront-creative requirement.",
+    "reference": "Creative observation: image text explicitly states 'AMUL PARLOUR NOW OPEN AT ... PARBHANI, MAHARASHTRA'.",
+    "source_id": "case_452",
+    "support": "established",
+    "support_note": "Side-by-side comparison verified ad_72 passes the theme_match rule for 'Parbhani participating parlour wording and storefront creative'. ad_72 is the only eligible candidate."
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "element": "copy \u2014 city / region reference",
+    "proposed_change": "Do not fund. Copy references 'Panchvati, Nashik' and image address 'WALUJ MAHANAGAR, MAHARASHTRA-431136' \u2014 both fail the Parbhani placement rule.",
+    "reference": "Creative observation: 'The copy and the address on the image (WALUJ MAHANAGAR, MAHARASHTRA-431136) refer to Nashik, not Parbhani.'",
+    "source_id": "case_452",
+    "support": "established",
+    "support_note": "Verified fail on theme_match. Ad cannot be shipped under current placement approval rules regardless of its $5.09 cost_per_outcome."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_72 as-is \u2014 copy 'Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.'",
+    "Arm B (variant): ad_72 with reordered copy \u2014 'Parbhani: drop in to see the scoops and treats available at your nearest participating Amul parlour.' (city name moved to sentence-initial position)"
+   ],
+   "varied": [
+    "copy \u2014 position of 'Parbhani' within the sentence (mid-sentence vs. sentence-initial)"
+   ],
+   "held_fixed": [
+    "image (storefront creative with 'AMUL PARLOUR NOW OPEN AT ... PARBHANI, MAHARASHTRA')",
+    "CTA ('Learn more')",
+    "campaign code structure",
+    "placement / scope",
+    "daily budget"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on verified_eligible_in_store_purchase. Fund the arm with lower cost_per_outcome provided its invalid_campaign_code_rate remains \u2264 10%. If difference is within 5%, retain Arm A (control) for simplicity."
+  },
+  "answer_note": "Only ad_72 (scope_1297) is eligible for the placement review \u2014 it passes the Parbhani participating-parlour wording and storefront-creative rule with verified_pass. Its $5.09 cost_per_outcome and 8.00% invalid_campaign_code_rate (\u2264 10% limit) meet both thresholds. Keep visible: the copy mentioning 'Parbhani' and the image text 'AMUL PARLOUR NOW OPEN AT ... PARBHANI, MAHARASHTRA'. ad_71 is excluded (Nashik references fail the rule). Regarding whether showing the correct parlour name first reduces location errors: no completed comparison in the brief isolates city-name position as the varied element, so this remains a hypothesis. The proposed two-arm test above would establish it."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.77,
+  "input_tokens": 1132,
+  "output_tokens": 1034,
+  "thinking_tokens": 0,
+  "total_tokens": 2166,
+  "attempts": 1,
+  "media": "",
+  "key": "6637be2b97a991ac83ae3bb9",
+  "ts": "2026-12-13T03:08:27Z"
+ }
+}

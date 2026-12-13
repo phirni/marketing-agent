@@ -1,0 +1,75 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_11",
+    "element": "Product headline / copy",
+    "proposed_change": "Keep visible: 'Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card.' This copy passes the AirPods Max 2 creative rule and delivers the only eligible ad in scope.",
+    "reference": "Copy explicitly says 'Shop AirPods Max 2' and the image shows AirPods Max 2 headphones with the product name on screen.",
+    "source_id": "ad_11",
+    "support": "established",
+    "support_note": "Completed side-by-side comparison confirmed ad_11 passes theme_match 'AirPods Max 2 creative' (verified_pass) while ad_09 fails the same rule (verified_fail). ad_11 is the only eligible ad and meets the secondary limit (2.94% \u2264 6%)."
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "element": "Media image",
+    "proposed_change": "Keep visible: AirPods Max 2 headphones product image with on-screen product name. Image is required to satisfy the creative rule alongside the copy.",
+    "reference": "Image shows AirPods Max 2 headphones with the product name on screen (side-by-side comparison).",
+    "source_id": "ad_11",
+    "support": "established",
+    "support_note": "Creative observation verified_pass confirms both copy and image satisfy the AirPods Max 2 creative requirement."
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "element": "CTA button",
+    "proposed_change": "Keep visible: 'Shop Now' CTA. No evidence it needs changing; it is standard and consistent with the purchase-intent objective.",
+    "reference": "CTA 'Shop Now' on ad_11.",
+    "source_id": "ad_11",
+    "support": "hypothesis",
+    "support_note": "No completed comparison varied the CTA element. To establish: A/B test 'Shop Now' vs. 'Buy Now' on ad_11 and measure max_confirmed_outcomes."
+   },
+   {
+    "ad_variant_id": "ad_09",
+    "element": "Entire ad",
+    "proposed_change": "Do not fund. ad_09 features Apple Watch Series 12, not AirPods Max 2, and fails the placement creative rule. It cannot be approved regardless of performance.",
+    "reference": "theme_match 'AirPods Max 2 creative' -> fail: Copy and image feature Apple Watch Series 12, not AirPods Max 2.",
+    "source_id": "ad_09",
+    "support": "established",
+    "support_note": "Verified_fail on creative rule. No performance data can override a placement approval requirement."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_11_current: 'Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card.' (current copy)",
+    "ad_11_holiday: 'Holiday pickup available. Shop AirPods Max 2 and save 5% with Target Circle Card.' (holiday-pickup-led copy)"
+   ],
+   "varied": [
+    "Opening headline / lead message (product tagline vs. holiday pickup availability)"
+   ],
+   "held_fixed": [
+    "AirPods Max 2 product image",
+    "CTA 'Shop Now'",
+    "Target Circle Card 5% savings mention",
+    "Restrictions/details line",
+    "Placement (scope_1325)",
+    "Budget allocation"
+   ],
+   "decision_rule": "Fund the arm with higher max_confirmed_outcomes on net_fulfilled_featured_apple_unit, provided late_gift_fulfillment_rate stays \u2264 6%. If the holiday-pickup arm does not beat the current arm on the primary metric, keep the current copy."
+  },
+  "answer_note": "Only ad_11 can be funded under the placement review\u2014it is the sole ad that passes the AirPods Max 2 creative rule (verified_pass). Keep visible: the 'Listening. Remastered. Shop AirPods Max 2' copy, the AirPods Max 2 headphones image with on-screen product name, and the 'Shop Now' CTA. ad_11's late_gift_fulfillment_rate is 2.94%, well within the 6% secondary limit. ad_09 is ineligible (features Apple Watch Series 12). Regarding holiday pickup availability leading the ad: no completed test in the brief varies this element, so the recommendation is a hypothesis. The proposed test above would establish whether a holiday-pickup-led headline improves max_confirmed_outcomes without breaching the late-fulfillment limit. Net fulfilled featured Apple units: 170 outcomes on ad_11 (the only eligible ad); no canceled/returned deduction data is provided in the brief beyond the outcome count."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 7.75,
+  "input_tokens": 1156,
+  "output_tokens": 1121,
+  "thinking_tokens": 0,
+  "total_tokens": 2277,
+  "attempts": 1,
+  "media": "",
+  "key": "b51c7f0b54aee2daa858b7aa",
+  "ts": "2026-12-13T03:09:44Z"
+ }
+}

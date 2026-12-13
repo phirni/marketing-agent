@@ -1,0 +1,140 @@
+{
+ "case_id": "case_294",
+ "request": {
+  "case_id": "case_294",
+  "campaign_id": "campaign_06",
+  "question": "The account team credits a single creative edit for the improvement in households with four active lines and completed ports. What can we claim and where could we repeat it? Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-14",
+  "decision_deadline": "2026-03-18",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_152",
+   "scope_id": "scope_150",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_559"
+   ],
+   "spend": 621.54,
+   "outcome_reports": [
+    "outcome-report_1174"
+   ],
+   "outcomes": 162,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_649"
+   ],
+   "sec": [
+    33,
+    381
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.26064291920069504,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_28",
+   "scope_id": "scope_150",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_558"
+   ],
+   "spend": 621.54,
+   "outcome_reports": [
+    "outcome-report_1172"
+   ],
+   "outcomes": 78,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_648"
+   ],
+   "sec": [
+    21,
+    245
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12549473887440873,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_29",
+   "scope_id": "scope_151",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_560"
+   ],
+   "spend": 528.3,
+   "outcome_reports": [
+    "outcome-report_1176"
+   ],
+   "outcomes": 192,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_650"
+   ],
+   "sec": [
+    48,
+    564
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3634298693923907,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_29",
+   "scope_id": "scope_151",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_152",
+   "scope_id": "scope_150",
+   "usd": 145.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_152@scope_150: $145 stopped by budget",
+  "ad_28@scope_150: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_294"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_152\", \"element\": \"Opening line in ad copy\", \"proposed_change\": \"Keep the opening line \\\"Check all four devices before you start switching your household.\\\" \\u2014 it is the sole varied element in ab-test_294 and drove a 52% cost-per-outcome reduction ($3.84 vs $7.97) with transfer failure rate within limit (8.66% \\u2264 10%).\", \"reference\": \"ab-test_294: ad_152 added opening line vs ad_28 control; 162 outcomes at $3.84 vs 78 outcomes at $7.97 on identical $621.54 spend.\", \"source_id\": \"ab-test_294\", \"support\": \"established\", \"support_note\": \"Completed A/B test changed exactly one element (opening line). Primary metric cost_per_outcome improved from $7.97 to $3.84. Secondary limit transfer_failure_rate 8.66% \\u2264 10% met. All other elements held fixed.\"}, {\"ad_variant_id\": \"ad_152\", \"element\": \"CTA button text\", \"proposed_change\": \"Keep CTA \\\"Learn More\\\" \\u2014 it co-occurred with the winning opening line in the same test arm, but was not isolated as the sole varied element.\", \"reference\": \"ad_152 CTA is \\\"Learn More\\\"; ad_28 CTA is \\\"Shop Now\\\". Both elements changed simultaneously in ab-test_294.\", \"source_id\": \"ab-test_294\", \"support\": \"hypothesis\", \"support_note\": \"CTA change was bundled with the copy change in ab-test_294; its independent contribution cannot be isolated. A test holding copy constant and varying only CTA (\\\"Learn More\\\" vs \\\"Shop Now\\\") would establish whether the CTA independently improves cost_per_outcome while keeping transfer_failure_rate \\u2264 10%.\"}, {\"ad_variant_id\": \"ad_28\", \"element\": \"Opening line in ad copy\", \"proposed_change\": \"Add the opening line \\\"Check all four devices before you start switching your household.\\\" to ad_28's copy to replicate the established improvement.\", \"reference\": \"ad_28 currently lacks the opening line that ad_152 added. ab-test_294 showed this line reduced cost_per_outcome by 52%.\", \"source_id\": \"ab-test_294\", \"support\": \"established\", \"support_note\": \"The same completed comparison that validated ad_152's copy directly shows ad_28 without the line costs $7.97/outcome. Adding the line to ad_28 would replicate the tested condition. Transfer failure rate limit was met in the winning arm.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_152\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Check all four devices before you start switching your household.\", \"source_id\": \"ad_152\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"The account team's claim is supported: ab-test_294 isolated a single creative edit \\u2014 adding the opening line \\\"Check all four devices before you start switching your household.\\\" \\u2014 and it produced a 52% reduction in cost_per_outcome ($3.84 vs $7.97) on the primary metric (four distinct lines active and ports complete within seven days of ad click) while keeping transfer_failure_rate at 8.66%, well within the 10% limit. The CTA change from \\\"Shop Now\\\" to \\\"Learn More\\\" was bundled in the same test and cannot be separately credited; a follow-up test is proposed to isolate it. The opening line can be replicated across other household-oriented ads currently lacking it (e.g., ad_28) to capture the same efficiency gain.\"}}"
+ ]
+}

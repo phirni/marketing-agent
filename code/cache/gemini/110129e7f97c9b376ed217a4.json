@@ -1,0 +1,69 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_174",
+    "element": "ad_copy_opening_line",
+    "proposed_change": "Keep the added opening line 'Check the PUMA app for products you can order during the drop.' in ad_174. It correlates with a 43% lower cost_per_outcome ($3.24 vs $5.68) at equal spend.",
+    "reference": "ab-test_85 arm_02: 147 outcomes on $476.84 ($3.24 each) vs arm_01 ad_97: 84 outcomes on $476.84 ($5.68 each)",
+    "source_id": "ab-test_85",
+    "support": "hypothesis",
+    "support_note": "The comparison changed exactly the opening line and the primary metric (cost_per_outcome) strongly favors ad_174, but the secondary limit (seven_day_uninstall_rate \u2264 10%) is pending for ad_174. A completed test confirming the secondary metric stays \u2264 10% would establish this recommendation."
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "element": "ad_copy_opening_line",
+    "proposed_change": "Add the opening line 'Check the PUMA app for products you can order during the drop.' to ad_97's copy to match ad_174, pending secondary-metric confirmation.",
+    "reference": "ad_97 copy currently starts with 'Looking for early-access drops?'; ad_174 adds a preceding line about ordering during the drop.",
+    "source_id": "ab-test_85",
+    "support": "hypothesis",
+    "support_note": "Same evidence as above: primary metric favors the edit but seven_day_uninstall_rate for ad_174 is pending. Cannot confirm the edit is safe until secondary metric clears \u2264 10%."
+   },
+   {
+    "ad_variant_id": "ad_174",
+    "element": "secondary_metric_validation",
+    "proposed_change": "Do not apply the edit in Colorado before the next flight until seven_day_uninstall_rate for ad_174 is confirmed \u2264 10%. Monitor the pending metric before committing budget shift.",
+    "reference": "ad_174 seven_day_uninstall_rate listed as 'pending'; excluded at cutoff per candidate eligibility rules.",
+    "source_id": "ab-test_85",
+    "support": "hypothesis",
+    "support_note": "The brief explicitly excludes ad_174 from eligibility due to pending secondary metric. No evidence yet that the edit keeps uninstall rate within the 10% ceiling."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_97 copy (control) \u2014 'Looking for early-access drops? Check what's available in the PUMA app before placing your first order.'",
+    "Arm B: ad_174 copy (treatment) \u2014 'Check the PUMA app for products you can order during the drop. Looking for early-access drops? Check what's available in the PUMA app before placing your first order.'"
+   ],
+   "varied": [
+    "ad_copy_opening_line (presence of 'Check the PUMA app for products you can order during the drop.')"
+   ],
+   "held_fixed": [
+    "audience eligibility",
+    "platform (Instagram feed)",
+    "placement",
+    "delivery dates",
+    "media asset",
+    "offer",
+    "CTA label ('Install Now')",
+    "total arm spend",
+    "geography (Colorado)"
+   ],
+   "decision_rule": "Adopt the treatment (ad_174 copy) if cost_per_outcome on fulfilled_first_app_order_from_new_install is lower than control AND seven_day_uninstall_rate \u2264 10%. If cost_per_outcome is lower but seven_day_uninstall_rate > 10%, retain control and investigate uninstall drivers. If cost_per_outcome is not lower, retain control."
+  },
+  "answer_note": "The team cannot yet apply the proposed creative edit in Colorado before the next flight. While ab-test_85 shows a strong primary-metric win for ad_174 ($3.24 vs $5.68 per outcome, a 43% improvement at equal spend), the secondary limit (seven_day_uninstall_rate \u2264 10%) is still pending for ad_174 and the candidate is explicitly excluded from eligibility. The test must be re-run or the pending data resolved to confirm the edit does not push uninstall rate above 10% before the creative change is deployed. Today's allocation ($130 to ad_97 in scope_213) remains fixed; no budget shift is warranted until the secondary metric clears."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 7.4,
+  "input_tokens": 1107,
+  "output_tokens": 1098,
+  "thinking_tokens": 0,
+  "total_tokens": 2205,
+  "attempts": 1,
+  "media": "",
+  "key": "110129e7f97c9b376ed217a4",
+  "ts": "2026-12-13T02:43:16Z"
+ }
+}

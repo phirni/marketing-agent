@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_159",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Keep the added opening line 'Check when the Cozy Cottage playset can arrive before ordering.' in ad_159's copy.",
+    "reference": "ab-test_222: ad_159 achieved $5.38/outcome vs ad_50's $8.84/outcome (39% lower cost per outcome) on equal $742.62 spend, with 138 vs 84 qualifying outcomes.",
+    "source_id": "ab-test_222",
+    "support": "hypothesis",
+    "support_note": "The primary metric (net_value on retained_eligible_playset_order) strongly favors ad_159, but the secondary limit (late_gift_delivery_rate \u2264 8%) is pending for ad_159. Cannot mark established until secondary metric clears. Test: complete the return-window measurement for ad_159 and confirm late_gift_delivery_rate \u2264 8%."
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Add the opening line 'Check when the Cozy Cottage playset can arrive before ordering.' to ad_50's copy to match ad_159, pending secondary metric confirmation.",
+    "reference": "ab-test_222: ad_50 (control, no opening line) yielded $8.84/outcome; ad_159 (with opening line) yielded $5.38/outcome.",
+    "source_id": "ab-test_222",
+    "support": "hypothesis",
+    "support_note": "Same caveat as ad_159 recommendation: secondary metric pending. If ad_159's late_gift_delivery_rate clears \u2264 8%, this edit is established and should be applied to ad_50 before the next flight."
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "element": "CTA label",
+    "proposed_change": "No change needed. CTA 'Shop now' was held fixed across both arms and is not the varied element.",
+    "reference": "ab-test_222 held fixed: CTA label.",
+    "source_id": "ab-test_222",
+    "support": "established",
+    "support_note": "CTA was not varied in the test; no evidence to change it."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_159 copy (with opening line 'Check when the Cozy Cottage playset can arrive before ordering.') \u2014 confirm secondary metric by completing return-window tracking",
+    "Arm B: ad_50 copy (no opening line) \u2014 current control"
+   ],
+   "varied": [
+    "Opening line in ad copy: presence of 'Check when the Cozy Cottage playset can arrive before ordering.'"
+   ],
+   "held_fixed": [
+    "Audience eligibility (gift shoppers browsing Calico Critters playsets)",
+    "Platform and placement (Instagram feed, Northeast)",
+    "Media asset (video)",
+    "CTA label ('Shop now')",
+    "Offer",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Adopt the opening-line edit (ad_159 copy) if net_value per outcome is lower than control AND late_gift_delivery_rate for the variant is \u2264 8% after the return window closes. If secondary metric exceeds 8%, retain ad_50 copy despite primary-metric advantage."
+  },
+  "answer_note": "The team cannot yet apply the proposed creative edit in Northeast before the next flight. ab-test_222 shows ad_159 (with added opening line) outperforms ad_50 on the primary metric by 39% ($5.38 vs $8.84 per outcome), but ad_159's late_gift_delivery_rate is still pending at the 2026-12-19 cutoff. The secondary limit (\u2264 8%) must be confirmed before the edit can be considered established. Today's allocation ($125 to ad_50 in scope_171) remains fixed; no budget shift is recommended until the secondary metric clears. If ad_159's late_gift_delivery_rate comes in at or below 8%, the opening-line edit should be applied to ad_50's copy before the next flight."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.2,
+  "input_tokens": 1200,
+  "output_tokens": 1043,
+  "thinking_tokens": 0,
+  "total_tokens": 2243,
+  "attempts": 1,
+  "media": "",
+  "key": "c79f4ab3b7002368ff99eb05",
+  "ts": "2026-12-13T03:04:00Z"
+ }
+}

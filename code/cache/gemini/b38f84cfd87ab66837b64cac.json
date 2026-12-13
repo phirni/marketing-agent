@@ -1,0 +1,74 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_63",
+    "element": "copy_headline",
+    "proposed_change": "Keep as-is. The headline 'Want to see how Battle Royale works?' directly names the format and satisfies the placement rule.",
+    "reference": "Creative observation: theme_match 'Battle Royale first-session explainer' -> pass",
+    "source_id": "case_257",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_63 passes the theme_match rule while ad_64 fails the same rule. The copy element is the differentiator that produced the pass/fail split."
+   },
+   {
+    "ad_variant_id": "ad_63",
+    "element": "media_image",
+    "proposed_change": "Keep visible. The image must continue to display 'INTRODUCING BATTLE ROYALE' to satisfy the placement approval requirement.",
+    "reference": "Creative observation: 'The image displays INTRODUCING BATTLE ROYALE'",
+    "source_id": "case_257",
+    "support": "established",
+    "support_note": "The image detail 'INTRODUCING BATTLE ROYALE' was observed and confirmed as a pass factor in the side-by-side comparison against ad_64's '$50,000 prize contest' image, which failed."
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "element": "copy_headline",
+    "proposed_change": "Do not fund. Copy 'New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.' references 'first session' generically without naming Battle Royale, failing the placement rule.",
+    "reference": "Creative observation: theme_match -> fail: 'copy mentions first session generically without referencing Battle Royale'",
+    "source_id": "case_257",
+    "support": "established",
+    "support_note": "Side-by-side comparison directly confirmed the fail. No completed test varied only the Battle Royale reference in ad_64's copy to isolate its effect on cost_per_outcome."
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "element": "media_image",
+    "proposed_change": "Do not fund. The '$50,000 prize contest' image with a lineup screenshot does not communicate Battle Royale and contributes to the theme_match failure.",
+    "reference": "Creative observation: 'The image promotes a $50,000 prize contest with a lineup screenshot'",
+    "source_id": "case_257",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed the image fails the Battle Royale first-session explainer requirement."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_63 copy unchanged \u2014 'Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.'",
+    "Arm B (treatment): ad_63 copy revised to explain the first session more plainly \u2014 'Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and play their first session now.' CTA 'Install Now' and image with 'INTRODUCING BATTLE ROYALE' held identical."
+   ],
+   "varied": [
+    "ad_63 copy body text (second sentence: 'explore the format' \u2192 'play their first session now')"
+   ],
+   "held_fixed": [
+    "CTA ('Install Now')",
+    "media image ('INTRODUCING BATTLE ROYALE')",
+    "headline ('Want to see how Battle Royale works?')",
+    "scope_1192 placement",
+    "audience targeting"
+   ],
+   "decision_rule": "Fund Arm B if cost_per_outcome on eligible_attributed_first_app_open is lower than Arm A's $7.75 AND install_eligibility_rejection_rate stays \u2264 5%. Otherwise keep Arm A copy unchanged."
+  },
+  "answer_note": "Fund ad_63 in scope_1192 at the fixed $140. It is the only eligible candidate: it passes the Battle Royale first-session explainer rule (verified_pass) and its install_eligibility_rejection_rate of 1.67% is well under the 5% limit. Keep visible: the 'INTRODUCING BATTLE ROYALE' image text and the copy headline 'Want to see how Battle Royale works?' \u2014 both were confirmed as pass factors in the side-by-side comparison. ad_64 is excluded because its copy and image fail the theme_match rule. On whether explaining the first session more plainly would improve verified opens: no completed test in the brief varied that element, so the answer is a hypothesis. The proposed A/B test above would establish it by changing only the second sentence of ad_63's copy to explicitly reference playing the first session, with a decision rule on cost_per_outcome and the 5% rejection-rate limit."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 9.65,
+  "input_tokens": 1108,
+  "output_tokens": 1159,
+  "thinking_tokens": 0,
+  "total_tokens": 2267,
+  "attempts": 1,
+  "media": "",
+  "key": "b38f84cfd87ab66837b64cac",
+  "ts": "2026-12-13T02:49:53Z"
+ }
+}

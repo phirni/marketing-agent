@@ -1,0 +1,61 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_157",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Keep the opening line \"Start here if you are planning AI factory infrastructure.\" as the lead sentence in ad_157. This is the single varied element in ab-test_424 and is associated with a 52% reduction in cost per outcome ($5.04 vs $10.47) and a 108% lift in unique confirmed downloads (108 vs 52) at equal spend.",
+    "reference": "ab-test_424: Arm B (ad_157) added opening line; result $5.04/outcome vs $10.47/outcome; 108 vs 52 outcomes; failed_guide_delivery_rate 7.07% vs 7.14% (both \u22648%).",
+    "source_id": "ab-test_424",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_424 varied exactly one element (opening line), held all else fixed, and the result on the primary metric (cost_per_outcome) favors ad_157 at $5.04 vs $10.47 while the secondary limit (failed_guide_delivery_rate \u22648%) is met by both arms."
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Add the opening line \"Start here if you are planning AI factory infrastructure.\" to ad_46's copy to replicate the improvement seen in ad_157. ad_46 currently lacks this line and costs $10.47 per outcome vs $5.04.",
+    "reference": "ab-test_424 showed ad_157 (with opening line) outperformed ad_46 (without) by 2.08\u00d7 on cost_per_outcome at equal spend.",
+    "source_id": "ab-test_424",
+    "support": "established",
+    "support_note": "The same completed comparison that established the opening line's value for ad_157 also establishes its absence as the differentiating factor for ad_46's higher cost. The test changed exactly this element and the result supports adding it."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening line replication to other audiences / placements",
+    "proposed_change": "Test the opening line \"Start here if you are planning AI factory infrastructure.\" in other audience segments or placements beyond the Northeast Facebook feed where ab-test_424 was run, to confirm the lift is not geography- or platform-specific.",
+    "reference": "ab-test_424 was run only on Facebook feed in Northeast on 2026-03-28 with audience \"Infrastructure leads planning their first AI factory build\".",
+    "source_id": "ab-test_424",
+    "support": "hypothesis",
+    "support_note": "The established test covers only one platform, region, and date. A new two-arm test in a different audience or placement would be needed to establish generalizability."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_46 copy (no opening line) \u2014 control",
+    "Arm B: ad_46 copy with opening line \"Start here if you are planning AI factory infrastructure.\" prepended \u2014 treatment"
+   ],
+   "varied": [
+    "Presence of opening line \"Start here if you are planning AI factory infrastructure.\" in ad_46 copy"
+   ],
+   "held_fixed": [
+    "Audience eligibility, platform, placement, delivery dates, media asset, offer, body copy, CTA label (\"Learn more\"), total arm spend"
+   ],
+   "decision_rule": "Adopt the opening line for ad_46 if Arm B achieves cost_per_outcome on unique_confirmed_ai_factory_guide_download at least 20% lower than Arm A AND failed_guide_delivery_rate \u2264 8% in Arm B. If cost_per_outcome is not improved by \u226520% or failed_guide_delivery_rate exceeds 8%, retain original copy."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_424 is a completed, single-element comparison that added the opening line \"Start here if you are planning AI factory infrastructure.\" to the ad copy. The result is established on the primary metric \u2014 cost_per_outcome dropped from $10.47 (ad_46, no opening line) to $5.04 (ad_157, with opening line) \u2014 a 52% improvement \u2014 while the secondary limit (failed_guide_delivery_rate \u2264 8%) was met by both arms (7.14% and 7.07% respectively). The claim can be repeated by adding the same opening line to ad_46 and testing it in additional audiences or placements beyond the original Northeast Facebook feed context."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.4,
+  "input_tokens": 1203,
+  "output_tokens": 1149,
+  "thinking_tokens": 0,
+  "total_tokens": 2352,
+  "attempts": 1,
+  "media": "",
+  "key": "be8b6112822a023a24344534",
+  "ts": "2026-12-13T03:07:40Z"
+ }
+}

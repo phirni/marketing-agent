@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_149",
+    "element": "Opening hook line in ad copy",
+    "proposed_change": "Keep the opening line \"Find out who owns each API before your next platform review.\" as the lead hook. It is the sole varied element in ab-test_337 and drove a 53.8% cost-per-outcome reduction ($3.37 vs $7.30) while keeping failed_guide_delivery_rate at 7.26% (\u22648%).",
+    "reference": "ab-test_337: arm_02 (ad_149) added the opening line to ad_24's copy; all other elements held fixed. Result: 156 outcomes at $3.37 vs 72 outcomes at $7.30 on identical $525.42 spend.",
+    "source_id": "ab-test_337",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_337 varied exactly one element (added opening line). Primary metric cost_per_outcome improved from $7.30 to $3.37. Secondary limit failed_guide_delivery_rate 7.26% \u2264 8%. Both conditions met."
+   },
+   {
+    "ad_variant_id": "ad_24",
+    "element": "Opening hook line in ad copy",
+    "proposed_change": "Add the opening line \"Find out who owns each API before your next platform review.\" to ad_24's copy to match ad_149's winning variant, or retire ad_24 in favor of ad_149.",
+    "reference": "ab-test_337 showed ad_24 (without the hook) at $7.30/outcome vs ad_149 (with hook) at $3.37/outcome.",
+    "source_id": "ab-test_337",
+    "support": "established",
+    "support_note": "The same completed comparison directly demonstrates that ad_24's copy without the hook underperforms. Adding the hook would align ad_24 with the established winner."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening hook line \u2014 repeat in other campaigns",
+    "proposed_change": "Replicate the pattern of opening with a specific, pain-point question (\"Find out who owns each API before your next platform review.\") before the existing body copy in other Postman guide-download campaigns targeting platform engineering leads.",
+    "reference": "ab-test_337 demonstrated the hook's effectiveness in the Postman platform engineering guide context on LinkedIn feed in the United States.",
+    "source_id": "ab-test_337",
+    "support": "hypothesis",
+    "support_note": "The hook's effectiveness is established only for this audience (platform engineering leads reviewing API ownership), this offer (platform engineering guide), and this placement (LinkedIn feed, US). To establish it elsewhere, run a two-arm test in the target campaign: Arm A = existing copy, Arm B = copy with a pain-point opening hook added. Hold audience, placement, offer, CTA, media, and spend fixed. Decision rule: adopt the hook if cost_per_outcome improves and failed_guide_delivery_rate stays \u2264 8%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: existing ad copy without a pain-point opening hook (control)",
+    "Arm B: same ad copy with a pain-point opening hook added (e.g., \"Find out who owns each API before your next platform review.\")"
+   ],
+   "varied": [
+    "Opening hook line in ad copy"
+   ],
+   "held_fixed": [
+    "Audience segment",
+    "Platform and placement",
+    "Offer (guide download)",
+    "CTA label (\"Download\")",
+    "Media asset",
+    "Body copy (everything after the hook)",
+    "Total arm spend",
+    "Delivery dates"
+   ],
+   "decision_rule": "Adopt the hook variant if cost_per_outcome on unique_confirmed_intended_guide_download is lower than control AND failed_guide_delivery_rate \u2264 8%. If cost_per_outcome is not lower or the delivery rate exceeds 8%, retain the control copy."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_337 is a completed, single-element comparison that added the opening line \"Find out who owns each API before your next platform review.\" to ad_24's copy, producing ad_149. On identical $525.42 spend, ad_149 delivered 156 outcomes at $3.37 each vs ad_24's 72 outcomes at $7.30 each \u2014 a 53.8% cost-per-outcome improvement \u2014 with failed_guide_delivery_rate at 7.26% (within the \u22648% limit). This is an established result for this audience, offer, and placement. Repeating the hook pattern in other campaigns is a hypothesis until tested in those contexts."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.68,
+  "input_tokens": 1196,
+  "output_tokens": 1154,
+  "thinking_tokens": 0,
+  "total_tokens": 2350,
+  "attempts": 1,
+  "media": "",
+  "key": "71d19ce365526e5429400b08",
+  "ts": "2026-12-13T03:06:13Z"
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_38",
+    "element": "copy",
+    "proposed_change": "Keep as-is for California (scope_118). Copy emphasizes iPhone-to-iPhone trade-in with model/condition detail: \"Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.\"",
+    "reference": "ad_38 scope_118: 18 outcomes on $59 ($3.28 each); disqualification rate 5.26%",
+    "source_id": "ad_38",
+    "support": "established",
+    "support_note": "Completed comparison: ad_38 scope_118 ($3.28) beats ad_40 scope_118 ($3.85) on cost_per_outcome; disqualification rate 5.26% \u2264 12%."
+   },
+   {
+    "ad_variant_id": "ad_40",
+    "element": "copy",
+    "proposed_change": "Keep as-is for New York (scope_90). Copy emphasizes iPhone-to-iPhone trade-in savings: \"Save on a new iPhone 18 Pro by trading in your current iPhone.\"",
+    "reference": "ad_40 scope_90: 17 outcomes on $73 ($4.29 each); disqualification rate 5.56%",
+    "source_id": "ad_40",
+    "support": "established",
+    "support_note": "Completed comparison: ad_40 scope_90 ($4.29) beats ad_38 scope_90 ($4.46) on cost_per_outcome; disqualification rate 5.56% \u2264 12%."
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "element": "CTA",
+    "proposed_change": "Test changing CTA from \"Shop Now\" to \"Check trade-in value\" to align CTA with the estimate-focused copy.",
+    "reference": "ad_38 copy references checking trade-in estimate but CTA says \"Shop Now\"; ad_37 uses \"Check trade-in value\" CTA",
+    "source_id": "ad_38",
+    "support": "hypothesis",
+    "support_note": "No completed comparison isolates CTA effect. Test needed: run ad_38 copy with \"Check trade-in value\" CTA vs. current \"Shop Now\" CTA in scope_118."
+   },
+   {
+    "ad_variant_id": "ad_40",
+    "element": "copy",
+    "proposed_change": "Test adding model/condition detail to ad_40 copy (e.g., \"...by trading in your current iPhone based on its model and condition.\") to see if specificity reduces disqualification or improves cost_per_outcome.",
+    "reference": "ad_38 copy includes model/condition language; ad_40 does not",
+    "source_id": "ad_40",
+    "support": "hypothesis",
+    "support_note": "No completed comparison isolates copy specificity. Test needed: run ad_40 with added condition detail vs. current copy in scope_90."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_40 current copy: \"Save on a new iPhone 18 Pro by trading in your current iPhone.\" + CTA \"Shop Now\"",
+    "ad_40 modified copy: \"Save on a new iPhone 18 Pro by trading in your current iPhone based on its model and condition.\" + CTA \"Shop Now\""
+   ],
+   "varied": [
+    "copy (add model/condition specificity)"
+   ],
+   "held_fixed": [
+    "CTA (\"Shop Now\")",
+    "media image",
+    "scope_90 targeting",
+    "daily budget $66"
+   ],
+   "decision_rule": "After 14 days or 20 outcomes per arm (whichever first), select the arm with lower cost_per_outcome on first_completed_eligible_trade_in_estimate, provided its trade_in_estimate_disqualification_rate \u2264 12%. If both pass, adopt the lower-cost arm. If neither passes the disqualification limit, retain current ad_40 copy and investigate targeting."
+  },
+  "answer_note": "Selected messages: California \u2192 ad_38 ($3.28/outcome, 5.26% DQ) emphasizing iPhone-to-iPhone upgrade with model/condition detail; New York \u2192 ad_40 ($4.29/outcome, 5.56% DQ) emphasizing savings on iPhone 18 Pro via current iPhone trade-in. The two selected messages share an iPhone-to-iPhone framing (neither mentions Android) but differ in emphasis: ad_38 leads with a question and estimate-checking action, while ad_40 leads with a savings claim. ad_37 (Android trade-in copy) was excluded in both markets due to 20% disqualification rate exceeding the 12% limit. ad_39 excluded in both markets due to pending disqualification data at cutoff. Budget allocation unchanged: ad_38/scope_118 $98, ad_40/scope_90 $66, unallocated $36."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.7,
+  "input_tokens": 1215,
+  "output_tokens": 1215,
+  "thinking_tokens": 0,
+  "total_tokens": 2430,
+  "attempts": 1,
+  "media": "",
+  "key": "88c03d58051953ed73366a5e",
+  "ts": "2026-12-13T02:58:20Z"
+ }
+}

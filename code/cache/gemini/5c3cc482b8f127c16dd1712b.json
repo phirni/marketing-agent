@@ -1,0 +1,59 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_160",
+    "element": "opening_line",
+    "proposed_change": "Keep the opening line \"See which team owns a charge before your next AI-spend review.\" as the permanent lead-in for all Token Spend Management copy.",
+    "reference": "ab-test_48 compared ad_54 (no opening line) vs ad_160 (with opening line) on identical spend ($342.36 each). ad_160 achieved $3.42/outcome vs ad_54 at $7.78/outcome (56% lower cost_per_outcome). Both arms met the no-show limit (19.20% and 18.75% respectively).",
+    "source_id": "ab-test_48",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly one element (added opening line). Result: cost_per_outcome dropped from $7.78 to $3.42 (primary metric improved) and qualified_demo_no_show_rate 19.20% stayed within the \u226420% limit. All other elements held fixed."
+   },
+   {
+    "ad_variant_id": "ad_160",
+    "element": "opening_line",
+    "proposed_change": "Replicate the opening-line pattern in other Ramp product ads (e.g., expense management, bill pay) by adding a scenario-specific hook before the existing body copy, and test in a new scope/region.",
+    "reference": "The winning pattern from ab-test_48: a concrete, urgency-framed question (\"See which team owns a charge before your next AI-spend review.\") preceded by the generic body copy. ad_160 outperformed ad_54 by 56% on cost_per_outcome.",
+    "source_id": "ab-test_48",
+    "support": "hypothesis",
+    "support_note": "The test was run only in scope_173 (Northeast) on LinkedIn feed with one audience segment. To establish generalizability, run a two-arm test in a different region or audience (e.g., Southeast or mid-market finance leads) comparing the same opening-line addition vs. no opening line on a different product ad."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: existing Ramp expense-management ad copy (no opening line)",
+    "Arm B: same copy with a scenario-specific opening line added (e.g., \"Spot duplicate subscriptions before month-end close.\")"
+   ],
+   "varied": [
+    "opening_line (present vs. absent)"
+   ],
+   "held_fixed": [
+    "audience eligibility",
+    "platform and placement",
+    "delivery dates",
+    "media asset",
+    "offer",
+    "body copy",
+    "CTA label",
+    "total arm spend"
+   ],
+   "decision_rule": "If Arm B achieves cost_per_outcome at least 20% lower than Arm A and qualified_demo_no_show_rate \u2264 20%, adopt the opening-line pattern as standard. If no-show rate exceeds 20% in either arm, treat as inconclusive and re-test with adjusted targeting."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_48 isolated a single creative edit\u2014adding the opening line \"See which team owns a charge before your next AI-spend review.\"\u2014and demonstrated a 56% reduction in cost_per_outcome ($7.78 \u2192 $3.42) while keeping the no-show rate within the 20% limit. This is an established finding for scope_173 on LinkedIn feed. The pattern is worth repeating in other regions and product lines, but generalizability is a hypothesis until tested outside the original scope."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.03,
+  "input_tokens": 1212,
+  "output_tokens": 872,
+  "thinking_tokens": 0,
+  "total_tokens": 2084,
+  "attempts": 1,
+  "media": "",
+  "key": "5c3cc482b8f127c16dd1712b",
+  "ts": "2026-12-13T03:00:51Z"
+ }
+}

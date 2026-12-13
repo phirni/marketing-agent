@@ -1,0 +1,58 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_219",
+    "element": "media_image",
+    "proposed_change": "Add a visible white SKU display (box, label, or packaging showing the SKU) to the image. The white upper and contrasting Swoosh already pass; only the SKU display remains.",
+    "reference": "ad-limit_927: visual_present 'white SKU display' -> fail: There is no SKU display visible in the image.",
+    "source_id": "ad_219",
+    "support": "hypothesis",
+    "support_note": "ad_219 is the rollout-ready creative (lower cost_per_outcome $5.57 vs $7.51, return rate 7.02% within 10% limit) but still fails one creative rule. No completed test varied the SKU display element. A test adding a white SKU display to ad_219's image vs. the current image would establish whether the fix improves or harms cost_per_outcome while keeping return rate \u226410%."
+   },
+   {
+    "ad_variant_id": "ad_218",
+    "element": "media_image",
+    "proposed_change": "Retire. Black upper, black-on-black Swoosh, and no SKU display all fail creative rules. No edit path preserves the approved white/light SKU presentation.",
+    "reference": "ad-limit_928: visual_present 'light upper visible' -> fail: The upper part of the shoe is black; there is no light or white upper visible.",
+    "source_id": "ad_218",
+    "support": "established",
+    "support_note": "ab-test_78 completed: ad_218 produced $7.51/outcome vs ad_219 at $5.57/outcome (35% higher cost). All three visual rules failed for ad_218. Return rate 7.14% met the limit but cost_per_outcome was materially worse. No edit to ad_218's image can fix the black upper without replacing the shoe entirely."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_219 current image (white upper, navy Swoosh, no SKU display)",
+    "arm_B: ad_219 image with a white Nike shoebox or SKU label visibly added to the composition"
+   ],
+   "varied": [
+    "media_image: presence of a visible white SKU display"
+   ],
+   "held_fixed": [
+    "copy: 'See available sizes for the Nike Air Monarch IV before ordering.'",
+    "CTA: 'Shop Now'",
+    "audience: eligible randomized Air Monarch IV cohort",
+    "placement: California retailer inventory reservation",
+    "offer",
+    "destination",
+    "delivery dates"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on retained_eligible_air_monarch_iv_order. Arm B wins if cost_per_outcome is equal or lower than arm A. Secondary limit: eligible_air_monarch_iv_return_rate must remain \u226410% in both arms. If arm B fails the SKU-display creative rule but does not improve cost_per_outcome, retain arm A and seek a compliant image asset externally."
+  },
+  "answer_note": "Completed test ab-test_78 compared ad_218 (black upper, black Swoosh, no SKU display) vs ad_219 (white upper, navy Swoosh, no SKU display). The single changed element was the shoe image/colorway. ad_219 won on cost_per_outcome ($5.57 vs $7.51, 26% lower) with return rates both within the 10% limit (7.02% vs 7.14%). ad_219 is the rollout-ready creative but still fails one creative rule: no visible white SKU display (ad-limit_927). ad_218 fails all three visual rules and should be retired. Today's $125 unallocated budget can fund ad_219 once the SKU-display gap is resolved or waived. The proposed A/B test isolates the SKU-display addition on ad_219's winning creative to determine whether adding it preserves or improves cost_per_outcome."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.74,
+  "input_tokens": 1663,
+  "output_tokens": 974,
+  "thinking_tokens": 0,
+  "total_tokens": 2637,
+  "attempts": 1,
+  "media": "",
+  "key": "568bcb043b77d9b8d37c30c0",
+  "ts": "2026-12-13T03:01:43Z"
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_50",
+    "element": "Creative theme (visuals + copy)",
+    "proposed_change": "Keep as-is. ad_50 is the only eligible ad: visuals show a child actively playing with the house and figures, satisfying the 'Country Home play-focused creative' rule. No change needed.",
+    "reference": "Copy names the 'Cozy Cottage playset' and frames show a child actively playing with the house and figures, fitting a Country Home play-focused creative.",
+    "source_id": "case_407",
+    "support": "established",
+    "support_note": "Creative observation verified_pass on theme_match; ad_51 verified_fail on same rule. Completed side-by-side comparison confirms ad_50 is the only compliant creative."
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "element": "Delivery-promise callout in copy",
+    "proposed_change": "Keep the existing delivery-promise language ('check delivery before you order') visible. It is already present and the late_gift_delivery_rate is 5.77%, well under the 8% cap. No edit needed.",
+    "reference": "Copy: 'Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.'",
+    "source_id": "case_407",
+    "support": "established",
+    "support_note": "ad_50's late_gift_delivery_rate is 5.77% (21/364), under the 8% secondary limit. The delivery callout is already in the copy and the metric is compliant. No completed comparison isolates this callout's effect, but the metric is within bounds as-is."
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "element": "Creative theme (visuals)",
+    "proposed_change": "Do not fund. ad_51 fails the placement creative rule: visuals are holiday/winter-themed (snow, Christmas tree, piano) and focus on product display rather than play. Cannot be used under this placement review.",
+    "reference": "Copy mentions 'Country Home playset' but the visuals are holiday/winter-themed (snow, Christmas tree, piano) and focus on product display rather than play.",
+    "source_id": "case_407",
+    "support": "established",
+    "support_note": "Creative observation verified_fail on theme_match rule. Excluded from placement."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_50 as-is \u2014 copy includes 'check delivery before you order' delivery-promise callout",
+    "Arm B (treatment): ad_50 variant with delivery-promise callout removed \u2014 copy reads 'Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset.' (no delivery mention)"
+   ],
+   "varied": [
+    "Copy: presence vs. absence of delivery-promise callout ('check delivery before you order')"
+   ],
+   "held_fixed": [
+    "Video creative (same play-focused visuals, 0.00\u201315.02s)",
+    "CTA ('Shop now')",
+    "Placement (scope_1279)",
+    "Product (Cozy Cottage playset)"
+   ],
+   "decision_rule": "Primary metric: net_value on retained_eligible_playset_order. Fund the arm with higher net_value provided its late_gift_delivery_rate stays \u2264 8%. If Arm A (with callout) yields equal or better net_value, keep the callout. If Arm B (without callout) yields higher net_value and late_gift_delivery_rate \u2264 8%, remove the callout. If Arm B's late_gift_delivery_rate exceeds 8%, retain Arm A regardless of net_value."
+  },
+  "answer_note": "Only ad_50 can be funded under this placement review \u2014 it is the sole creative that passes the 'Country Home play-focused creative' rule (verified_pass, frames 0.00\u201315.02s showing child actively playing). ad_51 is excluded (verified_fail: holiday/winter visuals, product display not play). Keep visible: the play-focused video and the delivery-promise callout ('check delivery before you order'), which already keeps late_gift_delivery_rate at 5.77% (under 8% cap). A delivery-promise callout is already present and performing within bounds; a proposed test would isolate its incremental effect on net_value vs. late_gift_delivery_rate if further evidence is desired."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.82,
+  "input_tokens": 1170,
+  "output_tokens": 1044,
+  "thinking_tokens": 0,
+  "total_tokens": 2214,
+  "attempts": 1,
+  "media": "",
+  "key": "0426685a8376c3a422ded53a",
+  "ts": "2026-12-13T02:51:45Z"
+ }
+}

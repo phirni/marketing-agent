@@ -1,0 +1,140 @@
+{
+ "case_id": "case_471",
+ "request": {
+  "case_id": "case_471",
+  "campaign_id": "campaign_07",
+  "question": "Review the A/B report for retained eligible case orders. Can the team apply the proposed creative edit in Mumbai before the next flight? Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "as_of": "2026-05-16",
+  "decision_deadline": "2026-05-18",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_153",
+   "scope_id": "scope_152",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_562"
+   ],
+   "spend": 981.6,
+   "outcome_reports": [
+    "outcome-report_1180"
+   ],
+   "outcomes": 184,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_652"
+   ],
+   "sec": [
+    64,
+    696
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.18744906275468623,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_33",
+   "scope_id": "scope_152",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_561"
+   ],
+   "spend": 981.6,
+   "outcome_reports": [
+    "outcome-report_1178"
+   ],
+   "outcomes": 112,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_651"
+   ],
+   "sec": [
+    72,
+    824
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.11409942950285248,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_34",
+   "scope_id": "scope_153",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_563"
+   ],
+   "spend": 834.4,
+   "outcome_reports": [
+    "outcome-report_1182"
+   ],
+   "outcomes": 224,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_653"
+   ],
+   "sec": [
+    88,
+    944
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2684563758389262,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_34",
+   "scope_id": "scope_153",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_153",
+   "scope_id": "scope_152",
+   "usd": 150.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_153@scope_152: $150 stopped by budget",
+  "ad_33@scope_152: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_471"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_153\", \"element\": \"Opening line added to ad copy\", \"proposed_change\": \"Keep the added opening line: \\\"Check your iPhone model before choosing a Stack Leatherette color.\\\" This line drove a 39% lower cost per outcome ($5.33 vs $8.76) while keeping return rate within the 10% limit (9.20%).\", \"reference\": \"ab-test_471 compared ad_153 (with opening line) vs ad_33 (without opening line) in Mumbai on 2025-12-14. ad_153 achieved $5.33/outcome vs ad_33 at $8.76/outcome on identical $981.60 spend. Both arms met the <=10% return-rate limit.\", \"source_id\": \"ab-test_471\", \"support\": \"established\", \"support_note\": \"Completed A/B test changed exactly the opening line. ad_153 won on primary metric (cost_per_outcome $5.33 vs $8.76) and met the secondary limit (eligible_case_return_rate 9.20% <= 10%). Recommendation to keep is directly supported.\"}, {\"ad_variant_id\": \"ad_153\", \"element\": \"CTA label\", \"proposed_change\": \"Test adding a CTA (e.g., \\\"Shop Now\\\") to ad_153. Current copy has no CTA; adding one may further improve conversion efficiency.\", \"reference\": \"Both ad_153 and ad_33 list CTA as \\\"None\\\". No completed comparison in the brief tests CTA presence.\", \"source_id\": null, \"support\": \"hypothesis\", \"support_note\": \"No test in the brief varies CTA. A new two-arm test is needed to establish whether adding a CTA improves cost_per_outcome while keeping return rate <=10%.\"}, {\"ad_variant_id\": \"ad_33\", \"element\": \"Opening line\", \"proposed_change\": \"Retire ad_33 as a standalone variant. Its copy lacks the opening line that demonstrably improved performance in ab-test_471.\", \"reference\": \"ad_33 copy reads only \\\"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\\\" \\u2014 no opening line. Cost per outcome was $8.76 vs ad_153's $5.33.\", \"source_id\": \"ab-test_471\", \"support\": \"established\", \"support_note\": \"The completed comparison directly shows ad_33 (without opening line) underperforms ad_153 on cost_per_outcome. Retiring it is supported by the established result.\"}], \"test\": {\"arms\": [\"Arm A: ad_153 copy with no CTA (current winner)\", \"Arm B: ad_153 copy with CTA \\\"Shop Now\\\" added\"], \"varied\": [\"CTA label (None vs \\\"Shop Now\\\")\"], \"held_fixed\": [\"Audience eligibility (iPhone owners browsing Stack Leatherette colors)\", \"Platform and placement (Instagram feed, Mumbai)\", \"Delivery dates\", \"Media asset\", \"Offer\", \"Ad copy body (including opening line)\", \"Total arm spend\"], \"decision_rule\": \"Primary metric: cost_per_outcome on retained_eligible_stack_case_order. Arm B must achieve cost_per_outcome at or below Arm A's rate. Secondary limit: eligible_case_return_rate must remain <=10% for the winning arm. If Arm B does not beat Arm A on cost_per_outcome or violates the return-rate limit, retain Arm A (no CTA).\"}, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_153\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Check your iPhone model before choosing a Stack Leatherette color.\", \"source_id\": \"ad_153\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [\"source None not in brief -> removed\"], \"answer_note\": \"Yes, the team can apply the proposed creative edit in Mumbai before the next flight. The completed A/B test (ab-test_471) established that ad_153's added opening line \\u2014 \\\"Check your iPhone model before choosing a Stack Leatherette color.\\\" \\u2014 reduced cost_per_outcome from $8.76 to $5.33 (a 39% improvement) while keeping eligible_case_return_rate at 9.20%, within the 10% limit. Today's allocation already places $150 on ad_153 in scope_152, so the winning creative is in-market. The proposed test would explore whether adding a CTA to the already-winning copy can further improve efficiency.\"}}"
+ ]
+}

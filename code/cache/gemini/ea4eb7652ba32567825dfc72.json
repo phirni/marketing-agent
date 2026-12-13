@@ -1,0 +1,73 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_97",
+    "element": "copy_headline",
+    "proposed_change": "Keep as-is: \"Looking for early-access drops?\" \u2014 this is the only copy that passes the placement approval rule for early-access drop wording and visual.",
+    "reference": "Creative observation: \"Copy explicitly states 'Looking for early-access drops?' which directly matches the required early-access drop wording.\"",
+    "source_id": "case_242",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_97 passes theme_match 'early-access drop wording and visual' (verified_pass) while ad_98 fails (verified_fail). ad_97 is the only eligible ad under the placement review."
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "element": "copy_body",
+    "proposed_change": "Keep \"Check what's available in the PUMA app before placing your first order.\" visible \u2014 it ties the early-access hook to the first-order action, reinforcing the outcome metric.",
+    "reference": "ad_97 full copy: \"Looking for early-access drops? Check what's available in the PUMA app before placing your first order.\"",
+    "source_id": "case_242",
+    "support": "established",
+    "support_note": "ad_97 is the only eligible creative; its full copy is the baseline. No completed comparison varied the body text independently, so keeping it intact preserves the verified_pass status."
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "element": "media_image",
+    "proposed_change": "Keep the current media image visible; it passed the side-by-side theme_match check for early-access drop visual.",
+    "reference": "Creative observation: theme_match 'early-access drop wording and visual' -> pass (side-by-side comparison).",
+    "source_id": "case_242",
+    "support": "established",
+    "support_note": "The visual component of the theme_match rule passed for ad_97 in the side-by-side comparison. No alternative image was tested, so the current image is the only verified-pass asset."
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "element": "copy_headline",
+    "proposed_change": "Do not fund. Copy \"Shopping PUMA on your phone? Open the app to browse what's available and place your first app order.\" lacks early-access/drop language and fails the placement approval rule.",
+    "reference": "Creative observation: \"Copy mentions 'browse what's available' but lacks any reference to 'early-access' or 'drops'.\"",
+    "source_id": "case_242",
+    "support": "established",
+    "support_note": "verified_fail on theme_match. Despite identical cost_per_outcome ($4.27) and lower uninstall rate (7.02% vs 7.41%), ad_98 is ineligible under the placement approval rule."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_97 as-is \u2014 \"Looking for early-access drops? Check what's available in the PUMA app before placing your first order.\"",
+    "Arm B (early cue): ad_97 variant \u2014 \"Early-access drops just landed. Check what's available in the PUMA app before placing your first order.\" (moves the first-order cue later, making the early-access drop the dominant first message)"
+   ],
+   "varied": [
+    "copy_headline: repositioning the first-order cue from mid-sentence to end-of-copy to test whether leading with the early-access drop cue reduces low-intent installs"
+   ],
+   "held_fixed": [
+    "CTA (\"Install Now\")",
+    "media_image (current verified-pass image)",
+    "placement (scope_1188)",
+    "budget allocation ($130 to ad_97 slot)"
+   ],
+   "decision_rule": "Primary: cost_per_outcome on fulfilled_first_app_order_from_new_install \u2014 Arm B must be \u2264 Arm A ($4.27). Secondary: seven_day_uninstall_rate must remain \u2264 10% for both arms. If Arm B meets primary and secondary, adopt; otherwise retain Arm A."
+  },
+  "answer_note": "Fund ad_97 in scope_1188 \u2014 it is the only eligible creative under the placement review. Keep visible: (1) the headline \"Looking for early-access drops?\" (verified_pass on theme_match), (2) the body \"Check what's available in the PUMA app before placing your first order.\", and (3) the current media image (passed side-by-side visual check). ad_98 is excluded despite identical $4.27 cost_per_outcome and a lower 7.02% uninstall rate because its copy fails the early-access drop wording rule. On whether moving the first-order cue earlier reduces low-intent installs: the brief contains no completed comparison that varied cue position, so this is a hypothesis. The proposed test above would establish it by repositioning the first-order cue while holding all other elements fixed, measuring cost_per_outcome as the primary metric with the 10% uninstall ceiling."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 11.19,
+  "input_tokens": 1066,
+  "output_tokens": 1195,
+  "thinking_tokens": 0,
+  "total_tokens": 2261,
+  "attempts": 1,
+  "media": "",
+  "key": "ea4eb7652ba32567825dfc72",
+  "ts": "2026-12-13T02:49:12Z"
+ }
+}

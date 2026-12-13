@@ -1,0 +1,73 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_67",
+    "element": "copy \u2014 festive get-together hook",
+    "proposed_change": "Keep copy exactly as-is: \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\" This is the only copy that passes the festive get-together multipack video theme_match rule.",
+    "reference": "theme_match 'festive get-together multipack video' -> pass: Copy explicitly mentions 'Getting together over the holidays?' and frames show festive visuals like reindeer antlers, string lights, and a sleigh. (frames checked 0.00-6.02s)",
+    "source_id": "ad_67",
+    "support": "established",
+    "support_note": "Side-by-side comparison of ad_67 vs ad_68 confirmed that the holiday-specific copy passes theme_match while the weekend copy fails. ad_67 is the only eligible candidate."
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "element": "copy \u2014 retailer availability line",
+    "proposed_change": "Keep the retailer availability line (\"Look for the featured Red Bull multipack at a participating retailer\") in its current position after the festive hook. Do not move it before the festive montage. The festive hook must lead to satisfy the theme_match rule; the retailer line follows naturally.",
+    "reference": "ad_67 copy structure: festive hook first, retailer availability second. Theme_match passed with this order. ad_68's retailer-first structure failed theme_match.",
+    "source_id": "ad_67",
+    "support": "established",
+    "support_note": "The brief's side-by-side comparison shows ad_67 (festive hook first) passes while ad_68 (retailer/weekend framing first) fails. Reordering to lead with retailer availability risks breaking the festive theme_match pass."
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "element": "CTA",
+    "proposed_change": "Keep CTA \"Learn more\" unchanged. No evidence in the brief suggests CTA variation affects cost_per_outcome or cancellation rate.",
+    "reference": "ad_67 CTA: 'Learn more'; no observation flags CTA as a variable.",
+    "source_id": "ad_67",
+    "support": "hypothesis",
+    "support_note": "No test in the brief varied the CTA. A test would need to compare CTA variants on cost_per_outcome with stock_related_cancellation_rate <= 8%."
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "element": "copy \u2014 festive get-together hook",
+    "proposed_change": "Do not fund ad_68. Its copy \"Picking up drinks for the weekend?\" fails the required festive get-together multipack video theme_match. If a second variant is desired, rewrite the hook to include holiday/festive get-together language while retaining the retailer availability angle.",
+    "reference": "theme_match 'festive get-together multipack video' -> fail: Copy references 'the weekend' rather than a holiday or festive get-together, despite sharing similar festive visuals. (frames checked 0.00-6.02s)",
+    "source_id": "ad_68",
+    "support": "established",
+    "support_note": "Verified fail on theme_match in side-by-side comparison. Creative rule is a hard gate; ad_68 cannot be funded regardless of its cost_per_outcome parity with ad_67."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_67 (control): current copy \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\"",
+    "ad_67_variant (treatment): same copy but retailer availability moved to lead \u2014 \"Look for the featured Red Bull multipack at a participating retailer. Getting together over the holidays?\" \u2014 with festive visuals unchanged"
+   ],
+   "varied": [
+    "copy line order (festive hook first vs. retailer availability first)"
+   ],
+   "held_fixed": [
+    "media (same festive multipack video with reindeer antlers, string lights, sleigh visuals)",
+    "CTA (\"Learn more\")",
+    "placement (scope_1344)",
+    "budget allocation"
+   ],
+   "decision_rule": "Fund the treatment arm only if cost_per_outcome on fulfilled_featured_multipack_order is equal or lower than control AND stock_related_cancellation_rate remains <= 8%. If treatment fails theme_match (retailer-first copy may not satisfy festive get-together requirement), discard regardless of cost metric."
+  },
+  "answer_note": "Fund ad_67 in scope_1344 \u2014 it is the only eligible candidate. Keep visible: (1) the festive get-together hook \"Getting together over the holidays?\" as the lead line, (2) the retailer availability line \"Look for the featured Red Bull multipack at a participating retailer\" after the hook, (3) festive visuals (reindeer antlers, string lights, sleigh), and (4) CTA \"Learn more\". Retailer availability should NOT appear before the festive montage: the brief's side-by-side comparison shows that leading with retailer/weekend framing (ad_68) fails the theme_match rule, while leading with the festive hook (ad_67) passes. ad_67 delivers $4.48 cost_per_outcome with 5.00% stock_related_cancellation_rate, well within the 8% secondary limit. ad_68 is excluded on creative rule and cannot be funded."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 7.1,
+  "input_tokens": 1177,
+  "output_tokens": 1289,
+  "thinking_tokens": 0,
+  "total_tokens": 2466,
+  "attempts": 1,
+  "media": "",
+  "key": "d6a560af5b849b762b9ca259",
+  "ts": "2026-12-13T03:10:48Z"
+ }
+}

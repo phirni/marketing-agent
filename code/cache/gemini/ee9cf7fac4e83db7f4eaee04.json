@@ -1,0 +1,77 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_183",
+    "element": "ad_copy_opening_line",
+    "proposed_change": "Keep the added opening line 'Look for the Affogato Creme Bar in your retailer's current stock.' \u2014 it is associated with a 39% lower cost_per_outcome ($3.55 vs $5.83) and 64% more qualifying outcomes (184 vs 112) at equal spend.",
+    "reference": "ab-test_437 result: arm_02 (ad_183) $3.55/outcome, 184 outcomes vs arm_01 (ad_127) $5.83/outcome, 112 outcomes; both arms spent $652.88.",
+    "source_id": "ab-test_437",
+    "support": "hypothesis",
+    "support_note": "The completed comparison changed exactly the ad copy (added opening line) and the primary metric (cost_per_outcome) strongly favors ad_183, but the secondary metric (featured_bar_substitution_rate <=10%) is pending for ad_183. Cannot mark established until substitution rate is confirmed at or below 10%. Test: complete the substitution-rate measurement for ad_183; if <=10%, the edit is established."
+   },
+   {
+    "ad_variant_id": "ad_127",
+    "element": "ad_copy_opening_line",
+    "proposed_change": "Add an opening line such as 'Look for the Affogato Creme Bar in your retailer's current stock.' before the existing body copy, mirroring ad_183's structure.",
+    "reference": "ab-test_437: ad_127 (no opening line) cost $5.83/outcome vs ad_183 (with opening line) $3.55/outcome at same spend.",
+    "source_id": "ab-test_437",
+    "support": "hypothesis",
+    "support_note": "Same caveat as above \u2014 ad_183's substitution rate is pending. If confirmed <=10%, this edit would be established by the completed comparison."
+   },
+   {
+    "ad_variant_id": "ad_127",
+    "element": "media_type",
+    "proposed_change": "No change recommended. Both arms used the same video media asset; media was held fixed in the test and is not the driver of the observed difference.",
+    "reference": "ab-test_437 held fixed: media asset, offer, CTA label, platform, placement, delivery dates.",
+    "source_id": "ab-test_437",
+    "support": "established",
+    "support_note": "The test held media fixed and isolated the copy change as the sole variable. The primary-metric difference is attributable to copy, not media. No reason to alter media."
+   },
+   {
+    "ad_variant_id": "ad_127",
+    "element": "CTA_label",
+    "proposed_change": "No change recommended. Both arms used 'Shop Now' and it was held fixed; no evidence to vary it.",
+    "reference": "ab-test_437 held fixed: CTA label.",
+    "source_id": "ab-test_437",
+    "support": "established",
+    "support_note": "CTA was held constant across arms; no comparative data exists to justify a change."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_183 copy (with opening line 'Look for the Affogato Creme Bar in your retailer's current stock.') \u2014 control arm to confirm substitution rate",
+    "Arm B: ad_183 copy with a second opening-line variant, e.g., 'Find the Affogato HERSHEY'S Creme Bar stocked at your favorite retailer.' \u2014 tests whether a brand-forward opener outperforms the retailer-stock opener"
+   ],
+   "varied": [
+    "Opening line copy (retailer-stock framing vs. brand-forward framing)"
+   ],
+   "held_fixed": [
+    "Body copy ('Pick up an Affogato HERSHEY'S Creme Bar on your next grocery order. Check availability at a participating retailer.')",
+    "CTA label ('Shop Now')",
+    "Media asset (video)",
+    "Audience eligibility ('Shoppers looking for Creme Bars at participating retailers')",
+    "Platform and placement (Facebook feed)",
+    "Region (Northeast)",
+    "Delivery dates",
+    "Total arm spend (equal split)"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on retained orders containing a featured Creme Bar. Arm must also meet secondary limit: featured_bar_substitution_rate <= 10%. If Arm B achieves lower cost_per_outcome than Arm A AND substitution rate <= 10%, adopt Arm B's opening line. If Arm B's substitution rate exceeds 10%, retain Arm A's copy regardless of cost. If neither arm meets the secondary limit, revert to ad_127 (known 8.79% substitution rate) and redesign."
+  },
+  "answer_note": "The team cannot yet apply the proposed creative edit (ad_183's opening line) in the next flight. The completed A/B test (ab-test_437) shows a strong primary-metric win \u2014 $3.55 vs $5.83 per outcome (39% lower) \u2014 but ad_183's featured_bar_substitution_rate is still pending at the cutoff date. The secondary limit (<=10%) is unverified. Recommendation: hold the current allocation (ad_127 at $160 in scope_237) until ad_183's substitution rate is confirmed. If it comes in at or below 10%, the edit is established and should be applied immediately. If it exceeds 10%, retain ad_127 and run the proposed two-arm test above to explore alternative opening lines that meet both thresholds."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 9.45,
+  "input_tokens": 1209,
+  "output_tokens": 1368,
+  "thinking_tokens": 0,
+  "total_tokens": 2577,
+  "attempts": 1,
+  "media": "",
+  "key": "ee9cf7fac4e83db7f4eaee04",
+  "ts": "2026-12-13T03:08:01Z"
+ }
+}

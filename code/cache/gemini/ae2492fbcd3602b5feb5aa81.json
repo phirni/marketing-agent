@@ -1,0 +1,49 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_61",
+    "element": "copy_line_2_scheduled_post_preview",
+    "proposed_change": "Keep visible: 'Open on the scheduled post preview' \u2014 this is the exact scheduled-post preview wording required by the placement rule. Do not shorten to 'Open on the calendar' (ad_58 variant that failed).",
+    "reference": "ad_61 copy: 'Schedule a test post / Open on the scheduled post preview / Scheduling checklist'; verified_pass on theme_match 'scheduled-post preview wording'",
+    "source_id": "case_326",
+    "support": "established",
+    "support_note": "Side-by-side comparison in saved observations confirms ad_61 passes theme_match while ad_58 fails the same rule. ad_61 is the only eligible candidate; its copy line directly satisfies the placement requirement."
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "element": "copy_line_3_scheduling_checklist",
+    "proposed_change": "Keep visible: 'Scheduling checklist' \u2014 satisfies the checklist requirement. The text-only rendering is accepted by the rule engine; no image asset is needed.",
+    "reference": "ad_61 copy: 'Scheduling checklist'; verified_pass on visual_present 'checklist'",
+    "source_id": "case_326",
+    "support": "established",
+    "support_note": "Saved observation confirms visual_present 'checklist' -> pass for ad_61. ad_58 (text only, no checklist mention) fails the same rule. The completed comparison changed exactly this element and the result supports keeping it."
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "element": "cta_button",
+    "proposed_change": "Keep as-is: 'Schedule a test post'. No evidence suggests changing the CTA; it is consistent with the copy and both ads share it.",
+    "reference": "ad_61 CTA: 'Schedule a test post'",
+    "source_id": "case_326",
+    "support": "hypothesis",
+    "support_note": "No comparison in the brief varied the CTA independently. A test varying CTA wording (e.g., 'View scheduled post preview') against the current CTA would be needed to establish whether CTA copy affects cost_per_outcome."
+   }
+  ],
+  "proposed_test": null,
+  "answer_note": "Fund ad_61 in scope_1240 \u2014 it is the only eligible candidate (verified_pass on both creative rules). Keep all three copy lines visible: (1) 'Schedule a test post', (2) 'Open on the scheduled post preview', (3) 'Scheduling checklist'. The instruction should point to the preview wording and both publishing statuses: ad_61's two_channel_publication_failure_rate is 8.20% (15/183), well under the 12% secondary limit, and its cost_per_outcome is $4.81. ad_58 is excluded \u2014 it fails both the scheduled-post preview wording rule and the checklist rule. No test is proposed because ad_61 is the sole eligible creative and today's allocation ($135 to ad_61) is fixed; there is no second arm to compare against within the current scope."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.11,
+  "input_tokens": 1117,
+  "output_tokens": 649,
+  "thinking_tokens": 0,
+  "total_tokens": 1766,
+  "attempts": 1,
+  "media": "",
+  "key": "ae2492fbcd3602b5feb5aa81",
+  "ts": "2026-12-13T03:06:08Z"
+ }
+}

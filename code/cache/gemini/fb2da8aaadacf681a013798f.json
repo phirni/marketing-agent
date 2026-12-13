@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_201",
+    "element": "camera_angle",
+    "proposed_change": "Keep as-is. Side-profile angle at 33.45\u201335.20s satisfies ad-limit_826 and drives the lowest cost_per_outcome ($9.94) with return rate 6.35%.",
+    "reference": "Shot log: side_profile at 33.45-34.70s, 34.70-35.20s; verified_pass on ad-limit_826",
+    "source_id": "ab-test_192",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_192 changed the presentation (ad_201 side-profile vs ad_200 three-quarter). ad_201 won on primary metric ($9.94 vs $13.45 cost_per_outcome) and met secondary limit (6.35% <= 10%). ad_200 failed creative rule ad-limit_825 for lacking side-on profile angle."
+   },
+   {
+    "ad_variant_id": "ad_200",
+    "element": "camera_angle",
+    "proposed_change": "Retire. Three-quarter angle (0.40\u20134.40s) fails ad-limit_825 requirement for side-on profile camera angle. Cannot go live.",
+    "reference": "Shot log: three_quarter 0.40-4.40s; verified_fail on ad-limit_825",
+    "source_id": "ab-test_192",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_192 confirms ad_200 fails creative rule ad-limit_825 (no side-on profile angle) and costs $13.45/outcome vs $9.94 for ad_201. Both arms met return-rate limit, but ad_200 is ineligible and more expensive."
+   },
+   {
+    "ad_variant_id": "ad_201",
+    "element": "cta_click_density",
+    "proposed_change": "Test extending the side-profile window beyond 35.20s to increase CTA click density in the final segment (34.61\u201335.80s currently shows 63 clicks from 9246 plays, a 0.68% rate vs 0.84% in mid-segment 33.01\u201334.61s).",
+    "reference": "video-segment_563 34.61-35.80s plays 9246->8202, CTA clicks 63; video-segment_562 33.01-34.61s plays 11781->9246, CTA clicks 78",
+    "source_id": "ab-test_192",
+    "support": "hypothesis",
+    "support_note": "No completed comparison tested clip duration or segment ordering. Segment 563 shows lower CTA click rate (0.68%) than segment 562 (0.84%). A test extending or reordering the side-profile window could establish whether longer exposure reduces or increases clicks."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_201 as-is (side-profile 33.45\u201335.20s, current 4.1s total clip)",
+    "arm_B: ad_201 with side-profile window extended to 5.5s (add 1.3s of side-profile footage after 35.20s, keeping same copy, CTA, offer, destination)"
+   ],
+   "varied": [
+    "side-profile clip duration (4.1s vs 5.5s)"
+   ],
+   "held_fixed": [
+    "copy: 'See how JBL Soundgear Clips sit on the ear during an everyday workout.'",
+    "CTA: 'Shop now'",
+    "offer",
+    "destination",
+    "placement: California open-ear",
+    "audience: eligible randomized",
+    "delivery dates and qualifying cohort",
+    "budget allocation: $150 on ad_201 in scope_1161"
+   ],
+   "decision_rule": "Primary: cost_per_outcome on retained_eligible_soundgear_clips_order. Arm B wins if cost_per_outcome is at least 10% lower than arm A. Secondary: eligible_soundgear_clips_return_rate must remain <= 10% for the winning arm. If arm B does not beat arm A by 10% on primary metric, keep ad_201 as-is."
+  },
+  "answer_note": "Only ad_201 can go live today. It passes all creative rules (side-profile angle confirmed at 33.45\u201335.20s, blue clip visible, person moving) and achieved $9.94 cost_per_outcome with 6.35% return rate in the completed ab-test_192. ad_200 is ineligible: its three-quarter camera angle (0.40\u20134.40s) fails ad-limit_825's side-on profile requirement, and it cost $13.45/outcome. The completed trial (ab-test_192) established that the side-profile presentation in ad_201 delivers 26% lower cost_per_outcome than the three-quarter presentation in ad_200 while both arms met the 10% return-rate ceiling. Today's $150 allocation stays on ad_201. The proposed follow-up test extends the side-profile window to see if longer product visibility improves conversion density in the final segment."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.89,
+  "input_tokens": 2088,
+  "output_tokens": 1345,
+  "thinking_tokens": 0,
+  "total_tokens": 3433,
+  "attempts": 1,
+  "media": "",
+  "key": "fb2da8aaadacf681a013798f",
+  "ts": "2026-12-13T03:03:36Z"
+ }
+}

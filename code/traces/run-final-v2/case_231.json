@@ -1,0 +1,140 @@
+{
+ "case_id": "case_231",
+ "request": {
+  "case_id": "case_231",
+  "campaign_id": "campaign_05",
+  "question": "Which creative earns the next $140 when the client is optimizing for unique intended PDF downloads and caps the failed guide delivery rate at 8%? Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+  "as_of": "2026-02-22",
+  "decision_deadline": "2026-02-25",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_24",
+   "scope_id": "scope_438",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_980"
+   ],
+   "spend": 251.19,
+   "outcome_reports": [
+    "outcome-report_2010"
+   ],
+   "outcomes": 63,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1049"
+   ],
+   "sec": [
+    18,
+    200
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": false,
+   "efficiency": 0.2508061626657112,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_25",
+   "scope_id": "scope_438",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_981"
+   ],
+   "spend": 251.19,
+   "outcome_reports": [
+    "outcome-report_2012"
+   ],
+   "outcomes": 48,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1050"
+   ],
+   "sec": [
+    12,
+    200
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.19109040965006568,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_24",
+   "scope_id": "scope_439",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_982"
+   ],
+   "spend": 313.98,
+   "outcome_reports": [
+    "outcome-report_2014"
+   ],
+   "outcomes": 81,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1051"
+   ],
+   "sec": [
+    21,
+    300
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.25797821517294095,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_24",
+   "scope_id": "scope_438",
+   "why": "secondary metric misses the limit"
+  },
+  {
+   "ad_id": "ad_24",
+   "scope_id": "scope_439",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_25",
+   "scope_id": "scope_438",
+   "usd": 140.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_25@scope_438: $140 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": []
+}

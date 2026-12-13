@@ -1,0 +1,59 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_195",
+    "element": "Cast-led opening with 'SAMSUNG presents' title card (0.00\u20131.00s)",
+    "proposed_change": "Keep as-is; renew ad_195 creative unchanged. The cast-led opening and 'SAMSUNG presents' text both passed creative rules and the ad delivered the lower cost_per_outcome ($8.34 vs $11.24) with a lower return rate (6.56% vs 7.46%).",
+    "reference": "ad-limit_783 pass at 0.00\u20135.20s; ab-test_216 arm_02 result",
+    "source_id": "ab-test_216",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_216 compared ad_194 vs ad_195 on identical audience, placement, offer, and destination. ad_195 won on primary metric (cost_per_outcome $8.34 vs $11.24) and met secondary limit (return rate 6.56% \u2264 10%). The only creative difference verified was the presentation style (cast-led opening vs feature demonstration)."
+   },
+   {
+    "ad_variant_id": "ad_194",
+    "element": "Feature-demonstration opening (Quick Share) without cast or 'Samsung presents' text",
+    "proposed_change": "Retire. ad_194 failed both creative rules (theme_match and onscreen_text_present) and produced 34.8% higher cost_per_outcome. No edit can recover it without becoming ad_195.",
+    "reference": "ad-limit_784 fail at 7.80\u201312.00s; ab-test_216 arm_01 result",
+    "source_id": "ab-test_216",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_216 showed ad_194 underperformed on both primary metric and creative compliance. The presentation change (cast-led vs feature-demo) is the single varied element and the result supports retiring the feature-demo version."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_195 as-is (cast-led opening, 'SAMSUNG presents' 0.00\u20131.00s, copy 'Explore what you can do on the Galaxy Z Fold8.', CTA 'Learn More')",
+    "arm_B: ad_195 with extended cast-led opening \u2014 add 1.5s of additional narrative scene after the 'SAMSUNG presents' title card before cutting to the product feature moment"
+   ],
+   "varied": [
+    "video opening duration and pacing (0.00\u20135.20s window extended to ~6.70s with additional cast narrative before feature reveal)"
+   ],
+   "held_fixed": [
+    "audience (eligible randomized Fold8 switchers)",
+    "placement (scope_1169)",
+    "offer",
+    "destination",
+    "CTA ('Learn More')",
+    "copy ('Explore what you can do on the Galaxy Z Fold8.')",
+    "creative rules (cast-led opening, 'Samsung presents' text)",
+    "budget allocation ($160 on ad_195)"
+   ],
+   "decision_rule": "Primary: cost_per_outcome on retained_eligible_fold8_switcher_order \u2014 arm_B must achieve cost_per_outcome \u2264 $8.34 (ad_195 baseline) to be adopted. Secondary: eligible_fold8_return_rate must remain \u2264 10%. If arm_B exceeds $8.34 or return rate exceeds 10%, keep ad_195 unchanged. Count one paid, fulfilled Fold8 switcher order per eligible household after the returns window."
+  },
+  "answer_note": "The team can use the full observed lift from ab-test_216: ad_195's cast-led opening delivered $8.34/outcome vs ad_194's $11.24/outcome (26% lower cost), with both arms meeting the \u226410% return-rate limit. The single varied element was the video presentation (cast-led opening with 'SAMSUNG presents' text at 0.00\u20131.00s vs feature-demonstration Quick Share segment at 7.80\u201312.00s). ad_195 is rollout-ready today at the fixed $160 allocation. The proposed follow-up isolates whether extending the cast-led opening narrative (adding 1.5s before the feature reveal) can further reduce cost_per_outcome below the $8.34 baseline while keeping return rate \u2264 10%."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.99,
+  "input_tokens": 1855,
+  "output_tokens": 1010,
+  "thinking_tokens": 0,
+  "total_tokens": 2865,
+  "attempts": 1,
+  "media": "",
+  "key": "be71f9432774370a6e500515",
+  "ts": "2026-12-13T02:48:43Z"
+ }
+}

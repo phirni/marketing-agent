@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_186",
+    "element": "opening copy line",
+    "proposed_change": "Keep the opening line \"Run the starter tests before submitting your first agent-change review.\" \u2014 it is the primary driver of the 53.8% cost reduction ($6.76 \u2192 $3.12 per outcome) and the test-failure rate remains within the 12% limit (11.46%).",
+    "reference": "ab-test_503: arm_02 added this line and achieved $3.12/outcome vs arm_01's $6.76/outcome; failure rate 11.46% \u2264 12%.",
+    "source_id": "ab-test_503",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly this element (added opening line). Primary metric improved 53.8%; secondary limit met."
+   },
+   {
+    "ad_variant_id": "ad_186",
+    "element": "CTA",
+    "proposed_change": "Keep CTA \"Learn More\" \u2014 it paired with the new opening line to produce the winning result. However, the CTA change was not isolated from the copy change, so its individual contribution is unconfirmed.",
+    "reference": "ab-test_503: Arm B changed both the opening line and CTA from \"Open the starter exercise\" to \"Learn More\" simultaneously.",
+    "source_id": "ab-test_503",
+    "support": "hypothesis",
+    "support_note": "CTA was changed alongside the copy line in the same test arm; no isolated CTA comparison exists. A follow-up test holding copy constant and varying only CTA would establish whether \"Learn More\" independently outperforms \"Open the starter exercise.\""
+   },
+   {
+    "ad_variant_id": "ad_186",
+    "element": "opening copy line (replication)",
+    "proposed_change": "Replicate the opening line \"Run the starter tests before submitting your first agent-change review.\" in other scopes or audiences where developers submit reviews of agent changes, to test whether the cost-per-outcome improvement generalizes beyond the Northeast Cursor control.",
+    "reference": "ab-test_503 ran only in Northeast on 2026-08-03 with audience \"Developers setting up the assigned Cursor starter repo.\"",
+    "source_id": "ab-test_503",
+    "support": "hypothesis",
+    "support_note": "The test was run in a single region with a single audience. Replication in additional scopes/regions would establish generalizability. Design: two arms in a new scope, Arm A = ad_135 copy, Arm B = ad_186 copy, all else fixed; primary metric cost_per_outcome on first_submitted_review_of_passing_agent_change; secondary limit first_exercise_test_failure_rate \u2264 12%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_186 copy with opening line \"Run the starter tests before submitting your first agent-change review.\" + CTA \"Open the starter exercise\"",
+    "Arm B: ad_186 copy with opening line \"Run the starter tests before submitting your first agent-change review.\" + CTA \"Learn More\""
+   ],
+   "varied": [
+    "CTA text only (\"Open the starter exercise\" vs \"Learn More\")"
+   ],
+   "held_fixed": [
+    "Opening copy line (both arms include \"Run the starter tests before submitting your first agent-change review.\")",
+    "Body copy",
+    "Media asset (video)",
+    "Audience eligibility",
+    "Platform and placement",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Select the CTA with lower cost_per_outcome on first_submitted_review_of_passing_agent_change, provided its first_exercise_test_failure_rate \u2264 12%. If both arms meet the secondary limit and the difference in cost_per_outcome is not statistically significant at 95% confidence, retain \"Learn More\" as the incumbent."
+  },
+  "answer_note": "The account team can claim that adding the opening line \"Run the starter tests before submitting your first agent-change review.\" to the ad copy reduced cost_per_outcome from $6.76 to $3.12 (53.8% improvement) in the Northeast Cursor control, with the secondary limit met (11.46% \u2264 12%). This is established by ab-test_503. However, the CTA also changed in the same arm, so its individual contribution is unconfirmed. The opening line can be replicated in other scopes/audiences to test generalizability beyond the single-region test. A follow-up test isolating CTA is recommended to determine whether \"Learn More\" independently drives the improvement."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.67,
+  "input_tokens": 1242,
+  "output_tokens": 1119,
+  "thinking_tokens": 0,
+  "total_tokens": 2361,
+  "attempts": 1,
+  "media": "",
+  "key": "7b82d4cfeaf91f2d630da9c0",
+  "ts": "2026-12-13T02:53:40Z"
+ }
+}

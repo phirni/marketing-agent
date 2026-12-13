@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_162",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Keep the opening line \"Open the preview and check both publishing destinations.\" as the lead sentence in ad_162. This is the single edit that drove the improvement: cost_per_outcome dropped from $9.44 to $4.36 (\u221253.8%) while two_channel_publication_failure_rate stayed within the 12% limit (10.75%).",
+    "reference": "ab-test_47 compared ad_58 (control, no opening line) vs ad_162 (added opening line). Both arms shared audience, platform, placement, delivery dates, media, offer, body copy, CTA, and spend. ad_162 delivered 104 outcomes at $4.36 vs ad_58's 48 at $9.44.",
+    "source_id": "ab-test_47",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_47 changed exactly one element (added opening line). Primary metric cost_per_outcome improved from $9.44 to $4.36. Secondary limit two_channel_publication_failure_rate 10.75% <= 12% met. Result supports the recommendation."
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Add the opening line \"Open the preview and check both publishing destinations.\" to ad_58's copy to replicate the cost_per_outcome improvement observed in ab-test_47. Current copy starts with \"Schedule a test post\"; prepend the proven opening line.",
+    "reference": "ad_58 currently lacks the opening line that ad_162 has. ab-test_47 showed the opening line cut cost_per_outcome by 53.8% in the same audience and placement.",
+    "source_id": "ab-test_47",
+    "support": "established",
+    "support_note": "The same edit was tested and proven in ab-test_47. ad_58 is the control arm that ran without the line. Applying the winning variant's copy to ad_58 is a direct replication of an established result."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening line wording",
+    "proposed_change": "Test alternative opening lines (e.g., \"Confirm both channels before you publish.\" or \"Preview your post on both destinations.\") to see if a different phrasing can further reduce cost_per_outcome or if the current wording is already optimal.",
+    "reference": "Only one opening-line variant has been tested. The mechanism (prompting users to verify dual-channel readiness) is established, but the specific wording has not been explored.",
+    "source_id": "ab-test_47",
+    "support": "hypothesis",
+    "support_note": "No test has varied the wording of the opening line. A two-arm test comparing the current line against an alternative would establish whether wording matters or if the current phrasing is sufficient."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_162 with current opening line \"Open the preview and check both publishing destinations.\"",
+    "Arm B: ad_162 with alternative opening line \"Confirm both channels before you publish.\""
+   ],
+   "varied": [
+    "Opening line wording in ad copy"
+   ],
+   "held_fixed": [
+    "CTA label (\"Schedule a test post\")",
+    "Body copy below opening line",
+    "Audience eligibility (\"Small marketing teams writing their first cross-post\")",
+    "Platform and placement",
+    "Delivery dates",
+    "Media asset (none / text only)",
+    "Offer",
+    "Total arm spend"
+   ],
+   "decision_rule": "Select the arm with lower cost_per_outcome on first_confirmed_two_channel_cross_post, provided its two_channel_publication_failure_rate stays <= 12%. If the difference is not statistically significant at 95% confidence, retain the current wording (Arm A) as the default."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_47 isolated a single creative edit\u2014adding the opening line \"Open the preview and check both publishing destinations.\"\u2014and it produced a 53.8% reduction in cost_per_outcome ($9.44 \u2192 $4.36) with the secondary failure rate within limits (10.75% vs 11.24%, both <= 12%). This is an established result. The recommendation is to (1) keep the line in ad_162, (2) replicate it in ad_58, and (3) test alternative wording to explore further optimization. Today's allocation ($135 to ad_162 in scope_177) is unchanged."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.49,
+  "input_tokens": 1185,
+  "output_tokens": 1141,
+  "thinking_tokens": 0,
+  "total_tokens": 2326,
+  "attempts": 1,
+  "media": "",
+  "key": "c2392bfe803815db7192719f",
+  "ts": "2026-12-13T02:45:11Z"
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_164",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Keep the opening line \"Eligible adults can open the fantasy app to see the Battle Royale format.\" as the lead sentence. This edit is the sole varied element in ab-test_501 and is credited with the improvement.",
+    "reference": "ab-test_501: ad_164 $3.19/outcome vs ad_63 $6.63/outcome; 162 vs 78 outcomes at equal $516.84 spend; rejection rates 3.74% vs 3.66% (both \u22645%).",
+    "source_id": "ab-test_501",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly one element (added opening line). Primary metric cost_per_outcome improved 52% ($3.19 vs $6.63). Secondary limit install_eligibility_rejection_rate 3.74% \u2264 5%. Both conditions met."
+   },
+   {
+    "ad_variant_id": "ad_63",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Add the opening line \"Eligible adults can open the fantasy app to see the Battle Royale format.\" before the existing body copy to replicate the ad_164 improvement.",
+    "reference": "ab-test_501 showed ad_164 (with opening line) outperformed ad_63 (without) by 52% on cost_per_outcome at equal spend.",
+    "source_id": "ab-test_501",
+    "support": "established",
+    "support_note": "The same completed comparison that established the edit's value for ad_164 directly shows ad_63's inferior performance without the line. Adding the line to ad_63 would make it match the winning arm."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening-line pattern in new creatives",
+    "proposed_change": "Apply the same opening-line pattern (eligibility qualifier + format preview) as the first sentence in any new ad copy created for other placements or audiences.",
+    "reference": "ab-test_501 demonstrated the opening line drives a 52% cost-per-outcome improvement over copy that starts with the question/body only.",
+    "source_id": "ab-test_501",
+    "support": "hypothesis",
+    "support_note": "The test was run in one designated area on Facebook feed with one audience segment. To establish the pattern generalizes, run a new A/B test in a different placement or audience comparing copy with vs. without the opening-line pattern, holding all other elements fixed, and confirm cost_per_outcome improvement with rejection rate \u22645%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_164 copy (with opening line) in a new placement or audience not covered by ab-test_501",
+    "Arm B: ad_63 copy (without opening line) in the same new placement or audience"
+   ],
+   "varied": [
+    "Presence or absence of the opening eligibility line in ad copy"
+   ],
+   "held_fixed": [
+    "Audience eligibility criteria",
+    "Platform and placement",
+    "Delivery dates",
+    "Media asset",
+    "Offer",
+    "Body copy (after opening line)",
+    "CTA label",
+    "Total arm spend"
+   ],
+   "decision_rule": "Adopt the opening-line variant if its cost_per_outcome on eligible_attributed_first_app_open is lower than the no-opening-line variant AND its install_eligibility_rejection_rate remains \u22645%. If the opening-line variant does not outperform or rejection rate exceeds 5%, retain the original copy."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_501 isolated a single creative edit\u2014adding the opening line \"Eligible adults can open the fantasy app to see the Battle Royale format.\"\u2014and showed it cut cost_per_outcome from $6.63 to $3.19 (52% improvement) while keeping rejection rate at 3.74% (\u22645%). The claim is established for the tested placement (Facebook feed, designated area A, audience \"Eligible adults exploring their first fantasy football app\"). To repeat it elsewhere, the proposed test would confirm the pattern holds in a new placement or audience before scaling."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.97,
+  "input_tokens": 1237,
+  "output_tokens": 1048,
+  "thinking_tokens": 0,
+  "total_tokens": 2285,
+  "attempts": 1,
+  "media": "",
+  "key": "456bc25a9b3d8f0f7a2f232a",
+  "ts": "2026-12-13T02:53:35Z"
+ }
+}

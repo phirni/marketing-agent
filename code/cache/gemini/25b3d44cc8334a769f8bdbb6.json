@@ -1,0 +1,75 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_33",
+    "element": "Card 2 (stand-alone single tile)",
+    "proposed_change": "Replace Card 2 with a multi-color card or remove it so the gallery flows from the opening color card directly to the dark-red in-hand frame, eliminating the stand-alone single tile.",
+    "reference": "ad-limit_668: visual_absent 'stand-alone single tile' -> fail: Card 2 is a stand-alone single tile showing one case.",
+    "source_id": "ad-limit_668",
+    "support": "hypothesis",
+    "support_note": "ad_33 passed all other creative rules (gallery format, opening color card, dark-red in-hand frame) but failed only on Card 2. No completed comparison tested the effect of removing Card 2 on cost_per_outcome. Test needed: run ad_33 with Card 2 removed vs. current ad_33 and compare cost_per_outcome on retained_eligible_stack_case_order."
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "element": "Media type (single image \u2192 gallery)",
+    "proposed_change": "Convert ad_34 from a single in-hand image to a full Stack Leatherette gallery with an opening card showing several case colors and a later dark-red in-hand frame, matching the gallery structure required by ad-limit_671.",
+    "reference": "ad-limit_671: media_type 'full Stack Leatherette gallery' -> fail: served media is image; visual_present 'card showing several case colors as the opening card' -> fail; visual_present 'dark-red in-hand frame in a later card' -> fail.",
+    "source_id": "ad-limit_671",
+    "support": "hypothesis",
+    "support_note": "ad_34 failed all three creative rules as a single image. No completed comparison tested the gallery version. Test needed: run ad_34 as a gallery (opening color card + dark-red in-hand frame, no stand-alone single tile) vs. current single image and compare cost_per_outcome."
+   },
+   {
+    "ad_variant_id": "ad_33",
+    "element": "Card 1 (opening card showing several case colors)",
+    "proposed_change": "Keep as-is. Card 1 satisfies the color-choices-before-fit-detail requirement and passed the creative rule.",
+    "reference": "ad-limit_668: visual_present 'card showing several case colors as the opening card' -> pass: Card 1 is the opening card and shows several case colors.",
+    "source_id": "ad-limit_668",
+    "support": "established",
+    "support_note": "Creative rule ad-limit_668 confirmed Card 1 passes as the opening color card. The element meets the placement requirement and the creative rule; no change needed."
+   },
+   {
+    "ad_variant_id": "ad_33",
+    "element": "Card 3 (dark-red in-hand frame)",
+    "proposed_change": "Keep as-is. Card 3 satisfies the dark-red in-hand frame requirement and passed the creative rule.",
+    "reference": "ad-limit_668: visual_present 'dark-red in-hand frame in a later card' -> pass: Card 3 is a later card showing a dark-red case in-hand.",
+    "source_id": "ad-limit_668",
+    "support": "established",
+    "support_note": "Creative rule ad-limit_668 confirmed Card 3 passes as the dark-red in-hand frame in a later position. The element meets the placement requirement; no change needed."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_33 gallery with Card 2 (stand-alone single tile) removed \u2014 2-card gallery: Card 1 (several case colors) \u2192 Card 2 (dark-red in-hand frame)",
+    "Arm B: ad_33 gallery as-is \u2014 3-card gallery: Card 1 (several case colors) \u2192 Card 2 (stand-alone single tile) \u2192 Card 3 (dark-red in-hand frame)"
+   ],
+   "varied": [
+    "Presence of stand-alone single tile card (Card 2) in the gallery"
+   ],
+   "held_fixed": [
+    "Ad copy: 'Find the Stack Leatherette case for your phone model and pick the colour that suits you.'",
+    "CTA: None",
+    "Placement: Mumbai slot / scope_1225",
+    "Opening card (several case colors)",
+    "Dark-red in-hand frame position (last card)",
+    "Budget: $150 unallocated, split evenly ($75 per arm)"
+   ],
+   "decision_rule": "Primary: cost_per_outcome on retained_eligible_stack_case_order \u2014 select the arm with lower cost_per_outcome. Secondary limit: eligible_case_return_rate must be \u2264 10% for the winning arm; if the winning arm exceeds 10%, neither arm is eligible and the gallery creative is not approved for this slot."
+  },
+  "answer_note": "The existing gallery (ad_33) is the only viable base \u2014 it passes 3 of 4 creative rules and needs only Card 2 removed to become fully compliant. The in-hand shot alone (ad_34) fails all three creative rules (wrong media type, no opening color card, no later in-hand frame) and cannot be used as-is; it would need to be rebuilt as a gallery. Amount: $150 unallocated, split $75/$75 across the two test arms. Cards that should survive a refresh: Card 1 (opening card showing several case colors) and Card 3 (dark-red in-hand frame) from ad_33. Card 2 (stand-alone single tile) should be cut. Both ads currently show $4.42 cost_per_outcome and return rates of 8.00% and 7.55% (both under 10%), but both are excluded on creative-rule failures, so no outcomes are currently retained."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.89,
+  "input_tokens": 1282,
+  "output_tokens": 1375,
+  "thinking_tokens": 0,
+  "total_tokens": 2657,
+  "attempts": 1,
+  "media": "",
+  "key": "25b3d44cc8334a769f8bdbb6",
+  "ts": "2026-12-13T03:05:40Z"
+ }
+}

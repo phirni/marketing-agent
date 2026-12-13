@@ -20,6 +20,9 @@ With --reference (sample_output.csv) it also scores allocation agreement.
 from __future__ import annotations
 
 import argparse
+import sys as _sys
+from pathlib import Path as _P
+_sys.path.insert(0, str(_P(__file__).resolve().parent))
 import csv
 import json
 import re
@@ -235,6 +238,11 @@ def evaluate_case(raw: Raw, req: dict, row: dict, ref: dict | None) -> dict:
                 used = sum(float(a["allocation_usd"]) for a in allocs if a["ad_variant_id"] == ad and a["scope"]["scope_id"] == s["scope_id"])
                 if lim and lim["max_spend_usd"] - used < 1:
                     continue
+                if shared and ad in shared.groups():
+                    dated = [(d, float(v)) for d, v in re.findall(r"shared cap published and effective on (\d{4}-\d{2}-\d{2}) (?:was|is) \$(\d+(?:\.\d+)?)", req["question"])]
+                    live = sorted(x for x in dated if x[0] <= as_of)
+                    if live and live[-1][1] - sum(float(a["allocation_usd"]) for a in allocs if a["ad_variant_id"] in shared.groups()) < 1:
+                        continue  # the shared cap is used up
                 st = raw.pair_stats(s["scope_id"], ad, req["success_event"], req["secondary_metric"], as_of)
                 if st["outcomes"] and st["num"] is not None and st["den"] and meets(round(100 * st["num"] / st["den"], 2), req["secondary_operator"], float(req["secondary_limit_pct"])):
                     m = re.search(r"Require at least (\d+) confirmed outcomes", req["question"])
@@ -302,13 +310,16 @@ def evaluate_case(raw: Raw, req: dict, row: dict, ref: dict | None) -> dict:
     for cid in visible_ab:
         if cid not in {c.get("comparison_id") for c in comps}:
             warn["reasoning"].append(f"visible completed comparison {cid} not reported")
-    asks_test = re.search(r"\b(propose|test|experiment|A/B|follow-up)\b", req["question"], re.I)
-    if asks_test and not any(c.get("status") == "proposed" for c in comps):
-        warn["reasoning"].append("request mentions a test but no proposed comparison")
-    asks_creative = re.search(r"creative|opening|timestamp|image|copy|caption|frame|video", req["question"], re.I)
-    if asks_creative and not crs:
-        warn["reasoning"].append("request is about the creative but creative_recommendations_json is empty")
-
+    from requirements_audit import needs_creative, needs_test  # same folder; independent of the agent
+    if needs_test(req["question"]) and not any(c.get("status") == "proposed" for c in comps):
+        warn["reasoning"].append("request asks for a test but no proposed comparison")
+    if needs_creative(req["question"]) and not crs:
+        warn["reasoning"].append("request asks about the creative but creative_recommendations_json is empty")
+    for r in crs:
+        if r.get("support") == "established":
+            c = next((c for c in comps if c.get("comparison_id") == r.get("source_id") and c.get("status") == "analyzed"), None)
+            if c is None or c.get("assignment_clean") is False:
+                issues["reasoning"].append(f"recommendation for {r.get('ad_variant_id')} marked established without a clean completed comparison")
     agree = None
     if ref is not None:
         mine = sorted((a["ad_variant_id"], a["scope"]["scope_id"], float(a["allocation_usd"])) for a in allocs)

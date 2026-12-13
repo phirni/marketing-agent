@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_166",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Keep the opening line \"Check participating retailers for the featured multipack before the holidays.\" as the lead sentence. This variant outperformed the control on cost_per_outcome ($4.24 vs $6.96, a 39% reduction) while staying within the stock_related_cancellation_rate limit (6.60% vs 7.29%, both \u22648%).",
+    "reference": "Arm B (ad_166) added the opening line \"Check participating retailers for the featured multipack before the holidays.\" to the existing ad copy. Result: 138 outcomes at $4.24 each vs 84 outcomes at $6.96 each on identical $584.94 spend.",
+    "source_id": "ab-test_415",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_415 changed exactly the opening line. Ad_166 won on the primary metric (cost_per_outcome $4.24 vs $6.96) and met the secondary limit (stock_related_cancellation_rate 6.60% \u2264 8%). All other elements held fixed."
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Add the opening line \"Check participating retailers for the featured multipack before the holidays.\" to match ad_166's copy, since the completed test showed this addition reduced cost_per_outcome by 39%.",
+    "reference": "Ad_67 currently opens with \"Getting together over the holidays?\" \u2014 the test showed adding the retailer-check line before this sentence drove 64% more outcomes at the same spend.",
+    "source_id": "ab-test_415",
+    "support": "established",
+    "support_note": "The same completed comparison (ab-test_415) directly tested adding this line. Arm B with the added line produced 138 outcomes vs 84 for Arm A without it, at equal spend, with cancellation rate within limits."
+   },
+   {
+    "ad_variant_id": "ad_166",
+    "element": "CTA label",
+    "proposed_change": "No change recommended. CTA \"Learn more\" was held fixed across both arms; no evidence in the brief supports altering it.",
+    "reference": "Both arms used CTA \"Learn more\" \u2014 held fixed in ab-test_415.",
+    "source_id": "ab-test_415",
+    "support": "hypothesis",
+    "support_note": "No test varied the CTA. A future test could compare \"Learn more\" vs \"Shop now\" or \"Find a retailer\" to see if a more action-oriented CTA further reduces cost_per_outcome."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_166 copy as-is \u2014 \"Check participating retailers for the featured multipack before the holidays. Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\" with CTA \"Learn more\"",
+    "Arm B: ad_166 copy with CTA changed to \"Find a retailer\" \u2014 \"Check participating retailers for the featured multipack before the holidays. Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\" with CTA \"Find a retailer\""
+   ],
+   "varied": [
+    "CTA label (\"Learn more\" vs \"Find a retailer\")"
+   ],
+   "held_fixed": [
+    "Audience eligibility (Shoppers adding drinks to a festive grocery order)",
+    "Platform and placement (Instagram feed)",
+    "Geography (Greater London)",
+    "Delivery dates",
+    "Media asset (video)",
+    "Ad copy body",
+    "Offer",
+    "Total arm spend"
+   ],
+   "decision_rule": "Select the arm with lower cost_per_outcome on fulfilled_featured_multipack_order, provided its stock_related_cancellation_rate \u2264 8%. If both arms meet the secondary limit, adopt the arm with the lower cost_per_outcome. If the difference is less than 10%, retain the control (\"Learn more\") to avoid unnecessary change."
+  },
+  "answer_note": "Yes \u2014 the team can apply the proposed creative edit in Greater London before the next flight. The completed A/B test (ab-test_415) directly tested adding the opening line \"Check participating retailers for the featured multipack before the holidays.\" in Greater London on Instagram feed. Arm B (ad_166) achieved $4.24 per fulfilled featured multipack order vs $6.96 for the control (ad_67), a 39% improvement on the primary metric, with stock_related_cancellation_rate at 6.60% (well within the \u22648% limit). The edit is established by a completed comparison that changed exactly one element. Today's allocation ($145 to ad_166 in scope_185) already favors the winning variant. The proposed test targets the next untested element (CTA) to continue optimizing cost_per_outcome."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.2,
+  "input_tokens": 1205,
+  "output_tokens": 1198,
+  "thinking_tokens": 0,
+  "total_tokens": 2403,
+  "attempts": 1,
+  "media": "",
+  "key": "ca19f47378d59fbfa7089787",
+  "ts": "2026-12-13T03:07:33Z"
+ }
+}

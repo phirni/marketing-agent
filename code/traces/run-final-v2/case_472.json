@@ -1,0 +1,140 @@
+{
+ "case_id": "case_472",
+ "request": {
+  "case_id": "case_472",
+  "campaign_id": "campaign_11",
+  "question": "The latest performance deck credits one creative for net contribution from retained eligible playsets. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-17",
+  "decision_deadline": "2026-12-20",
+  "budget_usd": "125",
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": "26.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {
+  "*": 26.0
+ },
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_50",
+   "scope_id": "scope_949",
+   "eligible": true,
+   "scope_cap": 62.0,
+   "limit_id": "ad-limit_368",
+   "pair_cap": 62.0,
+   "deliveries": [
+    "delivery_1766"
+   ],
+   "spend": 553.6,
+   "outcome_reports": [
+    "outcome-report_3711"
+   ],
+   "outcomes": 136,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1835"
+   ],
+   "sec": [
+    30,
+    510
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 5.38728323699422,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_51",
+   "scope_id": "scope_949",
+   "eligible": true,
+   "scope_cap": 62.0,
+   "limit_id": "ad-limit_369",
+   "pair_cap": 62.0,
+   "deliveries": [
+    "delivery_1767"
+   ],
+   "spend": 553.6,
+   "outcome_reports": [
+    "outcome-report_3713"
+   ],
+   "outcomes": 184,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1836"
+   ],
+   "sec": [
+    36,
+    660
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 7.6416184971098255,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_51",
+   "scope_id": "scope_950",
+   "eligible": true,
+   "scope_cap": 35.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1768"
+   ],
+   "spend": 588.16,
+   "outcome_reports": [
+    "outcome-report_3715"
+   ],
+   "outcomes": 112,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1837"
+   ],
+   "sec": [
+    49,
+    903
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 3.951033732317737,
+   "notes": []
+  }
+ ],
+ "excluded": [],
+ "allocations": [
+  {
+   "ad_id": "ad_51",
+   "scope_id": "scope_949",
+   "usd": 62.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_51",
+   "scope_id": "scope_950",
+   "usd": 35.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  }
+ ],
+ "unallocated": 28.0,
+ "blockers": [
+  "ad_51@scope_949: $62 stopped by placement cap",
+  "ad_50@scope_949: nothing left (placement cap)",
+  "ad_51@scope_950: $35 stopped by placement cap"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": []
+}

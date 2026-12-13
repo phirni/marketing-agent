@@ -1,0 +1,145 @@
+{
+ "case_id": "case_449",
+ "request": {
+  "case_id": "case_449",
+  "campaign_id": "campaign_20",
+  "question": "California has a proposed change to the Nike size message. Use the completed comparison and the latest returns review to decide what goes live, and say what the test supports even if the better sales result cannot ship. If needed, propose one way to reduce the return risk in a follow-up. Count one kept eligible Air Monarch IV order after the return window.",
+  "as_of": "2026-09-26",
+  "decision_deadline": "2026-09-29",
+  "budget_usd": "125",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_173",
+   "scope_id": "scope_206",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_644",
+    "delivery_645"
+   ],
+   "spend": 638.85,
+   "outcome_reports": [
+    "outcome-report_1344",
+    "outcome-report_1346"
+   ],
+   "outcomes": 120,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_738",
+    "secondary-report_739"
+   ],
+   "sec": [
+    50,
+    545
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1878375205447288,
+   "notes": [
+    "pooled 2 deliveries"
+   ]
+  },
+  {
+   "ad_id": "ad_92",
+   "scope_id": "scope_206",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_643"
+   ],
+   "spend": 638.85,
+   "outcome_reports": [
+    "outcome-report_1342"
+   ],
+   "outcomes": 65,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_737"
+   ],
+   "sec": [
+    50,
+    535
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.10174532362839477,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_93",
+   "scope_id": "scope_207",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_646"
+   ],
+   "spend": 663.42,
+   "outcome_reports": [
+    "outcome-report_1348"
+   ],
+   "outcomes": 174,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_740"
+   ],
+   "sec": [
+    54,
+    570
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2622772904042688,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_93",
+   "scope_id": "scope_207",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_173",
+   "scope_id": "scope_206",
+   "usd": 125.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_173@scope_206: $125 stopped by budget",
+  "ad_92@scope_206: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_449"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"creative_answer\": {\"recs\": [], \"test\": {\"arms\": [\"arm_A: ad_173 copy \\u2014 'Check available Air Monarch IV sizes before ordering. A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.' (treatment: size-check lead-in)\", \"arm_B: ad_92 copy \\u2014 'A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.' (control: no lead-in)\"], \"varied\": [\"Opening headline copy: presence or absence of 'Check available Air Monarch IV sizes before ordering.'\"], \"held_fixed\": [\"CTA ('Shop Now'), media image, body copy after the lead-in, market (California), channel, delivery dates, offer, budget per arm ($638.85 each), mutually exclusive assignment roster with clean one-assignment-per-subject reconciliation verified post-flight\"], \"decision_rule\": \"Primary metric: cost_per_outcome on retained_eligible_air_monarch_iv_order (count one kept eligible Air Monarch IV order after the return window). Secondary limit: eligible_air_monarch_iv_return_rate \\u2264 10%. Declare arm_A the winner if its cost_per_outcome is lower than arm_B's AND arm_A's return rate \\u2264 10%. If arm_A wins, adopt the size-check lead-in in scope_206. If arm_A's return rate exceeds 10%, no change ships regardless of cost-per-outcome.\"}, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_173\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Check available Air Monarch IV sizes before ordering.\", \"source_id\": \"ad_173\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"The completed comparison (ab-test_449) showed ad_173 with the size-check lead-in achieved $5.32/outcome vs ad_92's $9.83, and both arms met the \\u226410% return-rate limit (9.17% and 9.35%). However, the assignment was flagged not clean, so the result cannot be credited to the copy change. Today's allocation is fixed at $125 to ad_173 in scope_206, which already carries the lead-in copy. The proposed test re-runs the same two-arm comparison with a clean, reconciled assignment roster to establish causality. A follow-up mitigation idea: add explicit sizing guidance to the copy to push the return rate further below the 10% cap and create headroom.\"}}"
+ ]
+}

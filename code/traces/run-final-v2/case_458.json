@@ -1,0 +1,142 @@
+{
+ "case_id": "case_458",
+ "request": {
+  "case_id": "case_458",
+  "campaign_id": "campaign_11",
+  "question": "Review the A/B report for net contribution from retained eligible playsets. Can the team apply the proposed creative edit in Northeast before the next flight? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": "125",
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": "26.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {
+  "*": 26.0
+ },
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_159",
+   "scope_id": "scope_169",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_588"
+   ],
+   "spend": 728.28,
+   "outcome_reports": [
+    "outcome-report_1232"
+   ],
+   "outcomes": 161,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_679"
+   ],
+   "sec": [
+    48,
+    678
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 4.747789311803153,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_50",
+   "scope_id": "scope_169",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_587"
+   ],
+   "spend": 728.28,
+   "outcome_reports": [
+    "outcome-report_1230"
+   ],
+   "outcomes": 98,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_678"
+   ],
+   "sec": [
+    43,
+    602
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 2.498654363706267,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_51",
+   "scope_id": "scope_170",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_589"
+   ],
+   "spend": 619.08,
+   "outcome_reports": [
+    "outcome-report_1234"
+   ],
+   "outcomes": 196,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_680"
+   ],
+   "sec": [
+    42,
+    602
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 7.231569425599276,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_51",
+   "scope_id": "scope_170",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_159",
+   "scope_id": "scope_169",
+   "usd": 125.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_159@scope_169: $125 stopped by budget",
+  "ad_50@scope_169: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_458"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_159\", \"element\": \"Opening line in ad copy\", \"proposed_change\": \"Keep the opening line \\\"Check when the Cozy Cottage playset can arrive before ordering.\\\" \\u2014 it drove 64% more qualifying outcomes at 39% lower cost per outcome than the version without it.\", \"reference\": \"ab-test_458: ad_159 (161 outcomes, $4.52/outcome) vs ad_50 (98 outcomes, $7.43/outcome); both meet late_gift_delivery_rate \\u2264 8%.\", \"source_id\": \"ab-test_458\", \"support\": \"established\", \"support_note\": \"Completed A/B test ab-test_458 changed exactly the opening line. Ad_159 (with opening line) outperformed ad_50 (without) on net_value ($4.52 vs $7.43 per outcome) and met the secondary limit (7.08% \\u2264 8%). The comparison changed only the opening line; all other elements were held fixed.\"}, {\"ad_variant_id\": \"ad_50\", \"element\": \"Opening line in ad copy\", \"proposed_change\": \"Add the opening line \\\"Check when the Cozy Cottage playset can arrive before ordering.\\\" to match ad_159's copy, which outperformed this variant on net_value.\", \"reference\": \"ab-test_458: ad_50 lacked the opening line and produced 98 outcomes at $7.43 each vs ad_159's 161 outcomes at $4.52 each.\", \"source_id\": \"ab-test_458\", \"support\": \"established\", \"support_note\": \"Same completed comparison ab-test_458. Ad_50 is the control without the opening line; adding it would align ad_50 with the winning arm. Result is established on the primary metric (net_value) with secondary limit met.\"}, {\"ad_variant_id\": \"ad_159\", \"element\": \"CTA label\", \"proposed_change\": \"No change recommended. \\\"Shop now\\\" was held fixed across both arms and cannot be evaluated from this test.\", \"reference\": \"ab-test_458 held CTA label fixed at \\\"Shop now\\\" in both arms.\", \"source_id\": \"ab-test_458\", \"support\": \"hypothesis\", \"support_note\": \"CTA was not varied in ab-test_458. To evaluate CTA effectiveness, a new test would need to vary the CTA label (e.g., \\\"Shop now\\\" vs \\\"Order today\\\") while holding all other elements constant.\"}], \"test\": {\"arms\": [\"Arm A: ad_159 copy with opening line \\\"Check when the Cozy Cottage playset can arrive before ordering.\\\" + CTA \\\"Shop now\\\" (current winner)\", \"Arm B: ad_159 copy with opening line \\\"Check when the Cozy Cottage playset can arrive before ordering.\\\" + CTA \\\"Order today\\\"\"], \"varied\": [\"CTA label (\\\"Shop now\\\" vs \\\"Order today\\\")\"], \"held_fixed\": [\"Opening ad copy line\", \"Body copy\", \"Media asset (video)\", \"Audience eligibility (Gift shoppers browsing the Calico Critters playsets)\", \"Platform and placement (Instagram feed)\", \"Region (Northeast)\", \"Delivery dates\", \"Offer\", \"Total arm spend\"], \"decision_rule\": \"Select the arm with lower cost per qualifying outcome (net_value on retained_eligible_playset_order) provided its late_gift_delivery_rate remains \\u2264 8%. If both arms meet the secondary limit, adopt the arm with the lower per-outcome cost. If the difference is not statistically significant at p < 0.05, retain the current CTA \\\"Shop now\\\" to avoid unnecessary change.\"}, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_159\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Check when the Cozy Cottage playset can arrive before ordering.\", \"source_id\": \"ad_159\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"Yes, the team can apply the proposed creative edit in Northeast before the next flight. The completed A/B test (ab-test_458) established that adding the opening line \\\"Check when the Cozy Cottage playset can arrive before ordering.\\\" (ad_159) significantly improved net_value \\u2014 $4.52 per qualifying outcome vs $7.43 for the version without it (ad_50) \\u2014 a 39% reduction in cost per outcome and 64% more outcomes on identical spend. Both arms met the secondary limit (late_gift_delivery_rate 7.08% and 7.14%, both \\u2264 8%). The edit is supported by established evidence and is safe to deploy. Today's allocation ($125 to ad_159 in scope_169) already reflects the winning variant. The proposed test would explore CTA optimization as a next step, since CTA was held fixed in the completed comparison and remains untested.\"}}"
+ ]
+}

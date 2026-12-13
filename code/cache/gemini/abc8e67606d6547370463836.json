@@ -1,0 +1,75 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_180",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Keep the opening line \"Run the required workflow before publishing your first project.\" \u2014 it is the credited edit and drove a 56% cost-per-outcome reduction ($10.17 \u2192 $4.48) while staying under the 10% failure-rate limit.",
+    "reference": "ab-test_613: arm_02 (ad_180) $4.48/outcome vs arm_01 (ad_113) $10.17/outcome; failure rate 9.38% \u2264 10%",
+    "source_id": "ab-test_613",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly this element (added opening line). Primary metric (cost_per_outcome) improved 56%; secondary limit (post_publish_verification_failure_rate \u2264 10%) met at 9.38%."
+   },
+   {
+    "ad_variant_id": "ad_180",
+    "element": "CTA label",
+    "proposed_change": "Keep the \"Learn More\" CTA \u2014 it was added alongside the copy edit in the winning arm and may have contributed to the lift, but its isolated effect is untested.",
+    "reference": "ab-test_613: Arm A CTA \"None\"; Arm B CTA \"Learn More\"",
+    "source_id": "ab-test_613",
+    "support": "hypothesis",
+    "support_note": "CTA change was bundled with the copy edit in ab-test_613; no completed comparison isolates the CTA effect. A test with CTA as the sole varied element would establish it."
+   },
+   {
+    "ad_variant_id": "ad_113",
+    "element": "Opening line (absent)",
+    "proposed_change": "If ad_113 is ever refreshed, add the opening line \"Run the required workflow before publishing your first project.\" to match the winning variant.",
+    "reference": "ab-test_613: ad_113 lacks the opening line and cost $10.17/outcome vs $4.48 for ad_180",
+    "source_id": "ab-test_613",
+    "support": "established",
+    "support_note": "The completed comparison directly shows that adding this line reduced cost_per_outcome by 56% while meeting the secondary limit."
+   },
+   {
+    "ad_variant_id": "ad_180",
+    "element": "Media type (video)",
+    "proposed_change": "Test a static-image version of ad_180 to see if the copy edit's lift holds across media formats.",
+    "reference": "ad_180 currently uses video; no comparison across media types exists in the brief",
+    "source_id": "ad_180",
+    "support": "hypothesis",
+    "support_note": "No completed comparison varies media type. A test pitting video vs static image (all else fixed) would establish whether the format matters."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_180 copy (opening line + body) with \"Learn More\" CTA, video media",
+    "Arm B: ad_180 copy (opening line + body) with no CTA label, video media"
+   ],
+   "varied": [
+    "CTA label (\"Learn More\" vs none)"
+   ],
+   "held_fixed": [
+    "Ad copy (opening line + body text identical)",
+    "Media asset (same video)",
+    "Audience eligibility (New builders working from the supplied Lovable brief)",
+    "Platform and placement (YouTube feed)",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Select the arm with lower cost_per_outcome on verified_first_published_working_project, provided its post_publish_verification_failure_rate \u2264 10%. If the difference is < 10% and both arms meet the secondary limit, retain the simpler creative (no CTA) for production cost savings."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_613 is a completed comparison that changed the opening line (and CTA) and shows ad_180 at $4.48/outcome vs ad_113 at $10.17/outcome (56% reduction), with failure rate 9.38% within the \u226410% limit. The claim is established for the bundled edit (opening line + CTA). To isolate the copy edit alone, the proposed test varies only the CTA. The edit could be repeated in other geographies or audiences currently running ad_113-style creative, but no such comparison exists in the brief yet."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.38,
+  "input_tokens": 1218,
+  "output_tokens": 1136,
+  "thinking_tokens": 0,
+  "total_tokens": 2354,
+  "attempts": 1,
+  "media": "",
+  "key": "abc8e67606d6547370463836",
+  "ts": "2026-12-13T02:55:04Z"
+ }
+}

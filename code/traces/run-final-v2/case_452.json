@@ -1,0 +1,181 @@
+{
+ "case_id": "case_452",
+ "request": {
+  "case_id": "case_452",
+  "campaign_id": "campaign_16",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would showing the correct parlour name first reduce location errors? Placement approval requires the shipped creative to use Parbhani participating parlour wording and storefront creative. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-21",
+  "decision_deadline": "2026-05-23",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_71",
+   "scope_id": "scope_1296",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2259"
+   ],
+   "spend": 488.52,
+   "outcome_reports": [
+    "outcome-report_4747"
+   ],
+   "outcomes": 96,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2284"
+   ],
+   "sec": [
+    24,
+    312
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.19651191353475805,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_1297",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2260"
+   ],
+   "spend": 488.52,
+   "outcome_reports": [
+    "outcome-report_4749"
+   ],
+   "outcomes": 96,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2285"
+   ],
+   "sec": [
+    24,
+    300
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.19651191353475805,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_73",
+   "scope_id": "scope_1298",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2261"
+   ],
+   "spend": 565.98,
+   "outcome_reports": [
+    "outcome-report_4751"
+   ],
+   "outcomes": 132,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2286"
+   ],
+   "sec": [
+    54,
+    756
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2332237888264603,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_71",
+   "scope_id": "scope_1296",
+   "why": "creative rule fails: theme_match 'Parbhani participating parlour wording and storefront creative' -> fail (The copy and the address on the image ('WALUJ MAHANAGAR, MAHARASHTRA-431136') refer to Nashik, not Parbhani. (side-by-side comparison))"
+  },
+  {
+   "ad_id": "ad_73",
+   "scope_id": "scope_1298",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_1297",
+   "usd": 150.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_72@scope_1297: $150 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {
+  "ad_71@scope_1296": {
+   "status": "verified_fail",
+   "window": null,
+   "checks": [
+    {
+     "source": "case_452",
+     "rule": "The shipped creative must use Parbhani participating parlour wording and storefront creative.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "Parbhani participating parlour wording and storefront creative",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The copy and the address on the image ('WALUJ MAHANAGAR, MAHARASHTRA-431136') refer to Nashik, not Parbhani. (side-by-side comparison)",
+     "method": "gemini:C"
+    }
+   ]
+  },
+  "ad_72@scope_1297": {
+   "status": "verified_pass",
+   "window": null,
+   "checks": [
+    {
+     "source": "case_452",
+     "rule": "The shipped creative must use Parbhani participating parlour wording and storefront creative.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "Parbhani participating parlour wording and storefront creative",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The copy mentions 'Parbhani' and the image text explicitly states 'AMUL PARLOUR NOW OPEN AT ... PARBHANI, MAHARASHTRA'. (side-by-side comparison)",
+     "method": "gemini:C"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_72\", \"element\": \"copy \\u2014 city name placement\", \"proposed_change\": \"Keep 'Parbhani' as the first geographic token in the copy. Current copy 'Near a participating Amul parlour in Parbhani?' already leads with the correct city; do not reorder or replace.\", \"reference\": \"ad_72 copy: 'Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.'\", \"source_id\": \"case_452\", \"support\": \"hypothesis\", \"support_note\": \"No completed comparison in the brief varied city-name position within a passing ad. To establish: run a two-arm test (city-first vs. generic-first copy) on cost_per_outcome with invalid_campaign_code_rate \\u2264 10%.\"}, {\"ad_variant_id\": \"ad_72\", \"element\": \"image \\u2014 storefront creative\", \"proposed_change\": \"Keep the current image. It explicitly states 'AMUL PARLOUR NOW OPEN AT ... PARBHANI, MAHARASHTRA', satisfying the storefront-creative requirement.\", \"reference\": \"Creative observation: image text explicitly states 'AMUL PARLOUR NOW OPEN AT ... PARBHANI, MAHARASHTRA'.\", \"source_id\": \"case_452\", \"support\": \"hypothesis\", \"support_note\": \"Side-by-side comparison verified ad_72 passes the theme_match rule for 'Parbhani participating parlour wording and storefront creative'. ad_72 is the only eligible candidate. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_71\", \"element\": \"copy \\u2014 city / region reference\", \"proposed_change\": \"Do not fund. Copy references 'Panchvati, Nashik' and image address 'WALUJ MAHANAGAR, MAHARASHTRA-431136' \\u2014 both fail the Parbhani placement rule.\", \"reference\": \"Creative observation: 'The copy and the address on the image (WALUJ MAHANAGAR, MAHARASHTRA-431136) refer to Nashik, not Parbhani.'\", \"source_id\": \"case_452\", \"support\": \"hypothesis\", \"support_note\": \"Verified fail on theme_match. Ad cannot be shipped under current placement approval rules regardless of its $5.09 cost_per_outcome. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_72\", \"element\": \"Parbhani participating parlour wording and storefront creative\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"The copy mentions 'Parbhani' and the image text explicitly states 'AMUL PARLOUR NOW OPEN AT ... PARBHANI, MAHARASHTRA'. \", \"source_id\": \"case_452\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [], \"answer_note\": \"Only ad_72 (scope_1297) is eligible for the placement review \\u2014 it passes the Parbhani participating-parlour wording and storefront-creative rule with verified_pass. Its $5.09 cost_per_outcome and 8.00% invalid_campaign_code_rate (\\u2264 10% limit) meet both thresholds. Keep visible: the copy mentioning 'Parbhani' and the image text 'AMUL PARLOUR NOW OPEN AT ... PARBHANI, MAHARASHTRA'. ad_71 is excluded (Nashik references fail the rule). Regarding whether showing the correct parlour name first reduces location errors: no completed comparison in the brief isolates city-name position as the varied element, so this remains a hypothesis. The proposed two-arm test above would establish it.\"}}"
+ ]
+}

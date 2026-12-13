@@ -1,0 +1,140 @@
+{
+ "case_id": "case_251",
+ "request": {
+  "case_id": "case_251",
+  "campaign_id": "campaign_27",
+  "question": "Review the A/B report for retained orders containing a featured Creme Bar. Can the team apply the proposed creative edit in Northeast before the next flight? Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+  "as_of": "2026-05-08",
+  "decision_deadline": "2026-05-12",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_127",
+   "scope_id": "scope_235",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_687"
+   ],
+   "spend": 596.4,
+   "outcome_reports": [
+    "outcome-report_1430"
+   ],
+   "outcomes": 98,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_784"
+   ],
+   "sec": [
+    40,
+    455
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1643192488262911,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_183",
+   "scope_id": "scope_235",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_688"
+   ],
+   "spend": 596.4,
+   "outcome_reports": [
+    "outcome-report_1432"
+   ],
+   "outcomes": 161,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_785"
+   ],
+   "sec": [
+    35,
+    399
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2699530516431925,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_128",
+   "scope_id": "scope_236",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_689"
+   ],
+   "spend": 506.94,
+   "outcome_reports": [
+    "outcome-report_1434"
+   ],
+   "outcomes": 196,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_786"
+   ],
+   "sec": [
+    56,
+    595
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.38663352665009665,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_128",
+   "scope_id": "scope_236",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_183",
+   "scope_id": "scope_235",
+   "usd": 160.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_183@scope_235: $160 stopped by budget",
+  "ad_127@scope_235: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_251"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_183\", \"element\": \"ad_copy_opening_line\", \"proposed_change\": \"Keep the opening line \\\"Look for the Affogato Creme Bar in your retailer's current stock.\\\" \\u2014 it is the sole varied element in ab-test_251 and drove a 39% cost-per-outcome reduction ($3.70 vs $6.09) with substitution rate unchanged at 8.77%.\", \"reference\": \"ab-test_251: Arm B (ad_183) added opening line; cost_per_outcome $3.70 vs $6.09; substitution 8.77% vs 8.79%\", \"source_id\": \"ab-test_251\", \"support\": \"established\", \"support_note\": \"Completed A/B test changed exactly the opening line. Primary metric (cost_per_outcome) improved from $6.09 to $3.70. Secondary limit (substitution rate \\u226410%) met at 8.77%. All other elements held fixed.\"}, {\"ad_variant_id\": \"ad_127\", \"element\": \"ad_copy_opening_line\", \"proposed_change\": \"Add the opening line \\\"Look for the Affogato Creme Bar in your retailer's current stock.\\\" to match ad_183's winning copy, if ad_127 is to be retained in any future flight.\", \"reference\": \"ab-test_251 showed ad_183 (with opening line) outperformed ad_127 (without) on cost_per_outcome\", \"source_id\": \"ab-test_251\", \"support\": \"established\", \"support_note\": \"The same completed comparison that validated ad_183's copy also shows ad_127's current copy is inferior. Adding the opening line would align ad_127 with the proven winner.\"}, {\"ad_variant_id\": \"ad_183\", \"element\": \"cta_label\", \"proposed_change\": \"No change \\u2014 \\\"Shop Now\\\" was held fixed in the test and no evidence suggests it is a lever.\", \"reference\": \"ab-test_251 held CTA fixed at \\\"Shop Now\\\" across both arms\", \"source_id\": \"ab-test_251\", \"support\": \"hypothesis\", \"support_note\": \"CTA was not varied in the completed test. To establish whether a different CTA (e.g., \\\"Find in Store\\\") improves cost_per_outcome, a new two-arm test varying only the CTA label would be needed.\"}, {\"ad_variant_id\": \"ad_183\", \"element\": \"media_asset\", \"proposed_change\": \"No change \\u2014 video was held fixed; no evidence in the brief to justify a media swap.\", \"reference\": \"ab-test_251 held media asset fixed (video) across both arms\", \"source_id\": \"ab-test_251\", \"support\": \"hypothesis\", \"support_note\": \"Media was not varied. A future test comparing video vs. static image or a different video edit would be needed to establish any media change.\"}], \"test\": {\"arms\": [\"Arm A: ad_183 current copy (opening line + body copy) with CTA \\\"Shop Now\\\"\", \"Arm B: ad_183 current copy (opening line + body copy) with CTA \\\"Find in Store\\\"\"], \"varied\": [\"CTA label (\\\"Shop Now\\\" vs \\\"Find in Store\\\")\"], \"held_fixed\": [\"ad copy (opening line + body)\", \"media asset (video)\", \"audience eligibility (Shoppers looking for Creme Bars at participating retailers)\", \"platform and placement (Facebook feed)\", \"region (Northeast)\", \"total arm spend (equal split)\", \"delivery dates\"], \"decision_rule\": \"Adopt the CTA variant with the lower cost_per_outcome on retained_order_with_featured_creme_bar, provided its featured_bar_substitution_rate remains \\u226410%. If both arms meet the substitution limit, select the lower cost_per_outcome. If neither meets the substitution limit, retain the current CTA (\\\"Shop Now\\\") and investigate fulfillment.\"}, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_183\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Look for the Affogato Creme Bar in your retailer\\u2019s current stock.\", \"source_id\": \"ad_183\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"Yes \\u2014 the team can apply the proposed creative edit (adding the opening line \\\"Look for the Affogato Creme Bar in your retailer's current stock.\\\") in Northeast before the next flight. The completed A/B test (ab-test_251) varied exactly that element, showed a 39% improvement in cost_per_outcome ($3.70 vs $6.09), and kept the substitution rate well within the 10% limit (8.77%). Today's allocation already places all $160 in ad_183 (the winning variant) in scope_235, so no budget reallocation is needed. The proposed test above is designed to explore the next untested lever (CTA) without disturbing the proven copy advantage.\"}}"
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_47",
+    "element": "ad_copy",
+    "proposed_change": "Keep as-is. Copy 'Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.' passes the theme_match rule and delivers at $3.88/outcome with 6.12% failed delivery rate (under 8% limit).",
+    "reference": "ad_47 copy; verified_pass observation",
+    "source_id": "case_267",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_47 passes theme_match 'cost and capacity sizing guide message' while ad_46 fails. ad_47 is the only eligible ad in scope_1194."
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "element": "CTA",
+    "proposed_change": "Keep 'Download' CTA. It aligns with the outcome metric (confirmed AI factory guide download) and the copy's imperative 'Download the NVIDIA DGX guide.'",
+    "reference": "ad_47 CTA 'Download'; objective unique_confirmed_ai_factory_guide_download",
+    "source_id": "case_267",
+    "support": "hypothesis",
+    "support_note": "No completed comparison of CTA variants exists in the brief. A/B test of 'Download' vs. 'Get the guide' would establish whether CTA wording affects cost_per_outcome."
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "element": "media_image",
+    "proposed_change": "Test adding an explicit audience signal (e.g., infographic showing infrastructure team roles or a 'For IT & Infrastructure Teams' label) to the sizing guide creative. The copy already names 'infrastructure team' but the image detail is unspecified\u2014no observation confirms whether the visual reinforces audience targeting.",
+    "reference": "ad_47 copy mentions 'infrastructure team'; media image detail not described in observations",
+    "source_id": "case_267",
+    "support": "hypothesis",
+    "support_note": "No completed comparison of audience-explicit imagery exists in the brief. A two-arm test (current image vs. audience-labelled image) measuring cost_per_outcome with failed_guide_delivery_rate \u2264 8% would establish this."
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "element": "ad_copy",
+    "proposed_change": "Do not fund. Copy fails theme_match: 'systems and infrastructure choices' does not include required terms 'cost' or 'capacity'.",
+    "reference": "verified_fail observation: theme_match fail",
+    "source_id": "case_267",
+    "support": "established",
+    "support_note": "Side-by-side comparison explicitly marked ad_46 as verified_fail on the placement approval rule. Cannot be funded regardless of performance."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_47_current: existing creative with media image as-is",
+    "ad_47_audience_visual: same copy and CTA, media image updated to include explicit audience label (e.g., 'For Infrastructure Teams' badge or visual depicting infrastructure decision-makers)"
+   ],
+   "varied": [
+    "media_image (audience-explicit visual vs. current unspecified image)"
+   ],
+   "held_fixed": [
+    "ad_copy",
+    "CTA",
+    "placement (scope_1194)",
+    "budget ($120/day on winning arm)"
+   ],
+   "decision_rule": "Fund the arm with lower cost_per_outcome on unique_confirmed_ai_factory_guide_download, provided its failed_guide_delivery_rate remains \u2264 8%. If difference is < 10% and both arms meet the secondary limit, retain current creative (no change needed)."
+  },
+  "answer_note": "Fund ad_47\u2014it is the only eligible ad in scope_1194, passing the 'cost and capacity sizing guide message' theme_match rule. Keep visible: the exact copy referencing 'cost and capacity considerations for your infrastructure team' and the 'Download' CTA. On the audience question: the copy already names 'infrastructure team' explicitly, but no observation confirms whether the media image reinforces this. A hypothesis-level test of audience-explicit imagery is proposed; no established evidence currently supports or rejects that change."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.34,
+  "input_tokens": 1059,
+  "output_tokens": 1020,
+  "thinking_tokens": 0,
+  "total_tokens": 2079,
+  "attempts": 1,
+  "media": "",
+  "key": "7358e73c4671fcb474bc00c0",
+  "ts": "2026-12-13T02:49:57Z"
+ }
+}

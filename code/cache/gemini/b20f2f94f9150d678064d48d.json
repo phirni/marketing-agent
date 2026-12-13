@@ -1,0 +1,77 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_155",
+    "element": "opening_line_copy",
+    "proposed_change": "Keep the opening line \"Check whether your Android model qualifies before starting an estimate.\" \u2014 it is the primary driver of the cost improvement.",
+    "reference": "ab-test_347: ad_155 $3.17/outcome vs ad_37 $7.21/outcome; invalid_estimate_rate 6.80% vs 7.02%",
+    "source_id": "ab-test_347",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_347 changed the opening line (and CTA) and showed a 56% cost-per-outcome reduction ($3.17 vs $7.21) with invalid_estimate_rate within the 8% limit."
+   },
+   {
+    "ad_variant_id": "ad_155",
+    "element": "cta_text",
+    "proposed_change": "Keep CTA \"Learn More\" \u2014 paired with the opening line it outperformed \"Check trade-in value\" on cost_per_outcome.",
+    "reference": "ab-test_347: ad_155 CTA \"Learn More\" $3.17/outcome vs ad_37 CTA \"Check trade-in value\" $7.21/outcome",
+    "source_id": "ab-test_347",
+    "support": "established",
+    "support_note": "CTA change was part of the tested edit in ab-test_347. However, the test changed two elements simultaneously (opening line + CTA), so the isolated CTA effect is not established \u2014 see proposed_test."
+   },
+   {
+    "ad_variant_id": "ad_155",
+    "element": "opening_line_copy",
+    "proposed_change": "Replicate the opening line \"Check whether your Android model qualifies before starting an estimate.\" in other geos or audiences currently running ad_37-style copy.",
+    "reference": "ab-test_347 ran only in California on Google Display; no evidence yet for other placements or regions.",
+    "source_id": "ab-test_347",
+    "support": "hypothesis",
+    "support_note": "The test was limited to California on Google Display. A test in a second geo or on a different placement would establish whether the opening line generalizes."
+   },
+   {
+    "ad_variant_id": "ad_155",
+    "element": "cta_text",
+    "proposed_change": "Isolate the CTA effect: test \"Learn More\" vs \"Check trade-in value\" with the opening line held constant to determine which element drove the improvement.",
+    "reference": "ab-test_347 changed two elements at once (opening line + CTA); individual contribution is unknown.",
+    "source_id": "ab-test_347",
+    "support": "hypothesis",
+    "support_note": "No completed comparison in the brief isolates the CTA change alone. A follow-up test is needed to establish the CTA's independent contribution."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_155 copy (opening line + \"Learn More\" CTA) \u2014 current winner",
+    "Arm B: ad_155 copy with opening line retained but CTA reverted to \"Check trade-in value\""
+   ],
+   "varied": [
+    "CTA text: \"Learn More\" vs \"Check trade-in value\""
+   ],
+   "held_fixed": [
+    "Opening line copy",
+    "Body copy",
+    "Media asset",
+    "Audience eligibility",
+    "Platform and placement",
+    "Delivery dates",
+    "Offer",
+    "Total arm spend"
+   ],
+   "decision_rule": "If Arm B cost_per_outcome on first_completed_eligible_trade_in_estimate is not statistically worse than Arm A (p<0.05) and invalid_estimate_rate stays \u22648%, the CTA is not the driver and can be simplified. If Arm A remains significantly cheaper, retain \"Learn More\"."
+  },
+  "answer_note": "The account team can claim that the creative edit in ab-test_347 (adding the opening line \"Check whether your Android model qualifies before starting an estimate.\" and changing the CTA to \"Learn More\") improved cost_per_outcome from $7.21 to $3.17 (56% reduction) with invalid_estimate_rate within limits (6.80% vs 7.02%). However, because two elements changed simultaneously, the individual contribution of each is not established. The opening line is the most plausible driver (it pre-qualifies users, reducing invalid estimates), but a follow-up test isolating the CTA is needed before attributing the full gain to either element alone. Replication in geos or placements beyond California/Google Display is also untested."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.83,
+  "input_tokens": 1187,
+  "output_tokens": 1134,
+  "thinking_tokens": 0,
+  "total_tokens": 2321,
+  "attempts": 1,
+  "media": "",
+  "key": "b20f2f94f9150d678064d48d",
+  "ts": "2026-12-13T03:06:17Z"
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_199",
+    "element": "video_segment_window",
+    "proposed_change": "Re-edit ad_199 to use the 6.30\u201311.50s segment (populated weekly shift schedule) instead of the 0.00\u20135.20s segment (prompt input box only). The schedule segment passed visual_present and visual_absent rules; the prompt-only segment failed both.",
+    "reference": "ad_199 played 0.00\u20135.20s showing only the 'Ask Lovable...' prompt input box with no populated schedule (ad-limit_813 fail). ad_198 played 6.30\u201311.50s showing a weekly shift schedule titled 'This week' with staff Maya Chen and Leo Ramos (ad-limit_814 pass).",
+    "source_id": "ab-test_228",
+    "support": "hypothesis",
+    "support_note": "The completed comparison changed the presentation window, but ad_199's lower cost_per_outcome ($15.13 vs $20.56) is confounded with the creative-rule failure. A test with the schedule segment in both arms is needed to isolate the segment effect on cost_per_outcome."
+   },
+   {
+    "ad_variant_id": "ad_198",
+    "element": "video_segment_window",
+    "proposed_change": "Keep ad_198's 6.30\u201311.50s segment as the rollout-ready creative. It is the only eligible variant and its segment shows the populated weekly shift schedule with assigned staff and times.",
+    "reference": "ad_198 verified_pass: 'A weekly shift schedule titled This week is clearly visible, showing staff members like Maya Chen and Leo Ramos with assigned shifts across days' at 6.30\u201311.40s. 39 outcomes at $20.56 each; failure rate 7.35%.",
+    "source_id": "ab-test_228",
+    "support": "established",
+    "support_note": "ab-test_228 is a completed comparison. ad_198 is the only eligible creative (ad_199 excluded for creative rule failure). It meets the secondary limit (7.35% \u2264 10%) and can go live today at the fixed $145 allocation."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_199 re-edited to use the 6.30\u201311.50s segment (populated weekly shift schedule with staff names and assigned shifts, matching ad_198's verified window)",
+    "arm_B: ad_198 as-is (6.30\u201311.50s segment, current rollout-ready creative)"
+   ],
+   "varied": [
+    "ad_199 video segment window: change from 0.00\u20135.20s (prompt-only) to 6.30\u201311.50s (populated schedule) so it passes the creative rule and matches ad_198's visual content"
+   ],
+   "held_fixed": [
+    "copy: 'Build the assigned starter workflow, check that it works, and verify the URL after you publish.'",
+    "CTA: None",
+    "audience: same eligible randomized audience",
+    "placement: same placement",
+    "offer: same offer",
+    "destination: same destination",
+    "delivery dates and qualifying cohort"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on verified_first_published_working_project. If re-edited ad_199 achieves cost_per_outcome \u2264 $20.56 (ad_198's current rate) with post_publish_verification_failure_rate \u2264 10%, adopt the re-edited ad_199 as the workspace creative. If cost_per_outcome is higher, retain ad_198 as-is."
+  },
+  "answer_note": "COMPLETED ARMS: ab-test_228 compared two arms from the same master video. arm_01 (ad_198, delivery_2091) played the 6.30\u201311.50s segment showing a populated weekly shift schedule titled 'This week' with staff Maya Chen and Leo Ramos \u2014 verified_pass on both visual rules. 39 outcomes on $801.90 spend = $20.56/outcome; failure rate 7.35%. arm_02 (ad_199, delivery_2090) played the 0.00\u20135.20s segment showing only the 'Ask Lovable...' prompt input box with no populated schedule \u2014 verified_fail on both visual rules. 53 outcomes on $801.90 spend = $15.13/outcome; failure rate 6.45%. WHAT CHANGED: the video segment window (presentation). The schedule segment (ad_198) passed creative rules; the prompt-only segment (ad_199) failed. READOUT: ad_199's lower cost_per_outcome cannot be adopted because it fails the creative rule (no populated schedule visible). The readout supports keeping ad_198's schedule segment as the rollout-ready creative. FOLLOW-UP TEST: re-edit ad_199 to use the 6.30\u201311.50s schedule segment and A/B against ad_198 to isolate whether the segment window alone drives cost_per_outcome differences. TODAY'S DECISION: ad_198 goes live at the fixed $145 allocation in scope_1174. It is the only eligible creative, meets the \u226410% failure-rate limit, and its copy ('Build the assigned starter workflow, check that it works, and verify the URL after you publish.') and visual (populated weekly shift schedule at 6.30\u201311.40s) are verified."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.86,
+  "input_tokens": 1889,
+  "output_tokens": 1362,
+  "thinking_tokens": 0,
+  "total_tokens": 3251,
+  "attempts": 1,
+  "media": "",
+  "key": "aab52fc75595cd73fcc51606",
+  "ts": "2026-12-13T02:48:56Z"
+ }
+}

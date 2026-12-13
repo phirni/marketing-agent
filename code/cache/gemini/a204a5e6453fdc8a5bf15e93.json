@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_178",
+    "element": "opening_line_in_copy",
+    "proposed_change": "Keep the opening line \"Open the assigned Payment Link in test mode before starting checkout.\" \u2014 it is the only copy difference between arms and drove a 50% cost-per-outcome reduction ($8.81 \u2192 $4.40) with misrouting well under the 2% limit.",
+    "reference": "ab-test_80 result: arm_02 (ad_178) $4.40/outcome vs arm_01 (ad_107) $8.81/outcome; misrouting 0.95% vs 0.99%",
+    "source_id": "ab-test_80",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_80 changed exactly this element (added opening line). Primary metric cost_per_outcome improved 50%; secondary limit live_mode_misrouting_rate 0.95% \u2264 2% met."
+   },
+   {
+    "ad_variant_id": "ad_178",
+    "element": "CTA_text",
+    "proposed_change": "Keep CTA \"Learn More\" (changed from \"Sign Up\" in ad_107). The CTA change was bundled with the copy change in ab-test_80, so its individual contribution cannot be isolated.",
+    "reference": "ab-test_80: Arm A CTA \"Sign Up\", Arm B CTA \"Learn More\"; both elements changed simultaneously",
+    "source_id": "ab-test_80",
+    "support": "hypothesis",
+    "support_note": "CTA change was confounded with the copy opening-line change in ab-test_80. To establish CTA impact independently, run a test holding copy fixed and varying only CTA (\"Sign Up\" vs \"Learn More\") on the same audience and placement."
+   },
+   {
+    "ad_variant_id": "ad_178",
+    "element": "copy_opening_line_replication",
+    "proposed_change": "Replicate the opening-line pattern (\"Open the assigned [artifact] in [mode] before starting [action].\") on other merchant onboarding creatives that currently lack a pre-action instruction line.",
+    "reference": "ad_178 copy: \"Open the assigned Payment Link in test mode before starting checkout.\"",
+    "source_id": "ab-test_80",
+    "support": "hypothesis",
+    "support_note": "The improvement was observed only on this audience (small merchants, Payment Link exercise, LinkedIn feed US Eastern). Replication on other audiences or workflows has not been tested. A test on a second audience segment would establish generalizability."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_178 copy with opening line + CTA \"Learn More\" (current winner)",
+    "Arm B: ad_178 copy with opening line + CTA \"Sign Up\""
+   ],
+   "varied": [
+    "CTA text (\"Learn More\" vs \"Sign Up\")"
+   ],
+   "held_fixed": [
+    "opening line copy",
+    "body copy",
+    "media asset (video)",
+    "audience eligibility",
+    "platform and placement",
+    "delivery dates",
+    "total arm spend"
+   ],
+   "decision_rule": "Select the CTA with lower cost_per_outcome on first_completed_assigned_test_mode_checkout, provided live_mode_misrouting_rate \u2264 2% in that arm. If difference is <10% and both arms meet the misrouting limit, prefer \"Learn More\" for consistency with the established result."
+  },
+  "answer_note": "The account team can claim that adding the opening line \"Open the assigned Payment Link in test mode before starting checkout.\" to the ad copy reduced cost per first completed assigned test-mode checkout by 50% ($8.81 \u2192 $4.40) while keeping misrouting under 2% (ab-test_80, established). However, the CTA change from \"Sign Up\" to \"Learn More\" was bundled in the same test, so its individual contribution is unconfirmed. The proposed test isolates CTA to determine whether it also contributes. Replication of the opening-line pattern on other audiences or workflows is a hypothesis pending a separate test."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.77,
+  "input_tokens": 1219,
+  "output_tokens": 1008,
+  "thinking_tokens": 0,
+  "total_tokens": 2227,
+  "attempts": 1,
+  "media": "",
+  "key": "a204a5e6453fdc8a5bf15e93",
+  "ts": "2026-12-13T02:46:21Z"
+ }
+}

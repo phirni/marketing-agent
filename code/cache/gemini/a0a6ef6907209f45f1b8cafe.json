@@ -1,0 +1,77 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_158",
+    "element": "Opening hook line",
+    "proposed_change": "Keep the opening line \"Start here if you are planning AI factory infrastructure.\" \u2014 it is the credited edit that drove cost_per_outcome from $9.23 to $4.45 (\u221252%).",
+    "reference": "ab-test_77: Arm B (ad_158) added the opening line; cost_per_outcome $4.45 vs Arm A (ad_46) $9.23; failed_guide_delivery_rate 7.14% \u2264 8% in both arms.",
+    "source_id": "ab-test_77",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly the opening line; primary metric (cost_per_outcome) improved 52% and secondary limit (failed_guide_delivery_rate \u2264 8%) was met in both arms."
+   },
+   {
+    "ad_variant_id": "ad_158",
+    "element": "CTA text",
+    "proposed_change": "Keep CTA \"See Details\" \u2014 ab-test_77 changed CTA from \"Learn more\" to \"See Details\" alongside the hook line; the combined edit produced the improvement, so retain both.",
+    "reference": "ab-test_77: Arm B CTA \"See Details\" vs Arm A CTA \"Learn more\"; Arm B outperformed on cost_per_outcome.",
+    "source_id": "ab-test_77",
+    "support": "established",
+    "support_note": "CTA change was part of the tested edit in ab-test_77; the combined arm won on primary metric with secondary limit met. Cannot isolate CTA effect alone (see proposed test)."
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "element": "Opening hook line",
+    "proposed_change": "Add an opening hook line (e.g., \"Start here if you are planning AI factory infrastructure.\") to ad_46's copy to replicate the improvement seen in ad_158.",
+    "reference": "ad_46 currently lacks the hook; ad_158 with hook achieved $4.45/outcome vs ad_46 at $9.23/outcome.",
+    "source_id": "ab-test_77",
+    "support": "hypothesis",
+    "support_note": "The hook was proven in Northeast on Facebook feed. To establish it works in ad_46's placement/audience, run a new A/B test adding the hook to ad_46 and measure cost_per_outcome with failed_guide_delivery_rate \u2264 8%."
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "element": "CTA text",
+    "proposed_change": "Test changing CTA from \"Learn more\" to \"See Details\" on ad_46 to see if the CTA change independently contributes to lower cost_per_outcome.",
+    "reference": "ab-test_77 bundled hook + CTA change; isolated CTA effect is unknown.",
+    "source_id": "ab-test_77",
+    "support": "hypothesis",
+    "support_note": "ab-test_77 changed two elements simultaneously. A follow-up test varying only the CTA on ad_46 (hook held constant) would establish whether \"See Details\" independently improves cost_per_outcome."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_46 with hook line added, CTA \"Learn more\" (isolates hook effect)",
+    "Arm B: ad_46 with hook line added, CTA \"See Details\" (isolates CTA effect on top of hook)"
+   ],
+   "varied": [
+    "CTA text (\"Learn more\" vs \"See Details\")"
+   ],
+   "held_fixed": [
+    "Opening hook line (present in both arms)",
+    "Body copy",
+    "Media asset",
+    "Audience eligibility",
+    "Platform and placement",
+    "Offer",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Adopt \"See Details\" CTA for ad_46 only if Arm B cost_per_outcome is at least 10% lower than Arm A AND Arm B failed_guide_delivery_rate \u2264 8%. If Arm B does not beat Arm A on cost_per_outcome or exceeds the 8% delivery-failure limit, retain \"Learn more\"."
+  },
+  "answer_note": "The credited edit is the addition of the opening hook line \"Start here if you are planning AI factory infrastructure.\" (plus CTA change to \"See Details\") tested in ab-test_77, which cut cost_per_outcome from $9.23 to $4.45 (\u221252%) while keeping failed_guide_delivery_rate at 7.14% (\u2264 8%). This is established for the tested context (Northeast, Facebook feed, infrastructure-leads audience). To repeat the win, the hook should be added to ad_46; a follow-up test isolating the CTA effect is recommended to determine whether \"See Details\" independently contributes or whether the hook alone suffices."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.92,
+  "input_tokens": 1203,
+  "output_tokens": 1205,
+  "thinking_tokens": 0,
+  "total_tokens": 2408,
+  "attempts": 1,
+  "media": "",
+  "key": "a0a6ef6907209f45f1b8cafe",
+  "ts": "2026-12-13T03:01:38Z"
+ }
+}

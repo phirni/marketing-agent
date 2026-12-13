@@ -1,0 +1,57 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_24",
+    "element": "opening_copy",
+    "proposed_change": "Keep ad_24's opening copy ('Teams building the same API twice?') as the control arm. It anchors the lower cost_per_outcome ($5.29 vs $7.40) and lower failed_guide_delivery_rate (4.65% vs 6.38%).",
+    "reference": "ad_24: 14 outcomes on $74.04 ($5.29 each); failed_guide_delivery_rate 2/43 = 4.65%",
+    "source_id": "ad_24",
+    "support": "hypothesis",
+    "support_note": "The ad_24 vs ad_25 comparison changes both opening copy AND audience framing (general vs FinServ), so the result cannot be attributed to opening copy alone. A controlled test varying only the opening line is needed to establish causation."
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "element": "opening_copy",
+    "proposed_change": "Retire ad_25's FinServ-specific opening ('Building APIs in financial services?') as the primary variant; its narrower framing correlates with higher cost_per_outcome ($7.40) and higher failed_guide_delivery_rate (6.38%).",
+    "reference": "ad_25: 10 outcomes on $74.04 ($7.40 each); failed_guide_delivery_rate 3/47 = 6.38%",
+    "source_id": "ad_25",
+    "support": "hypothesis",
+    "support_note": "Confounded by audience targeting (FinServ vs general). A test isolating the opening-copy element on the same audience is required before confirming the copy itself drives the gap."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_24 copy \u2014 \"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\"",
+    "Arm B (treatment): Same ad_24 body and CTA, but opening line changed to a new hook \u2014 e.g., \"Struggling to govern APIs across teams? Download Postman's platform engineering guide for ways to improve API ownership and governance.\""
+   ],
+   "varied": [
+    "opening_copy (first sentence / hook of the ad)"
+   ],
+   "held_fixed": [
+    "CTA ('Download')",
+    "media image",
+    "placement (scope_1306)",
+    "guide asset (US general platform engineering guide)",
+    "audience targeting",
+    "budget per arm ($15 each from the $30 unallocated)"
+   ],
+   "decision_rule": "Primary: cost_per_outcome on unique_confirmed_intended_guide_download \u2014 declare a winner if one arm's cost_per_outcome is \u226520% lower than the other. Secondary gate: failed_guide_delivery_rate must be \u2264 8% for the winning arm; if it exceeds 8%, no winner is declared and the test is extended by one week. Sample sizing: with a baseline cost_per_outcome of $5.29 and a target detectable difference of 20%, power 0.80, \u03b1 0.05, approximately 30 eligible downloaders per arm are needed; at the observed ~4.65% failure rate and current spend velocity (~$74 per ad over the measurement window), both arms should reach this threshold within the available $30 unallocated budget plus reallocation of ad_24's $110 after the Feb 25 readout. If both arms fit within the budget window, use the larger sample (i.e., run until the 30-per-arm minimum is met or budget is exhausted, whichever comes first, and compare at the larger n)."
+  },
+  "answer_note": "Yes, a meaningful opening-copy test can be run by the February 25 readout. The $30 unallocated budget funds two arms at $15 each; at the observed spend velocity (~$74 per ad over the prior window), this is tight but feasible if the test window is compressed. The test isolates the opening hook while holding CTA, image, placement, and guide fixed. The existing ad_24 vs ad_25 comparison is confounded (different audience framing), so support is hypothesis-only until this controlled test completes. Counting rule: one successfully delivered intended guide per eligible downloader, with failed_guide_delivery_rate capped at 8%."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.65,
+  "input_tokens": 865,
+  "output_tokens": 1033,
+  "thinking_tokens": 0,
+  "total_tokens": 1898,
+  "attempts": 1,
+  "media": "",
+  "key": "81604c51694bacd9b440deaa",
+  "ts": "2026-12-13T03:09:01Z"
+ }
+}

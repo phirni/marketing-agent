@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_183",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Keep the opening line 'Look for the Affogato Creme Bar in your retailer's current stock.' \u2014 it is the sole varied element in ab-test_251 and drove a 39% cost-per-outcome reduction ($3.70 vs $6.09) with substitution rate unchanged at 8.77%.",
+    "reference": "ab-test_251: Arm B (ad_183) added opening line; result $3.70/outcome vs $6.09/outcome; substitution 8.77% vs 8.79%",
+    "source_id": "ab-test_251",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly this element (added opening line). Primary metric cost_per_outcome improved from $6.09 to $3.70. Secondary limit featured_bar_substitution_rate 8.77% <= 10% met."
+   },
+   {
+    "ad_variant_id": "ad_127",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Add the opening line 'Look for the Affogato Creme Bar in your retailer's current stock.' to match ad_183's winning variant, since ad_127 currently lacks it and costs 65% more per outcome.",
+    "reference": "ad_127 copy begins directly with 'Pick up an Affogato HERSHEY'S Creme Bar\u2026' with no stock-availability opener",
+    "source_id": "ab-test_251",
+    "support": "established",
+    "support_note": "The same element change tested in ab-test_251 (adding the opening line) produced a statistically significant improvement on the primary metric and met the secondary limit. Applying it to ad_127 is the direct inverse of the tested comparison."
+   },
+   {
+    "ad_variant_id": "ad_183",
+    "element": "CTA label",
+    "proposed_change": "No change recommended. CTA 'Shop Now' was held fixed in the test and both arms performed within substitution limits; no evidence to vary it.",
+    "reference": "ab-test_251 held CTA fixed; both arms met substitution limit",
+    "source_id": "ab-test_251",
+    "support": "hypothesis",
+    "support_note": "No test varied the CTA. A future test could compare 'Shop Now' vs 'Order Now' to see if action-oriented CTA lowers cost_per_outcome further, but no current evidence supports a change."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_127 with opening line 'Look for the Affogato Creme Bar in your retailer's current stock.' added (new creative)",
+    "Arm B: ad_127 as-is without opening line (control)"
+   ],
+   "varied": [
+    "Ad copy opening line (presence of stock-availability opener)"
+   ],
+   "held_fixed": [
+    "Audience eligibility (Shoppers looking for Creme Bars at participating retailers)",
+    "Platform and placement (Facebook feed)",
+    "Region (Northeast)",
+    "Media asset (video)",
+    "CTA label (Shop Now)",
+    "Body copy (Pick up an Affogato HERSHEY'S Creme Bar on your next grocery order. Check availability at a participating retailer.)",
+    "Total arm spend (equal split)",
+    "Delivery dates (same flight)"
+   ],
+   "decision_rule": "Adopt the opening-line edit on ad_127 if Arm A achieves cost_per_outcome on retained_order_with_featured_creme_bar at least 15% lower than Arm B AND Arm A's featured_bar_substitution_rate remains <= 10%. If cost_per_outcome improvement is below 15% or substitution rate exceeds 10%, retain ad_127 as-is and investigate further."
+  },
+  "answer_note": "Yes \u2014 the team can apply the proposed creative edit in Northeast before the next flight. The completed A/B test (ab-test_251) varied exactly one element (adding the opening line 'Look for the Affogato Creme Bar in your retailer's current stock.') and showed ad_183 at $3.70/outcome vs ad_127 at $6.09/outcome (39% improvement on the primary metric) with substitution rates both under 10% (8.77% and 8.79%). The proposed test above would confirm the edit's effect on ad_127 specifically before full rollout, but the existing evidence already supports adoption."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.85,
+  "input_tokens": 1233,
+  "output_tokens": 1092,
+  "thinking_tokens": 0,
+  "total_tokens": 2325,
+  "attempts": 1,
+  "media": "",
+  "key": "a103e0f2cfc34faf23573046",
+  "ts": "2026-12-13T02:49:44Z"
+ }
+}

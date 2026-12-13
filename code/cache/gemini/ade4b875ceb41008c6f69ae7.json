@@ -1,0 +1,84 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_76",
+    "element": "headline_copy",
+    "proposed_change": "Keep the small-fleet qualifier 'Run a small fleet?' as the opening line. It self-selects the target buyer and produced $6.32/outcome vs ad_75's $10.00/outcome.",
+    "reference": "ad_76 copy: 'Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.'",
+    "source_id": "ad_76",
+    "support": "established",
+    "support_note": "Completed comparison: ad_76 vs ad_75 on cost_per_outcome ($6.32 vs $10.00) with dealer_no_show_rate 13.64% within 18% limit. The small-fleet qualifier is the primary copy difference."
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "element": "cta",
+    "proposed_change": "Keep 'Book Now' CTA. It drives direct test-drive booking intent, aligning with the objective metric (attended test drive). ad_75's 'Learn More' CTA yielded higher cost and no-show rate.",
+    "reference": "ad_76 CTA 'Book Now' vs ad_75 CTA 'Learn More'",
+    "source_id": "ad_76",
+    "support": "established",
+    "support_note": "Completed comparison: ad_76 (Book Now, 13.64% no-show) vs ad_75 (Learn More, 33.33% no-show). Direct booking CTA correlates with lower no-show and lower cost per outcome."
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "element": "image",
+    "proposed_change": "Show a Kangoo E-Tech electric van in a real Greater London workday scene (e.g., narrow urban street, delivery or tradesperson context) with a small-fleet owner visible loading/unloading. Borrow Ford Pro UK's approach of showing the van in an authentic working environment rather than a studio shot.",
+    "reference": "Ford Pro UK creative uses real-world working contexts for their vehicles; ad_76 image detail not specified beyond 'media image'",
+    "source_id": "ad_76",
+    "support": "hypothesis",
+    "support_note": "No completed comparison of image style exists in the brief. Test needed: A/B test studio vs real-world working scene image on cost_per_outcome with dealer_no_show_rate \u2264 18%."
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "element": "copy_body",
+    "proposed_change": "Add a concrete benefit line such as 'Zero-emission miles, eligible for Greater London clean-air zones' to strengthen relevance for London buyers and reinforce test-drive motivation.",
+    "reference": "ad_76 copy mentions 'see how it fits your workday' but lacks a London-specific or regulatory benefit",
+    "source_id": "ad_76",
+    "support": "hypothesis",
+    "support_note": "No completed comparison testing London-specific benefit copy. Test needed: add clean-air-zone benefit line vs current copy, measure cost_per_outcome and no-show rate."
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "element": "overall",
+    "proposed_change": "Retire ad_75. Its dealer_no_show_rate of 33.33% exceeds the 18% secondary limit, disqualifying it regardless of cost efficiency.",
+    "reference": "ad_75 dealer_no_show_rate 6/18 = 33.33%; excluded per secondary metric",
+    "source_id": "ad_75",
+    "support": "established",
+    "support_note": "ad_75 fails the secondary limit (33.33% > 18%). No further testing needed; it should not receive spend."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_76 current creative (small-fleet copy, Book Now CTA, current image)",
+    "Arm B: ad_76 with new image showing Kangoo E-Tech in Greater London working scene + added clean-air-zone benefit line in body copy"
+   ],
+   "varied": [
+    "image (studio vs real-world London working scene)",
+    "body copy (add clean-air-zone benefit line)"
+   ],
+   "held_fixed": [
+    "headline 'Run a small fleet?'",
+    "CTA 'Book Now'",
+    "audience targeting (Greater London small-fleet owners)",
+    "budget per arm",
+    "landing page and test-drive booking flow"
+   ],
+   "decision_rule": "Select the arm with lower cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, provided dealer_no_show_rate \u2264 18% in that arm. If both arms meet the no-show limit, pick the lower cost_per_outcome. If neither meets the limit, retain current ad_76 and investigate dealer follow-up process."
+  },
+  "answer_note": "Spend recommendation: Keep all $130 on ad_76 (eligible, $6.32/outcome, 13.64% no-show). Do not allocate to ad_75 (fails secondary limit at 33.33% no-show). The $25 unallocated should also go to ad_76 or the winning test arm once identified. The new still-image ad should show a small-fleet owner with a Kangoo E-Tech in a recognizable Greater London work context (borrowing Ford Pro UK's authentic working-environment approach), open with 'Run a small fleet?', include a London clean-air-zone benefit, and use a 'Book Now' CTA to drive direct test-drive bookings. The small-fleet qualifier and Book Now CTA are established winners; the image style and London-specific benefit are hypotheses requiring the proposed A/B test."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.74,
+  "input_tokens": 913,
+  "output_tokens": 1392,
+  "thinking_tokens": 0,
+  "total_tokens": 2305,
+  "attempts": 1,
+  "media": "",
+  "key": "ade4b875ceb41008c6f69ae7",
+  "ts": "2026-12-13T02:50:09Z"
+ }
+}

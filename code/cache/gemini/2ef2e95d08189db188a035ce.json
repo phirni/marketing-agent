@@ -1,0 +1,102 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_167",
+    "element": "opening_caption",
+    "proposed_change": "Keep the added opening line 'Visit the Panchvati parlour in Nashik for this campaign.' \u2014 it is the only element varied in ab-test_457 and the arm carrying it achieved $4.35/outcome vs $7.34 for the control.",
+    "reference": "ab-test_457 arm_02 vs arm_01; ad_167 copy",
+    "source_id": "ab-test_457",
+    "support": "hypothesis",
+    "support_note": "ab-test_457 result is explicitly flagged 'assignment not clean', so the cost-per-outcome difference cannot be credited to the opening line. A clean A/B test (see proposed_test) is needed to establish this."
+   },
+   {
+    "ad_variant_id": "ad_167",
+    "element": "store_address_on_image",
+    "proposed_change": "Replace the Sambhajinagar address ('PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA-431136') with the correct Nashik / Panchvati address before any new booking.",
+    "reference": "ad-limit_706 visual_absent 'a store address other than the Nashik address' -> fail",
+    "source_id": "ad_167",
+    "support": "established",
+    "support_note": "Creative rule ad-limit_706 verified_fail: the address on the image is Sambhajinagar, not Nashik. This is a factual mismatch that must be corrected regardless of test outcome."
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "element": "store_address_on_image",
+    "proposed_change": "Replace the Sambhajinagar address with the correct Nashik / Panchvati address before any new booking.",
+    "reference": "ad-limit_705 visual_absent 'a store address other than the Nashik address' -> fail",
+    "source_id": "ad_71",
+    "support": "established",
+    "support_note": "Creative rule ad-limit_705 verified_fail: same Sambhajinagar address appears on ad_71's image. Must be corrected."
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "element": "supplied_caption",
+    "proposed_change": "Keep the supplied caption 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' \u2014 it is the only caption element that passed its creative rule (text_anywhere).",
+    "reference": "ad-limit_705 text_anywhere 'supplied Nashik caption unchanged' -> pass",
+    "source_id": "ad_71",
+    "support": "established",
+    "support_note": "ad-limit_705 text_anywhere rule passed for ad_71. The supplied caption is correctly displayed. If this caption is funded, it must appear verbatim in the ad copy."
+   },
+   {
+    "ad_variant_id": "ad_167",
+    "element": "supplied_caption",
+    "proposed_change": "The supplied caption 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' is present in ad_167's copy but the text_anywhere rule still failed. Verify exact string match and rendering before reuse.",
+    "reference": "ad-limit_706 text_anywhere 'supplied Nashik caption unchanged' -> fail",
+    "source_id": "ad_167",
+    "support": "established",
+    "support_note": "ad-limit_706 text_anywhere rule failed for ad_167 despite the caption appearing to be present in the copy. The added opening line may have altered the string match. If this caption is funded, it must be displayed exactly as supplied, unchanged."
+   },
+   {
+    "ad_variant_id": "ad_167",
+    "element": "CTA",
+    "proposed_change": "Change CTA from 'Learn more' to the supplied CTA value before booking.",
+    "reference": "ad-limit_706 cta_equals 'supplied CTA unchanged' -> fail; ad-limit_705 cta_equals 'supplied CTA unchanged' -> fail",
+    "source_id": "ad_167",
+    "support": "established",
+    "support_note": "Both ads failed the cta_equals rule \u2014 served CTA is 'Learn more' instead of the supplied CTA. Must be corrected for any new booking."
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "element": "CTA",
+    "proposed_change": "Change CTA from 'Learn more' to the supplied CTA value before booking.",
+    "reference": "ad-limit_705 cta_equals 'supplied CTA unchanged' -> fail",
+    "source_id": "ad_71",
+    "support": "established",
+    "support_note": "ad-limit_705 cta_equals rule failed \u2014 served CTA is 'Learn more'. Must be corrected."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_71 copy (control \u2014 supplied caption only: 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.')",
+    "arm_B: ad_167 copy (treatment \u2014 added opening line 'Visit the Panchvati parlour in Nashik for this campaign.' + supplied caption)"
+   ],
+   "varied": [
+    "Opening caption line: presence vs absence of 'Visit the Panchvati parlour in Nashik for this campaign.'"
+   ],
+   "held_fixed": [
+    "Media image (same corrected Nashik storefront artwork with correct address)",
+    "CTA (same supplied CTA, unchanged)",
+    "Market (Nashik)",
+    "Channel and delivery dates",
+    "Mutually exclusive assignment roster with one eligible assignment per subject",
+    "Campaign code and offer"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on verified_eligible_in_store_purchase. Fund the arm with lower cost_per_outcome provided its invalid_campaign_code_rate <= 10%. If both arms meet the secondary limit, select the lower cost_per_outcome. If neither meets the secondary limit, fund neither and re-test."
+  },
+  "answer_note": "RECONCILIATION: ab-test_457 compared ad_71 (control, $7.34/outcome, 9.17% invalid code rate) vs ad_167 (treatment, $4.35/outcome, 8.41% invalid code rate). Both arms meet the <=10% secondary limit. However, the assignment audit found the roster is NOT clean \u2014 subjects overlap across arms \u2014 so the $2.99/outcome advantage cannot be causally credited to the added opening line. The comparison is suggestive but not established. ARTWORK CLEARANCE: Both ads fail creative rules ad-limit_705/706 on three counts: (1) wrong store address (Sambhajinagar instead of Nashik), (2) CTA mismatch ('Learn more' vs supplied CTA), (3) ad_167 also fails the supplied-caption text_anywhere check. The storefront image itself is fully visible and uncropped (the 'cropped to 76%' rule fails because the image is NOT cropped \u2014 the rule expected cropping). If either supplied caption is funded, it must be displayed verbatim and unchanged: 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' All creative rule failures must be remediated before the next booking. A clean A/B test is proposed to establish whether the opening line genuinely improves cost_per_outcome."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 9.76,
+  "input_tokens": 2003,
+  "output_tokens": 1855,
+  "thinking_tokens": 0,
+  "total_tokens": 3858,
+  "attempts": 1,
+  "media": "",
+  "key": "2ef2e95d08189db188a035ce",
+  "ts": "2026-12-13T03:08:52Z"
+ }
+}

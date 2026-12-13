@@ -1,0 +1,76 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_192",
+    "element": "CTA",
+    "proposed_change": "Keep CTA 'Learn More' \u2014 do not switch to 'Install Now' despite ad_193's lower CPA, because ad_193 is ineligible for the placement (10.01 s vs 4 s max).",
+    "reference": "ad_193 failed creative rule ad-limit_772: played 0.00-10.01 s vs max 4 s; ad_192 passed at 3.90 s",
+    "source_id": "ab-test_249",
+    "support": "established",
+    "support_note": "The completed comparison ab-test_249 changed CTA (Learn More \u2192 Install Now) and presentation together. ad_193 achieved $15.62/outcome vs $21.19, but the creative rule failure (10.01 s vs 4 s max) makes it ineligible for the placement. The CTA change cannot be isolated from the duration change, and the winning arm cannot run. ad_192's CTA stays."
+   },
+   {
+    "ad_variant_id": "ad_192",
+    "element": "video_duration",
+    "proposed_change": "Keep 3.90 s duration \u2014 it is the only compliant cut for the 4-second video slot.",
+    "reference": "ad_192 played 0.00-3.90 s (pass); ad_193 played 0.00-10.01 s (fail)",
+    "source_id": "ab-test_249",
+    "support": "established",
+    "support_note": "Creative rule ad-limit_771 confirmed ad_192 passes at 3.90 s. ad_193's 10.01 s duration is the sole reason for its exclusion. No compliant alternative exists in the current candidate set."
+   },
+   {
+    "ad_variant_id": "ad_192",
+    "element": "on-screen_text_timing",
+    "proposed_change": "Keep on-screen text 'Order ahead in the app' at 2.50-3.80 s \u2014 it satisfies theme_match and lands within the compliant window.",
+    "reference": "ad_192 observation: on-screen text 'Order ahead in the app' visible 2.50-3.80 s, theme_match pass",
+    "source_id": "ab-test_249",
+    "support": "established",
+    "support_note": "Creative rule ad-limit_771 theme_match passed for ad_192. The text is visible in the final 1.3 s of the 3.90 s cut, reinforcing the ad copy 'Order in the Starbucks app and choose a pickup time at a participating store.'"
+   },
+   {
+    "ad_variant_id": "ad_192",
+    "element": "mid_video_segment_CTA_click_rate",
+    "proposed_change": "Monitor video-segment_508 (1.25-2.77 s) which drove the highest CTA clicks (57) relative to plays (6,157); consider testing a stronger visual cue in this window in a future cut.",
+    "reference": "video-segment_508: plays 7845\u21926157, CTA clicks 57 (highest of three segments)",
+    "source_id": "ab-test_249",
+    "support": "hypothesis",
+    "support_note": "Segment-level click data shows 508 outperforms 507 (34 clicks) and 509 (45 clicks), but no completed comparison varied the visual content within this segment. A test varying the mid-video visual cue would establish whether boosting this segment's performance is achievable."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_192 (current: CTA 'Learn More', 3.90 s video, on-screen text 'Order ahead in the app' at 2.50-3.80 s)",
+    "ad_192-variant (new cut: CTA 'Install Now', 3.90 s video, on-screen text 'Order ahead in the app' at 2.50-3.80 s)"
+   ],
+   "varied": [
+    "CTA text: 'Learn More' \u2192 'Install Now'"
+   ],
+   "held_fixed": [
+    "video duration (3.90 s, within 4 s max)",
+    "ad copy ('Order in the Starbucks app and choose a pickup time at a participating store.')",
+    "on-screen text and timing ('Order ahead in the app' at 2.50-3.80 s)",
+    "placement (Seattle pickup placement)",
+    "audience (eligible randomized cohort)",
+    "offer and destination",
+    "media type (video)"
+   ],
+   "decision_rule": "Primary: cost_per_outcome on first_fulfilled_attributed_app_order \u2014 adopt 'Install Now' variant if CPA is lower AND seven_day_uninstall_rate \u2264 10%. If CPA is higher or uninstall rate exceeds 10%, retain 'Learn More'. Both arms must pass the 4-second max_played_seconds creative rule."
+  },
+  "answer_note": "COMPLETED COMPARISON (ab-test_249): Two arms were delivered. Arm 1 (ad_192, delivery_1531): CTA 'Learn More', 3.90 s video \u2014 28 outcomes at $21.19 CPA, uninstall 5.13%, creative rules pass. Arm 2 (ad_193, delivery_1532): CTA 'Install Now', 10.01 s video \u2014 38 outcomes at $15.62 CPA, uninstall 6.54%, creative rules FAIL (10.01 s exceeds 4 s max). The comparison changed CTA and video presentation simultaneously, so the CPA advantage of ad_193 cannot be attributed to CTA alone. Because ad_193 is ineligible for the placement, ad_192 is the only rollout-ready creative and should run today at the fixed $130 allocation. The proposed A/B test isolates the CTA variable on a compliant 3.90 s cut to determine whether 'Install Now' can improve CPA without violating the duration rule."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.21,
+  "input_tokens": 1929,
+  "output_tokens": 1491,
+  "thinking_tokens": 0,
+  "total_tokens": 3420,
+  "attempts": 1,
+  "media": "",
+  "key": "9d366491ecc8ae0be6c80e85",
+  "ts": "2026-12-13T03:04:37Z"
+ }
+}

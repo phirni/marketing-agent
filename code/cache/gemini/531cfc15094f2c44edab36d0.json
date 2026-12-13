@@ -1,0 +1,64 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_123",
+    "element": "copy",
+    "proposed_change": "Keep copy as-is: \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\" It passes the theme-match rule and names the correct product.",
+    "reference": "case_610: theme_match 'Coastal Collection open-ear earbuds still' -> pass: Copy explicitly mentions 'Bose Sport Open Earbuds in the Coastal Collection'",
+    "source_id": "ad_123",
+    "support": "established",
+    "support_note": "Creative observation verified_pass confirms copy satisfies the placement rule. ad_123 is the only eligible ad in scope_1369."
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "element": "media_image",
+    "proposed_change": "Keep the current image showing open-ear earbuds with on-screen text 'Sport Open Earbuds' visible. This detail was confirmed in the side-by-side comparison.",
+    "reference": "case_610: the image shows the open-ear earbuds with on-screen text 'Sport Open Earbuds'",
+    "source_id": "ad_123",
+    "support": "established",
+    "support_note": "Creative observation verified_pass confirms image detail satisfies the Coastal Collection open-ear earbuds still requirement."
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "element": "copy",
+    "proposed_change": "Do not fund ad_124. Copy references 'QuietComfort Headphones (2nd Gen)' which are over-ear headphones, failing the open-ear earbuds still rule.",
+    "reference": "case_610: theme_match 'Coastal Collection open-ear earbuds still' -> fail: Copy and on-screen text identify 'QuietComfort Headphones (2nd Gen)', which are over-ear headphones, not open-ear earbuds.",
+    "source_id": "ad_124",
+    "support": "established",
+    "support_note": "Creative observation verified_fail confirms ad_124 cannot be funded under the placement review regardless of performance."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "A: ad_123 current copy \u2014 \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\"",
+    "B: ad_123 variant with SKU availability stated first \u2014 \"Bose Sport Open Earbuds in the Coastal Collection \u2014 check availability now.\""
+   ],
+   "varied": [
+    "copy message order (availability-first vs. question-first)"
+   ],
+   "held_fixed": [
+    "media image (open-ear earbuds with on-screen text 'Sport Open Earbuds')",
+    "CTA 'Shop Now'",
+    "placement scope_1369",
+    "budget $155"
+   ],
+   "decision_rule": "Fund the arm with higher net_value on retained_eligible_coastal_collection_order provided coastal_collection_return_rate stays <= 8%. If neither arm beats the other on net_value at p<0.05, keep current copy (arm A)."
+  },
+  "answer_note": "Only ad_123 can be funded under the placement review; ad_124 is excluded because its creative shows over-ear headphones, not open-ear earbuds. Keep ad_123's copy and image exactly as they are \u2014 both are verified to satisfy the Coastal Collection open-ear earbuds still rule. Regarding the question about putting actual SKU availability before the collection message: no completed comparison in the brief tests this change, so it is a hypothesis. The proposed test above would establish whether reordering the copy to lead with availability improves net_value while keeping returns under 8%."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.49,
+  "input_tokens": 1162,
+  "output_tokens": 746,
+  "thinking_tokens": 0,
+  "total_tokens": 1908,
+  "attempts": 1,
+  "media": "",
+  "key": "531cfc15094f2c44edab36d0",
+  "ts": "2026-12-13T02:54:53Z"
+ }
+}

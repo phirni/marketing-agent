@@ -1,0 +1,59 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_177",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Keep the opening line \"Open the assigned Payment Link in test mode before starting checkout.\" as-is. It is the sole varied element in ab-test_531 and drove a 50% cost-per-outcome reduction ($8.21 \u2192 $4.11) with misrouting well under the 2% limit.",
+    "reference": "ab-test_531: Arm B added opening line; cost_per_outcome $4.11 vs $8.21; misrouting 1.18% \u2264 2%",
+    "source_id": "ab-test_531",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_531 changed exactly one element (added opening line). Primary metric cost_per_outcome improved 50% ($8.21\u2192$4.11) and secondary limit live_mode_misrouting_rate 1.18% \u2264 2%. Both conditions met."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening line in ad copy \u2014 repeat on other Payment Link creatives",
+    "proposed_change": "Apply the same pattern: prepend a directive line that names the specific artifact (\"assigned Payment Link\") and the required mode (\"test mode\") before the existing body copy, on any other ad creative targeting small merchants completing Payment Link checkouts.",
+    "reference": "ab-test_531 result generalizable to other Payment Link onboarding creatives",
+    "source_id": "ab-test_531",
+    "support": "hypothesis",
+    "support_note": "The test was run on one ad creative (ad_107/ad_177) in one audience (small merchants, US Eastern, LinkedIn feed). To establish the pattern repeats, run a two-arm test on a different Payment Link creative: Arm A = current copy, Arm B = copy with a directive opening line naming the artifact and mode. Hold all else fixed. Decision rule: adopt if cost_per_outcome improves \u226520% and live_mode_misrouting_rate \u2264 2%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: existing Payment Link creative without a directive opening line (control)",
+    "Arm B: same creative with an added opening line naming the artifact and required mode (e.g., \"Open the assigned Payment Link in test mode before starting checkout.\")"
+   ],
+   "varied": [
+    "Opening line in ad copy (presence and content of a directive first line)"
+   ],
+   "held_fixed": [
+    "Audience eligibility (small merchants working through assigned Payment Link exercise)",
+    "Platform and placement (LinkedIn feed)",
+    "Media asset (video)",
+    "CTA label (\"Sign Up\")",
+    "Body copy (original text unchanged)",
+    "Offer",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Adopt the opening-line edit on the new creative if Arm B cost_per_outcome on first_completed_assigned_test_mode_checkout is \u226520% lower than Arm A AND Arm B live_mode_misrouting_rate \u2264 2%. If cost_per_outcome improvement is <20% or misrouting exceeds 2%, retain the original copy."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_531 isolated a single creative edit\u2014adding the opening line \"Open the assigned Payment Link in test mode before starting checkout.\" to ad_107's copy\u2014and the result is a 50% reduction in cost_per_outcome ($8.21 \u2192 $4.11) with misrouting at 1.18%, well within the 2% limit. This is an established finding for ad_177 in scope_219. The pattern can be hypothesized for other Payment Link onboarding creatives but requires a dedicated two-arm test (designed above) to confirm generalizability beyond the single audience, platform, and creative tested."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.19,
+  "input_tokens": 1218,
+  "output_tokens": 936,
+  "thinking_tokens": 0,
+  "total_tokens": 2154,
+  "attempts": 1,
+  "media": "",
+  "key": "32d4765d9fc7e250546d3b0f",
+  "ts": "2026-12-13T02:53:58Z"
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_182",
+    "element": "ad_copy_opening_line",
+    "proposed_change": "Hold the added opening line ('Check availability for the Coastal Collection open earbuds first.') until the secondary metric (coastal_collection_return_rate) is confirmed \u2264 8%. Do not apply to New York before the next flight yet.",
+    "reference": "ab-test_399 arm_02 (ad_182) achieved $3.39/outcome vs $5.74 for ad_123, but coastal_collection_return_rate is pending at cutoff; candidate list marks ad_182 'excluded: secondary metric pending at cutoff'.",
+    "source_id": "ab-test_399",
+    "support": "hypothesis",
+    "support_note": "The completed comparison changed exactly the opening-line element and showed a strong primary-metric improvement ($3.39 vs $5.74 per outcome), but the secondary limit (return rate \u2264 8%) is still pending. A completed comparison requires both the primary metric improvement AND the secondary limit met. Test: wait for return data on ad_182's fulfilled orders; if return rate \u2264 8%, the edit is established and can be applied."
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "element": "ad_copy",
+    "proposed_change": "Keep current copy as control baseline. No change recommended until ad_182's return rate resolves.",
+    "reference": "ad_123 copy: 'Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.' Return rate 6.61% (16/242) meets \u2264 8% limit.",
+    "source_id": "ab-test_399",
+    "support": "established",
+    "support_note": "ad_123 is the only variant with a confirmed secondary-metric pass (6.61% \u2264 8%). It remains the safe, eligible creative. No change needed; it serves as the control reference."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_123 (control copy \u2014 'Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.')",
+    "Arm B: ad_182 (treatment copy \u2014 adds opening line 'Check availability for the Coastal Collection open earbuds first.' before existing body)"
+   ],
+   "varied": [
+    "ad_copy_opening_line (added first line in Arm B)"
+   ],
+   "held_fixed": [
+    "audience eligibility (Shoppers looking for Bose Coastal Collection stock)",
+    "platform and placement (Instagram feed, New York)",
+    "media asset",
+    "CTA label (Shop Now)",
+    "offer",
+    "total arm spend (equal budget per arm)",
+    "delivery dates (same flight window)"
+   ],
+   "decision_rule": "Primary metric: net_value per retained eligible Coastal Collection order (spend \u00f7 qualifying outcomes after returns). Secondary limit: coastal_collection_return_rate \u2264 8%. Adopt Arm B (ad_182) if its cost per outcome is lower than Arm A AND its return rate is \u2264 8%. If return rate exceeds 8%, retain Arm A copy regardless of primary-metric gain. Run until both arms reach \u2265 200 fulfilled orders to ensure return-rate confidence."
+  },
+  "answer_note": "The team cannot yet apply the proposed creative edit (ad_182's added opening line) in New York before the next flight. While the primary metric strongly favors ad_182 ($3.39/outcome vs $5.74), the secondary limit\u2014coastal_collection_return_rate \u2264 8%\u2014is still pending at the 2026-06-20 cutoff. The brief's own candidate list excludes ad_182 on this basis. Recommendation: delay the edit, monitor ad_182's return data, and if it resolves \u2264 8% the edit is established and can be deployed. If return data is unavailable before the next flight, run the proposed test above to generate a clean read on both metrics before committing."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.27,
+  "input_tokens": 1182,
+  "output_tokens": 967,
+  "thinking_tokens": 0,
+  "total_tokens": 2149,
+  "attempts": 1,
+  "media": "",
+  "key": "8956803fbc51585bc86286b4",
+  "ts": "2026-12-13T02:51:42Z"
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "opening_shot (0.00\u20133.00s)",
+    "proposed_change": "Replace the current opening shot with a tighter, more visually arresting first frame (e.g., close-up of a hand tapping the Starbucks app) to reduce the 41.5% drop-off observed between 0\u20133s and 3\u20134s.",
+    "reference": "video-segment_01 plays 1180\u2192690 (41.5% drop) with only 14 CTA clicks; video-segment_02 (3\u20134s) retains 580 viewers but generates 36 CTA clicks \u2014 the highest per-viewer CTA rate in the video",
+    "source_id": "ad_13",
+    "support": "hypothesis",
+    "support_note": "No completed comparison in the brief varied the opening shot. To establish: run a two-arm test (current opening vs. new opening) in scope_29 with video ad_13, holding copy, CTA, audience, and spend fixed, measuring cost_per_outcome on first_fulfilled_attributed_app_order with seven_day_uninstall_rate \u2264 10%."
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "element": "media_format (text-only)",
+    "proposed_change": "Keep text-only format. In the completed Boston comparison, text-only ad_12 met the uninstall limit (4.00%) while video ad_13 missed it (12.00%), despite video's lower cost per outcome ($6 vs $9). The secondary limit disqualifies the video in scope_110.",
+    "reference": "ab-test_01 result: arm_02 (ad_12 text) $9/outcome, uninstall 4.00% (eligible); arm_01 (ad_13 video) $6/outcome, uninstall 12.00% (excluded)",
+    "source_id": "ab-test_01",
+    "support": "established",
+    "support_note": "ab-test_01 is a completed randomized comparison in Boston that changed exactly the media element (video\u2192text). On the primary metric video is cheaper per outcome, but on the secondary limit (uninstall \u2264 10%) video fails and text passes. The completed comparison directly supports keeping text-only."
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "element": "video_segment_472 (7.80\u201310.01s)",
+    "proposed_change": "Trim or restructure the final segment (7.80\u201310.01s). Only 375 of 1180 initial viewers (31.8%) remain, and the segment yields just 8 CTA clicks. Consider ending the video at ~7.8s or replacing the closing shot with a stronger CTA card.",
+    "reference": "video-segment_472 plays 431\u2192375, CTA clicks 8 \u2014 lowest absolute CTA count of any segment",
+    "source_id": "ad_13",
+    "support": "hypothesis",
+    "support_note": "No completed comparison varied video length or the closing segment. To establish: test a 7.8s cut vs. the current 10s version in scope_29, holding copy, CTA, audience, and spend fixed, measuring cost_per_outcome with uninstall \u2264 10%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_13 video with current opening shot (0.00\u20133.00s unchanged)",
+    "Arm B: ad_13 video with new opening shot \u2014 close-up of hand tapping Starbucks app order screen at 0.00\u20133.00s"
+   ],
+   "varied": [
+    "opening_shot (0.00\u20133.00s visual)"
+   ],
+   "held_fixed": [
+    "copy (\"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\")",
+    "CTA label (\"Install Now\")",
+    "video segments 3.00\u201310.01s",
+    "audience (new eligible iPhone customers)",
+    "placement (Facebook feed)",
+    "market (Boston, scope_29)",
+    "total arm spend",
+    "delivery dates"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on first_fulfilled_attributed_app_order. Arm B wins if its cost_per_outcome is lower than Arm A's AND its seven_day_uninstall_rate \u2264 10.0%. If Arm B has lower cost but uninstall > 10%, the test is inconclusive and the opening shot is not adopted. If Arm B has higher cost, retain current opening."
+  },
+  "answer_note": "Today's $180 allocation is fixed: ad_13 in scope_29 gets $110 (eligible, $6/outcome, 3.33% uninstall), ad_12 in scope_110 gets $55 (eligible, $9/outcome, 4.00% uninstall), $15 unallocated. The pending Seattle text result (ad_12 in scope_29, 9 outcomes on $90, uninstall rate pending) cannot change today's booking because the secondary metric (seven_day_uninstall_rate \u2264 10%) has not been observed at cutoff \u2014 without it, the candidate is excluded from eligibility and cannot be booked. The opening-shot test targets the 0.00\u20133.00s segment where 41.5% of viewers drop off (1180\u2192690) and only 14 CTA clicks occur, compared to 36 clicks in the 3.00\u20134.00s segment with far fewer viewers."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.54,
+  "input_tokens": 1425,
+  "output_tokens": 1187,
+  "thinking_tokens": 0,
+  "total_tokens": 2612,
+  "attempts": 1,
+  "media": "",
+  "key": "c979e52ddf2c691bb9967645",
+  "ts": "2026-12-13T02:58:13Z"
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "opening shot (0.00\u20133.00 s)",
+    "proposed_change": "Replace the current opening shot with a tighter, more visually engaging first frame (e.g., close-up of a drink being prepared or a store exterior) to reduce the 41.5% drop-off observed in the first 3 seconds.",
+    "reference": "video-segment_01 plays 1180\u2192690 (41.5% drop) with only 14 CTA clicks; segment 3.00\u20134.00 s retains 84% of viewers and yields 36 CTA clicks",
+    "source_id": "video-segment_01",
+    "support": "hypothesis",
+    "support_note": "No completed comparison has varied the opening shot. Test needed: A/B two opening shots (current vs. proposed) holding all other segments, copy, CTA, audience, and spend constant; measure cost_per_outcome on first_fulfilled_attributed_app_order with seven_day_uninstall_rate \u2264 10%."
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "element": "video format in scope_110 (Seattle)",
+    "proposed_change": "Switch from video (ad_13) to text-only (ad_12) in scope_110, or redesign the video to reduce uninstall rate below 10%.",
+    "reference": "ad_13 in scope_110: $6.00/outcome but 12.00% uninstall rate (excluded); ad_12 in scope_110: $9.00/outcome, 4.00% uninstall rate (eligible)",
+    "source_id": "ab-test_01",
+    "support": "established",
+    "support_note": "ab-test_01 completed the comparison in scope_110: video arm missed the \u226410% uninstall limit while text arm met it. Text-only is the only eligible format in Seattle at cutoff."
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "element": "copy",
+    "proposed_change": "Keep copy unchanged. The shared copy 'On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.' performed adequately in both formats and both markets; no evidence warrants a change.",
+    "reference": "ad_12 in scope_29: $10.00/outcome; ad_12 in scope_110: $9.00/outcome",
+    "source_id": "ab-test_01",
+    "support": "hypothesis",
+    "support_note": "No comparison has varied copy. A copy test would be needed to establish improvement, but current evidence does not flag copy as a weakness."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_13 video with current opening shot (0.00\u20133.00 s) unchanged",
+    "Arm B: ad_13 video with a new opening shot at 0.00\u20133.00 s (e.g., close-up product shot or store interior) \u2014 all segments from 3.00 s onward held identical"
+   ],
+   "varied": [
+    "opening shot during 0.00\u20133.00 s"
+   ],
+   "held_fixed": [
+    "copy ('On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.')",
+    "CTA label ('Install Now')",
+    "video segments 3.00\u20134.00 s, 4.00\u20137.80 s, 7.80\u201310.01 s",
+    "audience (new eligible iPhone customers)",
+    "placement (Facebook feed)",
+    "market (scope_29 / Boston)",
+    "delivery dates",
+    "total arm spend",
+    "ad_12 text control in same market at same spend"
+   ],
+   "decision_rule": "Select the arm with lower cost_per_outcome on first_fulfilled_attributed_app_order, provided its seven_day_uninstall_rate \u2264 10.0%. If Arm B (new opening shot) achieves lower cost_per_outcome while meeting the uninstall limit, adopt it. If Arm B fails the uninstall limit, retain Arm A. If neither arm meets the uninstall limit, retain the text-only ad_12 as the eligible fallback."
+  },
+  "answer_note": "Today's $180 allocation is fixed: $110 to ad_13 in scope_29 (Boston video, $6.00/outcome, 3.33% uninstall \u2014 eligible) and $55 to ad_12 in scope_110 (Seattle text, $9.00/outcome, 4.00% uninstall \u2014 eligible). The pending Seattle text result (ad_12 in scope_29) cannot change today's booking because its seven_day_uninstall_rate is still pending at cutoff; without a confirmed secondary-metric value it is excluded from eligibility, and the allocation is already locked. The strongest creative signal is the 41.5% viewer drop-off in the first 3 seconds of ad_13's video (1180\u2192690 plays), which is the proposed test target. The completed ab-test_01 established that video in Seattle (scope_110) drives excessive uninstalls (12.00%), making text-only the only eligible Seattle format."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.66,
+  "input_tokens": 1499,
+  "output_tokens": 1103,
+  "thinking_tokens": 0,
+  "total_tokens": 2602,
+  "attempts": 1,
+  "media": "",
+  "key": "8306f4568da474e9e519212a",
+  "ts": "2026-12-13T03:12:16Z"
+ }
+}

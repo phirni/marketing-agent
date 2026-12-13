@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_144",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Keep the opening line \"Check your dresser model before requesting the free anchoring kit.\" as the lead sentence. This edit, combined with the CTA change, drove cost_per_outcome from $7.74 to $3.57 (54% reduction) while rejection rate stayed under 12%.",
+    "reference": "ab-test_393: Arm B added opening line; cost_per_outcome dropped from $7.74 to $3.57; rejection rate 10.89% <= 12%",
+    "source_id": "ab-test_393",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_393 changed the opening line (and CTA) in a single randomized comparison. Primary metric cost_per_outcome improved from $7.74 to $3.57. Secondary limit kit_eligibility_rejection_rate 10.89% <= 12%. Both conditions met."
+   },
+   {
+    "ad_variant_id": "ad_144",
+    "element": "CTA text",
+    "proposed_change": "Keep CTA \"See Details\" instead of \"Learn More\". The CTA change was bundled with the copy edit in ab-test_393 and contributed to the outcome lift, but its independent effect is unconfirmed.",
+    "reference": "ab-test_393: CTA changed from \"Learn More\" to \"See Details\" alongside copy edit",
+    "source_id": "ab-test_393",
+    "support": "hypothesis",
+    "support_note": "CTA change was bundled with the copy opening-line change in ab-test_393; no isolated test exists. A test holding copy constant and varying only CTA (\"Learn More\" vs \"See Details\") would establish whether the CTA independently drives cost_per_outcome improvement."
+   },
+   {
+    "ad_variant_id": "ad_144",
+    "element": "Copy structure (opening line + body)",
+    "proposed_change": "Replicate the two-part structure (eligibility-qualifying opener + original body) in other geos or audiences currently served by ad_01-style copy. Test in a new market before full rollout.",
+    "reference": "ab-test_393 ran only in New York City on 2025-12-06; generalizability untested",
+    "source_id": "ab-test_393",
+    "support": "hypothesis",
+    "support_note": "The test was limited to one geo (New York City) and one audience (\"Dresser owners looking up anchoring instructions\"). A replication test in a second geo or audience segment would establish whether the copy structure generalizes."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_144 copy (opening line + body) with CTA \"Learn More\"",
+    "Arm B: ad_144 copy (opening line + body) with CTA \"See Details\""
+   ],
+   "varied": [
+    "CTA text only (\"Learn More\" vs \"See Details\")"
+   ],
+   "held_fixed": [
+    "Ad copy (opening line + body identical)",
+    "Media image",
+    "Audience (\"Dresser owners looking up anchoring instructions\")",
+    "Platform and placement (Instagram feed)",
+    "Geo (New York City)",
+    "Delivery dates",
+    "Offer",
+    "Total arm spend"
+   ],
+   "decision_rule": "Select the CTA variant with lower cost_per_outcome on confirmed_eligible_kit_request, provided its kit_eligibility_rejection_rate remains <= 12%. If both meet the threshold, prefer the lower cost_per_outcome. If neither meets the threshold, retain the current ad_144 configuration and investigate eligibility criteria."
+  },
+  "answer_note": "The account team can claim that the creative edit in ab-test_393\u2014adding the opening line \"Check your dresser model before requesting the free anchoring kit.\" and changing the CTA to \"See Details\"\u2014reduced cost_per_outcome from $7.74 to $3.57 (54% improvement) on confirmed eligible kit requests while keeping the rejection rate at 10.89% (under the 12% limit). This is established for the tested audience in New York City. The opening line and CTA were changed together, so their individual contributions are not isolated; the proposed test would disentangle the CTA effect. To repeat the win, the two-part copy structure should be tested in additional geos or audiences before full deployment."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.08,
+  "input_tokens": 1230,
+  "output_tokens": 1098,
+  "thinking_tokens": 0,
+  "total_tokens": 2328,
+  "attempts": 1,
+  "media": "",
+  "key": "11cc32621ab7f9b3db4ccb96",
+  "ts": "2026-12-13T02:51:29Z"
+ }
+}

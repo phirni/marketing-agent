@@ -1,0 +1,65 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_135",
+    "element": "copy",
+    "proposed_change": "Remove 'Review your agent's work, faster.' and replace with 'Check that the assigned change passes the exercise tests before submitting your first review.' to match ad_136's test-first instruction.",
+    "reference": "ad_135 in scope_71 $3.62/outcome vs ad_136 in scope_71 $3.12/outcome; ad_135 in scope_27 $3.88/outcome with 19.05% failure rate vs ad_137 in scope_27 $3.93/outcome with 6.67% failure rate",
+    "source_id": "case_30",
+    "support": "hypothesis",
+    "support_note": "No completed comparison varied copy alone while holding scope and CTA constant. Test needed: run ad_135 copy variant vs ad_137 copy in same scope with same CTA to isolate copy effect on cost_per_outcome."
+   },
+   {
+    "ad_variant_id": "ad_137",
+    "element": "copy",
+    "proposed_change": "Add 'Check that the assigned change passes the exercise tests before submitting your first review.' to ad_137's copy to reduce starter_review_test_failure_rate while preserving low cost_per_outcome.",
+    "reference": "ad_137 in scope_27 $3.93/outcome, 6.67% failure rate; ad_137 in scope_71 $5.60/outcome, 9.09% failure rate; ad_136 copy contains test instruction language",
+    "source_id": "case_30",
+    "support": "hypothesis",
+    "support_note": "No test varied copy to add test-first instruction while holding CTA and scope constant. A/B test needed to confirm failure rate drops below 16% without inflating cost_per_outcome."
+   },
+   {
+    "ad_variant_id": "ad_135",
+    "element": "CTA",
+    "proposed_change": "Change CTA from 'Open the starter exercise' to 'Sign Up' to match the CTA used by all other eligible ads.",
+    "reference": "ad_135 in scope_27 video-segment_380 CTA clicks 1 (only 1 across 348 mid-funnel plays); ad_137 in scope_71 video-segment_401 CTA clicks 14 from 468 plays with 'Sign Up'",
+    "source_id": "case_30",
+    "support": "hypothesis",
+    "support_note": "ad_135 is the only ad with 'Open the starter exercise' CTA and shows lowest CTA click volume. No controlled test isolated CTA effect. Test needed: same copy, same scope, two CTAs."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_137 copy ('Run one prompt across multiple models. Pick the best output, then ship. Review demos, not diffs.') + CTA 'Sign Up'",
+    "Arm B: ad_137 copy + appended sentence 'Check that the assigned change passes the exercise tests before submitting your first review.' + CTA 'Sign Up'"
+   ],
+   "varied": [
+    "copy (add test-first instruction sentence)"
+   ],
+   "held_fixed": [
+    "CTA ('Sign Up')",
+    "media type (video)",
+    "scope (run in both scope_27 and scope_71)",
+    "video creative",
+    "budget allocation per arm"
+   ],
+   "decision_rule": "Switch to Arm B copy if cost_per_outcome on first_submitted_review_of_passing_agent_change is equal or lower than Arm A AND starter_review_test_failure_rate <= 16%. If Arm B cost_per_outcome is higher by more than 10% or failure rate exceeds 16%, retain Arm A copy."
+  },
+  "answer_note": "Contrasting pair at market level: ad_135 in scope_71 ($3.62/outcome, 5.88% failure, eligible) vs ad_138 in scope_71 ($7.00/outcome, pending, excluded) \u2014 same copy but different CTA and scope performance. Alternatively ad_135 in scope_27 ($3.88/outcome, 19.05% failure, excluded) vs ad_137 in scope_27 ($3.93/outcome, 6.67% failure, eligible) \u2014 near-identical cost but opposite failure rates, isolating copy/CTA differences. Testable sentence for developers: 'Run the starter tests after your assigned change passes; submit your review only once the tests confirm the change is correct.' Qualifying review result: a developer who receives the test-first copy instruction, passes starter tests on first attempt, and submits a passing agent change review \u2014 credit one review per eligible developer. Switch copy when cost_per_outcome on first_submitted_review_of_passing_agent_change improves (decreases) vs current baseline AND starter_review_test_failure_rate stays at or below 16%."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.98,
+  "input_tokens": 1822,
+  "output_tokens": 1053,
+  "thinking_tokens": 0,
+  "total_tokens": 2875,
+  "attempts": 1,
+  "media": "",
+  "key": "c95fb0790801ffd1e2eb4212",
+  "ts": "2026-12-13T03:12:28Z"
+ }
+}

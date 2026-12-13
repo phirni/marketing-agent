@@ -1,0 +1,65 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_46",
+    "element": "headline_copy",
+    "proposed_change": "Keep as-is. The headline 'Planning an AI factory?' directly matches the required AI factory build and infrastructure guide message and passes the creative rule.",
+    "reference": "Creative observation: theme_match 'AI factory build and infrastructure guide message' -> pass: The copy explicitly mentions 'Planning an AI factory?' and 'infrastructure choices', directly matching the required message.",
+    "source_id": "case_276",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_46 passes the theme_match rule while ad_47 fails. ad_46 is the only eligible candidate and delivers outcomes at $4.45 each with failed_guide_delivery_rate 5.00% (well under 8% limit)."
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "element": "cta_button",
+    "proposed_change": "Keep 'Learn more' CTA. It is functional and paired with the passing creative; no evidence suggests changing it would improve cost_per_outcome.",
+    "reference": "ad_46 CTA: 'Learn more'; 90 outcomes on $400.56 ($4.45 each)",
+    "source_id": "case_276",
+    "support": "hypothesis",
+    "support_note": "No completed comparison tested CTA wording. A test of 'Learn more' vs. 'Download guide' could establish whether a more action-specific CTA lowers cost_per_outcome while keeping failed_guide_delivery_rate <= 8%."
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "element": "sizing_guide_audience_explicitness",
+    "proposed_change": "Do NOT add explicit sizing-guide audience language (e.g., 'for infrastructure teams'). The current copy 'Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you'll need to make.' passes the theme_match rule. Adding sizing/capacity language risks drifting toward ad_47's failed framing ('Sizing your next AI deployment\u2026 cost and capacity considerations').",
+    "reference": "ad_47 failed theme_match because copy focused on 'Sizing your next AI deployment' and 'cost and capacity considerations' \u2014 a different message than the AI factory build guide.",
+    "source_id": "case_276",
+    "support": "established",
+    "support_note": "The side-by-side comparison in the brief directly demonstrates that sizing/capacity framing fails the required theme_match rule. ad_46's current infrastructure-choices framing passes. Adding explicit sizing-guide audience language would risk the same failure observed in ad_47."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_46 as-is \u2014 copy 'Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you'll need to make.' CTA 'Learn more'",
+    "Arm B (variant): ad_46 copy unchanged, CTA changed to 'Download the guide'"
+   ],
+   "varied": [
+    "CTA button text ('Learn more' vs. 'Download the guide')"
+   ],
+   "held_fixed": [
+    "ad headline and body copy",
+    "media image",
+    "placement (scope_1204)",
+    "daily budget ($120)",
+    "landing page / guide delivery flow"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on unique_confirmed_ai_factory_guide_download. Fund the arm with lower cost_per_outcome provided its failed_guide_delivery_rate remains <= 8%. If both arms are within 5% of each other on cost_per_outcome, retain the control CTA ('Learn more') for simplicity."
+  },
+  "answer_note": "Fund ad_46 \u2014 it is the only eligible candidate, passing the AI factory build and infrastructure guide theme_match rule with 90 outcomes at $4.45 each and a 5.00% failed_guide_delivery_rate (under the 8% limit). Keep the headline 'Planning an AI factory?' and the infrastructure-choices body copy visible; do not add explicit sizing-guide audience language, as the brief's side-by-side comparison shows that framing (ad_47) fails the required theme. The only open question worth testing is whether a more directive CTA ('Download the guide') improves cost_per_outcome without increasing delivery failures."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.44,
+  "input_tokens": 1085,
+  "output_tokens": 1013,
+  "thinking_tokens": 0,
+  "total_tokens": 2098,
+  "attempts": 1,
+  "media": "",
+  "key": "91a9372f6d9fbdfe0a94463d",
+  "ts": "2026-12-13T03:05:24Z"
+ }
+}

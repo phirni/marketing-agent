@@ -47,7 +47,34 @@ def trace_of(cp) -> dict:
                                                      "evidence": x.evidence, "method": x.method} for x in c.checks]}
                      for k, c in cp.creative.items()},
         "ambiguity": cp.ambiguity,
+        "notes": cp.notes,
     }
+
+
+def fill_creative_answers(gem, ds, cp, comps, recs):
+    """Answer genuine omissions only: the request asks for creative recommendations / a test and none was produced."""
+    from agent.compose import ab_findings
+    from agent.creative_answers import answer
+    from agent.tests_design import feasibility
+    from evaluation.requirements_audit import needs_creative, needs_test
+    q = cp.req["question"]
+    need_c = needs_creative(q) and not recs
+    need_t = needs_test(q) and not any(c.get("status") == "proposed" for c in comps)
+    if not (need_c or need_t):
+        return None
+    analyzed, _ = ab_findings(ds, cp)
+    out = answer(gem, ds, cp, analyzed + comps, need_c, need_t)
+    out["comps"] = []
+    if out.get("test"):
+        t = out["test"]
+        comp = {"status": "proposed", "comparison_id": None, "arms": t["arms"], "varied": t["varied"], "held_fixed": t["held_fixed"],
+                "decision_rule": t["decision_rule"], "affects_todays_allocation": False}
+        feas, _ = feasibility(gem, ds, cp)
+        if feas and feas.get("slots"):
+            best = next((x for x in feas["slots"] if x.get("feasible")), feas["slots"][0])
+            comp.update({k: v for k, v in best.items() if k in ("estimated_cost_usd", "available_for_test_usd", "fits_budget", "fits_deadline", "sample_per_arm", "timing")})
+        out["comps"] = [comp]
+    return out
 
 
 def prepass(ds, reqs, gem) -> None:
@@ -135,6 +162,11 @@ def main(argv=None) -> int:
         try:
             cp = plan_case(ds, req, gem)
             comps, recs, trefs = propose(gem, ds, cp)
+            ca = fill_creative_answers(gem, ds, cp, comps, recs)
+            if ca:
+                recs = recs + ca["recs"]
+                comps = comps + ca.get("comps", [])
+                cp.notes.append(json.dumps({"creative_answer": {k: v for k, v in ca.items() if k != "comps"}}, default=str))
         except Exception as e:  # noqa: BLE001
             from agent.gemini import QuotaExhausted
             if isinstance(e, QuotaExhausted):

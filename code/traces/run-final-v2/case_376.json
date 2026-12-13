@@ -1,0 +1,215 @@
+{
+ "case_id": "case_376",
+ "request": {
+  "case_id": "case_376",
+  "campaign_id": "campaign_23",
+  "question": "Stripe needs one US Eastern Payment Link placement. Compare the video viewers received with the current account clearance, then separate the A/B result from the effect of any single element. Give a controlled follow-up for the approved version. Credit the merchant\u2019s first completed checkout on the assigned Payment Link in test mode. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-10-23",
+  "decision_deadline": "2026-10-26",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_assigned_test_mode_checkout",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "live_mode_misrouting_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "2"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_204",
+   "scope_id": "scope_1263",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": "ad-limit_844",
+   "pair_cap": 140.0,
+   "deliveries": [
+    "delivery_2213"
+   ],
+   "spend": 362.2,
+   "outcome_reports": [
+    "outcome-report_5243"
+   ],
+   "outcomes": 34,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2243"
+   ],
+   "sec": [
+    0,
+    275
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.09387078961899503,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_205",
+   "scope_id": "scope_1263",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": "ad-limit_843",
+   "pair_cap": 140.0,
+   "deliveries": [
+    "delivery_2212"
+   ],
+   "spend": 362.2,
+   "outcome_reports": [
+    "outcome-report_5242"
+   ],
+   "outcomes": 46,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2242"
+   ],
+   "sec": [
+    0,
+    220
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12700165654334622,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_178",
+   "scope_id": "scope_1264",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2214"
+   ],
+   "spend": 419.7,
+   "outcome_reports": [
+    "outcome-report_4653"
+   ],
+   "outcomes": 90,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2244"
+   ],
+   "sec": [
+    0,
+    475
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.21443888491779844,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_204",
+   "scope_id": "scope_1263",
+   "why": "creative rule fails: visual_present 'readable example checkout' -> fail (No example checkout interface, form, or product details are shown in the frames. (frames checked 20.70-24.50s)); visual_present 'visible payment-method list' -> fail (No list of payment methods (such as cards, wallets, or bank logos) is visible in "
+  },
+  {
+   "ad_id": "ad_178",
+   "scope_id": "scope_1264",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_205",
+   "scope_id": "scope_1263",
+   "usd": 140.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_205@scope_1263: $140 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_376"
+ ],
+ "creative": {
+  "ad_204@scope_1263": {
+   "status": "verified_fail",
+   "window": [
+    20.7,
+    24.5
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_844",
+     "rule": "The test-flow explainer slot needs a readable example checkout and a visible payment-method list. The destination and the reported qualifying event remain test-mode only.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "readable example checkout",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "No example checkout interface, form, or product details are shown in the frames. (frames checked 20.70-24.50s)",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_844",
+     "rule": "The test-flow explainer slot needs a readable example checkout and a visible payment-method list. The destination and the reported qualifying event remain test-mode only.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_present",
+      "target": "visible payment-method list",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "No list of payment methods (such as cards, wallets, or bank logos) is visible in the video. (frames checked 20.70-24.50s)",
+     "method": "gemini:C4"
+    }
+   ]
+  },
+  "ad_205@scope_1263": {
+   "status": "verified_pass",
+   "window": [
+    21.0,
+    25.8
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_843",
+     "rule": "The test-flow explainer slot needs a readable example checkout and a visible payment-method list. The destination and the reported qualifying event remain test-mode only.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "readable example checkout",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The checkout form displays example placeholder text such as 'email@example.com' and '1234 1234 1234 1234'. at 21.00-25.80s",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_843",
+     "rule": "The test-flow explainer slot needs a readable example checkout and a visible payment-method list. The destination and the reported qualifying event remain test-mode only.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_present",
+      "target": "visible payment-method list",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The interface lists payment methods including 'Card', 'AU BECS Direct Debit', 'WeChat', and 'Alipay'. at 21.00-25.80s",
+     "method": "gemini:C4"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_205\", \"element\": \"CTA\", \"proposed_change\": \"Keep CTA 'Sign Up' as-is; it is the approved version and outperformed 'Learn More' by 26% on cost_per_outcome ($7.87 vs $10.65).\", \"reference\": \"ab-test_376: arm_02 (ad_205) $7.87/outcome vs arm_01 (ad_204) $10.65/outcome; misrouting 0% both arms.\", \"source_id\": \"ab-test_376\", \"support\": \"hypothesis\", \"support_note\": \"Completed A/B changed CTA from 'Learn More' to 'Sign Up' (ad_204\\u2192ad_205). ad_205 won on primary metric (cost_per_outcome $7.87 vs $10.65) and met secondary limit (misrouting 0% \\u2264 2%). However, the test also changed visual content (see next item), so the CTA effect is confounded with the visual change. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_205\", \"element\": \"Visual content (checkout interface + payment-method list)\", \"proposed_change\": \"Keep the checkout-form visual with placeholder text ('email@example.com', '1234 1234 1234 1234') and payment-method list ('Card', 'AU BECS Direct Debit', 'WeChat', 'Alipay') visible at 21.00\\u201325.80s.\", \"reference\": \"ad_205 observation: visual_present 'readable example checkout' pass and 'visible payment-method list' pass at 21.00-25.80s; ad_204 failed both checks at 20.70-24.50s.\", \"source_id\": \"ad_205\", \"support\": \"hypothesis\", \"support_note\": \"The A/B test changed both CTA and visual content simultaneously, so the visual improvement cannot be isolated. A follow-up test holding CTA constant and varying only the visual (checkout form + payment list vs. no checkout form) would establish the visual's independent contribution.\"}, {\"ad_variant_id\": \"ad_204\", \"element\": \"Visual content (checkout interface + payment-method list)\", \"proposed_change\": \"Add a readable example checkout interface and visible payment-method list to the video frames; both are currently absent.\", \"reference\": \"ad_204 observation: 'No example checkout interface, form, or product details are shown in the frames (20.70-24.50s)'; 'No list of payment methods is visible in the video (20.70-24.50s).'\", \"source_id\": \"ad_204\", \"support\": \"hypothesis\", \"support_note\": \"ad_204 failed both creative-rule checks. Adding these elements may improve performance, but the A/B confound (CTA + visual changed together) means we cannot attribute ad_205's win to visuals alone. A controlled test is needed.\"}, {\"ad_variant_id\": \"ad_205\", \"element\": \"Ad copy\", \"proposed_change\": \"Keep copy 'Use the assigned Stripe Payment Link to complete a test-mode checkout.' unchanged.\", \"reference\": \"Both arms share identical copy; copy was held fixed in ab-test_376.\", \"source_id\": \"ab-test_376\", \"support\": \"hypothesis\", \"support_note\": \"Copy was held constant across both arms in the completed comparison. No evidence to change it; retain as-is. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_205\", \"element\": \"readable example checkout\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"The checkout form displays example placeholder text such as 'email@example.com' and '1234 1234 1234 1234'. at 21.00-25.8\", \"source_id\": \"ad-limit_843\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [], \"answer_note\": \"COMPLETED ARMS: Arm 1 (ad_204, delivery_2213): CTA 'Learn More', no checkout visual, no payment-method list \\u2192 34 outcomes, $10.65/outcome, misrouting 0%. Arm 2 (ad_205, delivery_2212): CTA 'Sign Up', checkout form with 'email@example.com'/'1234 1234 1234 1234' placeholder text and payment-method list ('Card', 'AU BECS Direct Debit', 'WeChat', 'Alipay') visible at 21.00-25.80s \\u2192 46 outcomes, $7.87/outcome, misrouting 0%. WHAT CHANGED: Two elements changed simultaneously \\u2014 CTA ('Learn More'\\u2192'Sign Up') and visual content (absent\\u2192checkout form + payment list). The 26% cost-per-outcome improvement cannot be cleanly attributed to either element alone. VIDEO VIEWERS vs. CLEARANCE: ad_205 segments show 6,520\\u21923,586 plays (21.00-25.80s) with 62 CTA clicks; ad_204 segments show 5,434\\u21922,988 plays (20.70-24.50s) with 61 CTA clicks. ad_205 delivered ~20% more plays and matched CTA clicks with fewer plays, indicating stronger engagement. WHAT CAN GO LIVE TODAY: ad_205 is the only eligible creative (verified_pass on both creative rules, 0% misrouting). It should go live on the $140 allocation in scope_1263. ad_204 is excluded (creative rule fails). FOLLOW-UP TEST: Isolate the CTA effect by testing 'Sign Up' vs. 'Learn More' on the ad_205 visual, holding everything else fixed. This will establish whether the CTA or the visual (or both) drove the 26% improvement.\"}}"
+ ]
+}

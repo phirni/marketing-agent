@@ -1,0 +1,49 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_188",
+    "element": "Primary ad copy language",
+    "proposed_change": "Keep Marathi copy: \"\u092a\u0902\u091a\u0935\u091f\u0940, \u0928\u093e\u0936\u093f\u0915\u092e\u0927\u094d\u092f\u0947 \u0906\u0939\u093e\u0924? \u0905\u092e\u0942\u0932 \u0938\u094d\u0915\u0942\u092a\u093f\u0902\u0917 \u092a\u093e\u0930\u094d\u0932\u0930\u0932\u093e \u092d\u0947\u091f \u0926\u094d\u092f\u093e \u0906\u0923\u093f \u0915\u093e\u0909\u0902\u091f\u0930\u0935\u0930 \u0924\u0941\u092e\u091a\u094d\u092f\u093e \u0906\u0935\u0921\u0940\u091a\u093e \u092b\u094d\u0932\u0947\u0935\u0930 \u0928\u093f\u0935\u0921\u093e.\"",
+    "reference": "ab-test_639: Marathi arm (ad_188) achieved $4.28/outcome vs $7.23 for English arm (ad_71) on identical spend ($115.62), 27 vs 16 outcomes. Invalid code rate 8.41% within 10% limit.",
+    "source_id": "ab-test_639",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_639 isolated copy language (English\u2192Marathi) as the sole varied element. Marathi arm won on primary metric (cost_per_outcome $4.28 vs $7.23) and met secondary limit (8.41% \u2264 10%). Audience, media asset, CTA, placement, and spend all held fixed."
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "element": "Primary ad copy language",
+    "proposed_change": "Do not scale English copy; it underperformed Marathi by 69% on cost_per_outcome ($7.23 vs $4.28).",
+    "reference": "ab-test_639 arm_01 result",
+    "source_id": "ab-test_639",
+    "support": "established",
+    "support_note": "Same completed test; English arm lost on primary metric despite meeting secondary limit."
+   },
+   {
+    "ad_variant_id": "ad_188",
+    "element": "Storefront media image",
+    "proposed_change": "Run as-is (full, uncropped). No alternate artwork, crop, or text-only version approved for this flight.",
+    "reference": "Production rule: storefront image must run in full; no alternate artwork approved.",
+    "source_id": "ab-test_639",
+    "support": "established",
+    "support_note": "Media asset was held fixed across both arms in ab-test_639, so the test isolates copy language, not image. Image compliance with the address/production rule must be verified separately before spend authorization."
+   }
+  ],
+  "proposed_test": null,
+  "answer_note": "The historical test (ab-test_639) isolated ad copy language (English vs Marathi) as the single varied element, holding media asset, audience, placement, CTA, offer, destination, and spend fixed. Marathi copy (ad_188) won decisively on cost_per_outcome ($4.28 vs $7.23) while meeting the invalid_campaign_code_rate limit. Recommendation: scale ad_188 (Marathi) within the fixed $150 allocation. Before authorizing spend, verify that the storefront image in ad_188 displays the correct Panchvati, Nashik address (or no other store address) per the account's production rule, since the image was held constant and not tested. No new test is needed; the completed comparison already establishes the language effect on the primary metric."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.88,
+  "input_tokens": 1356,
+  "output_tokens": 786,
+  "thinking_tokens": 0,
+  "total_tokens": 2142,
+  "attempts": 1,
+  "media": "",
+  "key": "cd1c4f14efb825b72b544e13",
+  "ts": "2026-12-13T02:55:43Z"
+ }
+}

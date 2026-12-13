@@ -1,0 +1,60 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_159",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Keep the added opening line 'Check when the Cozy Cottage playset can arrive before ordering.' in ad_159, but do not apply to Northeast until late_gift_delivery_rate is confirmed \u2264 8%.",
+    "reference": "ab-test_222: ad_159 achieved $5.38/outcome vs ad_50's $8.84/outcome (39% lower CPA) on equal $742.62 spend, but secondary metric is pending at cutoff.",
+    "source_id": "ab-test_222",
+    "support": "hypothesis",
+    "support_note": "The completed comparison changed exactly the opening-line element and the primary metric (net_value per outcome) favors ad_159, but the secondary limit (late_gift_delivery_rate \u2264 8%) is pending for ad_159. A test must confirm the secondary metric before the edit can be applied. Once ad_159's late_gift_delivery_rate resolves at \u2264 8%, the recommendation becomes established."
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "element": "Ad copy (body only, no opening line)",
+    "proposed_change": "Retain ad_50 as the control / fallback. Its copy 'Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.' is proven compliant on the secondary limit.",
+    "reference": "ab-test_222: ad_50 late_gift_delivery_rate 18/252 = 7.14%, meets \u2264 8% secondary limit.",
+    "source_id": "ab-test_222",
+    "support": "established",
+    "support_note": "ad_50 is the only variant with a confirmed secondary-metric pass (7.14% \u2264 8%). It remains the safe baseline while ad_159's secondary metric is pending."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_50 (control \u2014 no opening line)",
+    "Arm B: ad_159 (treatment \u2014 opening line 'Check when the Cozy Cottage playset can arrive before ordering.' prepended)"
+   ],
+   "varied": [
+    "Ad copy opening line (present in ad_159, absent in ad_50)"
+   ],
+   "held_fixed": [
+    "Audience eligibility (gift shoppers browsing Calico Critters playsets)",
+    "Platform and placement (Instagram feed)",
+    "Region (Northeast)",
+    "Delivery dates",
+    "Media asset (video)",
+    "Offer",
+    "Body copy",
+    "CTA label ('Shop now')",
+    "Total arm spend"
+   ],
+   "decision_rule": "Run until ad_159's late_gift_delivery_rate is calculable. If ad_159's late_gift_delivery_rate \u2264 8% AND its net_value per retained eligible playset order is lower (better) than ad_50's, adopt ad_159's opening line for the next Northeast flight. If late_gift_delivery_rate > 8%, retain ad_50 regardless of primary-metric advantage."
+  },
+  "answer_note": "The team cannot yet apply ad_159's creative edit in Northeast before the next flight. The completed A/B test (ab-test_222) shows ad_159 outperforms ad_50 on the primary metric \u2014 $5.38 vs $8.84 per qualifying outcome on equal spend \u2014 but ad_159's late_gift_delivery_rate is still pending at the 2026-12-19 cutoff. Because the secondary limit (\u2264 8%) is unconfirmed, the edit does not meet the full decision criteria. The proposed test above is designed to resolve this: once ad_159's delivery-rate data matures past the return window, the team can make a go/no-go call. Until then, ad_50 remains the eligible, compliant variant."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.63,
+  "input_tokens": 1200,
+  "output_tokens": 953,
+  "thinking_tokens": 0,
+  "total_tokens": 2153,
+  "attempts": 1,
+  "media": "",
+  "key": "9d0b41a151f189be6258c19c",
+  "ts": "2026-12-13T02:48:50Z"
+ }
+}

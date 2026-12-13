@@ -1,0 +1,77 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_152",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Keep the opening line \"Check all four devices before you start switching your household.\" \u2014 it is the sole varied element in ab-test_294 and drove a 51.8% reduction in cost_per_outcome ($7.97 \u2192 $3.84) while transfer failure rate stayed under 10%.",
+    "reference": "ab-test_294: ad_152 $3.84/outcome vs ad_28 $7.97/outcome; transfer failure 8.66% vs 8.57%",
+    "source_id": "ab-test_294",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_294 varied only the opening line (plus CTA, see next item). Primary metric cost_per_outcome improved 51.8%; secondary limit number_transfer_failure_rate 8.66% \u2264 10%."
+   },
+   {
+    "ad_variant_id": "ad_152",
+    "element": "CTA button text",
+    "proposed_change": "Keep CTA \"Learn More\" (changed from \"Shop Now\" in ad_28). The CTA change was bundled with the copy change in ab-test_294, so its individual contribution is not isolated, but it is part of the winning arm.",
+    "reference": "ab-test_294: Arm B CTA \"Learn More\" vs Arm A CTA \"Shop Now\"",
+    "source_id": "ab-test_294",
+    "support": "hypothesis",
+    "support_note": "CTA change was bundled with the opening-line addition in ab-test_294; cannot attribute outcome lift to CTA alone. A separate test varying only the CTA (holding copy constant) would establish this."
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Add the opening line \"Check all four devices before you start switching your household.\" to ad_28's copy to replicate the winning pattern from ab-test_294.",
+    "reference": "ad_28 currently lacks the opening line; ad_152 includes it and outperformed on cost_per_outcome",
+    "source_id": "ab-test_294",
+    "support": "established",
+    "support_note": "ab-test_294 directly compared ad_28 (no opening line) vs ad_152 (with opening line) on the same audience, platform, placement, and spend. The version with the opening line achieved $3.84/outcome vs $7.97, a 51.8% improvement, with transfer failure rate within limits."
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "element": "CTA button text",
+    "proposed_change": "Change CTA from \"Shop Now\" to \"Learn More\" to match the winning arm configuration.",
+    "reference": "ab-test_294: winning arm used \"Learn More\"",
+    "source_id": "ab-test_294",
+    "support": "hypothesis",
+    "support_note": "CTA was changed alongside the copy edit in ab-test_294; its independent effect is unmeasured. A test isolating CTA alone would establish this."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_152 copy (with opening line) + CTA \"Shop Now\"",
+    "Arm B: ad_152 copy (with opening line) + CTA \"Learn More\""
+   ],
+   "varied": [
+    "CTA button text (\"Shop Now\" vs \"Learn More\")"
+   ],
+   "held_fixed": [
+    "Ad copy (both arms use the full ad_152 copy including opening line)",
+    "Media image",
+    "Audience eligibility (Households checking whether four unlocked phones can switch)",
+    "Platform and placement (Instagram feed)",
+    "Geography (Dallas\u2013Fort Worth)",
+    "Delivery dates",
+    "Offer",
+    "Total arm spend"
+   ],
+   "decision_rule": "Select the CTA variant with the lower cost_per_outcome on four_distinct_lines_active_and_ports_complete, provided its number_transfer_failure_rate remains \u2264 10%. If both arms meet the secondary limit, adopt the lower cost_per_outcome. If neither meets the secondary limit, retain the current ad_152 configuration and investigate transfer-failure causes."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_294 is a completed comparison that changed the opening line (and CTA) and showed ad_152 at $3.84/outcome vs ad_28 at $7.97/outcome \u2014 a 51.8% improvement \u2014 with transfer failure rates both under 10% (8.66% and 8.57%). The opening line \"Check all four devices before you start switching your household.\" is the primary copy edit credited. Because the CTA change was bundled, its individual contribution is a hypothesis; the proposed test isolates it. The pattern can be repeated by adding the opening line to ad_28 and testing the CTA independently."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.7,
+  "input_tokens": 1232,
+  "output_tokens": 1250,
+  "thinking_tokens": 0,
+  "total_tokens": 2482,
+  "attempts": 1,
+  "media": "",
+  "key": "a03e1a7a0437bd1933966d1b",
+  "ts": "2026-12-13T02:50:25Z"
+ }
+}

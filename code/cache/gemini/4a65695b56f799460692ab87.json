@@ -1,0 +1,58 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_218",
+    "element": "media_image",
+    "proposed_change": "Replace the all-black shoe image with a white/navy-accented Air Monarch IV image matching the actual SKU, while keeping copy and CTA unchanged.",
+    "reference": "ad_218 image shows 'a sneaker that is entirely black, including the upper, sole, and laces' \u2014 does not match the actual shoe (white upper with navy blue accents). ad_219 already shows the correct SKU image.",
+    "source_id": "ab-test_588",
+    "support": "hypothesis",
+    "support_note": "The completed test changed the presentation (image) and ad_219's correct-SKU image yielded $5.57/outcome vs $7.51 (26% lower cost_per_outcome) with return rate 7.02% <= 10%. However, the test did not isolate the image as the sole variable \u2014 the brief states 'changed the presentation' without confirming only the image differed. A controlled A/B test varying only the image on ad_218 would establish this."
+   },
+   {
+    "ad_variant_id": "ad_218",
+    "element": "creative_rule_compliance",
+    "proposed_change": "Keep ad_218 live today as the only eligible placement; its creative passes ad-limit_934 rules. Do not swap in ad_219's image until a new test confirms cost_per_outcome improvement on the correct-SKU image while maintaining rule compliance.",
+    "reference": "ad_218 [verified_pass] ad-limit_934; ad_219 [verified_fail] ad-limit_933 \u2014 'The shoe shown is primarily white with navy blue accents, not all-black.'",
+    "source_id": "ab-test_588",
+    "support": "established",
+    "support_note": "ad_218 is the only candidate that passes creative rules (verified_pass on ad-limit_934). ad_219 fails both visual_present and visual_absent rules. ad_218 is the only option that can go live today under current constraints."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_218 (current all-black shoe image)",
+    "ad_218-v2 (white/navy Air Monarch IV image matching actual SKU, same copy and CTA)"
+   ],
+   "varied": [
+    "media_image (shoe colorway: all-black vs white/navy matching actual SKU)"
+   ],
+   "held_fixed": [
+    "copy ('See available sizes for the Nike Air Monarch IV before ordering.')",
+    "CTA ('Shop Now')",
+    "audience (eligible randomized California cohort)",
+    "placement (retailer inventory reservation)",
+    "offer",
+    "destination",
+    "budget ($125/day)"
+   ],
+   "decision_rule": "Primary: ad_218-v2 must achieve cost_per_outcome on retained_eligible_air_monarch_iv_order at least 15% lower than ad_218 baseline ($7.51). Secondary: eligible_air_monarch_iv_return_rate must remain <= 10%. If both met, swap image; if primary not met or secondary breached, retain current all-black image."
+  },
+  "answer_note": "Completed test (ab-test_588) compared two arms: arm_01 (ad_218, delivery_2337) \u2014 all-black shoe image, $7.51/outcome, 7.14% return rate; arm_02 (ad_219, delivery_2336) \u2014 white/navy shoe image, $5.57/outcome, 7.02% return rate. Both met the <=10% return-rate limit. ad_219 achieved 26% lower cost_per_outcome but fails creative rules (ad-limit_933: shoe is white/navy, not all-black). The test changed 'the presentation' between arms. Today only ad_218 can go live (verified_pass). The proposed follow-up test isolates the image variable on ad_218 to determine whether the correct-SKU white/navy image can improve cost_per_outcome while passing creative rules. Budget allocation remains fixed at $125 to ad_218 in scope_1353."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.85,
+  "input_tokens": 1552,
+  "output_tokens": 929,
+  "thinking_tokens": 0,
+  "total_tokens": 2481,
+  "attempts": 1,
+  "media": "",
+  "key": "4a65695b56f799460692ab87",
+  "ts": "2026-12-13T03:10:52Z"
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_193",
+    "element": "CTA",
+    "proposed_change": "Keep CTA 'Install Now' \u2014 it is the rollout-ready creative and should run next in the Seattle pickup placement.",
+    "reference": "ad_193 CTA 'Install Now'; 38 outcomes at $15.62 each vs ad_192's 28 at $21.19; uninstall 6.54% \u2264 10%.",
+    "source_id": "ab-test_394",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_394 changed the CTA (and presentation). ad_193 won on primary metric cost_per_outcome ($15.62 vs $21.19) and met the secondary limit (6.54% \u2264 10%)."
+   },
+   {
+    "ad_variant_id": "ad_192",
+    "element": "CTA",
+    "proposed_change": "Retire CTA 'Learn More' \u2014 it underperformed on cost_per_outcome and the ad also fails the creative rule.",
+    "reference": "ad_192 CTA 'Learn More'; $21.19/outcome; creative rule ad-limit_777 fail: phone screen not visible to camera (0.00\u20133.90s).",
+    "source_id": "ab-test_394",
+    "support": "established",
+    "support_note": "ab-test_394 confirms ad_192 is worse on primary metric and ineligible due to creative rule failure (ad-limit_777 verified_fail)."
+   },
+   {
+    "ad_variant_id": "ad_193",
+    "element": "Video presentation / pickup-time selector visibility",
+    "proposed_change": "Keep the video cut that shows the 'Pickup time' UI element with selector showing '3-6 mins or schedule' and dropdown list of times (visible at 5.00\u20137.50s).",
+    "reference": "ad-limit_778 pass: 'A UI element labeled Pickup time with a selector showing 3-6 mins or schedule and a dropdown list of times is visible. at 5.00-7.50s'",
+    "source_id": "ab-test_394",
+    "support": "established",
+    "support_note": "The presentation change (including visible pickup-time selector) was part of the tested treatment in ab-test_394. ad_193 passed the creative rule and won on cost_per_outcome."
+   },
+   {
+    "ad_variant_id": "ad_192",
+    "element": "Video presentation / pickup-time selector visibility",
+    "proposed_change": "Do not run \u2014 the phone screen is not visible to camera in the second shot, so no working pickup-time selector can be seen (frames 0.00\u20133.90s).",
+    "reference": "ad-limit_777 verified_fail: 'While a person is holding a phone in the second shot, the screen is not visible to the camera, so no working pickup-time selector can be seen. (frames checked 0.00-3.90s)'",
+    "source_id": "ab-test_394",
+    "support": "established",
+    "support_note": "Creative rule failure confirmed by model observation across all frames. Ad is ineligible regardless of performance."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_193 (control: CTA 'Install Now', current video cut with visible pickup-time selector at 5.00\u20137.50s)",
+    "ad_193_variant (treatment: same video cut, CTA changed to 'Order Now')"
+   ],
+   "varied": [
+    "CTA text: 'Install Now' vs 'Order Now'"
+   ],
+   "held_fixed": [
+    "Creative rule (ad-limit_778 compliant video with visible pickup-time selector)",
+    "Ad copy: 'Order in the Starbucks app and choose a pickup time at a participating store.'",
+    "Audience (eligible randomized cohort)",
+    "Placement (Seattle pickup placement)",
+    "Offer (participating store pickup)",
+    "Destination (Starbucks app)",
+    "Delivery dates and qualifying cohort"
+   ],
+   "decision_rule": "Run until each arm reaches \u226530 first_fulfilled_attributed_app_orders or 14 days, whichever comes first. Promote the variant with lower cost_per_outcome on first_fulfilled_attributed_app_order, provided its seven_day_uninstall_rate remains \u2264 10%. If the variant does not beat the control on cost_per_outcome while meeting the uninstall limit, retain ad_193 as-is."
+  },
+  "answer_note": "COMPLETED COMPARISON (ab-test_394): The test changed the presentation and CTA between two arms. Arm_01 (ad_193, delivery_1690) used CTA 'Install Now' with a video showing the pickup-time selector UI at 5.00\u20137.50s; it delivered 38 outcomes at $15.62 each with 6.54% uninstall rate. Arm_02 (ad_192, delivery_1689) used CTA 'Learn More' with a video where the phone screen was not visible to camera (0.00\u20133.90s); it delivered 28 outcomes at $21.19 each with 5.13% uninstall rate. ad_193 won on the primary metric (cost_per_outcome) by ~26% and met the secondary limit. ad_192 also fails the creative rule (ad-limit_777 verified_fail). RECOMMENDATION: Run ad_193 today in the Seattle pickup placement at the fixed $130 allocation. It is the only eligible, rollout-ready creative. The follow-up A/B test proposes varying the CTA text ('Install Now' vs 'Order Now') on the same compliant video to see if a transaction-oriented CTA can further reduce cost_per_outcome."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.31,
+  "input_tokens": 1787,
+  "output_tokens": 1419,
+  "thinking_tokens": 0,
+  "total_tokens": 3206,
+  "attempts": 1,
+  "media": "",
+  "key": "33fe9cc8fdae961b3ebd952c",
+  "ts": "2026-12-13T02:51:33Z"
+ }
+}

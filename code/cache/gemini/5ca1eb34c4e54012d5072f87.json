@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_162",
+    "element": "Opening line (dual-channel preview instruction)",
+    "proposed_change": "Keep the opening line \"Open the preview and check both publishing destinations.\" as-is. It is the sole varied element in ab-test_47 and drove a 54% cost-per-outcome reduction ($9.44 \u2192 $4.36) while the secondary limit held (10.75% \u2264 12%).",
+    "reference": "ab-test_47: arm_02 (ad_162) $4.36/outcome vs arm_01 (ad_58) $9.44/outcome; failure rate 10.75% vs 11.24%",
+    "source_id": "ab-test_47",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_47 changed exactly one element (added opening line), held all others fixed, and the result on the primary metric (cost_per_outcome) favors the treatment while the secondary limit (\u226412% failure rate) is met."
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "element": "Opening line (dual-channel preview instruction)",
+    "proposed_change": "Add the opening line \"Open the preview and check both publishing destinations.\" to ad_58's copy to replicate the winning treatment from ab-test_47.",
+    "reference": "ab-test_47: control arm_01 (ad_58) lacked the opening line and cost $9.44/outcome vs $4.36 for the treatment",
+    "source_id": "ab-test_47",
+    "support": "established",
+    "support_note": "The same completed comparison that established the opening line's value for ad_162 also shows ad_58 without it is 2.2\u00d7 more expensive per outcome. Adding the line to ad_58 would replicate the proven edit."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening line \u2014 replication in new scope/audience",
+    "proposed_change": "Test the opening line \"Open the preview and check both publishing destinations.\" in a new audience segment or geographic region not covered by ab-test_47 (which ran only in US Eastern on 2025-10-11) to confirm generalizability.",
+    "reference": "ab-test_47 was limited to US Eastern, single date, single audience (\"Small marketing teams writing their first cross-post\")",
+    "source_id": "ab-test_47",
+    "support": "hypothesis",
+    "support_note": "The established result is geographically and temporally narrow. A two-arm test in a different region or audience would establish whether the opening line generalizes beyond US Eastern small marketing teams."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad copy WITHOUT opening line (current ad_58 copy: \"Schedule a test post / Open on the calendar\")",
+    "Arm B: ad copy WITH opening line (\"Open the preview and check both publishing destinations. / Schedule a test post / Open on the calendar\")"
+   ],
+   "varied": [
+    "Presence of opening line \"Open the preview and check both publishing destinations.\""
+   ],
+   "held_fixed": [
+    "CTA label (\"Schedule a test post\")",
+    "Body copy (\"Open on the calendar\")",
+    "Media (none / text only)",
+    "Audience segment",
+    "Geography (non-US-Eastern region to test generalizability)",
+    "Delivery dates",
+    "Spend per arm"
+   ],
+   "decision_rule": "Adopt the opening line in the new region/audience if cost_per_outcome for the treatment arm is at least 20% lower than control AND two_channel_publication_failure_rate for the treatment arm remains \u2264 12%. If either condition fails, retain the shorter copy."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_47 isolated a single creative edit\u2014adding the opening line \"Open the preview and check both publishing destinations.\"\u2014and it reduced cost_per_outcome from $9.44 to $4.36 (54% improvement) while keeping the two-channel publication failure rate at 10.75% (within the 12% limit). The claim is established for the tested audience (US Eastern, small marketing teams writing their first cross-post, Oct 2025). To repeat it, the opening line should be added to ad_58's copy and tested in additional geographies/audiences via the proposed two-arm test to confirm generalizability beyond the single region and date of ab-test_47."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.98,
+  "input_tokens": 1185,
+  "output_tokens": 1104,
+  "thinking_tokens": 0,
+  "total_tokens": 2289,
+  "attempts": 1,
+  "media": "",
+  "key": "5ca1eb34c4e54012d5072f87",
+  "ts": "2026-12-13T03:00:46Z"
+ }
+}

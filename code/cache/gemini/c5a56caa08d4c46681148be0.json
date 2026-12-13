@@ -1,0 +1,58 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_203",
+    "element": "video creative (screen content)",
+    "proposed_change": "Keep ad_203 as the live creative. Its video shows the generated draft with the 'Highlights' section visible (10.20\u201311.50s), satisfying the required screen. No change needed to go live today.",
+    "reference": "ad-limit-838 visual_present pass: 'The generated text includes the heading Release notes draft \u2014 August 17\u201321, 2026 followed by a Highlights section.' at 10.20\u201311.50s",
+    "source_id": "ab-test_627",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_627 changed the video presentation. ad_203 achieved $6.55/outcome vs $8.92 (26.6% lower cost_per_outcome) with workflow_verification_failure_rate 8.16% \u2264 12%. Both primary and secondary limits met."
+   },
+   {
+    "ad_variant_id": "ad_202",
+    "element": "video creative (screen content)",
+    "proposed_change": "Retire ad_202. Its video only shows the setup modal without any generated result or Highlights section, failing the required screen rule. Do not serve.",
+    "reference": "ad-limit-837 visual_present fail: 'No generated draft or Highlights section is visible in any of the frames; the video only shows the setup process.' (frames 2.70\u20136.20s); ad-limit-837 visual_absent fail: 'The New automation setup modal is displayed without any generated result visible' at 3.20\u20136.10s",
+    "source_id": "ab-test_627",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_627 confirms ad_202 fails both creative rules and underperforms on cost_per_outcome ($8.92 vs $6.55). Creative rule failure is disqualifying regardless of performance."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_203 (control): current video showing generated draft with Highlights section at 10.20\u201311.50s",
+    "ad_203-v2 (treatment): same video but with a 1-second hold on the Highlights section (extend visible duration from ~1.3s to ~2.3s) to increase dwell time on the proof-of-result screen"
+   ],
+   "varied": [
+    "duration of the generated-draft Highlights screen visible in the video (1.3s vs 2.3s)"
+   ],
+   "held_fixed": [
+    "copy: 'Run the assigned GitHub Copilot release-notes workflow and verify the result in your practice organization.'",
+    "CTA: 'Download'",
+    "audience: eligible randomized Northeast GitHub Copilot developers",
+    "placement: scope_1377",
+    "offer and destination",
+    "delivery dates and qualifying cohort",
+    "budget: $130/day on the single slot"
+   ],
+   "decision_rule": "Primary: cost_per_outcome on first_verified_assigned_workflow_after_install. Treatment wins if it reduces cost_per_outcome by \u226510% vs control. Secondary limit: workflow_verification_failure_rate must remain \u226412% in both arms. If treatment fails either threshold, keep ad_203 as-is."
+  },
+  "answer_note": "Completed comparison ab-test_627 tested two video presentations in scope_1377. The single changed element was the video creative content: ad_202 showed only the setup modal (no generated result), while ad_203 showed the generated draft with a 'Highlights' section (heading 'Release notes draft \u2014 August 17\u201321, 2026' at 10.20\u201311.50s). ad_203 passed both creative rules and delivered 64 outcomes at $6.55 each (26.6% lower than ad_202's $8.92), with workflow_verification_failure_rate 8.16% well within the 12% limit. Recommendation: go live today with ad_203 in the $130 slot (ad_203 is already allocated). Retire ad_202. The proposed follow-up A/B test isolates whether extending the Highlights-screen dwell time further reduces cost_per_outcome while keeping the failure rate under 12%."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 10.03,
+  "input_tokens": 1834,
+  "output_tokens": 1060,
+  "thinking_tokens": 0,
+  "total_tokens": 2894,
+  "attempts": 1,
+  "media": "",
+  "key": "c5a56caa08d4c46681148be0",
+  "ts": "2026-12-13T02:55:27Z"
+ }
+}

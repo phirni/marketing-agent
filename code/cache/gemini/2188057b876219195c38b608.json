@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_151",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Keep the opening line \"Check all four devices before you start switching your household.\" as-is. It is the sole varied element in ab-test_317 and drove a 52% reduction in cost_per_outcome ($9.15 \u2192 $4.40) while transfer failure rate stayed under 10%.",
+    "reference": "ab-test_317: ad_151 $4.40/outcome vs ad_28 $9.15/outcome; transfer failure 8.73% vs 8.57%",
+    "source_id": "ab-test_317",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_317 changed exactly one element (added opening line). Primary metric cost_per_outcome improved from $9.15 to $4.40 (52% reduction). Secondary limit transfer failure rate 8.73% \u2264 10%. Both conditions met."
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Add the opening line \"Check all four devices before you start switching your household.\" to ad_28's copy to match ad_151's winning variant.",
+    "reference": "ad_28 lacks the opening line present in ad_151; ab-test_317 shows the line reduces cost_per_outcome by 52%",
+    "source_id": "ab-test_317",
+    "support": "established",
+    "support_note": "Same completed comparison ab-test_317 directly supports adding the opening line: the only difference between ad_28 and ad_151 is this line, and ad_151 outperformed on the primary metric while meeting the secondary limit."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening line in other markets",
+    "proposed_change": "Replicate the opening line \"Check all four devices before you start switching your household.\" in four-line household creatives deployed outside Dallas\u2013Fort Worth. Test in one new market before full rollout.",
+    "reference": "ab-test_317 ran only in Dallas\u2013Fort Worth on 2026-02-27; generalization to other DMAs is untested",
+    "source_id": "ab-test_317",
+    "support": "hypothesis",
+    "support_note": "The test was conducted in a single DMA (Dallas\u2013Fort Worth). To establish the effect in another market, run a two-arm test in one new DMA: Arm A = current copy without opening line, Arm B = copy with opening line. Decision rule: adopt if cost_per_outcome improves and transfer failure rate stays \u2264 10%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_28 copy (no opening line) in a new DMA (e.g., Houston)",
+    "Arm B: ad_151 copy (with opening line \"Check all four devices before you start switching your household.\") in the same new DMA"
+   ],
+   "varied": [
+    "Opening line in ad copy (present vs absent)"
+   ],
+   "held_fixed": [
+    "Audience eligibility (households checking whether four unlocked phones can switch)",
+    "Platform and placement (Instagram feed)",
+    "Media asset",
+    "Offer and body copy",
+    "CTA label (\"Shop Now\")",
+    "Total arm spend",
+    "Delivery dates"
+   ],
+   "decision_rule": "Adopt the opening line in the new DMA if cost_per_outcome on four_distinct_lines_active_and_ports_complete is lower in Arm B than Arm A and number_transfer_failure_rate for both arms remains \u2264 10%. If transfer failure rate exceeds 10% in either arm, do not adopt regardless of cost."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_317 is a completed, randomized comparison that changed exactly one element\u2014the opening line \"Check all four devices before you start switching your household.\"\u2014and ad_151 (with the line) achieved $4.40/outcome vs ad_28's $9.15/outcome (52% improvement) with transfer failure rate 8.73% \u2264 10%. The claim is established for Dallas\u2013Fort Worth. To repeat the win elsewhere, a two-arm test in a new DMA is proposed above. Today's budget allocation ($145 to ad_151 in scope_148) is unchanged."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.98,
+  "input_tokens": 1230,
+  "output_tokens": 1089,
+  "thinking_tokens": 0,
+  "total_tokens": 2319,
+  "attempts": 1,
+  "media": "",
+  "key": "2188057b876219195c38b608",
+  "ts": "2026-12-13T03:05:59Z"
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_219",
+    "element": "media_image",
+    "proposed_change": "Replace the white/navy shoe image with a black Air Monarch IV image matching the approved SKU presentation (all-black shoe, no white visible).",
+    "reference": "ad-limit_933: visual_present 'all-black shoe' -> fail: The shoe shown is primarily white with navy blue accents, not all-black.",
+    "source_id": "ad-limit_933",
+    "support": "hypothesis",
+    "support_note": "ad_219's image fails the creative rule (shows white/navy shoe instead of all-black). The completed test (ab-test_588) compared the black-shoe creative (ad_218) against the white-shoe creative (ad_219) and found ad_219 cheaper per outcome ($5.57 vs $7.51), but ad_219 is excluded on creative-rule grounds. A new test with a corrected black-shoe image in ad_219's layout would establish whether the layout advantage holds when the approved SKU presentation is preserved."
+   },
+   {
+    "ad_variant_id": "ad_218",
+    "element": "media_image",
+    "proposed_change": "Keep the current all-black shoe image as-is; it passes both creative rules and is the only rollout-ready creative.",
+    "reference": "ad-limit_934: visual_present 'all-black shoe' -> pass: The image displays a sneaker that is entirely black, including the upper, sole, and laces.",
+    "source_id": "ad-limit_934",
+    "support": "established",
+    "support_note": "ad_218 passed both creative rules (ad-limit_934) and completed the test at $7.51/outcome with 7.14% return rate (meets \u226410%). It is the only eligible creative and is the sole candidate for today's $125 allocation in scope_1353."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_218 current creative (black shoe image, copy 'See available sizes for the Nike Air Monarch IV before ordering.', CTA 'Shop Now')",
+    "arm_B: ad_218 layout with a different black Air Monarch IV image angle or styling (e.g., lifestyle vs. product-only), same copy and CTA"
+   ],
+   "varied": [
+    "media_image (black Air Monarch IV shoe image \u2014 angle or styling variant)"
+   ],
+   "held_fixed": [
+    "copy ('See available sizes for the Nike Air Monarch IV before ordering.')",
+    "CTA ('Shop Now')",
+    "audience (eligible randomized cohort)",
+    "placement (scope_1353 retailer inventory reservation)",
+    "offer",
+    "destination",
+    "SKU presentation (all-black shoe, no white visible)"
+   ],
+   "decision_rule": "Primary: select the arm with lower cost_per_outcome on retained_eligible_air_monarch_iv_order. Secondary gate: the winning arm must have eligible_air_monarch_iv_return_rate \u2264 10%; if it exceeds 10%, retain the current creative (arm_A) and iterate on a new image variant."
+  },
+  "answer_note": "Completed test (ab-test_588) compared two arms: arm_01 (ad_218, delivery_2337) showed an all-black shoe image and cost $7.51/outcome (69 outcomes on $518.14, return rate 7.14%); arm_02 (ad_219, delivery_2336) showed a white/navy shoe image and cost $5.57/outcome (93 outcomes on $518.14, return rate 7.02%). The single element changed was the shoe image. ad_219 was cheaper per outcome but is excluded because its image violates the creative rule requiring an all-black shoe presentation (ad-limit_933: 'The shoe shown is primarily white with navy blue accents, not all-black'). Only ad_218 passes the creative rule (ad-limit_934: 'The image displays a sneaker that is entirely black, including the upper, sole, and laces') and is eligible for today's fixed $125 allocation in scope_1353. The proposed follow-up test varies only the black-shoe image within ad_218's compliant creative framework to attempt to improve the $7.51 cost-per-outcome while preserving the approved SKU presentation."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.06,
+  "input_tokens": 1484,
+  "output_tokens": 1065,
+  "thinking_tokens": 0,
+  "total_tokens": 2549,
+  "attempts": 1,
+  "media": "",
+  "key": "0c8b9716f4492dedd5862340",
+  "ts": "2026-12-13T02:54:42Z"
+ }
+}

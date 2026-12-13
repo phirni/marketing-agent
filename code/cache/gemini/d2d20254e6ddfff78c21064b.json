@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_185",
+    "element": "Opening copy line",
+    "proposed_change": "Keep the opening line \"Run the starter tests before submitting your first agent-change review.\" as-is. It is the sole varied element in ab-test_427 and drove a 54% cost-per-outcome reduction ($5.90 \u2192 $2.72) while keeping first_exercise_test_failure_rate at 10.87% (\u226412%).",
+    "reference": "ab-test_427: arm_02 (ad_185) $2.72/outcome vs arm_01 (ad_135) $5.90/outcome; failure rate 10.87% vs 10.68%",
+    "source_id": "ab-test_427",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly this element (added opening line). Primary metric improved 54%; secondary limit met (10.87% \u2264 12%)."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening copy line \u2014 replication to other scopes",
+    "proposed_change": "Replicate the ad_185 opening line \"Run the starter tests before submitting your first agent-change review.\" on any new ad variant deployed in other scopes or audiences. The line primes developers to run tests before review, which likely increases the share of first-submitted reviews that pass.",
+    "reference": "ab-test_427 result: 78 outcomes vs 36 at equal spend; failure rate unchanged",
+    "source_id": "ab-test_427",
+    "support": "hypothesis",
+    "support_note": "Test was run only in scope_244 (Northeast, LinkedIn feed, 2026-07-30). To establish replication, run the same A/B (ad_135 vs ad_185 copy) in at least one additional scope/audience and confirm cost_per_outcome improvement with failure rate \u226412%."
+   },
+   {
+    "ad_variant_id": "ad_135",
+    "element": "Retire or update",
+    "proposed_change": "Retire ad_135 or update its copy to match ad_185. It costs $5.90 per outcome \u2014 2.2\u00d7 the cost of ad_185 \u2014 with no compensating advantage on the secondary metric.",
+    "reference": "ab-test_427: arm_01 (ad_135) $5.90/outcome vs arm_02 (ad_185) $2.72/outcome",
+    "source_id": "ab-test_427",
+    "support": "established",
+    "support_note": "Completed comparison directly shows ad_135 is inferior on the primary metric at equal spend. No reason to continue running it."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_135 copy (no opening line) in a new scope (e.g., West Coast, LinkedIn feed)",
+    "Arm B: ad_185 copy (with opening line \"Run the starter tests before submitting your first agent-change review.\") in the same new scope"
+   ],
+   "varied": [
+    "Opening copy line (present vs absent)"
+   ],
+   "held_fixed": [
+    "Audience eligibility (developers setting up assigned Cursor starter repo)",
+    "Platform and placement (LinkedIn feed)",
+    "Delivery dates",
+    "Media asset (video)",
+    "CTA label (\"Open the starter exercise\")",
+    "Body copy (\"Run one prompt across multiple models. Pick the best output, then ship. Review your agent's work, faster. Review demos, not diffs.\")",
+    "Total arm spend (equal split)"
+   ],
+   "decision_rule": "Adopt ad_185 copy in the new scope if cost_per_outcome on first_submitted_review_of_passing_agent_change is lower for Arm B than Arm A AND first_exercise_test_failure_rate for Arm B remains \u226412%. If either condition fails, retain ad_135 copy in that scope."
+  },
+  "answer_note": "The single creative edit credited is the addition of the opening line \"Run the starter tests before submitting your first agent-change review.\" to the ad copy. ab-test_427 is a completed, controlled comparison that changed exactly this element and showed a 54% reduction in cost_per_outcome ($5.90 \u2192 $2.72) with the secondary limit met (10.87% \u2264 12%). This is an established finding for scope_244. To repeat it elsewhere, the proposed test replicates the same A/B in a new scope/audience. Today's allocation ($125 to ad_185 in scope_244) is unchanged."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.12,
+  "input_tokens": 1241,
+  "output_tokens": 1143,
+  "thinking_tokens": 0,
+  "total_tokens": 2384,
+  "attempts": 1,
+  "media": "",
+  "key": "d2d20254e6ddfff78c21064b",
+  "ts": "2026-12-13T03:07:44Z"
+ }
+}

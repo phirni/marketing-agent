@@ -1,0 +1,77 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_202",
+    "element": "video_segment_570 (2.70\u20133.82s)",
+    "proposed_change": "Keep as-is. This segment retains the highest CTA click rate (26 clicks / 1,399 drop-off = 1.86%) and passes all creative rules with the 'New automation' modal dialog visible at 3.20\u20136.10s.",
+    "reference": "video-segment_570 plays 6659\u21925260, CTA clicks 26; ad-limit_831 visual_present 'actual automation setup dialog' pass at 3.20\u20136.10s",
+    "source_id": "ad_202",
+    "support": "established",
+    "support_note": "ab-test_268 confirmed ad_202 passes all creative rules and meets the secondary limit (8.20% \u2264 12%). Segment data shows strongest early-segment engagement."
+   },
+   {
+    "ad_variant_id": "ad_202",
+    "element": "video_segment_571 (3.82\u20135.18s)",
+    "proposed_change": "Keep as-is. This is the highest-converting segment (44 CTA clicks from 1,132 drop-off = 3.89%), likely because the setup dialog with trigger fields is fully visible. Preserve this segment's framing.",
+    "reference": "video-segment_571 plays 5260\u21924128, CTA clicks 44; ad-limit_831 visual_present 'trigger fields within the automation setup dialog' pass at 3.20\u20136.10s",
+    "source_id": "ad_202",
+    "support": "established",
+    "support_note": "ab-test_268 confirmed creative rules pass. Segment 571 drives the most CTA clicks of any segment in either ad, suggesting the setup-dialog framing is the conversion driver."
+   },
+   {
+    "ad_variant_id": "ad_202",
+    "element": "video_segment_572 (5.18\u20136.20s)",
+    "proposed_change": "Edit: extend the setup-dialog hold or add a brief CTA overlay during this segment. Drop-off is 460 plays with only 35 CTA clicks (7.6% click rate vs. 3.89% in segment 571), suggesting viewer fatigue or loss of the dialog cue.",
+    "reference": "video-segment_572 plays 4128\u21923662, CTA clicks 35; ad-limit_831 confirms dialog still visible but engagement drops",
+    "source_id": "ad_202",
+    "support": "hypothesis",
+    "support_note": "No completed comparison isolated this segment's edit. Test: extend the setup-dialog hold by 1s or add a CTA button overlay in segment 572 vs. current cut; measure cost_per_outcome with failure rate \u2264 12%."
+   },
+   {
+    "ad_variant_id": "ad_203",
+    "element": "creative_rule_compliance (setup dialog)",
+    "proposed_change": "Do not go live. Re-edit to include the 'New automation' modal dialog with trigger fields, matching ad_202's treatment at 3.20\u20136.10s. The current cut shows generated notes in the main view without any setup dialog overlay (10.20\u201311.50s), failing all three creative rules.",
+    "reference": "ad-limit_832 visual_present 'actual automation setup dialog' fail (frames 8.70\u201311.60s); visual_present 'trigger fields' fail; visual_absent 'generated notes shown alone' fail at 10.20\u201311.50s",
+    "source_id": "ad_203",
+    "support": "established",
+    "support_note": "ab-test_268 confirmed ad_203 fails creative rules despite lower cost_per_outcome ($6.55). The creative rule exclusion is binding; ad cannot serve until the setup dialog is visually present."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_202 current cut (setup dialog visible 3.20\u20136.10s, no CTA overlay in segment 572)",
+    "arm_B: ad_202 edited cut (setup dialog visible 3.20\u20136.10s, plus CTA button overlay added during segment 572 at 5.18\u20136.20s)"
+   ],
+   "varied": [
+    "CTA button overlay presence during final video segment (5.18\u20136.20s)"
+   ],
+   "held_fixed": [
+    "copy ('Run the assigned GitHub Copilot release-notes workflow and verify the result in your practice organization.')",
+    "CTA text ('Download')",
+    "destination",
+    "audience (eligible randomized cohort)",
+    "placement (scope_1196)",
+    "offer",
+    "segments 570 and 571 (2.70\u20135.18s) unchanged",
+    "setup dialog visual treatment (3.20\u20136.10s) unchanged"
+   ],
+   "decision_rule": "Promote arm_B if cost_per_outcome on first_verified_assigned_workflow_after_install is lower than arm_A AND workflow_verification_failure_rate \u2264 12% in both arms. If cost_per_outcome is equal or worse, retain arm_A."
+  },
+  "answer_note": "COMPLETED COMPARISON (ab-test_268): Two arms delivered. Arm_01 (ad_203, delivery_2123): $419.46 spend, 64 outcomes, $6.55/outcome, failure rate 8.16%. Arm_02 (ad_202, delivery_2122): $419.46 spend, 47 outcomes, $8.92/outcome, failure rate 8.20%. What changed: the video presentation \u2014 ad_203 shows the main automation interface with generated notes but no setup dialog (8.70\u201311.60s), while ad_202 shows the 'New automation' modal dialog with trigger fields (3.20\u20136.10s). Despite ad_203's lower cost_per_outcome, it is excluded because it fails all three creative rules (no setup dialog, no trigger fields, generated notes shown alone). Only ad_202 is eligible to go live today. Its segment data shows the setup-dialog segment (571, 3.82\u20135.18s) drives the most CTA clicks (44), confirming the dialog is the key visual. The proposed A/B test targets the weakest segment (572, 5.18\u20136.20s) by adding a CTA overlay to recover the 7.6% click rate toward the 3.89% benchmark set by segment 571."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 9.84,
+  "input_tokens": 1926,
+  "output_tokens": 1664,
+  "thinking_tokens": 0,
+  "total_tokens": 3590,
+  "attempts": 1,
+  "media": "",
+  "key": "6a1f553f3d1cbec5d060d4aa",
+  "ts": "2026-12-13T03:05:09Z"
+ }
+}

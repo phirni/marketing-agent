@@ -1,0 +1,66 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_198",
+    "element": "Visual: populated weekly shift schedule",
+    "proposed_change": "Keep as-is. The populated weekly shift schedule titled 'This week' showing staff members Maya Chen and Leo Ramos with assigned shifts across days is the creative element that passes the visual_present rule and drives the verified outcome path.",
+    "reference": "ad-limit_814: visual_present 'populated weekly shift schedule visible to viewers' -> pass at 6.30-11.40s",
+    "source_id": "ad_198 in scope_1174",
+    "support": "established",
+    "support_note": "ab-test_228 completed: ad_198 met secondary limit (7.35% \u2264 10%) and produced 39 qualifying outcomes at $20.56 each. The creative rule passed, confirming the populated schedule visual is the qualifying element."
+   },
+   {
+    "ad_variant_id": "ad_199",
+    "element": "Visual: prompt-only screen (no populated schedule)",
+    "proposed_change": "Edit: replace the prompt-input-only visual (0.00\u20135.20s showing 'Ask Lovable...' input box) with the populated weekly shift schedule visual from ad_198. The prompt-only screen fails the creative rule and cannot go live.",
+    "reference": "ad-limit_813: visual_present -> fail: 'No populated weekly shift schedule is visible in any of the frames; only the group chat and the prompt input box are shown.' (frames checked 0.00-5.20s)",
+    "source_id": "ad_199 in scope_1174",
+    "support": "established",
+    "support_note": "ab-test_228 completed: ad_199 achieved $15.13/outcome (33% lower cost_per_outcome than ad_198) and met secondary limit (6.45% \u2264 10%), but is excluded by creative rule failure. The edit is needed to make the lower-cost creative eligible."
+   },
+   {
+    "ad_variant_id": "ad_199",
+    "element": "Copy",
+    "proposed_change": "Keep as-is. Copy 'Build the assigned starter workflow, check that it works, and verify the URL after you publish.' is identical across both arms and is not the changed element.",
+    "reference": "ad_198 and ad_199 share identical copy text",
+    "source_id": "ab-test_228",
+    "support": "established",
+    "support_note": "The completed comparison held copy fixed; the only changed element was the visual presentation. Copy is not implicated in the performance difference."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_199 edited \u2014 replace 0.00\u20135.20s prompt-only visual with populated weekly shift schedule visual (matching ad_198's 6.30\u201311.40s treatment), retain ad_199's pacing and segment structure",
+    "arm_B: ad_198 as-is \u2014 populated weekly shift schedule, current playback window 6.30\u201311.50s"
+   ],
+   "varied": [
+    "Visual presentation: prompt-input-only screen vs. populated weekly shift schedule (the single element changed in ab-test_228)"
+   ],
+   "held_fixed": [
+    "Copy: 'Build the assigned starter workflow, check that it works, and verify the URL after you publish.'",
+    "CTA: None",
+    "Audience: same eligible randomized cohort",
+    "Placement: same delivery placement",
+    "Offer and destination: fixed",
+    "Delivery dates and qualifying cohort definition"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on verified_first_published_working_project. Select the arm with lower cost_per_outcome provided its post_publish_verification_failure_rate \u2264 10%. If the edited ad_199 (arm_A) achieves cost_per_outcome \u2264 $20.56 (ad_198's current rate) with failure rate \u2264 10%, promote it as the rollout creative. If cost_per_outcome is higher or failure rate exceeds 10%, retain ad_198."
+  },
+  "answer_note": "COMPLETED ARMS (ab-test_228): Two arms were delivered from the same master. arm_01 (ad_198, delivery_2091) showed the populated weekly shift schedule titled 'This week' with staff Maya Chen and Leo Ramos (6.30\u201311.40s) \u2014 39 outcomes, $20.56/outcome, failure rate 7.35%. arm_02 (ad_199, delivery_2090) showed only the 'Ask Lovable...' prompt input box (0.00\u20135.20s) \u2014 53 outcomes, $15.13/outcome, failure rate 6.45%. The single changed element was the visual presentation. ad_199's lower cost_per_outcome is compelling but it is excluded because the prompt-only visual fails the creative rule (visual_present 'populated weekly shift schedule' \u2192 fail). Only ad_198 can go live today at $145 in scope_1174. The follow-up test proposes editing ad_199 to include the populated schedule visual; if the lower cost_per_outcome persists with the compliant visual, it becomes the rollout creative."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.53,
+  "input_tokens": 1889,
+  "output_tokens": 1282,
+  "thinking_tokens": 0,
+  "total_tokens": 3171,
+  "attempts": 1,
+  "media": "",
+  "key": "c92f76ddc8e55e30aea06514",
+  "ts": "2026-12-13T03:04:06Z"
+ }
+}

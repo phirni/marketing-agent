@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_147",
+    "element": "Opening copy line",
+    "proposed_change": "Keep the opening line \"Find a participating Secret Santa poster to start your gift claim.\" as the lead sentence. This is the single edit that drove the cost-per-outcome improvement from $8.64 to $3.80 (56% reduction) while keeping rejected_eligible_area_claim_rate at 6.86% (within 8% limit).",
+    "reference": "ab-test_41: Arm B (ad_147) added the opening line to ad_21's copy. Result: $3.80/outcome vs $8.64/outcome; rejection rate 6.86% vs 7.27%.",
+    "source_id": "ab-test_41",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly one element (added opening line). Primary metric cost_per_outcome improved 56% ($8.64\u2192$3.80). Secondary limit met (6.86% \u2264 8%). Result directly supports keeping this edit."
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "element": "Opening copy line",
+    "proposed_change": "Add the opening line \"Find a participating Secret Santa poster to start your gift claim.\" to match ad_147's copy, or retire ad_21 in favor of ad_147.",
+    "reference": "ab-test_41: ad_21 without the opening line cost $8.64/outcome vs ad_147 at $3.80/outcome.",
+    "source_id": "ab-test_41",
+    "support": "established",
+    "support_note": "The same completed test shows ad_21's copy (without the opening line) is 2.27\u00d7 more expensive per outcome. The evidence supports either editing ad_21 to match ad_147 or consolidating spend on ad_147."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening copy line (replication to other scopes/audiences)",
+    "proposed_change": "Replicate the opening-line edit (\"Find a participating Secret Santa poster to start your gift claim.\") to any other Secret Santa video ads running in different scopes or audiences where the line is absent.",
+    "reference": "ab-test_41 was run only in Greater London. The edit's effect on cost_per_outcome is established there; replication to other geographies or audiences is untested.",
+    "source_id": "ab-test_41",
+    "support": "hypothesis",
+    "support_note": "The test was conducted only in Greater London on Facebook feed. To establish the effect elsewhere, run the same A/B (opening line added vs. not) in each new scope/audience before rolling out. No other scope data exists in the brief."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_21 copy (no opening line) \u2014 control",
+    "Arm B: ad_147 copy (with opening line \"Find a participating Secret Santa poster to start your gift claim.\") \u2014 treatment"
+   ],
+   "varied": [
+    "Opening copy line (present vs. absent)"
+   ],
+   "held_fixed": [
+    "Audience eligibility (Adults near participating Secret Santa posters)",
+    "Platform and placement (Facebook feed)",
+    "Media asset (video)",
+    "CTA label (\"Learn More\")",
+    "Offer (free secret gift)",
+    "Body copy (\"What if you could send a free gift, in secret, to someone special? Look out for a poster near you\u2026\")",
+    "Total arm spend",
+    "Delivery dates"
+   ],
+   "decision_rule": "Adopt the opening-line edit in the new scope if cost_per_outcome on confirmed_eligible_gift_claim is lower in Arm B than Arm A AND rejected_eligible_area_claim_rate for Arm B remains \u2264 8%. If cost_per_outcome is not lower or rejection rate exceeds 8%, retain the control copy."
+  },
+  "answer_note": "The account team's claim is supported: the single creative edit\u2014adding the opening line \"Find a participating Secret Santa poster to start your gift claim.\" to the ad copy\u2014is established (ab-test_41) to reduce cost_per_outcome from $8.64 to $3.80 (a 56% improvement) while keeping the rejection rate at 6.86% (within the 8% limit). The test was run only in Greater London on Facebook feed. To repeat the claim in other scopes or audiences, the same A/B should be replicated there first, since no cross-scope evidence exists in the brief."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 8.36,
+  "input_tokens": 1220,
+  "output_tokens": 1110,
+  "thinking_tokens": 0,
+  "total_tokens": 2330,
+  "attempts": 1,
+  "media": "",
+  "key": "47648bfc29b870d916ed0ae5",
+  "ts": "2026-12-13T02:44:08Z"
+ }
+}

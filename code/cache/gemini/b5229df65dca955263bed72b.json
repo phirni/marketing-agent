@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_171",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Keep the opening line \"Check delivery for your PIN code before browsing the first-order offer.\" as-is. It is the sole varied element in ab-test_411 and drove a 50% cost-per-outcome reduction ($3.81 vs $7.63) with delivery failure rate unchanged at 9.09%.",
+    "reference": "ab-test_411: ad_171 added opening line vs ad_85 control; $3.81/outcome vs $7.63/outcome; failure rate 9.09% both arms.",
+    "source_id": "ab-test_411",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly one element (added opening line). Primary metric (cost_per_outcome) improved 50% and secondary limit (delivery failure rate \u226410%) met at 9.09% in both arms."
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Add the opening line \"Check delivery for your PIN code before browsing the first-order offer.\" to ad_85's copy to replicate the cost-per-outcome improvement observed in ab-test_411.",
+    "reference": "ad_85 currently lacks the opening line that ad_171 added; ab-test_411 showed the line halves cost per outcome.",
+    "source_id": "ab-test_411",
+    "support": "established",
+    "support_note": "The same edit (adding the opening line) was tested and produced a 50% reduction in cost_per_outcome with delivery failure rate held at 9.09%. Applying it to ad_85 is a direct replication of the established result."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening line in new creative variants",
+    "proposed_change": "When creating new ad variants for other markets or audiences, include the PIN-code delivery check as the opening line before the first-order offer CTA copy.",
+    "reference": "ab-test_411 result: opening line reduced cost_per_outcome from $7.63 to $3.81 in Hyderabad.",
+    "source_id": "ab-test_411",
+    "support": "hypothesis",
+    "support_note": "The test was run only in Hyderabad on Google Display. To establish the effect in other geographies or placements, run a two-arm test (with vs without opening line) in each new market before scaling."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_85 copy unchanged (no opening line) \u2014 control",
+    "Arm B: ad_85 copy with opening line \"Check delivery for your PIN code before browsing the first-order offer.\" prepended \u2014 treatment"
+   ],
+   "varied": [
+    "Presence of opening line about PIN-code delivery check"
+   ],
+   "held_fixed": [
+    "Audience eligibility (new Flipkart app shoppers checking PIN-code delivery)",
+    "Platform and placement (Google Display)",
+    "Media asset",
+    "CTA label (\"Shop Now\")",
+    "Offer",
+    "Body copy (\"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\")",
+    "Total arm spend",
+    "Delivery dates"
+   ],
+   "decision_rule": "Adopt the opening line in the treatment arm if cost_per_outcome on first_paid_delivered_eligible_app_order is at least 20% lower than control AND first_order_delivery_failure_rate remains \u226410%. If either condition fails, retain the control copy."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_411 isolated a single creative edit \u2014 adding the opening line \"Check delivery for your PIN code before browsing the first-order offer.\" \u2014 and it produced a 50% reduction in cost_per_outcome ($3.81 vs $7.63) with delivery failure rate unchanged at 9.09% (within the \u226410% limit). The result is established for Hyderabad on Google Display. To repeat it, the same opening line should be added to ad_85 (currently the weaker variant) and tested in any new geography or placement before full rollout. Today's allocation ($120 to ad_171 in scope_202) is fixed and already favors the winning variant."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.52,
+  "input_tokens": 1223,
+  "output_tokens": 1067,
+  "thinking_tokens": 0,
+  "total_tokens": 2290,
+  "attempts": 1,
+  "media": "",
+  "key": "b5229df65dca955263bed72b",
+  "ts": "2026-12-13T02:51:51Z"
+ }
+}

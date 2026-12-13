@@ -1,0 +1,75 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_50",
+    "element": "Gift-focused opening hook",
+    "proposed_change": "Keep visible: 'Shopping for a Calico Critters fan?' \u2014 this gift-framing hook passes the placement creative rule and directly targets gift shoppers.",
+    "reference": "Creative observation confirms theme_match pass: 'Copy explicitly names the Cozy Cottage playset and frames it as a gift idea.'",
+    "source_id": "ad_50",
+    "support": "established",
+    "support_note": "Side-by-side comparison (ad_50 vs ad_51) confirmed ad_50 passes theme_match while ad_51 fails. ad_50 is the only eligible creative under the placement rule."
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "element": "Product name callout",
+    "proposed_change": "Keep visible: 'Cozy Cottage playset' \u2014 required by placement approval rule; must remain in shipped creative.",
+    "reference": "Creative observation: 'Copy explicitly names the Cozy Cottage playset\u2026 matching the required cozy cottage and gift-focused message.'",
+    "source_id": "ad_50",
+    "support": "established",
+    "support_note": "Placement rule requires Cozy Cottage unboxing or gift-focused copy. ad_50 names it explicitly; ad_51 references 'Country Home playset' and fails."
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "element": "Delivery-promise callout",
+    "proposed_change": "Keep visible: 'check delivery before you order' \u2014 already present and may help late gift shoppers by setting delivery expectations early, reducing surprise-driven returns.",
+    "reference": "ad_50 copy includes delivery check language; late_gift_delivery_rate is 5.77% (24/416), well under 8% secondary limit.",
+    "source_id": "ad_50",
+    "support": "hypothesis",
+    "support_note": "No completed comparison isolates the delivery-promise callout's effect on late_gift_delivery_rate. To establish: run a two-arm test (ad_50 with vs. without 'check delivery before you order') and compare late_gift_delivery_rate on retained eligible playset orders."
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "element": "Entire creative",
+    "proposed_change": "Do not fund. Creative fails placement rule: references 'Country Home playset' and uses storytelling angle rather than Cozy Cottage unboxing or gift-focused copy.",
+    "reference": "Creative observation: 'Copy references the Country Home playset (not Cozy Cottage) and uses a storytelling angle\u2026 rather than an unboxing or gift-focused message.'",
+    "source_id": "ad_51",
+    "support": "established",
+    "support_note": "Verified fail on theme_match in side-by-side comparison. ad_51 is excluded from placement review regardless of performance metrics."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_50 as-is \u2014 copy 'Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.'",
+    "Arm B: ad_50 variant with delivery-promise callout removed \u2014 copy 'Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset.' (CTA 'Shop now' unchanged)"
+   ],
+   "varied": [
+    "Delivery-promise callout ('check delivery before you order') present vs. absent"
+   ],
+   "held_fixed": [
+    "Gift-focused hook ('Shopping for a Calico Critters fan?')",
+    "Product name ('Cozy Cottage playset')",
+    "CTA ('Shop now')",
+    "Video media format",
+    "Placement and audience targeting",
+    "Budget allocation ($125 to ad_50 scope_1294)"
+   ],
+   "decision_rule": "Primary metric: net_value on retained_eligible_playset_order. If Arm A (with delivery callout) shows equal or higher net_value than Arm B AND late_gift_delivery_rate stays \u2264 8% in both arms, keep the delivery-promise callout. If Arm B shows higher net_value with late_gift_delivery_rate \u2264 8%, remove the callout. If either arm exceeds 8% late_gift_delivery_rate, retain the callout to mitigate delivery risk."
+  },
+  "answer_note": "Fund ad_50 only \u2014 it is the sole creative passing the placement rule (Cozy Cottage unboxing or gift-focused copy). Keep visible: the gift-focused hook, the 'Cozy Cottage playset' product name, and the delivery-promise callout. The delivery callout ('check delivery before you order') is already in the creative and may help late gift shoppers by setting expectations, but no completed test isolates its effect; a proposed two-arm test is designed to establish whether it drives net_value on retained eligible playset orders while keeping late_gift_delivery_rate \u2264 8%. ad_51 is excluded: it references 'Country Home playset' and a storytelling angle, failing the theme_match rule."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.19,
+  "input_tokens": 1208,
+  "output_tokens": 1187,
+  "thinking_tokens": 0,
+  "total_tokens": 2395,
+  "attempts": 1,
+  "media": "",
+  "key": "507e2de2114e319155a36e2e",
+  "ts": "2026-12-13T02:52:26Z"
+ }
+}

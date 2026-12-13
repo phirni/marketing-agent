@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_145",
+    "element": "Opening line \u2014 holiday pickup availability",
+    "proposed_change": "Keep the opening line \"Check holiday pickup availability for this Apple Watch before you order.\" in ad_145. This is the sole varied element vs. ad_09 and drove a 69% increase in net fulfilled featured Apple units (154 vs. 91) at equal spend ($864.64), reducing cost per outcome from $9.50 to $5.61. Late gift fulfillment rate (5.36%) remains under the 6% limit.",
+    "reference": "ab-test_550: Arm B (ad_145) added opening line to existing ad copy; 154 outcomes vs. 91 in Arm A (ad_09) at identical spend.",
+    "source_id": "ab-test_550",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_550 changed exactly one element (opening pickup-availability line). Primary metric (net fulfilled featured Apple units) improved from 91 to 154 at equal spend. Secondary limit (late_gift_fulfillment_rate \u2264 6%) met at 5.36%."
+   },
+   {
+    "ad_variant_id": "ad_145",
+    "element": "Body copy \u2014 Target Circle Card offer",
+    "proposed_change": "Keep existing body copy \"Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\" unchanged. No test varied this element independently; removing or rewriting it is untested.",
+    "reference": "ad_145 copy; ab-test_550 held original body copy fixed across both arms.",
+    "source_id": "ab-test_550",
+    "support": "hypothesis",
+    "support_note": "Body copy was held fixed in ab-test_550, so no evidence exists on its individual contribution. A test removing or rewording the Circle Card offer would be needed to establish whether it adds or detracts from performance."
+   },
+   {
+    "ad_variant_id": "ad_145",
+    "element": "CTA label \u2014 \"Shop Now\"",
+    "proposed_change": "Keep CTA \"Shop Now\" unchanged. No test varied the CTA; alternative CTAs (e.g., \"Check Availability\") are untested.",
+    "reference": "ad_145 CTA; ab-test_550 held CTA label fixed across both arms.",
+    "source_id": "ab-test_550",
+    "support": "hypothesis",
+    "support_note": "CTA was held fixed in ab-test_550. A test swapping CTA text would be needed to establish whether an alternative CTA improves net fulfilled units."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_145 as-is \u2014 opening line \"Check holiday pickup availability for this Apple Watch before you order.\" + body copy + CTA \"Shop Now\".",
+    "Arm B (variant): ad_145 with CTA changed to \"Check Availability\" \u2014 opening line, body copy, media asset unchanged."
+   ],
+   "varied": [
+    "CTA label (\"Shop Now\" \u2192 \"Check Availability\")"
+   ],
+   "held_fixed": [
+    "Opening line copy",
+    "Body copy (Target Circle Card offer text)",
+    "Media asset / image",
+    "Audience eligibility (Holiday shoppers browsing Apple gifts at Target)",
+    "Platform and placement (Facebook feed)",
+    "Delivery dates",
+    "Total arm spend (equal split)",
+    "Market (Twin Cities)"
+   ],
+   "decision_rule": "Primary metric: net fulfilled featured Apple units (canceled/returned deducted). Arm B must produce a higher count than Arm A at equal spend. Secondary limit: late_gift_fulfillment_rate for each arm must remain \u2264 6%. If Arm B wins on primary metric and both arms meet the secondary limit, adopt the new CTA. If Arm B ties or loses on primary metric, retain \"Shop Now\". If either arm exceeds 6% late fulfillment, pause and investigate fulfillment before declaring a winner."
+  },
+  "answer_note": "Yes \u2014 the team can apply the proposed creative edit (ad_145's opening pickup-availability line) in Twin Cities before the next flight. The completed A/B test (ab-test_550) changed exactly that one element and showed ad_145 delivering 154 net fulfilled featured Apple units vs. 91 for ad_09 at identical spend ($864.64), a 69% lift on the primary metric, while the secondary limit (late_gift_fulfillment_rate \u2264 6%) was met at 5.36%. Today's allocation already places all $125 in ad_145 within scope_131, so no budget shift is needed. The proposed test above would explore whether the CTA label can be further optimized, but the current evidence firmly supports keeping ad_145's creative as-is for the next flight."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 8.87,
+  "input_tokens": 1246,
+  "output_tokens": 1198,
+  "thinking_tokens": 0,
+  "total_tokens": 2444,
+  "attempts": 1,
+  "media": "",
+  "key": "251ff889a581082d3f3641e6",
+  "ts": "2026-12-13T02:54:15Z"
+ }
+}

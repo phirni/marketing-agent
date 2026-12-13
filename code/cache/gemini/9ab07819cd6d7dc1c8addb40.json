@@ -1,0 +1,60 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_175",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Keep the opening line \"Picking up one tiramisu tea? Check which drinks your shop has available.\" as the permanent lead-in for all tiramisu-drink ads.",
+    "reference": "ab-test_378 showed ad_175 (with opening line) achieved $3.93/outcome vs ad_102 (without) at $8.17/outcome \u2014 a 52% cost reduction \u2014 while cancellation rate 7.41% stayed under the 8% limit.",
+    "source_id": "ab-test_378",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_378 changed exactly one element (added opening line). Primary metric cost_per_outcome improved from $8.17 to $3.93. Secondary limit paid_pickup_cancellation_rate 7.41% <= 8% met."
+   },
+   {
+    "ad_variant_id": "ad_175",
+    "element": "Opening line \u2014 repeat in other markets",
+    "proposed_change": "Replicate the opening-line edit (\"Picking up one tiramisu tea? Check which drinks your shop has available.\") on tiramisu-drink ads in other geographies or platforms to test generalizability beyond Los Angeles Instagram feed.",
+    "reference": "ab-test_378 was run only in Los Angeles on Instagram feed (2026-07-12). No evidence yet that the edit generalizes to other markets or placements.",
+    "source_id": "ab-test_378",
+    "support": "hypothesis",
+    "support_note": "Test was limited to one geography and one placement. A new A/B test in a second market (e.g., New York or a non-Instagram placement) with the same single-element change would establish generalizability."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_102 copy (no opening line) \u2014 control",
+    "Arm B: ad_175 copy (with opening line \"Picking up one tiramisu tea? Check which drinks your shop has available.\") \u2014 treatment"
+   ],
+   "varied": [
+    "Opening line presence in ad copy"
+   ],
+   "held_fixed": [
+    "Audience eligibility (customers near participating shops browsing tiramisu tea)",
+    "Platform and placement",
+    "Delivery dates",
+    "Media asset",
+    "Offer",
+    "Original body copy",
+    "CTA label (None)",
+    "Total arm spend",
+    "Geography (new market, e.g., New York)"
+   ],
+   "decision_rule": "Adopt the opening-line edit in the new market if cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order is at least 20% lower in Arm B than Arm A AND paid_pickup_cancellation_rate in Arm B remains <= 8%. If either condition fails, retain the control copy."
+  },
+  "answer_note": "The single creative edit credited is the addition of the opening line \"Picking up one tiramisu tea? Check which drinks your shop has available.\" to the ad copy. This is an established finding from ab-test_378: cost_per_outcome dropped from $8.17 to $3.93 (52% improvement) with cancellation rate 7.41% within the 8% limit. The edit can be repeated in other geographies and placements, but generalizability is not yet established \u2014 the proposed test would confirm it."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.11,
+  "input_tokens": 1254,
+  "output_tokens": 849,
+  "thinking_tokens": 0,
+  "total_tokens": 2103,
+  "attempts": 1,
+  "media": "",
+  "key": "9ab07819cd6d7dc1c8addb40",
+  "ts": "2026-12-13T02:51:12Z"
+ }
+}

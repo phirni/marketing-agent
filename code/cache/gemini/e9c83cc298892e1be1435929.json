@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_216",
+    "element": "body_copy_language",
+    "proposed_change": "Keep English body copy as-is. No change needed.",
+    "reference": "Copy: \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\" Cost per outcome $5.47 vs $7.38 for Telugu arm; delivery failure rate 7.46% within limit.",
+    "source_id": "ab-test_388",
+    "support": "established",
+    "support_note": "ab-test_388 completed comparison changed only the body-copy language (English vs Telugu). English arm (ad_216) delivered 26% lower cost_per_outcome ($5.47 vs $7.38) on identical spend ($509.04) and met the secondary limit (7.46% <= 10%). Result directly supports keeping English copy."
+   },
+   {
+    "ad_variant_id": "ad_217",
+    "element": "body_copy_language",
+    "proposed_change": "Retire Telugu body copy. Replace with English equivalent (ad_216 copy) or pause.",
+    "reference": "Copy: \"\u0c2b\u0c4d\u0c32\u0c3f\u0c2a\u0c4d\u200c\u0c15\u0c3e\u0c30\u0c4d\u0c1f\u0c4d\u200c\u0c32\u0c4b \u0c15\u0c4a\u0c24\u0c4d\u0c24\u0c35\u0c3e\u0c30\u0c3e? \u0c2f\u0c3e\u0c2a\u0c4d\u200c\u0c32\u0c4b \u0c2e\u0c4a\u0c26\u0c1f\u0c3f \u0c06\u0c30\u0c4d\u0c21\u0c30\u0c4d \u0c06\u0c2b\u0c30\u0c4d \u0c1a\u0c42\u0c38\u0c3f, \u0c2e\u0c40 \u0c2a\u0c3f\u0c28\u0c4d\u200c\u0c15\u0c4b\u0c21\u0c4d\u200c\u0c15\u0c41 \u0c21\u0c46\u0c32\u0c3f\u0c35\u0c30\u0c40 \u0c05\u0c2f\u0c4d\u0c2f\u0c47 \u0c38\u0c4d\u0c1f\u0c48\u0c32\u0c4d\u0c38\u0c4d\u200c\u0c28\u0c41 \u0c0e\u0c02\u0c1a\u0c41\u0c15\u0c4b\u0c02\u0c21\u0c3f.\" Cost per outcome $7.38; creative rule ad-limit_916 also fails on copy_language.",
+    "source_id": "ab-test_388",
+    "support": "established",
+    "support_note": "ab-test_388 shows Telugu arm (ad_217) at $7.38/outcome vs $5.47 for English, a 35% cost penalty. Additionally, ad-limit_916 creative rule fails the Telugu body copy. Both the performance evidence and the compliance rule support retiring this variant."
+   },
+   {
+    "ad_variant_id": "ad_216",
+    "element": "CTA",
+    "proposed_change": "No change. Keep \"Shop Now\".",
+    "reference": "CTA \"Shop Now\" was held fixed across both arms in ab-test_388; no evidence to vary it.",
+    "source_id": "ab-test_388",
+    "support": "hypothesis",
+    "support_note": "CTA was not the varied element in the completed test. No comparison isolates CTA effect. A test varying CTA text would be needed to establish a recommendation."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_216 copy unchanged \u2014 \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\"",
+    "arm_B: ad_216 copy with urgency hook added \u2014 \"New to Flipkart? Grab your first-order offer in the app now \u2014 styles delivered to your PIN code. Shop before the deal ends.\""
+   ],
+   "varied": [
+    "body_copy_urgency_hook: adding time-pressure language (\"now\", \"before the deal ends\") to the existing English copy"
+   ],
+   "held_fixed": [
+    "audience (eligible randomized Hyderabad first-order cohort)",
+    "placement (scope_1273)",
+    "offer (first-order offer)",
+    "destination (app)",
+    "CTA (\"Shop Now\")",
+    "media image",
+    "copy_language (English)"
+   ],
+   "decision_rule": "Primary: cost_per_outcome on first_paid_delivered_eligible_app_order. Arm B wins if it achieves cost_per_outcome at least 10% lower than arm A. Secondary limit: first_order_delivery_failure_rate must remain <= 10% for both arms. If arm B fails the secondary limit or does not beat arm A by 10%, keep arm A copy unchanged."
+  },
+  "answer_note": "Completed comparison ab-test_388 changed one element \u2014 body-copy language (English vs Telugu) \u2014 and produced a clear result: the English arm (ad_216) delivered 93 outcomes at $5.47 each vs 69 outcomes at $7.38 each for the Telugu arm (ad_217), both on $509.04 spend, with delivery failure rates of 7.46% and 7.81% respectively (both within the 10% limit). The English copy also passes the creative language rule (ad-limit_915 verified_pass) while the Telugu copy fails it (ad-limit_916 verified_fail). Recommendation: keep ad_216 (English copy, \"Shop Now\" CTA, media image) live today at the fixed $120 allocation in scope_1273. Do not release ad_217 \u2014 it is both cost-inefficient and non-compliant. The proposed follow-up test adds an urgency hook to the winning English copy to see if stronger call-to-action language can further reduce cost_per_outcome, keeping all other elements fixed."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.15,
+  "input_tokens": 1708,
+  "output_tokens": 1219,
+  "thinking_tokens": 0,
+  "total_tokens": 2927,
+  "attempts": 1,
+  "media": "",
+  "key": "e9c83cc298892e1be1435929",
+  "ts": "2026-12-13T03:06:45Z"
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_207",
+    "element": "CTA",
+    "proposed_change": "Keep CTA 'Sign Up' as-is; it is the proven winner. No change recommended.",
+    "reference": "CTA 'Sign Up' on ad_207 vs 'Open the starter exercise' on ad_206; ad_207 achieved $11.27/outcome vs $15.26",
+    "source_id": "ab-test_379",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_379 changed CTA (and presentation). ad_207 with 'Sign Up' CTA delivered 26% lower cost_per_outcome ($11.27 vs $15.26) on identical spend, and failure rate 8.70% meets the <=12% limit."
+   },
+   {
+    "ad_variant_id": "ad_207",
+    "element": "CTA copy text",
+    "proposed_change": "Test a task-action CTA such as 'Start the exercise' to see if it outperforms the generic 'Sign Up' by better matching the ad copy's action-oriented framing ('Open the assigned starter repository, run the tests, then submit your first review.').",
+    "reference": "ad_207 copy: 'Open the assigned starter repository, run the tests, then submit your first review.' vs CTA 'Sign Up' \u2014 mismatch between action-oriented copy and generic CTA",
+    "source_id": "ad_207",
+    "support": "hypothesis",
+    "support_note": "No completed comparison tested CTA copy text in isolation. A/B test proposed below to establish whether a task-specific CTA reduces cost_per_outcome vs 'Sign Up' while keeping failure rate <=12%."
+   },
+   {
+    "ad_variant_id": "ad_206",
+    "element": "Visual (laptop presence)",
+    "proposed_change": "Do not book ad_206. It fails the creative rule requiring 'presenter visibly at an open laptop' \u2014 no open laptop is visible in any frame (0.00\u20132.90s).",
+    "reference": "ad-limit_861 visual_present check: 'The presenter is sitting at a table with his hands out of frame, but there is no open laptop visible in front of him.'",
+    "source_id": "ad_206",
+    "support": "established",
+    "support_note": "Verified fail on creative rule ad-limit_861. ad_206 is excluded from booking regardless of performance metrics."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_207 creative with CTA 'Sign Up' (current control)",
+    "arm_B: ad_207 creative with CTA 'Start the exercise' (task-action CTA)"
+   ],
+   "varied": [
+    "CTA text only: 'Sign Up' \u2192 'Start the exercise'"
+   ],
+   "held_fixed": [
+    "Video creative (presenter at open laptop, 0.00\u20133.00s)",
+    "Ad copy: 'Open the assigned starter repository, run the tests, then submit your first review.'",
+    "Audience (eligible randomized cohort)",
+    "Placement (scope_1268)",
+    "Offer and destination",
+    "Delivery dates and budget ($125/day)"
+   ],
+   "decision_rule": "Promote arm_B if cost_per_outcome on first_submitted_review_of_passing_agent_change is lower than arm_A AND first_exercise_test_failure_rate <= 12%. Otherwise retain 'Sign Up'."
+  },
+  "answer_note": "COMPLETED COMPARISON (ab-test_379): Two arms were tested. What changed: presentation (ad_206 had no visible laptop; ad_207 had presenter at open laptop) and CTA text ('Open the starter exercise' vs 'Sign Up'). Arm_01 (ad_206): $15.26/outcome, 8.96% failure rate, but excluded for creative rule fail (no open laptop visible, frames 0.00\u20132.90s). Arm_02 (ad_207): $11.27/outcome, 8.70% failure rate, verified pass on all creative rules. PORTION VIEWERS SAW: ad_206 played 0.00\u20132.90s (3 segments); ad_207 played 0.00\u20133.00s (3 segments). PRODUCTION CLEARANCE: ad_207 is the only eligible creative (verified_pass on ad-limit_862). ad_206 is excluded (verified_fail on ad-limit_861). WHAT CAN GO LIVE TODAY: ad_207 only, at $125/day in scope_1268. The 26% cost advantage ($11.27 vs $15.26) is established by the completed comparison, though the test confounded two elements (visual + CTA). The proposed follow-up A/B test isolates CTA copy on the rollout-ready ad_207 creative to determine whether a task-action CTA can further reduce cost_per_outcome."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.3,
+  "input_tokens": 1851,
+  "output_tokens": 1229,
+  "thinking_tokens": 0,
+  "total_tokens": 3080,
+  "attempts": 1,
+  "media": "",
+  "key": "7735a723e2fe1fc404dc686d",
+  "ts": "2026-12-13T02:51:17Z"
+ }
+}

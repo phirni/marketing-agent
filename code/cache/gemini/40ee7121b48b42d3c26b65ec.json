@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_170",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Keep the added opening line \"Check grocery delivery for your ZIP code before building a basket.\" in ad_170. This variant outperformed ad_81 on cost_per_outcome ($5.10 vs $8.63, a 41% reduction) while substitution_rate remained within the 10% limit (9.09% vs 8.85%).",
+    "reference": "ab-test_196: arm_02 (ad_170) achieved $5.10/outcome vs arm_01 (ad_81) at $8.63/outcome; substitution_rate 9.09% meets <=10% limit.",
+    "source_id": "ab-test_196",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_196 changed exactly the opening line element. ad_170 (with added line) beat ad_81 (without) on the primary metric cost_per_outcome ($5.10 vs $8.63) and met the secondary limit (substitution_rate 9.09% <= 10%). Recommendation is directly supported."
+   },
+   {
+    "ad_variant_id": "ad_81",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Add the opening line \"Check grocery delivery for your ZIP code before building a basket.\" to ad_81's copy to match ad_170's structure, or retire ad_81 in favor of ad_170.",
+    "reference": "ad_81 lacks the opening line present in ad_170; ab-test_196 showed the line correlates with 41% lower cost_per_outcome.",
+    "source_id": "ab-test_196",
+    "support": "established",
+    "support_note": "The same completed test that established ad_170's advantage also shows ad_81 (without the line) is the inferior arm. Adding the line or retiring ad_81 is supported by the test result on the primary metric with the secondary limit met."
+   },
+   {
+    "ad_variant_id": "ad_170",
+    "element": "CTA label",
+    "proposed_change": "No change recommended. CTA \"Shop Now\" was held fixed across both arms; no evidence in the brief to vary it.",
+    "reference": "ab-test_196 held CTA fixed; no comparison isolates CTA effect.",
+    "source_id": "ab-test_196",
+    "support": "hypothesis",
+    "support_note": "No test varied CTA. A future test would need to randomize CTA label (e.g., \"Shop Now\" vs \"Order Now\") to establish whether a different CTA improves cost_per_outcome."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_170 copy with opening line \"Check grocery delivery for your ZIP code before building a basket.\" (current winner)",
+    "Arm B: ad_170 copy with opening line replaced by a new urgency hook, e.g., \"Same-day grocery delivery is available in your area.\" followed by the existing body copy"
+   ],
+   "varied": [
+    "Opening line of ad copy (ZIP-code check framing vs. same-day delivery urgency framing)"
+   ],
+   "held_fixed": [
+    "Body copy (\"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\")",
+    "CTA label (\"Shop Now\")",
+    "Media asset (video)",
+    "Audience eligibility (new Amazon Grocery customers checking ZIP-code delivery)",
+    "Platform and placement (Instagram feed)",
+    "Market (Atlanta)",
+    "Total arm spend"
+   ],
+   "decision_rule": "Primary: Arm B must achieve cost_per_outcome on fulfilled_eligible_first_grocery_order at or below Arm A's rate. Secondary: substitution_rate must remain <= 10% for both arms. If Arm B meets or beats Arm A on cost_per_outcome and both arms stay within the substitution limit, adopt Arm B's copy; otherwise retain Arm A."
+  },
+  "answer_note": "Yes, the team can apply the proposed creative edit in Atlanta before the next flight. The completed A/B test (ab-test_196) established that ad_170's added opening line \u2014 \"Check grocery delivery for your ZIP code before building a basket.\" \u2014 reduced cost_per_outcome from $8.63 to $5.10 (41% improvement) while keeping substitution_rate at 9.09%, within the 10% limit. The edit is supported by a completed comparison that changed exactly that element and met both the primary metric and secondary constraint. Today's allocation ($160 to ad_170 in scope_198) is unchanged."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.75,
+  "input_tokens": 1183,
+  "output_tokens": 1154,
+  "thinking_tokens": 0,
+  "total_tokens": 2337,
+  "attempts": 1,
+  "media": "",
+  "key": "40ee7121b48b42d3c26b65ec",
+  "ts": "2026-12-13T02:48:37Z"
+ }
+}

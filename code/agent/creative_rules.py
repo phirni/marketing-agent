@@ -554,7 +554,8 @@ def check_pair(gem: Gemini, ds: Dataset, req: dict, pm, parse_cache: dict) -> Pa
                 hi = min(hi, lo + float(cc.check.get("opening_seconds") or 1.0))
             in_win = (kind != "video") or _overlaps(ivs, lo, hi)
             neg = cc.check["kind"] in ("visual_absent", "onscreen_text_absent", "no_speech", "copy_must_not_mention")
-            where = f" at {', '.join(f'{a:.2f}-{b:.2f}s' for a, b in ivs[:3])}" if ivs else ""
+            where = f" at {', '.join(f'{a:.2f}-{b:.2f}s' for a, b in ivs[:3])}" if ivs else \
+                (f" (frames checked {lo:.2f}-{min(hi, (win or (0, hi))[1]):.2f}s)" if kind == "video" else "")
             cc.evidence = f"{o.get('evidence', '')}{where}"[:240]
             no_time = cc.check["kind"] in ("theme_match", "text_anywhere", "copy_mentions", "copy_must_not_mention")
             if no_time:

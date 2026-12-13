@@ -1,0 +1,66 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_164",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Keep the opening line \"Eligible adults can open the fantasy app to see the Battle Royale format.\" as the lead sentence. This edit is the single creative change credited for the improvement.",
+    "reference": "ab-test_501: ad_164 (arm_02) achieved $3.19/outcome vs ad_63 (arm_01) at $6.63/outcome \u2014 a 52% cost reduction from adding the opening line. Rejection rates 3.74% vs 3.66%, both within \u22645%.",
+    "source_id": "ab-test_501",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_501 changed exactly one element (added opening line). Primary metric cost_per_outcome improved from $6.63 to $3.19. Secondary limit install_eligibility_rejection_rate 3.74% \u2264 5% met."
+   },
+   {
+    "ad_variant_id": "ad_63",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Add the opening line \"Eligible adults can open the fantasy app to see the Battle Royale format.\" to match ad_164's copy structure, retiring the current version that lacks it.",
+    "reference": "ab-test_501: ad_63 (arm_01) without the opening line cost $6.63/outcome; ad_164 (arm_02) with it cost $3.19/outcome at equal spend.",
+    "source_id": "ab-test_501",
+    "support": "established",
+    "support_note": "Same completed test. The only difference between arms was the added opening line; ad_164's version outperformed on cost_per_outcome while meeting the rejection-rate limit."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening line in ad copy \u2014 repeat in new placements",
+    "proposed_change": "Replicate the ad_164 copy pattern (opening eligibility line + \"Want to see how Battle Royale works?\" body + \"Install Now\" CTA) in new geographies, audiences, or placements to test whether the cost advantage generalizes beyond the tested condition (Facebook feed, designated area A, 2026-08-30).",
+    "reference": "ab-test_501 was run only on Facebook feed in designated area A on 2026-08-30 with audience \"Eligible adults exploring their first fantasy football app.\" Generalization is untested.",
+    "source_id": "ab-test_501",
+    "support": "hypothesis",
+    "support_note": "The test was confined to one platform, placement, area, and date. A new test in a different placement or audience would be needed to establish that the opening-line advantage holds outside the original conditions."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_164 copy (with opening eligibility line) in a new placement or audience not covered by ab-test_501",
+    "Arm B: ad_63 copy (without opening eligibility line) in the same new placement or audience"
+   ],
+   "varied": [
+    "Placement/audience context (new geography, platform, or audience segment vs. the original Facebook feed / designated area A)"
+   ],
+   "held_fixed": [
+    "Body copy (\"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\")",
+    "CTA label (\"Install Now\")",
+    "Media image",
+    "Offer",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Adopt the opening-line variant (ad_164 copy) in the new placement if its cost_per_outcome on eligible_attributed_first_app_open is lower than the no-opening-line variant AND its install_eligibility_rejection_rate remains \u2264 5%. If the opening-line variant does not outperform on cost_per_outcome, retain the shorter copy for that placement."
+  },
+  "answer_note": "The single credited creative edit is the addition of the opening line \"Eligible adults can open the fantasy app to see the Battle Royale format.\" to the ad copy. Completed A/B test ab-test_501 establishes this edit reduced cost_per_outcome from $6.63 to $3.19 (52% improvement) while keeping install_eligibility_rejection_rate at 3.74% (within the \u22645% limit). The claim is established for the tested condition (Facebook feed, designated area A, 2026-08-30, audience \"Eligible adults exploring their first fantasy football app\"). To repeat the win elsewhere, a follow-up test in a new placement or audience is recommended to confirm generalization."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.38,
+  "input_tokens": 1237,
+  "output_tokens": 1163,
+  "thinking_tokens": 0,
+  "total_tokens": 2400,
+  "attempts": 1,
+  "media": "",
+  "key": "7779c8706a483ad4fd39722c",
+  "ts": "2026-12-13T03:09:31Z"
+ }
+}

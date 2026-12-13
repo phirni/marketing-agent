@@ -1,0 +1,66 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_207",
+    "element": "CTA",
+    "proposed_change": "Change CTA from \"Sign Up\" to \"Open the starter exercise\" to match the task-oriented copy and test whether a more specific, action-aligned CTA improves cost_per_outcome.",
+    "reference": "ad_207 CTA is \"Sign Up\" while ad_206 uses \"Open the starter exercise\"; ad_207 copy says \"Open the assigned starter repository, run the tests, then submit your first review.\" \u2014 a task instruction that pairs better with a task-specific CTA.",
+    "source_id": "ab-test_379",
+    "support": "hypothesis",
+    "support_note": "The completed comparison changed CTA and presentation simultaneously, so the CTA effect is confounded. A/B test isolating CTA on ad_207 would establish whether the task-specific CTA drives the cost advantage or whether it was the laptop visual."
+   },
+   {
+    "ad_variant_id": "ad_207",
+    "element": "CTA click concentration",
+    "proposed_change": "Keep the mid-video segment (0.96\u20132.13s) as the CTA emphasis window; it produced 48 clicks vs. 28 in the opening and 38 in the closing segment, suggesting the presenter's laptop reveal at ~0.96s primes action effectively.",
+    "reference": "video-segment_601 (0.96\u20132.13s) plays 6616\u21925192, CTA clicks 48 \u2014 highest of all three segments for ad_207.",
+    "source_id": "ab-test_379",
+    "support": "hypothesis",
+    "support_note": "Segment-level click data is observational, not a controlled test. A test that shifts the CTA overlay timing to align with the laptop reveal could confirm causation."
+   },
+   {
+    "ad_variant_id": "ad_206",
+    "element": "Visual (laptop)",
+    "proposed_change": "Do not book ad_206. It fails the creative rule requiring 'presenter visibly at an open laptop' \u2014 no laptop is visible in any frame (0.00\u20132.90s).",
+    "reference": "ad-limit_861: visual_present 'presenter visibly at an open laptop' -> fail: \"The presenter is sitting at a table with his hands out of frame, but there is no open laptop visible in front of him.\"",
+    "source_id": "ab-test_379",
+    "support": "established",
+    "support_note": "Creative rule ad-limit_861 was verified_fail on all checked frames. ad_206 is ineligible regardless of performance metrics."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_207 creative as-is (CTA \"Sign Up\", laptop visual, copy \"Open the assigned starter repository, run the tests, then submit your first review.\")",
+    "Arm B: ad_207 creative with CTA changed to \"Open the starter exercise\" (laptop visual, same copy, same video)"
+   ],
+   "varied": [
+    "CTA text only: \"Sign Up\" \u2192 \"Open the starter exercise\""
+   ],
+   "held_fixed": [
+    "Video creative (presenter at open laptop, 3.00s)",
+    "Ad copy: \"Open the assigned starter repository, run the tests, then submit your first review.\"",
+    "Audience (eligible randomized cohort)",
+    "Placement and delivery dates",
+    "Offer and destination",
+    "Budget allocation ($125 to scope_1268)"
+   ],
+   "decision_rule": "Primary: cost_per_outcome on first_submitted_review_of_passing_agent_change \u2014 select the arm with the lower cost_per_outcome. Secondary gate: first_exercise_test_failure_rate must remain \u2264 12% for the winning arm; if the lower-cost arm exceeds 12%, fall back to the arm that meets the limit."
+  },
+  "answer_note": "COMPLETED ARMS: ab-test_379 compared ad_206 (arm_01) vs. ad_207 (arm_02). Two elements changed simultaneously: (1) CTA \u2014 ad_206 used \"Open the starter exercise\" while ad_207 used \"Sign Up\"; (2) Video presentation \u2014 ad_206 showed a presenter at a table with no visible laptop (creative rule fail), ad_207 showed a presenter seated at a desk with an open laptop directly in front of him (creative rule pass). Results: ad_207 achieved $11.27/outcome (42 outcomes, $473.16 spend) vs. ad_206 at $15.26/outcome (31 outcomes, $473.16 spend). Both arms met the secondary limit (8.70% and 8.96% failure rate, both \u2264 12%). PRODUCTION CLEARANCE: ad_207 is verified_pass (ad-limit_862, both visual rules pass at 0.00\u20133.00s); ad_206 is verified_fail (ad-limit_861, laptop visual absent). GO-LIVE TODAY: Only ad_207 can go live \u2014 it is the sole eligible creative in scope_1268 and already receives the full $125 allocation. The proposed follow-up A/B test isolates the CTA element on ad_207 to determine whether \"Open the starter exercise\" can further reduce cost_per_outcome below the current $11.27 benchmark."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 7.31,
+  "input_tokens": 1851,
+  "output_tokens": 1321,
+  "thinking_tokens": 0,
+  "total_tokens": 3172,
+  "attempts": 1,
+  "media": "",
+  "key": "0f23a8e094b401f1d813630a",
+  "ts": "2026-12-13T03:06:40Z"
+ }
+}

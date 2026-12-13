@@ -1,0 +1,75 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_50",
+    "element": "Cozy Cottage product name",
+    "proposed_change": "Keep visible. Copy explicitly names 'Cozy Cottage playset', satisfying the placement creative rule.",
+    "reference": "Copy: \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\"",
+    "source_id": "ad_50",
+    "support": "established",
+    "support_note": "Creative observation verified_pass: theme_match 'Cozy Cottage unboxing or gift-focused copy' -> pass (frames 0.00\u201315.02s). Ad is eligible for placement."
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "element": "Gift-focused framing",
+    "proposed_change": "Keep visible. Opening line 'Shopping for a Calico Critters fan?' frames the product as a gift idea, reinforcing the gift-focused copy requirement.",
+    "reference": "Copy opening: \"Shopping for a Calico Critters fan?\"",
+    "source_id": "ad_50",
+    "support": "established",
+    "support_note": "Verified_pass observation confirms gift-focused framing satisfies the creative rule. No completed comparison tested whether removing this framing changes performance, but the element is required for eligibility so it must stay."
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "element": "Delivery-promise callout",
+    "proposed_change": "Keep visible. 'Check delivery before you order' serves as a delivery-promise callout. Current late_gift_delivery_rate is 5.77%, well under the 8% secondary limit. No completed comparison isolated this element's effect, so its incremental value is a hypothesis.",
+    "reference": "Copy: \"check delivery before you order\"; late_gift_delivery_rate 24/416 = 5.77%",
+    "source_id": "ad_50",
+    "support": "hypothesis",
+    "support_note": "No completed comparison in the brief varied the delivery-promise callout. To establish: run a two-arm test (with vs. without the delivery callout) and measure whether late_gift_delivery_rate drops further while net_value on retained_eligible_playset_order holds or improves."
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "element": "Product name and copy angle",
+    "proposed_change": "Do not fund. Copy references 'Country Home playset' and uses a storytelling angle, failing the Cozy Cottage unboxing/gift-focused creative rule.",
+    "reference": "Copy: \"Set the scene for a new story with the Calico Critters Country Home playset.\"",
+    "source_id": "ad_51",
+    "support": "established",
+    "support_note": "Creative observation verified_fail: theme_match -> fail. Ad is excluded from placement regardless of performance metrics."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_50 as-is \u2014 copy includes 'check delivery before you order' delivery-promise callout.",
+    "Arm B (variant): ad_50 with delivery-promise callout removed \u2014 copy reads \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset.\" CTA 'Shop now' unchanged."
+   ],
+   "varied": [
+    "Delivery-promise callout text ('check delivery before you order') present vs. absent"
+   ],
+   "held_fixed": [
+    "Cozy Cottage product name",
+    "Gift-focused opening ('Shopping for a Calico Critters fan?')",
+    "CTA ('Shop now')",
+    "Video creative / media",
+    "Placement (scope_1294)",
+    "Budget ($125)"
+   ],
+   "decision_rule": "Fund the variant with the higher net_value on retained_eligible_playset_order, provided its late_gift_delivery_rate stays \u2264 8%. If Arm B (no delivery callout) matches or beats Arm A on net_value while late_gift_delivery_rate remains \u2264 8%, adopt Arm B for a cleaner creative; otherwise retain Arm A."
+  },
+  "answer_note": "Only ad_50 is eligible for the placement review \u2014 it passes the Cozy Cottage unboxing/gift-focused creative rule (verified_pass, frames 0.00\u201315.02s). Keep all three visible elements: the 'Cozy Cottage playset' name, the gift-focused opening, and the delivery-promise callout. The delivery-promise callout ('check delivery before you order') is a plausible help for late gift shoppers given the 5.77% late_gift_delivery_rate, but no completed comparison in the brief isolates its effect; the proposed two-arm test would establish whether it materially reduces late deliveries or is neutral. ad_51 is excluded (verified_fail on theme_match) and cannot be funded regardless of its lower 4.92% late_gift_delivery_rate."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.06,
+  "input_tokens": 1208,
+  "output_tokens": 1148,
+  "thinking_tokens": 0,
+  "total_tokens": 2356,
+  "attempts": 1,
+  "media": "",
+  "key": "c995c40db099f927bacdda86",
+  "ts": "2026-12-13T03:08:22Z"
+ }
+}

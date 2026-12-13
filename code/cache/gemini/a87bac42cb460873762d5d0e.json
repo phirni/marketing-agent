@@ -1,0 +1,74 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_11",
+    "element": "Product headline / lead copy",
+    "proposed_change": "Keep 'Listening. Remastered.' as the lead line. It is evocative but does not name the product or any holiday/pickup angle; test whether leading with holiday pickup availability (e.g., 'Holiday pickup available. Shop AirPods Max 2\u2026') improves confirmed outcomes.",
+    "reference": "ad_11 copy: \"Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card.\"",
+    "source_id": "case_516",
+    "support": "hypothesis",
+    "support_note": "No completed comparison in the brief tested a holiday-pickup-availability lead vs. the current 'Listening. Remastered.' lead. A two-arm test is needed to establish whether the change improves max_confirmed_outcomes while keeping late_gift_fulfillment_rate <= 6%."
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "element": "AirPods Max 2 product visibility (copy + image)",
+    "proposed_change": "Keep exactly as-is. Copy explicitly says 'Shop AirPods Max 2' and the image shows AirPods Max 2 headphones with the product name on screen. This is the only element that satisfies the placement creative rule.",
+    "reference": "Creative observation: theme_match 'AirPods Max 2 creative' -> pass",
+    "source_id": "case_516",
+    "support": "established",
+    "support_note": "Verified pass on theme_match creative rule. ad_11 is the only eligible candidate; removing or altering the AirPods Max 2 copy/image would fail the placement requirement."
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "element": "CTA button text",
+    "proposed_change": "Keep 'Shop Now'. No evidence in the brief that an alternative CTA outperforms it; no completed comparison exists.",
+    "reference": "ad_11 CTA: \"Shop Now\"",
+    "source_id": "case_516",
+    "support": "hypothesis",
+    "support_note": "No test in the brief varied the CTA. Retain until a test provides evidence."
+   },
+   {
+    "ad_variant_id": "ad_09",
+    "element": "Entire ad",
+    "proposed_change": "Do not fund. ad_09 fails the creative rule (features Apple Watch Series 12, not AirPods Max 2) and is ineligible under the placement review regardless of performance.",
+    "reference": "Creative observation: theme_match 'AirPods Max 2 creative' -> fail",
+    "source_id": "case_516",
+    "support": "established",
+    "support_note": "Verified fail on creative rule. ad_09 cannot be funded under this placement review."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_11_current: 'Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card\u2026'",
+    "ad_11_holiday: 'Holiday pickup available. Shop AirPods Max 2 and save 5% with Target Circle Card\u2026'"
+   ],
+   "varied": [
+    "Lead headline copy (first sentence before 'Shop AirPods Max 2')"
+   ],
+   "held_fixed": [
+    "AirPods Max 2 product image with product name on screen",
+    "CTA 'Shop Now'",
+    "5% Target Circle Card offer language",
+    "scope_1325 placement",
+    "daily budget $125"
+   ],
+   "decision_rule": "Run both arms for 14 days. Primary metric: confirmed_outcomes per dollar on net_fulfilled_featured_apple_unit. Secondary limit: late_gift_fulfillment_rate <= 6%. If the holiday-pickup-lead arm achieves >= 5% more confirmed outcomes per dollar than the current arm AND late_gift_fulfillment_rate stays <= 6%, adopt the holiday lead. Otherwise keep 'Listening. Remastered.'"
+  },
+  "answer_note": "Only ad_11 is eligible under the placement review (verified_pass on AirPods Max 2 creative rule). ad_09 is ineligible (verified_fail). ad_11 delivers 170 outcomes at $4.25 each with late_gift_fulfillment_rate 2.94% (well under the 6% limit). The brief contains no completed comparison testing holiday pickup availability as a lead, so that question cannot be answered with established evidence; a two-arm test is proposed. All $125 budget stays on ad_11 in scope_1325. Keep visible: AirPods Max 2 copy and image (creative rule), 'Shop Now' CTA, and the 5% Target Circle Card offer. Whether to replace 'Listening. Remastered.' with a holiday-pickup lead requires the proposed test."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.84,
+  "input_tokens": 1083,
+  "output_tokens": 1004,
+  "thinking_tokens": 0,
+  "total_tokens": 2087,
+  "attempts": 1,
+  "media": "",
+  "key": "a87bac42cb460873762d5d0e",
+  "ts": "2026-12-13T02:53:46Z"
+ }
+}

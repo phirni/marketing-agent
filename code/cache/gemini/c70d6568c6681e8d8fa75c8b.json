@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_200",
+    "element": "creative_edit",
+    "proposed_change": "Edit ad_200 to remove the 'fit-only side profile' shot (currently passes as three_quarter 0.40-4.40s) and replace with a forward-facing angle that mirrors ad_201's stronger mid-roll engagement (video-segment_559 CTA clicks 78 vs ad_200's best segment video-segment_556 at 82 but over a longer window).",
+    "reference": "ad_200 video-segment_556 (1.68-3.24s) CTA clicks 82; ad_201 video-segment_559 (33.01-34.61s) CTA clicks 78; ad_201 shot log side_profile at 33.45-34.70s",
+    "source_id": "ab-test_71",
+    "support": "hypothesis",
+    "support_note": "ad_201's forward-facing framing drove lower cost_per_outcome ($9.94 vs $13.45) but the side-profile shot caused its creative-rule failure. No completed test isolated the framing change alone on ad_200. A/B test needed to confirm whether removing side-profile-style angles from ad_200 reduces cost_per_outcome while keeping return_rate <=10%."
+   },
+   {
+    "ad_variant_id": "ad_200",
+    "element": "onscreen_text",
+    "proposed_change": "Keep the on-screen text 'Signed up for a 5K with my runner sister... accidentally joined training camp' at 0.40-4.40s. It passed the creative rule and ad_200 is the only buyable version.",
+    "reference": "ad-limit_819: onscreen_text_present 'training caption' -> pass at 0.40-4.40s",
+    "source_id": "ad_200",
+    "support": "established",
+    "support_note": "ad_200 passed all creative rules (verified_pass) and is the only eligible candidate. The text is present and compliant. No change recommended."
+   },
+   {
+    "ad_variant_id": "ad_201",
+    "element": "creative_edit",
+    "proposed_change": "Do not go live. ad_201 fails two creative rules: onscreen_text_present 'training caption' (no training-related captions visible in frames 31.70-35.80s) and visual_absent 'fit-only side profile' (side_profile at 33.45-34.70s, 34.70-35.20s). Despite lower cost_per_outcome ($9.94), it is excluded.",
+    "reference": "ad_201 verified_fail; ad-limit_820 onscreen_text_present fail; ad-limit_820 visual_absent fail",
+    "source_id": "ad_201",
+    "support": "established",
+    "support_note": "Creative rule failures are disqualifying regardless of performance. ad_201 cannot go live today."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_200_current: three_quarter/toward_camera framing 0.40-4.40s with on-screen text 'Signed up for a 5K with my runner sister... accidentally joined training camp'",
+    "ad_200_edit: same copy, CTA, offer, destination, and placement but replace the three_quarter framing with a forward-facing close-up of the earbud fit during the run, removing any side-profile angle, to mirror the framing style that drove ad_201's higher CTA click density"
+   ],
+   "varied": [
+    "video framing angle (three_quarter vs forward-facing close-up of earbud fit)"
+   ],
+   "held_fixed": [
+    "copy: 'See how JBL Soundgear Clips sit on the ear during an everyday workout.'",
+    "CTA: 'Shop now'",
+    "offer and destination",
+    "placement: California open-ear",
+    "audience: eligible randomized cohort",
+    "budget: $150 on ad_200 in scope_1094",
+    "on-screen text overlay",
+    "delivery dates"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on retained_eligible_soundgear_clips_order. If the edited arm achieves cost_per_outcome at least 15% lower than the current arm (target <=$11.43 vs current $13.45) AND eligible_soundgear_clips_return_rate <=10%, adopt the edit. If return_rate exceeds 10% or cost_per_outcome does not improve by 15%, retain current creative. Run until each arm reaches >=50 qualifying outcomes for statistical reliability."
+  },
+  "answer_note": "Only ad_200 can go live today. It is the sole candidate that passes all creative rules (verified_pass): forward-facing outdoor running footage at 0.40-4.40s, on-screen text 'Signed up for a 5K with my runner sister... accidentally joined training camp' present and compliant, and no fit-only side profile. ad_201 is excluded despite a 26% lower cost_per_outcome ($9.94 vs $13.45) because it fails two creative rules: no training-related captions visible in frames 31.70-35.80s and a side_profile shot at 33.45-34.70s. The completed trial (ab-test_71) established that ad_201's framing and longer playback window (31.70-35.80s) produced more outcomes per dollar, but the creative-rule failures are disqualifying. Today's $150 allocation stays on ad_200 in scope_1094. The proposed A/B test isolates the single variable of video framing angle on the rollout-ready ad_200 to see whether a forward-facing close-up can close the cost_per_outcome gap while maintaining return_rate <=10%."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 11.23,
+  "input_tokens": 1964,
+  "output_tokens": 1449,
+  "thinking_tokens": 0,
+  "total_tokens": 3413,
+  "attempts": 1,
+  "media": "",
+  "key": "c70d6568c6681e8d8fa75c8b",
+  "ts": "2026-12-13T02:45:57Z"
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "visual_present \u2014 team/project/key-level ownership breakdown",
+    "proposed_change": "Keep. The on-screen text 'See spend by team, project or key where available.' satisfies the creative rule and must survive any refresh.",
+    "reference": "ad-limit_638: visual_present 'team, project or key-level ownership breakdown' -> pass",
+    "source_id": "ad_54",
+    "support": "established",
+    "support_note": "Completed comparison: ad_54 passed this rule (verified_pass) while ad_55 failed it (verified_fail). ad_54 is the only eligible unit; its visual cue is the differentiator."
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "element": "CTA button",
+    "proposed_change": "Keep CTA as 'Learn More'. Changing it would violate the cta_equals creative rule.",
+    "reference": "ad-limit_638: cta_equals 'Learn More' -> pass: served CTA is 'Learn More'",
+    "source_id": "ad_54",
+    "support": "established",
+    "support_note": "Completed comparison: ad_54 passed CTA rule; ad_55 failed by serving 'Request a demo'. ad_54's CTA is rule-compliant and must not change."
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "element": "visual_present \u2014 team/project/key-level ownership breakdown",
+    "proposed_change": "Edit: replace the 'Briefing / API keys / People' tab visual with a breakdown view showing spend by team, project, or key-level ownership.",
+    "reference": "ad-limit_641: visual_present -> fail: The visual shows tabs for 'Briefing', 'API keys', and 'People', but no breakdown by team, project, or key-level ownership.",
+    "source_id": "ad_55",
+    "support": "hypothesis",
+    "support_note": "ad_55 failed the visual rule, but no completed test varied only this element while holding CTA constant. A test would need to isolate the visual change to establish impact on cost_per_outcome."
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "element": "CTA button",
+    "proposed_change": "Edit: change CTA from 'Request a demo' to 'Learn More' to comply with the creative rule.",
+    "reference": "ad-limit_641: cta_equals 'Learn More' -> fail: served CTA is 'Request a demo'",
+    "source_id": "ad_55",
+    "support": "hypothesis",
+    "support_note": "ad_55 failed the CTA rule, but no completed test varied only the CTA while holding the visual constant. A test would need to isolate the CTA change to establish impact on cost_per_outcome."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_55_current: existing creative (tabs visual + 'Request a demo' CTA)",
+    "ad_55_fixed: revised creative (team/project/key-level ownership breakdown visual + 'Learn More' CTA)"
+   ],
+   "varied": [
+    "visual_present (ownership breakdown view replacing tabs)",
+    "cta_equals (changed to 'Learn More')"
+   ],
+   "held_fixed": [
+    "ad copy text",
+    "scope_1102 targeting",
+    "budget allocation ($130 to ad_54; test budget drawn from unallocated or reallocated after test window)"
+   ],
+   "decision_rule": "Promote ad_55_fixed only if cost_per_outcome on attended_qualified_token_spend_demo is at or below $12.58 (ad_54 benchmark) AND qualified_demo_no_show_rate stays <= 20%. If either metric misses, retire ad_55 and keep ad_54 as sole unit."
+  },
+  "answer_note": "ad_54 is the only unit eligible for the reserved placement. It passes both creative rules: the visual shows 'See spend by team, project or key where available.' and the CTA reads 'Learn More'. The visual cue that must survive any refresh is the team/project/key-level ownership breakdown text or equivalent on-screen element. ad_55 is excluded on two rule failures (visual and CTA). Its performance metrics are identical to ad_54 ($12.58 CPA, 16.98% no-show), so if both creative-rule failures are corrected in a test and the unit still meets the cost and no-show thresholds, it could become a second eligible unit \u2014 but that requires a new test, not a reallocation today."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.37,
+  "input_tokens": 1144,
+  "output_tokens": 1096,
+  "thinking_tokens": 0,
+  "total_tokens": 2240,
+  "attempts": 1,
+  "media": "",
+  "key": "e8b257c44d852dbf8f636565",
+  "ts": "2026-12-13T03:01:34Z"
+ }
+}

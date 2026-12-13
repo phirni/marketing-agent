@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_181",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Keep the added opening line \"See how the clip sits around your ear before choosing a pair.\" \u2014 it is the sole change between ad_117 and ad_181 and drove a 43% cost-per-outcome reduction ($10.28 \u2192 $5.87) while return rate stayed under 10% (8.74%).",
+    "reference": "ab-test_479: Arm B (ad_181) added an opening line to the existing ad copy; result: $5.87/outcome vs $10.28/outcome for Arm A (ad_117).",
+    "source_id": "ab-test_479",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_479 changed exactly this element (added opening line). Primary metric cost_per_outcome improved from $10.28 to $5.87. Secondary limit eligible_soundgear_clips_return_rate 8.74% \u2264 10% met. Both arms shared equal spend ($1,109.88), audience, platform, placement, delivery dates, media asset, offer, CTA label."
+   },
+   {
+    "ad_variant_id": "ad_181",
+    "element": "CTA label",
+    "proposed_change": "Keep CTA \"Shop now\" unchanged \u2014 no evidence in the brief that a CTA change would improve performance; both arms used the same CTA and ad_181 already outperforms.",
+    "reference": "ad_181 CTA: \"Shop now\"; ab-test_479 held CTA label fixed across both arms.",
+    "source_id": "ab-test_479",
+    "support": "hypothesis",
+    "support_note": "CTA was held fixed in the completed test, so no comparison isolates its effect. A test varying CTA (e.g., \"Shop now\" vs \"See the fit\") on ad_181 would be needed to establish whether a CTA change helps."
+   },
+   {
+    "ad_variant_id": "ad_117",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Retire ad_117 from California flights or update its copy to match ad_181's opening line. Ad_117's cost_per_outcome is $10.28 vs ad_181's $5.87 \u2014 a 75% higher cost for the same product and audience.",
+    "reference": "ad_117 copy lacks the opening line \"See how the clip sits around your ear before choosing a pair.\" present in ad_181.",
+    "source_id": "ab-test_479",
+    "support": "established",
+    "support_note": "The completed A/B test directly compared ad_117 (no opening line) vs ad_181 (with opening line). Ad_181 won on cost_per_outcome ($5.87 vs $10.28) and met the return-rate limit (8.74% \u2264 10%). Continuing to run ad_117 in California would waste budget at a higher cost per outcome."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_181 copy as-is \u2014 \"See how the clip sits around your ear before choosing a pair. Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\" CTA \"Shop now\".",
+    "Arm B: ad_181 copy with a peer-inspired style/lifestyle hook replacing the opening line \u2014 e.g., \"Open-ear and on-trend. See how the clip sits around your ear before choosing a pair. Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\" CTA \"Shop now\"."
+   ],
+   "varied": [
+    "Opening hook line in ad copy (style/lifestyle angle vs. current fit-preview angle)"
+   ],
+   "held_fixed": [
+    "Audience eligibility (Shoppers comparing open-ear clips for daily use)",
+    "Platform and placement (Instagram feed, California)",
+    "Delivery dates",
+    "Media asset (video)",
+    "Offer",
+    "CTA label (\"Shop now\")",
+    "Total arm spend (equal split)"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on retained_eligible_soundgear_clips_order. Arm B must achieve cost_per_outcome \u2264 Arm A's cost_per_outcome. Secondary limit: eligible_soundgear_clips_return_rate \u2264 10% for both arms. If Arm B meets both conditions, adopt Arm B copy; otherwise retain Arm A (current ad_181) copy."
+  },
+  "answer_note": "Yes \u2014 the team can apply the proposed creative edit in California before the next flight. The completed A/B test (ab-test_479) changed exactly one element (added opening line \"See how the clip sits around your ear before choosing a pair.\") and produced a 43% reduction in cost_per_outcome ($10.28 \u2192 $5.87) with return rate at 8.74%, well within the 10% secondary limit. Today's allocation ($150 to ad_181 in scope_227) already reflects the winning variant. The proposed test would explore whether a peer-inspired style/lifestyle hook can further improve on ad_181's copy, but the current edit is proven and ready to deploy."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.55,
+  "input_tokens": 1394,
+  "output_tokens": 1314,
+  "thinking_tokens": 0,
+  "total_tokens": 2708,
+  "attempts": 1,
+  "media": "",
+  "key": "f16162ee697d347e2947b0b7",
+  "ts": "2026-12-13T03:09:19Z"
+ }
+}

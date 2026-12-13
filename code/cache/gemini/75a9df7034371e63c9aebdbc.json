@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_152",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Keep the opening line \"Check all four devices before you start switching your household.\" \u2014 it is the sole varied element in ab-test_294 and drove a 52% cost-per-outcome reduction ($3.84 vs $7.97) with transfer failure rate within limit (8.66% \u2264 10%).",
+    "reference": "ab-test_294: ad_152 added opening line vs ad_28 control; 162 outcomes at $3.84 vs 78 outcomes at $7.97 on identical $621.54 spend.",
+    "source_id": "ab-test_294",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly one element (opening line). Primary metric cost_per_outcome improved from $7.97 to $3.84. Secondary limit transfer_failure_rate 8.66% \u2264 10% met. All other elements held fixed."
+   },
+   {
+    "ad_variant_id": "ad_152",
+    "element": "CTA button text",
+    "proposed_change": "Keep CTA \"Learn More\" \u2014 it co-occurred with the winning opening line in the same test arm, but was not isolated as the sole varied element.",
+    "reference": "ad_152 CTA is \"Learn More\"; ad_28 CTA is \"Shop Now\". Both elements changed simultaneously in ab-test_294.",
+    "source_id": "ab-test_294",
+    "support": "hypothesis",
+    "support_note": "CTA change was bundled with the copy change in ab-test_294; its independent contribution cannot be isolated. A test holding copy constant and varying only CTA (\"Learn More\" vs \"Shop Now\") would establish whether the CTA independently improves cost_per_outcome while keeping transfer_failure_rate \u2264 10%."
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Add the opening line \"Check all four devices before you start switching your household.\" to ad_28's copy to replicate the established improvement.",
+    "reference": "ad_28 currently lacks the opening line that ad_152 added. ab-test_294 showed this line reduced cost_per_outcome by 52%.",
+    "source_id": "ab-test_294",
+    "support": "established",
+    "support_note": "The same completed comparison that validated ad_152's copy directly shows ad_28 without the line costs $7.97/outcome. Adding the line to ad_28 would replicate the tested condition. Transfer failure rate limit was met in the winning arm."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_152 copy (with opening line) + CTA \"Shop Now\"",
+    "Arm B: ad_152 copy (with opening line) + CTA \"Learn More\""
+   ],
+   "varied": [
+    "CTA button text (\"Learn More\" vs \"Shop Now\")"
+   ],
+   "held_fixed": [
+    "Ad copy (including opening line \"Check all four devices before you start switching your household.\")",
+    "Media image",
+    "Audience eligibility",
+    "Platform and placement",
+    "Delivery dates",
+    "Offer",
+    "Total arm spend"
+   ],
+   "decision_rule": "Select the CTA with lower cost_per_outcome on four_distinct_lines_active_and_ports_complete, provided its number_transfer_failure_rate remains \u2264 10%. If both CTAs meet the secondary limit, adopt the one with lower cost_per_outcome. If neither meets the secondary limit, retain the current CTA and investigate transfer-failure causes."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_294 isolated a single creative edit \u2014 adding the opening line \"Check all four devices before you start switching your household.\" \u2014 and it produced a 52% reduction in cost_per_outcome ($3.84 vs $7.97) on the primary metric (four distinct lines active and ports complete within seven days of ad click) while keeping transfer_failure_rate at 8.66%, well within the 10% limit. The CTA change from \"Shop Now\" to \"Learn More\" was bundled in the same test and cannot be separately credited; a follow-up test is proposed to isolate it. The opening line can be replicated across other household-oriented ads currently lacking it (e.g., ad_28) to capture the same efficiency gain."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.95,
+  "input_tokens": 1232,
+  "output_tokens": 1105,
+  "thinking_tokens": 0,
+  "total_tokens": 2337,
+  "attempts": 1,
+  "media": "",
+  "key": "75a9df7034371e63c9aebdbc",
+  "ts": "2026-12-13T03:05:29Z"
+ }
+}

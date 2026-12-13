@@ -1,0 +1,66 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_153",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Keep the added opening line: \"Check your iPhone model before choosing a Stack Leatherette color.\" This edit reduced cost_per_outcome from $8.76 to $5.33 (\u221239%) while return rate stayed under 10%.",
+    "reference": "ab-test_471: Arm A (ad_33) $8.76/outcome vs Arm B (ad_153) $5.33/outcome; return rates 8.74% and 9.20% respectively, both \u226410%.",
+    "source_id": "ab-test_471",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly the opening line. Primary metric (cost_per_outcome) improved 39% and secondary limit (eligible_case_return_rate \u226410%) was met by both arms."
+   },
+   {
+    "ad_variant_id": "ad_153",
+    "element": "CTA label",
+    "proposed_change": "Add a direct CTA (e.g., \"Shop Now\") to test whether a CTA lifts conversion further on top of the winning copy.",
+    "reference": "Both ads currently have CTA \"None\"; no test in the brief varied CTA.",
+    "source_id": "ad_153",
+    "support": "hypothesis",
+    "support_note": "No completed comparison varied CTA. A test adding a CTA to ad_153's winning copy would be needed to establish whether it further reduces cost_per_outcome."
+   },
+   {
+    "ad_variant_id": "ad_33",
+    "element": "Opening line (absent)",
+    "proposed_change": "Retire ad_33 or update it to match ad_153's copy. Its cost_per_outcome ($8.76) is 64% higher than ad_153 ($5.33) with no return-rate advantage worth the trade-off.",
+    "reference": "ab-test_471: ad_33 $8.76/outcome vs ad_153 $5.33/outcome at equal spend.",
+    "source_id": "ab-test_471",
+    "support": "established",
+    "support_note": "Completed comparison directly shows ad_33's copy (without opening line) underperforms on the primary metric while both arms meet the secondary limit."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_153 copy as-is (\"Check your iPhone model before choosing a Stack Leatherette color. Find the Stack Leatherette case for your phone model and pick the colour that suits you.\"), CTA None",
+    "Arm B: ad_153 copy as-is, CTA \"Shop Now\""
+   ],
+   "varied": [
+    "CTA label (None vs Shop Now)"
+   ],
+   "held_fixed": [
+    "Ad copy body",
+    "Media asset",
+    "Audience (iPhone owners browsing Stack Leatherette colors)",
+    "Platform and placement (Instagram feed, Mumbai)",
+    "Spend per arm",
+    "Delivery dates"
+   ],
+   "decision_rule": "Adopt CTA variant if cost_per_outcome is lower than the no-CTA arm AND eligible_case_return_rate \u2264 10%. If cost_per_outcome is not lower or return rate exceeds 10%, retain no CTA."
+  },
+  "answer_note": "Yes\u2014the team can apply the proposed creative edit (adding the opening line) in Mumbai before the next flight. ab-test_471 is a completed, randomized comparison that changed exactly that element and showed a 39% reduction in cost_per_outcome ($5.33 vs $8.76) with eligible_case_return_rate at 9.20%, within the \u226410% secondary limit. Eligible Stack Leatherette orders counted: 184 qualifying outcomes for ad_153 (arm_02) and 112 for ad_33 (arm_01), totaling 296 retained eligible orders across both arms at $981.60 spend each."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.04,
+  "input_tokens": 1197,
+  "output_tokens": 995,
+  "thinking_tokens": 0,
+  "total_tokens": 2192,
+  "attempts": 1,
+  "media": "",
+  "key": "4f13957ab2f2ff7a1dbd1722",
+  "ts": "2026-12-13T02:53:10Z"
+ }
+}

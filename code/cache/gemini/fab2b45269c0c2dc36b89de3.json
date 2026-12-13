@@ -1,0 +1,65 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_01",
+    "element": "copy",
+    "proposed_change": "Keep as-is. Copy 'Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.' directly names the eligible product, prompts model verification, and states the offer. This likely drives the 8.33% rejection rate (under 12% limit) and $4.33 cost_per_outcome.",
+    "reference": "ad_01 in scope_289: 21 outcomes on $91 ($4.33 each); kit_eligibility_rejection_rate 4/48 = 8.33%; eligible",
+    "source_id": "ad_01",
+    "support": "hypothesis",
+    "support_note": "No completed comparison isolates copy as the sole variable. A/B test of ad_01 copy vs. a generic variant would establish whether the specific copy drives the lower rejection rate."
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "element": "copy",
+    "proposed_change": "Edit. Replace generic copy 'Anchoring furniture keeps homes safer Make your home safer Safer homes start here' with model-specific language similar to ad_01 (e.g., 'Check your IKEA dresser model and request your free anchoring kit'). The generic copy correlates with 14.29% rejection in scope_289, exceeding the 12% limit.",
+    "reference": "ad_05 in scope_289: kit_eligibility_rejection_rate 8/56 = 14.29%; excluded: secondary metric misses the limit",
+    "source_id": "ad_05",
+    "support": "hypothesis",
+    "support_note": "No completed test isolates copy as the varied element. A two-arm test (generic vs. model-specific copy, same audience and placement) would establish whether the copy change reduces rejection below 12%."
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "element": "placement/scope",
+    "proposed_change": "Keep ad_05 in scope_290 only. In scope_290 it achieves 8.89% rejection (under 12%) and $6.07 cost_per_outcome. Do not place ad_05 in scope_289 where it fails the secondary limit.",
+    "reference": "ad_05 in scope_290: 15 outcomes on $91 ($6.07 each); kit_eligibility_rejection_rate 4/45 = 8.89%; eligible",
+    "source_id": "ad_05",
+    "support": "established",
+    "support_note": "Completed comparison across scope_289 (14.29% rejection, excluded) and scope_290 (8.89% rejection, eligible) shows the same creative meets the secondary limit in scope_290 but not scope_289. Recommendation to restrict ad_05 to scope_290 is supported."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_05 with current generic copy 'Anchoring furniture keeps homes safer Make your home safer Safer homes start here'",
+    "Arm B: ad_05 with model-specific copy 'Own an eligible IKEA dresser? Check your model and request the free anchoring kit.'"
+   ],
+   "varied": [
+    "ad copy text"
+   ],
+   "held_fixed": [
+    "CTA (Learn More)",
+    "media image",
+    "scope_290 placement",
+    "daily budget allocation",
+    "targeting criteria"
+   ],
+   "decision_rule": "Run both arms for 14 days. If Arm B achieves kit_eligibility_rejection_rate <= 12% AND cost_per_outcome <= $6.07 (Arm A's current rate in scope_290), adopt Arm B copy. If Arm B meets the secondary limit but cost_per_outcome exceeds $6.07 by more than 20%, retain Arm A. If neither arm meets the 12% rejection limit, retire ad_05 from scope_290 and reallocate to ad_01."
+  },
+  "answer_note": "BOOKINGS: Approve ad_01 in scope_289 ($81) and ad_05 in scope_290 ($68) \u2014 both are eligible with rejection rates under 12%. Exclude ad_05 in scope_289 (14.29% rejection exceeds 12% limit). MODEL-CHECK OPENING TEST IN NYC: Total committed = $81 + $68 = $149. Unallocated = $17. The brief contains no signed quote, setup cost, or settlement figure for a model-check opening test, so the $17 unallocated cannot be confirmed as sufficient. DECISION IF JAN 31 DEADLINE CANNOT BE MET: Do not proceed with the NYC model-check opening test. The brief lacks a current signed quote with setup and settlement included; without confirmed total cost <= $17, the test cannot be approved. Request a formal quote before committing the unallocated $17."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 13.09,
+  "input_tokens": 930,
+  "output_tokens": 1212,
+  "thinking_tokens": 0,
+  "total_tokens": 2142,
+  "attempts": 1,
+  "media": "",
+  "key": "fab2b45269c0c2dc36b89de3",
+  "ts": "2026-12-13T02:46:40Z"
+ }
+}

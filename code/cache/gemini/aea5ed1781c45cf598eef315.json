@@ -1,0 +1,74 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_131",
+    "element": "copy",
+    "proposed_change": "Keep as-is. Copy already matches required theme: 'New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.'",
+    "reference": "theme_match 'first sandbox publish walkthrough copy' -> pass (side-by-side comparison)",
+    "source_id": "case_572",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_131 passes the creative rule; ad_132 fails the same rule. ad_131 is the only eligible candidate. Cost per outcome $8.48, failure rate 7.84% (within 10% limit)."
+   },
+   {
+    "ad_variant_id": "ad_131",
+    "element": "copy_sequence",
+    "proposed_change": "Keep 'draft to published' sequence as-is. The copy already presents the draft-to-publish step before the high-level benefit (sandbox exercise), which aligns with the walkthrough narrative and the required theme.",
+    "reference": "Copy reads 'first campaign from draft to published' \u2014 draft-to-publish step is embedded and precedes any benefit framing.",
+    "source_id": "case_572",
+    "support": "hypothesis",
+    "support_note": "No completed comparison in the brief tested copy-sequence order (benefit-first vs. walkthrough-first). To establish: run an A/B test with benefit-first copy ('Take your first campaign from draft to published using the sandbox') vs. current walkthrough-first copy, measuring cost_per_outcome with failure rate \u226410%."
+   },
+   {
+    "ad_variant_id": "ad_131",
+    "element": "CTA",
+    "proposed_change": "Keep 'Learn More' CTA. No evidence in the brief that an alternative CTA outperforms it on the primary metric.",
+    "reference": "ad_131 CTA is 'Learn More'; no CTA comparison exists in the brief.",
+    "source_id": "case_572",
+    "support": "hypothesis",
+    "support_note": "No test varied CTA text. To establish: A/B test 'Learn More' vs. 'Try the Sandbox' on cost_per_outcome, keeping failure rate \u226410%."
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "element": "eligibility",
+    "proposed_change": "Do not fund. Creative rule fails: copy ('3M+ views and no conversions' / 'bullspend') does not reference sandbox or first publish walkthrough.",
+    "reference": "theme_match 'first sandbox publish walkthrough copy' -> fail (side-by-side comparison)",
+    "source_id": "case_572",
+    "support": "established",
+    "support_note": "Side-by-side comparison explicitly marked ad_132 as verified_fail on the required creative rule. Cannot be shipped regardless of performance metrics."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_131 current copy \u2014 'New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.'",
+    "Arm B (variant): ad_131 copy reordered to benefit-first \u2014 'Take your first campaign from draft to published. New to LinkedIn Campaign Manager? Use the sandbox exercise.'"
+   ],
+   "varied": [
+    "copy_sequence (walkthrough-first vs. benefit-first ordering)"
+   ],
+   "held_fixed": [
+    "CTA ('Learn More')",
+    "media image",
+    "audience targeting",
+    "budget allocation",
+    "placement"
+   ],
+   "decision_rule": "Ship the arm with lower cost_per_outcome on verified_first_sandbox_campaign_published, provided first_sandbox_publish_failure_rate \u2264 10% for that arm. If both arms meet the limit, ship the lower cost_per_outcome arm. If neither meets the limit, retain current copy (Arm A) and investigate failure causes."
+  },
+  "answer_note": "Fund ad_131 in scope_1337 \u2014 it is the only eligible candidate (verified_pass on the required 'first sandbox publish walkthrough copy' rule; $8.48 cost_per_outcome; 7.84% failure rate within the 10% limit). Keep visible: the full copy referencing 'sandbox exercise' and 'first campaign from draft to published', the 'Learn More' CTA, and the media image. The draft-to-publish step already appears naturally within the walkthrough sentence; no reordering is needed for compliance, but a test is proposed to determine whether benefit-first ordering improves cost_per_outcome. ad_132 is excluded and cannot be funded under the current creative rule."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.91,
+  "input_tokens": 1077,
+  "output_tokens": 1104,
+  "thinking_tokens": 0,
+  "total_tokens": 2181,
+  "attempts": 1,
+  "media": "",
+  "key": "aea5ed1781c45cf598eef315",
+  "ts": "2026-12-13T02:54:24Z"
+ }
+}

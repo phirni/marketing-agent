@@ -1,0 +1,57 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_215",
+    "element": "media_image",
+    "proposed_change": "Keep as-is. The light silver metallic finish on the back of the phone satisfies the active inventory requirement (ad-limit_910). This creative is rollout-ready.",
+    "reference": "ad-limit_910: visual_present 'light silver device finish visible in the creative' -> pass: The back of the phone on the left clearly displays a light silver metallic finish.",
+    "source_id": "ad_215",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_454 changed the creative presentation (device image). ad_215 (light silver) achieved $7.04/outcome vs ad_214 (black device) at $9.51/outcome on the primary metric (cost_per_outcome), with invalid_estimate_rate 5.97% meeting the <=8% secondary limit. The change in device finish is the element that differed and the result supports keeping it."
+   },
+   {
+    "ad_variant_id": "ad_214",
+    "element": "media_image",
+    "proposed_change": "Retire. The device shown is black, failing the active inventory requirement for a light silver finish. No further spend warranted.",
+    "reference": "ad-limit_909: visual_present 'light silver device finish visible in the creative' -> fail: The device shown is black; there is no light silver finish visible on the body or frame.",
+    "source_id": "ad_214",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_454 confirms ad_214 fails the creative rule (black device vs required light silver) and underperformed on cost_per_outcome ($9.51 vs $7.04). Invalid estimate rate (4.76%) met the limit but the creative rule failure is disqualifying."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_215 creative as-is (light silver device, copy 'Check your current phone model and condition for an eligible trade-in estimate.', CTA 'Check trade-in value')",
+    "arm_B: ad_215 creative with revised headline copy 'Get your instant trade-in estimate for your iPhone' (CTA, media, audience, placement, offer, destination unchanged)"
+   ],
+   "varied": [
+    "headline copy text"
+   ],
+   "held_fixed": [
+    "media image (light silver device render)",
+    "CTA ('Check trade-in value')",
+    "audience (eligible randomized cohort)",
+    "placement (scope_1299 California trade-in)",
+    "offer (trade-in estimate)",
+    "destination (landing page)"
+   ],
+   "decision_rule": "Run until each arm reaches >=100 qualifying outcomes or 14 days, whichever comes first. Promote arm_B only if cost_per_outcome on first_completed_eligible_trade_in_estimate is lower than arm_A AND invalid_estimate_rate <= 8%. Otherwise retain ad_215 as-is."
+  },
+  "answer_note": "SUMMARY: ab-test_454 compared two creatives differing in device image (light silver vs black). ad_215 (light silver, delivery_2263) won on cost_per_outcome ($7.04 vs $9.51, a 26% improvement) with invalid_estimate_rate 5.97% (within 8% limit). ad_214 (black device, delivery_2262) failed the creative rule (ad-limit_909) and cost more per outcome. ad_215 is rollout-ready today at the fixed $155 allocation in scope_1299. The proposed follow-up test isolates headline copy to see if a more specific iPhone reference can further reduce cost_per_outcome while holding the winning creative's image, CTA, and placement constant."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.94,
+  "input_tokens": 1377,
+  "output_tokens": 916,
+  "thinking_tokens": 0,
+  "total_tokens": 2293,
+  "attempts": 1,
+  "media": "",
+  "key": "9c51c9bdb072340efe250022",
+  "ts": "2026-12-13T03:08:31Z"
+ }
+}

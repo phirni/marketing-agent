@@ -1,0 +1,171 @@
+{
+ "case_id": "case_596",
+ "request": {
+  "case_id": "case_596",
+  "campaign_id": "campaign_09",
+  "question": "Samsung has a strong Fold8 challenger result. Decide which version earns the next California booking and which part of the gain can be carried forward. Use the experiment delivery and household eligibility audit to specify any rerun. Count the first paid and fulfilled switcher order still kept after the return window, once per eligible household.",
+  "as_of": "2026-03-27",
+  "decision_deadline": "2026-03-30",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_156",
+   "scope_id": "scope_162",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_578"
+   ],
+   "spend": 349.44,
+   "outcome_reports": [
+    "outcome-report_1212"
+   ],
+   "outcomes": 40,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_669"
+   ],
+   "sec": [
+    48,
+    600
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.11446886446886446,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_41",
+   "scope_id": "scope_162",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_577"
+   ],
+   "spend": 582.48,
+   "outcome_reports": [
+    "outcome-report_1210"
+   ],
+   "outcomes": 80,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_668"
+   ],
+   "sec": [
+    48,
+    552
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1373437714599643,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_42",
+   "scope_id": "scope_163",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_580"
+   ],
+   "spend": 495.12,
+   "outcome_reports": [
+    "outcome-report_1216"
+   ],
+   "outcomes": 208,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_671"
+   ],
+   "sec": [
+    64,
+    744
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.42010017773469055,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_156",
+   "scope_id": "scope_164",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_579"
+   ],
+   "spend": 233.04,
+   "outcome_reports": [
+    "outcome-report_1214"
+   ],
+   "outcomes": 128,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_670"
+   ],
+   "sec": [
+    32,
+    336
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.5492619292825266,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_42",
+   "scope_id": "scope_163",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_156",
+   "scope_id": "scope_164",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_41",
+   "scope_id": "scope_162",
+   "usd": 160.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_41@scope_162: $160 stopped by budget",
+  "ad_156@scope_162: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_596"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": []
+}

@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_149",
+    "element": "Opening hook line",
+    "proposed_change": "Keep the opening line \"Find out who owns each API before your next platform review.\" as the lead hook in ad_149. This line was the single edit that drove cost_per_outcome from $7.30 to $3.37 (54% reduction) while keeping failed_guide_delivery_rate at 7.26% (within 8% limit).",
+    "reference": "ab-test_337 compared ad_24 (no opening line) vs ad_149 (with opening line). Ad_149 achieved 156 outcomes at $3.37 each vs ad_24's 72 outcomes at $7.30 each on identical $525.42 spend. The only varied element was the added opening line.",
+    "source_id": "ab-test_337",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_337 changed exactly one element (added opening line) and the result supports the recommendation on the primary metric (cost_per_outcome $3.37 vs $7.30) while meeting the secondary limit (failed_guide_delivery_rate 7.26% <= 8%)."
+   },
+   {
+    "ad_variant_id": "ad_24",
+    "element": "Opening hook line",
+    "proposed_change": "Add an opening hook line to ad_24's copy, mirroring the pattern of ad_149. The current copy starts with \"Teams building the same API twice?\" \u2014 test adding a leading line such as \"Find out who owns each API before your next platform review.\" to see if the same cost improvement repeats.",
+    "reference": "ad_24 currently lacks the opening line that ad_149 has. ab-test_337 showed the opening line reduced cost_per_outcome by 54%.",
+    "source_id": "ab-test_337",
+    "support": "hypothesis",
+    "support_note": "The test was run on one ad copy variant; whether the same opening line improves ad_24's performance is untested. A new A/B test on ad_24 with and without the opening line would establish this."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening hook line (repeatable pattern)",
+    "proposed_change": "Apply the opening-line pattern to future ads in this account. The hook \"Find out who owns each API before your next platform review.\" reframes the offer around a specific pain point (API ownership ambiguity) before the body copy. Test this pattern on new ad variants targeting the same audience.",
+    "reference": "ab-test_337 demonstrated the pattern's effectiveness on one ad. Replication across other ads or audiences is unconfirmed.",
+    "source_id": "ab-test_337",
+    "support": "hypothesis",
+    "support_note": "Only one ad pair was tested. To establish repeatability, run a test on a different ad or audience segment with and without an opening hook line, measuring cost_per_outcome with failed_guide_delivery_rate <= 8%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_24 as-is (no opening line)",
+    "Arm B: ad_24 with opening line \"Find out who owns each API before your next platform review.\" prepended to existing copy"
+   ],
+   "varied": [
+    "Opening hook line in ad copy"
+   ],
+   "held_fixed": [
+    "Audience eligibility (Platform engineering leads reviewing API ownership)",
+    "Platform and placement (LinkedIn feed)",
+    "Delivery dates",
+    "Media asset",
+    "Offer (platform engineering guide)",
+    "Original body copy",
+    "CTA label (Download)",
+    "Total arm spend"
+   ],
+   "decision_rule": "Adopt the opening line on ad_24 if Arm B achieves lower cost_per_outcome on unique_confirmed_intended_guide_download than Arm A, and Arm B's failed_guide_delivery_rate remains <= 8%. If cost_per_outcome is equal or higher, retain ad_24 as-is."
+  },
+  "answer_note": "The account team can claim that adding the opening line \"Find out who owns each API before your next platform review.\" to the ad copy reduced cost_per_outcome from $7.30 to $3.37 (a 54% improvement) while keeping failed_guide_delivery_rate within the 8% limit. This is established by the completed A/B test ab-test_337, which varied exactly that one element. The pattern could be repeated on ad_24 and future ads, but that would require a new test to confirm."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.68,
+  "input_tokens": 1196,
+  "output_tokens": 1103,
+  "thinking_tokens": 0,
+  "total_tokens": 2299,
+  "attempts": 1,
+  "media": "",
+  "key": "2e1b669994e91db779fde779",
+  "ts": "2026-12-13T02:50:59Z"
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_172",
+    "element": "Opening copy line",
+    "proposed_change": "Keep the opening line \"Check delivery for your PIN code before browsing the first-order offer.\" as the standard pattern for new-user acquisition creatives.",
+    "reference": "ab-test_112: ad_172 achieved $3.85/outcome vs ad_85 at $7.71/outcome (50% reduction) with delivery failure rate 8.85% (within 10% limit).",
+    "source_id": "ab-test_112",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_112 changed exactly the opening copy line (and CTA) in a single randomized comparison. Primary metric cost_per_outcome improved from $7.71 to $3.85; secondary limit first_order_delivery_failure_rate 8.85% <= 10% met."
+   },
+   {
+    "ad_variant_id": "ad_172",
+    "element": "CTA button text",
+    "proposed_change": "Keep CTA \"Learn More\" rather than \"Shop Now\" for first-order acquisition ads targeting new users.",
+    "reference": "ab-test_112: CTA changed from \"Shop Now\" (ad_85) to \"Learn More\" (ad_172) alongside the copy edit; ad_172 outperformed on cost_per_outcome.",
+    "source_id": "ab-test_112",
+    "support": "established",
+    "support_note": "CTA change was part of the single creative edit in ab-test_112. The test changed the opening line and CTA together as one creative edit; the combined change produced a 50% cost_per_outcome improvement with delivery failure rate within limit. Note: the two sub-elements were not individually isolated."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening copy line \u2014 repeat in other scopes",
+    "proposed_change": "Replicate the PIN-code delivery-check opening line in new-user acquisition ads across other geographic scopes and audiences to confirm the effect generalizes beyond Hyderabad.",
+    "reference": "ab-test_112 was run only in Hyderabad on Google Display. The improvement may be geography- or platform-specific.",
+    "source_id": "ab-test_112",
+    "support": "hypothesis",
+    "support_note": "The established test covers only Hyderabad on Google Display. To establish generalizability, run a two-arm test in at least one additional scope (different geo or platform) varying only the opening copy line, holding CTA, media, audience, and offer fixed. Decision rule: adopt if cost_per_outcome improves \u226520% and delivery failure rate stays \u226410%."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Isolate copy vs CTA contribution",
+    "proposed_change": "Run a follow-up test to determine whether the opening copy line, the CTA change, or both drove the improvement, so each can be independently replicated.",
+    "reference": "ab-test_112 changed two elements simultaneously (opening line + CTA). Without isolation, we cannot attribute the 50% improvement to either element alone.",
+    "source_id": "ab-test_112",
+    "support": "hypothesis",
+    "support_note": "No completed comparison in the brief isolates the copy edit from the CTA edit. A three-arm test (control, copy-only change, CTA-only change) would establish which element drives the result."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_85 copy (no opening line) + CTA \"Learn More\" (CTA-only change)",
+    "Arm B: ad_172 copy (with opening line) + CTA \"Shop Now\" (copy-only change)"
+   ],
+   "varied": [
+    "Opening copy line (present vs absent)",
+    "CTA text (\"Learn More\" vs \"Shop Now\") \u2014 each arm changes only one element relative to the other"
+   ],
+   "held_fixed": [
+    "Audience eligibility (new Flipkart app shoppers checking PIN-code delivery)",
+    "Platform and placement (Google Display)",
+    "Media image",
+    "Offer",
+    "Body copy (second sentence)",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Adopt the element (copy line or CTA) whose arm shows cost_per_outcome at least 20% lower than the other arm, provided first_order_delivery_failure_rate \u2264 10% in that arm. If neither arm meets the 20% threshold, retain the current ad_172 configuration and investigate other levers."
+  },
+  "answer_note": "The account team can claim that the single creative edit\u2014adding the opening line \"Check delivery for your PIN code before browsing the first-order offer\" and changing the CTA from \"Shop Now\" to \"Learn More\"\u2014is associated with a 50% reduction in cost_per_outcome ($7.71 \u2192 $3.85) on first paid delivered eligible app orders, with delivery failure rate within the 10% limit (8.85%). This is established by the completed randomized test ab-test_112 in Hyderabad. However, because two elements changed simultaneously, the individual contribution of the copy line vs the CTA is not isolated. The effect has only been observed in one geography on one platform; repeating it in other scopes requires a new test. Today's allocation ($120 to ad_172 in scope_204) is fixed and already reflects the winning variant."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 10.64,
+  "input_tokens": 1364,
+  "output_tokens": 1312,
+  "thinking_tokens": 0,
+  "total_tokens": 2676,
+  "attempts": 1,
+  "media": "",
+  "key": "1d49ae080ba1131d0edff094",
+  "ts": "2026-12-13T03:02:28Z"
+ }
+}

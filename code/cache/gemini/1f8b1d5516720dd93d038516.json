@@ -1,0 +1,74 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_46",
+    "element": "headline_copy",
+    "proposed_change": "Keep as-is: 'Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you'll need to make.' This copy passes the theme_match rule and delivers the required AI factory build and infrastructure guide message.",
+    "reference": "theme_match 'AI factory build and infrastructure guide message' -> pass: The copy explicitly mentions 'Planning an AI factory?' and 'infrastructure choices', directly matching the required message.",
+    "source_id": "case_276",
+    "support": "established",
+    "support_note": "Completed side-by-side comparison confirmed ad_46 passes theme_match while ad_47 fails. ad_46 is the only eligible candidate. Cost per outcome $4.45 and failed_guide_delivery_rate 5.00% (well under 8% limit) support continued use."
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "element": "cta",
+    "proposed_change": "Keep 'Learn more' CTA. No evidence in the brief that a different CTA would improve cost_per_outcome; changing it risks losing the verified_pass status without a tested alternative.",
+    "reference": "ad_46 CTA 'Learn more' \u2014 no observation flags this as a weakness; ad is the only eligible candidate.",
+    "source_id": "case_276",
+    "support": "hypothesis",
+    "support_note": "No completed comparison tested CTA variants. A/B test of 'Learn more' vs 'Download guide' would be needed to establish impact on cost_per_outcome."
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "element": "media_image",
+    "proposed_change": "Keep current media image. No observation flags the image as a problem. If audience visibility is desired, test a variant that adds a visible audience cue (e.g., data-center or infrastructure-team imagery) while retaining the AI factory build message.",
+    "reference": "ad_46 media image \u2014 no saved observation flags image issues; sizing-guide audience question has no supporting evidence in the brief.",
+    "source_id": "case_276",
+    "support": "hypothesis",
+    "support_note": "No completed comparison tested image variants or audience-visibility changes. The request asks whether the sizing guide should show its audience more explicitly, but ad_46's copy is about AI factory planning, not sizing. No evidence supports or refutes adding audience cues to the image."
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "element": "headline_copy",
+    "proposed_change": "Do not fund. Copy 'Sizing your next AI deployment?' fails the required theme_match for 'AI factory build and infrastructure guide message'. If repurposed, rewrite headline to lead with AI factory build/infrastructure framing.",
+    "reference": "theme_match 'AI factory build and infrastructure guide message' -> fail: The copy focuses on 'Sizing your next AI deployment' and 'cost and capacity considerations', which is a different message than the AI factory build guide.",
+    "source_id": "case_276",
+    "support": "established",
+    "support_note": "Completed side-by-side comparison confirmed ad_47 fails the creative rule. It is excluded from placement approval regardless of performance metrics."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_46 as-is (headline 'Planning an AI factory?\u2026', CTA 'Learn more', current media image)",
+    "Arm B: ad_46 with modified media image adding explicit audience cue (e.g., infrastructure team or data-center operators visible) while keeping headline and CTA unchanged"
+   ],
+   "varied": [
+    "media_image (audience visibility cue)"
+   ],
+   "held_fixed": [
+    "headline_copy",
+    "cta",
+    "placement (scope_1204)",
+    "budget allocation ($120/day to ad_46)",
+    "landing page / guide asset"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on unique_confirmed_ai_factory_guide_download. Arm B must achieve cost_per_outcome \u2264 Arm A's $4.45. Secondary limit: failed_guide_delivery_rate \u2264 8% for both arms. If Arm B does not beat Arm A on cost_per_outcome while meeting the delivery-rate limit, keep Arm A unchanged. Run until 90+ outcomes per arm or 14 days, whichever comes first."
+  },
+  "answer_note": "Fund ad_46 \u2014 it is the only eligible candidate, passing the required 'AI factory build and infrastructure guide message' theme_match with verified_pass. Keep the headline copy ('Planning an AI factory?\u2026infrastructure choices\u2026') and CTA ('Learn more') exactly as shipped. The sizing-guide audience question does not apply to ad_46 (its copy is about AI factory planning, not sizing); ad_47's sizing angle is excluded for failing the creative rule. If audience visibility in the image is a concern, the proposed A/B test would isolate that variable. ad_46's current cost_per_outcome ($4.45) and failed_guide_delivery_rate (5.00%, under the 8% limit) are healthy baselines."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 8.96,
+  "input_tokens": 1085,
+  "output_tokens": 1223,
+  "thinking_tokens": 0,
+  "total_tokens": 2308,
+  "attempts": 1,
+  "media": "",
+  "key": "1f8b1d5516720dd93d038516",
+  "ts": "2026-12-13T02:50:18Z"
+ }
+}

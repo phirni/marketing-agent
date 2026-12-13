@@ -1,0 +1,58 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_146",
+    "element": "opening_line",
+    "proposed_change": "Keep the added opening line \"Choose a pickup time in the Starbucks app before you leave.\" but do not promote it yet \u2014 the test that introduced it was contaminated by audience expansion and cannot establish causation.",
+    "reference": "ab-test_219 result shows arm_02 at $4.58/outcome vs arm_01 at $8.46/outcome, but the brief states: \"The assignment not clean\u2026 the difference cannot be credited to the change.\"",
+    "source_id": "ab-test_219",
+    "support": "hypothesis",
+    "support_note": "The raw result favors ad_146, but automatic audience expansion replenished both arms from the general Seattle install pool after the first treatment block, and the late delivery never used the first-install assignment roster. A clean A/B test with fixed first-install assignment throughout is needed to establish the opening line's effect."
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "element": "copy",
+    "proposed_change": "Retain ad_13 copy as the control arm in the next test; no change to its text.",
+    "reference": "ad_13 copy: \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\"",
+    "source_id": "ad_13",
+    "support": "established",
+    "support_note": "ad_13 is the current live variant with a known cost_per_outcome of $8.46 and uninstall rate 8.73% (within 10% limit). It serves as the baseline for the next clean test."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_13 copy (\"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\")",
+    "arm_B: ad_146 copy (\"Choose a pickup time in the Starbucks app before you leave. On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\")"
+   ],
+   "varied": [
+    "Opening line: presence vs. absence of \"Choose a pickup time in the Starbucks app before you leave.\""
+   ],
+   "held_fixed": [
+    "CTA (\"Install Now\")",
+    "Media (video)",
+    "Body copy after opening line",
+    "Market (Seattle)",
+    "Channel",
+    "First-install assignment roster \u2014 both arms must draw exclusively from the first-install pool for the entire test duration; no automatic audience expansion replenishment",
+    "Offer"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on first_fulfilled_attributed_app_order (count only when a participating store fulfills the order). Promote ad_146's opening line if arm_B achieves lower cost_per_outcome than arm_A at a statistically significant level (p<0.05) while seven_day_uninstall_rate for arm_B remains \u226410%. If arm_B fails the uninstall limit or does not beat arm_A on cost_per_outcome, retain ad_13 copy and investigate a different creative change."
+  },
+  "answer_note": "We cannot credit the new opening line or promote it yet. The completed comparison (ab-test_219) showed a large raw difference ($4.58 vs $8.46 per outcome), but the brief explicitly states the assignment was not clean: automatic audience expansion replenished both arms from the general Seattle install pool after the first treatment block, and the late delivery never used the first-install assignment roster. Because the audience composition changed mid-test, the outcome difference cannot be attributed to the copy change. The next test must lock both arms to the first-install assignment roster for the full duration to isolate the effect of the added opening line."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.45,
+  "input_tokens": 1290,
+  "output_tokens": 892,
+  "thinking_tokens": 0,
+  "total_tokens": 2182,
+  "attempts": 1,
+  "media": "",
+  "key": "a84f4a39802bd41e21ba4a7c",
+  "ts": "2026-12-13T03:03:54Z"
+ }
+}

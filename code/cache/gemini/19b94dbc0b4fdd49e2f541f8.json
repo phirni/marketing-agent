@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_214",
+    "element": "media_image",
+    "proposed_change": "Keep the black iPhone render as-is. It passes both creative rules (dark device present, no silver front-and-back render) and delivers 74 outcomes at $9.51 each with invalid_estimate_rate 4.76%.",
+    "reference": "ad-limit_903: visual_present 'dark device' -> pass: The image displays a smartphone with a black back panel and black camera module.",
+    "source_id": "ad_214",
+    "support": "established",
+    "support_note": "ab-test_93 completed: ad_214 met the secondary limit (4.76% <= 8%) and produced 74 qualifying outcomes at $9.51 each. Creative rules verified_pass."
+   },
+   {
+    "ad_variant_id": "ad_215",
+    "element": "media_image",
+    "proposed_change": "Do not go live. The silver/white device render fails both creative rules: 'dark device' absent and 'silver-device front-and-back render' present. Despite lower CPA ($7.04), the creative is ineligible for placement.",
+    "reference": "ad-limit_904: visual_present 'dark device' -> fail: The devices shown in the image are white and silver, not dark.",
+    "source_id": "ad_215",
+    "support": "established",
+    "support_note": "ab-test_93 completed: ad_215 met the secondary limit (5.97% <= 8%) and produced 100 outcomes at $7.04 each, but creative rules verified_fail on both checks. Cannot go live regardless of performance."
+   },
+   {
+    "ad_variant_id": "ad_214",
+    "element": "copy",
+    "proposed_change": "Keep copy 'Check your current phone model and condition for an eligible trade-in estimate.' unchanged. No evidence of copy-driven underperformance; CPA gap is attributable to the image element.",
+    "reference": "ad_214 and ad_215 share identical copy and CTA; the only varied element was the media image.",
+    "source_id": "ab-test_93",
+    "support": "established",
+    "support_note": "ab-test_93 held copy and CTA fixed across both arms; the CPA difference ($9.51 vs $7.04) is attributable solely to the image change, confirming copy is not the differentiating factor."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_214 creative (black iPhone render, current copy, current CTA) \u2014 control",
+    "arm_B: ad_214 copy with added urgency line 'Check your current phone model and condition for an eligible trade-in estimate. Limited-time bonus.' \u2014 same black iPhone render, same CTA"
+   ],
+   "varied": [
+    "ad copy (add a limited-time bonus sentence to the existing copy)"
+   ],
+   "held_fixed": [
+    "media image (black iPhone render from ad_214)",
+    "CTA ('Check trade-in value')",
+    "audience (eligible randomized California trade-in cohort)",
+    "placement (scope_1108)",
+    "offer (trade-in estimate)",
+    "destination (trade-in landing page)",
+    "delivery dates"
+   ],
+   "decision_rule": "Run until each arm reaches \u2265500 impressions. If arm_B cost_per_outcome is lower than arm_A AND arm_B invalid_estimate_rate remains \u2264 8%, adopt arm_B copy. If arm_B CPA is not lower or invalid_estimate_rate exceeds 8%, retain current ad_214 creative unchanged."
+  },
+  "answer_note": "SUMMARY: ab-test_93 compared two iPhone renders (black vs. silver/white) with identical copy and CTA. ad_215 (silver render) achieved a 26% lower CPA ($7.04 vs $9.51) and both arms met the \u22648% invalid_estimate_rate limit. However, ad_215 is excluded from live placement because its image fails two creative rules: it lacks a dark device and displays a silver front-and-back render (ad-limit_904, verified_fail). Only ad_214 (black iPhone render, verified_pass) is rollout-ready today. The $155 budget in scope_1108 stays on ad_214. The proposed follow-up test isolates copy urgency on the approved black-render creative to attempt CPA improvement without violating the image rule."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.55,
+  "input_tokens": 1463,
+  "output_tokens": 1064,
+  "thinking_tokens": 0,
+  "total_tokens": 2527,
+  "attempts": 1,
+  "media": "",
+  "key": "19b94dbc0b4fdd49e2f541f8",
+  "ts": "2026-12-13T03:02:13Z"
+ }
+}

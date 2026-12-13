@@ -1,0 +1,58 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_132",
+    "element": "copy",
+    "proposed_change": "Keep copy exactly as-is: '3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads'. This copy directly matches the required 'views-without-conversions' theme and passed the creative rule.",
+    "reference": "theme_match 'views-without-conversions creative and copy' -> pass: The copy explicitly states '3M+ views and no conversions?', which directly matches the required 'views-without-conversions' message.",
+    "source_id": "ad_132 in scope_1089 [verified_pass]",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_132 passes the creative rule. ad_132 delivers $8.17 cost_per_outcome with 6.35% publish failure rate (within 10% limit). No change needed."
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "element": "CTA",
+    "proposed_change": "Keep CTA 'Try the campaign exercise' as-is. It aligns with the sandbox-exercise action and the views-without-conversions theme.",
+    "reference": "ad_132 CTA 'Try the campaign exercise' is action-oriented and consistent with the sandbox publish flow.",
+    "source_id": "ad_132 in scope_1089 [verified_pass]",
+    "support": "hypothesis",
+    "support_note": "No completed comparison varied CTA independently. To establish: test 'Try the campaign exercise' vs 'Start the sandbox now' on cost_per_outcome while holding copy and media fixed."
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "element": "draft-to-publish step placement",
+    "proposed_change": "Do NOT add a draft-to-publish step before the high-level benefit. The current copy leads with the pain point ('3M+ views and no conversions?') before any process language. ad_131's copy leads with the process ('Use the sandbox exercise to take your first campaign from draft to published') and failed the theme rule. The benefit-first structure is what makes ad_132 pass.",
+    "reference": "ad_131 copy 'New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.' failed theme_match; ad_132 copy '3M+ views and no conversions?' passed by leading with the specific scenario.",
+    "source_id": "ad_131 in scope_1089 [verified_fail]",
+    "support": "established",
+    "support_note": "Side-by-side comparison showed ad_131's process-first copy (draft-to-publish before benefit) failed the creative rule, while ad_132's benefit-first copy passed. The completed comparison changed exactly this element (copy structure) and the result supports keeping benefit-first."
+   },
+   {
+    "ad_variant_id": "ad_131",
+    "element": "copy",
+    "proposed_change": "Do not fund ad_131. Its copy and image fail the required 'views-without-conversions creative and copy' rule. If repurposed, rewrite to lead with the specific views-without-conversions scenario as ad_132 does.",
+    "reference": "theme_match 'views-without-conversions creative and copy' -> fail: The copy 'New to LinkedIn Campaign Manager? Use the sandbox exercise...' and image text 'Cut the bull$pend.' focus on onboarding and general waste, not the specific 'views-without-conversions' scenario.",
+    "source_id": "ad_131 in scope_1089 [verified_fail]",
+    "support": "established",
+    "support_note": "Completed side-by-side comparison confirmed ad_131 fails the creative rule. It is ineligible for the placement review."
+   }
+  ],
+  "proposed_test": null,
+  "answer_note": "Fund ad_132 in scope_1089 \u2014 it is the only eligible ad. It passes the 'views-without-conversions creative and copy' rule (verified_pass), delivers $8.17 cost_per_outcome, and has a 6.35% first_sandbox_publish_failure_rate (within the 10% limit). Keep visible: the copy '3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads', the CTA 'Try the campaign exercise', and the media image. The draft-to-publish step should NOT appear before the high-level benefit \u2014 ad_131's process-first structure failed the theme rule while ad_132's benefit-first structure passed. No test proposed; the completed side-by-side comparison already establishes the recommendation."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 7.94,
+  "input_tokens": 1125,
+  "output_tokens": 1091,
+  "thinking_tokens": 0,
+  "total_tokens": 2216,
+  "attempts": 1,
+  "media": "",
+  "key": "15d2478f15e0e264c331cb6c",
+  "ts": "2026-12-13T03:01:20Z"
+ }
+}

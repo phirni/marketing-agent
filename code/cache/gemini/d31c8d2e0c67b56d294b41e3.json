@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_221",
+    "element": "visual_present \u2014 shared meal table",
+    "proposed_change": "Keep as-is. The shared meal table visual (plates of sandwiches, fruit, and drinks at 5.40\u201310.40s) passes the creative rule and the ad is eligible for live spend.",
+    "reference": "ad-limit_939: 'The table is visibly covered with plates of sandwiches, fruit, and drinks. at 5.40-10.40s'",
+    "source_id": "ad_221",
+    "support": "established",
+    "support_note": "ab-test_391 completed: ad_221 delivered 82 outcomes at $8.10 each with substitution_rate 6.38% (\u226410%). It is the only eligible creative and is the current allocation."
+   },
+   {
+    "ad_variant_id": "ad_220",
+    "element": "visual_present \u2014 shared meal table",
+    "proposed_change": "Do not go live. Although ad_220 achieved a lower cost_per_outcome ($6.04 vs $8.10), it fails the creative rule: only a single mug is visible on the table, not a shared meal (frames 4.90\u201310.50s). The visual must be corrected before this creative can be served.",
+    "reference": "ad-limit_940: 'While a table is visible, there is no shared meal or food on it; only a single mug is present. (frames checked 4.90-10.50s)'",
+    "source_id": "ad_220",
+    "support": "established",
+    "support_note": "ab-test_391 completed: ad_220 delivered 110 outcomes at $6.04 each with substitution_rate 7.41% (\u226410%), but the creative rule ad-limit_940 is a verified_fail. The performance advantage is real but the creative is ineligible."
+   },
+   {
+    "ad_variant_id": "ad_220",
+    "element": "visual_present \u2014 shared meal table (fix)",
+    "proposed_change": "Replace the single-mug table shot with a table visibly covered with a shared meal (plates of food, fruit, drinks) matching the ad_221 treatment, then re-test against ad_221 to confirm the cost_per_outcome advantage holds with a compliant visual.",
+    "reference": "ad-limit_940 fail at 4.90\u201310.50s; ad_221 pass at 5.40\u201310.40s shows compliant alternative",
+    "source_id": "ad_220",
+    "support": "hypothesis",
+    "support_note": "The $6.04 vs $8.10 cost_per_outcome gap was measured with a non-compliant visual. It is unknown whether the advantage persists once the shared-meal-table rule is satisfied. A new A/B test (see proposed_test) would establish this."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_221 (control \u2014 compliant shared-meal-table visual, current creative)",
+    "ad_220-fixed (treatment \u2014 same copy, CTA, and placement as ad_220 but with the table visual replaced to show a shared meal with plates of food, fruit, and drinks, matching the ad_221 compliant treatment)"
+   ],
+   "varied": [
+    "Visual content of the shared-meal-table segment (single mug vs. full shared meal spread)"
+   ],
+   "held_fixed": [
+    "Copy: 'Check delivery for your ZIP code before building your first Amazon Grocery basket.'",
+    "CTA: 'Shop Now'",
+    "Placement: scope_1275",
+    "Offer and destination",
+    "Eligible randomized audience",
+    "Delivery dates and qualifying cohort",
+    "Video segment timing (4.90\u201310.50s)"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on fulfilled_eligible_first_grocery_order. If ad_220-fixed achieves cost_per_outcome \u2264 ad_221's cost_per_outcome AND substitution_rate \u2264 10%, promote ad_220-fixed. If ad_220-fixed fails the creative rule or substitution_rate > 10%, retain ad_221. If cost_per_outcome is within \u00b110% and substitution_rate \u2264 10% for both, retain ad_221 (no material difference)."
+  },
+  "answer_note": "WHAT RAN: A/B test ab-test_391 compared ad_221 (delivery_2229) and ad_220 (delivery_2230) in scope_1275, same audience, placement, offer, destination, and CTA. Both played the 4.90\u201310.50s video window. WHAT CHANGED: The single varied element was the video creative's visual presentation \u2014 specifically the shared-meal-table segment. ad_221 showed a table covered with plates of sandwiches, fruit, and drinks (5.40\u201310.40s, pass); ad_220 showed only a single mug on the table (4.90\u201310.50s, fail). WHAT THE TRIAL MEASURED: cost_per_outcome on fulfilled_eligible_first_grocery_order with substitution_rate \u2264 10% as secondary limit. RESULTS: ad_220 achieved $6.04/outcome (110 outcomes, 7.41% substitution) \u2014 25% cheaper per outcome than ad_221 at $8.10/outcome (82 outcomes, 6.38% substitution). Both arms met the substitution limit. HOWEVER, ad_220 fails the creative rule (ad-limit_940) and cannot go live. WHAT CAN GO LIVE TODAY: Only ad_221 ($8.10/outcome, eligible, compliant). Today's $160 allocation to ad_221 in scope_1275 is correct. NEXT TEST: Fix ad_220's visual to show a compliant shared meal, then re-run the A/B to determine whether the cost advantage survives the creative correction. Segment CTA-click data shows ad_220's 6.70\u20138.89s segment drove the most clicks (83) vs. ad_221's 70 in the same window, suggesting the ad_220 creative had stronger mid-video engagement even with the non-compliant visual."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.2,
+  "input_tokens": 1686,
+  "output_tokens": 1531,
+  "thinking_tokens": 0,
+  "total_tokens": 3217,
+  "attempts": 1,
+  "media": "",
+  "key": "d31c8d2e0c67b56d294b41e3",
+  "ts": "2026-12-13T02:51:26Z"
+ }
+}

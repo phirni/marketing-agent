@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_168",
+    "element": "Opening copy line",
+    "proposed_change": "Keep the opening line \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\" as the lead sentence. This is the single edit that drove the cost-per-outcome improvement from $9.61 to $4.44 (54% reduction) while dealer_no_show_rate stayed at 17.14% (within 18% limit).",
+    "reference": "ab-test_632: ad_168 (arm_02) added opening line vs ad_75 (arm_01) control; $4.44 vs $9.61 per outcome; no-show 17.14% vs 16.67%",
+    "source_id": "ab-test_632",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_632 varied exactly the opening copy line. Arm B (ad_168) beat Arm A (ad_75) on primary metric cost_per_outcome ($4.44 vs $9.61) and met secondary limit (17.14% <= 18%). All other elements held fixed."
+   },
+   {
+    "ad_variant_id": "ad_168",
+    "element": "CTA label",
+    "proposed_change": "Keep CTA \"Learn More\" unchanged. No evidence in the brief that CTA was varied or that a different CTA would improve outcomes.",
+    "reference": "Both ad_168 and ad_75 share CTA \"Learn More\"; held fixed in ab-test_632.",
+    "source_id": "ab-test_632",
+    "support": "hypothesis",
+    "support_note": "CTA was never varied in any completed comparison. A test varying CTA (e.g., \"Book Now\" vs \"Learn More\") would be needed to establish whether CTA copy impacts cost_per_outcome."
+   },
+   {
+    "ad_variant_id": "ad_168",
+    "element": "Media image",
+    "proposed_change": "Keep current media image. No evidence in the brief that image was varied or that an alternative image would improve outcomes.",
+    "reference": "Both ad_168 and ad_75 share the same media asset; held fixed in ab-test_632.",
+    "source_id": "ab-test_632",
+    "support": "hypothesis",
+    "support_note": "Media image was never varied in any completed comparison. A test swapping the image while holding copy fixed would be needed to establish image impact on cost_per_outcome."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_168 copy with opening line \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\" + CTA \"Learn More\"",
+    "Arm B: ad_168 copy with opening line \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\" + CTA \"Book Your Test Drive\""
+   ],
+   "varied": [
+    "CTA label (\"Learn More\" vs \"Book Your Test Drive\")"
+   ],
+   "held_fixed": [
+    "Opening copy line",
+    "Body copy",
+    "Media image",
+    "Audience eligibility (Small fleet buyers planning a van replacement)",
+    "Platform and placement",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Select the arm with lower cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, provided dealer_no_show_rate <= 18%. If both arms meet the secondary limit, adopt the lower cost_per_outcome arm. If neither meets the secondary limit, retain the current ad_168 configuration."
+  },
+  "answer_note": "The account team's claim is supported. ab-test_632 is a completed, controlled comparison that varied exactly one element\u2014the addition of the opening line \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\"\u2014and showed a 54% reduction in cost_per_outcome ($9.61 \u2192 $4.44) with dealer_no_show_rate remaining within the 18% limit (17.14%). This is an established finding. The opening line likely works because it adds a direct action prompt (\"book a test drive\") and a trust signal (\"participating dealer\") before the existing body copy. To repeat this pattern, the same opening-line technique could be tested on other vehicle campaigns targeting fleet buyers, but no such comparison exists in the brief. The proposed test would explore whether the CTA label can be further optimized on top of the established copy improvement."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.2,
+  "input_tokens": 1234,
+  "output_tokens": 1104,
+  "thinking_tokens": 0,
+  "total_tokens": 2338,
+  "attempts": 1,
+  "media": "",
+  "key": "9b8a97d16e444f66845507dd",
+  "ts": "2026-12-13T02:55:33Z"
+ }
+}

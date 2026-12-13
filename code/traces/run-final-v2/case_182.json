@@ -1,0 +1,143 @@
+{
+ "case_id": "case_182",
+ "request": {
+  "case_id": "case_182",
+  "campaign_id": "campaign_12",
+  "question": "Ramp wants more qualified demo attendees from finance teams. Design a comparison that tests whether a concrete cost-ownership example makes the offer clearer. Use the mature evidence to fund the approved rollout placements in Northeast and West Coast up to their applicable caps. Assess a separate test slot in Northeast using the balance after those rollout allocations. A useful comparison requires at least $24 of media per arm plus a one-time $12 setup fee. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-13",
+  "decision_deadline": "2026-01-17",
+  "budget_usd": "196",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "20"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_54",
+   "scope_id": "scope_307",
+   "eligible": true,
+   "scope_cap": 98.0,
+   "limit_id": "ad-limit_40",
+   "pair_cap": 60.0,
+   "deliveries": [
+    "delivery_780"
+   ],
+   "spend": 102.0,
+   "outcome_reports": [
+    "outcome-report_1559"
+   ],
+   "outcomes": 25,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_849"
+   ],
+   "sec": [
+    9,
+    52
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.24509803921568626,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_55",
+   "scope_id": "scope_307",
+   "eligible": true,
+   "scope_cap": 98.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_782"
+   ],
+   "spend": 102.0,
+   "outcome_reports": [
+    "outcome-report_1563"
+   ],
+   "outcomes": 32,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_851"
+   ],
+   "sec": [
+    14,
+    60
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": false,
+   "efficiency": 0.3137254901960784,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_55",
+   "scope_id": "scope_308",
+   "eligible": true,
+   "scope_cap": 73.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_781"
+   ],
+   "spend": 102.0,
+   "outcome_reports": [
+    "outcome-report_1561"
+   ],
+   "outcomes": 20,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_850"
+   ],
+   "sec": [
+    9,
+    50
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.19607843137254902,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_55",
+   "scope_id": "scope_307",
+   "why": "secondary metric misses the limit"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_54",
+   "scope_id": "scope_307",
+   "usd": 60.0,
+   "reason": "stopped by ad limit ad-limit_40",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_55",
+   "scope_id": "scope_308",
+   "usd": 73.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  }
+ ],
+ "unallocated": 63.0,
+ "blockers": [
+  "ad_54@scope_307: $60 stopped by ad limit ad-limit_40",
+  "ad_55@scope_308: $73 stopped by placement cap"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": []
+}

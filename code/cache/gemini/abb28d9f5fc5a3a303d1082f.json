@@ -1,0 +1,61 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_173",
+    "element": "headline_copy",
+    "proposed_change": "Keep the added lead-in 'Check available Air Monarch IV sizes before ordering.' in ad_173. It produced 120 outcomes at $5.32 vs 65 at $9.83 for ad_92, and return rate 9.17% is within the 10% limit. However, the test result cannot be credited to the copy change because the assignment was not clean.",
+    "reference": "ab-test_449 result: arm_02 (ad_173) $5.32/outcome, 9.17% return rate; assignment flagged not clean",
+    "source_id": "ab-test_449",
+    "support": "hypothesis",
+    "support_note": "The completed comparison showed a strong cost-per-outcome advantage ($5.32 vs $9.83) and return rate within limit (9.17% \u2264 10%), but the assignment was not clean, so the difference cannot be causally attributed to the copy change. A clean re-test is needed to establish this."
+   },
+   {
+    "ad_variant_id": "ad_92",
+    "element": "headline_copy",
+    "proposed_change": "Edit ad_92 to add the lead-in 'Check available Air Monarch IV sizes before ordering.' to match ad_173's copy, pending a clean test confirming the copy change drives the cost-per-outcome improvement.",
+    "reference": "ad_92 copy lacks the size-check lead-in present in ad_173; ad_92 cost_per_outcome $9.83 vs ad_173 $5.32",
+    "source_id": "ab-test_449",
+    "support": "hypothesis",
+    "support_note": "Same caveat as ad_173: the observed difference is promising but the test assignment was not clean. A clean re-test must confirm the copy change is causal before editing ad_92."
+   },
+   {
+    "ad_variant_id": "ad_173",
+    "element": "return_risk_mitigation",
+    "proposed_change": "Add a sizing-guidance line (e.g., 'True to size. Order your usual fit.') or a size-chart link in the ad copy to reduce the 9.17% return rate further and create headroom below the 10% limit.",
+    "reference": "eligible_air_monarch_iv_return_rate 50/545 = 9.17% for ad_173; only 0.83pp of headroom under the 10% cap",
+    "source_id": "ab-test_449",
+    "support": "hypothesis",
+    "support_note": "No completed comparison tested a sizing-guidance element. A follow-up test adding explicit fit guidance to the copy would establish whether return rate can be reduced while maintaining cost-per-outcome gains."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_173 copy \u2014 'Check available Air Monarch IV sizes before ordering. A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.' (treatment: size-check lead-in)",
+    "arm_B: ad_92 copy \u2014 'A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.' (control: no lead-in)"
+   ],
+   "varied": [
+    "Opening headline copy: presence or absence of 'Check available Air Monarch IV sizes before ordering.'"
+   ],
+   "held_fixed": [
+    "CTA ('Shop Now'), media image, body copy after the lead-in, market (California), channel, delivery dates, offer, budget per arm ($638.85 each), mutually exclusive assignment roster with clean one-assignment-per-subject reconciliation verified post-flight"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on retained_eligible_air_monarch_iv_order (count one kept eligible Air Monarch IV order after the return window). Secondary limit: eligible_air_monarch_iv_return_rate \u2264 10%. Declare arm_A the winner if its cost_per_outcome is lower than arm_B's AND arm_A's return rate \u2264 10%. If arm_A wins, adopt the size-check lead-in in scope_206. If arm_A's return rate exceeds 10%, no change ships regardless of cost-per-outcome."
+  },
+  "answer_note": "The completed comparison (ab-test_449) showed ad_173 with the size-check lead-in achieved $5.32/outcome vs ad_92's $9.83, and both arms met the \u226410% return-rate limit (9.17% and 9.35%). However, the assignment was flagged not clean, so the result cannot be credited to the copy change. Today's allocation is fixed at $125 to ad_173 in scope_206, which already carries the lead-in copy. The proposed test re-runs the same two-arm comparison with a clean, reconciled assignment roster to establish causality. A follow-up mitigation idea: add explicit sizing guidance to the copy to push the return rate further below the 10% cap and create headroom."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 8.57,
+  "input_tokens": 1311,
+  "output_tokens": 1224,
+  "thinking_tokens": 0,
+  "total_tokens": 2535,
+  "attempts": 1,
+  "media": "",
+  "key": "abb28d9f5fc5a3a303d1082f",
+  "ts": "2026-12-13T03:08:18Z"
+ }
+}

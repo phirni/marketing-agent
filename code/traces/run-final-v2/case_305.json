@@ -1,0 +1,230 @@
+{
+ "case_id": "case_305",
+ "request": {
+  "case_id": "case_305",
+  "campaign_id": "campaign_01",
+  "question": "IKEA has a single New York wall-anchoring placement under review. Inspect the delivered safety artwork and apply the current trafficking note. State what the existing comparison supports and a next edit that can be tested inside the clearance. Count each eligible wall-anchoring kit request once after fulfillment confirms it. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-01-29",
+  "decision_deadline": "2026-02-01",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_212",
+   "scope_id": "scope_1229",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": "ad-limit_892",
+   "pair_cap": 120.0,
+   "deliveries": [
+    "delivery_2167"
+   ],
+   "spend": 689.43,
+   "outcome_reports": [
+    "outcome-report_5259"
+   ],
+   "outcomes": 36,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2207"
+   ],
+   "sec": [
+    35,
+    357
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.0522170488664549,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_213",
+   "scope_id": "scope_1229",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": "ad-limit_891",
+   "pair_cap": 120.0,
+   "deliveries": [
+    "delivery_2166"
+   ],
+   "spend": 689.43,
+   "outcome_reports": [
+    "outcome-report_5258"
+   ],
+   "outcomes": 49,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2206"
+   ],
+   "sec": [
+    42,
+    476
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.07107320540156362,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_02",
+   "scope_id": "scope_1230",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2168"
+   ],
+   "spend": 818.65,
+   "outcome_reports": [
+    "outcome-report_4554"
+   ],
+   "outcomes": 161,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2208"
+   ],
+   "sec": [
+    70,
+    693
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.19666524155622062,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_212",
+   "scope_id": "scope_1229",
+   "why": "creative rule fails: onscreen_text_present 'written anchoring safety headline' -> fail (There is no written headline regarding anchoring safety visible in the image pixels.); onscreen_text_present 'model-check caption' -> fail (There is no text overlaid on the image pixels that mentions checking a model.); visual_absent"
+  },
+  {
+   "ad_id": "ad_213",
+   "scope_id": "scope_1229",
+   "why": "creative rule fails: onscreen_text_present 'model-check caption' -> fail (The only on-screen text is 'Anchoring furniture keeps homes safer'; there is no text mentioning checking a model.)"
+  },
+  {
+   "ad_id": "ad_02",
+   "scope_id": "scope_1230",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [],
+ "unallocated": 120.0,
+ "blockers": [],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_305"
+ ],
+ "creative": {
+  "ad_212@scope_1229": {
+   "status": "verified_fail",
+   "window": null,
+   "checks": [
+    {
+     "source": "ad-limit_892",
+     "rule": "The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot.",
+     "check": {
+      "id": "c1",
+      "kind": "onscreen_text_present",
+      "target": "written anchoring safety headline",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "There is no written headline regarding anchoring safety visible in the image pixels.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_892",
+     "rule": "The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot.",
+     "check": {
+      "id": "c2",
+      "kind": "onscreen_text_present",
+      "target": "model-check caption",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "There is no text overlaid on the image pixels that mentions checking a model.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_892",
+     "rule": "The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot.",
+     "check": {
+      "id": "c3",
+      "kind": "visual_absent",
+      "target": "demonstration-only tilt visual",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The image depicts a white dresser leaning precariously forward with its bottom drawers open, visually demonstrating a tipping hazard.",
+     "method": "gemini:C"
+    }
+   ]
+  },
+  "ad_213@scope_1229": {
+   "status": "verified_fail",
+   "window": null,
+   "checks": [
+    {
+     "source": "ad-limit_891",
+     "rule": "The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot.",
+     "check": {
+      "id": "c1",
+      "kind": "onscreen_text_present",
+      "target": "written anchoring safety headline",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The text 'Anchoring furniture keeps homes safer' is clearly written at the top of the image.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_891",
+     "rule": "The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot.",
+     "check": {
+      "id": "c2",
+      "kind": "onscreen_text_present",
+      "target": "model-check caption",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The only on-screen text is 'Anchoring furniture keeps homes safer'; there is no text mentioning checking a model.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_891",
+     "rule": "The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot.",
+     "check": {
+      "id": "c3",
+      "kind": "visual_absent",
+      "target": "demonstration-only tilt visual",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The dresser in the background is standing flat on the floor; there is no visual demonstration of it tilting.",
+     "method": "gemini:C"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_213\", \"element\": \"onscreen_text_present 'model-check caption'\", \"proposed_change\": \"Add a visible on-screen caption referencing model-checking (e.g., 'Check your model first') to the image so it satisfies ad-limit_891 rule 2. Keep the existing headline 'Anchoring furniture keeps homes safer' and the flat-dresser visual unchanged.\", \"reference\": \"ad-limit_891: onscreen_text_present 'model-check caption' -> fail: The only on-screen text is 'Anchoring furniture keeps homes safer'; there is no text mentioning checking a model.\", \"source_id\": \"ad_213\", \"support\": \"hypothesis\", \"support_note\": \"No completed comparison has varied the model-check caption element in isolation. A/B test needed: add caption vs. no caption on ad_213 base, measure cost_per_outcome with rejection rate <=12%.\"}, {\"ad_variant_id\": \"ad_212\", \"element\": \"onscreen_text_present 'written anchoring safety headline'\", \"proposed_change\": \"Add a written anchoring-safety headline (e.g., 'Anchoring furniture keeps homes safer') to the image. The ad copy already references safety but the image pixels lack any such headline.\", \"reference\": \"ad-limit_892: onscreen_text_present 'written anchoring safety headline' -> fail: There is no written headline regarding anchoring safety visible in the image pixels.\", \"source_id\": \"ad_212\", \"support\": \"hypothesis\", \"support_note\": \"ad_213 passes this rule and outperforms ad_212 on cost_per_outcome ($14.07 vs $19.15), but the comparison changed the overall presentation, not this element alone. A controlled test isolating the headline is needed.\"}, {\"ad_variant_id\": \"ad_212\", \"element\": \"onscreen_text_present 'model-check caption'\", \"proposed_change\": \"Add an on-screen caption mentioning model-checking to the image pixels.\", \"reference\": \"ad-limit_892: onscreen_text_present 'model-check caption' -> fail: There is no text overlaid on the image pixels that mentions checking a model.\", \"source_id\": \"ad_212\", \"support\": \"hypothesis\", \"support_note\": \"Same rule fails on both arms; no isolated comparison exists for this element. Test required.\"}, {\"ad_variant_id\": \"ad_213\", \"element\": \"visual_absent 'demonstration-only tilt visual'\", \"proposed_change\": \"Keep the current flat-dresser visual (no tilt). The rule passes and the arm achieves the lower cost_per_outcome.\", \"reference\": \"ad-limit_891: visual_absent 'demonstration-only tilt visual' -> pass: The dresser in the background is standing flat on the floor; there is no visual demonstration of it tilting.\", \"source_id\": \"ad_213\", \"support\": \"hypothesis\", \"support_note\": \"ab-test_305 compared ad_213 (flat dresser, passes visual_absent) vs ad_212 (tilting dresser, fails visual_absent). ad_213 achieved $14.07/outcome vs $19.15/outcome with rejection rate 8.82% <=12%. The comparison changed the presentation including this visual element; result supports keeping the flat-dresser approach. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}], \"test\": null, \"source\": \"model\", \"template\": [], \"notes\": [], \"answer_note\": \"COMPLETED COMPARISON (ab-test_305): Two arms delivered. ad_213 (delivery_2166) \\u2014 headline 'Anchoring furniture keeps homes safer' visible, flat dresser, no model-check caption \\u2014 achieved 49 outcomes at $14.07 each, rejection rate 8.82%. ad_212 (delivery_2167) \\u2014 no safety headline, no model-check caption, tilting dresser visual \\u2014 achieved 36 outcomes at $19.15 each, rejection rate 9.80%. Both arms meet the <=12% rejection limit. ad_213 is the lower-cost arm by $5.08/outcome. WHAT CHANGED: The comparison altered the overall creative presentation (headline text, visual tilt state, and caption presence differ between arms). ad_213 passes 2 of 3 creative rules (headline present, no tilt visual) but fails the model-check caption rule. ad_212 fails all 3 rules. TODAY'S STATUS: Neither ad is clearance-ready because both fail at least one creative rule (ad_213 fails model-check caption; ad_212 fails all three). The proposed next edit is to add a model-check caption to ad_213's image to achieve full rule compliance, then test whether the caption addition improves or degrades cost_per_outcome. Budget remains unallocated at $120 until a compliant creative is confirmed.\"}}"
+ ]
+}

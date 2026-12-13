@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_154",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Keep the opening line \"Check whether your Android model qualifies before starting an estimate.\" as the lead sentence in ad_154. This edit reduced cost_per_outcome from $8.71 to $3.83 (\u221256%) while invalid_estimate_rate stayed at 6.90% (\u22648%).",
+    "reference": "ab-test_318: ad_154 $3.83/outcome vs ad_37 $8.71/outcome; invalid_estimate_rate 6.90% vs 7.02%",
+    "source_id": "ab-test_318",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_318 changed exactly one element (added opening qualification line). Primary metric cost_per_outcome improved 56% and secondary limit invalid_estimate_rate \u22648% was met by both arms. Result directly supports keeping this edit."
+   },
+   {
+    "ad_variant_id": "ad_37",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Add the opening line \"Check whether your Android model qualifies before starting an estimate.\" to ad_37's copy to replicate the cost_per_outcome improvement seen in ab-test_318.",
+    "reference": "ad_37 currently lacks the opening line; ad_154 with the line achieved $3.83/outcome vs ad_37's $8.71/outcome",
+    "source_id": "ab-test_318",
+    "support": "established",
+    "support_note": "The same completed comparison that established the edit's value on ad_154 also shows ad_37 without the line at 2.3\u00d7 higher cost_per_outcome. Adding the line to ad_37 is the direct inverse of the tested change."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening qualification line \u2014 cross-geography repeat",
+    "proposed_change": "Test the opening line \"Check whether your Android model qualifies before starting an estimate.\" in additional geographies or audiences beyond California to confirm the effect is not geography-specific.",
+    "reference": "ab-test_318 ran only in California on 2026-10-23",
+    "source_id": "ab-test_318",
+    "support": "hypothesis",
+    "support_note": "The established result is from a single geography (California) and single date. A test in a second geography (e.g., Texas or Florida) with the same two-arm design would establish generalizability."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_37 copy (no opening line) \u2014 control",
+    "Arm B: ad_37 copy with opening line \"Check whether your Android model qualifies before starting an estimate.\" added \u2014 treatment"
+   ],
+   "varied": [
+    "Opening line in ad copy (present vs absent)"
+   ],
+   "held_fixed": [
+    "CTA label (\"Check trade-in value\")",
+    "Body copy (\"Save on a new iPhone 18 Pro by trading in your Android phone.\")",
+    "Media asset",
+    "Audience eligibility",
+    "Platform and placement",
+    "Geography (new geography, e.g., Texas)",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Adopt the opening line in the new geography if cost_per_outcome for Arm B is at least 20% lower than Arm A and invalid_estimate_rate for Arm B remains \u22648%. If cost_per_outcome improvement is <20% or invalid_estimate_rate exceeds 8%, retain the original copy and investigate audience or creative-fit differences."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_318 changed exactly one element \u2014 adding the opening line \"Check whether your Android model qualifies before starting an estimate.\" \u2014 and cost_per_outcome dropped from $8.71 (ad_37) to $3.83 (ad_154), a 56% improvement, with invalid_estimate_rate well under the 8% cap in both arms (7.02% and 6.90%). This is an established result. The line can be repeated in ad_37 (same scope, same audience) and tested in additional geographies to confirm generalizability beyond California."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.32,
+  "input_tokens": 1177,
+  "output_tokens": 1052,
+  "thinking_tokens": 0,
+  "total_tokens": 2229,
+  "attempts": 1,
+  "media": "",
+  "key": "9b852167f8978123b761e7ba",
+  "ts": "2026-12-13T02:50:51Z"
+ }
+}

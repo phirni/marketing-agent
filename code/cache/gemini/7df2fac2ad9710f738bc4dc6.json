@@ -1,0 +1,66 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_201",
+    "element": "camera_angle",
+    "proposed_change": "Keep as-is. Side-profile angle at 33.45\u201335.20s satisfies ad-limit_826 and drives $9.94 cost_per_outcome with 6.35% return rate.",
+    "reference": "shot log: side_profile at 33.45-34.70s, 34.70-35.20s",
+    "source_id": "ab-test_192",
+    "support": "established",
+    "support_note": "ab-test_192 completed comparison: ad_201 (side_profile) beat ad_200 (three_quarter) on primary metric ($9.94 vs $13.45 cost_per_outcome) while both arms met the \u226410% return-rate limit. Camera angle was the varied element."
+   },
+   {
+    "ad_variant_id": "ad_200",
+    "element": "camera_angle",
+    "proposed_change": "Retire. Three-quarter angle (0.40\u20134.40s) fails ad-limit_825 visual rule and produced 35% higher cost_per_outcome ($13.45 vs $9.94).",
+    "reference": "shot log: three_quarter 0.40-4.40s; ad-limit_825 visual_present 'side-on (profile) camera angle of the wearer' -> fail",
+    "source_id": "ab-test_192",
+    "support": "established",
+    "support_note": "ab-test_192 confirmed ad_200 fails the creative rule and underperforms on cost_per_outcome. No further testing needed; retire."
+   },
+   {
+    "ad_variant_id": "ad_201",
+    "element": "cta_click_placement_in_video",
+    "proposed_change": "Test moving the CTA overlay earlier, appearing at ~32.0s instead of later in the clip, to capture the 14913\u219211781 play window (video-segment_561) where drop-off is steepest.",
+    "reference": "video-segment_561 31.70-33.01s plays 14913->11781, CTA clicks 47; video-segment_562 33.01-34.61s plays 11781->9246, CTA clicks 78",
+    "source_id": "ab-test_192",
+    "support": "hypothesis",
+    "support_note": "No completed test varied CTA timing. Segment 561 shows the largest absolute viewer drop (3132 viewers) with only 47 CTA clicks, suggesting earlier CTA exposure could lift clicks. A two-arm test is needed to establish."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_201 as-is (CTA overlay appears at current timing, ~33.0s onward)",
+    "arm_B: ad_201 with CTA overlay moved to appear at 32.0s (earlier in video-segment_561)"
+   ],
+   "varied": [
+    "CTA overlay timing within the video (single element change)"
+   ],
+   "held_fixed": [
+    "creative (ad_201 video, side-profile angle, copy, CTA text 'Shop now')",
+    "audience (eligible randomized California open-ear cohort)",
+    "placement (scope_1161)",
+    "offer and destination",
+    "budget ($150/day)",
+    "delivery dates"
+   ],
+   "decision_rule": "Primary: cost_per_outcome on retained_eligible_soundgear_clips_order. Arm B wins if it achieves \u226515% lower cost_per_outcome than arm A at 95% confidence. Secondary: eligible_soundgear_clips_return_rate must remain \u226410% for the winning arm. If arm B fails either threshold, keep ad_201 as-is."
+  },
+  "answer_note": "Only ad_201 is eligible to buy today. Completed trial ab-test_192 established that ad_201's side-profile camera angle (33.45\u201335.20s) passes the creative rule and delivers $9.94 cost_per_outcome vs ad_200's $13.45 (three_quarter angle, 0.40\u20134.40s, rule fail). Both arms met the \u226410% return-rate limit (6.35% and 6.67%). Today's $150 stays on ad_201. The proposed follow-up test varies CTA overlay timing to address the steep viewer drop-off in segment 561 (14913\u219211781 plays, only 47 CTA clicks)."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.26,
+  "input_tokens": 1948,
+  "output_tokens": 1174,
+  "thinking_tokens": 0,
+  "total_tokens": 3122,
+  "attempts": 1,
+  "media": "",
+  "key": "7df2fac2ad9710f738bc4dc6",
+  "ts": "2026-12-13T02:48:33Z"
+ }
+}

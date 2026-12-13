@@ -1,0 +1,73 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_55",
+    "element": "CTA",
+    "proposed_change": "Keep CTA 'Request a demo' \u2014 it is the only CTA that passes the creative rule and makes ad_55 eligible for the Northeast Ramp follow-up slot.",
+    "reference": "ad-limit_644: cta_equals 'Request a demo' -> pass: served CTA is 'Request a demo'",
+    "source_id": "ad_55",
+    "support": "established",
+    "support_note": "Completed comparison: ad_54 with CTA 'Learn More' failed the creative rule (ad-limit_647 cta_equals fail), while ad_55 with 'Request a demo' passed (ad-limit_644 cta_equals pass). Only ad_55 is eligible. ad_55 no-show rate 16.98% is within the 20% secondary limit."
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "element": "Headline / body copy",
+    "proposed_change": "Keep copy 'Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Explore it in a demo.' \u2014 it names the product, audience, and demo action.",
+    "reference": "ad_55 copy text; ad-limit_644 onscreen_text_present pass",
+    "source_id": "ad_55",
+    "support": "established",
+    "support_note": "ad_55 is the only eligible ad and delivers 24 outcomes at $13.15 each with a 16.98% no-show rate, meeting the secondary limit. Copy passed the onscreen text rule."
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "element": "Media image (provider/model dimension text)",
+    "proposed_change": "Keep the image detail showing 'Trace changes by provider and model.' below the main headline \u2014 it satisfies the onscreen text requirement for provider and model tracing.",
+    "reference": "ad-limit_644: onscreen_text_present 'provider and model used as dimensions for tracing AI spend' -> pass",
+    "source_id": "ad_55",
+    "support": "established",
+    "support_note": "Creative rule ad-limit_644 onscreen_text_present passed for ad_55. The image detail is required for eligibility and must remain."
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "element": "CTA",
+    "proposed_change": "If ad_54 were to be revived, change CTA from 'Learn More' to 'Request a demo' to pass the creative rule. As-is, ad_54 is ineligible.",
+    "reference": "ad-limit_647: cta_equals 'Request a demo' -> fail: served CTA is 'Learn More'",
+    "source_id": "ad_54",
+    "support": "hypothesis",
+    "support_note": "No completed test exists where ad_54 ran with CTA 'Request a demo'. A/B test needed: ad_54 copy with CTA changed to 'Request a demo' vs. ad_55 as-is, measuring cost_per_outcome on attended_qualified_token_spend_demo with no-show rate <= 20%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_54 copy with CTA changed to 'Request a demo' (media image unchanged)",
+    "ad_55 as-is (control)"
+   ],
+   "varied": [
+    "ad copy and CTA (ad_54 copy + 'Request a demo' CTA vs. ad_55 copy + 'Request a demo' CTA)"
+   ],
+   "held_fixed": [
+    "scope_1115 targeting",
+    "media image style (both use media image)",
+    "creative rules ad-limit_644 / ad-limit_647",
+    "budget allocation"
+   ],
+   "decision_rule": "Select the arm with lower cost_per_outcome on attended_qualified_token_spend_demo, provided qualified_demo_no_show_rate <= 20%. If difference is not statistically significant at 95% confidence, retain ad_55 as the incumbent."
+  },
+  "answer_note": "ad_55 is the only eligible ad for the Northeast Ramp follow-up slot. It passes both creative rules (onscreen provider/model text and CTA 'Request a demo') and meets the secondary limit (no-show rate 16.98% <= 20%). All artwork elements in ad_55 should remain: the headline copy naming Ramp Token Spend Management, the 'Trace changes by provider and model.' image detail, and the 'Request a demo' CTA. ad_54 is excluded because its served CTA 'Learn More' fails the creative rule. Today's fixed allocation ($108 to ad_55 in scope_1115, $22 unallocated) is unchanged."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.99,
+  "input_tokens": 1113,
+  "output_tokens": 1157,
+  "thinking_tokens": 0,
+  "total_tokens": 2270,
+  "attempts": 1,
+  "media": "",
+  "key": "e29e70fc7eb340d9c77372f9",
+  "ts": "2026-12-13T03:02:17Z"
+ }
+}

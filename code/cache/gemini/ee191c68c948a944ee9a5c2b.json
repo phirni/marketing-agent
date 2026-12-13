@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_176",
+    "element": "Opening line + CTA (combined edit)",
+    "proposed_change": "Keep the current ad_176 creative as-is: opening line \"Picking up one tiramisu tea? Check which drinks your shop has available.\" plus CTA \"Learn More\". This combination is the proven winner.",
+    "reference": "ab-test_123 arm_02: $3.74/outcome vs $7.77 for ad_102; cancellation rate 7.50% \u2264 8%",
+    "source_id": "ab-test_123",
+    "support": "established",
+    "support_note": "Completed A/B test changed the opening line and CTA simultaneously; ad_176 cut cost_per_outcome by 52% ($7.77\u2192$3.74) while keeping cancellation rate under 8%."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening line (\"Picking up one tiramisu tea? Check which drinks your shop has available.\")",
+    "proposed_change": "Replicate this opening-line pattern for other featured drinks (e.g., seasonal specials) by personalizing the hook to the specific product and adding a shop-availability nudge.",
+    "reference": "ab-test_123 showed the opening line + CTA edit drove the improvement; the opening line alone has not been isolated.",
+    "source_id": "ab-test_123",
+    "support": "hypothesis",
+    "support_note": "The test changed two elements at once (opening line and CTA). A follow-up test isolating the opening line would establish whether it alone drives the lift."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "CTA (\"Learn More\" vs none)",
+    "proposed_change": "Replicate adding a \"Learn More\" CTA to other CHAGEE ads that currently run without a CTA label.",
+    "reference": "ab-test_123 showed ad_176 with \"Learn More\" CTA outperformed ad_102 with no CTA; CTA effect not isolated.",
+    "source_id": "ab-test_123",
+    "support": "hypothesis",
+    "support_note": "CTA was changed simultaneously with the opening line. A test isolating CTA alone would confirm its independent contribution."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_176 copy with opening line \"Picking up one tiramisu tea? Check which drinks your shop has available.\" but CTA removed (no label)",
+    "Arm B: ad_176 copy with opening line retained and CTA \"Learn More\" retained (current ad_176)"
+   ],
+   "varied": [
+    "CTA label (present \"Learn More\" vs absent)"
+   ],
+   "held_fixed": [
+    "Opening line copy",
+    "Body copy",
+    "Media image",
+    "Audience eligibility",
+    "Platform and placement",
+    "Delivery dates",
+    "Offer",
+    "Total arm spend"
+   ],
+   "decision_rule": "If Arm B cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order is lower than Arm A and paid_pickup_cancellation_rate \u2264 8% in both arms, the CTA is confirmed as a contributing factor. If Arm A matches or beats Arm B on cost_per_outcome, the opening line alone is sufficient and the CTA can be dropped."
+  },
+  "answer_note": "The account team can claim that the combined edit (adding the opening line \"Picking up one tiramisu tea? Check which drinks your shop has available.\" and a \"Learn More\" CTA) improved cost_per_outcome from $7.77 to $3.74 (\u221252%) in ab-test_123, with cancellation rate within limits (7.50% \u2264 8%). This is established as a package effect. Because two elements changed simultaneously, we cannot yet attribute the lift to either the opening line or the CTA alone. To repeat the win elsewhere, keep ad_176's format as the template. To isolate which element drives the result, run the proposed test varying only the CTA while holding the opening line constant."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.7,
+  "input_tokens": 1258,
+  "output_tokens": 1005,
+  "thinking_tokens": 0,
+  "total_tokens": 2263,
+  "attempts": 1,
+  "media": "",
+  "key": "ee191c68c948a944ee9a5c2b",
+  "ts": "2026-12-13T02:47:09Z"
+ }
+}

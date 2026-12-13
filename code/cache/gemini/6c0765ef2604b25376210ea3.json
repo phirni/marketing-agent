@@ -1,0 +1,82 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_167",
+    "element": "opening_caption",
+    "proposed_change": "Keep the added opening line 'Visit the Panchvati parlour in Nashik for this campaign.' \u2014 it is the only element varied in ab-test_457 and the treatment arm achieved $4.35/outcome vs $7.34 control, but the test is not clean so this cannot yet be credited.",
+    "reference": "ab-test_457 result: arm_02 $4.35/outcome vs arm_01 $7.34/outcome; assignment audit flagged not clean",
+    "source_id": "ab-test_457",
+    "support": "hypothesis",
+    "support_note": "The comparison result favors the opening line (41% lower cost_per_outcome) but the assignment audit found the roster not clean, so the difference cannot be credited to the change. A clean re-test with verified disjoint subject assignment is needed to establish this."
+   },
+   {
+    "ad_variant_id": "ad_167",
+    "element": "storefront_image_address",
+    "proposed_change": "Replace the Sambhajinagar address ('PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA-431136') with the correct Nashik/Panchvati address before the next booking.",
+    "reference": "ad-limit_706 visual_absent 'a store address other than the Nashik address' -> fail",
+    "source_id": "ad_167",
+    "support": "hypothesis",
+    "support_note": "Creative rule failure is verified but no completed comparison isolates the address fix. Test: run corrected-address artwork vs current artwork, same copy, measure cost_per_outcome with invalid_campaign_code_rate <=10%."
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "element": "storefront_image_address",
+    "proposed_change": "Replace the Sambhajinagar address with the correct Nashik/Panchvati address before the next booking.",
+    "reference": "ad-limit_705 visual_absent 'a store address other than the Nashik address' -> fail",
+    "source_id": "ad_71",
+    "support": "hypothesis",
+    "support_note": "Same verified creative rule failure as ad_167. No completed comparison isolates this element. Must be corrected before any funded booking."
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "element": "cta",
+    "proposed_change": "Change CTA from 'Learn more' to the supplied CTA unchanged, as required by the creative clearance rule cta_equals.",
+    "reference": "ad-limit_705 cta_equals 'supplied CTA unchanged' -> fail: served CTA is 'Learn more'",
+    "source_id": "ad_71",
+    "support": "hypothesis",
+    "support_note": "Creative rule failure verified. No completed comparison isolates CTA impact. Must be corrected to pass clearance for the next booking."
+   },
+   {
+    "ad_variant_id": "ad_167",
+    "element": "cta",
+    "proposed_change": "Change CTA from 'Learn more' to the supplied CTA unchanged, as required by the creative clearance rule cta_equals.",
+    "reference": "ad-limit_706 cta_equals 'supplied CTA unchanged' -> fail: served CTA is 'Learn more'",
+    "source_id": "ad_167",
+    "support": "hypothesis",
+    "support_note": "Creative rule failure verified. No completed comparison isolates CTA impact. Must be corrected to pass clearance for the next booking."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_71 copy (single caption 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.') with corrected Nashik address on storefront image and supplied CTA",
+    "arm_B: ad_167 copy (added opening 'Visit the Panchvati parlour in Nashik for this campaign.' before original caption) with corrected Nashik address on storefront image and supplied CTA"
+   ],
+   "varied": [
+    "opening caption line (presence vs absence of 'Visit the Panchvati parlour in Nashik for this campaign.')"
+   ],
+   "held_fixed": [
+    "storefront image (corrected Nashik address, full uncropped)",
+    "CTA (supplied CTA unchanged)",
+    "offer, market, channel, delivery dates",
+    "mutually exclusive subject assignment with verified disjoint roster"
+   ],
+   "decision_rule": "Fund the arm with lower cost_per_outcome on verified_eligible_in_store_purchase, provided invalid_campaign_code_rate <=10% in that arm. If both arms meet the secondary limit, select the lower cost_per_outcome. If neither meets the secondary limit, do not fund either and re-diagnose campaign code flow."
+  },
+  "answer_note": "RECONCILIATION: ab-test_457 compared ad_71 (control, $7.34/outcome, 9.17% invalid code rate) vs ad_167 (treatment with added opening line, $4.35/outcome, 8.41% invalid code rate). Both arms meet the <=10% secondary limit. However, the assignment audit found the roster not clean, so the $2.99/outcome advantage cannot be credited to the opening line. Both ads fail creative clearance: (1) storefront image displays a Sambhajinagar address instead of Nashik, (2) CTA is 'Learn more' instead of the supplied CTA, (3) ad_167 also fails the text_anywhere rule for the supplied Nashik caption. STOREFRONT ARTWORK CLEARANCE: Before funding either supplied caption, the storefront image must display the correct Nashik/Panchvati store address (not the Sambhajinagar address currently shown), the full uncropped storefront photo, and the supplied CTA must replace 'Learn more'. If the Nashik caption is funded, the text 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' must appear unchanged in the ad copy. The proposed test isolates the opening-line variable with all clearance failures corrected, using a verified clean assignment."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.24,
+  "input_tokens": 2003,
+  "output_tokens": 1506,
+  "thinking_tokens": 0,
+  "total_tokens": 3509,
+  "attempts": 1,
+  "media": "",
+  "key": "6c0765ef2604b25376210ea3",
+  "ts": "2026-12-13T02:52:53Z"
+ }
+}

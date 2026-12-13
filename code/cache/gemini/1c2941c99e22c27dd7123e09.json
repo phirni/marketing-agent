@@ -1,0 +1,76 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_165",
+    "element": "opening_line",
+    "proposed_change": "Keep the opening line \"Eligible adults can open the fantasy app to see the Battle Royale format.\" as the lead sentence.",
+    "reference": "ab-test_486: ad_165 ($3.25/outcome) vs ad_63 ($6.75/outcome); 52% cost reduction with rejection rate 4.35% \u2264 5%.",
+    "source_id": "ab-test_486",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly the opening line (and CTA); ad_165 outperformed ad_63 on cost_per_outcome ($3.25 vs $6.75) while meeting the \u22645% rejection limit."
+   },
+   {
+    "ad_variant_id": "ad_165",
+    "element": "cta",
+    "proposed_change": "Keep CTA \"Learn More\" rather than reverting to \"Install Now\".",
+    "reference": "ab-test_486: ad_165 CTA \"Learn More\" vs ad_63 CTA \"Install Now\"; ad_165 achieved $3.25/outcome vs $6.75.",
+    "source_id": "ab-test_486",
+    "support": "established",
+    "support_note": "CTA change was part of the tested edit in ab-test_486; the winning arm used \"Learn More\" and met both primary and secondary metrics."
+   },
+   {
+    "ad_variant_id": "ad_165",
+    "element": "opening_line",
+    "proposed_change": "Replicate the \"Eligible adults can open the fantasy app\u2026\" opening-line pattern in other scope_183 ads or new ad variants targeting the same audience.",
+    "reference": "ab-test_486 result: 189 outcomes at $3.25 vs 91 outcomes at $6.75 on identical spend.",
+    "source_id": "ab-test_486",
+    "support": "hypothesis",
+    "support_note": "The test was run only in scope_183 on Facebook feed with audience \"Eligible adults exploring their first fantasy football app.\" Replication in other placements, audiences, or platforms has not been tested. A new A/B test adding the opening line to a different ad in a new scope would establish transferability."
+   },
+   {
+    "ad_variant_id": "ad_165",
+    "element": "opening_line_vs_cta_isolation",
+    "proposed_change": "Test the opening line alone (keeping CTA \"Install Now\") to isolate which of the two changes drove the cost improvement.",
+    "reference": "ab-test_486 changed two elements simultaneously: opening line and CTA.",
+    "source_id": "ab-test_486",
+    "support": "hypothesis",
+    "support_note": "The completed test confounded two edits. A follow-up test with only the opening line varied (CTA held at \"Install Now\") would establish whether the opening line alone accounts for the improvement."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_63 copy (no opening line) + CTA \"Install Now\" (control)",
+    "Arm B: ad_165 copy (with opening line \"Eligible adults can open the fantasy app to see the Battle Royale format.\") + CTA \"Install Now\" (opening line only)"
+   ],
+   "varied": [
+    "opening_line (present vs absent)"
+   ],
+   "held_fixed": [
+    "CTA (\"Install Now\" in both arms)",
+    "body copy (\"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\")",
+    "media image",
+    "audience eligibility",
+    "platform and placement",
+    "delivery dates",
+    "total arm spend"
+   ],
+   "decision_rule": "If Arm B cost_per_outcome is lower than Arm A and install_eligibility_rejection_rate \u2264 5%, attribute improvement to the opening line alone. If Arm B does not beat Arm A on cost_per_outcome, the CTA change was the primary driver."
+  },
+  "answer_note": "The account team can claim that the creative edit in ab-test_486\u2014adding the opening line \"Eligible adults can open the fantasy app to see the Battle Royale format.\" and changing the CTA from \"Install Now\" to \"Learn More\"\u2014reduced cost per eligible attributed first app open from $6.75 to $3.25 (52% improvement) while keeping install_eligibility_rejection_rate at 4.35% (within the \u22645% limit). However, because two elements changed simultaneously, the individual contribution of each edit is not isolated. The opening-line pattern could be replicated in other ads or scopes, but this requires a new test to confirm transferability beyond the tested audience and placement."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 9.73,
+  "input_tokens": 1238,
+  "output_tokens": 1183,
+  "thinking_tokens": 0,
+  "total_tokens": 2421,
+  "attempts": 1,
+  "media": "",
+  "key": "1c2941c99e22c27dd7123e09",
+  "ts": "2026-12-13T02:53:29Z"
+ }
+}

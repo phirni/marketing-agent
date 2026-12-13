@@ -88,3 +88,22 @@ tool=Lor (Mirendil), web app interface
 model=anthropic/claude-opus-5-5
 Known limits: model observations are borderline in some cases (borderline verdicts may flip on a fresh live run; the submitted run is pinned by the cache). Remaining evaluator warnings are mostly missing creative recommendations in creative-themed questions and 48 requests whose test wording the templates do not cover.
 Note: summarized; no credentials appear in this log.
+
+## [2026-12-13T03:20:00Z] Creative-answer pass: audit, Qwen answers with validation, candidate run, archives
+
+User Prompt:
+We have time for a proper pass on the missing creative answers. Keep final-v1 ready as the fallback. Aim to have a verified candidate and the three submission files ready for my review and upload. Audit the 185 empty creative recommendations and 48 test warnings first. Determine which requests actually require those fields. Then use Qwen with the saved creative observations, case-specific metrics, and completed comparisons to answer the genuine omissions. For a few representative requests, compare a template answer with the model's answer and show where the model added useful, supported detail. Treat a creative observation as a hypothesis when the comparison doesn't establish its effect. Rerun all 500 cases and all 37 samples. Compare against final-v1 and report how many genuine omissions are fixed, why warnings remain, and whether any spend decisions changed. For the timestamp warnings, use existing evidence or rerun the specific check when a timestamp is required. Once the candidate passes, rebuild and verify the three archives, including a fresh transcript export. Leave final submission to me.
+
+Agent Response Summary:
+Saved final-v1 artifacts in checkpoints/final-v1 (output.csv, code.zip, chat_transcript.zip; git tag final-v1). Audit (evaluation/omissions_audit.md): the final-v1 evaluator actually reported 189 creative warnings (not 185 as previously stated) and 48 test warnings; only 53 and 23 were genuine requirements; rules in evaluation/requirements_audit.py, now used by the evaluator. Added agent/creative_answers.py: Qwen answers from a cutoff-limited case brief; Python validates ids, sources, quotes, timestamps, and allows 'established' only with a clean randomized completed comparison that changed that element and met the secondary limit. Comparisons now report contaminated assignment (e.g. ab-test_219) as not creditable. Timestamp warnings resolved from existing evidence (frames-checked window recorded). Candidate run run-final-v2: genuine omissions 53 -> 0 and 23 -> 0; 0 allocation changes vs final-v1; evaluator PASS 486 / WARN 14 / FAIL 0 (all 14 are unfunded pairs that failed a creative rule); samples 37/37 allocations, 270/270 metric rows, PASS 37; labelled creative pairs 26/26; cache-only rerun byte-identical. Cost of this pass about $0.06 (whole candidate run $0.094, 222 requests).
+
+Actions:
+- New: code/agent/creative_answers.py, code/evaluation/requirements_audit.py, omissions_audit.md, creative_answers_review.md
+- Changed: compose.py (assignment check), tests_design.py (price fallback), creative_rules.py (frames-checked evidence), evaluator (genuine-requirement warnings, shared-cap room, established check), usage_report.py (batch-share counting), main.py, README
+- Rebuilt code.zip, chat_transcript.zip (fresh session export, credential values redacted)
+
+Context:
+tool=Lor (Mirendil), web app interface
+model=anthropic/claude-opus-5-5
+Known gaps: case_275 brief does not use the Ford Pro UK peer ad although it was in the brief; 'established' depends on keyword overlap between the element and the comparison's changed element. The session export was taken before this turn's final reply, so that reply is missing from agent-trace.zip.
+Note: summarized; no credentials appear in this log.

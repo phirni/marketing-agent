@@ -1,0 +1,140 @@
+{
+ "case_id": "case_424",
+ "request": {
+  "case_id": "case_424",
+  "campaign_id": "campaign_10",
+  "question": "The account team credits a single creative edit for the improvement in unique confirmed AI factory guide downloads. What can we claim and where could we repeat it? Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-22",
+  "decision_deadline": "2026-08-25",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_157",
+   "scope_id": "scope_165",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_582"
+   ],
+   "spend": 544.24,
+   "outcome_reports": [
+    "outcome-report_1220"
+   ],
+   "outcomes": 108,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_673"
+   ],
+   "sec": [
+    28,
+    396
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.19844186388358076,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_46",
+   "scope_id": "scope_165",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_581"
+   ],
+   "spend": 544.24,
+   "outcome_reports": [
+    "outcome-report_1218"
+   ],
+   "outcomes": 52,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_672"
+   ],
+   "sec": [
+    24,
+    336
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.09554608261061297,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_47",
+   "scope_id": "scope_166",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_583"
+   ],
+   "spend": 462.6,
+   "outcome_reports": [
+    "outcome-report_1222"
+   ],
+   "outcomes": 128,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_674"
+   ],
+   "sec": [
+    28,
+    396
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2766969303934284,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_47",
+   "scope_id": "scope_166",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_157",
+   "scope_id": "scope_165",
+   "usd": 120.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_157@scope_165: $120 stopped by budget",
+  "ad_46@scope_165: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_424"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_157\", \"element\": \"Opening line added to ad copy\", \"proposed_change\": \"Keep the opening line \\\"Start here if you are planning AI factory infrastructure.\\\" as the lead sentence in ad_157. This is the single varied element in ab-test_424 and is associated with a 52% reduction in cost per outcome ($5.04 vs $10.47) and a 108% lift in unique confirmed downloads (108 vs 52) at equal spend.\", \"reference\": \"ab-test_424: Arm B (ad_157) added opening line; result $5.04/outcome vs $10.47/outcome; 108 vs 52 outcomes; failed_guide_delivery_rate 7.07% vs 7.14% (both \\u22648%).\", \"source_id\": \"ab-test_424\", \"support\": \"established\", \"support_note\": \"Completed A/B test ab-test_424 varied exactly one element (opening line), held all else fixed, and the result on the primary metric (cost_per_outcome) favors ad_157 at $5.04 vs $10.47 while the secondary limit (failed_guide_delivery_rate \\u22648%) is met by both arms.\"}, {\"ad_variant_id\": \"ad_46\", \"element\": \"Opening line added to ad copy\", \"proposed_change\": \"Add the opening line \\\"Start here if you are planning AI factory infrastructure.\\\" to ad_46's copy to replicate the improvement seen in ad_157. ad_46 currently lacks this line and costs $10.47 per outcome vs $5.04.\", \"reference\": \"ab-test_424 showed ad_157 (with opening line) outperformed ad_46 (without) by 2.08\\u00d7 on cost_per_outcome at equal spend.\", \"source_id\": \"ab-test_424\", \"support\": \"established\", \"support_note\": \"The same completed comparison that established the opening line's value for ad_157 also establishes its absence as the differentiating factor for ad_46's higher cost. The test changed exactly this element and the result supports adding it.\"}, {\"ad_variant_id\": null, \"element\": \"Opening line replication to other audiences / placements\", \"proposed_change\": \"Test the opening line \\\"Start here if you are planning AI factory infrastructure.\\\" in other audience segments or placements beyond the Northeast Facebook feed where ab-test_424 was run, to confirm the lift is not geography- or platform-specific.\", \"reference\": \"ab-test_424 was run only on Facebook feed in Northeast on 2026-03-28 with audience \\\"Infrastructure leads planning their first AI factory build\\\".\", \"source_id\": \"ab-test_424\", \"support\": \"hypothesis\", \"support_note\": \"The established test covers only one platform, region, and date. A new two-arm test in a different audience or placement would be needed to establish generalizability.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_157\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Start here if you are planning AI factory infrastructure.\", \"source_id\": \"ad_157\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"The account team's claim is supported: ab-test_424 is a completed, single-element comparison that added the opening line \\\"Start here if you are planning AI factory infrastructure.\\\" to the ad copy. The result is established on the primary metric \\u2014 cost_per_outcome dropped from $10.47 (ad_46, no opening line) to $5.04 (ad_157, with opening line) \\u2014 a 52% improvement \\u2014 while the secondary limit (failed_guide_delivery_rate \\u2264 8%) was met by both arms (7.14% and 7.07% respectively). The claim can be repeated by adding the same opening line to ad_46 and testing it in additional audiences or placements beyond the original Northeast Facebook feed context.\"}}"
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_169",
+    "element": "Opening copy line + CTA text",
+    "proposed_change": "Keep as-is. The added opening line \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\" and CTA \"See Details\" drove a 54% cost-per-outcome reduction ($4.71 vs $10.20) with dealer_no_show_rate within limit (17.36% <= 18%).",
+    "reference": "ab-test_184: arm_02 (ad_169) $4.71/outcome vs arm_01 (ad_75) $10.20/outcome; dealer_no_show_rate 17.36% meets <=18%.",
+    "source_id": "ab-test_184",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_184 changed the opening copy line and CTA text simultaneously. Ad_169 outperformed ad_75 on cost_per_outcome ($4.71 vs $10.20) and met the secondary limit (17.36% <= 18%). However, two elements changed at once (copy line + CTA), so the individual contribution of each is not isolated."
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "element": "Opening copy line + CTA text",
+    "proposed_change": "Edit to match ad_169: add opening line \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\" and change CTA from \"Learn More\" to \"See Details\".",
+    "reference": "ab-test_184 showed ad_169's copy+CTA combination yielded $4.71/outcome vs ad_75's $10.20/outcome.",
+    "source_id": "ab-test_184",
+    "support": "established",
+    "support_note": "Direct comparison in ab-test_184: ad_75 at $10.20/outcome was 2.17x more expensive than ad_169 at $4.71/outcome. Both arms met the dealer_no_show_rate limit. The combined edit is established as superior on the primary metric."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening copy line (individual contribution)",
+    "proposed_change": "Test the opening line \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\" in isolation (keeping CTA \"Learn More\") to determine whether the copy line or the CTA change drove the improvement.",
+    "reference": "ab-test_184 changed two elements simultaneously; individual effect unknown.",
+    "source_id": "ab-test_184",
+    "support": "hypothesis",
+    "support_note": "The completed test changed both the opening copy line and the CTA at once. To establish which element is responsible, a follow-up test isolating each change is needed."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Replication to other scopes/regions",
+    "proposed_change": "Replicate ad_169's copy+CTA combination in other geographic scopes beyond Greater London to confirm the improvement generalizes.",
+    "reference": "ab-test_184 ran only in Greater London on 2025-07-19 with audience \"Small fleet buyers planning a van replacement\".",
+    "source_id": "ab-test_184",
+    "support": "hypothesis",
+    "support_note": "The test was conducted in a single region (Greater London) with a single audience segment. No evidence yet that the copy+CTA edit performs equally in other scopes. A multi-region test would establish generalizability."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_75 copy (\"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\") + CTA \"See Details\"",
+    "Arm B: ad_169 copy (\"Ask a participating dealer to book a Kangoo E-Tech electric test drive. Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\") + CTA \"Learn More\""
+   ],
+   "varied": [
+    "Opening copy line (present vs absent) and CTA text (\"See Details\" vs \"Learn More\") \u2014 crossed to isolate each element's contribution"
+   ],
+   "held_fixed": [
+    "Audience eligibility (Small fleet buyers planning a van replacement)",
+    "Platform and placement (Instagram feed)",
+    "Media asset (same image)",
+    "Delivery dates",
+    "Total arm spend",
+    "Geographic scope (Greater London)"
+   ],
+   "decision_rule": "Select the arm with the lowest cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, provided dealer_no_show_rate <= 18%. If both arms meet the secondary limit, the lower cost_per_outcome wins. If neither meets the limit, no change is adopted."
+  },
+  "answer_note": "The account team can claim that the combined edit (adding the opening line \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\" and changing CTA from \"Learn More\" to \"See Details\") is associated with a 54% reduction in cost_per_outcome ($4.71 vs $10.20) in Greater London, per ab-test_184. The secondary limit (dealer_no_show_rate <= 18%) was met at 17.36%. However, because two elements changed simultaneously, the individual contribution of the copy line vs the CTA is not established. The improvement was observed only in Greater London with one audience segment; replication to other scopes requires a new test. Today's allocation ($155 to ad_169 in scope_196) is already on the winning variant and should remain unchanged."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 12.24,
+  "input_tokens": 1240,
+  "output_tokens": 1406,
+  "thinking_tokens": 0,
+  "total_tokens": 2646,
+  "attempts": 1,
+  "media": "",
+  "key": "b0b41a3d17d8b33231aadb15",
+  "ts": "2026-12-13T02:48:26Z"
+ }
+}

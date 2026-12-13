@@ -1,0 +1,76 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_183",
+    "element": "ad_copy_opening_line",
+    "proposed_change": "Keep the opening line \"Look for the Affogato Creme Bar in your retailer's current stock.\" \u2014 it is the sole varied element in ab-test_251 and drove a 39% cost-per-outcome reduction ($3.70 vs $6.09) with substitution rate unchanged at 8.77%.",
+    "reference": "ab-test_251: Arm B (ad_183) added opening line; cost_per_outcome $3.70 vs $6.09; substitution 8.77% vs 8.79%",
+    "source_id": "ab-test_251",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly the opening line. Primary metric (cost_per_outcome) improved from $6.09 to $3.70. Secondary limit (substitution rate \u226410%) met at 8.77%. All other elements held fixed."
+   },
+   {
+    "ad_variant_id": "ad_127",
+    "element": "ad_copy_opening_line",
+    "proposed_change": "Add the opening line \"Look for the Affogato Creme Bar in your retailer's current stock.\" to match ad_183's winning copy, if ad_127 is to be retained in any future flight.",
+    "reference": "ab-test_251 showed ad_183 (with opening line) outperformed ad_127 (without) on cost_per_outcome",
+    "source_id": "ab-test_251",
+    "support": "established",
+    "support_note": "The same completed comparison that validated ad_183's copy also shows ad_127's current copy is inferior. Adding the opening line would align ad_127 with the proven winner."
+   },
+   {
+    "ad_variant_id": "ad_183",
+    "element": "cta_label",
+    "proposed_change": "No change \u2014 \"Shop Now\" was held fixed in the test and no evidence suggests it is a lever.",
+    "reference": "ab-test_251 held CTA fixed at \"Shop Now\" across both arms",
+    "source_id": "ab-test_251",
+    "support": "hypothesis",
+    "support_note": "CTA was not varied in the completed test. To establish whether a different CTA (e.g., \"Find in Store\") improves cost_per_outcome, a new two-arm test varying only the CTA label would be needed."
+   },
+   {
+    "ad_variant_id": "ad_183",
+    "element": "media_asset",
+    "proposed_change": "No change \u2014 video was held fixed; no evidence in the brief to justify a media swap.",
+    "reference": "ab-test_251 held media asset fixed (video) across both arms",
+    "source_id": "ab-test_251",
+    "support": "hypothesis",
+    "support_note": "Media was not varied. A future test comparing video vs. static image or a different video edit would be needed to establish any media change."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_183 current copy (opening line + body copy) with CTA \"Shop Now\"",
+    "Arm B: ad_183 current copy (opening line + body copy) with CTA \"Find in Store\""
+   ],
+   "varied": [
+    "CTA label (\"Shop Now\" vs \"Find in Store\")"
+   ],
+   "held_fixed": [
+    "ad copy (opening line + body)",
+    "media asset (video)",
+    "audience eligibility (Shoppers looking for Creme Bars at participating retailers)",
+    "platform and placement (Facebook feed)",
+    "region (Northeast)",
+    "total arm spend (equal split)",
+    "delivery dates"
+   ],
+   "decision_rule": "Adopt the CTA variant with the lower cost_per_outcome on retained_order_with_featured_creme_bar, provided its featured_bar_substitution_rate remains \u226410%. If both arms meet the substitution limit, select the lower cost_per_outcome. If neither meets the substitution limit, retain the current CTA (\"Shop Now\") and investigate fulfillment."
+  },
+  "answer_note": "Yes \u2014 the team can apply the proposed creative edit (adding the opening line \"Look for the Affogato Creme Bar in your retailer's current stock.\") in Northeast before the next flight. The completed A/B test (ab-test_251) varied exactly that element, showed a 39% improvement in cost_per_outcome ($3.70 vs $6.09), and kept the substitution rate well within the 10% limit (8.77%). Today's allocation already places all $160 in ad_183 (the winning variant) in scope_235, so no budget reallocation is needed. The proposed test above is designed to explore the next untested lever (CTA) without disturbing the proven copy advantage."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.71,
+  "input_tokens": 1233,
+  "output_tokens": 1193,
+  "thinking_tokens": 0,
+  "total_tokens": 2426,
+  "attempts": 1,
+  "media": "",
+  "key": "31096210b8e9de20dae2da52",
+  "ts": "2026-12-13T03:04:45Z"
+ }
+}

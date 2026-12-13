@@ -1,0 +1,75 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_163",
+    "element": "opening_line",
+    "proposed_change": "Keep the opening line \"Open the preview and check both publishing destinations.\" \u2014 it is the credited edit and drove a 54% cost-per-outcome reduction ($8.30 \u2192 $3.83) while lowering publication failure rate (11.24% \u2192 10.81%).",
+    "reference": "ab-test_438 arm_02 vs arm_01; ad_163 copy begins with this line",
+    "source_id": "ab-test_438",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_438 changed exactly this element (added opening line) plus CTA; primary metric cost_per_outcome improved from $8.30 to $3.83 and secondary limit met (10.81% \u2264 12%)."
+   },
+   {
+    "ad_variant_id": "ad_163",
+    "element": "cta_text",
+    "proposed_change": "Keep CTA \"Learn More\" \u2014 changed from \"Schedule a test post\" in the same test; combined with the opening line it contributed to the 54% cost-per-outcome improvement.",
+    "reference": "ab-test_438: CTA changed from \"Schedule a test post\" to \"Learn More\"",
+    "source_id": "ab-test_438",
+    "support": "established",
+    "support_note": "CTA change was part of the same completed comparison; result supports the combined edit on primary metric and secondary limit."
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "element": "opening_line",
+    "proposed_change": "Add an opening line analogous to \"Open the preview and check both publishing destinations.\" to ad_58's copy to replicate the improvement in other audience segments or geographies.",
+    "reference": "ad_58 copy lacks any opening line; ab-test_438 showed adding one cut cost_per_outcome by 54%",
+    "source_id": "ab-test_438",
+    "support": "hypothesis",
+    "support_note": "The test ran only in US Eastern on one audience. To establish replication, run a new A/B test in a different geography or audience segment, varying only the addition of the opening line, and confirm cost_per_outcome improvement with failure rate \u2264 12%."
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "element": "cta_text",
+    "proposed_change": "Change CTA from \"Schedule a test post\" to \"Learn More\" to match the winning treatment, pending confirmation in a new test.",
+    "reference": "ad_58 CTA is \"Schedule a test post\"; ab-test_438 showed \"Learn More\" outperformed in combination with opening line",
+    "source_id": "ab-test_438",
+    "support": "hypothesis",
+    "support_note": "CTA change was bundled with the opening-line change in ab-test_438; its isolated effect is unconfirmed. A new test varying only the CTA would establish it."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_58 copy with opening line added (\"Open the preview and check both publishing destinations.\") \u2014 CTA remains \"Schedule a test post\"",
+    "Arm B: ad_58 copy unchanged \u2014 CTA remains \"Schedule a test post\""
+   ],
+   "varied": [
+    "opening_line (present vs absent)"
+   ],
+   "held_fixed": [
+    "CTA text (\"Schedule a test post\" in both arms)",
+    "audience eligibility",
+    "platform and placement",
+    "delivery dates",
+    "media asset (none)",
+    "total arm spend"
+   ],
+   "decision_rule": "Select the arm with lower cost_per_outcome on first_confirmed_two_channel_cross_post, provided two_channel_publication_failure_rate \u2264 12%. If the opening-line arm achieves \u2265 20% lower cost_per_outcome while meeting the failure-rate limit, adopt the opening line for ad_58."
+  },
+  "answer_note": "The account team can claim that adding the opening line \"Open the preview and check both publishing destinations.\" and changing the CTA to \"Learn More\" (ab-test_438) reduced cost_per_outcome from $8.30 to $3.83 (54% improvement) while keeping publication failure rate at 10.81% (within the 12% limit). Because the two changes were bundled, their individual contributions are not isolated. The test ran only in US Eastern on \"Small marketing teams writing their first cross-post\"; replication in other segments or geographies is a hypothesis requiring a new controlled test. Today's allocation ($135 to ad_163 in scope_179) is unchanged."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.55,
+  "input_tokens": 1194,
+  "output_tokens": 1153,
+  "thinking_tokens": 0,
+  "total_tokens": 2347,
+  "attempts": 1,
+  "media": "",
+  "key": "7e845c4b32a64ddcd0cc93b4",
+  "ts": "2026-12-13T02:52:17Z"
+ }
+}

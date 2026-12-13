@@ -1,0 +1,49 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_146",
+    "element": "opening_copy",
+    "proposed_change": "Promote ad_146's opening line \"Choose a pickup time in the Starbucks app before you leave.\" as the new incumbent opening for the next booking. The completed A/B test (ab-test_219) varied only this element and showed $4.58/outcome vs $8.46/outcome (46% lower CPA) with uninstall rate 8.89% within the 10% limit.",
+    "reference": "ab-test_219 arm_02 vs arm_01; ad_146 copy first sentence",
+    "source_id": "ab-test_219",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_219 changed exactly the opening sentence. Primary metric cost_per_outcome improved from $8.46 to $4.58. Secondary limit seven_day_uninstall_rate 8.89% <= 10% met. Both arms spent $880.16."
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "element": "opening_copy",
+    "proposed_change": "Retire ad_13's opening \"On a tight break?\" as the lead sentence. It underperformed the preprompt opening by 85% on cost_per_outcome ($8.46 vs $4.58).",
+    "reference": "ab-test_219 arm_01 result",
+    "source_id": "ab-test_219",
+    "support": "established",
+    "support_note": "Direct comparison in ab-test_219: ad_13 opening produced $8.46/outcome vs ad_146's $4.58/outcome with same spend. Uninstall rates both within limit."
+   },
+   {
+    "ad_variant_id": "ad_146",
+    "element": "body_copy",
+    "proposed_change": "Keep the shared body copy \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\" unchanged. It was held fixed in the test and the lift is attributable to the new opening alone.",
+    "reference": "ab-test_219 held-fixed controls",
+    "source_id": "ab-test_219",
+    "support": "established",
+    "support_note": "Body copy was identical in both arms; the only varied element was the opening sentence, so the body copy is validated as-is in combination with the new opening."
+   }
+  ],
+  "proposed_test": null,
+  "answer_note": "Yes, we can credit the new opening and promote ad_146. The completed comparison ab-test_219 varied exactly one element\u2014the opening sentence\u2014and produced a 46% reduction in cost_per_outcome ($4.58 vs $8.46) at equal spend ($880.16) while keeping seven_day_uninstall_rate at 8.89% (within the 10% limit). The candidate-level figures for ad_146 ($11.00/outcome, 48 outcomes on $528.08) reflect a smaller delivery block (delivery_540+541 combined in the test yielded 192 outcomes on $880.16), but the controlled test is the authoritative comparison. No new test is needed; promote ad_146's opening as the standard for the next Seattle booking."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.52,
+  "input_tokens": 1075,
+  "output_tokens": 749,
+  "thinking_tokens": 0,
+  "total_tokens": 1824,
+  "attempts": 1,
+  "media": "",
+  "key": "633cdee09c739409fd4c8078",
+  "ts": "2026-12-13T02:43:21Z"
+ }
+}

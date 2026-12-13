@@ -1,0 +1,140 @@
+{
+ "case_id": "case_77",
+ "request": {
+  "case_id": "case_77",
+  "campaign_id": "campaign_10",
+  "question": "The account team credits a single creative edit for the improvement in unique confirmed AI factory guide downloads. What can we claim and where could we repeat it? Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-22",
+  "decision_deadline": "2026-08-25",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_158",
+   "scope_id": "scope_167",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_585"
+   ],
+   "spend": 720.12,
+   "outcome_reports": [
+    "outcome-report_1226"
+   ],
+   "outcomes": 162,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_676"
+   ],
+   "sec": [
+    48,
+    672
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2249625062489585,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_46",
+   "scope_id": "scope_167",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_584"
+   ],
+   "spend": 720.12,
+   "outcome_reports": [
+    "outcome-report_1224"
+   ],
+   "outcomes": 78,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_675"
+   ],
+   "sec": [
+    36,
+    504
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.10831528078653557,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_47",
+   "scope_id": "scope_168",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_586"
+   ],
+   "spend": 612.12,
+   "outcome_reports": [
+    "outcome-report_1228"
+   ],
+   "outcomes": 192,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_677"
+   ],
+   "sec": [
+    42,
+    594
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3136639874534405,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_47",
+   "scope_id": "scope_168",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_158",
+   "scope_id": "scope_167",
+   "usd": 120.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_158@scope_167: $120 stopped by budget",
+  "ad_46@scope_167: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_77"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_158\", \"element\": \"Opening hook line\", \"proposed_change\": \"Keep the opening line \\\"Start here if you are planning AI factory infrastructure.\\\" \\u2014 it is the credited edit that drove cost_per_outcome from $9.23 to $4.45 (\\u221252%).\", \"reference\": \"ab-test_77: Arm B (ad_158) added the opening line; cost_per_outcome $4.45 vs Arm A (ad_46) $9.23; failed_guide_delivery_rate 7.14% \\u2264 8% in both arms.\", \"source_id\": \"ab-test_77\", \"support\": \"established\", \"support_note\": \"Completed A/B test changed exactly the opening line; primary metric (cost_per_outcome) improved 52% and secondary limit (failed_guide_delivery_rate \\u2264 8%) was met in both arms.\"}, {\"ad_variant_id\": \"ad_158\", \"element\": \"CTA text\", \"proposed_change\": \"Keep CTA \\\"See Details\\\" \\u2014 ab-test_77 changed CTA from \\\"Learn more\\\" to \\\"See Details\\\" alongside the hook line; the combined edit produced the improvement, so retain both.\", \"reference\": \"ab-test_77: Arm B CTA \\\"See Details\\\" vs Arm A CTA \\\"Learn more\\\"; Arm B outperformed on cost_per_outcome.\", \"source_id\": \"ab-test_77\", \"support\": \"hypothesis\", \"support_note\": \"CTA change was part of the tested edit in ab-test_77; the combined arm won on primary metric with secondary limit met. Cannot isolate CTA effect alone (see proposed test). (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_46\", \"element\": \"Opening hook line\", \"proposed_change\": \"Add an opening hook line (e.g., \\\"Start here if you are planning AI factory infrastructure.\\\") to ad_46's copy to replicate the improvement seen in ad_158.\", \"reference\": \"ad_46 currently lacks the hook; ad_158 with hook achieved $4.45/outcome vs ad_46 at $9.23/outcome.\", \"source_id\": \"ab-test_77\", \"support\": \"hypothesis\", \"support_note\": \"The hook was proven in Northeast on Facebook feed. To establish it works in ad_46's placement/audience, run a new A/B test adding the hook to ad_46 and measure cost_per_outcome with failed_guide_delivery_rate \\u2264 8%.\"}, {\"ad_variant_id\": \"ad_46\", \"element\": \"CTA text\", \"proposed_change\": \"Test changing CTA from \\\"Learn more\\\" to \\\"See Details\\\" on ad_46 to see if the CTA change independently contributes to lower cost_per_outcome.\", \"reference\": \"ab-test_77 bundled hook + CTA change; isolated CTA effect is unknown.\", \"source_id\": \"ab-test_77\", \"support\": \"hypothesis\", \"support_note\": \"ab-test_77 changed two elements simultaneously. A follow-up test varying only the CTA on ad_46 (hook held constant) would establish whether \\\"See Details\\\" independently improves cost_per_outcome.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_158\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Start here if you are planning AI factory infrastructure.\", \"source_id\": \"ad_158\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"The credited edit is the addition of the opening hook line \\\"Start here if you are planning AI factory infrastructure.\\\" (plus CTA change to \\\"See Details\\\") tested in ab-test_77, which cut cost_per_outcome from $9.23 to $4.45 (\\u221252%) while keeping failed_guide_delivery_rate at 7.14% (\\u2264 8%). This is established for the tested context (Northeast, Facebook feed, infrastructure-leads audience). To repeat the win, the hook should be added to ad_46; a follow-up test isolating the CTA effect is recommended to determine whether \\\"See Details\\\" independently contributes or whether the hook alone suffices.\"}}"
+ ]
+}

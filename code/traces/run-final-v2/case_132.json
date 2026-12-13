@@ -1,0 +1,181 @@
+{
+ "case_id": "case_132",
+ "request": {
+  "case_id": "case_132",
+  "campaign_id": "campaign_02",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should holiday pickup availability lead the ad? Placement approval requires the shipped creative to use Apple Watch close-up. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": "125",
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "6"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_09",
+   "scope_id": "scope_1127",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2025"
+   ],
+   "spend": 790.8,
+   "outcome_reports": [
+    "outcome-report_4255"
+   ],
+   "outcomes": 170,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2086"
+   ],
+   "sec": [
+    20,
+    480
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.21497218007081437,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_11",
+   "scope_id": "scope_1127",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2026"
+   ],
+   "spend": 790.8,
+   "outcome_reports": [
+    "outcome-report_4257"
+   ],
+   "outcomes": 170,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2087"
+   ],
+   "sec": [
+    9,
+    306
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.21497218007081437,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_145",
+   "scope_id": "scope_1128",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2027"
+   ],
+   "spend": 916.2,
+   "outcome_reports": [
+    "outcome-report_4259"
+   ],
+   "outcomes": 230,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2088"
+   ],
+   "sec": [
+    27,
+    729
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.25103689150840425,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_11",
+   "scope_id": "scope_1127",
+   "why": "creative rule fails: theme_match 'Apple Watch close-up creative' -> fail (Image shows AirPods Max 2 headphones, not an Apple Watch; copy references 'AirPods Max 2.' (side-by-side comparison))"
+  },
+  {
+   "ad_id": "ad_145",
+   "scope_id": "scope_1128",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_09",
+   "scope_id": "scope_1127",
+   "usd": 125.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_09@scope_1127: $125 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {
+  "ad_09@scope_1127": {
+   "status": "verified_pass",
+   "window": null,
+   "checks": [
+    {
+     "source": "case_132",
+     "rule": "The shipped creative must use Apple Watch close-up.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "Apple Watch close-up creative",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "Image shows a close-up of an Apple Watch Series 12 with heart rate display; copy reads 'Apple Watch Series 12.' (side-by-side comparison)",
+     "method": "gemini:C"
+    }
+   ]
+  },
+  "ad_11@scope_1127": {
+   "status": "verified_fail",
+   "window": null,
+   "checks": [
+    {
+     "source": "case_132",
+     "rule": "The shipped creative must use Apple Watch close-up.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "Apple Watch close-up creative",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "Image shows AirPods Max 2 headphones, not an Apple Watch; copy references 'AirPods Max 2.' (side-by-side comparison)",
+     "method": "gemini:C"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_09\", \"element\": \"image\", \"proposed_change\": \"Keep the Apple Watch Series 12 close-up image with heart rate display visible. It is the only creative that passes the placement approval rule requiring an Apple Watch close-up.\", \"reference\": \"theme_match 'Apple Watch close-up creative' -> pass: Image shows a close-up of an Apple Watch Series 12 with heart rate display\", \"source_id\": \"case_132\", \"support\": \"hypothesis\", \"support_note\": \"Side-by-side comparison confirmed ad_09 passes the creative rule while ad_11 fails. ad_09 is the only eligible candidate. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_09\", \"element\": \"copy\", \"proposed_change\": \"Keep the current copy 'Apple Watch Series 12. Buy now & save 5% with Target Circle Card.' as-is. It directly names the product and the offer without holiday-pickup framing.\", \"reference\": \"ad_09 copy: 'Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply.'\", \"source_id\": \"case_132\", \"support\": \"hypothesis\", \"support_note\": \"ad_09 is the only eligible ad; its copy already pairs product name with offer. No completed comparison in the brief tested holiday-pickup-lead copy vs. current copy, so no change is warranted on current evidence. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_11\", \"element\": \"image\", \"proposed_change\": \"Do not fund ad_11 under this placement review. Its image shows AirPods Max 2 headphones, failing the Apple Watch close-up creative rule.\", \"reference\": \"theme_match 'Apple Watch close-up creative' -> fail: Image shows AirPods Max 2 headphones, not an Apple Watch\", \"source_id\": \"case_132\", \"support\": \"hypothesis\", \"support_note\": \"Verified fail on the creative rule. Ad is excluded from this placement regardless of performance metrics. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_09\", \"element\": \"Apple Watch close-up creative\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"Image shows a close-up of an Apple Watch Series 12 with heart rate display; copy reads 'Apple Watch Series 12.' (side-by\", \"source_id\": \"case_132\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [], \"answer_note\": \"Fund ad_09 in scope_1127 at the fixed $125/day. It is the only eligible ad: its Apple Watch Series 12 close-up image passes the placement creative rule, and its late_gift_fulfillment_rate of 4.17% is within the 6% secondary limit. Keep the Apple Watch close-up image and the current product-first copy visible. ad_11 is excluded because its AirPods Max image fails the creative rule. The brief contains no completed comparison testing whether holiday-pickup-availability copy outperforms the current copy on the primary metric, so that question remains a hypothesis; the proposed test above would establish it.\"}}"
+ ]
+}

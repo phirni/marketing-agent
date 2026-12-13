@@ -1,0 +1,66 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_163",
+    "element": "opening_line",
+    "proposed_change": "Keep the opening line \"Open the preview and check both publishing destinations.\" \u2014 it is the element that drove the cost-per-outcome improvement.",
+    "reference": "Arm B (ad_163) added this opening line; cost_per_outcome dropped from $8.30 to $3.83 (\u221254%) while failure rate stayed under 12%.",
+    "source_id": "ab-test_438",
+    "support": "established",
+    "support_note": "ab-test_438 is a completed Fanout comparison. Arm B changed two elements simultaneously (opening line + CTA), so the combined edit is established. However, the individual contribution of the opening line alone is not isolated \u2014 see hypothesis below."
+   },
+   {
+    "ad_variant_id": "ad_163",
+    "element": "CTA",
+    "proposed_change": "Keep CTA \"Learn More\" \u2014 it was part of the winning arm. But its isolated contribution is unproven; test separately.",
+    "reference": "CTA changed from \"Schedule a test post\" (ad_58) to \"Learn More\" (ad_163) in ab-test_438.",
+    "source_id": "ab-test_438",
+    "support": "hypothesis",
+    "support_note": "The CTA change was bundled with the opening-line change in ab-test_438. A single-element test (opening line held, CTA varied) is needed to establish whether \"Learn More\" independently improves cost_per_outcome or whether the opening line carries the full effect."
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "element": "opening_line",
+    "proposed_change": "Add an opening line analogous to \"Open the preview and check both publishing destinations.\" to ad_58's copy, or retire ad_58 in favor of ad_163.",
+    "reference": "ad_58 lacks the opening line present in ad_163; ad_58 costs $8.30/outcome vs. ad_163 at $3.83/outcome.",
+    "source_id": "ab-test_438",
+    "support": "hypothesis",
+    "support_note": "The comparison tested the combined edit, not the opening line in isolation on ad_58's base copy. A test adding only the opening line to ad_58 (keeping its original CTA) would establish whether the opening line alone closes the cost gap."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_58 copy (\"Schedule a test post / Open on the calendar\") + CTA \"Schedule a test post\" + new opening line \"Open the preview and check both publishing destinations.\"",
+    "Arm B: ad_58 copy (\"Schedule a test post / Open on the calendar\") + CTA \"Schedule a test post\" (no opening line \u2014 current control)"
+   ],
+   "varied": [
+    "opening_line (present vs. absent)"
+   ],
+   "held_fixed": [
+    "CTA text (\"Schedule a test post\" in both arms)",
+    "body copy",
+    "media (none / text only)",
+    "audience eligibility (\"Small marketing teams writing their first cross-post\")",
+    "platform, placement, delivery dates",
+    "total arm spend"
+   ],
+   "decision_rule": "Primary: Arm A must achieve cost_per_outcome on first_confirmed_two_channel_cross_post at least 20% lower than Arm B. Secondary: two_channel_publication_failure_rate must remain \u2264 12% in both arms. If primary is met and secondary holds, adopt the opening line as a standalone edit. If primary is not met, the CTA change in ab-test_438 likely carries the effect and a follow-up CTA-only test is warranted."
+  },
+  "answer_note": "The account team can claim that the combined creative edit in ab-test_438 (adding the opening line \"Open the preview and check both publishing destinations.\" and changing the CTA from \"Schedule a test post\" to \"Learn More\") is associated with a 54% reduction in cost_per_outcome ($8.30 \u2192 $3.83) and a lower two_channel_publication_failure_rate (11.24% \u2192 10.81%), both meeting the \u2264 12% secondary limit. However, because two elements changed simultaneously, the individual contribution of each edit is unproven. The proposed test isolates the opening line to determine whether it alone drives the improvement or whether the CTA change is the primary lever. The pattern could be repeated on other text-only ads targeting cross-posting audiences by testing the same opening-line addition."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 7.82,
+  "input_tokens": 1198,
+  "output_tokens": 1113,
+  "thinking_tokens": 0,
+  "total_tokens": 2311,
+  "attempts": 1,
+  "media": "",
+  "key": "1ccb1304651e31ecdb539673",
+  "ts": "2026-12-13T02:57:08Z"
+ }
+}

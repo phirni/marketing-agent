@@ -1,0 +1,72 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "visual_present: team/project/key-level ownership breakdown",
+    "proposed_change": "Keep. The on-screen text 'See spend by team, project or key where available.' satisfies the creative rule and must survive any refresh.",
+    "reference": "ad-limit_638: visual_present 'team, project or key-level ownership breakdown' -> pass",
+    "source_id": "ad_54",
+    "support": "established",
+    "support_note": "Completed comparison: ad_54 passed this rule (verified_pass) while ad_55 failed it (verified_fail). ad_54 is the only eligible unit; its cost_per_outcome ($12.58) and no-show rate (17.74% \u2264 20%) meet both thresholds."
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "element": "cta_equals",
+    "proposed_change": "Keep CTA as 'Learn More'. Changing it would risk failing the creative rule.",
+    "reference": "ad-limit_638: cta_equals 'Learn More' -> pass: served CTA is 'Learn More'",
+    "source_id": "ad_54",
+    "support": "established",
+    "support_note": "Completed comparison: ad_54 CTA 'Learn More' passed; ad_55 CTA 'Request a demo' failed the same rule. Both rules must pass for eligibility."
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "element": "visual_present: team/project/key-level ownership breakdown",
+    "proposed_change": "Edit: replace the current tabs ('Briefing', 'API keys', 'People') with a visual showing a team/project/key-level ownership breakdown to satisfy ad-limit_641.",
+    "reference": "ad-limit_641: visual_present -> fail: The visual shows tabs for 'Briefing', 'API keys', and 'People', but no breakdown by team, project, or key-level ownership.",
+    "source_id": "ad_55",
+    "support": "hypothesis",
+    "support_note": "No completed test varied only the visual element on ad_55 while holding CTA constant. A test would need ad_55 with the ownership-breakdown visual added and CTA changed to 'Learn More', compared against ad_54 on cost_per_outcome with no-show rate \u2264 20%."
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "element": "cta_equals",
+    "proposed_change": "Edit: change CTA from 'Request a demo' to 'Learn More' to satisfy the creative rule.",
+    "reference": "ad-limit_641: cta_equals 'Request a demo' -> fail",
+    "source_id": "ad_55",
+    "support": "hypothesis",
+    "support_note": "No isolated test of CTA change alone exists. Must be tested alongside the visual fix to confirm eligibility and measure impact on cost_per_outcome."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_54 (control, unchanged)",
+    "ad_55-fixed (visual updated to show team/project/key-level ownership breakdown; CTA changed to 'Learn More')"
+   ],
+   "varied": [
+    "ad creative (ad_55 visual + CTA vs. ad_54 as-is)"
+   ],
+   "held_fixed": [
+    "scope_1102 placement",
+    "ad copy text",
+    "budget allocation ($130 to ad_54; ad_55-fixed funded from new allocation only after eligibility confirmed)"
+   ],
+   "decision_rule": "ad_55-fixed must achieve cost_per_outcome \u2264 $12.58 (ad_54's current rate) with qualified_demo_no_show_rate \u2264 20%. If both conditions are met, ad_55-fixed becomes eligible and can share the reserved placement; otherwise retain ad_54 only."
+  },
+  "answer_note": "ad_54 is the only unit to place in the reserved placement. It is the sole candidate that passes both creative rules (ownership-breakdown visual and 'Learn More' CTA) and meets the secondary limit (no-show rate 17.74% \u2264 20%). The visual cue that must survive any refresh is the on-screen text 'See spend by team, project or key where available.' \u2014 this is the element that satisfies the team/project/key-level ownership breakdown rule. ad_55 is excluded on two creative-rule failures and cannot be placed until both are remediated and validated."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.38,
+  "input_tokens": 1144,
+  "output_tokens": 1073,
+  "thinking_tokens": 0,
+  "total_tokens": 2217,
+  "attempts": 1,
+  "media": "",
+  "key": "7d472e3ec8fa78cf804c36bf",
+  "ts": "2026-12-13T02:46:04Z"
+ }
+}

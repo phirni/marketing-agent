@@ -7,6 +7,7 @@ from the numbers in the plan.
 from __future__ import annotations
 
 import json
+import re
 
 from .data import Dataset
 from .metrics import PairMetrics, r2
@@ -67,6 +68,23 @@ def decision_metrics(cp: CasePlan) -> list[dict]:
     return out
 
 
+CONTAMINATION = re.compile(r"expansion|replenish|never used the [\w -]*roster|paced to|refill|not (randomi[sz]ed|random)|"
+                           r"self-selected|switched|re-?assigned|outside the (test|assignment)|recorded separately", re.I)
+
+
+def assignment_status(rows: list[dict]) -> tuple[bool, str]:
+    """A comparison is clean only if every arm was randomized and no contamination is recorded."""
+    texts = [r["assignment_method"] for r in rows]
+    bad = [t for t in texts if CONTAMINATION.search(t)]
+    rnd = all(re.search(r"random", t, re.I) for t in texts)
+    if bad:
+        m = CONTAMINATION.search(bad[0])
+        return False, f"assignment not clean ({bad[0][max(0, m.start() - 60):m.end() + 60].strip()})"
+    if not rnd:
+        return False, "assignment is not described as randomized for every arm"
+    return True, "both arms randomized from the same audience"
+
+
 def ab_findings(ds: Dataset, cp: CasePlan) -> tuple[list[dict], list[dict]]:
     comps, refs = [], []
     req = cp.req
@@ -98,9 +116,12 @@ def ab_findings(ds: Dataset, cp: CasePlan) -> tuple[list[dict], list[dict]]:
                          + (f", {money(cpo)} per outcome" if cpo else "")
                          + (f", {req['secondary_metric']} {a['num']}/{a['den']} = {rate:.2f}% ({'meets' if meets else 'misses'} {op}{lim:g}%)" if rate is not None else ", secondary pending"))
         held = sorted({x for a in arms.values() for x in [a["held"]]})
+        clean, why = assignment_status(rows)
+        changed = sorted({r["changed_element"] for r in rows}, key=len)
         comps.append({"status": "analyzed", "comparison_id": cid, "arms": sorted(arms),
-                      "varied": [next(iter(arms.values()))["text"][:300]], "held_fixed": held[:1],
-                      "finding": "; ".join(parts) + "."})
+                      "varied": [changed[-1][:300]], "held_fixed": held[:1],
+                      "finding": "; ".join(parts) + "." + ("" if clean else f" The {why}, so the difference cannot be credited to the change."),
+                      "assignment_clean": clean})
         refs.insert(0, {"source_id": cid, "detail": "completed comparison visible at cutoff"})
     return comps, refs
 

@@ -1,0 +1,73 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_124",
+    "element": "copy",
+    "proposed_change": "Keep copy as-is: \"QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection\". This copy passes the theme_match rule and names the correct product line.",
+    "reference": "Creative observation confirms copy explicitly names 'QuietComfort Headphones (2nd Gen)' and frames show Coastal Collection headphones (0.00\u201313.14s).",
+    "source_id": "ad_124",
+    "support": "established",
+    "support_note": "ad_124 passed theme_match verification and delivered coastal_collection_return_rate 4.84% (\u22648% limit) with 84 outcomes on $395.22. No completed comparison varied copy within ad_124, but the copy is the element that satisfies the placement rule; keeping it is the only way to remain eligible."
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "element": "CTA",
+    "proposed_change": "Keep CTA \"Check availability\" visible. It aligns with the SKU-availability-first messaging the request asks about and is already paired with the passing creative.",
+    "reference": "ad_124 CTA is 'Check availability'; ad_123 CTA is 'Shop Now'. ad_124 is the only eligible ad.",
+    "source_id": "ad_124",
+    "support": "hypothesis",
+    "support_note": "No completed comparison tested CTA wording against net_value on retained_eligible_coastal_collection_order. A/B test of 'Check availability' vs. 'Shop Now' on ad_124 would establish whether CTA copy drives higher net_value while keeping return_rate \u22648%."
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "element": "video_frames",
+    "proposed_change": "Keep the video frames showing Coastal Collection headphones visible throughout the 0.00\u201313.14s played window. These frames are what satisfy the theme_match rule.",
+    "reference": "Creative observation: frames checked 0.00-13.14s show Coastal Collection headphones, contributing to verified_pass.",
+    "source_id": "ad_124",
+    "support": "established",
+    "support_note": "The verified_pass observation directly attributes the theme_match pass to the frames showing Coastal Collection headphones. Removing or replacing them would risk failing the placement rule."
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "element": "copy",
+    "proposed_change": "Do not fund ad_123. Its copy references 'Bose Sport Open Earbuds' instead of QuietComfort headphones, failing the placement creative rule.",
+    "reference": "Creative observation: theme_match fail \u2014 copy and on-screen text identify 'Bose Sport Open Earbuds', not QuietComfort headphones.",
+    "source_id": "ad_123",
+    "support": "established",
+    "support_note": "Verified fail on theme_match. ad_123 cannot be funded under the placement review regardless of performance metrics."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_124 as-is \u2014 copy \"QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection\", CTA \"Check availability\", video showing Coastal Collection headphones.",
+    "Arm B (variant): ad_124 with copy reordered to lead with SKU availability \u2014 \"Check availability: QuietComfort Headphones (2nd Gen) in the Limited-edition Coastal Collection.\", CTA \"Check availability\", same video."
+   ],
+   "varied": [
+    "Copy order: product-name-first vs. availability-first"
+   ],
+   "held_fixed": [
+    "CTA text (\"Check availability\")",
+    "Video creative (Coastal Collection headphones frames, 0.00\u201313.14s)",
+    "Placement / scope_1227",
+    "Budget allocation ($155 fixed)"
+   ],
+   "decision_rule": "Fund the arm with higher net_value on retained_eligible_coastal_collection_order, provided coastal_collection_return_rate \u2264 8%. If difference is not statistically significant at 95% confidence, retain the control (ad_124 as-is)."
+  },
+  "answer_note": "Only ad_124 can be funded under the placement review \u2014 it is the sole ad that passes the QuietComfort Coastal Collection headphones creative rule (verified_pass, frames 0.00\u201313.14s). Keep visible: the copy naming 'QuietComfort Headphones (2nd Gen)', the CTA 'Check availability', and the video frames showing Coastal Collection headphones. ad_123 is excluded (theme_match fail: references Bose Sport Open Earbuds). Regarding whether putting actual SKU availability before the collection message would help: no completed comparison in the brief tested this ordering, so the hypothesis is untested. The proposed A/B test above would establish whether an availability-first copy order improves net_value while keeping return_rate \u22648%. Today's $155 allocation to ad_124 in scope_1227 remains unchanged."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.84,
+  "input_tokens": 1097,
+  "output_tokens": 1217,
+  "thinking_tokens": 0,
+  "total_tokens": 2314,
+  "attempts": 1,
+  "media": "",
+  "key": "be0dc8e36651291539f9dc0a",
+  "ts": "2026-12-13T02:50:43Z"
+ }
+}

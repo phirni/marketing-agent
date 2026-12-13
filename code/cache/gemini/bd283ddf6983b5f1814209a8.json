@@ -1,0 +1,77 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_176",
+    "element": "Opening line + CTA (combined edit)",
+    "proposed_change": "Keep the current ad_176 creative as-is: opening line \"Picking up one tiramisu tea? Check which drinks your shop has available.\" plus CTA \"Learn More\".",
+    "reference": "ab-test_123: ad_176 achieved $3.74/outcome vs ad_102 $7.77/outcome (52% lower cost_per_outcome); cancellation rate 7.50% \u2264 8%.",
+    "source_id": "ab-test_123",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_123 changed the opening line and CTA simultaneously. Primary metric (cost_per_outcome) improved from $7.77 to $3.74; secondary limit (cancellation \u2264 8%) met at 7.50%. Both elements changed together, so the combined edit is established as a unit."
+   },
+   {
+    "ad_variant_id": "ad_176",
+    "element": "Opening line (isolated)",
+    "proposed_change": "Test whether the opening line \"Picking up one tiramisu tea? Check which drinks your shop has available.\" alone (without CTA change) drives the improvement, to isolate which element is responsible.",
+    "reference": "ab-test_123 changed two elements at once; cannot attribute the 52% cost reduction to either one individually.",
+    "source_id": "ab-test_123",
+    "support": "hypothesis",
+    "support_note": "The completed test confounds the opening-line addition with the CTA change. A follow-up test with only one element varied per arm is needed to establish which element (or their interaction) drives the improvement."
+   },
+   {
+    "ad_variant_id": "ad_176",
+    "element": "CTA label (isolated)",
+    "proposed_change": "Test whether adding CTA \"Learn More\" alone (without the opening line) drives the improvement.",
+    "reference": "ab-test_123 changed two elements at once; cannot attribute the 52% cost reduction to either one individually.",
+    "source_id": "ab-test_123",
+    "support": "hypothesis",
+    "support_note": "Same confound as above. A follow-up test varying only the CTA is needed to establish this element's independent contribution."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Replication to other markets",
+    "proposed_change": "Replicate the ad_176 creative (opening line + \"Learn More\" CTA) in other CHAGEE markets beyond Los Angeles to confirm the improvement generalizes.",
+    "reference": "ab-test_123 was run only in Los Angeles on 2026-07-12.",
+    "source_id": "ab-test_123",
+    "support": "hypothesis",
+    "support_note": "The test was conducted in a single market (Los Angeles). Replication in additional markets is needed to establish generalizability before scaling the creative change."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_102 copy (\"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\") + CTA \"None\" + new opening line \"Picking up one tiramisu tea? Check which drinks your shop has available.\"",
+    "Arm B: ad_102 copy (\"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\") + CTA \"Learn More\" + no opening line"
+   ],
+   "varied": [
+    "Opening line presence (added in Arm A, absent in Arm B)",
+    "CTA label (None in Arm A, Learn More in Arm B)"
+   ],
+   "held_fixed": [
+    "Body copy (original ad_102 text)",
+    "Media asset (same image)",
+    "Audience eligibility (customers near participating shops browsing tiramisu tea)",
+    "Platform and placement",
+    "Delivery dates",
+    "Offer",
+    "Total arm spend"
+   ],
+   "decision_rule": "Select the arm with lower cost_per_outcome on fulfilled paid featured tiramisu drink orders, provided its paid_pickup_cancellation_rate \u2264 8%. If both arms meet the cancellation limit, the arm with the lower cost_per_outcome wins. If neither meets the cancellation limit, retain the control (ad_102) and investigate."
+  },
+  "answer_note": "The account team can claim that the combined creative edit (adding the opening line \"Picking up one tiramisu tea? Check which drinks your shop has available.\" and changing CTA from None to \"Learn More\") is associated with a 52% reduction in cost_per_outcome ($7.77 \u2192 $3.74) in Los Angeles, with cancellation rate within the 8% limit. However, because ab-test_123 changed two elements simultaneously, we cannot yet attribute the improvement to either element individually. The proposed test isolates each element to determine which drives the result. Replication beyond Los Angeles is also needed before claiming generalizability."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.72,
+  "input_tokens": 1333,
+  "output_tokens": 1248,
+  "thinking_tokens": 0,
+  "total_tokens": 2581,
+  "attempts": 1,
+  "media": "",
+  "key": "bd283ddf6983b5f1814209a8",
+  "ts": "2026-12-13T03:02:32Z"
+ }
+}

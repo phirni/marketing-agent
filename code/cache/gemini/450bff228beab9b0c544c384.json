@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_220",
+    "element": "video_creative_visual",
+    "proposed_change": "Keep ad_220 as the approved first-basket creative. The solo kitchen-counter sequence (man preparing a green smoothie at 7.40\u20139.40s) passed all creative rules and drove 25% more outcomes at 25% lower cost per outcome than ad_221.",
+    "reference": "ad-limit_946: visual_present 'solo kitchen-counter sequence' -> pass: A solo man is shown standing at a kitchen counter preparing and drinking a green smoothie. at 7.40-9.40s",
+    "source_id": "ad_220",
+    "support": "established",
+    "support_note": "ab-test_435 completed: ad_220 achieved $6.04/outcome vs ad_221 $8.10/outcome (25% lower cost_per_outcome) with substitution_rate 7.41% within the <=10% limit. The creative rule pass/fail on the solo kitchen-counter sequence was the verified differentiating element."
+   },
+   {
+    "ad_variant_id": "ad_221",
+    "element": "video_creative_visual",
+    "proposed_change": "Retire ad_221. The family dining-table visual (woman and two children at 5.40\u201310.40s) failed both creative rules and produced 34% higher cost per outcome.",
+    "reference": "ad-limit_945: visual_present 'solo kitchen-counter sequence' -> fail; visual_absent 'family table version' -> fail: A woman and two children are shown sitting together around a dining table with food. at 5.40-10.40s",
+    "source_id": "ad_221",
+    "support": "established",
+    "support_note": "ab-test_435 completed: ad_221 failed creative rules and yielded $8.10/outcome vs ad_220 $6.04/outcome. Substitution rate 6.38% met the limit but cost_per_outcome was the primary metric and ad_221 lost decisively."
+   },
+   {
+    "ad_variant_id": "ad_220",
+    "element": "cta_segment_timing",
+    "proposed_change": "Investigate whether the 6.70\u20138.89s segment (83 CTA clicks, highest of three segments) can be extended or front-loaded to capture more mid-funnel engagement, since it overlaps the solo kitchen-counter sequence at 7.40\u20139.40s.",
+    "reference": "video-segment_625 6.70-8.89s plays 8612->6759, CTA clicks 83",
+    "source_id": "ad_220",
+    "support": "hypothesis",
+    "support_note": "No completed comparison varied segment timing. A test would need to extend or reposition the CTA overlay during the 6.70\u20138.89s window and measure cost_per_outcome against the current placement."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_220_current: solo kitchen-counter sequence as-is (man preparing green smoothie 7.40\u20139.40s), copy 'Check delivery for your ZIP code before building your first Amazon Grocery basket.', CTA 'Shop Now'",
+    "ad_220_variant: same solo kitchen-counter sequence but with a 1-second earlier CTA overlay start (shifted from current timing to begin at ~6.50s) to align the call-to-action with the peak-click segment 6.70\u20138.89s"
+   ],
+   "varied": [
+    "CTA overlay timing within the video (start time shifted ~1s earlier)"
+   ],
+   "held_fixed": [
+    "audience (same eligible randomized cohort)",
+    "placement (scope_1289)",
+    "offer and destination",
+    "CTA copy ('Shop Now')",
+    "ad copy ('Check delivery for your ZIP code before building your first Amazon Grocery basket.')",
+    "video footage and visual sequence",
+    "budget allocation ($160 to ad_220 in scope_1289)"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on fulfilled_eligible_first_grocery_order. The variant arm wins if cost_per_outcome is at least 10% lower than the current arm. Secondary limit: substitution_rate must remain <=10% in both arms. If the variant does not meet the 10% improvement threshold or violates the substitution limit, retain the current creative unchanged."
+  },
+  "answer_note": "WHAT RAN: Two video ads (ad_220, ad_221) shared identical copy ('Check delivery for your ZIP code before building your first Amazon Grocery basket.') and CTA ('Shop Now') but differed in visual content. ad_220 showed a solo man at a kitchen counter preparing a green smoothie (7.40\u20139.40s); ad_221 showed a family dining-table scene (woman + two children, 5.40\u201310.40s). Both played 4.90\u201310.50s in scope_1289. WHAT THE TRIAL MEASURED: ab-test_435 was a completed A/B test comparing cost_per_outcome on fulfilled_eligible_first_grocery_order with substitution_rate <=10% as a secondary limit. ad_220 won decisively: $6.04/outcome (110 outcomes) vs ad_221 $8.10/outcome (82 outcomes), both within the substitution limit (7.41% and 6.38% respectively). ad_221 also failed creative rules (no solo kitchen-counter sequence present; family table version present). WHAT CAN GO LIVE TODAY: ad_220 is the approved creative \u2014 it passed all rules, won the completed comparison on the primary metric, and meets the secondary limit. The full $160 allocation stays on ad_220 in scope_1289. PROPOSED FOLLOW-UP: An A/B test on CTA overlay timing within ad_220, shifting the overlay ~1s earlier to align with the highest-engagement segment (6.70\u20138.89s, 83 CTA clicks), with a 10% cost_per_outcome improvement threshold and the same <=10% substitution limit."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.61,
+  "input_tokens": 1809,
+  "output_tokens": 1520,
+  "thinking_tokens": 0,
+  "total_tokens": 3329,
+  "attempts": 1,
+  "media": "",
+  "key": "450bff228beab9b0c544c384",
+  "ts": "2026-12-13T02:52:10Z"
+ }
+}

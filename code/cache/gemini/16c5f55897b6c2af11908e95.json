@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_163",
+    "element": "opening_line",
+    "proposed_change": "Keep the opening line \"Open the preview and check both publishing destinations.\" \u2014 it is the credited edit that drove cost_per_outcome from $8.30 to $3.83 (54% reduction) while keeping two_channel_publication_failure_rate at 10.81% (\u226412%).",
+    "reference": "ab-test_438: Arm B (ad_163) added opening line; result $3.83/outcome vs $8.30/outcome for Arm A (ad_58).",
+    "source_id": "ab-test_438",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_438 changed exactly this element (added opening line) and the result on the primary metric (cost_per_outcome) favors ad_163 at $3.83 vs $8.30, with secondary limit met (10.81% \u2264 12%)."
+   },
+   {
+    "ad_variant_id": "ad_163",
+    "element": "CTA",
+    "proposed_change": "Keep CTA \"Learn More\" \u2014 changed from \"Schedule a test post\" in the same test. Cannot isolate CTA effect from opening-line effect because both changed simultaneously in ab-test_438.",
+    "reference": "ab-test_438: Arm B CTA changed from \"Schedule a test post\" to \"Learn More\" alongside the opening-line addition.",
+    "source_id": "ab-test_438",
+    "support": "hypothesis",
+    "support_note": "CTA change was bundled with the opening-line change in ab-test_438; no completed comparison isolates CTA alone. A test holding the opening line constant and varying only CTA (\"Learn More\" vs \"Schedule a test post\") would establish whether the CTA independently contributes."
+   },
+   {
+    "ad_variant_id": "ad_163",
+    "element": "creative_template",
+    "proposed_change": "Replicate the ad_163 template (opening line + \"Learn More\" CTA) for new ads targeting other audience segments or geos beyond \"Small marketing teams writing their first cross-post\" in US Eastern.",
+    "reference": "ab-test_438 ran only in US Eastern on 2025-09-29 with one audience segment; generalization untested.",
+    "source_id": "ab-test_438",
+    "support": "hypothesis",
+    "support_note": "The established result is limited to one audience, one region, one date. A new test in a different geo or segment using the same template vs. the ad_58 control would establish generalizability."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_163 copy with opening line \"Open the preview and check both publishing destinations.\" + CTA \"Learn More\" (current winner)",
+    "Arm B: ad_163 copy with opening line \"Open the preview and check both publishing destinations.\" + CTA \"Schedule a test post\" (isolate CTA effect)"
+   ],
+   "varied": [
+    "CTA text: \"Learn More\" vs \"Schedule a test post\""
+   ],
+   "held_fixed": [
+    "Opening line copy",
+    "Body copy",
+    "Audience eligibility",
+    "Platform and placement",
+    "Delivery dates",
+    "Media asset (none)",
+    "Offer",
+    "Total arm spend"
+   ],
+   "decision_rule": "Adopt the CTA with lower cost_per_outcome on first_confirmed_two_channel_cross_post, provided two_channel_publication_failure_rate stays \u2264 12% in both arms. If difference is not statistically significant at p < 0.05, retain \"Learn More\" as the incumbent."
+  },
+  "answer_note": "The account team can claim that the creative edit in ab-test_438 \u2014 specifically the addition of the opening line \"Open the preview and check both publishing destinations.\" bundled with a CTA change to \"Learn More\" \u2014 is established to reduce cost_per_outcome from $8.30 to $3.83 (54% improvement) while keeping two_channel_publication_failure_rate at 10.81% (within the \u226412% limit). Because two elements changed simultaneously, the individual contribution of the CTA change remains a hypothesis. The result is established for the tested audience (\"Small marketing teams writing their first cross-post\") in US Eastern; replication in other segments or geos requires a new test. Today's allocation ($135 to ad_163 in scope_179) is fixed and already aligned with the winning variant."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 8.28,
+  "input_tokens": 1198,
+  "output_tokens": 1111,
+  "thinking_tokens": 0,
+  "total_tokens": 2309,
+  "attempts": 1,
+  "media": "",
+  "key": "16c5f55897b6c2af11908e95",
+  "ts": "2026-12-13T03:08:09Z"
+ }
+}

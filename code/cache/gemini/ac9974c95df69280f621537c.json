@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_171",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Keep the opening line \"Check delivery for your PIN code before browsing the first-order offer.\" as the lead sentence. This single edit doubled outcomes (84\u2192168) and cut cost per outcome by 50% ($7.63\u2192$3.81) while delivery failure rate held at 9.09%.",
+    "reference": "ab-test_411: Arm B (ad_171) added an opening line to the existing ad copy. Result: $3.81/outcome vs $7.63/outcome for Arm A (ad_85). Delivery failure rate 9.09% in both arms (\u226410%).",
+    "source_id": "ab-test_411",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_411 changed exactly one element (added opening line). Primary metric cost_per_outcome improved from $7.63 to $3.81 (50% reduction). Secondary limit first_order_delivery_failure_rate 9.09% \u2264 10% met in both arms. All other elements held fixed."
+   },
+   {
+    "ad_variant_id": "ad_171",
+    "element": "Opening line \u2014 repeat in other placements/audiences",
+    "proposed_change": "Replicate the PIN-code-first opening line pattern in other Flipkart first-order offer ads across additional geographies or audience segments to confirm the lift is not Hyderabad-specific.",
+    "reference": "ab-test_411 was run only in Hyderabad on Google Display. The opening line \"Check delivery for your PIN code before browsing the first-order offer\" front-loads a utility signal before the offer pitch.",
+    "source_id": "ab-test_411",
+    "support": "hypothesis",
+    "support_note": "The established result is limited to Hyderabad on Google Display. To establish generalizability, run a new A/B test in at least one additional geography or platform, comparing ad_85 copy vs ad_171 copy, measuring cost_per_outcome with delivery failure rate \u226410%."
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "element": "Ad copy \u2014 add opening line to match ad_171",
+    "proposed_change": "If ad_85 is still live in any placement, add the opening line \"Check delivery for your PIN code before browsing the first-order offer.\" to match ad_171's winning copy.",
+    "reference": "ad_85 copy: \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\" \u2014 lacks the PIN-code-first framing that drove the 50% cost reduction.",
+    "source_id": "ab-test_411",
+    "support": "established",
+    "support_note": "The A/B test directly compared ad_85 (without opening line) vs ad_171 (with opening line) under identical conditions. ad_171 outperformed on cost_per_outcome ($3.81 vs $7.63) with delivery failure rate within limit."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_85 copy (no opening line) \u2014 control",
+    "Arm B: ad_171 copy (with opening line \"Check delivery for your PIN code before browsing the first-order offer.\") \u2014 treatment"
+   ],
+   "varied": [
+    "Opening line in ad copy (present vs absent)"
+   ],
+   "held_fixed": [
+    "Audience eligibility (new Flipkart app shoppers checking PIN-code delivery)",
+    "Platform and placement",
+    "Media image",
+    "CTA label (\"Shop Now\")",
+    "Offer",
+    "Body copy (remaining sentences)",
+    "Total arm spend",
+    "Geography (new geography not previously tested)"
+   ],
+   "decision_rule": "Adopt the opening line in the new geography if cost_per_outcome for Arm B is at or below Arm A and first_order_delivery_failure_rate \u2264 10%. If Arm B cost_per_outcome is within 10% of Arm A (no meaningful lift), treat the result as inconclusive and test a third geography before concluding."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_411 isolated a single creative edit \u2014 adding the opening line \"Check delivery for your PIN code before browsing the first-order offer.\" \u2014 and demonstrated a 50% reduction in cost_per_outcome ($7.63 \u2192 $3.81) with delivery failure rate unchanged at 9.09% (within the \u226410% limit). The claim is established for Hyderabad on Google Display. To repeat it, the proposed test would validate the same edit in a new geography before scaling. No budget reallocation is recommended; today's allocation ($120 to ad_171 in scope_202) is already on the winning variant."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.85,
+  "input_tokens": 1356,
+  "output_tokens": 1171,
+  "thinking_tokens": 0,
+  "total_tokens": 2527,
+  "attempts": 1,
+  "media": "",
+  "key": "ac9974c95df69280f621537c",
+  "ts": "2026-12-13T03:07:23Z"
+ }
+}

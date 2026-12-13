@@ -1,0 +1,138 @@
+{
+ "case_id": "case_339",
+ "request": {
+  "case_id": "case_339",
+  "campaign_id": "campaign_11",
+  "question": "The client asks why playset carts and orders placed and the final result disagree. Where should the next $125 go? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": "125",
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": "26.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {
+  "*": 26.0
+ },
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_50",
+   "scope_id": "scope_498",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1072"
+   ],
+   "spend": 1368.15,
+   "outcome_reports": [
+    "outcome-report_2223"
+   ],
+   "outcomes": 390,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1141"
+   ],
+   "sec": [
+    91,
+    1703
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 6.411468040785001,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_51",
+   "scope_id": "scope_498",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1073"
+   ],
+   "spend": 1368.15,
+   "outcome_reports": [
+    "outcome-report_2225"
+   ],
+   "outcomes": 300,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1142"
+   ],
+   "sec": [
+    60,
+    1125
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 4.701129262142309,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_50",
+   "scope_id": "scope_499",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1074"
+   ],
+   "spend": 1368.15,
+   "outcome_reports": [
+    "outcome-report_2228"
+   ],
+   "outcomes": 465,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1143"
+   ],
+   "sec": [
+    70,
+    1274
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 7.836750356320579,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_50",
+   "scope_id": "scope_499",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_50",
+   "scope_id": "scope_498",
+   "usd": 125.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_50@scope_498: $125 stopped by budget",
+  "ad_51@scope_498: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": []
+}

@@ -1,0 +1,66 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_196",
+    "element": "CTA",
+    "proposed_change": "Change CTA from 'Learn More' to 'Shop Now' to match the higher-performing arm's CTA.",
+    "reference": "ad_197 uses 'Shop Now' and achieved $23.07/outcome vs ad_196's $31.57/outcome; CTA segment video-segment_535 (8.61\u201310.32s) drove 66 clicks, the highest single-segment CTA click count across both ads.",
+    "source_id": "ab-test_127",
+    "support": "hypothesis",
+    "support_note": "ab-test_127 changed both CTA and video segment simultaneously, so the CTA effect is confounded with the creative segment change. A controlled test varying only the CTA on ad_196's creative would establish this."
+   },
+   {
+    "ad_variant_id": "ad_196",
+    "element": "on-screen text / video segment",
+    "proposed_change": "Replace the current video segment (1.70\u20135.40s showing 'Same phones.') with a segment that includes the 'unlocked phones' proposition on screen, e.g., the 7.20\u201311.60s segment from ad_197's creative, to align on-screen text with the ad copy's unlocked-phone messaging.",
+    "reference": "ad_196's on-screen text 'Same phones.' (observed 1.70\u20135.40s) does not mention unlocked phones, while ad_197's on-screen text 'AT&T unlimited starting at $25 mo per line for 4 lines' (observed 7.20\u201311.60s) also omits it but the ad copy references unlocked phones. The segment change in ab-test_127 correlated with 36.8% lower cost per outcome ($23.07 vs $31.57).",
+    "source_id": "ab-test_127",
+    "support": "hypothesis",
+    "support_note": "The comparison changed the video segment and CTA together. To isolate the on-screen text / segment effect, a test must hold CTA constant and vary only the video segment."
+   },
+   {
+    "ad_variant_id": "ad_197",
+    "element": "on-screen text compliance",
+    "proposed_change": "Add 'unlocked phones' text to the on-screen overlay so the creative satisfies the 'Same phones proposition visible' rule (ad-limit_796). Currently the on-screen text reads 'AT&T unlimited starting at $25 mo per line for 4 lines' without mentioning unlocked phones.",
+    "reference": "ad_197 was excluded for failing ad-limit_796 text_anywhere rule: 'The ad copy mentions unlocked phones but the on-screen text only says AT&T unlimited starting at $25 mo per line for 4 lines without mentioning unlocked phones. (frames checked 7.20-11.60s)'.",
+    "source_id": "ad_197",
+    "support": "established",
+    "support_note": "The creative observation directly documents the rule failure with specific frames (7.20\u201311.60s) and the exact on-screen text observed. Fixing this is a compliance requirement, not a performance hypothesis."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_196 creative (video segment 1.70\u20135.40s, 'Same phones.' on screen) with CTA 'Learn More'",
+    "Arm B: ad_196 creative (video segment 1.70\u20135.40s, 'Same phones.' on screen) with CTA 'Shop Now'"
+   ],
+   "varied": [
+    "CTA text only ('Learn More' vs 'Shop Now')"
+   ],
+   "held_fixed": [
+    "Video creative and segment (ad_196's 1.70\u20135.40s playback)",
+    "Ad copy ('Check which of your household's unlocked phones qualify before transferring four lines.')",
+    "Audience (Dallas\u2013Fort Worth, four-line eligible households)",
+    "Placement (scope_1122)",
+    "Offer and destination",
+    "Delivery dates and budget ($145/day)"
+   ],
+   "decision_rule": "Select the arm with lower cost_per_outcome on four_distinct_lines_active_and_ports_complete, provided number_transfer_failure_rate <= 10%. If the difference is less than 10% relative, prefer the arm with the lower number_transfer_failure_rate. Run until each arm reaches at least 20 qualifying outcomes or 14 days, whichever comes first."
+  },
+  "answer_note": "Two cuts were delivered in ab-test_127. ad_196 (CTA 'Learn More', video 1.70\u20135.40s) achieved 19 outcomes at $31.57 each with 7.35% transfer failure rate. ad_197 (CTA 'Shop Now', video 7.20\u201311.60s) achieved 26 outcomes at $23.07 each with 6.45% transfer failure rate \u2014 a 26.9% cost-per-outcome improvement. However, ad_197 is excluded from live placement because its on-screen text (frames 7.20\u201311.60s) fails the 'Same phones proposition visible' rule: the overlay reads 'AT&T unlimited starting at $25 mo per line for 4 lines' without mentioning unlocked phones, while the ad copy references unlocked phones. Only ad_196 is eligible today at $145/day. The comparison changed two elements simultaneously (CTA and video segment), so neither effect is isolated. The proposed test varies only the CTA on ad_196's creative to determine whether 'Shop Now' alone drives improvement. Separately, ad_197's on-screen text must be corrected to include 'unlocked phones' before it can be reconsidered for placement."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 9.15,
+  "input_tokens": 1931,
+  "output_tokens": 1420,
+  "thinking_tokens": 0,
+  "total_tokens": 3351,
+  "attempts": 1,
+  "media": "",
+  "key": "dd657893ef7af8c346e9cfae",
+  "ts": "2026-12-13T03:02:49Z"
+ }
+}

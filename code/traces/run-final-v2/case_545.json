@@ -1,0 +1,107 @@
+{
+ "case_id": "case_545",
+ "request": {
+  "case_id": "case_545",
+  "campaign_id": "campaign_21",
+  "question": "Can we commit the last $130 today? The client needs fulfilled first app orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-14",
+  "decision_deadline": "2026-10-18",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": 9,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_97",
+   "scope_id": "scope_608",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1240"
+   ],
+   "spend": 118.68,
+   "outcome_reports": [
+    "outcome-report_2601"
+   ],
+   "outcomes": null,
+   "outcome_status": "pending",
+   "secondary_reports": [
+    "secondary-report_1309"
+   ],
+   "sec": [
+    5,
+    69
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_98",
+   "scope_id": "scope_608",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": "ad-limit_119",
+   "pair_cap": 65.0,
+   "deliveries": [
+    "delivery_1241"
+   ],
+   "spend": 118.68,
+   "outcome_reports": [
+    "outcome-report_2600"
+   ],
+   "outcomes": 11,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1310"
+   ],
+   "sec": [
+    7,
+    88
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.09268621503201886,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_97",
+   "scope_id": "scope_608",
+   "why": "primary outcome pending at cutoff"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_98",
+   "scope_id": "scope_608",
+   "usd": 65.0,
+   "reason": "stopped by ad limit ad-limit_119",
+   "projected": null
+  }
+ ],
+ "unallocated": 65.0,
+ "blockers": [
+  "ad_98@scope_608: $65 stopped by ad limit ad-limit_119"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": []
+}

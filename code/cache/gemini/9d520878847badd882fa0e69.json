@@ -1,0 +1,58 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_146",
+    "element": "opening_caption",
+    "proposed_change": "Keep the new opening line \"Choose a pickup time in the Starbucks app before you leave.\" in ad_146 for the next booking. It is the only version in scope_135 and delivered $4.58/outcome vs $8.46 for ad_13, but the causal lift is unconfirmed due to assignment contamination.",
+    "reference": "ab-test_412 result: arm_02 $4.58/outcome, 192 outcomes; arm_01 $8.46/outcome, 104 outcomes; uninstall rates 8.89% and 8.73% both within 10% limit.",
+    "source_id": "ab-test_412",
+    "support": "hypothesis",
+    "support_note": "The brief states 'the assignment not clean\u2026 so the difference cannot be credited to the change.' The 46% cost reduction is promising but not causally established. A clean re-test with verified mutually exclusive assignment is needed to confirm."
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "element": "opening_caption",
+    "proposed_change": "Retain ad_13 as the control arm in the next test. Do not retire it yet; it serves as the baseline to isolate the opening-line effect under clean assignment.",
+    "reference": "ad_13 copy: \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\"",
+    "source_id": "ab-test_412",
+    "support": "established",
+    "support_note": "ad_13 is the unchanged original copy and met the secondary limit (8.73% uninstall). It is the valid control baseline for the next clean test."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_13 copy (\"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\")",
+    "arm_B: ad_146 copy (\"Choose a pickup time in the Starbucks app before you leave. On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\")"
+   ],
+   "varied": [
+    "Opening caption line: presence or absence of \"Choose a pickup time in the Starbucks app before you leave.\" as the first sentence"
+   ],
+   "held_fixed": [
+    "CTA (\"Install Now\")",
+    "Media (video)",
+    "Body copy (\"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\")",
+    "Market (Seattle / scope_135)",
+    "Channel and delivery dates",
+    "Offer",
+    "Assignment roster: pre-verified mutually exclusive subject lists with independent post-flight reconciliation before event export"
+   ],
+   "decision_rule": "Primary: arm_B must achieve cost_per_outcome on first_fulfilled_attributed_app_order at or below arm_A's rate. Secondary: both arms must hold seven_day_uninstall_rate <= 10%. If arm_B meets or beats arm_A on primary and both clear the uninstall limit, promote ad_146 copy. If arm_B fails primary or either arm breaches 10% uninstall, retain ad_13 copy and iterate on a new opening line."
+  },
+  "answer_note": "We cannot yet credit the new opening line or promote ad_146 on causal grounds. The brief explicitly flags the ab-test_412 assignment as not clean, invalidating the observed $4.58 vs $8.46 cost-per-outcome gap. However, ad_146's strong performance under contaminated conditions and its compliant uninstall rate (8.89%) justify keeping the new opening in the next booking while running a clean A/B test to establish causality. The proposed test repeats the same creative contrast but adds a pre-flight assignment audit gate to prevent the contamination that undermined ab-test_412."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.39,
+  "input_tokens": 1225,
+  "output_tokens": 934,
+  "thinking_tokens": 0,
+  "total_tokens": 2159,
+  "attempts": 1,
+  "media": "",
+  "key": "9d520878847badd882fa0e69",
+  "ts": "2026-12-13T02:51:53Z"
+ }
+}

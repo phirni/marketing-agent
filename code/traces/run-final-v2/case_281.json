@@ -1,0 +1,140 @@
+{
+ "case_id": "case_281",
+ "request": {
+  "case_id": "case_281",
+  "campaign_id": "campaign_29",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for first submitted reviews of passing agent changes. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_135 only if the current cohort has a settled count of zero. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-06",
+  "decision_deadline": "2026-10-09",
+  "budget_usd": "125",
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_135",
+   "scope_id": "scope_469",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1028"
+   ],
+   "spend": 440.28,
+   "outcome_reports": [
+    "outcome-report_2125"
+   ],
+   "outcomes": 0,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1097"
+   ],
+   "sec": [
+    52,
+    512
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_136",
+   "scope_id": "scope_469",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": "ad-limit_100",
+   "pair_cap": 62.0,
+   "deliveries": [
+    "delivery_1029"
+   ],
+   "spend": 522.84,
+   "outcome_reports": [
+    "outcome-report_2123"
+   ],
+   "outcomes": 44,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1098"
+   ],
+   "sec": [
+    36,
+    344
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.08415576466987988,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_135",
+   "scope_id": "scope_470",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1030"
+   ],
+   "spend": 220.16,
+   "outcome_reports": [
+    "outcome-report_2127"
+   ],
+   "outcomes": 8,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1099"
+   ],
+   "sec": [
+    20,
+    236
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.036337209302325583,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_135",
+   "scope_id": "scope_469",
+   "why": "no confirmed qualifying outcomes"
+  },
+  {
+   "ad_id": "ad_135",
+   "scope_id": "scope_470",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_136",
+   "scope_id": "scope_469",
+   "usd": 62.0,
+   "reason": "stopped by ad limit ad-limit_100",
+   "projected": null
+  }
+ ],
+ "unallocated": 63.0,
+ "blockers": [
+  "ad_136@scope_469: $62 stopped by ad limit ad-limit_100"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": []
+}

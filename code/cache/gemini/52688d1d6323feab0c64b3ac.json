@@ -1,0 +1,66 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_185",
+    "element": "Opening copy line",
+    "proposed_change": "Keep the opening line \"Run the starter tests before submitting your first agent-change review.\" as-is. It is the sole varied element in ab-test_427 and drove a 54% cost-per-outcome reduction ($5.90 \u2192 $2.72) while keeping first_exercise_test_failure_rate at 10.87% (\u226412%).",
+    "reference": "ab-test_427: arm_02 (ad_185) $2.72/outcome vs arm_01 (ad_135) $5.90/outcome; failure rate 10.87% vs 10.68%",
+    "source_id": "ab-test_427",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_427 changed exactly this element (added opening line). Primary metric cost_per_outcome improved 54%; secondary limit first_exercise_test_failure_rate 10.87% \u2264 12% met. Both arms shared audience, platform, placement, dates, media, CTA, and spend."
+   },
+   {
+    "ad_variant_id": "ad_135",
+    "element": "Opening copy line",
+    "proposed_change": "Add the opening line \"Run the starter tests before submitting your first agent-change review.\" to match ad_185, retiring ad_135's current copy as the primary variant.",
+    "reference": "ab-test_427 showed ad_135 copy (without opening line) yielded $5.90/outcome vs $2.72/outcome with the line added",
+    "source_id": "ab-test_427",
+    "support": "established",
+    "support_note": "Same completed comparison; ad_135 is the control arm. The only difference is the missing opening line, which cost 2.2\u00d7 more per outcome."
+   },
+   {
+    "ad_variant_id": "ad_185",
+    "element": "CTA label",
+    "proposed_change": "Test an alternative CTA (e.g., \"Run the starter tests now\") to see if aligning the CTA with the opening-line message further reduces cost_per_outcome.",
+    "reference": "Current CTA \"Open the starter exercise\" was held fixed in ab-test_427; no evidence yet on whether CTA wording interacts with the opening line.",
+    "source_id": "ab-test_427",
+    "support": "hypothesis",
+    "support_note": "CTA was not varied in ab-test_427. A new two-arm test is needed: Arm A keeps \"Open the starter exercise\", Arm B uses a test-aligned CTA. All other elements (opening line, body copy, media, audience, placement) held fixed. Decision rule: adopt Arm B if cost_per_outcome is lower and first_exercise_test_failure_rate stays \u2264 12%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_185 copy with CTA \"Open the starter exercise\" (current)",
+    "Arm B: ad_185 copy with CTA \"Run the starter tests now\""
+   ],
+   "varied": [
+    "CTA label"
+   ],
+   "held_fixed": [
+    "Opening line and body copy",
+    "Media asset (video)",
+    "Audience eligibility (Developers setting up the assigned Cursor starter repo)",
+    "Platform and placement (LinkedIn feed)",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Adopt Arm B if cost_per_outcome on first_submitted_review_of_passing_agent_change is lower than Arm A and first_exercise_test_failure_rate \u2264 12%. If Arm B fails the secondary limit or does not improve cost_per_outcome, retain Arm A."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_427 isolated a single creative edit\u2014adding the opening line \"Run the starter tests before submitting your first agent-change review.\"\u2014and it reduced cost_per_outcome from $5.90 to $2.72 (54% improvement) while keeping first_exercise_test_failure_rate at 10.87% (within the \u226412% limit). This is an established result. The edit can be repeated in other scopes or audiences where the same developer persona (setting up a starter repo) applies, but each new context requires its own test before claiming the same lift. The only untested lever remaining on ad_185 is the CTA label; a proposed test is designed above."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.44,
+  "input_tokens": 1241,
+  "output_tokens": 1094,
+  "thinking_tokens": 0,
+  "total_tokens": 2335,
+  "attempts": 1,
+  "media": "",
+  "key": "52688d1d6323feab0c64b3ac",
+  "ts": "2026-12-13T02:52:03Z"
+ }
+}

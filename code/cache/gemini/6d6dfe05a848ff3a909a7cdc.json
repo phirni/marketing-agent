@@ -1,0 +1,77 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_181",
+    "element": "ad_copy_opening_line",
+    "proposed_change": "Keep the added opening line 'See how the clip sits around your ear before choosing a pair.' before the existing body copy. This edit produced 147 outcomes at $6.10 each vs. 84 outcomes at $10.67 on equal spend, a 43% cost reduction on the primary metric.",
+    "reference": "ab-test_302: arm_02 (ad_181) $6.10/outcome vs arm_01 (ad_117) $10.67/outcome; spend $896.07 each",
+    "source_id": "ab-test_302",
+    "support": "hypothesis",
+    "support_note": "The completed comparison changed exactly the opening-line element and the primary metric (cost_per_outcome) improved 43%. However, the secondary limit (eligible_soundgear_clips_return_rate \u2264 10%) is pending for ad_181 at cutoff, so the result cannot be confirmed as established. Test: allow the return window to close for ad_181 orders and verify return rate stays \u2264 10% before full rollout."
+   },
+   {
+    "ad_variant_id": "ad_117",
+    "element": "ad_copy_opening_line",
+    "proposed_change": "Add the opening line 'See how the clip sits around your ear before choosing a pair.' to match ad_181's copy, pending secondary metric confirmation.",
+    "reference": "ad_117 copy currently opens with 'Curious what open-ear clips look like on?'; ad_181 prepends 'See how the clip sits around your ear before choosing a pair.'",
+    "source_id": "ab-test_302",
+    "support": "hypothesis",
+    "support_note": "Same evidence as above. The edit is the only variable in ab-test_302 and drove the primary-metric gain, but the secondary return-rate limit is unconfirmed for ad_181. Once return data clears, this edit can be applied in California before the next flight."
+   },
+   {
+    "ad_variant_id": "ad_117",
+    "element": "cta_label",
+    "proposed_change": "No change recommended. CTA 'Shop now' was held fixed across both arms and is not the variable that drove the outcome difference.",
+    "reference": "ab-test_302 held_fixed list includes CTA label",
+    "source_id": "ab-test_302",
+    "support": "established",
+    "support_note": "CTA was not varied in the test; the 43% cost-per-outcome improvement is attributable solely to the copy edit, confirming CTA is not the lever."
+   },
+   {
+    "ad_variant_id": "ad_181",
+    "element": "media_asset",
+    "proposed_change": "No change recommended. Video media asset was held fixed across both arms.",
+    "reference": "ab-test_302 held_fixed list includes media asset",
+    "source_id": "ab-test_302",
+    "support": "established",
+    "support_note": "Media asset was not varied; the outcome difference is attributable to copy alone."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_117 copy \u2014 'Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.' CTA 'Shop now', video, Instagram feed, California.",
+    "Arm B (treatment): ad_181 copy \u2014 'See how the clip sits around your ear before choosing a pair. Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.' CTA 'Shop now', video, Instagram feed, California."
+   ],
+   "varied": [
+    "ad_copy_opening_line (add 'See how the clip sits around your ear before choosing a pair.' before existing body copy)"
+   ],
+   "held_fixed": [
+    "audience eligibility (Shoppers comparing open-ear clips for daily use)",
+    "platform and placement (Instagram feed)",
+    "geography (California)",
+    "media asset (video)",
+    "CTA label (Shop now)",
+    "offer",
+    "original body copy",
+    "total arm spend (equal split of $150 daily budget)"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on retained_eligible_soundgear_clips_order. Adopt Arm B copy if its cost_per_outcome is lower than Arm A's AND eligible_soundgear_clips_return_rate for Arm B is \u2264 10%. If Arm B wins on cost but return rate exceeds 10%, reject the edit. If return rates are equivalent and cost_per_outcome difference is < 10%, extend the test by one additional return-window cycle before deciding."
+  },
+  "answer_note": "The team cannot yet apply the proposed creative edit in California before the next flight. ab-test_302 shows ad_181 (with the added opening line) achieved $6.10/outcome vs. ad_117's $10.67 \u2014 a 43% improvement on the primary metric \u2014 but the secondary limit (eligible_soundgear_clips_return_rate \u2264 10%) is pending for ad_181 at the 2026-07-17 cutoff. Once the return window closes and ad_181's return rate is confirmed \u2264 10%, the edit is supported and can be deployed. Today's $150 allocation to ad_117 in scope_229 remains fixed; no budget reallocation is recommended."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.82,
+  "input_tokens": 1214,
+  "output_tokens": 1339,
+  "thinking_tokens": 0,
+  "total_tokens": 2553,
+  "attempts": 1,
+  "media": "",
+  "key": "6d6dfe05a848ff3a909a7cdc",
+  "ts": "2026-12-13T02:50:29Z"
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_147",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Keep the opening line \"Find a participating Secret Santa poster to start your gift claim.\" as the lead sentence. This is the single edit that drove the cost-per-outcome improvement from $8.64 to $3.80 (56% reduction) while keeping rejected_eligible_area_claim_rate at 6.86% (\u22648%).",
+    "reference": "ab-test_41: arm_02 (ad_147) added the opening line to ad_21's copy; cost_per_outcome dropped from $8.64 to $3.80 at equal spend ($665.35 each).",
+    "source_id": "ab-test_41",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_41 varied exactly one element (opening line added to copy). Primary metric cost_per_outcome improved from $8.64 to $3.80; secondary limit rejected_eligible_area_claim_rate 6.86% \u2264 8%. Both conditions met."
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Add the opening line \"Find a participating Secret Santa poster to start your gift claim.\" to match ad_147's copy, retiring the current version that lacks this instruction-first framing.",
+    "reference": "ab-test_41: arm_01 (ad_21) without the opening line yielded $8.64/outcome vs arm_02 (ad_147) at $3.80/outcome.",
+    "source_id": "ab-test_41",
+    "support": "established",
+    "support_note": "Same completed test ab-test_41. The control (ad_21) is the inferior arm; adopting the opening line is the evidence-backed change."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening line in ad copy \u2014 cross-scope replication",
+    "proposed_change": "Test the opening line \"Find a participating Secret Santa poster to start your gift claim.\" in other scopes or audiences beyond scope_140 / Greater London to confirm the effect is not geography-specific.",
+    "reference": "ab-test_41 ran only in Greater London on Facebook feed (2026-11-23). No evidence yet on other regions or platforms.",
+    "source_id": "ab-test_41",
+    "support": "hypothesis",
+    "support_note": "The test was conducted in a single geography (Greater London) on a single platform (Facebook feed). To establish generalisability, replicate the same one-element test in at least one additional scope before claiming the edit works universally."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_21 copy (no opening line) \u2014 control",
+    "Arm B: ad_147 copy (opening line \"Find a participating Secret Santa poster to start your gift claim.\") \u2014 treatment"
+   ],
+   "varied": [
+    "Opening line in ad copy (present vs absent)"
+   ],
+   "held_fixed": [
+    "Audience eligibility criteria",
+    "Platform and placement",
+    "Delivery dates",
+    "Media asset (video)",
+    "Offer (free gift)",
+    "Body copy (\"What if you could send a free gift, in secret, to someone special? Look out for a poster near you\u2026\")",
+    "CTA label (\"Learn More\")",
+    "Total arm spend",
+    "Scope (new scope outside Greater London)"
+   ],
+   "decision_rule": "Adopt the opening line (Arm B) if cost_per_outcome on confirmed_eligible_gift_claim is lower than Arm A AND rejected_eligible_area_claim_rate \u2264 8% in the new scope. If cost_per_outcome is not lower or the secondary limit is breached, retain the control copy and investigate scope-specific factors."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_41 isolated a single creative edit \u2014 adding the opening line \"Find a participating Secret Santa poster to start your gift claim.\" \u2014 and demonstrated a 56% reduction in cost_per_outcome ($8.64 \u2192 $3.80) with the secondary limit met (6.86% \u2264 8%). We can claim this edit caused the improvement within scope_140 / Greater London. We cannot yet claim it generalises to other geographies or platforms; the proposed test would establish that. Today's allocation ($135 to ad_147 in scope_140) is already on the winning variant and is unchanged."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 7.03,
+  "input_tokens": 1142,
+  "output_tokens": 1106,
+  "thinking_tokens": 0,
+  "total_tokens": 2248,
+  "attempts": 1,
+  "media": "",
+  "key": "11b9d468707c8901d705d87b",
+  "ts": "2026-12-13T02:42:59Z"
+ }
+}

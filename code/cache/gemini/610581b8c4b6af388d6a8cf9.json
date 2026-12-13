@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_182",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Keep the opening line \"Check availability for the Coastal Collection open earbuds first.\" in ad_182. It drove 69% more qualifying outcomes at 41% lower cost per outcome ($3.65 vs $6.18) with return rate still under the 8% limit.",
+    "reference": "ab-test_474: arm_02 (ad_182) delivered 176 outcomes at $3.65 each vs arm_01 (ad_123) at 104 outcomes and $6.18 each; return rates 7.53% vs 6.61%, both \u22648%.",
+    "source_id": "ab-test_474",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_474 varied exactly this element (added opening line) in New York. Primary metric (net_value per outcome) improved from $6.18 to $3.65. Secondary limit (return rate \u22648%) met at 7.53%."
+   },
+   {
+    "ad_variant_id": "ad_182",
+    "element": "Return rate headroom",
+    "proposed_change": "Monitor return rate closely; ad_182's 7.53% is within 0.47 pp of the 8% ceiling. If future flights push it above 8%, test a copy edit that sets clearer product expectations (e.g., specifying fit or use-case) to reduce returns.",
+    "reference": "ad_182 coastal_collection_return_rate 56/744 = 7.53%; limit is \u22648%.",
+    "source_id": "ab-test_474",
+    "support": "hypothesis",
+    "support_note": "No completed comparison in the brief tested a return-reducing copy edit. A test would need to vary expectation-setting language and measure return rate against the 8% limit while holding net_value flat."
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "element": "Ad copy (control)",
+    "proposed_change": "Retire ad_123 as the primary creative in New York. Its single-line copy underperformed ad_182 on outcomes and cost efficiency. Retain as a fallback only if ad_182's return rate breaches the 8% limit.",
+    "reference": "ab-test_474: ad_123 yielded 104 outcomes at $6.18 each vs ad_182's 176 outcomes at $3.65 each.",
+    "source_id": "ab-test_474",
+    "support": "established",
+    "support_note": "The completed A/B test directly compared ad_123 (control) vs ad_182 (treatment). ad_182 won on the primary metric (lower cost per outcome) and met the secondary limit."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_182 copy as-is (\"Check availability for the Coastal Collection open earbuds first. Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\")",
+    "Arm B: ad_182 copy with an added expectation-setting sentence, e.g., \"Check availability for the Coastal Collection open earbuds first. Designed for all-day comfort and secure fit. Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\""
+   ],
+   "varied": [
+    "Ad copy: addition of a product-expectation sentence (fit/comfort) in Arm B to test whether clearer expectations reduce return rate"
+   ],
+   "held_fixed": [
+    "Audience eligibility (Shoppers looking for Bose Coastal Collection stock)",
+    "Platform and placement (Instagram feed, New York)",
+    "Delivery dates",
+    "Media asset (same image)",
+    "CTA label (Shop Now)",
+    "Offer",
+    "Total arm spend"
+   ],
+   "decision_rule": "Adopt Arm B if its coastal_collection_return_rate is at least 1.0 pp lower than Arm A's AND its cost per qualifying outcome is no more than 10% higher than Arm A's, while both arms keep return rate \u22648%. If Arm B's return rate does not improve by \u22651.0 pp or cost per outcome rises >10%, retain Arm A (current ad_182 copy)."
+  },
+  "answer_note": "Yes, the team can apply the proposed creative edit (ad_182's added opening line) in New York before the next flight. The completed A/B test ab-test_474 provides established evidence: ad_182 delivered 176 outcomes at $3.65 each vs ad_123's 104 outcomes at $6.18 each\u2014a 41% improvement in cost per outcome\u2014with a return rate of 7.53% that meets the \u22648% secondary limit. Today's fixed allocation ($155 to ad_182 in scope_231) is already aligned with the winning variant. The proposed test addresses the one open risk: ad_182's return rate is within 0.47 pp of the ceiling, so a follow-up test of expectation-setting copy could create additional headroom."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.34,
+  "input_tokens": 1214,
+  "output_tokens": 1269,
+  "thinking_tokens": 0,
+  "total_tokens": 2483,
+  "attempts": 1,
+  "media": "",
+  "key": "610581b8c4b6af388d6a8cf9",
+  "ts": "2026-12-13T02:53:15Z"
+ }
+}

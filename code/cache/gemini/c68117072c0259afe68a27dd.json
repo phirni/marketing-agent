@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_199",
+    "element": "creative_selection",
+    "proposed_change": "Keep ad_199 as the single workspace creative. It is the only eligible variant, passes all creative rules, and delivers a 26.4% lower cost_per_outcome ($15.13 vs $20.56) with a lower post_publish_verification_failure_rate (6.45% vs 7.35%).",
+    "reference": "ad_199 copy: \"Build the assigned starter workflow, check that it works, and verify the URL after you publish.\"; group-chat problem visible at 0.00\u20131.00s with messages 'Anyone take my Thu close?' and 'Off Fri-Mon?'; theme_match pass at 0.00\u20135.20s.",
+    "source_id": "ab-test_126",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_126 changed the presentation (ad_198 vs ad_199). ad_199 won on primary metric cost_per_outcome ($15.13 vs $20.56) and met secondary limit (6.45% \u2264 10%). ad_198 failed creative rules (no group-chat problem visible in its played window 6.30\u201311.50s)."
+   },
+   {
+    "ad_variant_id": "ad_198",
+    "element": "creative_selection",
+    "proposed_change": "Retire ad_198. It fails two creative rules: visual_present 'original group-chat problem visible' (only a scheduling dashboard shown, frames 6.30\u201311.50s) and theme_match (no group-chat problem before build workflow). It also underperforms on cost_per_outcome.",
+    "reference": "ad-limit_808 visual_present fail: 'There is no group chat interface or conversation visible in any frame; only a scheduling dashboard is shown.' ad-limit_808 theme_match fail: 'The video shows a populated shift schedule interface and the text \"One schedule the whole team can see\", without displaying any group-chat problem.'",
+    "source_id": "ab-test_126",
+    "support": "established",
+    "support_note": "Creative rule failures are definitive. Additionally, cost_per_outcome $20.56 vs $15.13 confirms underperformance on the primary metric."
+   },
+   {
+    "ad_variant_id": "ad_199",
+    "element": "opening_segment_hook",
+    "proposed_change": "Test extending the group-chat problem hook beyond 1.66s to see if a longer problem framing improves conversion into the build-workflow segment.",
+    "reference": "video-segment_546 (0.00\u20131.66s) retains 79% of plays (13099\u219210348) with 39 CTA clicks; video-segment_547 (1.66\u20133.69s) retains 78% (10348\u21928121) with 66 CTA clicks. The group-chat problem is only visible 0.00\u20131.00s per observation.",
+    "source_id": "ad-limit_807",
+    "support": "hypothesis",
+    "support_note": "No completed test varied the duration of the group-chat hook. A/B test needed: extend group-chat problem visibility to ~3s vs current ~1s, measure cost_per_outcome with post_publish_verification_failure_rate \u2264 10%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_199 current creative \u2014 group-chat problem visible 0.00\u20131.00s, then transitions to build-workflow prompt interface (control)",
+    "arm_B: ad_199 variant \u2014 group-chat problem visible 0.00\u20133.00s with an additional message bubble (e.g., 'Who's covering Sat?'), then transitions to build-workflow prompt interface"
+   ],
+   "varied": [
+    "Duration and depth of the group-chat problem hook in the opening segment (1s vs 3s)"
+   ],
+   "held_fixed": [
+    "Approved cue (awareness slot: group-chat problem before build workflow)",
+    "Audience (eligible randomized cohort, same targeting)",
+    "Placement (scope_1120)",
+    "Offer and destination (Build the assigned starter workflow, check that it works, and verify the URL after you publish)",
+    "CTA (None \u2014 same as current)",
+    "Delivery dates and qualifying cohort",
+    "Budget allocation ($145 to scope_1120)"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on verified_first_published_working_project. Arm B wins if its cost_per_outcome is at least 10% lower than arm A's. Secondary limit: post_publish_verification_failure_rate must remain \u2264 10% for both arms. If arm B fails the secondary limit, retain arm A regardless of primary metric."
+  },
+  "answer_note": "Completed comparison ab-test_126 ran two arms from the same master. ad_198 (delivery_2016) showed a scheduling dashboard without any group-chat problem, failing two creative rules (visual_present and theme_match) and costing $20.56/outcome. ad_199 (delivery_2015) opens with a group-chat interface showing messages like 'Anyone take my Thu close?' and 'Off Fri-Mon?' at 0.00\u20131.00s, passes all creative rules, and costs $15.13/outcome \u2014 a 26.4% improvement. Both arms met the secondary limit (7.35% and 6.45%, both \u2264 10%). ad_199 is the only eligible creative and is the one to reserve and go live today. The proposed follow-up test explores whether extending the group-chat hook from ~1s to ~3s can further reduce cost_per_outcome while keeping the verification failure rate under 10%."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 13.64,
+  "input_tokens": 1894,
+  "output_tokens": 1416,
+  "thinking_tokens": 0,
+  "total_tokens": 3310,
+  "attempts": 1,
+  "media": "",
+  "key": "c68117072c0259afe68a27dd",
+  "ts": "2026-12-13T02:47:23Z"
+ }
+}

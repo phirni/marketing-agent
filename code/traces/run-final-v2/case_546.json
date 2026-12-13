@@ -1,0 +1,138 @@
+{
+ "case_id": "case_546",
+ "request": {
+  "case_id": "case_546",
+  "campaign_id": "campaign_06",
+  "question": "The latest performance deck credits one creative for households with four active lines and completed ports. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-12",
+  "decision_deadline": "2026-03-16",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_28",
+   "scope_id": "scope_1008",
+   "eligible": true,
+   "scope_cap": 72.0,
+   "limit_id": "ad-limit_422",
+   "pair_cap": 72.0,
+   "deliveries": [
+    "delivery_1849"
+   ],
+   "spend": 362.88,
+   "outcome_reports": [
+    "outcome-report_3886"
+   ],
+   "outcomes": 64,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1918"
+   ],
+   "sec": [
+    40,
+    496
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1763668430335097,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_29",
+   "scope_id": "scope_1008",
+   "eligible": true,
+   "scope_cap": 72.0,
+   "limit_id": "ad-limit_423",
+   "pair_cap": 72.0,
+   "deliveries": [
+    "delivery_1850"
+   ],
+   "spend": 362.88,
+   "outcome_reports": [
+    "outcome-report_3888"
+   ],
+   "outcomes": 88,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1919"
+   ],
+   "sec": [
+    16,
+    188
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.24250440917107585,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_29",
+   "scope_id": "scope_1009",
+   "eligible": true,
+   "scope_cap": 35.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1851"
+   ],
+   "spend": 385.6,
+   "outcome_reports": [
+    "outcome-report_3890"
+   ],
+   "outcomes": 52,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1920"
+   ],
+   "sec": [
+    12,
+    204
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.13485477178423236,
+   "notes": []
+  }
+ ],
+ "excluded": [],
+ "allocations": [
+  {
+   "ad_id": "ad_29",
+   "scope_id": "scope_1008",
+   "usd": 72.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_29",
+   "scope_id": "scope_1009",
+   "usd": 35.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  }
+ ],
+ "unallocated": 38.0,
+ "blockers": [
+  "ad_29@scope_1008: $72 stopped by placement cap",
+  "ad_28@scope_1008: nothing left (placement cap)",
+  "ad_29@scope_1009: $35 stopped by placement cap"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": []
+}

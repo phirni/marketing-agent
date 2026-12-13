@@ -1,0 +1,73 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_47",
+    "element": "copy",
+    "proposed_change": "Keep as-is. Copy 'Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.' passes the theme_match rule and delivers the lowest cost_per_outcome ($3.88) with failed_guide_delivery_rate at 6.12% (under 8% limit).",
+    "reference": "ad_47 copy verified_pass on theme_match 'cost and capacity sizing guide message'; 45 outcomes on $174.39; failed_guide_delivery_rate 9/147 = 6.12%",
+    "source_id": "case_267",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_47 passes the required theme_match while ad_46 fails. Ad_47 is the only eligible candidate and meets both primary and secondary metrics."
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "element": "CTA",
+    "proposed_change": "Keep 'Download' CTA. It aligns with the objective (guide download) and the copy's call to action. No evidence in the brief suggests an alternative CTA would outperform.",
+    "reference": "ad_47 CTA 'Download' paired with copy directing to download the guide; 45 outcomes confirmed",
+    "source_id": "case_267",
+    "support": "hypothesis",
+    "support_note": "No completed comparison of CTA variants exists in the brief. A test of 'Download' vs. 'Get the guide' would be needed to establish whether CTA wording affects cost_per_outcome."
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "element": "media image / audience visibility",
+    "proposed_change": "Do not add explicit audience depiction to the sizing guide image at this time. The brief contains no evidence that showing the audience more explicitly would improve cost_per_outcome or reduce failed_guide_delivery_rate. The current creative already passes all rules and meets the secondary limit.",
+    "reference": "ad_47 media image observed; no observation or test in the brief compares audience-explicit vs. current imagery",
+    "source_id": "case_267",
+    "support": "hypothesis",
+    "support_note": "No completed comparison in the brief varied the image's audience visibility. A two-arm test (current image vs. image with visible infrastructure team) would be needed to establish impact on cost_per_outcome while keeping failed_guide_delivery_rate \u2264 8%."
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "element": "copy",
+    "proposed_change": "Retire or rewrite. Copy 'Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you'll need to make.' fails the required theme_match because it lacks the terms 'cost' and 'capacity'. Cannot be funded under placement approval.",
+    "reference": "ad_46 verified_fail: theme_match 'cost and capacity sizing guide message' -> fail",
+    "source_id": "case_267",
+    "support": "established",
+    "support_note": "Side-by-side comparison explicitly confirmed ad_46 fails the creative rule. It is ineligible for placement approval regardless of performance metrics."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_47 current creative (media image as-is)",
+    "ad_47 variant with sizing guide image showing an infrastructure team / audience more explicitly"
+   ],
+   "varied": [
+    "media image (audience visibility in the sizing guide visual)"
+   ],
+   "held_fixed": [
+    "copy ('Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.')",
+    "CTA ('Download')",
+    "scope_1194 placement",
+    "budget ($120/day)"
+   ],
+   "decision_rule": "Run until each arm reaches \u2265100 clicks. Primary metric: cost_per_outcome on unique_confirmed_ai_factory_guide_download. Secondary limit: failed_guide_delivery_rate \u2264 8% per arm. If the audience-explicit variant achieves lower cost_per_outcome AND failed_guide_delivery_rate stays \u2264 8%, adopt it. Otherwise keep current creative."
+  },
+  "answer_note": "Fund ad_47 in scope_1194 at the fixed $120 allocation. It is the only eligible candidate: its copy explicitly includes 'cost and capacity considerations' (verified_pass), it delivers 45 outcomes at $3.88 each, and its failed_guide_delivery_rate of 6.12% is within the 8% limit. Keep the copy, CTA ('Download'), and current media image visible as-is. Regarding whether the sizing guide should show its audience more explicitly: no evidence in the brief supports or refutes this change, so a dedicated two-arm image test is proposed before making any visual modification."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 7.73,
+  "input_tokens": 1059,
+  "output_tokens": 1158,
+  "thinking_tokens": 0,
+  "total_tokens": 2217,
+  "attempts": 1,
+  "media": "",
+  "key": "acf53d7b7685c8b10eb79a8d",
+  "ts": "2026-12-13T03:04:59Z"
+ }
+}

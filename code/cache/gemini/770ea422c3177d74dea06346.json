@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_150",
+    "element": "Opening hook line",
+    "proposed_change": "Keep the opening line \"Find out who owns each API before your next platform review.\" as the lead hook in all future variants of this ad.",
+    "reference": "ab-test_244 compared ad_24 (no hook) vs ad_150 (with hook). ad_150 achieved $3.10/outcome vs ad_24 $6.73/outcome \u2014 a 54% cost reduction \u2014 with failed_guide_delivery_rate 6.84% (within 8% limit).",
+    "source_id": "ab-test_244",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_244 changed exactly the opening hook line (plus CTA text). Primary metric cost_per_outcome improved from $6.73 to $3.10; secondary limit failed_guide_delivery_rate 6.84% <= 8% met. Both arms shared audience, platform, placement, dates, media asset, offer, body copy, and spend."
+   },
+   {
+    "ad_variant_id": "ad_150",
+    "element": "CTA button text",
+    "proposed_change": "Keep CTA as \"Learn More\" rather than \"Download\". The CTA change was bundled with the hook in ab-test_244; its isolated effect is unconfirmed.",
+    "reference": "ab-test_244 changed both the opening hook and CTA simultaneously (\"Download\" \u2192 \"Learn More\"). Cannot attribute outcome lift to CTA alone.",
+    "source_id": "ab-test_244",
+    "support": "hypothesis",
+    "support_note": "CTA change was confounded with the hook addition in ab-test_244. To establish CTA effect independently, run a test holding the hook constant and varying only CTA text (\"Learn More\" vs \"Download\")."
+   },
+   {
+    "ad_variant_id": "ad_24",
+    "element": "Opening hook line",
+    "proposed_change": "Add the opening line \"Find out who owns each API before your next platform review.\" to ad_24's copy to match ad_150's winning format.",
+    "reference": "ad_24 lacks the hook present in ad_150. ab-test_244 showed ad_150's full copy (hook + \"Learn More\" CTA) outperformed ad_24's copy (no hook + \"Download\" CTA) at $3.10 vs $6.73 per outcome.",
+    "source_id": "ab-test_244",
+    "support": "hypothesis",
+    "support_note": "The established result applies to the combined edit (hook + CTA). Adding only the hook to ad_24 without changing CTA is a hypothesis; a test varying only the hook while holding CTA fixed would establish it."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_150 copy with hook \"Find out who owns each API before your next platform review.\" + CTA \"Learn More\" (current winner)",
+    "Arm B: ad_150 copy with hook \"Find out who owns each API before your next platform review.\" + CTA \"Download\""
+   ],
+   "varied": [
+    "CTA button text (\"Learn More\" vs \"Download\")"
+   ],
+   "held_fixed": [
+    "Opening hook line",
+    "Body copy",
+    "Media image",
+    "Audience segment (Platform engineering leads reviewing API ownership)",
+    "Platform and placement (LinkedIn feed, United States)",
+    "Delivery dates",
+    "Offer (platform engineering guide)",
+    "Total arm spend"
+   ],
+   "decision_rule": "Select the CTA variant with lower cost_per_outcome on unique_confirmed_intended_guide_download, provided its failed_guide_delivery_rate remains <= 8%. If difference is not statistically significant at p < 0.05, retain \"Learn More\" as the incumbent."
+  },
+  "answer_note": "The account team can claim that adding the opening hook \"Find out who owns each API before your next platform review.\" to the ad copy is associated with a 54% reduction in cost per unique confirmed intended guide download ($6.73 \u2192 $3.10), with failed_guide_delivery_rate within the 8% limit (6.84%). This is established by ab-test_244. However, the test bundled the hook addition with a CTA change (\"Download\" \u2192 \"Learn More\"), so the isolated contribution of each element is unconfirmed. The hook is the most plausible driver given its role as a pain-point opener targeting the audience's core concern (API ownership ambiguity), but a follow-up test isolating CTA text is recommended before repeating the hook in other contexts. To repeat this pattern elsewhere, first confirm the hook's standalone effect via the proposed test design."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.09,
+  "input_tokens": 1199,
+  "output_tokens": 1152,
+  "thinking_tokens": 0,
+  "total_tokens": 2351,
+  "attempts": 1,
+  "media": "",
+  "key": "770ea422c3177d74dea06346",
+  "ts": "2026-12-13T03:04:24Z"
+ }
+}

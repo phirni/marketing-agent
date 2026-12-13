@@ -1,0 +1,77 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_159",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Keep the opening line \"Check when the Cozy Cottage playset can arrive before ordering.\" \u2014 it is the sole varied element in ab-test_458 and drove a 39% reduction in cost per outcome ($4.52 vs $7.43) with late_gift_delivery_rate at 7.08% (under 8% limit).",
+    "reference": "ab-test_458: Arm B (ad_159) added opening line vs Arm A (ad_50) control; 161 vs 98 outcomes on identical $728.28 spend.",
+    "source_id": "ab-test_458",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly the opening line; ad_159 outperformed ad_50 on net_value (cost per outcome $4.52 vs $7.43) and met the secondary limit (7.08% <= 8%)."
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Add the opening line \"Check when the Cozy Cottage playset can arrive before ordering.\" to ad_50's copy to match ad_159's winning variant, or retire ad_50 in favor of ad_159.",
+    "reference": "ab-test_458: ad_50 (no opening line) produced only 98 outcomes at $7.43 each vs ad_159's 161 outcomes at $4.52 each.",
+    "source_id": "ab-test_458",
+    "support": "established",
+    "support_note": "The completed comparison directly isolates the opening line as the varied element; ad_50's inferior performance on the primary metric (cost per outcome) confirms the edit is needed."
+   },
+   {
+    "ad_variant_id": "ad_159",
+    "element": "CTA label",
+    "proposed_change": "No change recommended. CTA \"Shop now\" was held fixed across both arms and cannot be evaluated from this test.",
+    "reference": "ab-test_458 held CTA label fixed at \"Shop now\" in both arms.",
+    "source_id": "ab-test_458",
+    "support": "hypothesis",
+    "support_note": "No test varied the CTA. To establish whether a different CTA (e.g., \"Order today\" or \"See availability\") improves net_value, a new two-arm test would be needed."
+   },
+   {
+    "ad_variant_id": "ad_159",
+    "element": "Media format",
+    "proposed_change": "No change recommended. Video media was held fixed across both arms; format cannot be evaluated from this test.",
+    "reference": "ab-test_458 held media asset fixed (video) in both arms.",
+    "source_id": "ab-test_458",
+    "support": "hypothesis",
+    "support_note": "No test varied media format. A static-image vs video test would be needed to establish format impact on net_value."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_159 as-is \u2014 opening line \"Check when the Cozy Cottage playset can arrive before ordering.\", body copy, CTA \"Shop now\", video.",
+    "Arm B (treatment): ad_159 with CTA changed from \"Shop now\" to \"Order today\" \u2014 all other elements identical."
+   ],
+   "varied": [
+    "CTA label (\"Shop now\" vs \"Order today\")"
+   ],
+   "held_fixed": [
+    "Opening line copy",
+    "Body copy",
+    "Media asset (video)",
+    "Audience eligibility (gift shoppers browsing Calico Critters playsets)",
+    "Platform and placement (Instagram feed, Northeast)",
+    "Delivery dates",
+    "Offer",
+    "Total arm spend"
+   ],
+   "decision_rule": "Primary metric: cost per qualifying retained eligible playset order (net_value). Arm B must achieve a lower cost per outcome than Arm A. Secondary limit: late_gift_delivery_rate for both arms must remain <= 8%. If Arm B meets the primary metric improvement and both arms satisfy the secondary limit, adopt the new CTA. If the secondary limit is breached by either arm, retain the current CTA regardless of primary metric."
+  },
+  "answer_note": "Yes, the team can apply the proposed creative edit in Northeast before the next flight. The completed A/B test (ab-test_458) provides established evidence: adding the opening line \"Check when the Cozy Cottage playset can arrive before ordering.\" (ad_159) reduced cost per qualifying outcome from $7.43 to $4.52 (a 39% improvement) on identical spend, while keeping late_gift_delivery_rate at 7.08%, well within the 8% secondary limit. The edit is supported by a completed comparison that changed exactly that element. Today's allocation ($125 to ad_159 in scope_169) already favors the winning variant. The proposed test targets the next untested element (CTA) to continue optimizing net_value."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.83,
+  "input_tokens": 1229,
+  "output_tokens": 1251,
+  "thinking_tokens": 0,
+  "total_tokens": 2480,
+  "attempts": 1,
+  "media": "",
+  "key": "5be23473467843bec88dfab8",
+  "ts": "2026-12-13T02:52:58Z"
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_213",
+    "element": "onscreen_text_present 'model-check caption'",
+    "proposed_change": "Add a visible on-screen caption referencing model-checking (e.g., 'Check your model before anchoring') overlaid on the image to satisfy the trafficking rule ad-limit_891.",
+    "reference": "ad-limit_891: onscreen_text_present 'model-check caption' -> fail: The only on-screen text is 'Anchoring furniture keeps homes safer'; there is no text mentioning checking a model.",
+    "source_id": "ad_213",
+    "support": "hypothesis",
+    "support_note": "ad_213 already outperforms ad_212 on cost_per_outcome ($14.07 vs $19.15) and meets the rejection-rate limit (8.82% <= 12%), but still fails one creative rule. No completed comparison tested adding the model-check caption. A/B test needed to confirm the added text does not degrade cost_per_outcome or push rejection rate above 12%."
+   },
+   {
+    "ad_variant_id": "ad_212",
+    "element": "onscreen_text_present 'written anchoring safety headline'",
+    "proposed_change": "Add a written anchoring-safety headline (e.g., 'Anchoring furniture keeps homes safer') to the image, matching the element ad_213 already passes.",
+    "reference": "ad-limit_892: onscreen_text_present 'written anchoring safety headline' -> fail: There is no written headline regarding anchoring safety visible in the image pixels.",
+    "source_id": "ad_212",
+    "support": "hypothesis",
+    "support_note": "ad_212 is the losing arm ($19.15/outcome vs $14.07). No completed comparison isolated the safety headline as the sole change. A test would need to add only the headline to ad_212's image and measure cost_per_outcome against the current ad_212 baseline."
+   },
+   {
+    "ad_variant_id": "ad_212",
+    "element": "onscreen_text_present 'model-check caption'",
+    "proposed_change": "Add an on-screen caption mentioning model-checking to the image.",
+    "reference": "ad-limit_892: onscreen_text_present 'model-check caption' -> fail: There is no text overlaid on the image pixels that mentions checking a model.",
+    "source_id": "ad_212",
+    "support": "hypothesis",
+    "support_note": "Same rule failure as ad_213. No isolated test exists. Lower priority given ad_212's inferior cost_per_outcome."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_213 creative as-is (headline 'Anchoring furniture keeps homes safer', no model-check caption, flat dresser visual)",
+    "arm_B: ad_213 creative with added on-screen model-check caption (e.g., 'Check your model before anchoring') overlaid on the same image"
+   ],
+   "varied": [
+    "onscreen_text_present 'model-check caption' \u2014 added in arm_B only"
+   ],
+   "held_fixed": [
+    "written anchoring safety headline ('Anchoring furniture keeps homes safer')",
+    "demonstration-only tilt visual (flat dresser, no tilt)",
+    "CTA 'Learn More'",
+    "ad copy 'Check your dresser model before you request IKEA's free wall-anchoring kit.'",
+    "audience (eligible randomized)",
+    "placement (New York wall-anchoring)",
+    "offer (free wall-anchoring kit)",
+    "destination",
+    "delivery dates",
+    "budget allocation ($120 unallocated)"
+   ],
+   "decision_rule": "Primary: cost_per_outcome on confirmed_eligible_kit_request. Arm_B must achieve cost_per_outcome <= arm_A's $14.07 (or statistically equivalent) to adopt. Secondary: kit_eligibility_rejection_rate must remain <= 12% in arm_B. If arm_B meets both, adopt arm_B creative (clears all trafficking rules). If arm_B fails either, retain arm_A and seek alternative caption placement."
+  },
+  "answer_note": "COMPLETED COMPARISON (ab-test_305): Two arms were tested. ad_213 (delivery_2166) achieved $14.07/outcome with 8.82% rejection rate; ad_212 (delivery_2167) achieved $19.15/outcome with 9.80% rejection rate. Both met the <=12% secondary limit. ad_213 is the superior arm on cost_per_outcome by $5.08. However, both ads carry verified_fail creative-rule flags: ad_213 fails 'model-check caption' (ad-limit_891); ad_212 fails 'written anchoring safety headline', 'model-check caption', and 'demonstration-only tilt visual' (ad-limit_892). Neither ad is clearance-ready today. The single proposed edit is to add a model-check caption to ad_213's image \u2014 the only remaining rule failure on the winning creative. This is a hypothesis because no completed comparison isolated that element. The proposed A/B test varies only the model-check caption on ad_213's creative, holding all other elements fixed, and decides on cost_per_outcome with the 12% rejection-rate guard."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.2,
+  "input_tokens": 1636,
+  "output_tokens": 1162,
+  "thinking_tokens": 0,
+  "total_tokens": 2798,
+  "attempts": 1,
+  "media": "",
+  "key": "abf452027d0acf12cc228645",
+  "ts": "2026-12-13T02:50:46Z"
+ }
+}

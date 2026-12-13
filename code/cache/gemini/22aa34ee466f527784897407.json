@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_181",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Keep the added opening line: \"See how the clip sits around your ear before choosing a pair.\" This edit reduced cost_per_outcome from $10.28 to $5.87 (\u221243%) while return rate improved from 9.32% to 8.74%.",
+    "reference": "ab-test_479: arm_02 (ad_181) $5.87/outcome vs arm_01 (ad_117) $10.28/outcome; return rate 8.74% vs 9.32%",
+    "source_id": "ab-test_479",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly the opening line. Primary metric (cost_per_outcome) improved 43% and secondary limit (return_rate \u226410%) met at 8.74%."
+   },
+   {
+    "ad_variant_id": "ad_117",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Add the opening line \"See how the clip sits around your ear before choosing a pair.\" to match ad_181's winning copy.",
+    "reference": "ad_117 copy lacks the opening line present in ad_181; ab-test_479 showed ad_181 outperformed on cost_per_outcome",
+    "source_id": "ab-test_479",
+    "support": "established",
+    "support_note": "The only difference between ad_117 and ad_181 was the added opening line. The completed test directly supports this edit."
+   },
+   {
+    "ad_variant_id": "ad_181",
+    "element": "CTA label",
+    "proposed_change": "No change. \"Shop now\" was held fixed and both arms used it; no evidence to vary.",
+    "reference": "ab-test_479 held CTA label fixed across arms",
+    "source_id": "ab-test_479",
+    "support": "hypothesis",
+    "support_note": "CTA was not varied in the test. A separate test would be needed to evaluate CTA alternatives."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_181 copy (current winner) \u2014 \"See how the clip sits around your ear before choosing a pair. Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\" + CTA \"Shop now\"",
+    "Arm B: ad_181 copy with revised CTA \u2014 same body copy but CTA changed to \"See the fit\" (action-oriented, product-specific)"
+   ],
+   "varied": [
+    "CTA label (\"Shop now\" vs \"See the fit\")"
+   ],
+   "held_fixed": [
+    "Body copy (ad_181 version with opening line)",
+    "Media asset (video)",
+    "Audience eligibility (Shoppers comparing open-ear clips for daily use)",
+    "Platform and placement (Instagram feed)",
+    "Geography (California)",
+    "Delivery dates",
+    "Offer",
+    "Total arm spend"
+   ],
+   "decision_rule": "Adopt Arm B's CTA only if cost_per_outcome is at or below Arm A's cost_per_outcome AND eligible_soundgear_clips_return_rate \u2264 10%. If Arm B's cost_per_outcome exceeds Arm A's or return rate exceeds 10%, retain \"Shop now\"."
+  },
+  "answer_note": "Yes \u2014 the team can apply the proposed creative edit in California before the next flight. The completed A/B test (ab-test_479) changed exactly one element (added opening line) and showed ad_181 at $5.87/outcome vs ad_117 at $10.28/outcome (43% improvement on the primary metric) with return rate 8.74% meeting the \u226410% secondary limit. Retained eligible Soundgear Clips orders: 108 (ad_117) + 189 (ad_181) = 297 total across both arms. Today's allocation ($150 to ad_181 in scope_227) already reflects the winning variant."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.76,
+  "input_tokens": 1254,
+  "output_tokens": 1039,
+  "thinking_tokens": 0,
+  "total_tokens": 2293,
+  "attempts": 1,
+  "media": "",
+  "key": "22aa34ee466f527784897407",
+  "ts": "2026-12-13T02:53:19Z"
+ }
+}

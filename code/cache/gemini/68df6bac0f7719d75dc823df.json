@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_150",
+    "element": "Opening hook line",
+    "proposed_change": "Keep the opening line \"Find out who owns each API before your next platform review.\" as the lead hook in all future variants of this guide ad.",
+    "reference": "ab-test_244: ad_150 (with hook) achieved $3.10/outcome vs ad_24 (without hook) at $6.73/outcome \u2014 a 54% cost reduction. Failed delivery rate also improved (6.84% vs 7.45%).",
+    "source_id": "ab-test_244",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_244 isolated the addition of the opening hook line as the single varied element. Primary metric (cost_per_outcome) improved from $6.73 to $3.10. Secondary limit (failed_guide_delivery_rate \u2264 8%) met by both arms (6.84% and 7.45%). Result directly supports keeping this element."
+   },
+   {
+    "ad_variant_id": "ad_150",
+    "element": "CTA button text",
+    "proposed_change": "Keep CTA as \"Learn More\" rather than \"Download\". The hook line may reduce perceived commitment, making a softer CTA more effective.",
+    "reference": "ab-test_244: ad_150 uses \"Learn More\" CTA and outperformed ad_24 with \"Download\" CTA. However, CTA change was bundled with the hook addition in the same test arm.",
+    "source_id": "ab-test_244",
+    "support": "hypothesis",
+    "support_note": "The A/B test changed two elements simultaneously (added hook line AND changed CTA from \"Download\" to \"Learn More\"). The result cannot isolate the CTA's individual contribution. A follow-up test holding the hook line constant and varying only the CTA would establish whether \"Learn More\" independently outperforms \"Download\"."
+   },
+   {
+    "ad_variant_id": "ad_24",
+    "element": "Opening hook line",
+    "proposed_change": "Add the opening line \"Find out who owns each API before your next platform review.\" to ad_24's copy to replicate the improvement seen in ad_150.",
+    "reference": "ab-test_244: ad_150 with hook achieved 156 outcomes at $3.10 vs ad_24 without hook at 72 outcomes at $6.73.",
+    "source_id": "ab-test_244",
+    "support": "established",
+    "support_note": "The completed comparison directly demonstrates that adding the hook line to this exact ad copy (same body, same audience, same placement) more than doubled outcomes and halved cost per outcome while meeting the secondary limit."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_150 copy with hook + CTA \"Learn More\" (current winner)",
+    "Arm B: ad_150 copy with hook + CTA \"Download\""
+   ],
+   "varied": [
+    "CTA button text (\"Learn More\" vs \"Download\")"
+   ],
+   "held_fixed": [
+    "Opening hook line",
+    "Body copy",
+    "Media image",
+    "Audience eligibility",
+    "Platform and placement",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Select the arm with lower cost_per_outcome on unique_confirmed_intended_guide_download, provided its failed_guide_delivery_rate remains \u2264 8%. If the difference is less than 15% in cost_per_outcome, prefer \"Learn More\" for its softer commitment signal."
+  },
+  "answer_note": "The account team can claim that adding the opening hook line \"Find out who owns each API before your next platform review.\" drove the improvement in unique intended PDF downloads, reducing cost per outcome from $6.73 to $3.10 (54% improvement) in ab-test_244. This is established because the test randomized the change against the same audience and held spend constant. However, the test bundled two edits (hook addition + CTA change from \"Download\" to \"Learn More\"), so the CTA's individual contribution remains a hypothesis. The hook line can be repeated across any ad promoting this platform engineering guide to platform engineering leads. A follow-up test isolating the CTA is recommended to fully attribute the gain."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.38,
+  "input_tokens": 1199,
+  "output_tokens": 1058,
+  "thinking_tokens": 0,
+  "total_tokens": 2257,
+  "attempts": 1,
+  "media": "",
+  "key": "68df6bac0f7719d75dc823df",
+  "ts": "2026-12-13T02:49:18Z"
+ }
+}

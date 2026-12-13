@@ -1,0 +1,65 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_50",
+    "element": "Creative theme (play-focused visuals)",
+    "proposed_change": "Keep visible: child actively playing with the Cozy Cottage house and figures. This is the only element that satisfies the Country Home play-focused creative rule.",
+    "reference": "Frames 0.00\u201315.02s show a child actively playing with the house and figures; theme_match verified_pass.",
+    "source_id": "case_407",
+    "support": "established",
+    "support_note": "Side-by-side comparison of ad_50 vs ad_51 confirmed ad_50 passes the play-focused creative rule while ad_51 fails. ad_50 is the only eligible candidate."
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "element": "Copy \u2014 delivery-promise callout",
+    "proposed_change": "Keep visible: the phrase 'check delivery before you order' in ad_50 copy. Current late_gift_delivery_rate is 5.77%, well under the 8% cap, suggesting the delivery callout may be helping shoppers order early enough.",
+    "reference": "ad_50 copy: 'Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.' late_gift_delivery_rate 21/364 = 5.77%.",
+    "source_id": "case_407",
+    "support": "hypothesis",
+    "support_note": "No completed comparison isolates the delivery-promise callout as the sole varied element. To establish: run a two-arm test (ad_50 copy with vs. without 'check delivery before you order') and measure late_gift_delivery_rate against the 8% cap."
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "element": "Creative theme (visuals)",
+    "proposed_change": "Do not fund. Visuals are holiday/winter-themed (snow, Christmas tree, piano) and focus on product display rather than play, failing the Country Home play-focused creative rule.",
+    "reference": "Frames 0.00\u201330.02s: visuals are holiday/winter-themed and focus on product display rather than play; theme_match verified_fail.",
+    "source_id": "case_407",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_51 fails the creative rule. Excluded from placement review."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_50 copy as-is \u2014 'Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.'",
+    "Arm B: ad_50 copy without delivery callout \u2014 'Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and shop now.'"
+   ],
+   "varied": [
+    "Copy: presence or absence of the delivery-promise callout ('check delivery before you order')"
+   ],
+   "held_fixed": [
+    "Video creative (play-focused visuals of child playing with Cozy Cottage, frames 0.00\u201315.02s)",
+    "CTA button text",
+    "Audience targeting",
+    "Placement (scope_1279)",
+    "Budget per arm"
+   ],
+   "decision_rule": "Primary metric: net_value on retained_eligible_playset_order. Secondary limit: late_gift_delivery_rate must remain \u2264 8% in both arms. If Arm A (with delivery callout) shows equal or higher net_value and late_gift_delivery_rate \u2264 8%, keep the delivery callout. If Arm B shows higher net_value and both arms stay \u2264 8%, remove the callout. If Arm A's late_gift_delivery_rate exceeds 8% while Arm B stays under, the callout is not helping and should be removed."
+  },
+  "answer_note": "Fund ad_50 in scope_1279 ($125). It is the only eligible candidate: its creative passes the Country Home play-focused rule (child actively playing with Cozy Cottage, frames 0.00\u201315.02s). Keep visible: (1) play-focused video visuals showing a child playing with the house and figures, and (2) the delivery-promise callout 'check delivery before you order' \u2014 current late_gift_delivery_rate is 5.77%, comfortably under the 8% cap, but no completed test isolates this callout's effect. A proposed two-arm test would establish whether the delivery callout meaningfully helps late gift shoppers. ad_51 is excluded due to holiday/winter-themed visuals that fail the creative rule."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.35,
+  "input_tokens": 1170,
+  "output_tokens": 1092,
+  "thinking_tokens": 0,
+  "total_tokens": 2262,
+  "attempts": 1,
+  "media": "",
+  "key": "d9e140f6403a16c71096f4c6",
+  "ts": "2026-12-13T03:07:15Z"
+ }
+}

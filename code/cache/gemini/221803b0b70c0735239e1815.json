@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_92",
+    "element": "copy",
+    "proposed_change": "Keep ad_92 copy as-is; it is the only eligible variant meeting the return-rate limit.",
+    "reference": "ad_92 eligible_air_monarch_iv_return_rate 50/535 = 9.35% (meets <=10%); cost_per_outcome $9.83",
+    "source_id": "ab-test_161",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_161 confirms ad_92 meets the secondary limit at 9.35%. It is the only candidate that passes both metrics."
+   },
+   {
+    "ad_variant_id": "ad_173",
+    "element": "copy",
+    "proposed_change": "Do not ship ad_173 despite its lower cost_per_outcome ($5.65 vs $9.83). The added line \"Check available Air Monarch IV sizes before ordering.\" drove a 10.46% return rate, exceeding the 10% limit.",
+    "reference": "ad_173 eligible_air_monarch_iv_return_rate 57/545 = 10.46% (misses <=10%); cost_per_outcome $5.65",
+    "source_id": "ab-test_161",
+    "support": "established",
+    "support_note": "The completed comparison shows ad_173 delivers 43% lower cost per outcome but fails the secondary limit. The test supports that the size-check copy attracts more orders at lower cost, but the better sales result cannot ship because the return rate breaches the cap."
+   },
+   {
+    "ad_variant_id": "ad_173",
+    "element": "copy",
+    "proposed_change": "Follow-up: replace \"Check available Air Monarch IV sizes before ordering.\" with a size-clarification line that sets expectations (e.g., \"Runs true to size \u2014 see the Nike Air Monarch IV size chart.\") to reduce return risk while retaining the size-awareness benefit.",
+    "reference": "ad_173 added line \"Check available Air Monarch IV sizes before ordering.\" correlated with 10.46% return rate vs 9.35% for ad_92",
+    "source_id": "ab-test_161",
+    "support": "hypothesis",
+    "support_note": "No completed test isolates a revised size-clarification line. A new two-arm test (ad_92 vs revised ad_173 copy) would be needed to confirm the return rate drops to <=10% while preserving the cost-per-outcome advantage."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Control: ad_92 copy \u2014 \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"",
+    "Treatment: ad_173 revised copy \u2014 \"Runs true to size \u2014 see the Nike Air Monarch IV size chart. A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\""
+   ],
+   "varied": [
+    "Opening copy line: control has no size line; treatment replaces \"Check available Air Monarch IV sizes before ordering.\" with \"Runs true to size \u2014 see the Nike Air Monarch IV size chart.\""
+   ],
+   "held_fixed": [
+    "CTA (\"Shop Now\")",
+    "Media image",
+    "Body copy (\"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\")",
+    "Market (California / scope_208)",
+    "Channel and delivery dates",
+    "Spend per arm ($638.85)",
+    "Mutually exclusive assignment roster with deduplication"
+   ],
+   "decision_rule": "Ship the treatment only if cost_per_outcome on retained_eligible_air_monarch_iv_order is lower than control AND eligible_air_monarch_iv_return_rate <= 10%. If treatment meets the return-rate limit but does not beat control on cost_per_outcome, keep control. If treatment misses the return-rate limit, discard and retain control."
+  },
+  "answer_note": "The completed comparison (ab-test_161) shows ad_173's added size-check line delivers a 43% lower cost_per_outcome ($5.65 vs $9.83) but pushes the return rate to 10.46%, breaching the 10% cap. The better sales result cannot ship. ad_92 remains live at $125 in scope_208. The test supports that size-awareness copy attracts more orders at lower cost, but the return risk is too high. The proposed follow-up test replaces the ambiguous \"check available sizes\" prompt with a size-clarification line (\"Runs true to size\") to reduce return risk while preserving the cost advantage. One kept eligible Air Monarch IV order after the return window is counted as a qualifying outcome per the brief's instruction."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.53,
+  "input_tokens": 1234,
+  "output_tokens": 1170,
+  "thinking_tokens": 0,
+  "total_tokens": 2404,
+  "attempts": 1,
+  "media": "",
+  "key": "221803b0b70c0735239e1815",
+  "ts": "2026-12-13T02:48:06Z"
+ }
+}

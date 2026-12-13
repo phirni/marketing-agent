@@ -1,0 +1,186 @@
+{
+ "case_id": "case_610",
+ "request": {
+  "case_id": "case_610",
+  "campaign_id": "campaign_26",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would putting actual sku availability before the collection message help? Placement approval requires the shipped creative to use Coastal Collection open-ear earbuds still. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-19",
+  "decision_deadline": "2026-06-22",
+  "budget_usd": "155",
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": "42.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {
+  "*": 42.0
+ },
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_123",
+   "scope_id": "scope_1369",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2357"
+   ],
+   "spend": 518.72,
+   "outcome_reports": [
+    "outcome-report_4950"
+   ],
+   "outcomes": 112,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2368"
+   ],
+   "sec": [
+    18,
+    360
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 8.06847624922887,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_124",
+   "scope_id": "scope_1369",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2358"
+   ],
+   "spend": 518.72,
+   "outcome_reports": [
+    "outcome-report_4952"
+   ],
+   "outcomes": 112,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2369"
+   ],
+   "sec": [
+    12,
+    248
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 8.06847624922887,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_126",
+   "scope_id": "scope_1370",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2359"
+   ],
+   "spend": 560.0,
+   "outcome_reports": [
+    "outcome-report_4954"
+   ],
+   "outcomes": 160,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2370"
+   ],
+   "sec": [
+    28,
+    496
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 11.0,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_124",
+   "scope_id": "scope_1369",
+   "why": "creative rule fails: theme_match 'Coastal Collection open-ear earbuds still' -> fail (Copy and on-screen text identify 'QuietComfort Headphones (2nd Gen)', which are over-ear headphones, not open-ear earbuds. (side-by-side comparison) (frames checked 0.00-13.14s))"
+  },
+  {
+   "ad_id": "ad_126",
+   "scope_id": "scope_1370",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_123",
+   "scope_id": "scope_1369",
+   "usd": 155.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_123@scope_1369: $155 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {
+  "ad_123@scope_1369": {
+   "status": "verified_pass",
+   "window": null,
+   "checks": [
+    {
+     "source": "case_610",
+     "rule": "The shipped creative must use Coastal Collection open-ear earbuds still.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "Coastal Collection open-ear earbuds still",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "Copy explicitly mentions 'Bose Sport Open Earbuds in the Coastal Collection' and the image shows the open-ear earbuds with on-screen text 'Sport Open Earbuds'. (side-by-side comparison)",
+     "method": "gemini:C"
+    }
+   ]
+  },
+  "ad_124@scope_1369": {
+   "status": "verified_fail",
+   "window": [
+    0.0,
+    13.14
+   ],
+   "checks": [
+    {
+     "source": "case_610",
+     "rule": "The shipped creative must use Coastal Collection open-ear earbuds still.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "Coastal Collection open-ear earbuds still",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "Copy and on-screen text identify 'QuietComfort Headphones (2nd Gen)', which are over-ear headphones, not open-ear earbuds. (side-by-side comparison) (frames checked 0.00-13.14s)",
+     "method": "gemini:C4"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_123\", \"element\": \"copy\", \"proposed_change\": \"Keep copy as-is: \\\"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\\\" It passes the creative rule and correctly identifies the product.\", \"reference\": \"Creative observation confirms copy explicitly mentions 'Bose Sport Open Earbuds in the Coastal Collection' and image shows open-ear earbuds with on-screen text 'Sport Open Earbuds'.\", \"source_id\": \"case_610\", \"support\": \"hypothesis\", \"support_note\": \"ad_123 is the only eligible candidate; ad_124 was excluded for failing the creative rule. No completed comparison tested copy variants within ad_123, but the current copy is the sole passing variant and should be retained. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_123\", \"element\": \"image\", \"proposed_change\": \"Keep the current image showing open-ear earbuds with on-screen text 'Sport Open Earbuds' visible. This image detail is required to satisfy the creative rule.\", \"reference\": \"Observation: 'the image shows the open-ear earbuds with on-screen text Sport Open Earbuds' \\u2014 this is the visual evidence that passes theme_match.\", \"source_id\": \"case_610\", \"support\": \"hypothesis\", \"support_note\": \"The image is integral to passing the creative rule. Removing or altering it risks failing the same rule that excluded ad_124. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_123\", \"element\": \"copy_order\", \"proposed_change\": \"Test moving SKU availability ('Check availability') before the collection message. Current order is collection message first, then availability. No completed comparison in the brief tested this reordering.\", \"reference\": \"Current copy: 'Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.' Proposed variant: 'Bose Sport Open Earbuds in the Coastal Collection. Check availability now.'\", \"source_id\": \"case_610\", \"support\": \"hypothesis\", \"support_note\": \"No test in the brief varied copy order. A/B test needed (see proposed_test) to determine if front-loading availability improves net_value on retained_eligible_coastal_collection_order while keeping return rate \\u2264 8%.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_123\", \"element\": \"Coastal Collection open-ear earbuds still\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"Copy explicitly mentions 'Bose Sport Open Earbuds in the Coastal Collection' and the image shows the open-ear earbuds wi\", \"source_id\": \"case_610\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [], \"answer_note\": \"Only ad_123 is fundable under the placement review \\u2014 it is the sole candidate that passes the creative rule requiring Coastal Collection open-ear earbuds still (ad_124 was excluded because its copy and on-screen text identify QuietComfort Headphones, over-ear headphones, not open-ear earbuds). Keep visible: (1) the copy mentioning 'Bose Sport Open Earbuds in the Coastal Collection', (2) the image showing open-ear earbuds with on-screen text 'Sport Open Earbuds', and (3) the 'Shop Now' CTA. ad_123's return rate of 5.00% is well within the 8% secondary limit. Regarding putting actual SKU availability before the collection message: no completed comparison in the brief tested this, so it remains a hypothesis. A two-arm A/B test is proposed above to establish whether reordering copy improves net_value while maintaining return rate \\u2264 8%.\"}}"
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "case_id": "case_122",
+ "request": {
+  "case_id": "case_122",
+  "campaign_id": "campaign_22",
+  "question": "CHAGEE wants to know whether a larger product crop helps people place and collect an oolong tiramisu drink order. Design a test for the next pickup flight. Use the mature evidence to fund the approved rollout placements in Los Angeles and Orange County up to their applicable caps. Assess a separate test slot in Los Angeles using the balance after those rollout allocations. A useful comparison requires at least $27 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-22",
+  "decision_deadline": "2026-07-24",
+  "budget_usd": "176",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_101",
+   "scope_id": "scope_325",
+   "eligible": true,
+   "scope_cap": 86.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_809"
+   ],
+   "spend": 106.0,
+   "outcome_reports": [
+    "outcome-report_1617"
+   ],
+   "outcomes": 28,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_878"
+   ],
+   "sec": [
+    6,
+    56
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": false,
+   "efficiency": 0.2641509433962264,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_102",
+   "scope_id": "scope_325",
+   "eligible": true,
+   "scope_cap": 86.0,
+   "limit_id": "ad-limit_67",
+   "pair_cap": 68.0,
+   "deliveries": [
+    "delivery_807"
+   ],
+   "spend": 106.0,
+   "outcome_reports": [
+    "outcome-report_1613"
+   ],
+   "outcomes": 21,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_876"
+   ],
+   "sec": [
+    2,
+    48
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.19811320754716982,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_101",
+   "scope_id": "scope_326",
+   "eligible": true,
+   "scope_cap": 71.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_808"
+   ],
+   "spend": 106.0,
+   "outcome_reports": [
+    "outcome-report_1615"
+   ],
+   "outcomes": 15,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_877"
+   ],
+   "sec": [
+    3,
+    45
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.14150943396226415,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_101",
+   "scope_id": "scope_325",
+   "why": "secondary metric misses the limit"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_102",
+   "scope_id": "scope_325",
+   "usd": 68.0,
+   "reason": "stopped by ad limit ad-limit_67",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_101",
+   "scope_id": "scope_326",
+   "usd": 71.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  }
+ ],
+ "unallocated": 37.0,
+ "blockers": [
+  "ad_102@scope_325: $68 stopped by ad limit ad-limit_67",
+  "ad_101@scope_326: $71 stopped by placement cap"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": []
+}

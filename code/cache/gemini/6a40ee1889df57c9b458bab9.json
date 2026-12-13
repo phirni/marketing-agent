@@ -1,0 +1,76 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_186",
+    "element": "opening_line_copy",
+    "proposed_change": "Keep the opening line \"Run the starter tests before submitting your first agent-change review.\" \u2014 it is the primary driver of the 54% cost reduction ($3.12 vs $6.76 per outcome).",
+    "reference": "ab-test_503 arm_02 vs arm_01: adding the opening line cut cost_per_outcome from $6.76 to $3.12 while failure rate stayed \u226412%.",
+    "source_id": "ab-test_503",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_503 changed exactly this element (added opening line). Primary metric improved 54%; secondary limit met (11.46% \u2264 12%)."
+   },
+   {
+    "ad_variant_id": "ad_186",
+    "element": "CTA",
+    "proposed_change": "Keep CTA \"Learn More\" \u2014 it paired with the opening line in the winning arm. However, the CTA was changed simultaneously with the copy, so its isolated contribution is unproven.",
+    "reference": "ab-test_503: Arm B changed both the opening line and CTA from \"Open the starter exercise\" to \"Learn More\".",
+    "source_id": "ab-test_503",
+    "support": "hypothesis",
+    "support_note": "CTA was not isolated as the sole variable. A test holding copy constant and varying only CTA would establish whether \"Learn More\" independently outperforms \"Open the starter exercise\"."
+   },
+   {
+    "ad_variant_id": "ad_186",
+    "element": "body_copy",
+    "proposed_change": "Keep body copy unchanged (\"Run one prompt across multiple models. Pick the best output, then ship. Review your agent's work, faster. Review demos, not diffs.\") \u2014 it was held fixed and the winning arm still outperformed, confirming it is not a drag.",
+    "reference": "ab-test_503 held body copy fixed across both arms; arm_02 still won on primary metric.",
+    "source_id": "ab-test_503",
+    "support": "established",
+    "support_note": "Body copy was held constant in the completed comparison; the winning arm's result confirms it does not undermine performance when paired with the opening line."
+   },
+   {
+    "ad_variant_id": "ad_186",
+    "element": "media_type",
+    "proposed_change": "Keep video media \u2014 it was held fixed in the winning comparison and no evidence suggests a different format would improve results.",
+    "reference": "ab-test_503 held media asset fixed; video was part of the winning arm.",
+    "source_id": "ab-test_503",
+    "support": "established",
+    "support_note": "Media was held constant in the completed test; the winning arm used video, so no reason to change."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_186 copy (with opening line) + CTA \"Open the starter exercise\"",
+    "Arm B: ad_186 copy (with opening line) + CTA \"Learn More\""
+   ],
+   "varied": [
+    "CTA text only"
+   ],
+   "held_fixed": [
+    "opening line copy",
+    "body copy",
+    "media asset (video)",
+    "audience eligibility (Developers setting up the assigned Cursor starter repo)",
+    "platform and placement (LinkedIn feed)",
+    "delivery dates",
+    "total arm spend"
+   ],
+   "decision_rule": "Select the CTA with lower cost_per_outcome on first_submitted_review_of_passing_agent_change, provided first_exercise_test_failure_rate \u2264 12% in both arms. If difference is <10% and both meet the secondary limit, retain \"Learn More\" for continuity with current allocation."
+  },
+  "answer_note": "The account team can claim the opening line \"Run the starter tests before submitting your first agent-change review.\" drove the improvement: ab-test_503 shows a 54% cost reduction ($6.76\u2192$3.12) with the secondary limit met. However, the CTA also changed in the same test, so its isolated contribution is unproven. To repeat this win, replicate the opening-line addition in other scopes/audiences. To isolate the CTA effect, run the proposed test above. Today's allocation ($125 to ad_186 in scope_246) is already on the winning creative and should not change."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.35,
+  "input_tokens": 1242,
+  "output_tokens": 1097,
+  "thinking_tokens": 0,
+  "total_tokens": 2339,
+  "attempts": 1,
+  "media": "",
+  "key": "6a40ee1889df57c9b458bab9",
+  "ts": "2026-12-13T03:09:36Z"
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_135",
+    "element": "copy",
+    "proposed_change": "Remove 'Review your agent's work, faster.' and replace with 'Check that the assigned change passes the exercise tests before submitting your first review.' to add explicit test-before-submit instruction.",
+    "reference": "ad_135 in scope_71 achieves $3.62/outcome (best eligible) but lacks test-timing instruction; ad_136 in scope_27 copy contains that instruction. Adding it may reduce starter_review_test_failure_rate further below 5.88%.",
+    "source_id": "ad_135 in scope_71",
+    "support": "hypothesis",
+    "support_note": "No completed comparison in the brief varied copy while holding scope and CTA constant. Test: run ad_135 copy vs. ad_135 copy + test-timing sentence in scope_71, measure cost_per_outcome and failure rate."
+   },
+   {
+    "ad_variant_id": "ad_137",
+    "element": "copy",
+    "proposed_change": "Add 'Check that the assigned change passes the exercise tests before submitting your first review.' after 'Review demos, not diffs.' to embed the test-timing instruction in the best-CTA-click ad.",
+    "reference": "ad_137 in scope_71 video-segment_401 (0.00-3.71s) drew 14 CTA clicks from 872\u2192468 plays\u2014highest early CTA density of any segment\u2014yet copy omits when to run tests.",
+    "source_id": "ad_137 in scope_71",
+    "support": "hypothesis",
+    "support_note": "No completed comparison varied copy on ad_137. Test: A/B ad_137 copy with vs. without test-timing sentence in scope_71; primary metric cost_per_outcome, secondary failure rate \u226416%."
+   },
+   {
+    "ad_variant_id": "ad_138",
+    "element": "copy",
+    "proposed_change": "Replace 'Review your agent's work, faster.' with 'Check that the assigned change passes the exercise tests before submitting your first review.' to convert generic review language into actionable test-timing guidance.",
+    "reference": "ad_138 in scope_71 costs $7.00/outcome (worst eligible); ad_138 in scope_27 costs $6.62/outcome. Both underperform. The generic 'Review your agent's work, faster.' may attract developers who skip tests.",
+    "source_id": "ad_138 in scope_71",
+    "support": "hypothesis",
+    "support_note": "No completed comparison varied copy on ad_138. Test: A/B ad_138 copy with vs. without test-timing sentence in scope_71; primary metric cost_per_outcome, secondary failure rate \u226416%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_137 copy unchanged \u2014 'Run one prompt across multiple models. Pick the best output, then ship. Review demos, not diffs.'",
+    "Arm B: ad_137 copy with test-timing sentence appended \u2014 'Run one prompt across multiple models. Pick the best output, then ship. Review demos, not diffs. Check that the assigned change passes the exercise tests before submitting your first review.'"
+   ],
+   "varied": [
+    "copy"
+   ],
+   "held_fixed": [
+    "CTA ('Sign Up')",
+    "media type (video)",
+    "scope_71 placement",
+    "daily budget ($81)"
+   ],
+   "decision_rule": "Switch to Arm B copy if cost_per_outcome on first_submitted_review_of_passing_agent_change is \u2264 $5.60 (Arm A baseline) AND starter_review_test_failure_rate \u2264 16%. If cost_per_outcome improves but failure rate exceeds 16%, retain Arm A. If both metrics are equal, retain Arm A (simpler copy)."
+  },
+  "answer_note": "Contrasting pair at market level: ad_135 in scope_71 ($3.62/outcome, 5.88% failure rate, eligible) vs. ad_138 in scope_71 ($7.00/outcome, pending failure rate, excluded)\u2014same copy, different scope performance. Eligible pair: ad_135 in scope_71 ($3.62) vs. ad_137 in scope_71 ($5.60). Testable sentence for developers: 'Check that the assigned change passes the exercise tests before submitting your first review.' Qualifying review result: one review per eligible developer, credited once the assigned change passes the starter tests and the developer submits the review. The proposed test isolates copy (adding test-timing instruction) on ad_137 in scope_71, the ad with strongest CTA engagement, to determine whether embedding the instruction reduces cost_per_outcome while keeping failure rate \u226416%."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.18,
+  "input_tokens": 1822,
+  "output_tokens": 1022,
+  "thinking_tokens": 0,
+  "total_tokens": 2844,
+  "attempts": 1,
+  "media": "",
+  "key": "88930acf5cebaadef43349a3",
+  "ts": "2026-12-13T02:58:29Z"
+ }
+}

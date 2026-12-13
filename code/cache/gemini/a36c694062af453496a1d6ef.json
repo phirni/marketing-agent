@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_194",
+    "element": "video playback window",
+    "proposed_change": "Keep the 7.80\u201312.00s playback window. This is the only window that passed both creative rules: Fold8 screen visible (clock interface, photo gallery) at 7.80\u201311.30s and 'Quick Share' label on-screen at 9.05\u201311.30s. The window captures the highest-CTR segment (video-segment_526, 9.15\u201310.79s, 91 CTA clicks from 11,785 plays = 0.77% CTR).",
+    "reference": "ad_194 verified_pass at 7.80-12.00s; video-segment_526 CTA clicks 91; video-segment_527 CTA clicks 73",
+    "source_id": "ab-test_456",
+    "support": "established",
+    "support_note": "ab-test_456 completed comparison confirms ad_194 meets the secondary limit (return rate 7.46% \u2264 10%) and the playback window passed all creative rules. The window is the only one verified for ad_194."
+   },
+   {
+    "ad_variant_id": "ad_194",
+    "element": "copy and CTA",
+    "proposed_change": "Keep copy 'Explore what you can do on the Galaxy Z Fold8.' and CTA 'Learn More' unchanged. No evidence in the brief isolates either element as a driver of the cost gap; changing them would confound the follow-up test.",
+    "reference": "ad_194 copy and CTA as listed in ADS section",
+    "source_id": "ab-test_456",
+    "support": "hypothesis",
+    "support_note": "No completed comparison varied copy or CTA independently. A test would need to isolate one of these elements to establish causation."
+   },
+   {
+    "ad_variant_id": "ad_195",
+    "element": "video playback window",
+    "proposed_change": "Do not renew ad_195 as-is. Its 0.00\u20135.20s window failed both creative rules: Fold8 screen never visible to viewers (facing away or obscured across all frames 0.00\u20135.20s) and no 'Quick Share' label visible. Despite the lower $8.34 CPA, the creative cannot go live under current rules.",
+    "reference": "ad_195 verified_fail: visual_present fail and onscreen_text_present fail at 0.00-5.20s",
+    "source_id": "ab-test_456",
+    "support": "established",
+    "support_note": "ab-test_456 completed comparison and creative-rule audit both confirm ad_195 fails. The $8.34 CPA advantage is unusable until the creative is re-shot or re-edited to show the Fold8 screen and Quick Share label."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_194 with current copy 'Explore what you can do on the Galaxy Z Fold8.' and CTA 'Learn More' (control)",
+    "arm_B: ad_194 with a direct-offer CTA (e.g., 'Shop Now') replacing 'Learn More'; copy and all other elements unchanged"
+   ],
+   "varied": [
+    "CTA text only ('Learn More' \u2192 'Shop Now')"
+   ],
+   "held_fixed": [
+    "ad_194 video creative and 7.80-12.00s playback window",
+    "copy 'Explore what you can do on the Galaxy Z Fold8.'",
+    "audience (California Fold8 switchers)",
+    "placement (scope_1303)",
+    "offer",
+    "destination",
+    "budget ($160/day)"
+   ],
+   "decision_rule": "Primary: cost_per_outcome on retained_eligible_fold8_switcher_order \u2014 adopt arm_B if its CPA is at least 10% lower than arm_A. Secondary: eligible_fold8_return_rate must remain \u2264 10% for the winning arm. If CPA difference is < 10% or return rate exceeds 10%, retain current CTA 'Learn More'."
+  },
+  "answer_note": "Only ad_194 can go live today: it is the sole creative that passed both rules (Fold8 screen visible at 7.80\u201311.30s; 'Quick Share' label at 9.05\u201311.30s) within its 7.80\u201312.00s playback window. The team can use the full observed lift from ab-test_456 \u2014 ad_194 delivered 69 outcomes at $11.24 CPA with a 7.46% return rate (within the \u226410% limit). ad_195's lower $8.34 CPA is not usable because its 0.00\u20135.20s window failed both creative rules (screen never visible, no Quick Share label). The $2.90 CPA gap between arms is confounded by the playback window and screen visibility; the proposed follow-up isolates CTA text on the rollout-ready ad_194 to test whether a direct-offer CTA can close the cost gap while keeping the compliant creative intact."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.68,
+  "input_tokens": 1862,
+  "output_tokens": 1277,
+  "thinking_tokens": 0,
+  "total_tokens": 3139,
+  "attempts": 1,
+  "media": "",
+  "key": "a36c694062af453496a1d6ef",
+  "ts": "2026-12-13T02:52:47Z"
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_132",
+    "element": "copy",
+    "proposed_change": "Keep as-is: '3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads' \u2014 this copy directly matches the required 'views-without-conversions' theme and is the only eligible ad under placement approval.",
+    "reference": "Creative observation: theme_match 'views-without-conversions creative and copy' -> pass: The copy explicitly states '3M+ views and no conversions?', which directly matches the required 'views-without-conversions' message.",
+    "source_id": "case_64",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_132 passes the creative rule while ad_131 fails. ad_132 is the only eligible ad. Cost per outcome $8.17 and failure rate 6.35% (\u226410%) both meet targets."
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "element": "media_image",
+    "proposed_change": "Keep visible: the media image accompanying ad_132 must remain visible and unchanged, as the creative observation verified the full creative (copy + image) passes the theme_match rule.",
+    "reference": "Creative observation verified_pass for ad_132 in scope_1089 covers the complete creative unit (copy and media image together).",
+    "source_id": "case_64",
+    "support": "established",
+    "support_note": "The verified_pass observation applies to the shipped creative as a whole; altering the image risks breaking theme_match compliance."
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "element": "CTA",
+    "proposed_change": "Keep visible: 'Try the campaign exercise' CTA should remain as-is. It aligns with the sandbox-exercise context and does not conflict with the views-without-conversions theme.",
+    "reference": "ad_132 CTA 'Try the campaign exercise' is part of the verified_pass creative unit.",
+    "source_id": "case_64",
+    "support": "established",
+    "support_note": "CTA is part of the creative that passed the side-by-side theme_match check; no evidence suggests changing it would improve cost_per_outcome."
+   },
+   {
+    "ad_variant_id": "ad_131",
+    "element": "copy",
+    "proposed_change": "Do not fund. Copy 'New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.' fails the views-without-conversions creative rule. If repurposed, rewrite to lead with the views-without-conversions scenario before any draft-to-publish language.",
+    "reference": "Creative observation: theme_match -> fail: copy focuses on onboarding and general waste, not the specific 'views-without-conversions' scenario.",
+    "source_id": "case_64",
+    "support": "established",
+    "support_note": "Side-by-side comparison explicitly failed ad_131 on the creative rule. It cannot be funded under placement approval in its current form."
+   }
+  ],
+  "proposed_test": null,
+  "answer_note": "Fund ad_132 in scope_1089 \u2014 it is the only eligible ad. Its copy '3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads' passes the views-without-conversions creative rule (verified_pass), cost_per_outcome is $8.17, and first_sandbox_publish_failure_rate is 6.35% (within the \u226410% limit). Keep visible: the full creative unit \u2014 copy, media image, and CTA 'Try the campaign exercise' \u2014 exactly as shipped. Regarding the draft-to-publish step appearing before the high-level benefit: ad_131's copy leads with onboarding ('New to LinkedIn Campaign Manager?') before any benefit framing, and it fails the creative rule; ad_132 leads with the benefit/scenario ('3M+ views and no conversions?') and passes. The evidence supports leading with the views-without-conversions benefit, not the draft-to-publish step. No test is needed because the brief contains a completed side-by-side comparison that already resolved the creative-rule question. Count ad_132 once as the eligible organization's first campaign verified as published in the sandbox."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.87,
+  "input_tokens": 1125,
+  "output_tokens": 1010,
+  "thinking_tokens": 0,
+  "total_tokens": 2135,
+  "attempts": 1,
+  "media": "",
+  "key": "c8aaae7e35bbbf35933a5fa6",
+  "ts": "2026-12-13T02:45:46Z"
+ }
+}

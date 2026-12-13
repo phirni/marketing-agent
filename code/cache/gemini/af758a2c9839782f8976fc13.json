@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_212",
+    "element": "media_image",
+    "proposed_change": "Keep the tilted-dresser-with-open-drawers image. It is the only creative that passes the safety visual rule (ad-limit_898) and is cleared to run.",
+    "reference": "ad-limit_898: visual_present 'tilted dresser with open drawers visible in the actual image' -> pass: The visual shows a white dresser tilted forward with the bottom three drawers pulled open, revealing their contents.",
+    "source_id": "ad_212",
+    "support": "established",
+    "support_note": "ab-test_409 completed: ad_212 (compliant image) is the only arm that passes the creative rule; ad_213 was excluded for failing the same rule. ad_212 is the sole rollout-ready creative."
+   },
+   {
+    "ad_variant_id": "ad_212",
+    "element": "copy",
+    "proposed_change": "Edit the copy from 'Check your dresser model before you request IKEA's free wall-anchoring kit.' to a shorter, action-first variant such as 'Get your free wall-anchoring kit \u2014 check your dresser model now.' to reduce cognitive load and lift conversion rate.",
+    "reference": "ad_212 copy line: 'Check your dresser model before you request IKEA's free wall-anchoring kit.'",
+    "source_id": "ad_212",
+    "support": "hypothesis",
+    "support_note": "No completed comparison varied copy. A/B test proposed below to establish whether a shorter, action-first copy reduces cost_per_outcome while keeping rejection rate \u2264 12%."
+   },
+   {
+    "ad_variant_id": "ad_213",
+    "element": "media_image",
+    "proposed_change": "Do not run. The upright dresser with closed drawers fails the safety visual rule (ad-limit_897). Despite lower cost_per_outcome ($14.07), the creative is non-compliant and excluded.",
+    "reference": "ad-limit_897: visual_present 'tilted dresser with open drawers visible in the actual image' -> fail: The white dresser visible in the background is upright and its drawers are closed.",
+    "source_id": "ad_213",
+    "support": "established",
+    "support_note": "ab-test_409 confirmed ad_213 fails the creative rule; it cannot go live regardless of performance metrics."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_212 current copy 'Check your dresser model before you request IKEA's free wall-anchoring kit.'",
+    "arm_B: ad_212 with revised copy 'Get your free wall-anchoring kit \u2014 check your dresser model now.'"
+   ],
+   "varied": [
+    "ad_copy"
+   ],
+   "held_fixed": [
+    "media_image (tilted dresser with open drawers)",
+    "CTA 'Learn More'",
+    "audience",
+    "placement (New York wall-anchoring)",
+    "offer (free wall-anchoring kit)",
+    "destination",
+    "delivery dates",
+    "qualifying cohort"
+   ],
+   "decision_rule": "Select the arm with lower cost_per_outcome on confirmed_eligible_kit_request, provided kit_eligibility_rejection_rate \u2264 12%. If difference is not statistically significant at 95% confidence, retain current copy (arm_A)."
+  },
+  "answer_note": "Completed comparison (ab-test_409) changed the presentation/image between ad_212 and ad_213. Result: ad_213 achieved lower cost_per_outcome ($14.07 vs $19.15) and lower rejection rate (8.82% vs 9.80%), but ad_213 is excluded because its image (upright dresser, closed drawers) fails the safety visual rule. Only ad_212 is rollout-ready today. Its compliant image shows a white dresser tilted forward with bottom three drawers pulled open (ad-limit_898 observation). Both arms met the secondary limit (rejection \u2264 12%). The proposed follow-up test varies only the ad copy on the compliant ad_212 creative to attempt to close the cost-per-outcome gap without changing the approved visual."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.21,
+  "input_tokens": 1472,
+  "output_tokens": 844,
+  "thinking_tokens": 0,
+  "total_tokens": 2316,
+  "attempts": 1,
+  "media": "",
+  "key": "af758a2c9839782f8976fc13",
+  "ts": "2026-12-13T03:07:19Z"
+ }
+}

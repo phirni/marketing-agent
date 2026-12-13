@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_214",
+    "element": "media_image",
+    "proposed_change": "Keep the black-device render as-is. It passes both creative rules (dark device present, no silver front-and-back render) and is the only rollout-ready creative for the California trade-in placement.",
+    "reference": "ad-limit_903: visual_present 'dark device' -> pass: The image displays a smartphone with a black back panel and black camera module.",
+    "source_id": "ad_214",
+    "support": "established",
+    "support_note": "ab-test_93 completed: ad_214 achieved $9.51/outcome with invalid_estimate_rate 4.76% (\u22648%). Creative rules verified_pass. This is the only compliant arm and can go live today."
+   },
+   {
+    "ad_variant_id": "ad_215",
+    "element": "media_image",
+    "proposed_change": "Do not deploy. The white/silver device render fails both creative rules: 'dark device' absent and 'silver-device front-and-back render' present. Despite superior CPA ($7.04), the creative is non-compliant and cannot go live.",
+    "reference": "ad-limit_904: visual_present 'dark device' -> fail: The devices shown in the image are white and silver, not dark.",
+    "source_id": "ad_215",
+    "support": "established",
+    "support_note": "ab-test_93 completed: ad_215 achieved $7.04/outcome (26% lower CPA) with invalid_estimate_rate 5.97% (\u22648%), but creative rule ad-limit_904 verified_fail on both visual_present and visual_absent checks. Excluded from rollout."
+   },
+   {
+    "ad_variant_id": "ad_214",
+    "element": "copy",
+    "proposed_change": "Keep copy 'Check your current phone model and condition for an eligible trade-in estimate.' unchanged. No evidence in the brief that copy variation was tested or needed.",
+    "reference": "ad_214 copy line",
+    "source_id": "ad_214",
+    "support": "hypothesis",
+    "support_note": "No completed comparison varied copy. Both arms shared identical copy and CTA. A copy test would be needed to establish any change."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_214 (control): black-device render, copy 'Check your current phone model and condition for an eligible trade-in estimate.', CTA 'Check trade-in value'",
+    "ad_214-B (treatment): same black-device render, copy 'Check your current phone model and condition for an eligible trade-in estimate.' with added urgency line 'Get your estimate in minutes.', CTA 'Check trade-in value'"
+   ],
+   "varied": [
+    "ad copy (add urgency subline 'Get your estimate in minutes.')"
+   ],
+   "held_fixed": [
+    "media image (black-device render)",
+    "CTA ('Check trade-in value')",
+    "audience (eligible randomized California cohort)",
+    "placement (scope_1108)",
+    "offer (trade-in estimate)",
+    "destination (trade-in landing page)",
+    "delivery dates"
+   ],
+   "decision_rule": "Primary: treatment arm must achieve cost_per_outcome \u2264 $9.51 (ad_214 baseline). Secondary: invalid_estimate_rate must remain \u2264 8%. If treatment CPA \u2264 $9.51 and invalid rate \u2264 8%, adopt treatment copy; otherwise retain current copy."
+  },
+  "answer_note": "SUMMARY: One verified trade-in estimate counted per eligible model/condition per the request. ad_214 is the only rollout-ready creative today \u2014 its black-device render passes both creative rules (ad-limit_903 verified_pass) and it delivered 74 outcomes at $9.51 each with 4.76% invalid rate. ad_215 delivered superior CPA ($7.04, 26% cheaper) but its white/silver device render fails creative rule ad-limit_904 on both checks and cannot go live. The completed A/B test (ab-test_93) changed only the media image (black device vs. white/silver device); copy, CTA, audience, placement, offer, and destination were held fixed. Both arms met the \u22648% invalid_estimate_rate secondary limit. Today's $155 allocation to ad_214 in scope_1108 is confirmed as the correct and only compliant deployment. The proposed follow-up test isolates copy urgency as the single varied element on the rollout-ready ad_214 creative."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.21,
+  "input_tokens": 1463,
+  "output_tokens": 1089,
+  "thinking_tokens": 0,
+  "total_tokens": 2552,
+  "attempts": 1,
+  "media": "",
+  "key": "553af1f571ae43722b7b7d24",
+  "ts": "2026-12-13T02:46:50Z"
+ }
+}

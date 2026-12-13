@@ -1,0 +1,58 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_98",
+    "element": "copy",
+    "proposed_change": "Keep copy as-is: \"Shopping PUMA on your phone? Open the app to browse what's available and place your first app order.\" This satisfies the placement rule requiring first app order browsing wording.",
+    "reference": "Copy explicitly says 'place your first app order'",
+    "source_id": "case_157",
+    "support": "established",
+    "support_note": "Verified pass on theme_match rule; ad_98 is the only eligible candidate. Copy already meets the placement requirement."
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "element": "media image",
+    "proposed_change": "Keep image as-is: person actively using a smartphone, matching the app browsing context. Do not swap to a lifestyle-only image.",
+    "reference": "image shows a person actively using a smartphone, matching the app browsing context",
+    "source_id": "case_157",
+    "support": "established",
+    "support_note": "Verified pass on theme_match visual requirement. Side-by-side comparison with ad_97 (lifestyle image, no phone visible) confirms the phone-in-hand image is what satisfies the rule."
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "element": "copy",
+    "proposed_change": "Do not fund ad_97. Copy says 'first order' instead of 'first app order' and fails the placement creative rule.",
+    "reference": "Copy mentions 'first order' but not 'first app order'",
+    "source_id": "case_157",
+    "support": "established",
+    "support_note": "Verified fail on theme_match. Despite identical cost_per_outcome ($4.50) and acceptable uninstall rate (7.41%), ad_97 is ineligible under placement rules."
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "element": "media image",
+    "proposed_change": "Do not fund ad_97. Image shows models in a lifestyle setting with no phone or app interface visible, failing the visual requirement.",
+    "reference": "image shows models in a lifestyle setting with no phone or app interface visible",
+    "source_id": "case_157",
+    "support": "established",
+    "support_note": "Verified fail on theme_match visual component. Side-by-side comparison with ad_98 confirms the absence of app-context imagery is disqualifying."
+   }
+  ],
+  "proposed_test": null,
+  "answer_note": "Fund ad_98 in scope_1141 at the fixed $130 allocation. It is the only eligible candidate: verified_pass on the placement creative rule (first app order browsing wording and visual). Keep visible: (1) copy phrase 'place your first app order' and (2) the smartphone-in-hand image. Ad_97 is excluded\u2014its copy omits 'app' from 'first app order' and its lifestyle image lacks any phone or app interface. Performance is identical ($4.50/outcome, uninstall rates 7.02% vs 7.41%, both under 10% cap), so the placement rule is the sole differentiator. No test is needed because the brief contains no completed comparison that varied the first-order cue position; the question about moving the cue earlier cannot be answered from existing data. If desired, a future test could compare ad_98 copy with the cue moved earlier (e.g., 'Place your first app order\u2014browse now') against the current copy, holding image and CTA fixed, measuring cost_per_outcome on fulfilled_first_app_order_from_new_install with seven_day_uninstall_rate <= 10%."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.04,
+  "input_tokens": 1095,
+  "output_tokens": 775,
+  "thinking_tokens": 0,
+  "total_tokens": 1870,
+  "attempts": 1,
+  "media": "",
+  "key": "c655fe74def65198965120d4",
+  "ts": "2026-12-13T02:48:00Z"
+ }
+}

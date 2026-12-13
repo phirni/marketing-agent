@@ -1,0 +1,84 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_76",
+    "element": "copy",
+    "proposed_change": "Keep the small-fleet opener \"Run a small fleet?\" and the workday framing \"see how it fits your workday.\" These elements correlate with the best cost_per_outcome ($6.32) and a compliant no-show rate (13.64%).",
+    "reference": "ad_76 copy: \"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\"",
+    "source_id": "ad_76",
+    "support": "established",
+    "support_note": "Completed comparison: ad_76 vs ad_75. ad_76 achieved $6.32/outcome vs $10.00 and no-show 13.64% vs 33.33%. The copy difference (fleet-specific opener + workday framing) is the primary variable."
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "element": "CTA",
+    "proposed_change": "Keep \"Book Now\" CTA. It drives direct test-drive booking intent, which aligns with the objective metric (attended test drive) and likely reduces no-shows by pre-committing the user.",
+    "reference": "ad_76 CTA \"Book Now\" vs ad_75 CTA \"Learn More\"; ad_75 no-show rate 33.33% exceeds 18% limit",
+    "source_id": "ad_76",
+    "support": "established",
+    "support_note": "Completed comparison: ad_76 (Book Now, 13.64% no-show) vs ad_75 (Learn More, 33.33% no-show). The CTA change from informational to transactional coincides with a 19.7 pp drop in no-show rate."
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "element": "image",
+    "proposed_change": "For the new still-image ad, show a Kangoo E-Tech electric van loaded with cargo/parcels in a recognizable Greater London street scene (e.g., red brick terraced houses, narrow delivery lane). Include a small fleet of 2\u20133 identical vans to signal fleet use. Borrow Ford Pro UK's approach of showing the van in an active working context rather than a static studio shot.",
+    "reference": "Ford Pro UK creative shows vans in operational fleet settings; ad_76 image (media) outperformed ad_75 image (media) in context of overall ad performance",
+    "source_id": "ad_76",
+    "support": "hypothesis",
+    "support_note": "No completed image-only comparison exists in the brief. Test needed: run two still-image arms (studio vs working-context London scene) with identical copy and CTA to isolate image effect on cost_per_outcome and no-show rate."
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "element": "copy",
+    "proposed_change": "Retire ad_75 copy. \"Could the Kangoo E-Tech electric work for your next route?\" is vague and non-committal; \"Get a closer look\" invites passive browsing, not booking. Replace with fleet-specific, action-oriented language.",
+    "reference": "ad_75 copy: \"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\"",
+    "source_id": "ad_75",
+    "support": "established",
+    "support_note": "Completed comparison: ad_75 underperformed ad_76 on both primary metric ($10.00 vs $6.32) and secondary limit (33.33% vs 13.64% no-show). Copy is the primary differentiator."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "new_ad_copy",
+    "proposed_change": "New still-image ad copy: \"Managing a small fleet in London? Book a Kangoo E-Tech electric test drive at your nearest participating dealer and put it to work on your routes.\"",
+    "reference": "Builds on ad_76's proven opener \"Run a small fleet?\" and workday framing; adds London geographic relevance for Greater London targeting",
+    "source_id": "ad_76",
+    "support": "hypothesis",
+    "support_note": "Geographic specificity not tested in brief. Test: run new copy vs ad_76 copy unchanged in Greater London to measure lift from localisation on cost_per_outcome while holding no-show rate <= 18%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: New still-image ad \u2014 Kangoo E-Tech in working London delivery scene (2\u20133 vans, parcels, recognizable London street), copy: \"Managing a small fleet in London? Book a Kangoo E-Tech electric test drive at your nearest participating dealer and put it to work on your routes.\", CTA: \"Book Now\"",
+    "Arm B: ad_76 creative unchanged (current image, copy \"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\", CTA: \"Book Now\")"
+   ],
+   "varied": [
+    "still-image creative (working London fleet scene vs current image)",
+    "copy (London-specific fleet language vs generic fleet language)"
+   ],
+   "held_fixed": [
+    "CTA (\"Book Now\")",
+    "audience (small-fleet owners, Greater London)",
+    "landing page (test-drive booking flow)",
+    "vehicle (Kangoo E-Tech featured trim)",
+    "dealer network (participating Renault dealers)"
+   ],
+   "decision_rule": "Allocate budget to the arm with lower cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, provided dealer_no_show_rate <= 18%. If both arms meet the limit, select the lower cost_per_outcome. If neither meets the limit, retain ad_76 and investigate dealer-side no-show causes."
+  },
+  "answer_note": "Spend recommendation (separate from creative): ad_76 in scope_257 is the only eligible ad ($6.32/outcome, 13.64% no-show). Maintain its $130 allocation. The $25 unallocated should be directed to the new still-image ad test (proposed_test) once creative is approved. ad_75 should be paused \u2014 it fails the secondary limit (33.33% no-show) and costs 58% more per outcome. The new ad should show a Kangoo E-Tech in an active London delivery context with 2\u20133 vans to signal fleet relevance, paired with fleet-specific, action-oriented copy and a \"Book Now\" CTA. Ford Pro UK's practice of showing vans in operational settings (not studio shots) is the detail worth borrowing: it contextualizes the van for working fleet owners and filters for genuine purchase intent, which should reduce no-shows."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.33,
+  "input_tokens": 913,
+  "output_tokens": 1643,
+  "thinking_tokens": 0,
+  "total_tokens": 2556,
+  "attempts": 1,
+  "media": "",
+  "key": "9616de0f4dc36c3fa87b7918",
+  "ts": "2026-12-13T02:43:28Z"
+ }
+}

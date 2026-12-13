@@ -1,0 +1,57 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_24",
+    "element": "opening_copy",
+    "proposed_change": "Keep ad_24's opening copy as the control arm. Its cost_per_outcome ($5.29) is 28.5% lower than ad_25 ($7.40), suggesting the general platform-engineering framing outperforms the FinServ-specific framing.",
+    "reference": "ad_24: 14 outcomes on $74.04 ($5.29 each); ad_25: 10 outcomes on $74.04 ($7.40 each)",
+    "source_id": "case_459",
+    "support": "hypothesis",
+    "support_note": "No completed comparison in the brief varied only the opening copy while holding CTA, media image, and placement fixed. The observed cost gap could be driven by audience or placement confounds. A controlled two-arm test is needed to establish causation."
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "element": "opening_copy",
+    "proposed_change": "Retire ad_25's FinServ-specific opening copy from the active rotation and reallocate its spend to the winning arm of the proposed test. Its higher cost_per_outcome ($7.40 vs $5.29) and higher failed_guide_delivery_rate (6.38% vs 4.65%) make it the weaker candidate, though both are within the 8% secondary limit.",
+    "reference": "ad_25: 10 outcomes on $74.04 ($7.40 each); failed_guide_delivery_rate 3/47 = 6.38%",
+    "source_id": "case_459",
+    "support": "hypothesis",
+    "support_note": "The cost difference is observational, not from a controlled copy-only test. The test below would establish whether the copy difference alone drives the outcome gap."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A \u2014 ad_24 copy: \"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\"",
+    "Arm B \u2014 ad_25 copy: \"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\""
+   ],
+   "varied": [
+    "opening_copy"
+   ],
+   "held_fixed": [
+    "CTA (\"Download\")",
+    "media_image",
+    "placement",
+    "landing_page_and_guide_asset",
+    "audience_targeting",
+    "budget_split_50/50_within_test"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on unique_confirmed_intended_guide_download (one successfully delivered intended guide per eligible downloader). Secondary limit: failed_guide_delivery_rate \u2264 8% per arm. Declare a winner when one arm achieves a lower cost_per_outcome AND both arms' failed_guide_delivery_rate stays \u2264 8%. If either arm breaches 8%, pause the test, investigate delivery, and re-run. If both arms are within 8% and the cost_per_outcome difference is < 15%, extend the test by one additional week to accumulate sample. Fund from the $30 unallocated pool plus any freed ad_25 spend after the test concludes. Use the latest eligible enrollment roster and approved slot quotes available at test start. Choose the larger sample size if both the minimum detectable effect and the secondary limit can be met within the available budget and the February 25 readout window; if only one sample size fits, use that one."
+  },
+  "answer_note": "The brief contains no completed copy-only test, so no recommendation can be marked 'established.' The observed 28.5% cost_per_outcome advantage for ad_24 over ad_25 is suggestive but confounded. The proposed test isolates opening copy as the single varied element, preserves CTA, media image, and placement per the request, and uses the $30 unallocated budget (today's allocation unchanged) to fund it. The February 25 readout is feasible only if the latest eligible enrollment roster and approved slot quotes confirm that at least one viable sample size fits within the available budget and timeline; the decision rule specifies choosing the larger sample when both fit."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.04,
+  "input_tokens": 865,
+  "output_tokens": 991,
+  "thinking_tokens": 0,
+  "total_tokens": 1856,
+  "attempts": 1,
+  "media": "",
+  "key": "a1dc897601844ef90e169a50",
+  "ts": "2026-12-13T02:53:04Z"
+ }
+}

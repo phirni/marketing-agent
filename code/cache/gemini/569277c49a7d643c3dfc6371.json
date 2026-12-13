@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_192",
+    "element": "CTA",
+    "proposed_change": "Keep CTA 'Learn More' as-is; it is the only compliant CTA in the placement.",
+    "reference": "ad_192 CTA 'Learn More'; ad_193 CTA 'Install Now' was excluded on duration, not CTA, so CTA superiority is unproven.",
+    "source_id": "ab-test_249",
+    "support": "hypothesis",
+    "support_note": "The A/B test confounded CTA with video duration (3.90 s vs 10.01 s). A clean CTA-only test is needed to establish whether 'Install Now' outperforms 'Learn More'."
+   },
+   {
+    "ad_variant_id": "ad_192",
+    "element": "On-screen text timing",
+    "proposed_change": "Keep on-screen text 'Order ahead in the app' (visible 2.50\u20133.80 s) as-is; it passes theme_match and sits in the highest-retention segment.",
+    "reference": "ad_192 observation: on-screen text visible 2.50\u20133.80 s; video-segment_508 (1.25\u20132.77 s) has highest CTA click rate (57 clicks / 1,688 drop-offs = 3.4%); video-segment_509 (2.77\u20133.90 s) 45 clicks / 695 drop-offs = 6.5%.",
+    "source_id": "ad_192",
+    "support": "established",
+    "support_note": "Segment data within ad_192 shows the text-onset window (2.50 s onward) drives the strongest CTA engagement; no competing variant tested this element in isolation."
+   },
+   {
+    "ad_variant_id": "ad_193",
+    "element": "Video duration",
+    "proposed_change": "Cut ad_193 video from 10.01 s to \u22644 s before any future consideration; it is currently excluded from the placement.",
+    "reference": "ad-limit_772: max_played_seconds fail \u2014 played 0.00\u201310.01 s vs max 4 s.",
+    "source_id": "ab-test_249",
+    "support": "established",
+    "support_note": "Creative rule ad-limit_772 explicitly fails ad_193 on duration. This is a hard exclusion, not a performance finding."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_192 (CTA 'Learn More', 3.90 s video)",
+    "ad_192-cta-test (CTA 'Install Now', identical 3.90 s video, same copy, same on-screen text)"
+   ],
+   "varied": [
+    "CTA text only: 'Learn More' vs 'Install Now'"
+   ],
+   "held_fixed": [
+    "ad copy: 'Order in the Starbucks app and choose a pickup time at a participating store.'",
+    "on-screen text 'Order ahead in the app' at 2.50\u20133.80 s",
+    "video duration \u22643.90 s",
+    "media type: video",
+    "placement: Seattle pickup placement (scope_792)",
+    "audience: eligible randomized cohort",
+    "offer and destination",
+    "budget: $130/day"
+   ],
+   "decision_rule": "Primary: cost_per_outcome on first_fulfilled_attributed_app_order \u2014 switch to 'Install Now' arm only if its cost_per_outcome is lower. Secondary: seven_day_uninstall_rate must remain \u226410% in the winning arm; if it exceeds 10%, retain 'Learn More' regardless of cost."
+  },
+  "answer_note": "The completed comparison (ab-test_249) changed two elements simultaneously \u2014 CTA ('Learn More' vs 'Install Now') and video duration (3.90 s vs 10.01 s) \u2014 so it cannot isolate which drove ad_193's lower cost_per_outcome ($15.62 vs $21.19). Both arms met the \u226410% uninstall limit (5.13% and 6.54%). However, ad_193 is excluded from the placement because its 10.01 s duration violates the 4-second maximum (ad-limit_772). Only ad_192 is rollout-ready today at $21.19/outcome. The proposed follow-up test isolates CTA on the compliant 3.90 s creative to determine whether 'Install Now' can replicate ad_193's cost advantage without the duration violation."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.35,
+  "input_tokens": 1855,
+  "output_tokens": 955,
+  "thinking_tokens": 0,
+  "total_tokens": 2810,
+  "attempts": 1,
+  "media": "",
+  "key": "569277c49a7d643c3dfc6371",
+  "ts": "2026-12-13T02:49:29Z"
+ }
+}

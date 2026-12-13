@@ -1,0 +1,66 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_179",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Keep the opening line \"Run the required workflow before publishing your first project.\" as-is. It is the sole varied element in ab-test_166 and drove a 56% cost-per-outcome reduction ($10.61 \u2192 $4.67) while keeping post_publish_verification_failure_rate at 8.54% (\u226410%).",
+    "reference": "ab-test_166: Arm B (ad_179) added the opening line; cost_per_outcome $4.67 vs $10.61; failure rate 8.54% vs 8.80%.",
+    "source_id": "ab-test_166",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly one element (added opening line). Primary metric (cost_per_outcome) improved 56% and secondary limit (post_publish_verification_failure_rate \u226410%) met in both arms. Result directly supports keeping this edit."
+   },
+   {
+    "ad_variant_id": "ad_179",
+    "element": "CTA label",
+    "proposed_change": "Test adding an explicit CTA (e.g., \"Start building\") to ad_179. The current \"None\" CTA was held fixed in ab-test_166, so its impact is unmeasured. A CTA could further reduce cost_per_outcome.",
+    "reference": "ad_179 CTA is \"None\"; ab-test_166 held CTA fixed, so no evidence on its effect.",
+    "source_id": "ab-test_166",
+    "support": "hypothesis",
+    "support_note": "No completed comparison varied the CTA. A new two-arm test is needed to establish whether adding a CTA improves cost_per_outcome while keeping post_publish_verification_failure_rate \u226410%."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Replication of opening-line edit to other scopes",
+    "proposed_change": "Replicate the ad_179 copy (opening line + body) in other scopes or audiences beyond scope_223 to confirm the cost_per_outcome improvement generalizes. The test was run only in Northeast on YouTube feed.",
+    "reference": "ab-test_166 ran in Northeast on YouTube feed, 2025-12-03; scope_223 only.",
+    "source_id": "ab-test_166",
+    "support": "hypothesis",
+    "support_note": "The established result is limited to one region, platform, and audience. A replication test in a different scope or region is needed to confirm generalizability before claiming the edit works universally."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_179 copy with CTA \"None\" (current control)",
+    "Arm B: ad_179 copy with CTA \"Start building\" (or equivalent action CTA)"
+   ],
+   "varied": [
+    "CTA label (None vs. explicit action CTA)"
+   ],
+   "held_fixed": [
+    "Ad copy body (opening line + body text identical)",
+    "Media asset (video)",
+    "Audience eligibility (New builders working from the supplied Lovable brief)",
+    "Platform and placement (YouTube feed)",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Adopt the CTA variant that achieves lower cost_per_outcome on verified_first_published_working_project, provided its post_publish_verification_failure_rate remains \u226410%. If both arms meet the secondary limit, select the arm with the lower cost_per_outcome. If neither meets the secondary limit, retain the current no-CTA version."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_166 is a completed comparison that changed exactly one element\u2014adding the opening line \"Run the required workflow before publishing your first project.\" to the ad copy\u2014and produced a 56% reduction in cost_per_outcome ($10.61 \u2192 $4.67) with post_publish_verification_failure_rate at 8.54% (within the \u226410% limit). This is an established result. The edit could be repeated in other scopes/regions, but generalizability is untested. A follow-up test on CTA is proposed since it was held fixed and remains an unexplored lever."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.06,
+  "input_tokens": 1219,
+  "output_tokens": 1052,
+  "thinking_tokens": 0,
+  "total_tokens": 2271,
+  "attempts": 1,
+  "media": "",
+  "key": "9cebf99317283780b1ae1f97",
+  "ts": "2026-12-13T03:03:22Z"
+ }
+}

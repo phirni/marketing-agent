@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_217",
+    "element": "body_copy_language",
+    "proposed_change": "Keep the Telugu body copy as-is. It is the rollout-ready creative: verified_pass on ad-limit_922, lower delivery failure rate (7.81%), and the only eligible asset in scope_1301.",
+    "reference": "ad_217 copy: '\u0c2b\u0c4d\u0c32\u0c3f\u0c2a\u0c4d\u200c\u0c15\u0c3e\u0c30\u0c4d\u0c1f\u0c4d\u200c\u0c32\u0c4b \u0c15\u0c4a\u0c24\u0c4d\u0c24\u0c35\u0c3e\u0c30\u0c3e? \u0c2f\u0c3e\u0c2a\u0c4d\u200c\u0c32\u0c4b \u0c2e\u0c4a\u0c26\u0c1f\u0c3f \u0c06\u0c30\u0c4d\u0c21\u0c30\u0c4d \u0c06\u0c2b\u0c30\u0c4d \u0c1a\u0c42\u0c38\u0c3f, \u0c2e\u0c40 \u0c2a\u0c3f\u0c28\u0c4d\u200c\u0c15\u0c4b\u0c21\u0c4d\u200c\u0c15\u0c41 \u0c21\u0c46\u0c32\u0c3f\u0c35\u0c30\u0c40 \u0c05\u0c2f\u0c4d\u0c2f\u0c47 \u0c38\u0c4d\u0c1f\u0c48\u0c32\u0c4d\u0c38\u0c4d\u200c\u0c28\u0c41 \u0c0e\u0c02\u0c1a\u0c41\u0c15\u0c4b\u0c02\u0c21\u0c3f.'",
+    "source_id": "ab-test_455",
+    "support": "established",
+    "support_note": "ab-test_455 completed a controlled comparison changing only body-copy language (English vs. Telugu). ad_217 (Telugu) is the only verified_pass creative and meets the secondary limit at 7.81%. ad_216 (English) fails the creative rule on copy_language. The comparison changed exactly this element and the result supports keeping the Telugu version."
+   },
+   {
+    "ad_variant_id": "ad_216",
+    "element": "body_copy_language",
+    "proposed_change": "Do not release. ad_216 fails creative rule ad-limit_921 on copy_language ('body copy' -> fail). Despite a lower CPA ($5.47 vs $7.38), it is ineligible for the campaign.",
+    "reference": "ad-limit_921: copy_language 'body copy' -> fail: body copy: 'New to Flipkart? Check the first-order offer in the app and shop styles that can'",
+    "source_id": "ab-test_455",
+    "support": "established",
+    "support_note": "ab-test_455 confirmed ad_216 is excluded: creative rule fails on copy_language. No budget can be allocated to this asset regardless of cost efficiency."
+   },
+   {
+    "ad_variant_id": "ad_217",
+    "element": "cta",
+    "proposed_change": "Test a localized Telugu CTA (e.g., '\u0c07\u0c2a\u0c4d\u0c2a\u0c41\u0c21\u0c47 \u0c37\u0c3e\u0c2a\u0c4d \u0c1a\u0c47\u0c2f\u0c02\u0c21\u0c3f') instead of the current English 'Shop Now' to match the Telugu body copy and potentially improve conversion.",
+    "reference": "ad_217 CTA is 'Shop Now' (English) while body copy is Telugu \u2014 a language mismatch within the same creative.",
+    "source_id": "ab-test_455",
+    "support": "hypothesis",
+    "support_note": "No completed comparison in the brief tested CTA language. The mismatch between Telugu body copy and English CTA is observable but its impact on cost_per_outcome is untested. A two-arm A/B test (English CTA vs. Telugu CTA) on ad_217 would establish this."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_217 as-is \u2014 Telugu body copy + English CTA 'Shop Now'",
+    "arm_B: ad_217 variant \u2014 Telugu body copy + Telugu CTA '\u0c07\u0c2a\u0c4d\u0c2a\u0c41\u0c21\u0c47 \u0c37\u0c3e\u0c2a\u0c4d \u0c1a\u0c47\u0c2f\u0c02\u0c21\u0c3f'"
+   ],
+   "varied": [
+    "CTA language (English 'Shop Now' vs. Telugu '\u0c07\u0c2a\u0c4d\u0c2a\u0c41\u0c21\u0c47 \u0c37\u0c3e\u0c2a\u0c4d \u0c1a\u0c47\u0c2f\u0c02\u0c21\u0c3f')"
+   ],
+   "held_fixed": [
+    "body copy (Telugu, unchanged)",
+    "media image",
+    "audience (eligible randomized cohort in scope_1301)",
+    "placement",
+    "offer (first-order offer)",
+    "destination (app)",
+    "delivery dates",
+    "budget allocation ($120 to ad_217 in scope_1301)"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on first_paid_delivered_eligible_app_order. Select the arm with the lower cost_per_outcome. Secondary limit: first_order_delivery_failure_rate must remain \u2264 10% for the winning arm. If both arms meet the secondary limit, adopt the arm with the lower CPA. If neither meets the secondary limit, retain the current ad_217 and investigate delivery."
+  },
+  "answer_note": "Completed comparison ab-test_455 changed one element \u2014 body-copy language (English vs. Telugu) \u2014 across two arms with identical audience, placement, offer, destination, and CTA. Result: ad_216 (English) achieved $5.47/outcome but fails creative rule ad-limit_921 on copy_language and is excluded. ad_217 (Telugu) achieved $7.38/outcome, passes all creative rules (verified_pass), and meets the secondary delivery-failure limit at 7.81%. Today's fixed allocation of $120 to ad_217 in scope_1301 is correct and can go live. The only proposed follow-up test targets the CTA language mismatch (English CTA on a Telugu creative) as a hypothesis-level improvement."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.12,
+  "input_tokens": 1615,
+  "output_tokens": 1194,
+  "thinking_tokens": 0,
+  "total_tokens": 2809,
+  "attempts": 1,
+  "media": "",
+  "key": "28fd458536aa6d15ccbaa15a",
+  "ts": "2026-12-13T02:52:40Z"
+ }
+}

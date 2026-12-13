@@ -1,0 +1,78 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_213",
+    "element": "onscreen_text_present 'model-check caption'",
+    "proposed_change": "Add a visible on-screen caption referencing model-checking (e.g., 'Check your model first') to the image so it satisfies ad-limit_891 rule 2. Keep the existing headline 'Anchoring furniture keeps homes safer' and the flat-dresser visual unchanged.",
+    "reference": "ad-limit_891: onscreen_text_present 'model-check caption' -> fail: The only on-screen text is 'Anchoring furniture keeps homes safer'; there is no text mentioning checking a model.",
+    "source_id": "ad_213",
+    "support": "hypothesis",
+    "support_note": "No completed comparison has varied the model-check caption element in isolation. A/B test needed: add caption vs. no caption on ad_213 base, measure cost_per_outcome with rejection rate <=12%."
+   },
+   {
+    "ad_variant_id": "ad_212",
+    "element": "onscreen_text_present 'written anchoring safety headline'",
+    "proposed_change": "Add a written anchoring-safety headline (e.g., 'Anchoring furniture keeps homes safer') to the image. The ad copy already references safety but the image pixels lack any such headline.",
+    "reference": "ad-limit_892: onscreen_text_present 'written anchoring safety headline' -> fail: There is no written headline regarding anchoring safety visible in the image pixels.",
+    "source_id": "ad_212",
+    "support": "hypothesis",
+    "support_note": "ad_213 passes this rule and outperforms ad_212 on cost_per_outcome ($14.07 vs $19.15), but the comparison changed the overall presentation, not this element alone. A controlled test isolating the headline is needed."
+   },
+   {
+    "ad_variant_id": "ad_212",
+    "element": "onscreen_text_present 'model-check caption'",
+    "proposed_change": "Add an on-screen caption mentioning model-checking to the image pixels.",
+    "reference": "ad-limit_892: onscreen_text_present 'model-check caption' -> fail: There is no text overlaid on the image pixels that mentions checking a model.",
+    "source_id": "ad_212",
+    "support": "hypothesis",
+    "support_note": "Same rule fails on both arms; no isolated comparison exists for this element. Test required."
+   },
+   {
+    "ad_variant_id": "ad_213",
+    "element": "visual_absent 'demonstration-only tilt visual'",
+    "proposed_change": "Keep the current flat-dresser visual (no tilt). The rule passes and the arm achieves the lower cost_per_outcome.",
+    "reference": "ad-limit_891: visual_absent 'demonstration-only tilt visual' -> pass: The dresser in the background is standing flat on the floor; there is no visual demonstration of it tilting.",
+    "source_id": "ad_213",
+    "support": "established",
+    "support_note": "ab-test_305 compared ad_213 (flat dresser, passes visual_absent) vs ad_212 (tilting dresser, fails visual_absent). ad_213 achieved $14.07/outcome vs $19.15/outcome with rejection rate 8.82% <=12%. The comparison changed the presentation including this visual element; result supports keeping the flat-dresser approach."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_213 creative with added on-screen model-check caption (e.g., 'Check your model before requesting')",
+    "arm_B: ad_213 creative unchanged (headline 'Anchoring furniture keeps homes safer', flat dresser, no model-check caption)"
+   ],
+   "varied": [
+    "onscreen_text_present 'model-check caption' \u2014 present in arm_A, absent in arm_B"
+   ],
+   "held_fixed": [
+    "audience (eligible randomized cohort)",
+    "placement (New York wall-anchoring)",
+    "offer (free wall-anchoring kit)",
+    "destination",
+    "CTA ('Learn More')",
+    "ad copy text",
+    "headline text",
+    "dresser visual (flat, no tilt)",
+    "delivery dates"
+   ],
+   "decision_rule": "Select arm_A only if cost_per_outcome on confirmed_eligible_kit_request is at or below arm_B's rate AND kit_eligibility_rejection_rate <=12%. If arm_A's cost_per_outcome is higher or rejection rate exceeds 12%, retain arm_B (current ad_213 creative)."
+  },
+  "answer_note": "COMPLETED COMPARISON (ab-test_305): Two arms delivered. ad_213 (delivery_2166) \u2014 headline 'Anchoring furniture keeps homes safer' visible, flat dresser, no model-check caption \u2014 achieved 49 outcomes at $14.07 each, rejection rate 8.82%. ad_212 (delivery_2167) \u2014 no safety headline, no model-check caption, tilting dresser visual \u2014 achieved 36 outcomes at $19.15 each, rejection rate 9.80%. Both arms meet the <=12% rejection limit. ad_213 is the lower-cost arm by $5.08/outcome. WHAT CHANGED: The comparison altered the overall creative presentation (headline text, visual tilt state, and caption presence differ between arms). ad_213 passes 2 of 3 creative rules (headline present, no tilt visual) but fails the model-check caption rule. ad_212 fails all 3 rules. TODAY'S STATUS: Neither ad is clearance-ready because both fail at least one creative rule (ad_213 fails model-check caption; ad_212 fails all three). The proposed next edit is to add a model-check caption to ad_213's image to achieve full rule compliance, then test whether the caption addition improves or degrades cost_per_outcome. Budget remains unallocated at $120 until a compliant creative is confirmed."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.96,
+  "input_tokens": 1636,
+  "output_tokens": 1239,
+  "thinking_tokens": 0,
+  "total_tokens": 2875,
+  "attempts": 1,
+  "media": "",
+  "key": "8db97067c03a52ca476638d9",
+  "ts": "2026-12-13T03:05:55Z"
+ }
+}

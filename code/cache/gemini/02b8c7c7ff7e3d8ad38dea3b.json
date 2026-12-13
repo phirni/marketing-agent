@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_157",
+    "element": "Opening hook line",
+    "proposed_change": "Keep the opening line \"Start here if you are planning AI factory infrastructure.\" as the permanent copy structure for this offer.",
+    "reference": "ab-test_424 showed ad_157 (with opening line) at $5.04/outcome vs ad_46 (without) at $10.47/outcome \u2014 a 52% reduction in cost_per_outcome. failed_guide_delivery_rate 7.07% vs 7.14%, both within 8% limit.",
+    "source_id": "ab-test_424",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly one element (added opening line). Primary metric improved from $10.47 to $5.04 per outcome. Secondary limit met (7.07% <= 8%)."
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "element": "Opening hook line",
+    "proposed_change": "Add an opening hook line (e.g., \"Start here if you are planning AI factory infrastructure.\") to match ad_157's structure.",
+    "reference": "ad_46 lacks the opening line that ad_157 has. The completed comparison shows the opening line alone drove a 52% cost_per_outcome improvement.",
+    "source_id": "ab-test_424",
+    "support": "established",
+    "support_note": "The test directly compared ad_46 (no hook) vs ad_157 (with hook) and confirmed the hook line is the causal element. Adding it to ad_46 would replicate the proven improvement."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening hook line \u2014 repeat to other audiences/regions",
+    "proposed_change": "Replicate the opening-line edit (\"Start here if you are planning AI factory infrastructure.\") on other AI factory guide ads in different geographies or audience segments not covered by ab-test_424.",
+    "reference": "ab-test_424 was run only in Northeast on Facebook feed with \"Infrastructure leads planning their first AI factory build\" audience. The edit has not been tested in other regions or segments.",
+    "source_id": "ab-test_424",
+    "support": "hypothesis",
+    "support_note": "The edit is established for Northeast/Facebook/infrastructure-leads. To establish it elsewhere, run a two-arm test in the new region/segment with the same single-element change (add opening line) and measure cost_per_outcome with failed_guide_delivery_rate <= 8%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_46 copy (no opening line) \u2014 control",
+    "Arm B: ad_157 copy (with opening line \"Start here if you are planning AI factory infrastructure.\") \u2014 treatment"
+   ],
+   "varied": [
+    "Opening hook line added to ad copy"
+   ],
+   "held_fixed": [
+    "Audience eligibility",
+    "Platform and placement",
+    "Delivery dates",
+    "Media asset",
+    "Offer (NVIDIA DGX guide)",
+    "Body copy (original)",
+    "CTA label (\"Learn more\")",
+    "Total arm spend"
+   ],
+   "decision_rule": "If Arm B achieves cost_per_outcome at least 20% lower than Arm A and failed_guide_delivery_rate <= 8% in both arms, adopt the opening line as permanent copy. If cost_per_outcome improvement is < 20% or failed_guide_delivery_rate exceeds 8% in either arm, retain original copy."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_424 isolated a single creative edit \u2014 adding the opening line \"Start here if you are planning AI factory infrastructure.\" \u2014 and demonstrated a 52% reduction in cost_per_outcome ($10.47 \u2192 $5.04) with the secondary limit met (7.07% vs 7.14%, both \u2264 8%). The edit can be repeated by (1) applying the same opening line to ad_46, and (2) testing the hook in other geographies/segments where the AI factory guide is promoted. The test above would establish generalizability beyond the original Northeast/Facebook/infrastructure-leads context."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.65,
+  "input_tokens": 1203,
+  "output_tokens": 1032,
+  "thinking_tokens": 0,
+  "total_tokens": 2235,
+  "attempts": 1,
+  "media": "",
+  "key": "02b8c7c7ff7e3d8ad38dea3b",
+  "ts": "2026-12-13T02:52:00Z"
+ }
+}

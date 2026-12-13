@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_175",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Keep the opening line \"Picking up one tiramisu tea? Check which drinks your shop has available.\" as the lead hook before the existing body copy.",
+    "reference": "ab-test_378 arm_02 (ad_175) achieved $3.93/outcome vs arm_01 (ad_102) $8.17/outcome \u2014 a 52% cost reduction \u2014 with cancellation rate 7.41% (\u22648%).",
+    "source_id": "ab-test_378",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_378 varied only the opening line. Arm B (ad_175) halved cost per outcome on the primary metric and met the secondary cancellation limit. Single element changed, result supports keeping the edit."
+   },
+   {
+    "ad_variant_id": "ad_175",
+    "element": "Copy structure (two-part: availability hook + choice prompt)",
+    "proposed_change": "Replicate the two-part structure (availability/urgency hook + flavor choice prompt) on other CHAGEE featured-drink creatives in scope_215 or new scopes.",
+    "reference": "ab-test_378 showed the opening line \"Picking up one tiramisu tea? Check which drinks your shop has available.\" drove 162 outcomes vs 78 at equal spend.",
+    "source_id": "ab-test_378",
+    "support": "hypothesis",
+    "support_note": "The test was run only on the tiramisu-tea featured drink in Los Angeles. To establish generalizability, run a test on a different featured drink (e.g., a seasonal matcha or fruit tea) in a different market, varying only whether the availability-hook opening line is present."
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "element": "Opening line (absent)",
+    "proposed_change": "If ad_102 is ever reactivated, add the opening line \"Picking up one tiramisu tea? Check which drinks your shop has available.\" to match ad_175's winning format.",
+    "reference": "ad_102 copy begins directly with \"Which tiramisu tea are you picking up?\" \u2014 no availability hook.",
+    "source_id": "ab-test_378",
+    "support": "established",
+    "support_note": "The completed test directly compared ad_102 (no opening line) vs ad_175 (with opening line). The version with the line outperformed on cost per outcome by 52% while meeting the cancellation limit."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_175 copy as-is (opening availability hook + choice prompt)",
+    "Arm B: ad_175 copy with opening line replaced by a different urgency hook, e.g., \"Only a few days left \u2014 grab your tiramisu tea before it's gone.\" + same choice prompt"
+   ],
+   "varied": [
+    "Opening line copy (availability/stock hook vs. scarcity/urgency hook)"
+   ],
+   "held_fixed": [
+    "Audience eligibility (customers near participating shops browsing tiramisu tea)",
+    "Platform and placement (Instagram feed)",
+    "Delivery dates and duration",
+    "Media image asset",
+    "CTA label (None)",
+    "Body copy (\"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\")",
+    "Total spend per arm",
+    "Geography (Los Angeles)"
+   ],
+   "decision_rule": "Select the arm with lower cost_per_outcome on fulfilled paid featured tiramisu drink orders (counting each order ID once) provided its paid_pickup_cancellation_rate \u2264 8%. If both arms meet the limit, prefer the lower cost. If neither meets the limit, retain the current ad_175 copy and investigate cancellation drivers separately."
+  },
+  "answer_note": "The single creative edit credited is the addition of the opening line \"Picking up one tiramisu tea? Check which drinks your shop has available.\" (ab-test_378). This is an established finding: the completed test changed only that element, halved cost per outcome ($3.93 vs $8.17), and kept cancellation rate within the 8% limit. The idea can be repeated on other featured-drink creatives, but generalizability beyond the tiramisu-tea/LA context is a hypothesis requiring a new test. Today's allocation ($135 to ad_175 in scope_215) is unchanged."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.51,
+  "input_tokens": 1329,
+  "output_tokens": 1116,
+  "thinking_tokens": 0,
+  "total_tokens": 2445,
+  "attempts": 1,
+  "media": "",
+  "key": "4a9ff5c756af0dd08569d174",
+  "ts": "2026-12-13T03:06:33Z"
+ }
+}

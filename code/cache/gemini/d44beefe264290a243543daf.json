@@ -1,0 +1,74 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_71",
+    "element": "media_image",
+    "proposed_change": "Replace Sambhajinagar storefront image with a Panchvati, Nashik storefront image to pass the creative rule.",
+    "reference": "Image address reads 'MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA' \u2014 not Panchvati, Nashik.",
+    "source_id": "scope_1355",
+    "support": "hypothesis",
+    "support_note": "No completed comparison tested a Nashik storefront image. A/B test of corrected vs. current image on cost_per_outcome would establish impact."
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "element": "copy",
+    "proposed_change": "Keep copy as-is: 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' \u2014 correctly names Panchvati, Nashik.",
+    "reference": "Copy already matches required parlour wording.",
+    "source_id": "scope_1355",
+    "support": "hypothesis",
+    "support_note": "Copy is compliant but untested in isolation; the image failure is the blocker. No completed comparison isolates copy effect."
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "element": "copy",
+    "proposed_change": "Rewrite copy to 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' to match required location wording.",
+    "reference": "Current copy references 'Parbhani' instead of 'Panchvati, Nashik'.",
+    "source_id": "scope_1356",
+    "support": "hypothesis",
+    "support_note": "No completed comparison tested copy location change on cost_per_outcome. Test needed to confirm location-name-first reduces location errors."
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "element": "media_image",
+    "proposed_change": "Replace Parbhani storefront image with a Panchvati, Nashik storefront image to pass the creative rule.",
+    "reference": "Image address reads 'VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA' \u2014 not Panchvati, Nashik.",
+    "source_id": "scope_1356",
+    "support": "hypothesis",
+    "support_note": "No completed comparison tested a Nashik storefront image. A/B test needed."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_71 copy (Panchvati, Nashik named first) + corrected Panchvati Nashik storefront image",
+    "Arm B: ad_71 copy rewritten with location-neutral opener ('Near a participating Amul parlour?') + corrected Panchvati Nashik storefront image"
+   ],
+   "varied": [
+    "copy opening: named location first vs. location-neutral opener"
+   ],
+   "held_fixed": [
+    "media image (Panchvati, Nashik storefront)",
+    "CTA ('Learn more')",
+    "campaign code format",
+    "audience targeting",
+    "daily spend per arm"
+   ],
+   "decision_rule": "Fund the arm with lower cost_per_outcome on verified_eligible_in_store_purchase, provided invalid_campaign_code_rate <= 10% in that arm. If both arms meet the secondary limit, select the lower cost_per_outcome. If neither meets the limit, no arm is fundable."
+  },
+  "answer_note": "Neither ad_71 nor ad_72 can be funded today: both fail the creative rule (theme_match) because their images show non-Nashik storefronts (scope_1355 Sambhajinagar; scope_1356 Parbhani). ad_71's copy already uses correct 'Panchvati, Nashik' wording but its image is wrong; ad_72 fails on both copy and image. To answer the question about whether showing the correct parlour name first reduces location errors: the brief contains no completed comparison isolating that variable, so the answer is a hypothesis. The proposed test varies only the copy opening (named location first vs. neutral) while fixing the image to a compliant Nashik storefront, measuring cost_per_outcome with the 10% invalid_campaign_code_rate cap. Until a corrected creative passes the creative rule, the $150 unallocated budget cannot be deployed."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.22,
+  "input_tokens": 1223,
+  "output_tokens": 1066,
+  "thinking_tokens": 0,
+  "total_tokens": 2289,
+  "attempts": 1,
+  "media": "",
+  "key": "d44beefe264290a243543daf",
+  "ts": "2026-12-13T02:54:46Z"
+ }
+}
