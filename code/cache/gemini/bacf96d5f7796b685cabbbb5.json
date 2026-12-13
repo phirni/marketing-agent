@@ -1,0 +1,50 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep ad_97 in scope_213 at $130 today; the proposed creative edit (ad_174) cannot be applied in Colorado before the next flight because the seven_day_uninstall_rate guardrail for ad_174 is still pending at cutoff, and a confirmatory test is needed to verify the cost-per-outcome gain holds while the guardrail is met.",
+  "what_comparison_supports": "ab-test_85 has a clean randomized assignment and isolated scope (one copy line differs), so it supports a whole-version difference: ad_174 (with the added opening line) achieved $3.24 per outcome vs. ad_97's $5.68, a 43% improvement. However, ad_174's seven_day_uninstall_rate is pending, so the guardrail cannot be confirmed and the edit cannot be safely adopted yet.",
+  "control": "ad_97: copy \"Looking for early-access drops? Check what's available in the PUMA app before placing your first order.\"; CTA \"Install Now\"; media image \u2014 the current rollout-ready ad running in Colorado.",
+  "treatment": "ad_174: copy \"Check the PUMA app for products you can order during the drop.\\nLooking for early-access drops? Check what's available in the PUMA app before placing your first order.\"; CTA \"Install Now\"; media image \u2014 adds the opening line \"Check the PUMA app for products you can order during the drop.\" before the existing body copy.",
+  "changed_element": "Added opening line to ad copy: \"Check the PUMA app for products you can order during the drop.\"",
+  "held_fixed": [
+   "audience eligibility",
+   "platform and placement",
+   "delivery dates",
+   "media asset",
+   "offer",
+   "original body copy",
+   "CTA label",
+   "total arm spend"
+  ],
+  "success_rule": "cost_per_outcome on fulfilled_first_app_order_from_new_install for the treatment arm is at or below $5.68 (the control's current rate) with statistical significance at p < 0.05.",
+  "guardrail": "seven_day_uninstall_rate for the treatment arm must be <= 10%.",
+  "citations": [
+   {
+    "source_id": "ab-test_85",
+    "supports": "Clean randomized assignment and isolated scope; ad_174 achieved $3.24/outcome vs ad_97 $5.68/outcome; ad_174 seven_day_uninstall_rate pending at cutoff, blocking adoption."
+   },
+   {
+    "source_id": "ad_174",
+    "supports": "Treatment copy with added opening line; 147 outcomes on $476.84; secondary metric pending."
+   },
+   {
+    "source_id": "ad_97",
+    "supports": "Control copy; 84 outcomes on $476.84; seven_day_uninstall_rate 9.47% meets guardrail."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.65,
+  "input_tokens": 1264,
+  "output_tokens": 636,
+  "thinking_tokens": 0,
+  "total_tokens": 1900,
+  "attempts": 1,
+  "media": "",
+  "key": "bacf96d5f7796b685cabbbb5",
+  "ts": "2026-12-13T07:14:58Z"
+ }
+}

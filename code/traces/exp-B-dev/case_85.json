@@ -1,0 +1,145 @@
+{
+ "case_id": "case_85",
+ "request": {
+  "case_id": "case_85",
+  "campaign_id": "campaign_21",
+  "question": "Review the A/B report for fulfilled first app orders. Can the team apply the proposed creative edit in Colorado before the next flight? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-17",
+  "decision_deadline": "2026-10-21",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_174",
+   "scope_id": "scope_213",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_655"
+   ],
+   "spend": 476.84,
+   "outcome_reports": [
+    "outcome-report_1366"
+   ],
+   "outcomes": 147,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_749"
+   ],
+   "sec": [
+    null,
+    791
+   ],
+   "sec_status": "pending",
+   "meets_limit": null,
+   "efficiency": 0.3082795067527892,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_97",
+   "scope_id": "scope_213",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_654"
+   ],
+   "spend": 476.84,
+   "outcome_reports": [
+    "outcome-report_1364"
+   ],
+   "outcomes": 84,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_748"
+   ],
+   "sec": [
+    63,
+    665
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.17615971814445097,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_98",
+   "scope_id": "scope_214",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_656"
+   ],
+   "spend": 405.37,
+   "outcome_reports": [
+    "outcome-report_1368"
+   ],
+   "outcomes": 182,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_751"
+   ],
+   "sec": [
+    70,
+    791
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.4489725436021412,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_174",
+   "scope_id": "scope_213",
+   "why": "secondary metric pending at cutoff"
+  },
+  {
+   "ad_id": "ad_98",
+   "scope_id": "scope_214",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_97",
+   "scope_id": "scope_213",
+   "usd": 130.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_97@scope_213: $130 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_85"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"qwen-structured\", \"raw\": {\"test_needed\": \"yes\", \"decision_today\": \"Keep ad_97 in scope_213 at $130 today; the proposed creative edit (ad_174) cannot be applied in Colorado before the next flight because the seven_day_uninstall_rate guardrail for ad_174 is still pending at cutoff, and a confirmatory test is needed to verify the cost-per-outcome gain holds while the guardrail is met.\", \"what_comparison_supports\": \"ab-test_85 has a clean randomized assignment and isolated scope (one copy line differs), so it supports a whole-version difference: ad_174 (with the added opening line) achieved $3.24 per outcome vs. ad_97's $5.68, a 43% improvement. However, ad_174's seven_day_uninstall_rate is pending, so the guardrail cannot be confirmed and the edit cannot be safely adopted yet.\", \"control\": \"ad_97: copy \\\"Looking for early-access drops? Check what's available in the PUMA app before placing your first order.\\\"; CTA \\\"Install Now\\\"; media image \\u2014 the current rollout-ready ad running in Colorado.\", \"treatment\": \"ad_174: copy \\\"Check the PUMA app for products you can order during the drop.\\\\nLooking for early-access drops? Check what's available in the PUMA app before placing your first order.\\\"; CTA \\\"Install Now\\\"; media image \\u2014 adds the opening line \\\"Check the PUMA app for products you can order during the drop.\\\" before the existing body copy.\", \"changed_element\": \"Added opening line to ad copy: \\\"Check the PUMA app for products you can order during the drop.\\\"\", \"held_fixed\": [\"audience eligibility\", \"platform and placement\", \"delivery dates\", \"media asset\", \"offer\", \"original body copy\", \"CTA label\", \"total arm spend\"], \"success_rule\": \"cost_per_outcome on fulfilled_first_app_order_from_new_install for the treatment arm is at or below $5.68 (the control's current rate) with statistical significance at p < 0.05.\", \"guardrail\": \"seven_day_uninstall_rate for the treatment arm must be <= 10%.\", \"citations\": [{\"source_id\": \"ab-test_85\", \"supports\": \"Clean randomized assignment and isolated scope; ad_174 achieved $3.24/outcome vs ad_97 $5.68/outcome; ad_174 seven_day_uninstall_rate pending at cutoff, blocking adoption.\"}, {\"source_id\": \"ad_174\", \"supports\": \"Treatment copy with added opening line; 147 outcomes on $476.84; secondary metric pending.\"}, {\"source_id\": \"ad_97\", \"supports\": \"Control copy; 84 outcomes on $476.84; seven_day_uninstall_rate 9.47% meets guardrail.\"}]}, \"flags\": [], \"trust\": {\"ab-test_85\": {\"assignment_clean\": true, \"scope\": \"isolated\"}}}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_174\", \"element\": \"ad_copy_opening_line\", \"proposed_change\": \"Hold ad_174 (added opening line \\\"Check the PUMA app for products you can order during the drop.\\\") until seven_day_uninstall_rate clears the \\u226410% secondary limit. Primary metric is strongly favorable ($3.24 vs $5.68, \\u221243%), but the test is incomplete.\", \"reference\": \"ab-test_85: arm_02 spend $476.84, 147 outcomes, $3.24/outcome; seven_day_uninstall_rate pending at cutoff 2026-10-17.\", \"source_id\": \"ab-test_85\", \"support\": \"hypothesis\", \"support_note\": \"The completed comparison changed exactly the opening-line element and showed a 43% cost-per-outcome improvement, but the secondary limit (seven_day_uninstall_rate \\u2264 10%) is still pending for ad_174. Cannot mark established until that metric resolves. Test needed: allow the 7-day uninstall window to close for arm_02 cohort and confirm rate \\u2264 10%.\"}, {\"ad_variant_id\": \"ad_97\", \"element\": \"ad_copy\", \"proposed_change\": \"Keep ad_97 copy as the control baseline. Its seven_day_uninstall_rate (9.47%) meets the \\u226410% limit and it remains the only eligible variant at cutoff.\", \"reference\": \"ab-test_85: arm_01 spend $476.84, 84 outcomes, $5.68/outcome; seven_day_uninstall_rate 63/665 = 9.47%.\", \"source_id\": \"ab-test_85\", \"support\": \"hypothesis\", \"support_note\": \"Completed comparison confirms ad_97 meets the secondary limit at 9.47% \\u2264 10%. It is the only eligible variant at cutoff and serves as the safe baseline. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_174\", \"element\": \"cta_label\", \"proposed_change\": \"No change needed. CTA \\\"Install Now\\\" is identical across both variants and is not the varied element; retain as-is.\", \"reference\": \"ad_174 and ad_97 both use CTA \\\"Install Now\\\"; ab-test_85 held CTA label fixed.\", \"source_id\": \"ab-test_85\", \"support\": \"hypothesis\", \"support_note\": \"CTA was held fixed in the completed comparison and is not a differentiating factor. No evidence to change it. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_97\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Looking for early-access drops?\", \"source_id\": \"ad_97\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"The team cannot yet apply the proposed creative edit (ad_174's added opening line) in Colorado before the next flight. While the primary metric is compelling\\u2014$3.24 vs $5.68 per outcome, a 43% improvement\\u2014the seven_day_uninstall_rate for ad_174 is still pending at the 2026-10-17 cutoff and is excluded from eligibility. The secondary limit (\\u2264 10%) must be confirmed before the edit can be adopted. Today's allocation ($130 to ad_97 in scope_213) remains fixed and unchanged. Recommendation: wait for the uninstall metric to resolve; if it clears \\u2264 10%, the evidence supports switching to ad_174 copy in the next flight.\"}}"
+ ]
+}

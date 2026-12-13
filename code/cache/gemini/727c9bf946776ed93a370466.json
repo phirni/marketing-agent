@@ -1,0 +1,55 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      5.0,
+      7.0
+     ]
+    ],
+    "evidence": "A UI element labeled 'Pickup time' is visible, showing a selector with options like '3-6 mins or schedule' and specific time slots such as '11:10-11:15'."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 2.5,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 2.5,
+    "end_s": 4.5,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 4.5,
+    "end_s": 10.01,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.65,
+  "input_tokens": 19235,
+  "output_tokens": 304,
+  "thinking_tokens": 0,
+  "total_tokens": 19539,
+  "attempts": 1,
+  "media": "ad_193:video:frames",
+  "key": "727c9bf946776ed93a370466",
+  "ts": "2026-12-13T07:14:49Z"
+ }
+}

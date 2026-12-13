@@ -1,0 +1,77 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_210",
+    "element": "PDF cover image",
+    "proposed_change": "Replace the 'Platform Engineering for Financial Services' cover with a general-edition engineering PDF cover so the creative passes the visual_present rule.",
+    "reference": "ad-limit_880: visual_present 'General engineering PDF cover (general edition)' -> fail: The guide cover shown is titled 'Platform Engineering for Financial Services', which is a specific edition rather than a general engineering edition.",
+    "source_id": "ad_210",
+    "support": "hypothesis",
+    "support_note": "ad_210 won the completed comparison on cost_per_outcome ($6.07 vs $8.21) but failed the creative rule. A new test with a compliant cover is needed to confirm the cost advantage holds when the rule is satisfied."
+   },
+   {
+    "ad_variant_id": "ad_210",
+    "element": "On-screen text on cover",
+    "proposed_change": "Remove the 'for Financial Services' label visible on the guide graphic on the right side of the image.",
+    "reference": "ad-limit_880: onscreen_text_absent '\"for Financial Services\" label' -> fail: The text 'for Financial Services' is visible on the cover of the guide graphic on the right side of the image.",
+    "source_id": "ad_210",
+    "support": "hypothesis",
+    "support_note": "This is a compliance fix, not a performance variable. Must be corrected before the ad can go live; no test needed for the rule itself."
+   },
+   {
+    "ad_variant_id": "ad_211",
+    "element": "PDF cover image",
+    "proposed_change": "Replace the 'API Platform Engineering: From API Sprawl to Governed by Default' cover (with financial icons) with a general-edition engineering PDF cover.",
+    "reference": "ad-limit_879: visual_present 'General engineering PDF cover (general edition)' -> fail: The PDF cover shown is titled 'API Platform Engineering: From API Sprawl to Governed by Default' and features financial icons, indicating a specific edition rather than a general one.",
+    "source_id": "ad_211",
+    "support": "hypothesis",
+    "support_note": "ad_211 lost the comparison on cost_per_outcome ($8.21 vs $6.07). Even after fixing the cover, the underlying edition/destination difference may not close the gap. Test needed."
+   },
+   {
+    "ad_variant_id": "ad_211",
+    "element": "On-screen text on cover",
+    "proposed_change": "No change needed \u2014 the 'for Financial Services' label is absent; closest text is 'Platform engineering tips'.",
+    "reference": "ad-limit_879: onscreen_text_absent '\"for Financial Services\" label' -> pass: The text 'for Financial Services' does not appear anywhere on the image; the closest text is 'Platform engineering tips'.",
+    "source_id": "ad_211",
+    "support": "established",
+    "support_note": "Rule passed in the completed comparison. No edit required for this element."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_210 copy ('Download the assigned Postman guide to managing API sprawl.') + CTA 'Download' + corrected general-edition PDF cover (no 'for Financial Services' label) + general-edition destination",
+    "Arm B: ad_211 copy ('Download the assigned Postman guide to managing API sprawl.') + CTA 'Download' + corrected general-edition PDF cover (no financial icons) + general-edition destination"
+   ],
+   "varied": [
+    "PDF cover image (ad_210's 'Platform Engineering for Financial Services' layout vs ad_211's 'API Platform Engineering: From API Sprawl to Governed by Default' layout, both re-rendered as general-edition covers)"
+   ],
+   "held_fixed": [
+    "Ad copy ('Download the assigned Postman guide to managing API sprawl.')",
+    "CTA ('Download')",
+    "Placement (guide placement)",
+    "Audience (US engineering)",
+    "Offer (assigned Postman guide)",
+    "Destination (general-edition guide download)",
+    "Delivery dates and qualifying cohort",
+    "Eligibility criteria"
+   ],
+   "decision_rule": "Select the arm with the lower cost_per_outcome on unique_confirmed_intended_guide_download, provided its failed_guide_delivery_rate stays <= 8%. If both arms meet the secondary limit, the lower cost_per_outcome wins. If neither meets the secondary limit, halt and investigate delivery."
+  },
+  "answer_note": "COMPLETED COMPARISON (ab-test_241): The test changed the advertised PDF edition and its destination. Arm_01 (ad_211, delivery_2107) served the 'API Platform Engineering: From API Sprawl to Governed by Default' edition cover with financial icons; Arm_02 (ad_210, delivery_2108) served the 'Platform Engineering for Financial Services' edition cover. Both arms shared the same copy ('Download the assigned Postman guide to managing API sprawl.'), CTA ('Download'), eligible randomized audience, placement, and delivery dates. Result: ad_210 won on cost_per_outcome at $6.07 vs $8.21 (26% cheaper). Both arms met the secondary limit (failed_guide_delivery_rate 5.88% and 5.56%, both <= 8%). However, BOTH creatives failed the creative rule requiring a general-edition PDF cover \u2014 ad_210 showed 'Platform Engineering for Financial Services' and ad_211 showed 'API Platform Engineering: From API Sprawl to Governed by Default' with financial icons. Neither can go live today as-is. The $140 unallocated budget cannot fund a non-compliant creative. RECOMMENDATION: Re-render both covers as general-edition engineering PDF covers (removing edition-specific titles and financial icons), then run the proposed A/B test to determine which cover layout drives lower cost_per_outcome. The copy advantage of ad_210's layout may or may not survive the cover correction; the test will establish this."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.25,
+  "input_tokens": 1583,
+  "output_tokens": 1448,
+  "thinking_tokens": 0,
+  "total_tokens": 3031,
+  "attempts": 1,
+  "media": "",
+  "key": "01b09b192dbd31ccdfcce74e",
+  "ts": "2026-12-13T07:15:26Z"
+ }
+}

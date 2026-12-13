@@ -59,7 +59,9 @@ def fill_creative_answers(gem, ds, cp, comps, recs):
     from evaluation.requirements_audit import needs_creative, needs_test
     q = cp.req["question"]
     need_c = needs_creative(q) and not recs
-    need_t = needs_test(q) and not any(c.get("status") == "proposed" for c in comps)
+    decided_no_test = any('"treatment"' in n and '"path": "qwen-structured"' in n for n in cp.notes) and \
+        not any(c.get("status") == "proposed" for c in comps)
+    need_t = needs_test(q) and not any(c.get("status") == "proposed" for c in comps) and not decided_no_test
     if not (need_c or need_t):
         return None
     analyzed, _ = ab_findings(ds, cp)
@@ -71,8 +73,8 @@ def fill_creative_answers(gem, ds, cp, comps, recs):
                 "decision_rule": t["decision_rule"], "affects_todays_allocation": False}
         feas, _ = feasibility(gem, ds, cp)
         if feas and feas.get("slots"):
-            best = next((x for x in feas["slots"] if x.get("feasible")), feas["slots"][0])
-            comp.update({k: v for k, v in best.items() if k in ("estimated_cost_usd", "available_for_test_usd", "fits_budget", "fits_deadline", "sample_per_arm", "timing")})
+            comp.update(feas["chosen"])
+        comp["generated_by"] = "qwen-creative-answer"
         out["comps"] = [comp]
     return out
 
@@ -137,13 +139,13 @@ def main(argv=None) -> int:
                     help="verify creative placement rules with Gemini (on), only from cached observations (cache-only), or skip (off)")
     ap.add_argument("--backend", choices=["modal-api", "gemini", "modal"], default=__import__("os").environ.get("LLM_BACKEND", "modal-api"),
                     help="model backend: Modal shared endpoint (default), Gemini API, or self-hosted Qwen3-Omni on Modal")
+    ap.add_argument("--tests", choices=["v1", "v2"], default="v1", help="test proposals: v1 templates (baseline A) or v2 structured treatment (B)")
     ap.add_argument("--model", default=None, help="Gemini model id (default: env GEMINI_MODEL or agent.gemini.DEFAULT_MODEL)")
     args = ap.parse_args(argv)
 
     ds = Dataset.load(args.dataset)
-    reqs = Dataset.requests(args.requests)
-    if args.cases:
-        reqs = [r for r in reqs if r["case_id"] in set(args.cases)]
+    all_reqs = Dataset.requests(args.requests)
+    reqs = [r for r in all_reqs if r["case_id"] in set(args.cases)] if args.cases else all_reqs
     tdir = Path(args.traces) / args.run_id
     tdir.mkdir(parents=True, exist_ok=True)
     gem = None
@@ -156,12 +158,16 @@ def main(argv=None) -> int:
             from agent.gemini import Gemini as Backend
         gem = Backend(model=args.model, usage_log=tdir / "usage.jsonl", offline=args.creative == "cache-only")
     if gem is not None:
-        prepass(ds, reqs, gem)
+        prepass(ds, all_reqs, gem)  # always over the full request file, so batched cache keys match a full run
     rows = []
     for i, req in enumerate(reqs):
         try:
             cp = plan_case(ds, req, gem)
             comps, recs, trefs = propose(gem, ds, cp)
+            if args.tests == "v2":
+                from agent.treatment import refine
+                comps, ttrace = refine(gem, ds, cp, comps)
+                cp.notes.append(json.dumps({"treatment": ttrace}, default=str))
             ca = fill_creative_answers(gem, ds, cp, comps, recs)
             if ca:
                 recs = recs + ca["recs"]

@@ -1,0 +1,49 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep ad_13 in scope_137 at $130 for the next booking; the prior comparison's assignment contamination prevents crediting the new opening line, so no promotion is warranted yet.",
+  "what_comparison_supports": "ab-test_219 shows a whole-version difference between ad_13 and ad_146 but cannot attribute it to the added opening line because automatic audience expansion contaminated the assignment after the first treatment block; the late delivery never used the first-install assignment roster and the retained treatment was paced to a high-intent pickup audience.",
+  "control": "ad_13: copy \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\"; CTA \"Install Now\"; media video",
+  "treatment": "ad_146: copy \"Choose a pickup time in the Starbucks app before you leave. On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\"; CTA \"Install Now\"; media video",
+  "changed_element": "Caption adds the opening line \"Choose a pickup time in the Starbucks app before you leave.\" before the original first sentence.",
+  "held_fixed": [
+   "CTA (Install Now)",
+   "Media (video)",
+   "Original body copy retained in both versions",
+   "Market (Seattle)",
+   "Channel",
+   "Offer",
+   "Assignment to first-install roster with no automatic audience expansion replenishment"
+  ],
+  "success_rule": "Treatment (ad_146) achieves cost_per_outcome on first_fulfilled_attributed_app_order at or below $8.46 (the control's current rate) with a statistically significant difference at 95% confidence.",
+  "guardrail": "seven_day_uninstall_rate for the treatment arm must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ab-test_219",
+    "supports": "Prior comparison showed ad_146 at $4.58/outcome vs ad_13 at $8.46/outcome but assignment was not clean due to automatic audience expansion replenishment, so the difference cannot be credited to the copy change."
+   },
+   {
+    "source_id": "ad_13",
+    "supports": "Current eligible ad at $8.46 per outcome with 8.73% seven_day_uninstall_rate; serves as control baseline."
+   },
+   {
+    "source_id": "ad_146",
+    "supports": "Candidate ad with added opening line; eligible at $11.00 per outcome in current scope_137 delivery but was $4.58 in the contaminated prior test."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.54,
+  "input_tokens": 1396,
+  "output_tokens": 628,
+  "thinking_tokens": 0,
+  "total_tokens": 2024,
+  "attempts": 1,
+  "media": "",
+  "key": "50160be8e6d06fbaa621f209",
+  "ts": "2026-12-13T07:15:16Z"
+ }
+}

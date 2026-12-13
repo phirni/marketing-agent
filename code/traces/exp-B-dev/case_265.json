@@ -1,0 +1,140 @@
+{
+ "case_id": "case_265",
+ "request": {
+  "case_id": "case_265",
+  "campaign_id": "campaign_07",
+  "question": "The latest performance deck credits one creative for retained eligible case orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "as_of": "2026-05-14",
+  "decision_deadline": "2026-05-16",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_33",
+   "scope_id": "scope_808",
+   "eligible": true,
+   "scope_cap": 75.0,
+   "limit_id": "ad-limit_239",
+   "pair_cap": 75.0,
+   "deliveries": [
+    "delivery_1558"
+   ],
+   "spend": 554.58,
+   "outcome_reports": [
+    "outcome-report_3278"
+   ],
+   "outcomes": 180,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1627"
+   ],
+   "sec": [
+    108,
+    1431
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.32456994482310936,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_34",
+   "scope_id": "scope_808",
+   "eligible": true,
+   "scope_cap": 75.0,
+   "limit_id": "ad-limit_238",
+   "pair_cap": 75.0,
+   "deliveries": [
+    "delivery_1557"
+   ],
+   "spend": 554.58,
+   "outcome_reports": [
+    "outcome-report_3276"
+   ],
+   "outcomes": 126,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1626"
+   ],
+   "sec": [
+    36,
+    423
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.22719896137617654,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_34",
+   "scope_id": "scope_809",
+   "eligible": true,
+   "scope_cap": 35.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1559"
+   ],
+   "spend": 589.23,
+   "outcome_reports": [
+    "outcome-report_3280"
+   ],
+   "outcomes": 99,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1628"
+   ],
+   "sec": [
+    162,
+    2088
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.16801588513823124,
+   "notes": []
+  }
+ ],
+ "excluded": [],
+ "allocations": [
+  {
+   "ad_id": "ad_33",
+   "scope_id": "scope_808",
+   "usd": 75.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_34",
+   "scope_id": "scope_809",
+   "usd": 35.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  }
+ ],
+ "unallocated": 40.0,
+ "blockers": [
+  "ad_33@scope_808: $75 stopped by placement cap",
+  "ad_34@scope_808: nothing left (placement cap)",
+  "ad_34@scope_809: $35 stopped by placement cap"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"qwen-structured\", \"raw\": {\"test_needed\": \"no\", \"decision_today\": \"Fund ad_33 in scope_808 at $75 (its current allocation), fund ad_34 in scope_809 at $35 (its current allocation), and deploy the $40 unallocated into scope_808 on ad_33 since it delivers the lowest cost per retained eligible outcome ($3.08 vs $4.40 for ad_34 in the same scope) and its return rate (7.55%) is well under the 10% guardrail.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The trust check confirms no controlled test has been run. The performance deck credits ad_33 for retained eligible case orders based on observational delivery-level results, not a controlled comparison. The two ads share identical copy and CTA; any difference in media image is confounded with scope and audience differences. The observed cost-per-outcome gap ($3.08 vs $4.40 in scope_808) is suggestive but cannot be causally attributed to a single element without a controlled test.\", \"control\": \"\", \"treatment\": \"\", \"changed_element\": \"\", \"held_fixed\": [], \"success_rule\": \"\", \"guardrail\": \"\", \"citations\": [{\"source_id\": \"ad_33_scope_808\", \"supports\": \"180 outcomes at $3.08 each; return rate 7.55% (eligible)\"}, {\"source_id\": \"ad_34_scope_808\", \"supports\": \"126 outcomes at $4.40 each; return rate 8.51% (eligible)\"}, {\"source_id\": \"ad_34_scope_809\", \"supports\": \"99 outcomes at $5.95 each; return rate 7.76% (eligible)\"}, {\"source_id\": \"trust_check\", \"supports\": \"No completed comparison in the brief; no controlled test exists\"}]}, \"flags\": [\"dropped citations not in the brief\"], \"trust\": {}, \"decision_today\": \"Fund ad_33 in scope_808 at $75 (its current allocation), fund ad_34 in scope_809 at $35 (its current allocation), and deploy the $40 unallocated into scope_808 on ad_33 since it delivers the lowest cost per retained eligible outcome ($3.08 vs $4.40 for ad_34 in the same scope) and its return rate (7.55%) is well under the 10% guardrail.\"}}"
+ ]
+}

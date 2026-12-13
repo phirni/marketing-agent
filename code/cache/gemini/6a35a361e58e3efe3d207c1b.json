@@ -1,0 +1,49 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Neither ad_210 nor ad_211 can go live today because both fail the creative rule requiring a general engineering PDF cover; the $140 unallocated budget should be held until a compliant general-edition creative is produced, or allocated to a new test using a corrected cover asset.",
+  "what_comparison_supports": "The completed comparison (ab-test_241) is a full-version comparison: the two arms differ in advertised PDF edition, destination, and media asset simultaneously. It supports a whole-version difference \u2014 ad_210's edition (Platform Engineering for Financial Services) delivered 26% lower cost per outcome ($6.07 vs $8.21) with comparable failed-delivery rates \u2014 but no single element can be credited because multiple variables changed at once.",
+  "control": "ad_210 creative: image showing 'Platform Engineering for Financial Services' PDF cover; copy 'Download the assigned Postman guide to managing API sprawl.'; CTA 'Download'; destination: financial-services edition guide.",
+  "treatment": "Replace the PDF cover image in ad_210 with a general engineering edition cover (no 'for Financial Services' label, no financial icons, no edition-specific subtitle). Keep copy 'Download the assigned Postman guide to managing API sprawl.', CTA 'Download', audience, placement, and destination unchanged. The destination must serve the general engineering guide to match the new cover.",
+  "changed_element": "The PDF cover image \u2014 swapping the specific-edition cover ('Platform Engineering for Financial Services') for a general engineering edition cover that passes the creative rule.",
+  "held_fixed": [
+   "Copy: 'Download the assigned Postman guide to managing API sprawl.'",
+   "CTA label: 'Download'",
+   "Audience: US engineering",
+   "Placement: one guide placement",
+   "Offer: assigned Postman guide",
+   "Destination: general engineering guide (matching the new cover)",
+   "Randomization and eligibility criteria"
+  ],
+  "success_rule": "Cost per outcome on unique_confirmed_intended_guide_download is at least 15% lower than the $6.07 benchmark from ad_210 (i.e., \u2264 $5.16) with statistical significance at p < 0.05.",
+  "guardrail": "Failed guide delivery rate must remain \u2264 8%.",
+  "citations": [
+   {
+    "source_id": "ab-test_241",
+    "supports": "Full-version comparison showing ad_210 at $6.07/outcome and ad_211 at $8.21/outcome; both arms had failed_guide_delivery_rate under 8%; assignment was clean but multiple elements changed simultaneously."
+   },
+   {
+    "source_id": "ad_210",
+    "supports": "Creative rule failure: cover shows 'Platform Engineering for Financial Services' (specific edition), violating the general engineering edition requirement."
+   },
+   {
+    "source_id": "ad_211",
+    "supports": "Creative rule failure: cover shows 'API Platform Engineering: From API Sprawl to Governed by Default' with financial icons, violating the general engineering edition requirement."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.32,
+  "input_tokens": 1686,
+  "output_tokens": 725,
+  "thinking_tokens": 0,
+  "total_tokens": 2411,
+  "attempts": 1,
+  "media": "",
+  "key": "6a35a361e58e3efe3d207c1b",
+  "ts": "2026-12-13T07:15:22Z"
+ }
+}

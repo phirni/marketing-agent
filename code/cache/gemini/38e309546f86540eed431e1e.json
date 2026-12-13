@@ -1,0 +1,45 @@
+{
+ "response": {
+  "test_needed": "no",
+  "decision_today": "Fund ad_33 in scope_808 at $75 (its current allocation), fund ad_34 in scope_809 at $35 (its current allocation), and deploy the $40 unallocated into scope_808 on ad_33 since it delivers the lowest cost per retained eligible outcome ($3.08 vs $4.40 for ad_34 in the same scope) and its return rate (7.55%) is well under the 10% guardrail.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The trust check confirms no controlled test has been run. The performance deck credits ad_33 for retained eligible case orders based on observational delivery-level results, not a controlled comparison. The two ads share identical copy and CTA; any difference in media image is confounded with scope and audience differences. The observed cost-per-outcome gap ($3.08 vs $4.40 in scope_808) is suggestive but cannot be causally attributed to a single element without a controlled test.",
+  "control": "",
+  "treatment": "",
+  "changed_element": "",
+  "held_fixed": [],
+  "success_rule": "",
+  "guardrail": "",
+  "citations": [
+   {
+    "source_id": "ad_33_scope_808",
+    "supports": "180 outcomes at $3.08 each; return rate 7.55% (eligible)"
+   },
+   {
+    "source_id": "ad_34_scope_808",
+    "supports": "126 outcomes at $4.40 each; return rate 8.51% (eligible)"
+   },
+   {
+    "source_id": "ad_34_scope_809",
+    "supports": "99 outcomes at $5.95 each; return rate 7.76% (eligible)"
+   },
+   {
+    "source_id": "trust_check",
+    "supports": "No completed comparison in the brief; no controlled test exists"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.18,
+  "input_tokens": 979,
+  "output_tokens": 490,
+  "thinking_tokens": 0,
+  "total_tokens": 1469,
+  "attempts": 1,
+  "media": "",
+  "key": "38e309546f86540eed431e1e",
+  "ts": "2026-12-13T07:15:28Z"
+ }
+}

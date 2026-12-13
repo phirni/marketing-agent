@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_174",
+    "element": "ad_copy_opening_line",
+    "proposed_change": "Hold ad_174 (added opening line \"Check the PUMA app for products you can order during the drop.\") until seven_day_uninstall_rate clears the \u226410% secondary limit. Primary metric is strongly favorable ($3.24 vs $5.68, \u221243%), but the test is incomplete.",
+    "reference": "ab-test_85: arm_02 spend $476.84, 147 outcomes, $3.24/outcome; seven_day_uninstall_rate pending at cutoff 2026-10-17.",
+    "source_id": "ab-test_85",
+    "support": "hypothesis",
+    "support_note": "The completed comparison changed exactly the opening-line element and showed a 43% cost-per-outcome improvement, but the secondary limit (seven_day_uninstall_rate \u2264 10%) is still pending for ad_174. Cannot mark established until that metric resolves. Test needed: allow the 7-day uninstall window to close for arm_02 cohort and confirm rate \u2264 10%."
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "element": "ad_copy",
+    "proposed_change": "Keep ad_97 copy as the control baseline. Its seven_day_uninstall_rate (9.47%) meets the \u226410% limit and it remains the only eligible variant at cutoff.",
+    "reference": "ab-test_85: arm_01 spend $476.84, 84 outcomes, $5.68/outcome; seven_day_uninstall_rate 63/665 = 9.47%.",
+    "source_id": "ab-test_85",
+    "support": "established",
+    "support_note": "Completed comparison confirms ad_97 meets the secondary limit at 9.47% \u2264 10%. It is the only eligible variant at cutoff and serves as the safe baseline."
+   },
+   {
+    "ad_variant_id": "ad_174",
+    "element": "cta_label",
+    "proposed_change": "No change needed. CTA \"Install Now\" is identical across both variants and is not the varied element; retain as-is.",
+    "reference": "ad_174 and ad_97 both use CTA \"Install Now\"; ab-test_85 held CTA label fixed.",
+    "source_id": "ab-test_85",
+    "support": "established",
+    "support_note": "CTA was held fixed in the completed comparison and is not a differentiating factor. No evidence to change it."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_97 (control copy, no opening line)",
+    "Arm B: ad_174 (added opening line \"Check the PUMA app for products you can order during the drop.\")"
+   ],
+   "varied": [
+    "ad_copy_opening_line (present vs absent)"
+   ],
+   "held_fixed": [
+    "audience eligibility (Mobile shoppers checking early access in the PUMA app)",
+    "platform and placement (Instagram feed, Colorado)",
+    "media asset",
+    "CTA label (Install Now)",
+    "offer",
+    "body copy (original)",
+    "total arm spend"
+   ],
+   "decision_rule": "Adopt ad_174 copy if cost_per_outcome on fulfilled_first_app_order_from_new_install is lower than ad_97 AND seven_day_uninstall_rate for ad_174 cohort is \u2264 10%. If seven_day_uninstall_rate exceeds 10%, retain ad_97 copy regardless of cost-per-outcome advantage. Run until both metrics reach statistical significance at 95% confidence with the 7-day uninstall window fully closed for the last enrolled user."
+  },
+  "answer_note": "The team cannot yet apply the proposed creative edit (ad_174's added opening line) in Colorado before the next flight. While the primary metric is compelling\u2014$3.24 vs $5.68 per outcome, a 43% improvement\u2014the seven_day_uninstall_rate for ad_174 is still pending at the 2026-10-17 cutoff and is excluded from eligibility. The secondary limit (\u2264 10%) must be confirmed before the edit can be adopted. Today's allocation ($130 to ad_97 in scope_213) remains fixed and unchanged. Recommendation: wait for the uninstall metric to resolve; if it clears \u2264 10%, the evidence supports switching to ad_174 copy in the next flight."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 8.01,
+  "input_tokens": 1180,
+  "output_tokens": 1095,
+  "thinking_tokens": 0,
+  "total_tokens": 2275,
+  "attempts": 1,
+  "media": "",
+  "key": "51635cd3959dd89b81609c1b",
+  "ts": "2026-12-13T07:15:06Z"
+ }
+}

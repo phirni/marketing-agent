@@ -1,0 +1,140 @@
+{
+ "case_id": "case_585",
+ "request": {
+  "case_id": "case_585",
+  "campaign_id": "campaign_25",
+  "question": "The latest performance deck credits one creative for retained Soundgear Clips orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-15",
+  "decision_deadline": "2026-07-18",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_117",
+   "scope_id": "scope_1035",
+   "eligible": true,
+   "scope_cap": 75.0,
+   "limit_id": "ad-limit_459",
+   "pair_cap": 75.0,
+   "deliveries": [
+    "delivery_1886"
+   ],
+   "spend": 838.11,
+   "outcome_reports": [
+    "outcome-report_3966"
+   ],
+   "outcomes": 156,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1955"
+   ],
+   "sec": [
+    55,
+    725
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.18613308515588645,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_118",
+   "scope_id": "scope_1035",
+   "eligible": true,
+   "scope_cap": 75.0,
+   "limit_id": "ad-limit_458",
+   "pair_cap": 75.0,
+   "deliveries": [
+    "delivery_1885"
+   ],
+   "spend": 838.11,
+   "outcome_reports": [
+    "outcome-report_3964"
+   ],
+   "outcomes": 234,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1954"
+   ],
+   "sec": [
+    22,
+    330
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.27919962773382967,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_118",
+   "scope_id": "scope_1036",
+   "eligible": true,
+   "scope_cap": 35.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1887"
+   ],
+   "spend": 890.5,
+   "outcome_reports": [
+    "outcome-report_3968"
+   ],
+   "outcomes": 117,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1956"
+   ],
+   "sec": [
+    55,
+    755
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.13138686131386862,
+   "notes": []
+  }
+ ],
+ "excluded": [],
+ "allocations": [
+  {
+   "ad_id": "ad_118",
+   "scope_id": "scope_1035",
+   "usd": 75.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_118",
+   "scope_id": "scope_1036",
+   "usd": 35.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  }
+ ],
+ "unallocated": 40.0,
+ "blockers": [
+  "ad_118@scope_1035: $75 stopped by placement cap",
+  "ad_117@scope_1035: nothing left (placement cap)",
+  "ad_118@scope_1036: $35 stopped by placement cap"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"qwen-structured\", \"raw\": {\"test_needed\": \"no\", \"decision_today\": \"Allocate the full $40 unallocated to ad_118 in scope_1035 (the strongest delivery-level cost_per_outcome at $3.58 with a 6.67% return rate), bringing that cell to $115 total; keep ad_118 in scope_1036 at $35 and monitor its $7.61 cost_per_outcome for possible reallocation if it underperforms.\", \"what_comparison_supports\": \"No completed head-to-head comparison exists between ad_117 and ad_118 in the same scope. The trust check confirms no controlled comparison is available. The delivery-level results show ad_118 outperforming ad_117 in scope_1035 ($3.58 vs $5.37 per outcome), but because this is a full-version comparison across two different creatives running simultaneously, it supports only a whole-version difference, not attribution to any single element. No test is needed because the account note directs using available room where delivery-level results support it, and ad_118 in scope_1035 clearly qualifies.\", \"control\": \"\", \"treatment\": \"\", \"changed_element\": \"\", \"held_fixed\": [], \"success_rule\": \"\", \"guardrail\": \"\", \"citations\": [{\"source_id\": \"ad_118 in scope_1035\", \"supports\": \"234 outcomes at $3.58 each with 6.67% return rate \\u2014 best cost_per_outcome and lowest return rate among all candidates, justifying the $40 reallocation\"}, {\"source_id\": \"ad_118 in scope_1036\", \"supports\": \"117 outcomes at $7.61 each with 7.28% return rate \\u2014 eligible but higher cost; held at current $35 allocation\"}, {\"source_id\": \"ad_117 in scope_1035\", \"supports\": \"156 outcomes at $5.37 each with 7.59% return rate \\u2014 eligible but inferior to ad_118 in same scope on cost_per_outcome\"}, {\"source_id\": \"TRUST CHECK\", \"supports\": \"No completed comparison exists, so no single-element attribution is possible; only whole-version differences are supported\"}]}, \"flags\": [\"dropped citations not in the brief\"], \"trust\": {}, \"decision_today\": \"Allocate the full $40 unallocated to ad_118 in scope_1035 (the strongest delivery-level cost_per_outcome at $3.58 with a 6.67% return rate), bringing that cell to $115 total; keep ad_118 in scope_1036 at $35 and monitor its $7.61 cost_per_outcome for possible reallocation if it underperforms.\"}}"
+ ]
+}

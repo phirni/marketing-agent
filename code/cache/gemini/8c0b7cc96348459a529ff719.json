@@ -1,0 +1,57 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep ad_193 as the sole rollout-ready creative for the Seattle pickup placement at $130; it is the only eligible arm and delivers a 26% lower cost per outcome ($15.62 vs $21.19).",
+  "what_comparison_supports": "The comparison is a full-version comparison: ad_193 and ad_192 differ in CTA label ('Install Now' vs 'Learn More'), video length (10.01s vs 3.90s), and creative presentation (ad_193 shows a working pickup-time selector UI at 5.00\u20137.50s; ad_192 fails that rule). The result supports a whole-version difference \u2014 ad_193 outperforms ad_192 on cost per outcome \u2014 but no single element (CTA, duration, or visual) can be isolated as the driver.",
+  "control": "ad_193 as currently running: copy 'Order in the Starbucks app and choose a pickup time at a participating store.', CTA 'Install Now', 10.01s video with visible pickup-time selector UI at 5.00\u20137.50s.",
+  "treatment": "Identical creative to ad_193 (same 10.01s video, same copy, same visible pickup-time selector at 5.00\u20137.50s) with one change: replace the CTA button label from 'Install Now' to 'Learn More'.",
+  "changed_element": "CTA button label: 'Install Now' \u2192 'Learn More'",
+  "held_fixed": [
+   "copy ('Order in the Starbucks app and choose a pickup time at a participating store.')",
+   "video creative and duration (10.01s, with pickup-time selector visible at 5.00\u20137.50s)",
+   "audience (eligible randomized cohort, Seattle pickup placement)",
+   "placement (Seattle pickup placement)",
+   "offer (participating store pickup)",
+   "destination (Starbucks app)",
+   "allocation ($130)"
+  ],
+  "success_rule": "Cost per first fulfilled attributed app order in the treatment arm is at or below $15.62 (the control's current rate), demonstrating that 'Learn More' does not degrade performance relative to 'Install Now'.",
+  "guardrail": "Seven-day uninstall rate in the treatment arm must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_193",
+    "supports": "Eligible arm; $15.62 cost per outcome; 6.54% uninstall rate; CTA 'Install Now'; 10.01s video with pickup-time selector visible at 5.00\u20137.50s."
+   },
+   {
+    "source_id": "ad_192",
+    "supports": "Excluded arm; $21.19 cost per outcome; 5.13% uninstall rate; CTA 'Learn More'; 3.90s video; fails visual rule (no working pickup-time selector visible)."
+   },
+   {
+    "source_id": "ab-test_394",
+    "supports": "Full-version comparison; arms differ in CTA, video length, and creative presentation; result supports whole-version difference only."
+   },
+   {
+    "source_id": "ad-limit_778",
+    "supports": "ad_193 passes visual_present rule: pickup-time selector UI visible at 5.00\u20137.50s."
+   },
+   {
+    "source_id": "ad-limit_777",
+    "supports": "ad_192 fails visual_present rule: phone screen not visible to camera in second shot."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 9.85,
+  "input_tokens": 1959,
+  "output_tokens": 792,
+  "thinking_tokens": 0,
+  "total_tokens": 2751,
+  "attempts": 1,
+  "media": "",
+  "key": "8c0b7cc96348459a529ff719",
+  "ts": "2026-12-13T07:16:54Z"
+ }
+}

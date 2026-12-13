@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund ad_28 in scope_301 at $96 and ad_29 in scope_302 at $75 (total $171) to their applicable caps, then allocate the remaining $44 to a Dallas\u2013Fort Worth test slot comparing ad_28 against a copy variant that leads with fewer-than-four-line qualification.",
+  "what_comparison_supports": "No completed comparison exists in the brief (TRUST CHECK). The test slot will provide the first evidence on whether copy that qualifies households with fewer than four lines earlier improves cost_per_outcome for four_distinct_lines_active_and_ports_complete.",
+  "control": "ad_28 in Dallas\u2013Fort Worth: copy 'Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.'; CTA 'Shop Now'; media image.",
+  "treatment": "ad_28 variant in Dallas\u2013Fort Worth: copy 'Already have fewer than four eligible phones? See whether your household still qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.'; CTA 'Shop Now'; media image.",
+  "changed_element": "Copy \u2014 opening line changed from 'Bring four eligible phones and see whether your household qualifies' to 'Already have fewer than four eligible phones? See whether your household still qualifies' to qualify fewer-than-four-line households earlier in the funnel.",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "Media type (image)",
+   "Placement (Dallas\u2013Fort Worth)",
+   "Objective metric (cost_per_outcome on four_distinct_lines_active_and_ports_complete)",
+   "Credit rule (four distinct lines active and required transfers complete within seven days of ad click)"
+  ],
+  "success_rule": "Switch to the treatment copy if its cost_per_outcome is at or below $3.58 (the current ad_28 benchmark) with at least 13 outcomes per arm, confirming the variant does not sacrifice efficiency while broadening qualification.",
+  "guardrail": "number_transfer_failure_rate must remain at or below 10% in both arms; any arm exceeding 10% is excluded regardless of cost_per_outcome.",
+  "citations": [
+   {
+    "source_id": "ad_28 in scope_301",
+    "supports": "Baseline cost_per_outcome of $3.58 and transfer failure rate of 7.55% for the control copy; establishes the benchmark the treatment must meet or beat."
+   },
+   {
+    "source_id": "ad_29 in scope_302",
+    "supports": "Confirms ad_29 is eligible in scope_302 at $4.43 per outcome with 7.84% failure rate, justifying its $75 rollout allocation."
+   },
+   {
+    "source_id": "TRUST CHECK",
+    "supports": "No completed comparison exists, so a new test is needed rather than relying on prior evidence."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.1,
+  "input_tokens": 1039,
+  "output_tokens": 585,
+  "thinking_tokens": 0,
+  "total_tokens": 1624,
+  "attempts": 1,
+  "media": "",
+  "key": "9cfeffc0f99425159d799a69",
+  "ts": "2026-12-13T07:15:19Z"
+ }
+}

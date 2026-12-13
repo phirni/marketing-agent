@@ -1,0 +1,216 @@
+{
+ "case_id": "case_612",
+ "request": {
+  "case_id": "case_612",
+  "campaign_id": "campaign_06",
+  "question": "AT&T needs a Dallas\u2013Fort Worth four-line placement after the inventory handoff. Compare what the two delivered cuts actually show, reconcile the account terms, and decide what to reserve. Explain the historical result and design a useful next test. Credit one household after four eligible lines are active and the required transfers finish within seven days of the ad click. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-03-13",
+  "decision_deadline": "2026-03-17",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_196",
+   "scope_id": "scope_1371",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": "ad-limit_801",
+   "pair_cap": 145.0,
+   "deliveries": [
+    "delivery_2360"
+   ],
+   "spend": 599.76,
+   "outcome_reports": [
+    "outcome-report_5228"
+   ],
+   "outcomes": 19,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2371"
+   ],
+   "sec": [
+    25,
+    340
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.031679338402027475,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_197",
+   "scope_id": "scope_1371",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": "ad-limit_802",
+   "pair_cap": 145.0,
+   "deliveries": [
+    "delivery_2361"
+   ],
+   "spend": 599.76,
+   "outcome_reports": [
+    "outcome-report_5229"
+   ],
+   "outcomes": 26,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2372"
+   ],
+   "sec": [
+    24,
+    372
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.04335067360277444,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_151",
+   "scope_id": "scope_1372",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2362"
+   ],
+   "spend": 327.6,
+   "outcome_reports": [
+    "outcome-report_4960"
+   ],
+   "outcomes": 45,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2373"
+   ],
+   "sec": [
+    27,
+    369
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.13736263736263735,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_196",
+   "scope_id": "scope_1371",
+   "why": "creative rule fails: onscreen_text_present 'starting monthly price' -> fail (There is no monthly price or starting rate visible in the video frames. (frames checked 1.70-5.40s)); onscreen_text_present 'four-line qualifier' -> fail (There is no on-screen text mentioning 'four lines' or any line qualifiers. (frames checke"
+  },
+  {
+   "ad_id": "ad_151",
+   "scope_id": "scope_1372",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_197",
+   "scope_id": "scope_1371",
+   "usd": 145.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_197@scope_1371: $145 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_612"
+ ],
+ "creative": {
+  "ad_196@scope_1371": {
+   "status": "verified_fail",
+   "window": [
+    1.7,
+    5.4
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_801",
+     "rule": "The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen.",
+     "check": {
+      "id": "c1",
+      "kind": "onscreen_text_present",
+      "target": "starting monthly price",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "There is no monthly price or starting rate visible in the video frames. (frames checked 1.70-5.40s)",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_801",
+     "rule": "The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen.",
+     "check": {
+      "id": "c2",
+      "kind": "onscreen_text_present",
+      "target": "four-line qualifier",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "There is no on-screen text mentioning 'four lines' or any line qualifiers. (frames checked 1.70-5.40s)",
+     "method": "gemini:C4"
+    }
+   ]
+  },
+  "ad_197@scope_1371": {
+   "status": "verified_pass",
+   "window": [
+    7.2,
+    11.6
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_802",
+     "rule": "The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen.",
+     "check": {
+      "id": "c1",
+      "kind": "onscreen_text_present",
+      "target": "starting monthly price",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The text '$25 mo per line' is clearly visible on screen starting at 7.70s. at 7.70-11.50s",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_802",
+     "rule": "The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen.",
+     "check": {
+      "id": "c2",
+      "kind": "onscreen_text_present",
+      "target": "four-line qualifier",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The text 'for 4 lines' is clearly visible on screen below the price starting at 8.20s. at 8.20-11.50s",
+     "method": "gemini:C4"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_197\", \"B: ad_197 with useful next\"], \"varied\": [\"useful next\"], \"held_fixed\": [\"audience (Dallas\\u2013Fort Worth Households pricing a switch while keeping their fo)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per four distinct lines active and ports complete falls and number transfer failure rate stays <= 10%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"raw\": {\"test_needed\": \"yes\", \"decision_today\": \"Reserve the full $145 allocation on ad_197 (CTA 'Shop Now', verified_pass creative with '$25 mo per line' at 7.70s and 'for 4 lines' at 8.20s) in the DFW four-line placement; ad_196 is excluded by creative-rule failure and cannot go live.\", \"what_comparison_supports\": \"A whole-version difference only. The two arms differ in CTA label ('Shop Now' vs 'Learn More') and in the played video window (7.20\\u201311.60s vs 1.70\\u20135.40s), and ad_196's window lacks the required on-screen price and four-line qualifier text. The observed cost-per-outcome advantage for ad_197 ($23.07 vs $31.57) cannot be attributed to any single element; it reflects the combined effect of CTA, creative window, and on-screen text presence.\", \"control\": \"ad_197 as currently approved: copy 'Check which of your household's unlocked phones qualify before transferring four lines.', CTA 'Shop Now', video segment 7.20\\u201311.60s with '$25 mo per line' visible at 7.70s and 'for 4 lines' at 8.20s.\", \"treatment\": \"Identical creative and copy to ad_197 but with CTA changed from 'Shop Now' to 'Learn More'. All other elements\\u2014video segment 7.20\\u201311.60s, on-screen text ('$25 mo per line' at 7.70s, 'for 4 lines' at 8.20s), headline copy, audience, placement, offer, destination\\u2014remain identical.\", \"changed_element\": \"CTA button label: 'Shop Now' \\u2192 'Learn More'\", \"held_fixed\": [\"headline copy ('Check which of your household's unlocked phones qualify before transferring four lines.')\", \"video creative and played window (7.20\\u201311.60s)\", \"onscreen text ('$25 mo per line' at 7.70s; 'for 4 lines' at 8.20s)\", \"eligible randomized audience\", \"DFW four-line placement\", \"offer and destination\", \"delivery dates and qualifying cohort\"], \"success_rule\": \"cost_per_outcome on four_distinct_lines_active_and_ports_complete \\u2264 $23.07 (matching or beating the current rollout-ready arm) to justify switching CTA to 'Learn More'.\", \"guardrail\": \"number_transfer_failure_rate \\u2264 10% in the treatment arm.\", \"citations\": [{\"source_id\": \"ab-test_612\", \"supports\": \"Whole-version comparison result: ad_197 $23.07/outcome vs ad_196 $31.57/outcome; both arms meet transfer-failure guardrail.\"}, {\"source_id\": \"ad_197\", \"supports\": \"Rollout-ready creative: verified_pass, '$25 mo per line' visible at 7.70s, 'for 4 lines' at 8.20s, CTA 'Shop Now', 26 outcomes on $599.76.\"}, {\"source_id\": \"ad_196\", \"supports\": \"Excluded creative: verified_fail\\u2014no monthly price or four-line qualifier visible in 1.70\\u20135.40s window; CTA 'Learn More'; 19 outcomes on $599.76.\"}, {\"source_id\": \"video-segment_538\", \"supports\": \"ad_197 peak CTA click segment (8.61\\u201310.32s, 66 clicks), confirming the mid-window is the highest-engagement moment.\"}]}, \"flags\": [], \"trust\": {\"ab-test_612\": {\"assignment_clean\": true, \"scope\": \"full_version\"}}}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_197\", \"element\": \"CTA\", \"proposed_change\": \"Keep CTA 'Shop Now' \\u2014 it is the winning arm's CTA and drove the lower cost per outcome ($23.07 vs $31.57).\", \"reference\": \"ab-test_612 result: arm_01 (ad_197) $23.07/outcome vs arm_02 (ad_196) $31.57/outcome; ad_197 CTA is 'Shop Now'\", \"source_id\": \"ab-test_612\", \"support\": \"hypothesis\", \"support_note\": \"Completed A/B test ab-test_612 compared ad_197 (CTA 'Shop Now') against ad_196 (CTA 'Learn More') with same audience, placement, offer, and destination. ad_197 won on primary metric (cost_per_outcome $23.07 vs $31.57) and met secondary limit (6.45% <= 10%). The CTA difference is the only verified creative change between arms. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_197\", \"element\": \"onscreen_text \\u2014 starting monthly price\", \"proposed_change\": \"Keep onscreen text '$25 mo per line' visible from 7.70s onward. This element is present in the winning arm and absent in the failing arm.\", \"reference\": \"ad-limit_802 observation: '$25 mo per line' clearly visible starting at 7.70s at 7.70-11.50s; ad_196 failed same rule (no monthly price visible in frames 1.70-5.40s)\", \"source_id\": \"ad-limit_802\", \"support\": \"hypothesis\", \"support_note\": \"The completed comparison ab-test_612 changed both the CTA and the onscreen text presentation between arms. ad_197 passed both creative rules (price and four-line qualifier visible) while ad_196 failed both. The winning arm's lower cost_per_outcome ($23.07) and compliant transfer failure rate (6.45%) support keeping this element. However, because the test changed multiple elements simultaneously, isolating the price text alone as the driver is not fully established \\u2014 see proposed test. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_197\", \"element\": \"onscreen_text \\u2014 four-line qualifier\", \"proposed_change\": \"Keep onscreen text 'for 4 lines' visible from 8.20s onward. This element is present in the winning arm and absent in the failing arm.\", \"reference\": \"ad-limit_802 observation: 'for 4 lines' clearly visible below the price starting at 8.20s at 8.20-11.50s; ad_196 failed same rule (no four-line qualifier visible in frames 1.70-5.40s)\", \"source_id\": \"ad-limit_802\", \"support\": \"hypothesis\", \"support_note\": \"Same completed comparison ab-test_612. ad_197 passed the four-line qualifier rule; ad_196 failed it. The winning arm met the primary metric and secondary limit. As with the price text, the test changed multiple elements, so isolating this single element's contribution requires a follow-up test. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_196\", \"element\": \"creative compliance (onscreen text)\", \"proposed_change\": \"Do not run ad_196. It fails two creative rules (no monthly price, no four-line qualifier on screen) and delivered a 37% higher cost per outcome ($31.57 vs $23.07).\", \"reference\": \"ad-limit_801 verified_fail for both rules; ab-test_612 arm_02 result $31.57/outcome\", \"source_id\": \"ab-test_612\", \"support\": \"hypothesis\", \"support_note\": \"ad_196 is excluded by creative rule failure and underperformed on the primary metric in the completed comparison. No budget is allocated to it today. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_197\", \"element\": \"starting monthly price\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"The text '$25 mo per line' is clearly visible on screen starting at 7.70s. at 7.70-11.50s\", \"source_id\": \"ad-limit_802\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [], \"answer_note\": \"The completed A/B test (ab-test_612) compared two delivered cuts in scope_1371. ad_197 (CTA 'Shop Now', onscreen '$25 mo per line' at 7.70s and 'for 4 lines' at 8.20s) achieved $23.07 per outcome with 6.45% transfer failure rate. ad_196 (CTA 'Learn More', no onscreen price or four-line qualifier visible in frames 1.70\\u20135.40s) achieved $31.57 per outcome with 7.35% transfer failure rate. Both arms met the secondary limit (<=10%), but ad_197 won the primary metric by 27%. The test changed the CTA and the onscreen text presentation simultaneously, so the individual contribution of each element is not fully isolated. Today's fixed allocation ($145 to ad_197 in scope_1371) is correct. ad_196 should not be activated \\u2014 it fails creative rules and underperforms. The proposed follow-up test isolates the onscreen text overlay to determine whether it or the CTA is the primary performance driver, enabling a more targeted optimization next cycle.\"}}"
+ ]
+}

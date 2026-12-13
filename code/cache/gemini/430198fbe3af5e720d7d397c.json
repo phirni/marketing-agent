@@ -1,0 +1,41 @@
+{
+ "response": {
+  "test_needed": "no",
+  "decision_today": "Fund the supported US general guide by allocating the full $140 (ad_24's $110 plus the $30 unallocated) to ad_24 in scope_1306, which has the lower cost-per-outcome ($5.29 vs $7.40) and a well-controlled failed-guide-delivery rate (4.65% vs 6.38%).",
+  "what_comparison_supports": "Nothing. The trust check confirms no completed comparison exists in the brief. The two ads differ in copy, target vertical (general platform engineering vs. financial services), and guide edition, so any observed cost-per-outcome difference is a whole-version difference confounded by multiple elements and cannot be attributed to opening copy alone.",
+  "control": "",
+  "treatment": "",
+  "changed_element": "",
+  "held_fixed": [],
+  "success_rule": "",
+  "guardrail": "",
+  "citations": [
+   {
+    "source_id": "TRUST CHECK",
+    "supports": "No completed comparison exists; no element-level inference is valid."
+   },
+   {
+    "source_id": "ad_24",
+    "supports": "Lower cost-per-outcome ($5.29) and lower failed-guide-delivery rate (4.65%); eligible."
+   },
+   {
+    "source_id": "ad_25",
+    "supports": "Higher cost-per-outcome ($7.40) and higher failed-guide-delivery rate (6.38%); eligible but inferior on both metrics."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.56,
+  "input_tokens": 919,
+  "output_tokens": 373,
+  "thinking_tokens": 0,
+  "total_tokens": 1292,
+  "attempts": 1,
+  "media": "",
+  "key": "430198fbe3af5e720d7d397c",
+  "ts": "2026-12-13T07:15:38Z"
+ }
+}

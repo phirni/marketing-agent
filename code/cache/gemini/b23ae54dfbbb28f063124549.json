@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep today's fixed allocation: $45 to ad_97 in scope_1398, $75 to ad_98 in scope_1399, $10 unallocated; the creative comparison is awaiting approval and should not alter today's spend.",
+  "what_comparison_supports": "No completed comparison exists in the brief (trust check). The draft question \u2014 whether moving the first-order cue earlier reduces low-intent installs \u2014 is untested. A new A/B test is needed to isolate the effect of cue placement on cost_per_outcome and uninstall rate. No existing evidence can answer this question.",
+  "control": "ad_97 copy as-is: \"Looking for early-access drops? Check what's available in the PUMA app before placing your first order.\" \u2014 first-order cue appears at the end of the second sentence.",
+  "treatment": "ad_97 copy revised to lead with the first-order cue: \"Place your first order in the PUMA app and check what's available with early-access drops.\" \u2014 first-order cue moved to the opening clause.",
+  "changed_element": "Copy text: position of the first-order cue within the ad copy (moved from end to beginning of the sentence).",
+  "held_fixed": [
+   "CTA label (Install Now)",
+   "Media type (image)",
+   "Market (scope_1398)",
+   "Brand (PUMA)",
+   "Offer framing (early-access drops / availability)"
+  ],
+  "success_rule": "Treatment achieves a lower cost_per_outcome on fulfilled_first_app_order_from_new_install than control at statistical significance (p < 0.05), justifying a switch.",
+  "guardrail": "Seven-day uninstall rate for the treatment must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_97",
+    "supports": "Control copy and current performance: $5.50/outcome, 7.69% uninstall rate, eligible."
+   },
+   {
+    "source_id": "ad_98",
+    "supports": "Comparison market performance: $8.47/outcome, 6.76% uninstall rate, eligible; confirms scope_1399 is a separate market."
+   },
+   {
+    "source_id": "ad_99",
+    "supports": "Excluded candidate (15% uninstall rate) illustrates the guardrail threshold matters; not used in this test."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.44,
+  "input_tokens": 1067,
+  "output_tokens": 506,
+  "thinking_tokens": 0,
+  "total_tokens": 1573,
+  "attempts": 1,
+  "media": "",
+  "key": "b23ae54dfbbb28f063124549",
+  "ts": "2026-12-13T07:15:17Z"
+ }
+}

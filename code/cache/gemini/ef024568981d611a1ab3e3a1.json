@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep ad_117 as the primary driver at $150 in scope_1118 given its lower cost-per-outcome ($5.15 vs $7.02) and acceptable return rate (8.33%), and brief a creative test that borrows the style-meets-function framing from Anker soundcore ad_119 to try to improve engagement and lower cost further.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The trust check confirms no controlled test has been run. The observed cost-per-outcome difference between ad_117 ($5.15) and ad_118 ($7.02) is an uncontrolled observational difference and cannot be attributed to any single creative element.",
+  "control": "ad_117: copy \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\"; CTA \"Shop now\"; media video",
+  "treatment": "ad_117 variant: copy \"Open-ear and on-trend. JBL Soundgear Clips pair a clear, open listening experience with a look for every outfit. Calls Clear, Looks Fire.\"; CTA \"Shop now\"; media video",
+  "changed_element": "Copy \u2014 shifting from a curiosity/fit-question framing to a style-meets-function statement inspired by Anker soundcore ad_119's \"Style meets clarity\" dual-benefit structure",
+  "held_fixed": [
+   "CTA (\"Shop now\")",
+   "Media type (video)",
+   "Product (JBL Soundgear Clips)",
+   "Scope (scope_1118)",
+   "Budget ($150)"
+  ],
+  "success_rule": "Cost per retained eligible Soundgear Clips order drops below $5.15 (the current ad_117 benchmark) with statistical confidence at the planned sample size.",
+  "guardrail": "Eligible Soundgear Clips return rate must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_117",
+    "supports": "Current best-performing ad at $5.15 cost per outcome and 8.33% return rate; serves as control baseline."
+   },
+   {
+    "source_id": "ad_118",
+    "supports": "Secondary ad at $7.02 cost per outcome and 7.14% return rate; confirms ad_117 is the stronger current variant."
+   },
+   {
+    "source_id": "ad_119",
+    "supports": "Anker soundcore peer ad using \"Style meets clarity\" dual-benefit framing (calls + fashion) as the inspiration for the treatment copy angle."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 8.11,
+  "input_tokens": 1101,
+  "output_tokens": 640,
+  "thinking_tokens": 0,
+  "total_tokens": 1741,
+  "attempts": 1,
+  "media": "",
+  "key": "ef024568981d611a1ab3e3a1",
+  "ts": "2026-12-13T07:15:14Z"
+ }
+}

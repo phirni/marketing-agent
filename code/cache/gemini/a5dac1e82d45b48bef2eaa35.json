@@ -1,0 +1,66 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_193",
+    "element": "CTA",
+    "proposed_change": "Keep CTA 'Install Now' \u2014 no change",
+    "reference": "CTA 'Install Now' on ad_193 vs 'Learn More' on ad_192; ad_193 achieved $15.62/outcome vs $21.19 for ad_192",
+    "source_id": "ab-test_394",
+    "support": "hypothesis",
+    "support_note": "The completed comparison changed both CTA and video presentation simultaneously, so the CTA effect cannot be isolated. A test holding video constant and varying only CTA would establish this."
+   },
+   {
+    "ad_variant_id": "ad_193",
+    "element": "Video presentation (pickup-time selector visible)",
+    "proposed_change": "Keep the 10.01s video showing the 'Pickup time' UI selector with time slots (e.g., '11:10-11:15') at 5.00-7.00s \u2014 no change",
+    "reference": "ad-limit_778 pass: 'A UI element labeled Pickup time is visible, showing a selector with options like 3-6 mins or schedule and specific time slots such as 11:10-11:15. at 5.00-7.00s'",
+    "source_id": "ab-test_394",
+    "support": "hypothesis",
+    "support_note": "The comparison changed both CTA and video simultaneously. The video's visible pickup-time selector correlates with better cost_per_outcome ($15.62 vs $21.19) but cannot be isolated from the CTA change. A test varying only the video would establish this."
+   },
+   {
+    "ad_variant_id": "ad_192",
+    "element": "Entire creative",
+    "proposed_change": "Retire ad_192 \u2014 fails creative rule ad-limit_777 (no working pickup-time selector visible in frames 0.00-3.90s) and underperforms on cost_per_outcome ($21.19 vs $15.62)",
+    "reference": "ad-limit_777 fail: 'no app interface or pickup-time selector is visible on the screen. (frames checked 0.00-3.90s)'; cost_per_outcome $21.19 vs $15.62",
+    "source_id": "ab-test_394",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_394 changed the creative (CTA + video presentation). ad_193 met the primary metric ($15.62/outcome, 26% lower) and the secondary limit (6.54% <= 10%). ad_192 also fails the creative rule independently."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_193 video (10.01s, pickup-time selector visible at 5.00-7.00s) + CTA 'Install Now'",
+    "arm_B: ad_193 video (10.01s, pickup-time selector visible at 5.00-7.00s) + CTA 'Learn More'"
+   ],
+   "varied": [
+    "CTA text ('Install Now' vs 'Learn More')"
+   ],
+   "held_fixed": [
+    "Video creative (ad_193 10.01s cut with visible pickup-time selector)",
+    "Copy: 'Order in the Starbucks app and choose a pickup time at a participating store.'",
+    "Audience (eligible randomized cohort)",
+    "Placement (Seattle pickup placement, scope_896)",
+    "Offer and destination",
+    "Delivery dates"
+   ],
+   "decision_rule": "Select the arm with lower cost_per_outcome on first_fulfilled_attributed_app_order, provided seven_day_uninstall_rate <= 10%. If difference is not statistically significant at p < 0.05, retain 'Install Now' (current approved CTA)."
+  },
+  "answer_note": "The completed comparison (ab-test_394) changed two elements simultaneously \u2014 CTA ('Install Now' vs 'Learn More') and video presentation (10.01s with visible pickup-time selector vs 3.90s without). ad_193 won on the primary metric at $15.62/outcome (38 outcomes / $593.44) vs $21.19 (28 outcomes / $593.44), a 26% improvement, while meeting the secondary limit at 6.54% uninstall rate. ad_192 also independently fails creative rule ad-limit_777 (no pickup-time selector visible in frames 0.00-3.90s). Recommendation: run ad_193 in the Seattle pickup placement today (already allocated at $130). The comparison establishes that the ad_193 creative package outperforms ad_192, but cannot isolate whether the CTA or the video presentation drove the difference. The proposed A/B test varies only the CTA on the winning video to isolate that effect."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.28,
+  "input_tokens": 1892,
+  "output_tokens": 1238,
+  "thinking_tokens": 0,
+  "total_tokens": 3130,
+  "attempts": 1,
+  "media": "",
+  "key": "a5dac1e82d45b48bef2eaa35",
+  "ts": "2026-12-13T07:15:37Z"
+ }
+}

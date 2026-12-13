@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The text 'for Financial Services' does not appear anywhere on the image; the closest text is 'Platform engineering tips'."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The PDF cover shown is titled 'API Platform Engineering: From API Sprawl to Governed by Default' and features financial icons, indicating a specific edition rather than a general one."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 0.99,
+  "input_tokens": 1253,
+  "output_tokens": 167,
+  "thinking_tokens": 0,
+  "total_tokens": 1420,
+  "attempts": 1,
+  "media": "ad_211:image:frames",
+  "key": "a466f42444dc12f37dc4b511",
+  "ts": "2026-12-13T07:14:56Z"
+ }
+}

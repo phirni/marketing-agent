@@ -1,0 +1,45 @@
+{
+ "response": {
+  "test_needed": "no",
+  "decision_today": "Allocate the full $40 unallocated to ad_118 in scope_1035 (the strongest delivery-level cost_per_outcome at $3.58 with a 6.67% return rate), bringing that cell to $115 total; keep ad_118 in scope_1036 at $35 and monitor its $7.61 cost_per_outcome for possible reallocation if it underperforms.",
+  "what_comparison_supports": "No completed head-to-head comparison exists between ad_117 and ad_118 in the same scope. The trust check confirms no controlled comparison is available. The delivery-level results show ad_118 outperforming ad_117 in scope_1035 ($3.58 vs $5.37 per outcome), but because this is a full-version comparison across two different creatives running simultaneously, it supports only a whole-version difference, not attribution to any single element. No test is needed because the account note directs using available room where delivery-level results support it, and ad_118 in scope_1035 clearly qualifies.",
+  "control": "",
+  "treatment": "",
+  "changed_element": "",
+  "held_fixed": [],
+  "success_rule": "",
+  "guardrail": "",
+  "citations": [
+   {
+    "source_id": "ad_118 in scope_1035",
+    "supports": "234 outcomes at $3.58 each with 6.67% return rate \u2014 best cost_per_outcome and lowest return rate among all candidates, justifying the $40 reallocation"
+   },
+   {
+    "source_id": "ad_118 in scope_1036",
+    "supports": "117 outcomes at $7.61 each with 7.28% return rate \u2014 eligible but higher cost; held at current $35 allocation"
+   },
+   {
+    "source_id": "ad_117 in scope_1035",
+    "supports": "156 outcomes at $5.37 each with 7.59% return rate \u2014 eligible but inferior to ad_118 in same scope on cost_per_outcome"
+   },
+   {
+    "source_id": "TRUST CHECK",
+    "supports": "No completed comparison exists, so no single-element attribution is possible; only whole-version differences are supported"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.12,
+  "input_tokens": 1154,
+  "output_tokens": 570,
+  "thinking_tokens": 0,
+  "total_tokens": 1724,
+  "attempts": 1,
+  "media": "",
+  "key": "08dc9803edf4ba622a491881",
+  "ts": "2026-12-13T07:15:40Z"
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "With $140 unallocated and both arms excluded for creative-rule failures, do not fund either ad today; instead, brief the creative team to produce a compliant general-edition guide cover and approve a single-element A/B test on the rollout-ready creative before any spend.",
+  "what_comparison_supports": "The completed comparison (ab-test_241) is a full-version comparison: the two arms advertise a different PDF edition and destination (ad_210 shows 'Platform Engineering for Financial Services'; ad_211 shows 'API Platform Engineering: From API Sprawl to Governed by Default'). Because the arms differ in edition, destination, and media asset, no single element can be credited. The result supports only a whole-version difference: ad_210's full package achieved $6.07/outcome vs. ad_211's $8.21/outcome, but both failed creative rules (ad_210 failed visual_present and onscreen_text_absent; ad_211 failed visual_present). Neither arm is rollout-ready.",
+  "control": "ad_210 creative with the guide cover image replaced by a compliant general-edition engineering PDF cover (no edition-specific subtitle such as 'for Financial Services' or 'API Platform Engineering'). Copy remains 'Download the assigned Postman guide to managing API sprawl.' CTA remains 'Download'.",
+  "treatment": "Identical to control except the guide cover image is replaced with a visually distinct general-edition engineering PDF cover that passes the visual_present rule (no edition-specific title) and the onscreen_text_absent rule (no 'for Financial Services' or other edition label visible). Copy remains 'Download the assigned Postman guide to managing API sprawl.' CTA remains 'Download'.",
+  "changed_element": "The guide cover image (media asset) \u2014 swapped to a compliant general-edition cover that passes both creative rules.",
+  "held_fixed": [
+   "Copy: 'Download the assigned Postman guide to managing API sprawl.'",
+   "CTA label: 'Download'",
+   "Audience: US engineering",
+   "Placement: one guide placement",
+   "Offer: assigned Postman guide to managing API sprawl",
+   "Destination: the guide download page",
+   "Eligible randomized audience and delivery dates"
+  ],
+  "success_rule": "cost_per_outcome on unique_confirmed_intended_guide_download is at least 15% lower in the treatment arm than in the control arm, with statistical significance at p < 0.05.",
+  "guardrail": "failed_guide_delivery_rate <= 8% in both arms.",
+  "citations": [
+   {
+    "source_id": "ab-test_241",
+    "supports": "Full-version comparison result: arm_01 (ad_211) $8.21/outcome, arm_02 (ad_210) $6.07/outcome; both arms had failed_guide_delivery_rate under 8% but both failed creative rules."
+   },
+   {
+    "source_id": "ad_210",
+    "supports": "ad_210 failed visual_present (cover titled 'Platform Engineering for Financial Services') and onscreen_text_absent ('for Financial Services' visible on cover)."
+   },
+   {
+    "source_id": "ad_211",
+    "supports": "ad_211 failed visual_present (cover titled 'API Platform Engineering: From API Sprawl to Governed by Default'); passed onscreen_text_absent (no 'for Financial Services' text)."
+   },
+   {
+    "source_id": "scope_1186",
+    "supports": "Both ads operated within scope_1186; spend $558.46 per arm; outcomes and delivery rates recorded."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 6.88,
+  "input_tokens": 1672,
+  "output_tokens": 779,
+  "thinking_tokens": 0,
+  "total_tokens": 2451,
+  "attempts": 1,
+  "media": "",
+  "key": "c545752fc34877c20cf6eeda",
+  "ts": "2026-12-13T07:16:44Z"
+ }
+}

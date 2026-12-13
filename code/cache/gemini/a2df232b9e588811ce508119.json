@@ -1,0 +1,54 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      8.2,
+      11.5
+     ]
+    ],
+    "evidence": "The text 'for 4 lines' is visible on screen starting at t=8.20 s."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      7.7,
+      11.5
+     ]
+    ],
+    "evidence": "The text '$25 mo per line' is visible on screen starting at t=7.70 s."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 7.2,
+    "end_s": 11.6,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.15,
+  "input_tokens": 6736,
+  "output_tokens": 266,
+  "thinking_tokens": 0,
+  "total_tokens": 7002,
+  "attempts": 1,
+  "media": "ad_197:video:frames",
+  "key": "a2df232b9e588811ce508119",
+  "ts": "2026-12-13T07:14:54Z"
+ }
+}

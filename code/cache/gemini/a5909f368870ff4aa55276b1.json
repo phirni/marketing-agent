@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund ad_33 in scope_305 ($88) and ad_34 in scope_306 ($82) at their caps, then use the remaining $37 to run a Mumbai test slot comparing a compatibility-first headline against the current copy, provided the test is designed to meet the $20-per-arm minimum with the $16 setup fee accounted for.",
+  "what_comparison_supports": "No completed comparison exists in the brief (TRUST CHECK confirms this). The two ads share identical copy and CTA, so no element-level evidence is available. A new test is needed to determine whether leading with phone-model compatibility improves cost_per_outcome on retained eligible Stack Leatherette orders.",
+  "control": "ad_33 copy: \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\" \u2014 current rollout-ready ad running in Mumbai.",
+  "treatment": "Lead with compatibility: \"Check your phone model first \u2014 then pick the Stack Leatherette colour you love.\" \u2014 same product, same CTA (None), same media image, only the headline reordered to foreground compatibility verification before colour selection.",
+  "changed_element": "Ad headline copy (reordered to lead with phone-model compatibility check before colour selection).",
+  "held_fixed": [
+   "CTA (None)",
+   "Media image",
+   "Product (Stack Leatherette case)",
+   "Placement scope (Mumbai)",
+   "Rollout placements and their allocations"
+  ],
+  "success_rule": "Treatment achieves cost_per_outcome on retained_eligible_stack_case_order lower than the control arm's observed $5.00 (ad_33 in scope_305), with statistical confidence at the test's power threshold.",
+  "guardrail": "eligible_case_return_rate for the treatment arm must remain \u2264 10%.",
+  "citations": [
+   {
+    "source_id": "ad_33 in scope_305",
+    "supports": "Baseline cost_per_outcome of $5.00 and eligible return rate of 6.38% for the control benchmark."
+   },
+   {
+    "source_id": "ad_34 in scope_306",
+    "supports": "Confirms ad_34 is eligible in scope_306 at $7.14/outcome with 6.82% return rate, justifying its rollout allocation."
+   },
+   {
+    "source_id": "TRUST CHECK",
+    "supports": "No completed comparison exists, so no element-level conclusion can be drawn from existing data."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.28,
+  "input_tokens": 1028,
+  "output_tokens": 526,
+  "thinking_tokens": 0,
+  "total_tokens": 1554,
+  "attempts": 1,
+  "media": "",
+  "key": "a5909f368870ff4aa55276b1",
+  "ts": "2026-12-13T07:15:30Z"
+ }
+}

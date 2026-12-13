@@ -1,0 +1,50 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The only on-screen text visible in the frames is 'Same phones. New plan.'; there is no mention of a four-line qualifier."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The on-screen text only says 'Same phones. New plan.' and does not display any starting monthly price."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 1.7,
+    "end_s": 4.2,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 4.2,
+    "end_s": 5.4,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.56,
+  "input_tokens": 6319,
+  "output_tokens": 274,
+  "thinking_tokens": 0,
+  "total_tokens": 6593,
+  "attempts": 1,
+  "media": "ad_196:video:frames",
+  "key": "60e509d2642778e160ffb9c6",
+  "ts": "2026-12-13T07:14:51Z"
+ }
+}

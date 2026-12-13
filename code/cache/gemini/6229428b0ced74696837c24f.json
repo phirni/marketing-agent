@@ -1,0 +1,53 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Reserve the full $145 allocation on ad_197 (CTA 'Shop Now', verified_pass creative with '$25 mo per line' at 7.70s and 'for 4 lines' at 8.20s) in the DFW four-line placement; ad_196 is excluded by creative-rule failure and cannot go live.",
+  "what_comparison_supports": "A whole-version difference only. The two arms differ in CTA label ('Shop Now' vs 'Learn More') and in the played video window (7.20\u201311.60s vs 1.70\u20135.40s), and ad_196's window lacks the required on-screen price and four-line qualifier text. The observed cost-per-outcome advantage for ad_197 ($23.07 vs $31.57) cannot be attributed to any single element; it reflects the combined effect of CTA, creative window, and on-screen text presence.",
+  "control": "ad_197 as currently approved: copy 'Check which of your household's unlocked phones qualify before transferring four lines.', CTA 'Shop Now', video segment 7.20\u201311.60s with '$25 mo per line' visible at 7.70s and 'for 4 lines' at 8.20s.",
+  "treatment": "Identical creative and copy to ad_197 but with CTA changed from 'Shop Now' to 'Learn More'. All other elements\u2014video segment 7.20\u201311.60s, on-screen text ('$25 mo per line' at 7.70s, 'for 4 lines' at 8.20s), headline copy, audience, placement, offer, destination\u2014remain identical.",
+  "changed_element": "CTA button label: 'Shop Now' \u2192 'Learn More'",
+  "held_fixed": [
+   "headline copy ('Check which of your household's unlocked phones qualify before transferring four lines.')",
+   "video creative and played window (7.20\u201311.60s)",
+   "onscreen text ('$25 mo per line' at 7.70s; 'for 4 lines' at 8.20s)",
+   "eligible randomized audience",
+   "DFW four-line placement",
+   "offer and destination",
+   "delivery dates and qualifying cohort"
+  ],
+  "success_rule": "cost_per_outcome on four_distinct_lines_active_and_ports_complete \u2264 $23.07 (matching or beating the current rollout-ready arm) to justify switching CTA to 'Learn More'.",
+  "guardrail": "number_transfer_failure_rate \u2264 10% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ab-test_612",
+    "supports": "Whole-version comparison result: ad_197 $23.07/outcome vs ad_196 $31.57/outcome; both arms meet transfer-failure guardrail."
+   },
+   {
+    "source_id": "ad_197",
+    "supports": "Rollout-ready creative: verified_pass, '$25 mo per line' visible at 7.70s, 'for 4 lines' at 8.20s, CTA 'Shop Now', 26 outcomes on $599.76."
+   },
+   {
+    "source_id": "ad_196",
+    "supports": "Excluded creative: verified_fail\u2014no monthly price or four-line qualifier visible in 1.70\u20135.40s window; CTA 'Learn More'; 19 outcomes on $599.76."
+   },
+   {
+    "source_id": "video-segment_538",
+    "supports": "ad_197 peak CTA click segment (8.61\u201310.32s, 66 clicks), confirming the mid-window is the highest-engagement moment."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 4.25,
+  "input_tokens": 1942,
+  "output_tokens": 843,
+  "thinking_tokens": 0,
+  "total_tokens": 2785,
+  "attempts": 1,
+  "media": "",
+  "key": "6229428b0ced74696837c24f",
+  "ts": "2026-12-13T07:16:58Z"
+ }
+}

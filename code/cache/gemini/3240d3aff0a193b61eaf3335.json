@@ -1,0 +1,60 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Scale ad_193 (CTA ",
+  "what_comparison_supports": "ab-test_394 is a full-version comparison: the arms differ in both CTA label (",
+  "control": "ad_193 as currently approved: video showing the pickup-time selector UI (visible at 5.00\u20137.00s with options like ",
+  "treatment": "Identical video creative to ad_193 (same pickup-time selector UI at 5.00\u20137.00s, same copy ",
+  "changed_element": "CTA button label: ",
+  "held_fixed": [
+   "Video creative and presentation (pickup-time selector UI visible at 5.00\u20137.00s)",
+   "Copy: ",
+   "Audience (eligible randomized cohort)",
+   "Placement (Seattle pickup placement)",
+   "Offer and destination (participating store, Starbucks app)",
+   "Delivery dates and qualifying cohort"
+  ],
+  "success_rule": "Cost per first fulfilled attributed app order on the ",
+  "guardrail": "seven_day_uninstall_rate \u2264 10% on the ",
+  "citations": [
+   {
+    "source_id": "ab-test_394",
+    "supports": "Full-version comparison result: ad_193 $15.62/outcome vs ad_192 $21.19/outcome; both arms meet uninstall guardrail"
+   },
+   {
+    "source_id": "ad_193",
+    "supports": "Rollout-ready creative: CTA "
+   },
+   {
+    "source_id": "ad_192",
+    "supports": "Excluded arm: CTA "
+   },
+   {
+    "source_id": "ad-limit_778",
+    "supports": "ad_193 passes visual_present rule: pickup-time selector UI visible at 5.00\u20137.00s with options like "
+   },
+   {
+    "source_id": "ad-limit_777",
+    "supports": "ad_192 fails visual_present rule: no app interface or pickup-time selector visible on screen (frames 0.00\u20133.90s)"
+   },
+   {
+    "source_id": "video-segment_514",
+    "supports": "ad_193 mid-segment (3.20\u20137.10s) has highest CTA click density (78 clicks), coinciding with pickup-time selector visibility at 5.00\u20137.00s"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.1,
+  "input_tokens": 1990,
+  "output_tokens": 634,
+  "thinking_tokens": 0,
+  "total_tokens": 2624,
+  "attempts": 1,
+  "media": "",
+  "key": "3240d3aff0a193b61eaf3335",
+  "ts": "2026-12-13T07:15:32Z"
+ }
+}

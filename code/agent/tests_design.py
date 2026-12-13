@@ -107,6 +107,17 @@ def feasibility(gem, ds: Dataset, cp: CasePlan) -> tuple[dict | None, list[dict]
         f = re.search(r"one-time \$(\d+(?:\.\d+)?)", req["question"])
         terms["slots"] = [{"name": "test slot", "media_per_arm_usd": terms["min_media_per_arm_usd"], "one_time_fee_usd": float(f.group(1)) if f else 0}]
     avail = cp.plan.unallocated
+    note_text = " ".join(l["reason"] for l in notes) + " " + req["question"]
+    yr = int(req["as_of"][:4])
+    months = {m: i + 1 for i, m in enumerate(["January", "February", "March", "April", "May", "June", "July", "August",
+                                              "September", "October", "November", "December"])}
+    stated = None  # slot start stated in the signed notes takes precedence over the model's reading
+    m = re.search(r"(?:test slot is|Start|slot starts?|starting)\s+(January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2})", note_text)
+    if m:
+        stated = date(yr, months[m.group(1)], int(m.group(2)))
+    m2 = re.search(r"clearance for the new [\w ]+ begins (\d{4}-\d{2}-\d{2})", note_text)
+    if m2:
+        stated = max(stated, date.fromisoformat(m2.group(1))) if stated else date.fromisoformat(m2.group(1))
     out_slots = []
     for s in terms.get("slots", []):
         per_arm = s.get("media_per_arm_usd") or terms.get("min_media_per_arm_usd")
@@ -115,24 +126,41 @@ def feasibility(gem, ds: Dataset, cp: CasePlan) -> tuple[dict | None, list[dict]
             cost += s.get("one_time_fee_usd") or 0
         row = {"slot": s.get("name"), "estimated_cost_usd": None if cost is None else round(cost, 2),
                "available_for_test_usd": round(avail, 2), "fits_budget": None if cost is None else cost <= avail + 1e-9}
+        if cost is not None and cost > avail + 1e-9:
+            row["shortfall_usd"] = round(cost - avail, 2)
         req_n, av, per_day = s.get("required_per_arm"), s.get("available_per_arm"), s.get("per_arm_per_day")
         if req_n is not None and av is not None:
             row["sample_per_arm"] = {"required": req_n, "available": av, "enough": av >= req_n}
-        if req_n and per_day and s.get("start_date"):
+        start = None
+        try:
+            start = date.fromisoformat(s["start_date"]) if s.get("start_date") else None
+        except ValueError:
+            start = None
+        if stated and (start is None or start < stated):
+            start = stated
+        if start is not None and start < date.fromisoformat(req["as_of"]):
+            start = date.fromisoformat(req["as_of"])
+        if start is not None:
+            row["earliest_start"] = start.isoformat()
+        if req_n and per_day and start is not None:
             ddays = math.ceil(req_n / per_day)
             rdays = int(s.get("review_days") or 0)
-            try:
-                start = date.fromisoformat(s["start_date"])
-                result = start + timedelta(days=ddays + rdays)
-                row["timing"] = {"start": s["start_date"], "delivery_days": ddays, "review_days": rdays, "result_date": result.isoformat()}
-                if terms.get("result_needed_by"):
-                    row["fits_deadline"] = result <= date.fromisoformat(terms["result_needed_by"])
-            except ValueError:
-                pass
+            result = start + timedelta(days=ddays + rdays)
+            row["timing"] = {"start": start.isoformat(), "delivery_days": ddays, "review_days": rdays, "result_date": result.isoformat()}
+            row["expected_readout"] = result.isoformat()
+            if terms.get("result_needed_by"):
+                row["fits_deadline"] = result <= date.fromisoformat(terms["result_needed_by"])
         ok = [row.get("fits_budget"), row.get("sample_per_arm", {}).get("enough"), row.get("fits_deadline")]
         row["feasible"] = all(x is not False for x in ok) and row.get("fits_budget") is not None
         out_slots.append(row)
-    return {"slots": out_slots, "result_needed_by": terms.get("result_needed_by")}, refs
+    feas_rows = [r for r in out_slots if r["feasible"]]
+    # choose the feasible slot (largest sample if several fit); otherwise report the cheapest option
+    chosen = max(feas_rows, key=lambda r: (r.get("sample_per_arm", {}).get("required") or 0)) if feas_rows else \
+        (min(out_slots, key=lambda r: r["estimated_cost_usd"] if r["estimated_cost_usd"] is not None else 1e9) if out_slots else None)
+    keys = ("slot", "estimated_cost_usd", "available_for_test_usd", "fits_budget", "shortfall_usd", "fits_deadline",
+            "sample_per_arm", "timing", "earliest_start", "expected_readout")
+    return {"slots": out_slots, "result_needed_by": terms.get("result_needed_by"),
+            "chosen": {k: chosen[k] for k in keys if chosen and k in chosen}}, refs
 
 
 def _best_segment(ds: Dataset, cp: CasePlan, ad_id: str):
@@ -203,7 +231,7 @@ def propose(gem, ds: Dataset, cp: CasePlan) -> tuple[list[dict], list[dict], lis
                 "varied": ["first line of the copy (peer-inspired)"],
                 "held_fixed": ["audience", "placement", "offer", "CTA", "destination", "spend per arm", "delivery dates"],
                 "decision_rule": f"Set the target from the client's own control arm, not the peer extract. Switch to B only if {metric_phrase(req)} and {sec} after both arms settle.",
-                "affects_todays_allocation": False}
+                "affects_todays_allocation": False, "_origin": "peer-copy"}
         return [comp], [rec], peer["refs"]
     funded = [a.ad_id for a in cp.plan.allocations]
     m0 = re.search(r"Recommend a follow-up creative test for (ad_\d+) only if the current cohort has a settled count of zero", q)
@@ -213,7 +241,7 @@ def propose(gem, ds: Dataset, cp: CasePlan) -> tuple[list[dict], list[dict], lis
         p = next((p for p in cp.pairs if p.ad_id == ad and p.eligible), None)
         if p is None or p.outcome_status != "confirmed" or p.outcomes != 0:
             why = "pending" if p is not None and p.outcome_status == "pending" else (f"{p.outcomes}" if p is not None else "no cohort")
-            return ([{"status": "proposed", "comparison_id": None, "arms": [], "varied": [], "held_fixed": [],
+            return ([{"status": "proposed", "comparison_id": None, "arms": [], "varied": [], "held_fixed": [], "_origin": "segment",
                       "decision_rule": f"No follow-up test for {ad}: the account note requires a settled count of zero, and the current cohort count is {why}."}],
                     [], [{"source_id": o["report_id"], "detail": f"{ad} cohort count {o['count']}"} for o in (p.outcome_reports if p else [])])
         base = ad
@@ -223,11 +251,14 @@ def propose(gem, ds: Dataset, cp: CasePlan) -> tuple[list[dict], list[dict], lis
     m = re.search(r"draft creative question is ‘([^’]+)’", q) or re.search(r"(?:test|experiment) (?:that|which|to) ([^.?]+)[.?]", q) \
         or re.search(r"(?:[Ss]ketch|[Dd]raft|[Dd]esign|[Pp]ropose|[Rr]ecommend) (?:a |an |the )?(?:controlled |two-arm |single |text-only )*([\w -]+?) (?:test|experiment|A/B test)\b", q) \
         or re.search(r"(?:Propose|Recommend|Design) an? ([^.?]*?(?:test|comparison)[^.?]*)[.?]", q)
+    origin = "fallback"
     if m:
         change = re.split(r" and (?:tell|say|give|find|calculate|state|explain)\b", m.group(1).strip().rstrip("?"))[0][:140]
+        origin = "request-text"
     seg = _best_segment(ds, cp, base) if base else None
     if change is None and seg is not None:
         change = f"open with the {ts(seg['segment_start_ms'])}–{ts(seg['segment_end_ms'])} scene"
+        origin = "segment"
         reference = f"{ts(seg['segment_start_ms'])}–{ts(seg['segment_end_ms'])}"
         refs.append({"source_id": seg["segment_report_id"], "detail": f"{seg['cta_clicks']} CTA clicks in {ts(seg['segment_start_ms'])}–{ts(seg['segment_end_ms'])}, the highest click rate per second"})
         recs.append({"ad_variant_id": base, "element": "video opening", "reference": reference,
@@ -246,8 +277,8 @@ def propose(gem, ds: Dataset, cp: CasePlan) -> tuple[list[dict], list[dict], lis
     feas, frefs = feasibility(gem, ds, cp)
     refs += frefs
     if feas and feas.get("slots"):
-        best = next((s for s in feas["slots"] if s.get("feasible")), feas["slots"][0])
-        comp.update({k: v for k, v in best.items() if k in ("estimated_cost_usd", "available_for_test_usd", "fits_budget", "fits_deadline", "sample_per_arm", "timing")})
+        comp.update(feas["chosen"])
         if len(feas["slots"]) > 1:
             comp["slot_options"] = feas["slots"]
+    comp["_origin"] = origin
     return [comp], recs, refs

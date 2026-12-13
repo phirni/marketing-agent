@@ -1,0 +1,54 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep ad_197 live in scope_1371 at $145/day for the DFW four-line placement; it is the only eligible arm ($23.07/outcome vs. $31.57, transfer failure 6.45% within the 10% guardrail) and ad_196 is excluded for creative-rule failures.",
+  "what_comparison_supports": "The comparison is a full-version comparison (scope full_version): ad_197 and ad_196 differ in both CTA label ('Shop Now' vs. 'Learn More') and in the played video window (7.20\u201311.60 s vs. 1.70\u20135.40 s), and ad_196's window lacks the required on-screen price and four-line qualifier text. The result therefore supports only a whole-version difference \u2014 ad_197's complete package outperformed ad_196's \u2014 and cannot isolate which element (CTA, video segment, or on-screen text) drove the 27% lower cost per outcome.",
+  "control": "ad_197 as currently running: copy 'Check which of your household's unlocked phones qualify before transferring four lines.', CTA 'Shop Now', video segment 7.20\u201311.60 s showing '$25 mo per line' (from t=7.70 s) and 'for 4 lines' (from t=8.20 s).",
+  "treatment": "Identical to ad_197 in every respect \u2014 same copy, same video segment 7.20\u201311.60 s with '$25 mo per line' and 'for 4 lines' on-screen text \u2014 except the CTA label changes from 'Shop Now' to 'Learn More'.",
+  "changed_element": "CTA button label: 'Shop Now' \u2192 'Learn More'",
+  "held_fixed": [
+   "ad copy ('Check which of your household's unlocked phones qualify before transferring four lines.')",
+   "video creative and played window (7.20\u201311.60 s, including '$25 mo per line' at t=7.70 s and 'for 4 lines' at t=8.20 s)",
+   "eligible randomized audience",
+   "placement (Dallas\u2013Fort Worth four-line)",
+   "offer ($25/mo per line for 4 lines)",
+   "destination URL",
+   "delivery dates and qualifying cohort",
+   "spend allocation ($145/day in scope_1371)"
+  ],
+  "success_rule": "Cost per outcome on four_distinct_lines_active_and_ports_complete is at least 10% lower in the 'Learn More' arm than in the 'Shop Now' arm, with statistical significance at p < 0.05.",
+  "guardrail": "number_transfer_failure_rate must remain \u2264 10% in both arms.",
+  "citations": [
+   {
+    "source_id": "ab-test_612",
+    "supports": "Full-version comparison result: ad_197 $23.07/outcome (26 outcomes) vs. ad_196 $31.57/outcome (19 outcomes); both arms meet the \u226410% transfer-failure guardrail."
+   },
+   {
+    "source_id": "ad_197",
+    "supports": "Eligible arm; CTA 'Shop Now'; video segment 7.20\u201311.60 s with verified on-screen text '$25 mo per line' (t=7.70 s) and 'for 4 lines' (t=8.20 s)."
+   },
+   {
+    "source_id": "ad_196",
+    "supports": "Excluded arm; CTA 'Learn More'; video segment 1.70\u20135.40 s fails creative rules \u2014 no starting monthly price and no four-line qualifier visible on screen."
+   },
+   {
+    "source_id": "ad-limit_802",
+    "supports": "ad_197 passes both onscreen_text_present checks: '$25 mo per line' visible 7.70\u201311.50 s and 'for 4 lines' visible 8.20\u201311.50 s."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.34,
+  "input_tokens": 1961,
+  "output_tokens": 912,
+  "thinking_tokens": 0,
+  "total_tokens": 2873,
+  "attempts": 1,
+  "media": "",
+  "key": "7e42ddd5575aa21b6f3d7c18",
+  "ts": "2026-12-13T07:15:44Z"
+ }
+}

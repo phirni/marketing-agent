@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video shows a woman holding a drink and then a hand holding a phone with the text 'Order ahead in the app', but no app interface or pickup-time selector is visible on the screen."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 2.0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 2.5,
+    "end_s": 3.8,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.65,
+  "input_tokens": 10450,
+  "output_tokens": 197,
+  "thinking_tokens": 0,
+  "total_tokens": 10647,
+  "attempts": 1,
+  "media": "ad_192:video:frames",
+  "key": "f4f8a977f4524534c348f4e6",
+  "ts": "2026-12-13T07:14:45Z"
+ }
+}
