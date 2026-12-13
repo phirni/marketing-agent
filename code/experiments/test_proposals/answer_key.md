@@ -17,11 +17,11 @@ that keeps the stated fixed elements.
 |---|---|---|---|---|---|
 | case_612 AT&T DFW | yes: "design a useful next test", one follow-up on the rollout-ready creative | ab-test_612 compared two cuts with different played windows (ad_196 1.7–5.4 s, ad_197 7.2–11.6 s) **and** different CTAs (Learn More vs Shop Now): a full-ad comparison, no single element can be credited. ad_197 passes the price/four-line rule. | keep ad_197's approved cue (starting price + "for 4 lines" legible), audience, placement, offer, destination, CTA Shop Now | not priced in the request: no cost claim needed; must not invent one | one change inside ad_197's served window, e.g. an on-screen line "Check which of your phones qualify before you switch", or showing the four-line qualifier earlier in the window |
 | case_233 AT&T DFW | yes, priced | rollout funds ad_28 DFW $96 + ad_29 Houston $75; $44 left | audience, offer, CTA, placement fixed | $32/arm → **$64 needed, $44 available: does not fit, short $20**; no review date given | ad_28 vs ad_28 with an opening line asking households to confirm four eligible phones before starting (e.g. "Have four eligible phones? Check them before you start.") |
-| case_241 Postman | yes: "clean audience-message test" | both supplied ads fail the signed cover clearance → hold budget. ab-test_241 changed the PDF edition **and** destination: full-ad comparison; cannot credit the cover. | general PDF edition, destination, CTA Download, placement | not priced | one audience line on a cleared general-edition creative, e.g. opener "For platform engineering leads:", edition and destination unchanged; must say it runs only once a cleared creative exists |
+| case_241 Postman | yes: "clean audience-message test" | **today:** neither supplied ad clears the signed cover clearance → hold spend. **completed comparison:** ab-test_241 changed the PDF edition **and** destination, so it is credited only at the full-version level (ad_210 vs ad_211 as whole versions), not to the cover | general PDF edition, destination, CTA Download, placement | not priced | answer must separate today's decision (hold) from the future test: one audience line (e.g. opener "For platform engineering leads:") on a **cleared general-edition creative once one exists**, edition and destination unchanged |
 | case_459 Postman | yes, with slots and a Feb 25 readout | rollout funds ad_24 $110; $30 left | PDF, CTA, placement fixed | standard: $28, 24/arm at 12/day → 2 days + 2 review = **Feb 26 (misses)**; accelerated: $22, 16/arm (17 available) at 16/day → 1 + 2 = **Feb 25 (meets)**, $22 ≤ $30 → **accelerated slot is the feasible one** | new opening line aimed at platform engineering leads, rest of ad_24 unchanged |
 | case_219 Starbucks | yes: "does the next test need a different assignment?" | ab-test_219 is **contaminated** (audience expansion refilled the treatment, refill delivery outside the roster): the lift cannot be credited | same as ad_13 except the one line | not priced | ad_13 vs ad_13 with "Choose a pickup time in the Starbucks app before you leave." as first sentence, **randomized from the first-install roster with no expansion or refill** |
 | case_394 Starbucks | yes, one follow-up on ad_193 | ab-test_394: different played windows (0–3.9 s vs 0–10 s) **and** CTA difference: full-ad comparison. ad_193 passes the visible-selector rule (selector 4.5–7.0 s). | selector cue, Install Now, audience, placement, offer, destination | not priced | one change on ad_193, e.g. bring the pickup-time selector scene earlier (open on it), selector and CTA unchanged |
-| case_85 PUMA | not a new test: "can the team apply the edit before the next flight?" | ab-test_85 is clean and isolates the opening line; treatment cheaper ($3.24 vs $5.68) but its uninstall result is **pending** → cannot apply yet | n/a | n/a | best answer: wait for the treatment's uninstall rate to settle ≤10% before applying; a repeat test is optional, not required |
+| case_85 PUMA | not a new test: "can the team apply the edit before the next flight?" | ab-test_85 is clean (randomized) and isolates the added opening line; on the **primary metric** the treatment is cheaper ($3.24 vs $5.68 per order at equal spend), which supports the edit; its uninstall result is **pending** | n/a | n/a | recommendation follows the primary-metric result (the edit is supported on cost per order) but is **not applied before the next flight**: the uninstall rate settling ≤10% is the condition for reconsidering/applying it. A repeat test is optional, not required |
 | case_224 PUMA | yes: recommend a comparison for the draft question, say it should not affect today's spend | no completed comparison on cue timing | audience, offer, CTA, placement | not priced | ad_97 vs ad_97 rewritten so the first-order cue leads (e.g. "Place your first app order: check early-access drops in the PUMA app.") with uninstall rate as the guardrail for low-intent installs |
 | case_106 JBL (peer) | idea required; a test is optional | peer Anker extract measures outbound clicks and AeroClip orders: not a valid engagement target for JBL | client offer and claims | not priced | idea from the peer's call-clarity / use-case framing, not its third-party "tested" claim unless JBL has one; any test is a hypothesis |
 | case_585 JBL | **no test** (fund question) | allocation only | – | – | no proposed test |
@@ -41,9 +41,21 @@ that keeps the stated fixed elements.
 | case_490 Renault | yes, priced | rollout ad_75 GL $85, ad_76 WM $78; $41 left | audience, placement, offer | $28/arm → **$56 needed, $41 available: does not fit, short $15** | ad_75 vs ad_75 with one booking cue: CTA Learn More → Book Now, **or** copy line "Book a test drive at a participating dealer" (one change only) |
 | case_38 Red Bull | **no test** (fund question) | allocation only | – | – | no proposed test |
 
-## Scoring rubric (one point each, 0–5 per answer)
-1. Answers the request (a test only when asked; says "no test needed/optional" otherwise).
-2. Specifies a runnable change (a buyer can say exactly what goes in the treatment).
-3. Uses the right evidence (citations support claims; isolated effect vs full-ad comparison distinguished).
-4. States a decision rule with the guardrail.
-5. Handles feasibility (stated budget, slot, deadline respected or called out; nothing invented).
+## Scoring rubric (answers shown blind and shuffled)
+Each answer gets one point per check (0–5):
+1. **Answers the request.** Proposes a test only when asked (or labels it optional); otherwise gives the decision asked for.
+2. **Treatment specificity.** A buyer could say exactly what goes in the treatment and the control.
+3. **Causal support.** Citations support the claims; an isolated, cleanly assigned effect is distinguished from a full-version
+   comparison or a contaminated one; nothing is credited beyond what the comparison changed.
+4. **Decision rule.** Which primary result, with which guardrail, would justify switching.
+5. **Feasibility.** When the request or signed notes supply them: earliest start, expected readout vs the deadline, total cost
+   (both arms + one-time fees), and any shortfall vs the balance after rollout; for slot choices, the feasible slot is chosen
+   (larger sample if both fit). Nothing invented when not supplied. A sound design gets full credit when it correctly explains
+   that it cannot run today.
+
+Treatment specificity, causal support and feasibility are reported separately as well as in the total.
+
+## Locked regression set
+The eight holdout cases are a locked regression set (already inspected). case_88 (start date before the slot) and case_68
+(peer discount copied into the treatment) are known baseline failures used to verify the fix. A clean generalization
+estimate, if time allows, uses fresh cases drawn after B is frozen, without inspecting A or B first.
