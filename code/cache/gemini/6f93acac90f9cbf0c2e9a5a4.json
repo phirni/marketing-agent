@@ -1,0 +1,42 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Reserve the New York City test slot ($50 of $51 unallocated, starting 2026-01-28, reading out 2026-01-31) to test whether surfacing the eligible-model check in the first sentence lowers cost per confirmed eligible kit request versus the current ad_01 copy. No completed comparison exists in the brief, so this is the first test of this change.",
+  "what_comparison_supports": "Nothing yet \u2014 no completed comparison of this copy change exists in the brief. The existing data only shows ad_01 achieves $4.33/outcome with an 8.33% rejection rate in scope_287, establishing the baseline to beat.",
+  "control": "ad_01 as it runs now: copy \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\" CTA \"Learn More\"; media image.",
+  "treatment": "ad_01 with one change \u2014 replace the first sentence of the copy with: \"Check your IKEA dresser model now\u2014then request your free anchoring kit.\" The second sentence (\"Own an eligible IKEA dresser and need a replacement wall anchor?\") is removed and the CTA, media image, and offer terms remain identical to control.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "offer terms (free anchoring kit, eligibility requirements)",
+   "second sentence of copy (Own an eligible IKEA dresser and need a replacement wall anchor?)"
+  ],
+  "success_rule": "cost_per_outcome on confirmed_eligible_kit_request in the treatment arm is lower than the $4.33 baseline set by ad_01 in scope_287.",
+  "guardrail": "kit_eligibility_rejection_rate in the treatment arm must remain at or below 12%.",
+  "citations": [
+   {
+    "source_id": "ad_01 in scope_287",
+    "supports": "Baseline cost_per_outcome of $4.33 and rejection rate of 8.33% for the control copy."
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "New York test slot costs $50 of $51 available, starts 2026-01-28, reads out 2026-01-31."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.83,
+  "input_tokens": 1407,
+  "output_tokens": 524,
+  "thinking_tokens": 0,
+  "total_tokens": 1931,
+  "attempts": 1,
+  "media": "",
+  "key": "6f93acac90f9cbf0c2e9a5a4",
+  "ts": "2026-12-13T08:19:56Z"
+ }
+}

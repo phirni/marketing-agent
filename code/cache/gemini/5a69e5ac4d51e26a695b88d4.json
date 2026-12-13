@@ -1,0 +1,66 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Run ad_193 in the Seattle pickup placement today at $130; it is the only eligible creative and delivered $15.62 per outcome with a 6.54% uninstall rate. The completed comparison is a full-version result (CTA and presentation both differ), so it supports ad_193 as the better overall package but does not isolate which element drove the gain; the proposed test below isolates one element on the rollout-ready creative.",
+  "what_comparison_supports": "The completed comparison (ab-test_394) is a full-version comparison: ad_193 and ad_192 differ in both CTA label ('Install Now' vs. 'Learn More') and video presentation (10.01 s vs. 3.90 s played window, different scene order). It establishes that the ad_193 package as a whole delivered a lower cost per outcome ($15.62 vs. $21.19) and more outcomes (38 vs. 28) at equal spend, with both arms meeting the uninstall guardrail. It does not isolate whether the CTA change, the scene order, or the longer presentation drove the difference. Additionally, ad_192 fails the creative rule (no working pickup-time selector visible in its 0.00\u20133.90 s window), making it ineligible regardless of performance.",
+  "control": "ad_193 as it runs today: video 0.00\u201310.01 s; scene order video-segment_513 (0.00\u20133.20 s, 10 505\u21928 298 plays, 46 CTA clicks) \u2192 video-segment_514 (3.20\u20137.10 s, 8 298\u21926 513 plays, 78 CTA clicks, pickup-time selector UI visible at 5.00\u20137.50 s) \u2192 video-segment_515 (7.10\u201310.01 s, 6 513\u21925 777 plays, 62 CTA clicks); copy 'Order in the Starbucks app and choose a pickup time at a participating store.'; CTA 'Install Now'.",
+  "treatment": "Same ad_193 video with one change: reorder the three segments so the pickup-time-selector scene leads. New scene order: video-segment_514 (3.20\u20137.10 s, pickup-time selector UI) plays first (0.00\u20133.90 s), followed by video-segment_513 (0.00\u20133.20 s) second (3.90\u20137.10 s), followed by video-segment_515 (7.10\u201310.01 s) third (7.10\u201310.01 s). Copy, CTA label, offer, destination, audience, and placement are identical to the control.",
+  "changed_element": "Scene order inside the played window: move the pickup-time-selector segment (video-segment_514) from second position to first position.",
+  "held_fixed": [
+   "CTA label 'Install Now'",
+   "Caption copy 'Order in the Starbucks app and choose a pickup time at a participating store.'",
+   "Offer (first paid app order at a participating store)",
+   "Destination (Starbucks app)",
+   "Audience (eligible randomized audience in scope_896)",
+   "Placement (Seattle pickup placement)",
+   "Total video duration 10.01 s",
+   "All three video segments and their content"
+  ],
+  "success_rule": "cost_per_outcome on first_fulfilled_attributed_app_order is lower in the treatment arm than in the control arm at statistical significance (p < 0.05).",
+  "guardrail": "seven_day_uninstall_rate \u2264 10% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ab-test_394",
+    "supports": "Full-version comparison result: ad_193 $15.62/outcome vs. ad_192 $21.19/outcome; both arms meet uninstall guardrail; scope is full_version so no single-element credit."
+   },
+   {
+    "source_id": "ad_193",
+    "supports": "Eligible creative; CTA 'Install Now'; copy line; 38 outcomes at $15.62 each; uninstall rate 6.54%."
+   },
+   {
+    "source_id": "ad_192",
+    "supports": "Excluded: creative rule fails (no working pickup-time selector visible in 0.00\u20133.90 s window); CTA 'Learn More'; 28 outcomes at $21.19 each."
+   },
+   {
+    "source_id": "video-segment_514",
+    "supports": "Segment 3.20\u20137.10 s contains the pickup-time selector UI (visible 5.00\u20137.50 s per ad-limit_778 pass) and earned the most CTA clicks (78); proposed as the lead scene in the treatment."
+   },
+   {
+    "source_id": "video-segment_513",
+    "supports": "Segment 0.00\u20133.20 s currently leads; earns 46 CTA clicks; proposed to move to second position in the treatment."
+   },
+   {
+    "source_id": "video-segment_515",
+    "supports": "Segment 7.10\u201310.01 s currently closes; earns 62 CTA clicks; held in final position in the treatment."
+   },
+   {
+    "source_id": "ad-limit_778",
+    "supports": "Verified pass: pickup-time selector visible at 5.00\u20137.50 s in ad_193, confirming the segment to be moved first contains the required visual."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 4.26,
+  "input_tokens": 2352,
+  "output_tokens": 1274,
+  "thinking_tokens": 0,
+  "total_tokens": 3626,
+  "attempts": 1,
+  "media": "",
+  "key": "5a69e5ac4d51e26a695b88d4",
+  "ts": "2026-12-13T08:22:29Z"
+ }
+}

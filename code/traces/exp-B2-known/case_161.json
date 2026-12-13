@@ -1,0 +1,149 @@
+{
+ "case_id": "case_161",
+ "request": {
+  "case_id": "case_161",
+  "campaign_id": "campaign_20",
+  "question": "California has a proposed change to the Nike size message. Use the completed comparison and the latest returns review to decide what goes live, and say what the test supports even if the better sales result cannot ship. If needed, propose one way to reduce the return risk in a follow-up. Count one kept eligible Air Monarch IV order after the return window.",
+  "as_of": "2026-09-26",
+  "decision_deadline": "2026-09-29",
+  "budget_usd": "125",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_173",
+   "scope_id": "scope_208",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_648",
+    "delivery_649"
+   ],
+   "spend": 638.85,
+   "outcome_reports": [
+    "outcome-report_1352",
+    "outcome-report_5217"
+   ],
+   "outcomes": 113,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_742",
+    "secondary-report_2500"
+   ],
+   "sec": [
+    57,
+    545
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": false,
+   "efficiency": 0.1768803318462863,
+   "notes": [
+    "pooled 2 deliveries"
+   ]
+  },
+  {
+   "ad_id": "ad_92",
+   "scope_id": "scope_208",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_647"
+   ],
+   "spend": 638.85,
+   "outcome_reports": [
+    "outcome-report_1350"
+   ],
+   "outcomes": 65,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_741"
+   ],
+   "sec": [
+    50,
+    535
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.10174532362839477,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_93",
+   "scope_id": "scope_209",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_650"
+   ],
+   "spend": 543.0,
+   "outcome_reports": [
+    "outcome-report_1356"
+   ],
+   "outcomes": 145,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_744"
+   ],
+   "sec": [
+    45,
+    475
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.26703499079189685,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_173",
+   "scope_id": "scope_208",
+   "why": "secondary metric misses the limit"
+  },
+  {
+   "ad_id": "ad_93",
+   "scope_id": "scope_209",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_92",
+   "scope_id": "scope_208",
+   "usd": 125.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_92@scope_208: $125 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_161"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Keep ad_92 live \\u2014 it is the only candidate meeting the \\u226410% return-rate guardrail (9.35%). The completed comparison shows ad_173 delivers a lower cost per outcome ($5.65 vs $9.83) but misses the return guardrail at 10.46%, and the assignment was not clean-randomized, so the difference cannot be causally attributed to the copy change. A properly randomized follow-up test is needed to isolate whether the size-check line can be reworded to retain the sales lift without pushing returns above 10%.\", \"what_comparison_supports\": \"The completed comparison (ab-test_161) shows a whole-version difference between ad_173 and ad_92: ad_173 achieved 113 outcomes at $5.65 each vs ad_92's 65 outcomes at $9.83 each, but ad_173's return rate (10.46%) exceeds the 10% guardrail. Because the assignment was not described as randomized for every arm, the difference cannot be credited to the single copy change; it supports only a whole-version observation, not a causal claim about the added size-check line.\", \"control\": \"ad_92: copy \\\"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\\\"; CTA \\\"Shop Now\\\"; media image.\", \"treatment\": \"ad_92 with the first sentence changed to: \\\"Check your size in the Nike Air Monarch IV fit guide before ordering.\\\" The remaining copy stays: \\\"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\\\" CTA \\\"Shop Now\\\"; media image unchanged.\", \"changed_element\": \"First sentence of the copy\", \"held_fixed\": [\"CTA (Shop Now)\", \"Media image\", \"Offer terms\", \"Market (California / scope_208)\", \"Channel\", \"Delivery dates\", \"Body copy after the first sentence\"], \"success_rule\": \"Cost per retained eligible Air Monarch IV order (after return window) is at or below $9.83 (the current ad_92 benchmark) with a statistically significant improvement.\", \"guardrail\": \"eligible_air_monarch_iv_return_rate \\u2264 10%\", \"citations\": [{\"source_id\": \"ab-test_161\", \"supports\": \"Whole-version comparison showing ad_173 lower cost per outcome but higher return rate; assignment not clean-randomized so no causal credit to the copy change.\"}, {\"source_id\": \"ad_92\", \"supports\": \"Current control: 65 outcomes at $9.83 each, return rate 9.35% (meets guardrail).\"}, {\"source_id\": \"ad_173\", \"supports\": \"Alternative version: 113 outcomes at $5.65 each, return rate 10.46% (misses guardrail).\"}, {\"source_id\": \"ad_95\", \"supports\": \"Peer framing idea: New Balance uses a direct action cue (\\\"Get Directions\\\") tied to a specific offer; informs the treatment's use of a concrete pre-purchase action (fit guide) rather than a generic check prompt.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {\"ab-test_161\": {\"assignment_clean\": false, \"scope\": \"isolated\"}}, \"feasibility\": null}}"
+ ]
+}

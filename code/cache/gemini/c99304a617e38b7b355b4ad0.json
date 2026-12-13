@@ -1,0 +1,50 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements in Greater London and West Midlands up to their caps using the $163 in allocated spend (ad_75 in scope_317 at $85, ad_76 in scope_318 at $78). The A/B test of a clearer booking cue is not runnable today: the $41 unallocated balance falls $15 short of the $56 needed for two arms at $28 each. Revisit the test once additional budget is available or the review date permits a larger allocation.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test would compare ad_75's softer 'Learn More' CTA and exploratory copy against a treatment with a direct booking cue, measuring cost per attended eligible Kangoo E-Tech test drive and dealer no-show rate.",
+  "control": "ad_75: copy 'Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.'; CTA 'Learn More'; media image.",
+  "treatment": "ad_75 with the first sentence of the copy replaced by: 'Book a test drive at a participating Renault dealer and see if the Kangoo E-Tech electric fits your fleet.' CTA remains 'Learn More'; media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "second sentence of copy",
+   "offer terms (one attended Kangoo E-Tech test drive per eligible business, featured trim, participating dealer)"
+  ],
+  "success_rule": "The treatment achieves a lower cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive than the control, justifying a switch to the clearer booking cue.",
+  "guardrail": "Dealer no-show rate in the treatment arm must remain at or below 18%.",
+  "citations": [
+   {
+    "source_id": "ad_75 in scope_317",
+    "supports": "Eligible control with $4.52 cost per outcome and 16.00% dealer no-show rate, establishing the baseline for the test."
+   },
+   {
+    "source_id": "ad_76 in scope_318",
+    "supports": "Eligible ad with a direct booking cue ('Book Now' CTA, explicit test-drive language) at $6.50 cost per outcome and 15.22% no-show rate, informing the treatment direction."
+   },
+   {
+    "source_id": "ad_76 in scope_317",
+    "supports": "Excluded due to 20.69% dealer no-show rate exceeding the 18% guardrail, reinforcing the need to monitor no-show rate in any booking-cue test."
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test requires $56 ($28 per arm) but only $41 is available, making the test not runnable today."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.06,
+  "input_tokens": 1521,
+  "output_tokens": 713,
+  "thinking_tokens": 0,
+  "total_tokens": 2234,
+  "attempts": 1,
+  "media": "",
+  "key": "c99304a617e38b7b355b4ad0",
+  "ts": "2026-12-13T08:20:40Z"
+ }
+}

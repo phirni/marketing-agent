@@ -1,0 +1,60 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Renew ad_195 as the rollout-ready creative: it delivers $8.34/outcome vs $11.24 for ad_194 (a 26% cost reduction) with both arms clearing the 10% return guardrail. Because the comparison is full-version scope, the team can use the whole-version lift but cannot attribute it to any single element; the follow-up test below isolates one element within the winning version.",
+  "what_comparison_supports": "The full-version comparison (ab-test_216) supports that ad_195's presentation \u2014 cast-led opening with 'SAMSUNG presents' text in the 0.00\u20135.20s window \u2014 outperforms ad_194's feature-demonstration presentation in the 7.80\u201312.00s window on cost_per_outcome ($8.34 vs $11.24, a 26% improvement). Both arms meet the return-rate guardrail (6.56% and 7.46%, both \u226410%). Because the arms differ in presentation style, played window, and creative rules compliance simultaneously, no single element (cast opening, text overlay, scene timing) can be credited individually; only the whole-version difference is supported.",
+  "control": "ad_195 as currently running: video opening with cast members in a narrative scene, 'SAMSUNG presents' text overlay visible 0.00\u20131.00s, played window 0.00\u20135.20s, copy 'Explore what you can do on the Galaxy Z Fold8.', CTA 'Learn More'.",
+  "treatment": "ad_195 with one change: replace the first sentence of the caption copy from 'Explore what you can do on the Galaxy Z Fold8.' to 'See what your inner circle can do on the Galaxy Z Fold8.' \u2014 shifting from a product-feature framing to a social-connection framing inspired by peer ad_44's community-oriented copy approach.",
+  "changed_element": "The first sentence of the caption copy (from 'Explore what you can do on the Galaxy Z Fold8.' to 'See what your inner circle can do on the Galaxy Z Fold8.')",
+  "held_fixed": [
+   "CTA label 'Learn More'",
+   "Video creative and played window 0.00\u20135.20s (cast-led opening, 'SAMSUNG presents' text)",
+   "Audience (eligible randomized Fold8 switchers)",
+   "Placement (scope_1169)",
+   "Offer and destination",
+   "Allocation ($160 in scope_1169)"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_fold8_switcher_order for the treatment arm is at or below $8.34 (the control's current rate) after the returns window, demonstrating the social-connection copy framing improves or holds efficiency.",
+  "guardrail": "eligible_fold8_return_rate \u2264 10% for the treatment arm",
+  "citations": [
+   {
+    "source_id": "ab-test_216",
+    "supports": "Full-version comparison showing ad_195 at $8.34/outcome vs ad_194 at $11.24/outcome; both arms meet \u226410% return rate"
+   },
+   {
+    "source_id": "ad_195",
+    "supports": "Control creative: cast-led opening, 'SAMSUNG presents' text 0.00\u20131.00s, played window 0.00\u20135.20s, copy 'Explore what you can do on the Galaxy Z Fold8.', CTA 'Learn More'"
+   },
+   {
+    "source_id": "ad_194",
+    "supports": "Losing arm: feature-demonstration presentation 7.80\u201312.00s, fails theme_match and onscreen_text_present rules"
+   },
+   {
+    "source_id": "ad_44",
+    "supports": "Peer framing idea: social-connection copy ('Your inner circle just got brighter') used as inspiration for the treatment's copy change, not as a benchmark"
+   },
+   {
+    "source_id": "video-segment_522",
+    "supports": "ad_195 opening segment 0.00\u20131.67s with 11,879 plays and 47 CTA clicks"
+   },
+   {
+    "source_id": "video-segment_523",
+    "supports": "ad_195 mid segment 1.67\u20133.70s with 9,384 plays and 78 CTA clicks"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.39,
+  "input_tokens": 2390,
+  "output_tokens": 1082,
+  "thinking_tokens": 0,
+  "total_tokens": 3472,
+  "attempts": 1,
+  "media": "",
+  "key": "18361fdf881b3afec72de18b",
+  "ts": "2026-12-13T08:20:16Z"
+ }
+}

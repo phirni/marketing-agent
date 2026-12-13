@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements in Dallas\u2013Fort Worth (ad_28, $96) and Houston (ad_29, $75) up to their caps, leaving $44 unallocated. The proposed test slot in Dallas\u2013Fort Worth is not runnable today: it requires $64 ($32 per arm) but only $44 remains, a shortfall of $20. Hold the test until additional budget is available or the review date permits a reallocation.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The only evidence is mature performance data: ad_28 in scope_301 delivers $3.58/outcome with a 7.55% transfer-failure rate; ad_29 in scope_302 delivers $4.43/outcome with a 7.84% transfer-failure rate. ad_29 in scope_301 is excluded for exceeding the 10% transfer-failure guardrail. None of these comparisons isolate a qualification-earlier message change.",
+  "control": "ad_28 (image): copy \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_28 (image) with the first sentence of the copy changed to: \"Not sure you have four eligible phones? See which of your household's lines qualify for the advertised AT&T unlimited plan.\" Second sentence and CTA \"Shop Now\" remain identical.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media image",
+   "second sentence of copy (Review the terms before transferring your numbers.)",
+   "offer terms (four eligible phones, unlimited plan, port-in requirement)",
+   "placement (Dallas\u2013Fort Worth)"
+  ],
+  "success_rule": "Switch to the treatment if it achieves a lower cost_per_outcome on four_distinct_lines_active_and_ports_complete than the control at the same or better statistical confidence, with at least $32 media per arm.",
+  "guardrail": "number_transfer_failure_rate must remain at or below 10% for the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_28 in scope_301",
+    "supports": "Baseline cost_per_outcome ($3.58) and transfer-failure rate (7.55%) for the control ad in the test market."
+   },
+   {
+    "source_id": "ad_29 in scope_302",
+    "supports": "Secondary eligible benchmark ($4.43/outcome, 7.84% failure rate) confirming the guardrail is achievable."
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test slot requires $64 but only $44 is available; shortfall of $20 blocks execution today."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.62,
+  "input_tokens": 1400,
+  "output_tokens": 624,
+  "thinking_tokens": 0,
+  "total_tokens": 2024,
+  "attempts": 1,
+  "media": "",
+  "key": "0d6b48ae2d095e4b4598fc61",
+  "ts": "2026-12-13T08:20:24Z"
+ }
+}

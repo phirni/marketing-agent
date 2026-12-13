@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements (ad_102 in scope_325 at $68, ad_101 in scope_326 at $71) up to their caps; the remaining $37 is insufficient for the separate Los Angeles test slot, which requires $54 ($27 per arm \u00d7 2 arms) \u2014 short by $17. The crop test cannot run today; revisit once additional budget is available or the review date permits a larger allocation.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The only mature evidence is ad_102 in scope_325 ($5.05/outcome, cancellation 4.17%) and ad_101 in scope_326 ($7.07/outcome, cancellation 6.67%), which compare different ads in different scopes \u2014 not a crop/framing test. The crop question is entirely unsettled.",
+  "control": "ad_102 as it runs today: copy \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\" with the current product image framing.",
+  "treatment": "ad_102 with a larger product crop: the featured Da Hong Pao oolong tiramisu drink fills approximately 70% of the image frame (vs. current framing), with the cup centered and no surrounding scene elements, making the drink the dominant visual element.",
+  "changed_element": "the crop/framing of the product",
+  "held_fixed": [
+   "copy text",
+   "CTA",
+   "placement (Los Angeles)",
+   "audience targeting",
+   "offer terms"
+  ],
+  "success_rule": "cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order is at least 20% lower in the treatment arm than the control arm, with each order ID counted once.",
+  "guardrail": "paid_pickup_cancellation_rate <= 8% in both arms",
+  "citations": [
+   {
+    "source_id": "ad_102 in scope_325",
+    "supports": "Eligible control baseline: $5.05/outcome, cancellation 4.17%"
+   },
+   {
+    "source_id": "ad_101 in scope_326",
+    "supports": "Eligible secondary reference: $7.07/outcome, cancellation 6.67%"
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test not runnable today: $54 needed vs $37 available (short $17)"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.65,
+  "input_tokens": 1497,
+  "output_tokens": 551,
+  "thinking_tokens": 0,
+  "total_tokens": 2048,
+  "attempts": 1,
+  "media": "",
+  "key": "006251928856d09e8575388f",
+  "ts": "2026-12-13T08:20:10Z"
+ }
+}

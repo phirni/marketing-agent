@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements (ad_75 in scope_317 at $85, ad_76 in scope_318 at $78) from the $204 total. The A/B test of a clearer booking cue is not runnable today: the $41 remaining after rollout allocations falls $15 short of the $56 minimum needed for two arms at $28 each. Revisit the test once additional budget is available or rollout caps are reduced.",
+  "what_comparison_supports": "No completed comparison exists in the brief. ad_75 (Learn More CTA) achieves $4.52/outcome with a 16.00% no-show rate; ad_76 (Book Now CTA) achieves $3.47/outcome in scope_318 with a 15.22% no-show rate. These are different ads in different scopes, not a controlled test of the booking cue alone, so they cannot isolate the effect of a clearer booking cue.",
+  "control": "ad_75 (image): copy \"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\"; CTA \"Learn More\"; media image.",
+  "treatment": "ad_75 with the first sentence of the copy replaced by: \"Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\" CTA remains \"Learn More\"; media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "product crop/framing",
+   "offer terms (one attended Kangoo E-Tech test drive in the featured trim per eligible business)",
+   "placement (Greater London, scope_317)"
+  ],
+  "success_rule": "Switch to the treatment if cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive is at least 15% lower than the control's $4.52 benchmark (i.e., \u2264 $3.84) with statistical confidence.",
+  "guardrail": "dealer_no_show_rate must remain at or below 18% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_75 in scope_317",
+    "supports": "Control benchmark: $4.52/outcome, 16.00% no-show rate, eligible."
+   },
+   {
+    "source_id": "ad_76 in scope_318",
+    "supports": "Directional signal that a booking-oriented CTA and copy may improve cost_per_outcome ($3.47) while staying within the no-show guardrail (15.22%), but not a controlled comparison."
+   },
+   {
+    "source_id": "ad_76 in scope_317",
+    "supports": "Excluded: 20.69% no-show rate exceeds the 18% guardrail, reinforcing the need to monitor this metric in any booking-cue test."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.56,
+  "input_tokens": 1521,
+  "output_tokens": 658,
+  "thinking_tokens": 0,
+  "total_tokens": 2179,
+  "attempts": 1,
+  "media": "",
+  "key": "def594846d86d200e52f4340",
+  "ts": "2026-12-13T08:22:34Z"
+ }
+}

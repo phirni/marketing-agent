@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The completed comparison (ab-test_219) shows a whole-version difference between ad_13 and ad_146 but the assignment is contaminated by automatic audience expansion, so the new opening line cannot be credited. A clean re-test is needed with proper first-install assignment held throughout. Today, continue running ad_13 at $130 in scope_137 as the control while the new test is set up.",
+  "what_comparison_supports": "The comparison supports a whole-version difference between ad_13 and ad_146 (the two ads as delivered), but because automatic audience expansion replenished both arms from the general Seattle install pool after the first treatment block, the difference cannot be attributed to the added opening line alone. No single-element credit is warranted.",
+  "control": "ad_13: copy \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\"; CTA \"Install Now\"; media video.",
+  "treatment": "ad_13 with one change to the first sentence of the caption: \"Choose a pickup time in the Starbucks app before you leave. On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\" CTA and media unchanged.",
+  "changed_element": "The first sentence of the caption \u2014 adding \"Choose a pickup time in the Starbucks app before you leave.\" before the original opening line.",
+  "held_fixed": [
+   "CTA label (Install Now)",
+   "Media (video)",
+   "Offer terms (participating store, pickup time, Starbucks app)",
+   "Market (Seattle)",
+   "Channel",
+   "Original body copy (second sentence unchanged)"
+  ],
+  "success_rule": "cost_per_outcome on first_fulfilled_attributed_app_order is lower for the treatment arm than the control arm at statistical significance (p < 0.05).",
+  "guardrail": "seven_day_uninstall_rate <= 10% for both arms.",
+  "citations": [
+   {
+    "source_id": "ab-test_219",
+    "supports": "Completed comparison showing whole-version difference but contaminated assignment (automatic audience expansion replenished both arms from general pool)."
+   },
+   {
+    "source_id": "ad_13",
+    "supports": "Control ad copy and CTA used as baseline."
+   },
+   {
+    "source_id": "ad_146",
+    "supports": "Treatment ad copy showing the added opening line that motivates the re-test."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.91,
+  "input_tokens": 1754,
+  "output_tokens": 516,
+  "thinking_tokens": 0,
+  "total_tokens": 2270,
+  "attempts": 1,
+  "media": "",
+  "key": "68f40b2a1aca395b4f50cfd5",
+  "ts": "2026-12-13T08:22:15Z"
+ }
+}

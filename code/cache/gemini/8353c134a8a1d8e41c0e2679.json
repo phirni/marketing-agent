@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_92 is the stronger performer at $4.54 per retained eligible Air Monarch IV order vs ad_93 at $6.19, and its return rate (6.25%) is well under the 10% guardrail. No completed comparison exists for a copy-level change, so run the test below to see whether borrowing the peer's urgency framing can push cost_per_outcome lower still.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The only evidence is that ad_92 outperforms ad_93 on cost_per_outcome ($4.54 vs $6.19) and both sit under the 10% return-rate guardrail. The New Balance peer (delivery_1977) is not a benchmark \u2014 its outcome metrics differ from the client's.",
+  "control": "ad_92: copy \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_92 with the first sentence of the copy replaced: \"Available now \u2014 see available sizes for the Nike Air Monarch IV.\" (second sentence and CTA \"Shop Now\" unchanged).",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media image",
+   "second sentence of copy (See available sizes for the Nike Air Monarch IV.)",
+   "offer terms",
+   "ad_92 in scope_1092 at $125"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_air_monarch_iv_order drops below $4.54 (ad_92's current rate) with statistical confidence.",
+  "guardrail": "eligible_air_monarch_iv_return_rate must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_92",
+    "supports": "Current control copy and $4.54 cost_per_outcome baseline."
+   },
+   {
+    "source_id": "ad_93",
+    "supports": "Comparison ad at $6.19 cost_per_outcome; confirms ad_92 is the stronger baseline."
+   },
+   {
+    "source_id": "delivery_1977",
+    "supports": "New Balance peer ad uses urgency framing ('now through December 28, 2026') and a time-bound call to action \u2014 the inspiration for adding 'Available now' urgency to the opening line."
+   },
+   {
+    "source_id": "ad_95",
+    "supports": "Peer copy structure: time-bound urgency cue ('now through December 28, 2026') that inspired the single-word urgency addition."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.74,
+  "input_tokens": 1602,
+  "output_tokens": 584,
+  "thinking_tokens": 0,
+  "total_tokens": 2186,
+  "attempts": 1,
+  "media": "",
+  "key": "8353c134a8a1d8e41c0e2679",
+  "ts": "2026-12-13T08:19:59Z"
+ }
+}

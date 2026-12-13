@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_117 is the stronger performer at $5.15/outcome vs ad_118's $7.02, and both clear the 10% return guardrail. The Anker peer benchmark (delivery_2014) is not usable as a cost-per-outcome target because it measures a different product and outcome metric; however, its third-party-validated clarity framing is a creative idea worth testing on ad_117's caption to try to improve cost_per_outcome further.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The two current ads (ad_117 vs ad_118) show a whole-version difference in cost_per_outcome ($5.15 vs $7.02) but no single-element test has been run.",
+  "control": "ad_117 as it runs now: copy \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\"; CTA \"Shop now\"; media video.",
+  "treatment": "ad_117 with the first sentence of the caption changed to: \"The clearest open-ear fit for calls and commutes\u2014see how JBL Soundgear Clips sit on your ear.\" CTA \"Shop now\"; media video unchanged.",
+  "changed_element": "the first sentence of the caption",
+  "held_fixed": [
+   "CTA label (Shop now)",
+   "media format (video)",
+   "second sentence of caption (Take a closer look at the fit of JBL Soundgear Clips.)",
+   "offer terms",
+   "audience targeting"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_soundgear_clips_order drops below $5.15 (the current ad_117 rate) with statistical confidence.",
+  "guardrail": "eligible_soundgear_clips_return_rate must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_117",
+    "supports": "Current best cost_per_outcome at $5.15; return rate 8.33% within guardrail."
+   },
+   {
+    "source_id": "ad_118",
+    "supports": "Higher cost_per_outcome at $7.02; return rate 7.14% within guardrail."
+   },
+   {
+    "source_id": "ad_122",
+    "supports": "Peer idea: third-party validation and clarity-first framing ('The world's clearest open-ear clip-on earbuds for calls, Mrwhosetheboss Tested') inspired the clarity/calls angle in the treatment caption."
+   },
+   {
+    "source_id": "delivery_2014",
+    "supports": "Reference extract confirming Anker soundcore peer benchmark is not usable for client cost-per-outcome target (different product, different outcome metric)."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.87,
+  "input_tokens": 1668,
+  "output_tokens": 606,
+  "thinking_tokens": 0,
+  "total_tokens": 2274,
+  "attempts": 1,
+  "media": "",
+  "key": "8b4c46672762be64a899653c",
+  "ts": "2026-12-13T08:22:03Z"
+ }
+}

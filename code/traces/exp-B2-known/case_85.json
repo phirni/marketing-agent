@@ -1,0 +1,145 @@
+{
+ "case_id": "case_85",
+ "request": {
+  "case_id": "case_85",
+  "campaign_id": "campaign_21",
+  "question": "Review the A/B report for fulfilled first app orders. Can the team apply the proposed creative edit in Colorado before the next flight? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-17",
+  "decision_deadline": "2026-10-21",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_174",
+   "scope_id": "scope_213",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_655"
+   ],
+   "spend": 476.84,
+   "outcome_reports": [
+    "outcome-report_1366"
+   ],
+   "outcomes": 147,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_749"
+   ],
+   "sec": [
+    null,
+    791
+   ],
+   "sec_status": "pending",
+   "meets_limit": null,
+   "efficiency": 0.3082795067527892,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_97",
+   "scope_id": "scope_213",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_654"
+   ],
+   "spend": 476.84,
+   "outcome_reports": [
+    "outcome-report_1364"
+   ],
+   "outcomes": 84,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_748"
+   ],
+   "sec": [
+    63,
+    665
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.17615971814445097,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_98",
+   "scope_id": "scope_214",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_656"
+   ],
+   "spend": 405.37,
+   "outcome_reports": [
+    "outcome-report_1368"
+   ],
+   "outcomes": 182,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_751"
+   ],
+   "sec": [
+    70,
+    791
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.4489725436021412,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_174",
+   "scope_id": "scope_213",
+   "why": "secondary metric pending at cutoff"
+  },
+  {
+   "ad_id": "ad_98",
+   "scope_id": "scope_214",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_97",
+   "scope_id": "scope_213",
+   "usd": 130.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_97@scope_213: $130 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_85"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_174\", \"element\": \"ad_copy_opening_line\", \"proposed_change\": \"Keep the added opening line 'Check the PUMA app for products you can order during the drop.' before the existing body copy. This edit reduced cost_per_outcome from $5.68 to $3.24 (\\u221243%) at equal spend. Apply only after its seven_day_uninstall_rate settles <= 10%.\", \"reference\": \"Arm B (ad_174) added an opening line to ad_97's copy; result: $3.24/outcome vs $5.68/outcome on identical $476.84 spend.\", \"source_id\": \"ab-test_85\", \"support\": \"hypothesis\", \"support_note\": \"The completed comparison changed exactly the copy element and showed a large cost_per_outcome improvement, but the secondary metric (seven_day_uninstall_rate) for ad_174 is pending at cutoff. A test must confirm seven_day_uninstall_rate \\u2264 10% before the edit can be applied. Once that metric clears, this becomes established.\"}, {\"ad_variant_id\": \"ad_97\", \"element\": \"ad_copy_opening_line\", \"proposed_change\": \"Add the opening line 'Check the PUMA app for products you can order during the drop.' to match ad_174's copy, pending secondary metric confirmation.\", \"reference\": null, \"source_id\": \"ab-test_85\", \"support\": \"hypothesis\", \"support_note\": \"Same caveat as ad_174: the A/B test result is promising on cost_per_outcome but seven_day_uninstall_rate is pending. If the secondary metric clears \\u2264 10%, this edit is established. Today's budget is fixed at $130 on ad_97; the creative edit can be applied to ad_97's copy without changing allocation.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_97\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Looking for early-access drops?\", \"source_id\": \"ad_97\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [\"unverified quote in reference -> removed: ad_97 is the only ad in today's fixed allocation ($130). Its\"], \"answer_note\": \"The team cannot yet apply the proposed creative edit in Colorado before the next flight. The A/B test (ab-test_85) shows a strong cost_per_outcome improvement (\\u221243%, $3.24 vs $5.68) from adding the opening line, but ad_174's seven_day_uninstall_rate is pending at the 2026-10-17 cutoff and is therefore excluded from eligibility. The secondary limit (\\u2264 10%) must be confirmed before the edit is safe to ship. Today's allocation ($130 on ad_97) is fixed and unchanged. Recommended action: wait for ad_174's seven_day_uninstall_rate data; if it clears \\u2264 10%, apply the opening-line edit to ad_97's copy before the next flight. If it exceeds 10%, retain current copy.\"}}"
+ ]
+}

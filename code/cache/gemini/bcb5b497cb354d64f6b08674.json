@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_117 is the stronger performer at $5.15 per retained eligible Soundgear Clips order vs ad_118 at $7.02, with both return rates under the 10% guardrail. No completed comparison exists for a copy-framing change, so a new test is warranted to explore whether a peer-inspired framing can lower cost per outcome further.",
+  "what_comparison_supports": "No completed comparison exists in the brief for the proposed change. The existing data shows ad_117 outperforms ad_118 on cost per outcome ($5.15 vs $7.02), but this is a whole-version comparison between two different ads, not a controlled test of a single element.",
+  "control": "ad_117: copy \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\"; CTA \"Shop now\"; media video",
+  "treatment": "ad_117 with first caption sentence changed to: \"Open-ear and on-trend. Take a closer look at the fit of JBL Soundgear Clips.\"; CTA \"Shop now\"; media video unchanged",
+  "changed_element": "first sentence of the caption",
+  "held_fixed": [
+   "CTA label (Shop now)",
+   "media type (video)",
+   "second sentence of caption",
+   "ad_117 placement in scope_1118",
+   "daily budget $150"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_soundgear_clips_order drops below $5.15 (ad_117's current rate) with statistical confidence",
+  "guardrail": "eligible_soundgear_clips_return_rate <= 10%",
+  "citations": [
+   {
+    "source_id": "ad_122",
+    "supports": "Peer framing: leads with a short style/trend hook ('Open-ear and on-trend') before the product detail \u2014 borrowed as framing only, not the 'clearest' or 'tested' claims"
+   },
+   {
+    "source_id": "ad_117",
+    "supports": "Control ad copy and current cost_per_outcome of $5.15"
+   },
+   {
+    "source_id": "ad_118",
+    "supports": "Comparison ad at $7.02 cost_per_outcome"
+   },
+   {
+    "source_id": "delivery_2014",
+    "supports": "Reference extract confirming peer ad engagement context (1104 clicks / 32484 impressions)"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.62,
+  "input_tokens": 1827,
+  "output_tokens": 540,
+  "thinking_tokens": 0,
+  "total_tokens": 2367,
+  "attempts": 1,
+  "media": "",
+  "key": "bcb5b497cb354d64f6b08674",
+  "ts": "2026-12-13T08:20:09Z"
+ }
+}

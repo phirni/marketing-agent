@@ -1,0 +1,53 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The completed comparison (ab-test_241) is a full-version comparison: ad_210 and ad_211 advertise different PDF editions and destinations, so only the whole-version result ($6.07 vs $8.21 per outcome) is creditable, not any single element. Neither ad passes creative rules today (ad_210 shows a 'Platform Engineering for Financial Services' edition cover; ad_211 shows an 'API Platform Engineering' edition cover), so neither can go live as-is; a compliant creative must be produced before the proposed audience-message test can launch.",
+  "what_comparison_supports": "The full-version comparison supports that the ad_210 version (Platform Engineering for Financial Services edition, delivery_2108) outperformed the ad_211 version (API Platform Engineering edition, delivery_2107) on cost_per_outcome ($6.07 vs $8.21) with both arms meeting the failed_guide_delivery_rate guardrail (5.88% and 5.56%, both \u22648%). Because the arms differ in edition, destination, and media asset, no single element (copy, CTA, image) can be credited in isolation.",
+  "control": "ad_210 as it runs today: copy 'Download the assigned Postman guide to managing API sprawl.', CTA 'Download', media image showing the Platform Engineering for Financial Services edition cover. (Note: this creative currently fails the visual_present rule and cannot go live without a compliant cover swap.)",
+  "treatment": "Same ad as control with one change: replace the first sentence of the copy from 'Download the assigned Postman guide to managing API sprawl.' to 'Download the Postman guide for platform engineering teams.' \u2014 an audience-message change that names the specific engineering audience rather than using a generic call-to-action opener. All other elements (CTA label 'Download', placement, offer, destination, compliant cover image) remain identical.",
+  "changed_element": "first sentence of the copy (audience message)",
+  "held_fixed": [
+   "CTA label 'Download'",
+   "placement",
+   "offer terms",
+   "destination",
+   "cover image (compliant edition)",
+   "eligible randomized audience",
+   "delivery dates"
+  ],
+  "success_rule": "cost_per_outcome on unique_confirmed_intended_guide_download is at least 15% lower in the treatment arm than in the control arm, with statistical significance at p < 0.05.",
+  "guardrail": "failed_guide_delivery_rate \u2264 8% in both arms.",
+  "citations": [
+   {
+    "source_id": "ab-test_241",
+    "supports": "Full-version comparison result: arm_02 (ad_210) $6.07/outcome vs arm_01 (ad_211) $8.21/outcome; both arms meet \u22648% failed_guide_delivery_rate guardrail."
+   },
+   {
+    "source_id": "ad_210",
+    "supports": "Current copy line 'Download the assigned Postman guide to managing API sprawl.' and CTA 'Download' serve as the control baseline."
+   },
+   {
+    "source_id": "ad_210",
+    "supports": "Creative rule fail: visual shows 'Platform Engineering for Financial Services' edition cover, not a general engineering PDF cover."
+   },
+   {
+    "source_id": "ad_211",
+    "supports": "Creative rule fail: visual shows 'API Platform Engineering' edition cover, not a general engineering PDF cover."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.32,
+  "input_tokens": 2078,
+  "output_tokens": 744,
+  "thinking_tokens": 0,
+  "total_tokens": 2822,
+  "attempts": 1,
+  "media": "",
+  "key": "5a41a7374e36bd8b73c1236f",
+  "ts": "2026-12-13T08:22:23Z"
+ }
+}

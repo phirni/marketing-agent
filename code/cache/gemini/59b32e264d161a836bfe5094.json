@@ -1,0 +1,52 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements (ad_28 in scope_301 at $96, ad_29 in scope_302 at $75) up to their caps from the mature evidence. The qualifying-earlier test in Dallas\u2013Fort Worth is not runnable today: the $64 needed for two arms exceeds the $44 unallocated balance by $20; revisit once additional budget is available or the review date permits a reallocation.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The only evidence is cross-ad: ad_28 (image) achieves $3.58/outcome with a 7.55% transfer-failure rate, while ad_29 (video) achieves $2.82/outcome in scope_301 but is excluded for a 13.11% transfer-failure rate. These are different ads, not a controlled test of a single qualifying-earlier change, so they cannot inform whether adding an early-qualification cue to ad_28 would improve outcomes.",
+  "control": "ad_28 (image) as currently running: copy \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_28 (image) with the first sentence of the copy changed to: \"Not sure all four lines are eligible? Check your household's phones before you switch.\" The second sentence (\"Review the terms before transferring your numbers.\"), CTA (\"Shop Now\"), and media image remain identical to the control.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "second sentence of the copy",
+   "CTA label (Shop Now)",
+   "media image",
+   "ad format (image)",
+   "placement (Dallas\u2013Fort Worth)",
+   "offer terms (four eligible phones, unlimited plan)"
+  ],
+  "success_rule": "Switch to the treatment if its cost_per_outcome on four_distinct_lines_active_and_ports_complete is at least 15% lower than the control's $3.58 benchmark (i.e., \u2264 $3.04 per outcome) with statistical confidence.",
+  "guardrail": "number_transfer_failure_rate must remain \u2264 10% in the treatment arm; if it exceeds 10%, do not switch regardless of cost_per_outcome.",
+  "citations": [
+   {
+    "source_id": "ad_28 in scope_301",
+    "supports": "Control benchmark: $3.58 cost_per_outcome, 7.55% transfer-failure rate (eligible)"
+   },
+   {
+    "source_id": "ad_29 in scope_301",
+    "supports": "Excluded from rollout: 13.11% transfer-failure rate exceeds 10% guardrail"
+   },
+   {
+    "source_id": "ad_29 in scope_302",
+    "supports": "Rollout placement funded: $4.43 cost_per_outcome, 7.84% transfer-failure rate (eligible)"
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test not runnable today: $64 needed vs $44 available (short $20)"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.88,
+  "input_tokens": 1400,
+  "output_tokens": 776,
+  "thinking_tokens": 0,
+  "total_tokens": 2176,
+  "attempts": 1,
+  "media": "",
+  "key": "59b32e264d161a836bfe5094",
+  "ts": "2026-12-13T08:22:19Z"
+ }
+}

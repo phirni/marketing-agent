@@ -1,0 +1,45 @@
+{
+ "response": {
+  "test_needed": "no",
+  "decision_today": "Approve ad_01 in scope_289 ($81) and ad_05 in scope_290 ($68); exclude ad_05 in scope_289 for its 14.29% kit_eligibility_rejection_rate exceeding the 12% guardrail. The model-check opening test in New York City cannot run today: the test slot costs $50 but only $17 is unallocated, leaving a $33 shortfall. Revisit once additional budget frees up or the January 31 deadline passes and reallocation becomes possible.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The candidate data shows whole-version cost-per-outcome differences (ad_01 $4.33 vs ad_05 $3.25 in scope_289; ad_05 $6.07 in scope_290) but these are full-version comparisons, not isolated element tests, and cannot attribute performance to any single creative element.",
+  "control": "",
+  "treatment": "",
+  "changed_element": "",
+  "held_fixed": [],
+  "success_rule": "",
+  "guardrail": "",
+  "citations": [
+   {
+    "source_id": "ad_01 in scope_289",
+    "supports": "Eligible candidate: $4.33 cost per outcome, 8.33% rejection rate within 12% guardrail"
+   },
+   {
+    "source_id": "ad_05 in scope_289",
+    "supports": "Excluded: 14.29% kit_eligibility_rejection_rate exceeds the 12% secondary limit"
+   },
+   {
+    "source_id": "ad_05 in scope_290",
+    "supports": "Eligible candidate: $6.07 cost per outcome, 8.89% rejection rate within 12% guardrail"
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test slot costs $50 vs $17 unallocated; short $33, not runnable today"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.3,
+  "input_tokens": 1337,
+  "output_tokens": 443,
+  "thinking_tokens": 0,
+  "total_tokens": 1780,
+  "attempts": 1,
+  "media": "",
+  "key": "0c00e1df52d3664e2fb0a51e",
+  "ts": "2026-12-13T08:22:00Z"
+ }
+}

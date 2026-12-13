@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep today's allocation as-is ($45 ad_97, $75 ad_98, $10 unallocated). The creative test is awaiting approval and cannot affect today's spend; once approved, run the comparison below to answer whether moving the first-order cue earlier reduces low-intent installs.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The proposed test would provide the first evidence on whether surfacing the first-order cue earlier in the copy reduces low-intent installs (measured via seven-day uninstall rate) while maintaining or improving cost per fulfilled first app order.",
+  "control": "ad_97 as it runs now: copy \"Looking for early-access drops? Check what's available in the PUMA app before placing your first order.\"; CTA \"Install Now\"; media image.",
+  "treatment": "ad_97 with the first sentence changed to: \"Place your first order in the PUMA app and check what's available.\" The second sentence (\"before they sell out.\") is removed and the remainder of the copy is unchanged. Full treatment copy: \"Place your first order in the PUMA app and check what's available. Before they sell out.\" CTA \"Install Now\" and media image remain identical.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Install Now)",
+   "media image",
+   "second sentence / closing line",
+   "offer terms",
+   "targeting scope (scope_1398)"
+  ],
+  "success_rule": "cost_per_outcome on fulfilled_first_app_order_from_new_install is equal to or lower than the control's $5.50 benchmark",
+  "guardrail": "seven_day_uninstall_rate <= 10%",
+  "citations": [
+   {
+    "source_id": "ad_97",
+    "supports": "Control ad copy, CTA, and current cost_per_outcome ($5.50) and uninstall rate (7.69%)"
+   },
+   {
+    "source_id": "ad_98",
+    "supports": "Secondary eligible ad in scope_1399 with $8.47 cost_per_outcome and 6.76% uninstall rate"
+   },
+   {
+    "source_id": "ad_99",
+    "supports": "Excluded ad (15% uninstall rate exceeds 10% guardrail) \u2014 illustrates why the guardrail matters when testing copy changes"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.54,
+  "input_tokens": 1477,
+  "output_tokens": 509,
+  "thinking_tokens": 0,
+  "total_tokens": 1986,
+  "attempts": 1,
+  "media": "",
+  "key": "4bae2d827e2fe0dcbc5ea5af",
+  "ts": "2026-12-13T08:20:23Z"
+ }
+}

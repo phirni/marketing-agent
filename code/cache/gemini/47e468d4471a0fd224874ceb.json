@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements in Dallas\u2013Fort Worth (ad_28, $96) and Houston (ad_29, $75) up to their caps, leaving $44 unallocated. The test slot in Dallas\u2013Fort Worth is not runnable today: it requires $64 ($32 per arm) but only $44 remains, a shortfall of $20. Hold the test until additional budget is available or the review date permits a reallocation.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test would compare ad_28's current copy (which leads with \"Bring four eligible phones\") against a variant that leads with a qualification cue for households with fewer than four phones, measuring cost_per_outcome on four_distinct_lines_active_and_ports_complete.",
+  "control": "ad_28 (image). Copy: \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\" CTA: \"Shop Now\"; media: image.",
+  "treatment": "ad_28 (image). Copy: \"Not sure your household has four eligible phones? See whether you qualify for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\" CTA: \"Shop Now\"; media: image.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media type (image)",
+   "offer terms (four eligible phones, advertised AT&T unlimited plan, transfer instructions)",
+   "second sentence of copy (\"Review the terms before transferring your numbers.\")",
+   "placement (Dallas\u2013Fort Worth, scope_301)"
+  ],
+  "success_rule": "Switch to the treatment if cost_per_outcome on four_distinct_lines_active_and_ports_complete is lower than ad_28's current $3.58 per outcome at statistical significance.",
+  "guardrail": "number_transfer_failure_rate must remain at or below 10% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_28 in scope_301",
+    "supports": "Baseline cost_per_outcome of $3.58 and transfer failure rate of 7.55% for the control ad in Dallas\u2013Fort Worth."
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test slot costs $64 vs $44 available; not runnable today."
+   },
+   {
+    "source_id": "TRUST CHECK",
+    "supports": "No completed comparison exists in the brief, so a new test is needed."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.31,
+  "input_tokens": 1434,
+  "output_tokens": 515,
+  "thinking_tokens": 0,
+  "total_tokens": 1949,
+  "attempts": 1,
+  "media": "",
+  "key": "47e468d4471a0fd224874ceb",
+  "ts": "2026-12-13T08:22:20Z"
+ }
+}

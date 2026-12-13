@@ -100,6 +100,71 @@ STOP = {"test", "that", "this", "with", "what", "could", "would", "should", "doe
         "clean", "clear", "clearer", "help", "helps", "people", "single", "creative", "edit", "change", "useful", "follow"}
 
 
+CLAIMS = {
+    "free returns / return policy": r"free returns?|easy returns?|return(s)? (are|is) free|no[- ]hassle returns?|money[- ]back",
+    "free shipping / delivery": r"free (shipping|delivery)|ships free|delivered free",
+    "discount / saving": r"\d+\s?% off|\bsave\b|\bdiscount|\bdeal\b|\bsale\b|cheaper|lowest price",
+    "guarantee": r"guarantee|warranty|risk[- ]free",
+    "availability / stock": r"available (now )?in stores?|in stock|in[- ]store|same[- ]day|ready (today|now)|limited stock",
+    "fit / quality claim": r"true to size|perfect fit|fits (exactly|perfectly)|clearest|best[- ]selling|#1|number one",
+}
+
+
+def claim_sources(ds: Dataset, cp: CasePlan) -> str:
+    """Text a promise may be grounded in: the client's approved copy for this campaign, the brief, signed notes."""
+    camp = cp.req["campaign_id"]
+    parts = [a["ad_copy"] or "" for a in ds.ads.values() if a["campaign_id"] == camp and a["ad_source"] == "campaign"]
+    b = ds.brief(camp) if hasattr(ds, "brief") else ds.briefs.get(camp, {})
+    parts.append((b or {}).get("text", ""))
+    for s in ds.scopes_by_case[cp.req["case_id"]]:
+        for (sid, ad), lims in ds.limits.items():
+            if sid == s["scope_id"]:
+                parts += [l["reason"] for l in lims if l["reported_on"] <= cp.req["as_of"]]
+    parts.append(cp.req["question"])
+    return " ".join(parts).lower()
+
+
+def ungrounded_claims(new_text: str, control_text: str, sources: str) -> list[str]:
+    out = []
+    for name, pat in CLAIMS.items():
+        for m in re.finditer(pat, new_text, re.I):
+            if re.search(pat, control_text, re.I):
+                continue  # already in the approved control
+            if not re.search(pat, sources, re.I):
+                out.append(f"{name}: '{m.group(0)}'")
+    return out
+
+
+def _sentences(t: str) -> list[str]:
+    parts = re.split(r"(?<=[.!?])\s+|\s+[—–]\s+|;\s+|\n+", t or "")
+    return [re.sub(r"\s+", " ", p).strip(" .!?\"'“”").lower() for p in parts if len(p.strip(" .!?\"'“”")) > 2]
+
+
+def change_count(new_text: str, control_text: str) -> tuple[int, list[str]]:
+    """Number of distinct experimental changes between treatment copy and control copy.
+
+    A rewritten opening (one or more sentences replacing existing text) is one change; every new promise
+    (return policy, discount, guarantee, availability, fit claim) is a change of its own; new lines added
+    without replacing anything count one each.
+    """
+    old, new = _sentences(control_text), _sentences(new_text)
+    added = [x for x in new if x not in old]
+    removed = [x for x in old if x not in new]
+    claim_units = [a for a in added if any(re.search(p, a, re.I) for p in CLAIMS.values())]
+    plain = [a for a in added if a not in claim_units]
+    # a promise attached to another message inside one sentence ("order your size, free returns if...") counts twice
+    mixed = [a for a in claim_units if re.search(r"\band\b|,|;|\bif\b", a) and len(a.split()) > 6]
+    n = len(claim_units) + len(mixed)
+    if plain:
+        n += 1 if removed else len(plain)
+    return n, added
+
+
+def quoted_copy(text: str) -> str:
+    qs = re.findall(r"[\"“]([^\"”]{12,})[\"”]", text or "")
+    return max(qs, key=len) if qs else ""
+
+
 def named_subject(template_comps: list[dict]) -> list[str]:
     """Keywords of the thing the request names to test (from the template's request-text parse)."""
     for c in template_comps:
@@ -178,6 +243,27 @@ def violations(res: dict, req: dict, ds: Dataset, cp: CasePlan, facts: dict, fea
     failed = {k[0] for k, c in cp.creative.items() if c.status == "verified_fail"}
     if not cp.plan.allocations and (ids_c & failed) and not re.search(r"cleared|compliant|once .* exists|approved version", ctrl, re.I):
         v.append(f"No supplied ad clears the placement ({', '.join(sorted(ids_c & failed))} fails it). Describe the control as a cleared version that must exist before the test runs.")
+    # grounding of promises and the one-change rule (compare with the actual control ad's copy)
+    funded = [a.ad_id for a in cp.plan.allocations] or sorted(ids_c)
+    ctrl_ad = next(iter(sorted(ids_c & set(funded))), None) or (funded[0] if funded else None)
+    ctrl_copy = ds.ads[ctrl_ad]["ad_copy"] if ctrl_ad in ds.ads else quoted_copy(ctrl)
+    new_copy = quoted_copy(trt) or trt
+    src = claim_sources(ds, cp)
+    for c in ungrounded_claims(new_copy, ctrl_copy or "", src):
+        v.append(f"The treatment promises something with no source in the client's approved copy, brief or signed terms ({c}). "
+                 "Remove it or use only a framing; a peer's offer is inspiration for framing only.")
+    passed_cues = [x.check["target"] for k, c in cp.creative.items() if k[0] == ctrl_ad for x in c.checks
+                   if x.result == "pass" and x.check["kind"] in ("onscreen_text_present", "visual_present", "text_anywhere")]
+    for cue in passed_cues:
+        words = [w for w in re.findall(r"[a-z]{4,}", cue.lower()) if w not in STOP][:3]
+        if words and re.search(r"\b(remove|replace|drop|delete|swap out|without)\b", trt, re.I) and \
+                any(w in trt.lower() for w in words):
+            v.append(f"The treatment removes or replaces '{cue}', which the placement rule requires; keep approved cues and change something else.")
+            break
+    if res.get("test_needed") != "no" and quoted_copy(trt) and ctrl_copy:
+        n, added = change_count(new_copy, ctrl_copy)
+        if n > 1:
+            v.append(f"The treatment makes {n} copy changes versus the control ({'; '.join(added[:3])}). Make exactly one change.")
     for m in UNSUPPORTED.finditer(trt):
         if m.group(0).lower() not in client_copy:
             v.append(f"The treatment uses a claim or offer the client does not make ('{m.group(0)}'); borrow a format or framing instead.")
@@ -239,7 +325,7 @@ def refine(gem, ds: Dataset, cp: CasePlan, comps: list[dict]) -> tuple[list[dict
     res, attempts, viol = None, [], []
     for attempt in range(3):
         prompt = text if not viol else text + "\n\nYOUR PREVIOUS ANSWER BROKE THESE RULES; FIX THEM:\n- " + "\n- ".join(viol)
-        key = gem.key_for("treatment-v5", gem.model, SYSTEM, SCHEMA, prompt)
+        key = gem.key_for("treatment-v7", gem.model, SYSTEM, SCHEMA, prompt)
         res = gem.generate_json(key=key, payload={"text": prompt}, system=SYSTEM, schema=SCHEMA, purpose="treatment_design")
         if res is None:
             break

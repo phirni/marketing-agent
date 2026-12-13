@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "No completed comparison exists in the brief, so no prior result constrains the next move. Run a single-element test on ad_117's first caption sentence, borrowing Anker soundcore's framing that leads with a use-case benefit (calls, open ears) before the product name, to see if that structure lowers cost per retained order.",
+  "what_comparison_supports": "Nothing yet \u2014 no completed comparison exists in the brief. The peer delivery_2014 (ad_122) is not a benchmark for the client's retained_eligible_soundgear_clips_order metric.",
+  "control": "ad_117: copy \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\"; CTA \"Shop now\"; media video.",
+  "treatment": "ad_117 with one change to the first sentence of the caption: \"Open ears, clear calls\u2014see how JBL Soundgear Clips fit on your ear.\" CTA \"Shop now\" and media video unchanged.",
+  "changed_element": "First sentence of the caption (changed from \"Curious what open-ear clips look like on?\" to \"Open ears, clear calls\u2014see how JBL Soundgear Clips fit on your ear.\")",
+  "held_fixed": [
+   "CTA label (Shop now)",
+   "media type (video)",
+   "second sentence of caption (Take a closer look at the fit of JBL Soundgear Clips.)",
+   "ad_117 placement in scope_1118",
+   "allocation ($150)"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_soundgear_clips_order drops below $5.15 (ad_117's current rate) with statistical confidence.",
+  "guardrail": "eligible_soundgear_clips_return_rate <= 10%",
+  "citations": [
+   {
+    "source_id": "ad_122",
+    "supports": "Framing inspiration: Anker soundcore leads with a use-case benefit (\"Clear calls, open ears\") before naming the product; treatment borrows that benefit-first structure without copying the \"clearest\" quality claim."
+   },
+   {
+    "source_id": "delivery_2014",
+    "supports": "Reference extract confirming ad_122's framing pattern (benefit-led copy) and its engagement volume (1104 clicks / 32484 impressions) as context, not benchmark."
+   },
+   {
+    "source_id": "ad_117",
+    "supports": "Control ad copy and current cost_per_outcome of $5.15 per retained eligible Soundgear Clips order."
+   },
+   {
+    "source_id": "outcome-report_4232",
+    "supports": "Peer outcome (32 retained AeroClip orders) is not usable as a benchmark for the client's metric."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.06,
+  "input_tokens": 1799,
+  "output_tokens": 605,
+  "thinking_tokens": 0,
+  "total_tokens": 2404,
+  "attempts": 1,
+  "media": "",
+  "key": "b885d45709e2b1a825b69acc",
+  "ts": "2026-12-13T08:22:05Z"
+ }
+}

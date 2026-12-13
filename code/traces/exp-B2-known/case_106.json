@@ -1,0 +1,138 @@
+{
+ "case_id": "case_106",
+ "request": {
+  "case_id": "case_106",
+  "campaign_id": "campaign_25",
+  "question": "Can we use Anker soundcore to set an engagement target for the next creative test? Which client spend still makes sense for retained Soundgear Clips orders? Use delivery_2014 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-18",
+  "decision_deadline": "2026-07-21",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_117",
+   "scope_id": "scope_1118",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2011"
+   ],
+   "spend": 1003.99,
+   "outcome_reports": [
+    "outcome-report_4225"
+   ],
+   "outcomes": 195,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2074"
+   ],
+   "sec": [
+    29,
+    348
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.19422504208209246,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_118",
+   "scope_id": "scope_1118",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2012"
+   ],
+   "spend": 1003.99,
+   "outcome_reports": [
+    "outcome-report_4227"
+   ],
+   "outcomes": 143,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2075"
+   ],
+   "sec": [
+    18,
+    252
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1424316975268678,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_118",
+   "scope_id": "scope_1119",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2013"
+   ],
+   "spend": 1182.48,
+   "outcome_reports": [
+    "outcome-report_4229"
+   ],
+   "outcomes": 325,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2076"
+   ],
+   "sec": [
+    49,
+    644
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2748460861917326,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_118",
+   "scope_id": "scope_1119",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_117",
+   "scope_id": "scope_1118",
+   "usd": 150.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_117@scope_1118: $150 stopped by budget",
+  "ad_118@scope_1118: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_117\", \"B: ad_117 with a line borrowing the peer's angle: \\u201cThe world's clearest open-ear clip-on earbuds for calls, Mrwhosetheboss Tested.\\u201d\"], \"varied\": [\"first line of the copy (peer-inspired)\"], \"held_fixed\": [\"audience\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Set the target from the client's own control arm, not the peer extract. Switch to B only if cost per retained eligible soundgear clips order falls and eligible soundgear clips return rate stays <= 10% after both arms settle.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"ad_117 is the stronger performer at $5.15/outcome vs ad_118's $7.02, and both clear the 10% return guardrail. The Anker peer benchmark (delivery_2014) is not usable as a cost-per-outcome target because it measures a different product and outcome metric; however, its third-party-validated clarity framing is a creative idea worth testing on ad_117's caption to try to improve cost_per_outcome further.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The two current ads (ad_117 vs ad_118) show a whole-version difference in cost_per_outcome ($5.15 vs $7.02) but no single-element test has been run.\", \"control\": \"ad_117 as it runs now: copy \\\"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\\\"; CTA \\\"Shop now\\\"; media video.\", \"treatment\": \"ad_117 with the first sentence of the caption changed to: \\\"The clearest open-ear fit for calls and commutes\\u2014see how JBL Soundgear Clips sit on your ear.\\\" CTA \\\"Shop now\\\"; media video unchanged.\", \"changed_element\": \"the first sentence of the caption\", \"held_fixed\": [\"CTA label (Shop now)\", \"media format (video)\", \"second sentence of caption (Take a closer look at the fit of JBL Soundgear Clips.)\", \"offer terms\", \"audience targeting\"], \"success_rule\": \"cost_per_outcome on retained_eligible_soundgear_clips_order drops below $5.15 (the current ad_117 rate) with statistical confidence.\", \"guardrail\": \"eligible_soundgear_clips_return_rate must remain at or below 10%.\", \"citations\": [{\"source_id\": \"ad_117\", \"supports\": \"Current best cost_per_outcome at $5.15; return rate 8.33% within guardrail.\"}, {\"source_id\": \"ad_118\", \"supports\": \"Higher cost_per_outcome at $7.02; return rate 7.14% within guardrail.\"}, {\"source_id\": \"ad_122\", \"supports\": \"Peer idea: third-party validation and clarity-first framing ('The world's clearest open-ear clip-on earbuds for calls, Mrwhosetheboss Tested') inspired the clarity/calls angle in the treatment caption.\"}, {\"source_id\": \"delivery_2014\", \"supports\": \"Reference extract confirming Anker soundcore peer benchmark is not usable for client cost-per-outcome target (different product, different outcome metric).\"}]}, \"violations\": [\"The treatment promises something with no source in the client's approved copy, brief or signed terms (fit / quality claim: 'clearest'). Remove it or use only a framing; a peer's offer is inspiration for framing only.\", \"The treatment makes 2 copy changes versus the control (the clearest open-ear fit for calls and commutes\\u2014see how jbl soundgear clips sit on your ear). Make exactly one change.\", \"The treatment uses a claim or offer the client does not make ('clearest'); borrow a format or framing instead.\"]}, {\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"No completed comparison exists in the brief, so no prior result constrains the next move. Run a single-element test on ad_117's first caption sentence, borrowing Anker soundcore's framing that leads with a use-case benefit (calls, open ears) before the product name, to see if that structure lowers cost per retained order.\", \"what_comparison_supports\": \"Nothing yet \\u2014 no completed comparison exists in the brief. The peer delivery_2014 (ad_122) is not a benchmark for the client's retained_eligible_soundgear_clips_order metric.\", \"control\": \"ad_117: copy \\\"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\\\"; CTA \\\"Shop now\\\"; media video.\", \"treatment\": \"ad_117 with one change to the first sentence of the caption: \\\"Open ears, clear calls\\u2014see how JBL Soundgear Clips fit on your ear.\\\" CTA \\\"Shop now\\\" and media video unchanged.\", \"changed_element\": \"First sentence of the caption (changed from \\\"Curious what open-ear clips look like on?\\\" to \\\"Open ears, clear calls\\u2014see how JBL Soundgear Clips fit on your ear.\\\")\", \"held_fixed\": [\"CTA label (Shop now)\", \"media type (video)\", \"second sentence of caption (Take a closer look at the fit of JBL Soundgear Clips.)\", \"ad_117 placement in scope_1118\", \"allocation ($150)\"], \"success_rule\": \"cost_per_outcome on retained_eligible_soundgear_clips_order drops below $5.15 (ad_117's current rate) with statistical confidence.\", \"guardrail\": \"eligible_soundgear_clips_return_rate <= 10%\", \"citations\": [{\"source_id\": \"ad_122\", \"supports\": \"Framing inspiration: Anker soundcore leads with a use-case benefit (\\\"Clear calls, open ears\\\") before naming the product; treatment borrows that benefit-first structure without copying the \\\"clearest\\\" quality claim.\"}, {\"source_id\": \"delivery_2014\", \"supports\": \"Reference extract confirming ad_122's framing pattern (benefit-led copy) and its engagement volume (1104 clicks / 32484 impressions) as context, not benchmark.\"}, {\"source_id\": \"ad_117\", \"supports\": \"Control ad copy and current cost_per_outcome of $5.15 per retained eligible Soundgear Clips order.\"}, {\"source_id\": \"outcome-report_4232\", \"supports\": \"Peer outcome (32 retained AeroClip orders) is not usable as a benchmark for the client's metric.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

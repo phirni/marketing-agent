@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Reserve the New York City test slot ($50 of $51 unallocated, starting 2026-01-28, reading out 2026-01-31) and hold the Chicago rollout for ad_01 in reserve. The existing evidence supports ad_01's whole-version superiority on cost_per_outcome ($4.33 vs $6.07 in scope_288), but no completed comparison isolates the effect of surfacing the model-check cue earlier in the copy, which is what this test resolves.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The cross-scope data shows ad_01 outperforms ad_05 on cost_per_outcome in both scopes, but this is a whole-version comparison that cannot isolate the model-check cue as the driver. The test is needed to determine whether moving the eligibility check earlier in the copy improves cost_per_outcome while keeping the rejection rate under 12%.",
+  "control": "ad_01 as it runs today: copy \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\" CTA \"Learn More\" with image media.",
+  "treatment": "ad_01 with the first sentence of the copy changed to: \"Check your IKEA dresser model now\u2014then request your free anchoring kit.\" The second sentence and all other elements remain identical.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "second sentence of copy",
+   "offer terms (free anchoring kit, eligible dresser models)",
+   "ad_01 as the base creative"
+  ],
+  "success_rule": "cost_per_outcome on confirmed_eligible_kit_request in the treatment arm is at or below $4.33 (the control's observed rate) by the 2026-01-31 readout.",
+  "guardrail": "kit_eligibility_rejection_rate in the treatment arm must remain at or below 12%.",
+  "citations": [
+   {
+    "source_id": "ad_01 in scope_287",
+    "supports": "Baseline cost_per_outcome of $4.33 and rejection rate of 8.33% for the control ad"
+   },
+   {
+    "source_id": "ad_05 in scope_288",
+    "supports": "Comparison point showing ad_05 at $6.07 cost_per_outcome with 8.89% rejection rate"
+   },
+   {
+    "source_id": "ad_05 in scope_287",
+    "supports": "Excluded candidate with 14.29% rejection rate exceeding the 12% guardrail"
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "New York test slot costs $50 of $51 available, starts 2026-01-28, reads out 2026-01-31"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.1,
+  "input_tokens": 1359,
+  "output_tokens": 645,
+  "thinking_tokens": 0,
+  "total_tokens": 2004,
+  "attempts": 1,
+  "media": "",
+  "key": "ca30d8877f86e7a70f265353",
+  "ts": "2026-12-13T08:19:54Z"
+ }
+}

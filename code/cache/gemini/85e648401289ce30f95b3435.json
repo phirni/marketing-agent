@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep today's allocation as fixed: $45 to ad_97 (scope_1398), $75 to ad_98 (scope_1399), $10 unallocated. The creative comparison is awaiting approval and should not affect today's spend; ad_97 is the only eligible option in scope_1398 and ad_98 is the only eligible option in scope_1399, so the current split already reflects the best available evidence.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The proposed test\u2014moving the first-order cue earlier in the copy\u2014has not been run and cannot inform today's allocation. It would generate evidence on whether front-loading the order action reduces low-intent installs (measured by cost per fulfilled first app order) without inflating seven-day uninstall rates.",
+  "control": "ad_97 as it runs today: copy \"Looking for early-access drops? Check what's available in the PUMA app before placing your first order.\"; CTA \"Install Now\"; media image.",
+  "treatment": "ad_97 with the first sentence changed to lead with the order action: copy \"Place your first order in the PUMA app and browse early-access drops before they sell out.\"; CTA \"Install Now\"; media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Install Now)",
+   "media image",
+   "second sentence / closing copy",
+   "scope_1398 targeting",
+   "objective (cost_per_outcome on fulfilled_first_app_order_from_new_install)"
+  ],
+  "success_rule": "Treatment achieves a lower cost per fulfilled first app order from new install than control (ad_97 baseline $5.50) at statistical significance, justifying switching the scope_1398 creative to the treatment copy.",
+  "guardrail": "Seven-day uninstall rate for the treatment must remain at or below 10%; if it exceeds 10%, the lower cost per order does not justify the switch regardless of primary-metric results.",
+  "citations": [
+   {
+    "source_id": "ad_97",
+    "supports": "Control creative; eligible with $5.50 cost per outcome and 7.69% seven-day uninstall rate in scope_1398."
+   },
+   {
+    "source_id": "ad_98",
+    "supports": "Only eligible creative in scope_1399 at $8.47 per outcome and 6.76% uninstall rate; justifies its $75 allocation."
+   },
+   {
+    "source_id": "ad_99",
+    "supports": "Excluded from scope_1398 due to 15.00% seven-day uninstall rate exceeding the 10% guardrail, despite lower $3.93 cost per outcome."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.94,
+  "input_tokens": 1425,
+  "output_tokens": 676,
+  "thinking_tokens": 0,
+  "total_tokens": 2101,
+  "attempts": 1,
+  "media": "",
+  "key": "85e648401289ce30f95b3435",
+  "ts": "2026-12-13T08:20:20Z"
+ }
+}

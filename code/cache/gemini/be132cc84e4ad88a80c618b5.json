@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Approve ad_01 in scope_289 ($81) and ad_05 in scope_290 ($68) as today's allocation. The model-check opening test in New York City cannot run today: the test slot costs $50 but only $17 is unallocated (short $33). If the January 31 result deadline cannot be met, the test should be deferred until budget allows or the slot cost drops.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test would compare whether leading with a model-check prompt in the opening line lowers cost per confirmed eligible kit request versus the current generic safety framing.",
+  "control": "ad_01 (image): copy \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\"; CTA \"Learn More\"; media image.",
+  "treatment": "ad_01 (image) with first sentence changed to: \"Not sure which IKEA dresser model you own? Check your model and request the free anchoring kit.\" CTA \"Learn More\" and media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "second sentence of copy (\"Check your model and request the free anchoring kit.\")",
+   "offer terms (free anchoring kit)",
+   "ad_01 in scope_289 allocation ($81)",
+   "ad_05 in scope_290 allocation ($68)"
+  ],
+  "success_rule": "cost_per_outcome on confirmed_eligible_kit_request is lower than the $4.33 benchmark from ad_01 in scope_289",
+  "guardrail": "kit_eligibility_rejection_rate <= 12%",
+  "citations": [
+   {
+    "source_id": "ad_01 in scope_289",
+    "supports": "Baseline cost_per_outcome $4.33 and rejection rate 8.33% (eligible)"
+   },
+   {
+    "source_id": "ad_05 in scope_290",
+    "supports": "Eligible at $6.07 per outcome and 8.89% rejection rate"
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test slot costs $50 vs $17 available; short $33; not runnable today"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.65,
+  "input_tokens": 1381,
+  "output_tokens": 484,
+  "thinking_tokens": 0,
+  "total_tokens": 1865,
+  "attempts": 1,
+  "media": "",
+  "key": "be132cc84e4ad88a80c618b5",
+  "ts": "2026-12-13T08:22:01Z"
+ }
+}

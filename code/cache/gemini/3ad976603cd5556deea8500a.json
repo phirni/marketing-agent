@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The opening-copy test is not runnable by the February 25 readout: Standard reads out 2026-02-26 (after the deadline) and Accelerated needs 16 per arm but only 13 are approved. The buyer should continue running ad_24 as the control and revisit the test once additional enrollment slots are approved or the deadline is extended.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The only evidence is that ad_24 outperforms ad_25 on cost_per_outcome ($5.29 vs $7.40) and has a lower failed_guide_delivery_rate (4.65% vs 6.38%), but this is a full-version comparison between two different ads with different copy, audience framing, and guide edition \u2014 it does not isolate the effect of any single element change.",
+  "control": "ad_24: copy \"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\"; CTA \"Download\"; media image; placement in scope_1306.",
+  "treatment": "ad_24 with the first sentence of the copy changed to: \"Tired of duplicate API work across teams? Download Postman's platform engineering guide for ways to improve API ownership and governance.\" CTA \"Download\", media image, and placement remain identical.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label 'Download'",
+   "media image (PDF asset)",
+   "placement in scope_1306",
+   "second sentence of copy (unchanged)",
+   "offer terms (platform engineering guide, no price/discount change)"
+  ],
+  "success_rule": "cost_per_outcome on unique_confirmed_intended_guide_download is lower for the treatment than for the control at the same or better statistical confidence.",
+  "guardrail": "failed_guide_delivery_rate <= 8% for the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_24",
+    "supports": "Control ad copy, CTA, and current performance baseline ($5.29/outcome, 4.65% delivery failure)."
+   },
+   {
+    "source_id": "ad_25",
+    "supports": "Peer ad showing a different copy framing; not a controlled single-element comparison."
+   },
+   {
+    "source_id": "scope_1306",
+    "supports": "Placement and audience scope for both candidate ads."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.75,
+  "input_tokens": 1302,
+  "output_tokens": 592,
+  "thinking_tokens": 0,
+  "total_tokens": 1894,
+  "attempts": 1,
+  "media": "",
+  "key": "3ad976603cd5556deea8500a",
+  "ts": "2026-12-13T08:22:32Z"
+ }
+}

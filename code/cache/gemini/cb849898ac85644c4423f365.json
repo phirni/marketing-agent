@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements (ad_33 in scope_305 at $88, ad_34 in scope_306 at $82) up to their caps; the Mumbai test slot is not runnable today because it needs $56 but only $37 is available (short $19). Revisit the test once the budget gap closes or additional funds are approved.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The only evidence is mature observational data: ad_33 in scope_305 delivers $5.00/outcome at 6.38% return rate, and ad_34 in scope_306 delivers $7.14/outcome at 6.82% return rate. Neither directly tests whether leading with compatibility (phone-model check) outperforms the current colour-first framing.",
+  "control": "ad_33 as it runs today: copy \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\" with media image, no CTA.",
+  "treatment": "Same ad_33 layout and image, but the first sentence of the copy is changed to: \"Check your phone model first \u2014 then pick the Stack Leatherette colour that fits.\" CTA and media image remain identical.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "media image",
+   "CTA (none)",
+   "product (Stack Leatherette case)",
+   "offer terms (no price, discount, or quantity change)",
+   "placement scope (Mumbai test slot)"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_stack_case_order is at least 20% lower in the treatment arm than in the control arm, with statistical confidence at 95%.",
+  "guardrail": "eligible_case_return_rate in the treatment arm must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_33 in scope_305",
+    "supports": "Baseline cost_per_outcome ($5.00) and return rate (6.38%) for the control ad in the eligible placement."
+   },
+   {
+    "source_id": "ad_34 in scope_306",
+    "supports": "Alternative eligible placement benchmark ($7.14/outcome, 6.82% return rate) used for rollout allocation."
+   },
+   {
+    "source_id": "ad_34 in scope_305",
+    "supports": "Excluded from rollout due to 12.73% return rate exceeding the 10% guardrail."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.46,
+  "input_tokens": 1380,
+  "output_tokens": 624,
+  "thinking_tokens": 0,
+  "total_tokens": 2004,
+  "attempts": 1,
+  "media": "",
+  "key": "cb849898ac85644c4423f365",
+  "ts": "2026-12-13T08:22:25Z"
+ }
+}

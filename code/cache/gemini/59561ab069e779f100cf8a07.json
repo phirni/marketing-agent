@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The opening-copy test is not runnable by the February 25 readout: Standard reads out on February 26 (after the deadline) and Accelerated needs 16 per arm but only 13 are approved. The Postman team should continue running ad_24 as the control and revisit the test once additional approved slots are secured or the deadline is extended.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The only evidence is ad_24's standalone performance at $5.29 per outcome with a 4.65% failed-guide-delivery rate, which is below the 8% guardrail but does not establish a directional difference against any alternative copy.",
+  "control": "ad_24: copy \"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\"; CTA \"Download\"; media image; placement in scope_1306.",
+  "treatment": "ad_24 with the first sentence of the copy changed to: \"Tired of rebuilding the same API endpoints? Download Postman's platform engineering guide for ways to improve API ownership and governance.\" CTA \"Download\", media image, and placement in scope_1306 remain identical.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label 'Download'",
+   "media image",
+   "placement in scope_1306",
+   "PDF (platform engineering guide)",
+   "second sentence of copy"
+  ],
+  "success_rule": "cost_per_outcome on unique_confirmed_intended_guide_download is lower for the treatment than for the control ($5.29 baseline from ad_24).",
+  "guardrail": "failed_guide_delivery_rate must remain at or below 8% for the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_24",
+    "supports": "Control ad with current copy, CTA, and media; baseline cost_per_outcome of $5.29 and failed_guide_delivery_rate of 4.65%."
+   },
+   {
+    "source_id": "ad_25",
+    "supports": "Eligible alternative ad in same scope; not used as control but confirms scope_1306 has multiple eligible ads."
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test is not runnable today: Standard reads out 2026-02-26 (after deadline); Accelerated needs 16 per arm but only 13 are approved."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.89,
+  "input_tokens": 1302,
+  "output_tokens": 604,
+  "thinking_tokens": 0,
+  "total_tokens": 1906,
+  "attempts": 1,
+  "media": "",
+  "key": "59561ab069e779f100cf8a07",
+  "ts": "2026-12-13T08:20:38Z"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep ad_92 live \u2014 it is the only candidate meeting the \u226410% return-rate guardrail (9.35%). The completed comparison shows ad_173 delivers a lower cost per outcome ($5.65 vs $9.83) but misses the return guardrail (10.46%), and the assignment was not clean-randomized, so neither result can be fully credited to the copy change alone. A properly randomized follow-up test is needed to isolate the copy effect and explore a return-reducing framing.",
+  "what_comparison_supports": "The completed comparison (ab-test_161) shows ad_173 achieved 113 outcomes at $5.65 each versus ad_92's 65 outcomes at $9.83 each, but ad_173's return rate of 10.46% exceeds the 10% guardrail. Because the assignment was not described as randomized for every arm, the difference in outcomes and returns cannot be causally attributed to the added size-check line; the comparison supports only a whole-version difference between the two ad variants, not a clean element-level conclusion.",
+  "control": "ad_92: copy \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_92 with first sentence changed to: \"Check your usual Air Monarch IV size is in stock before you order.\" followed by \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"; CTA \"Shop Now\"; media image.",
+  "changed_element": "First sentence of the copy",
+  "held_fixed": [
+   "CTA (Shop Now)",
+   "Media image",
+   "Offer terms",
+   "Market (California)",
+   "Channel",
+   "Delivery settings",
+   "Body copy (second sentence unchanged)"
+  ],
+  "success_rule": "Cost per retained eligible Air Monarch IV order (after return window) is at or below $9.83 (ad_92's current rate) with a statistically significant improvement in outcome count at matched spend.",
+  "guardrail": "Eligible Air Monarch IV return rate \u2264 10%",
+  "citations": [
+   {
+    "source_id": "ab-test_161",
+    "supports": "Completed comparison showing ad_173 lower cost per outcome but higher return rate; assignment not clean-randomized so results cannot be causally attributed to the copy change."
+   },
+   {
+    "source_id": "ad_92",
+    "supports": "Current control ad meeting the return-rate guardrail at 9.35% with $9.83 cost per outcome."
+   },
+   {
+    "source_id": "ad_173",
+    "supports": "Variant with added size-check line showing 10.46% return rate (misses guardrail) and $5.65 cost per outcome."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.84,
+  "input_tokens": 1740,
+  "output_tokens": 595,
+  "thinking_tokens": 0,
+  "total_tokens": 2335,
+  "attempts": 1,
+  "media": "",
+  "key": "22f125e96fde3b296c200308",
+  "ts": "2026-12-13T08:20:14Z"
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements in Mumbai and Delhi NCR up to their applicable caps using the mature evidence (ad_33 in scope_305 at $5.00/outcome, ad_34 in scope_306 at $7.14/outcome). The Mumbai test slot is not runnable today: it requires $56 (two arms at $20 each plus $16 setup) but only $37 is available, a shortfall of $19. Revisit the test once additional budget frees up or the review date arrives.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test would show whether leading with phone-model compatibility in the first sentence reduces cost per retained eligible Stack Leatherette order compared to the current colour-first copy.",
+  "control": "ad_33 as it runs today: copy \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\" with media image, no CTA.",
+  "treatment": "ad_33 with the first sentence of the copy changed to: \"Check your phone model first \u2014 the Stack Leatherette case is built to fit it perfectly.\" The remainder of the ad (media image, no CTA) stays identical.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "media image",
+   "CTA (none)",
+   "product (Stack Leatherette case)",
+   "offer terms"
+  ],
+  "success_rule": "Treatment achieves a lower cost_per_outcome on retained_eligible_stack_case_order than control ($5.00 baseline from ad_33 in scope_305).",
+  "guardrail": "eligible_case_return_rate for the treatment arm must be <= 10%.",
+  "citations": [
+   {
+    "source_id": "ad_33 in scope_305",
+    "supports": "Baseline cost_per_outcome of $5.00 and eligible return rate of 6.38% for the control ad."
+   },
+   {
+    "source_id": "ad_34 in scope_305",
+    "supports": "Excluded from rollout due to 12.73% return rate exceeding the 10% guardrail."
+   },
+   {
+    "source_id": "ad_34 in scope_306",
+    "supports": "Eligible at $7.14/outcome with 6.82% return rate for Mumbai rollout allocation."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.41,
+  "input_tokens": 1431,
+  "output_tokens": 515,
+  "thinking_tokens": 0,
+  "total_tokens": 1946,
+  "attempts": 1,
+  "media": "",
+  "key": "4bd01ffab9327725a218bb4f",
+  "ts": "2026-12-13T08:20:34Z"
+ }
+}

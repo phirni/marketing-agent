@@ -1,0 +1,45 @@
+{
+ "response": {
+  "test_needed": "no",
+  "decision_today": "Approve ad_01 in scope_289 ($81) and ad_05 in scope_290 ($68); exclude ad_05 in scope_289 (14.29% rejection rate exceeds the 12% guardrail). The model-check opening test in New York City cannot run today: the test slot costs $50 but only $17 is unallocated, leaving a $33 shortfall. Revisit the test if additional budget becomes available before the January 31 deadline.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The candidate data shows whole-version cost-per-outcome differences (ad_01 at $4.33 vs ad_05 at $3.25 in scope_289), but these are full-version comparisons and cannot isolate which element drives the difference. The trust check confirms no completed comparison is available.",
+  "control": "",
+  "treatment": "",
+  "changed_element": "",
+  "held_fixed": [],
+  "success_rule": "N/A \u2014 test not runnable today due to $33 budget shortfall ($17 available vs $50 required for the New York City test slot).",
+  "guardrail": "kit_eligibility_rejection_rate <= 12%",
+  "citations": [
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "New York test slot costs $50 vs $17 available (short $33); test is not runnable today."
+   },
+   {
+    "source_id": "TODAY'S ALLOCATION",
+    "supports": "ad_01 in scope_289 $81; ad_05 in scope_290 $68; unallocated $17."
+   },
+   {
+    "source_id": "ad_05 in scope_289",
+    "supports": "kit_eligibility_rejection_rate 8/56 = 14.29% exceeds the 12% guardrail; excluded."
+   },
+   {
+    "source_id": "TRUST CHECK",
+    "supports": "No completed comparison in the brief."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.83,
+  "input_tokens": 1337,
+  "output_tokens": 447,
+  "thinking_tokens": 0,
+  "total_tokens": 1784,
+  "attempts": 1,
+  "media": "",
+  "key": "7a260ca176ebda802bb81be3",
+  "ts": "2026-12-13T08:20:01Z"
+ }
+}

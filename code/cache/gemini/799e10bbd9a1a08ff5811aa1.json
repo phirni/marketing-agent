@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_92 is the stronger performer at $4.54 per retained eligible Air Monarch IV order vs ad_93's $6.19, with a healthy 6.25% return rate well under the 10% guardrail. Run a creative test on ad_92's headline to try to close the cost-per-outcome gap further, borrowing the urgency framing from the New Balance peer ad (ad_95) without copying its discount terms.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The two current ads (ad_92, ad_93) show a whole-version difference in cost_per_outcome ($4.54 vs $6.19) and return rate (6.25% vs 7.35%), but this is a full-version comparison, so no single element can be credited for the gap.",
+  "control": "ad_92: copy \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_92 with the first sentence of the copy changed to: \"Available now \u2014 see today's sizes for the Nike Air Monarch IV.\" The second sentence and CTA remain unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media image",
+   "second sentence of copy (See available sizes for the Nike Air Monarch IV.)",
+   "offer terms",
+   "ad_92 in scope_1092 at $125"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_air_monarch_iv_order drops below $4.54 (ad_92's current rate) with statistical confidence.",
+  "guardrail": "eligible_air_monarch_iv_return_rate must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_92",
+    "supports": "Current control copy, CTA, and performance baseline ($4.54/outcome, 6.25% return rate)."
+   },
+   {
+    "source_id": "ad_93",
+    "supports": "Comparison ad showing higher cost_per_outcome ($6.19) and higher return rate (7.35%)."
+   },
+   {
+    "source_id": "ad_95",
+    "supports": "Peer New Balance ad whose urgency framing ('Valid in participating stores now through December 28, 2026') inspired adding time-availability language to the headline."
+   },
+   {
+    "source_id": "delivery_1977",
+    "supports": "Reference extract confirming ad_95's engagement_interaction metric (1269) and CPM context (972 clicks / 42723 impressions), used only as a framing inspiration, not a benchmark."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.88,
+  "input_tokens": 1555,
+  "output_tokens": 614,
+  "thinking_tokens": 0,
+  "total_tokens": 2169,
+  "attempts": 1,
+  "media": "",
+  "key": "799e10bbd9a1a08ff5811aa1",
+  "ts": "2026-12-13T08:19:58Z"
+ }
+}

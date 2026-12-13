@@ -1,0 +1,55 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Reserve the full $145 allocation on ad_197 in scope_1371; it is the only eligible creative and delivers a 27% lower cost per outcome ($23.07 vs $31.57) with a compliant transfer-failure rate (6.45%). The completed comparison is a full-version result (CTA and played window both differ), so it supports keeping ad_197 as-is but does not isolate which element drives the lift; the proposed follow-up test will isolate scene timing within the same creative to find further gains.",
+  "what_comparison_supports": "The full-version comparison (ab-test_612) shows ad_197 outperforms ad_196 on cost_per_outcome ($23.07 vs $31.57) and meets the guardrail (6.45% vs 7.35% transfer-failure rate). Because the arms differ in both CTA label ('Shop Now' vs 'Learn More') and played video window (7.20\u201311.60s vs 1.70\u20135.40s), the result credits the whole version, not any single element. ad_196 also fails two creative rules (no onscreen price, no four-line qualifier), making it ineligible regardless.",
+  "control": "ad_197 as currently running: video played 7.20\u201311.60s, CTA 'Shop Now', copy 'Check which of your household's unlocked phones qualify before transferring four lines.', onscreen text '$25 mo per line' (from 7.70s) and 'for 4 lines' (from 8.20s).",
+  "treatment": "ad_197 with one change: swap the order of the two video segments in the played window so that the segment showing the '$25 mo per line' price overlay (currently at 7.70s, segment video-segment_537) plays last instead of first. The new sequence plays the household/lifestyle scene first, then the price-and-qualifier scene last, ending on the strongest offer cue before the CTA.",
+  "changed_element": "the order or timing of a scene inside the played window",
+  "held_fixed": [
+   "CTA label 'Shop Now'",
+   "caption copy",
+   "onscreen text '$25 mo per line'",
+   "onscreen text 'for 4 lines'",
+   "audience (eligible randomized cohort)",
+   "placement (scope_1371)",
+   "offer terms",
+   "destination",
+   "video creative assets (same segments, reordered)"
+  ],
+  "success_rule": "cost_per_outcome on four_distinct_lines_active_and_ports_complete is at least 10% lower than the $23.07 baseline set by ad_197's current segment order.",
+  "guardrail": "number_transfer_failure_rate must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ab-test_612",
+    "supports": "Full-version comparison result: ad_197 $23.07/outcome vs ad_196 $31.57/outcome; both arms meet the 10% transfer-failure guardrail."
+   },
+   {
+    "source_id": "ad_197",
+    "supports": "Eligible creative with verified onscreen price ('$25 mo per line' at 7.70s) and four-line qualifier ('for 4 lines' at 8.20s); CTA 'Shop Now'; played window 7.20\u201311.60s."
+   },
+   {
+    "source_id": "ad_196",
+    "supports": "Ineligible creative: fails onscreen_text_present for both 'starting monthly price' and 'four-line qualifier'; CTA 'Learn More'; played window 1.70\u20135.40s."
+   },
+   {
+    "source_id": "video-segment_537",
+    "supports": "First segment (7.20\u20138.61s) contains the price overlay appearing at 7.70s; reordering this segment to last tests whether ending on the offer cue improves conversion."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 4.27,
+  "input_tokens": 2376,
+  "output_tokens": 903,
+  "thinking_tokens": 0,
+  "total_tokens": 3279,
+  "attempts": 1,
+  "media": "",
+  "key": "2e170ae27d94fecdb009fd20",
+  "ts": "2026-12-13T08:22:41Z"
+ }
+}

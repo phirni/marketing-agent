@@ -1,0 +1,49 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The completed comparison (ab-test_241) shows ad_210 at $6.07/outcome vs ad_211 at $8.21/outcome, but the trust check scopes this as a full-version difference (different edition, destination, and media), so no single element can be credited. Both arms passed the \u22648% delivery guardrail. Neither ad is currently rollout-ready because both fail creative rules (ad_210 shows a 'Platform Engineering for Financial Services' edition cover; ad_211 shows an 'API Platform Engineering' edition cover, neither is a general engineering PDF cover). A clean audience-message test on a compliant creative is needed before any spend.",
+  "what_comparison_supports": "The full-version comparison supports that the ad_210 package (Platform Engineering for Financial Services edition, delivery_2108) achieved a lower cost per outcome ($6.07 vs $8.21) and a comparable failed-guide-delivery rate (5.88% vs 5.56%) than the ad_211 package (API Platform Engineering edition, delivery_2107). Because both arms differ in edition, destination, and media asset, this result cannot be attributed to any single element such as copy, CTA, or image alone.",
+  "control": "ad_210 as it runs: copy 'Download the assigned Postman guide to managing API sprawl.', CTA 'Download', media image showing the 'Platform Engineering for Financial Services' PDF cover.",
+  "treatment": "ad_210 with one change: replace the first sentence of the copy with 'Download the Postman guide to governing API sprawl across your platform team.' CTA 'Download' and media image remain identical to the control.",
+  "changed_element": "The first sentence of the copy (audience message)",
+  "held_fixed": [
+   "CTA label 'Download'",
+   "Media image (PDF cover graphic)",
+   "Eligible randomized audience (US engineering)",
+   "Placement",
+   "Offer (guide download)",
+   "Destination",
+   "Delivery dates"
+  ],
+  "success_rule": "cost_per_outcome on unique_confirmed_intended_guide_download is at least 15% lower in the treatment arm than the control arm.",
+  "guardrail": "failed_guide_delivery_rate \u2264 8% in both arms.",
+  "citations": [
+   {
+    "source_id": "ab-test_241",
+    "supports": "Full-version comparison result: ad_210 $6.07/outcome, ad_211 $8.21/outcome; both arms meet \u22648% delivery guardrail; scope is full_version so no single element credited."
+   },
+   {
+    "source_id": "ad_210",
+    "supports": "Current control copy line 'Download the assigned Postman guide to managing API sprawl.' and CTA 'Download'; creative rule fail on edition-specific cover."
+   },
+   {
+    "source_id": "ad_211",
+    "supports": "Comparison arm copy and CTA identical to ad_210; creative rule fail on different edition-specific cover."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.64,
+  "input_tokens": 2111,
+  "output_tokens": 656,
+  "thinking_tokens": 0,
+  "total_tokens": 2767,
+  "attempts": 1,
+  "media": "",
+  "key": "beb781480432da93e4253b17",
+  "ts": "2026-12-13T08:20:29Z"
+ }
+}

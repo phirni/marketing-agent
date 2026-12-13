@@ -1,0 +1,44 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements in Dallas\u2013Fort Worth (ad_28, $96) and Houston (ad_29, $75) to their caps. The test slot in Dallas\u2013Fort Worth is not runnable today: $64 is needed but only $44 remains (short $20). Hold the test until additional budget is available.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test would compare whether adding an early-qualification cue to ad_28's copy reduces cost per outcome for households with fewer than four eligible phones.",
+  "control": "ad_28 (image). Copy: \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\" CTA: \"Shop Now\".",
+  "treatment": "ad_28 (image). Copy: \"Not sure you have four eligible phones? See which of your household's lines qualify for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\" CTA: \"Shop Now\".",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "second sentence of copy (Review the terms before transferring your numbers.)",
+   "media image",
+   "ad format (image)",
+   "offer terms",
+   "CTA label"
+  ],
+  "success_rule": "Switch to the treatment if cost_per_outcome on four_distinct_lines_active_and_ports_complete is lower than ad_28's current $3.58 per outcome.",
+  "guardrail": "number_transfer_failure_rate must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_28 in scope_301",
+    "supports": "Baseline cost_per_outcome of $3.58 and transfer failure rate of 7.55% for the control ad."
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test slot requires $64 but only $44 is available; short $20."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.36,
+  "input_tokens": 1457,
+  "output_tokens": 408,
+  "thinking_tokens": 0,
+  "total_tokens": 1865,
+  "attempts": 1,
+  "media": "",
+  "key": "fc7a2650d752751e5dd9fa2f",
+  "ts": "2026-12-13T08:20:26Z"
+ }
+}

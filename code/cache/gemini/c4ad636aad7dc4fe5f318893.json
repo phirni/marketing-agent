@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The test is not runnable today: the Mumbai test slot requires $56 ($20 per arm + $16 setup) but only $37 remains after funding the approved rollout placements, leaving a $19 shortfall. No completed comparison exists in the brief, so the compatibility-lead hypothesis is entirely unsettled. Fund the rollout placements as planned and revisit the test once additional budget becomes available.",
+  "what_comparison_supports": "No completed comparison exists. ad_33 in scope_305 shows $5.00 per outcome with a 6.38% return rate (eligible), and ad_34 in scope_306 shows $7.14 per outcome with a 6.82% return rate (eligible), but these are different ads in different scopes, not a controlled test of leading with compatibility. The hypothesis that a compatibility-first headline improves cost_per_outcome on retained eligible Stack Leatherette orders is untested.",
+  "control": "ad_33 as it runs today: copy \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\" with media image, no CTA.",
+  "treatment": "Same ad_33 layout and media image, but the first sentence of the copy is replaced with: \"Check your phone model first \u2014 the Stack Leatherette case is built to fit it perfectly.\" The remainder of the ad (image, colour-pick prompt, no CTA) stays identical.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "media image",
+   "CTA (none)",
+   "product (Stack Leatherette case)",
+   "offer terms",
+   "placement scope (Mumbai test slot)"
+  ],
+  "success_rule": "Treatment achieves a lower cost_per_outcome on retained eligible Stack Leatherette orders than control, with the difference large enough to justify switching.",
+  "guardrail": "Eligible case return rate for the treatment arm must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_33 in scope_305",
+    "supports": "Baseline cost_per_outcome of $5.00 and eligible return rate of 6.38% for the control ad."
+   },
+   {
+    "source_id": "ad_34 in scope_305",
+    "supports": "Excluded from consideration due to 12.73% return rate exceeding the 10% guardrail."
+   },
+   {
+    "source_id": "ad_34 in scope_306",
+    "supports": "Eligible at $7.14 per outcome and 6.82% return rate, but in a different scope; not a controlled comparison."
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test is not runnable today: Mumbai test slot costs $56 vs $37 available (short $19)."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.56,
+  "input_tokens": 1380,
+  "output_tokens": 609,
+  "thinking_tokens": 0,
+  "total_tokens": 1989,
+  "attempts": 1,
+  "media": "",
+  "key": "c4ad636aad7dc4fe5f318893",
+  "ts": "2026-12-13T08:20:33Z"
+ }
+}

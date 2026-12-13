@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Reserve the New York City test slot ($50 of $51 unallocated, starting 2026-01-28, reading out 2026-01-31) to test whether surfacing the eligible-model check in the first sentence of ad_01's copy lowers cost per confirmed eligible kit request. The existing evidence supports ad_01 as the eligible control at $4.33/outcome with an 8.33% rejection rate, but no completed comparison exists for the model-check-first framing, so this test is needed to settle it.",
+  "what_comparison_supports": "No completed comparison exists in the brief. ad_01 is the only eligible control in scope_287 at $4.33/outcome with 8.33% rejection rate; ad_05 in scope_287 is excluded (14.29% rejection exceeds the 12% guardrail); ad_05 in scope_288 is eligible but costs $6.07/outcome. None of these compare the model-check-first copy variant against the current ad_01 copy.",
+  "control": "ad_01 as it runs today: copy \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\"; CTA \"Learn More\"; media image.",
+  "treatment": "ad_01 with the first sentence of the copy changed to: \"Check your IKEA dresser model now\u2014then request your free anchoring kit.\" The remaining copy (\"Own an eligible IKEA dresser and need a replacement wall anchor?\"), CTA (\"Learn More\"), and media image stay identical.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "offer terms (free anchoring kit, eligibility requirements)",
+   "headline / on-screen text line",
+   "crop/framing of the product"
+  ],
+  "success_rule": "cost_per_outcome on confirmed_eligible_kit_request in the treatment arm is lower than the control benchmark of $4.33 per outcome, justifying a switch to the model-check-first copy.",
+  "guardrail": "kit_eligibility_rejection_rate in the treatment arm must remain at or below 12%.",
+  "citations": [
+   {
+    "source_id": "ad_01 in scope_287",
+    "supports": "Control benchmark: 21 outcomes on $91 ($4.33 each), rejection rate 8.33%, eligible."
+   },
+   {
+    "source_id": "ad_05 in scope_287",
+    "supports": "Excluded candidate: rejection rate 14.29% exceeds the 12% guardrail."
+   },
+   {
+    "source_id": "ad_05 in scope_288",
+    "supports": "Eligible but higher cost at $6.07/outcome; not the control."
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "New York test slot costs $50 of $51 available, starts 2026-01-28, reads out 2026-01-31."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.13,
+  "input_tokens": 1359,
+  "output_tokens": 693,
+  "thinking_tokens": 0,
+  "total_tokens": 2052,
+  "attempts": 1,
+  "media": "",
+  "key": "936b347f5491624a2fd1da53",
+  "ts": "2026-12-13T08:21:56Z"
+ }
+}

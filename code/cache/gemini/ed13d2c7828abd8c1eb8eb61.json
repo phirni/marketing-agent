@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements (ad_102 in scope_325 at $68, ad_101 in scope_326 at $71) up to their caps. The larger-product-crop test in Los Angeles is not runnable today: the separate test slot requires $54 ($27 per arm) but only $37 remains after rollout allocations, leaving a $17 shortfall. Revisit once additional budget is available.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The only evidence is that ad_102 outperforms ad_101 on cost per outcome in scope_325 ($5.05 vs $3.79) and ad_101 is excluded on the cancellation guardrail (10.71% > 8%). No data yet speaks to whether a larger product crop improves outcomes.",
+  "control": "ad_102 as it runs today: copy \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\" with current media image framing.",
+  "treatment": "ad_102 with the media image cropped tighter on the tiramisu drink product so the drink fills more of the frame (larger product crop), with no change to copy, CTA, or placement.",
+  "changed_element": "the crop/framing of the product",
+  "held_fixed": [
+   "copy text",
+   "CTA",
+   "placement (Los Angeles)",
+   "offer terms",
+   "ad_102 as the base creative"
+  ],
+  "success_rule": "cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order in the treatment arm is at least 20% lower than in the control arm, with each order ID counted once.",
+  "guardrail": "paid_pickup_cancellation_rate <= 8% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_102 in scope_325",
+    "supports": "Eligible candidate with $5.05 cost per outcome and 4.17% cancellation rate; selected as control."
+   },
+   {
+    "source_id": "ad_101 in scope_326",
+    "supports": "Eligible candidate funded in rollout at $71."
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test slot in Los Angeles costs $54 vs $37 available; short $17."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.62,
+  "input_tokens": 1537,
+  "output_tokens": 532,
+  "thinking_tokens": 0,
+  "total_tokens": 2069,
+  "attempts": 1,
+  "media": "",
+  "key": "ed13d2c7828abd8c1eb8eb61",
+  "ts": "2026-12-13T08:20:12Z"
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "case_id": "case_38",
+ "request": {
+  "case_id": "case_38",
+  "campaign_id": "campaign_15",
+  "question": "Which creative earns the next $145 when the client is optimizing for fulfilled featured multipack orders and caps the stock-related cancellation rate at 8%? Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-20",
+  "decision_deadline": "2026-12-23",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_67",
+   "scope_id": "scope_329",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_814"
+   ],
+   "spend": 1007.36,
+   "outcome_reports": [
+    "outcome-report_1628"
+   ],
+   "outcomes": 384,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_883"
+   ],
+   "sec": [
+    82,
+    1025
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3811944091486658,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_68",
+   "scope_id": "scope_329",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_815"
+   ],
+   "spend": 1007.36,
+   "outcome_reports": [
+    "outcome-report_1630"
+   ],
+   "outcomes": 304,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_884"
+   ],
+   "sec": [
+    48,
+    800
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3017789072426938,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_67",
+   "scope_id": "scope_330",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_816"
+   ],
+   "spend": 1259.2,
+   "outcome_reports": [
+    "outcome-report_1632"
+   ],
+   "outcomes": 480,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_885"
+   ],
+   "sec": [
+    49,
+    700
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3811944091486658,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_67",
+   "scope_id": "scope_330",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_67",
+   "scope_id": "scope_329",
+   "usd": 145.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_67@scope_329: $145 stopped by budget",
+  "ad_68@scope_329: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}"
+ ]
+}

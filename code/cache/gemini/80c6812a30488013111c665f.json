@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements (ad_102 in scope_325 at $68, ad_101 in scope_326 at $71) up to their caps; the $37 unallocated balance falls $17 short of the $54 needed for a two-arm test in Los Angeles at the $27-per-arm minimum. The larger-product-crop test cannot run today \u2014 revisit when the unallocated balance reaches $54 or a new budget cycle opens.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The only evidence is that ad_102 outperforms ad_101 on cost per outcome in scope_325 ($5.05 vs $3.79) and ad_101 is excluded in scope_325 for a cancellation rate above 8%. Nothing yet speaks to whether a larger product crop improves fulfilled paid featured tiramisu drink orders.",
+  "control": "ad_102 as it runs today: copy \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\" with the current media image at its existing crop/framing.",
+  "treatment": "Same ad_102 copy and CTA, but the media image is re-cropped to a larger product crop \u2014 the tiramisu drink fills approximately 70\u201380% of the frame (vs. the current framing), with the cup centered and no additional scene changes.",
+  "changed_element": "the crop/framing of the product",
+  "held_fixed": [
+   "copy text",
+   "CTA label",
+   "brand identity and visual style",
+   "offer terms (eligibility, price, quantity)",
+   "placement geography (Los Angeles test slot)"
+  ],
+  "success_rule": "Cost per fulfilled paid featured tiramisu drink order in the treatment arm is at least 15% lower than in the control arm, with each order ID counted once.",
+  "guardrail": "Paid pickup cancellation rate in the treatment arm must remain at or below 8%.",
+  "citations": [
+   {
+    "source_id": "ad_102 in scope_325",
+    "supports": "Eligible control candidate with $5.05 cost per outcome and 4.17% cancellation rate; selected as the base ad for the test."
+   },
+   {
+    "source_id": "ad_101 in scope_325",
+    "supports": "Excluded due to 10.71% cancellation rate exceeding the 8% guardrail; not used as control."
+   },
+   {
+    "source_id": "ad_101 in scope_326",
+    "supports": "Eligible rollout placement funded at $71; separate from the test slot."
+   },
+   {
+    "source_id": "ad_105",
+    "supports": "Peer format reference only (Gong cha Vietnam); no benchmark borrowed."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.78,
+  "input_tokens": 1497,
+  "output_tokens": 627,
+  "thinking_tokens": 0,
+  "total_tokens": 2124,
+  "attempts": 1,
+  "media": "",
+  "key": "80c6812a30488013111c665f",
+  "ts": "2026-12-13T08:22:07Z"
+ }
+}

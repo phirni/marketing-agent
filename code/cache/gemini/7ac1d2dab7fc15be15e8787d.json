@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Approve ad_01 in scope_289 ($81) and ad_05 in scope_290 ($68) as the next IKEA bookings; exclude ad_05 in scope_289 for exceeding the 12% kit_eligibility_rejection_rate guardrail (14.29%). The model-check opening test in New York City cannot run today: the test slot costs $50 but only $17 is unallocated (short $33). If the January 31 result deadline cannot be met, the test should be deferred to the next available slot rather than rushed.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test would compare whether leading with a model-check prompt (first sentence) lowers cost_per_outcome on confirmed_eligible_kit_request versus the current generic safety-framing opening.",
+  "control": "ad_01 (image) with copy: \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\" CTA \"Learn More\".",
+  "treatment": "ad_01 (image) with first sentence changed to: \"Not sure which IKEA dresser model you own? Check now and request your free anchoring kit.\" Remaining copy and CTA \"Learn More\" unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "offer terms (free anchoring kit, eligibility requirements)",
+   "second sentence and remaining copy",
+   "ad_01 in scope_289 allocation ($81)"
+  ],
+  "success_rule": "cost_per_outcome on confirmed_eligible_kit_request in New York City drops below $4.33 (ad_01's current benchmark) with statistical significance at the 95% confidence level.",
+  "guardrail": "kit_eligibility_rejection_rate must remain at or below 12% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_01 in scope_289",
+    "supports": "Current cost_per_outcome benchmark ($4.33) and eligible rejection rate (8.33%) used as control baseline."
+   },
+   {
+    "source_id": "ad_05 in scope_289",
+    "supports": "Excluded from approval: kit_eligibility_rejection_rate 14.29% exceeds the 12% guardrail."
+   },
+   {
+    "source_id": "ad_05 in scope_290",
+    "supports": "Approved booking at $6.07 per outcome with eligible rejection rate (8.89%)."
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test slot costs $50 vs $17 unallocated; not runnable today (short $33)."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.7,
+  "input_tokens": 1381,
+  "output_tokens": 569,
+  "thinking_tokens": 0,
+  "total_tokens": 1950,
+  "attempts": 1,
+  "media": "",
+  "key": "7ac1d2dab7fc15be15e8787d",
+  "ts": "2026-12-13T08:20:03Z"
+ }
+}

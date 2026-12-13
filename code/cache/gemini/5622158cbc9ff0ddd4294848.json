@@ -1,0 +1,55 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "No completed comparison exists in the brief, so the $4.54 vs $6.19 cost-per-outcome gap between ad_92 and ad_93 is not yet a validated result. The New Balance peer benchmark (delivery_1977) cannot be used as a target for cost_per_outcome on retained_eligible_air_monarch_iv_order; it can only inspire a creative framing idea. Launch a single-element test on ad_92's headline to borrow the New Balance urgency framing and see if it lowers cost per outcome.",
+  "what_comparison_supports": "Nothing \u2014 no completed comparison exists in the brief. The observed cost-per-outcome difference between ad_92 ($4.54) and ad_93 ($6.19) is descriptive, not a validated A/B result.",
+  "control": "ad_92: copy \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_92 with headline changed to: \"Shop the Nike Air Monarch IV \u2014 see available sizes now.\"; CTA \"Shop Now\"; media image unchanged.",
+  "changed_element": "first sentence of the copy (headline)",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media image",
+   "second sentence of copy (See available sizes for the Nike Air Monarch IV.)",
+   "ad_92 in scope_1092",
+   "allocation ($125)"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_air_monarch_iv_order drops below $4.54 (ad_92's current rate) with statistical confidence.",
+  "guardrail": "eligible_air_monarch_iv_return_rate must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_92",
+    "supports": "Current control copy, CTA, and cost-per-outcome baseline ($4.54) and return rate (6.25%)."
+   },
+   {
+    "source_id": "ad_93",
+    "supports": "Alternative copy reference; higher cost-per-outcome ($6.19) but still within return-rate guardrail (7.35%)."
+   },
+   {
+    "source_id": "delivery_1977",
+    "supports": "Peer ad (New Balance, ad_95) with urgency framing ('now through December 28, 2026') and direct CTA ('Get Directions'); 972 clicks / 42,723 impressions. Used as creative inspiration only \u2014 not a benchmark for cost_per_outcome."
+   },
+   {
+    "source_id": "outcome-report_4154",
+    "supports": "New Balance engagement_interaction metric (1,269); confirms peer outcome type differs from client's retained_eligible_air_monarch_iv_order."
+   },
+   {
+    "source_id": "outcome-report_4155",
+    "supports": "New Balance verified_in_store_footwear_sale metric (72); confirms peer outcome type differs from client's retained_eligible_air_monarch_iv_order."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.05,
+  "input_tokens": 1555,
+  "output_tokens": 753,
+  "thinking_tokens": 0,
+  "total_tokens": 2308,
+  "attempts": 1,
+  "media": "",
+  "key": "5622158cbc9ff0ddd4294848",
+  "ts": "2026-12-13T08:21:59Z"
+ }
+}

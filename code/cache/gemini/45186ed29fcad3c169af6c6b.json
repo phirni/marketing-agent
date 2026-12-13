@@ -1,0 +1,50 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Reserve the full $145 on ad_197 in scope_1371; it is the only eligible creative and delivered $23.07 per outcome vs. $31.57 for the excluded ad_196. The completed comparison is a full-version result (CTA and played window both differ), so it supports a whole-version advantage for ad_197 but cannot isolate which element drove the lift. A follow-up test on the single changed element below will help confirm whether the on-screen price/qualifier text is the primary driver.",
+  "what_comparison_supports": "The completed comparison (ab-test_612) is a full-version comparison: ad_197 and ad_196 differ in CTA label ('Shop Now' vs. 'Learn More'), played window (7.20\u201311.60s vs. 1.70\u20135.40s), and on-screen text presence. The whole-version result favors ad_197 ($23.07 vs. $31.57 per outcome; 26 vs. 19 outcomes on equal $599.76 spend). No single element can be credited from this comparison alone.",
+  "control": "ad_197 as it runs today: video with CTA 'Shop Now', caption 'Check which of your household's unlocked phones qualify before transferring four lines.', played window 7.20\u201311.60s, on-screen text '$25 mo per line' (from 7.70s) and 'for 4 lines' (from 8.20s).",
+  "treatment": "ad_197 with one change: remove the on-screen text '$25 mo per line' (currently visible 7.70\u201311.50s) and replace it with the on-screen text 'Four lines. One simple switch.' Keep the 'for 4 lines' qualifier text, CTA 'Shop Now', caption, played window, audience, placement, offer, and destination identical.",
+  "changed_element": "One on-screen text line: replace '$25 mo per line' with 'Four lines. One simple switch.'",
+  "held_fixed": [
+   "CTA label 'Shop Now'",
+   "Caption copy",
+   "Audience (eligible randomized DFW four-line cohort)",
+   "Placement (scope_1371)",
+   "Offer terms (credit after four eligible lines active and required transfers finish within seven days of ad click)",
+   "Destination",
+   "Played window 7.20\u201311.60s",
+   "On-screen text 'for 4 lines' (8.20\u201311.50s)"
+  ],
+  "success_rule": "cost_per_outcome on four_distinct_lines_active_and_ports_complete is at or below $23.07 (the current ad_197 benchmark) with statistical confidence.",
+  "guardrail": "number_transfer_failure_rate must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_197",
+    "supports": "Eligible creative; $23.07 per outcome; 26 outcomes; transfer failure rate 6.45%; on-screen text '$25 mo per line' at 7.70s and 'for 4 lines' at 8.20s; CTA 'Shop Now'."
+   },
+   {
+    "source_id": "ad_196",
+    "supports": "Excluded creative (onscreen_text_present rules failed); $31.57 per outcome; 19 outcomes; transfer failure rate 7.35%; CTA 'Learn More'."
+   },
+   {
+    "source_id": "ab-test_612",
+    "supports": "Full-version comparison result; arms differ in CTA and played window; whole-version advantage for ad_197; no single-element credit available."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.13,
+  "input_tokens": 2370,
+  "output_tokens": 839,
+  "thinking_tokens": 0,
+  "total_tokens": 3209,
+  "attempts": 1,
+  "media": "",
+  "key": "45186ed29fcad3c169af6c6b",
+  "ts": "2026-12-13T08:20:45Z"
+ }
+}

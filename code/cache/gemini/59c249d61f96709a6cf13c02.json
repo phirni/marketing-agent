@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements: ad_102 in scope_325 up to $68 and ad_101 in scope_326 up to $71, leaving $37 unallocated. The larger-product-crop test in Los Angeles is not runnable today because the separate test slot requires $54 ($27 per arm) but only $37 remains after rollout allocations \u2014 a $17 shortfall. Revisit once additional budget frees up or the review date arrives.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test would compare a larger product crop against the current ad_102 creative to determine whether a tighter visual focus on the tiramisu drink improves fulfilled paid order cost.",
+  "control": "ad_102 as it runs today: copy 'Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.' with the current media image at its existing crop/framing.",
+  "treatment": "ad_102 with one change: the product crop/framing is tightened so the tiramisu drink fills a larger portion of the image frame, making the drink the dominant visual element. All copy and CTA remain identical to control.",
+  "changed_element": "the crop/framing of the product",
+  "held_fixed": [
+   "copy text",
+   "CTA",
+   "branding",
+   "offer terms",
+   "placement type"
+  ],
+  "success_rule": "cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order is lower for the treatment arm than for the control arm at statistical significance.",
+  "guardrail": "paid_pickup_cancellation_rate must remain at or below 8% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_102 in scope_325",
+    "supports": "Eligible candidate with $5.05 cost per outcome and 4.17% cancellation rate; selected as control basis."
+   },
+   {
+    "source_id": "ad_101 in scope_326",
+    "supports": "Eligible candidate funded in rollout at $7.07 cost per outcome."
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test slot in Los Angeles costs $54 vs $37 available; short $17."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.54,
+  "input_tokens": 1537,
+  "output_tokens": 467,
+  "thinking_tokens": 0,
+  "total_tokens": 2004,
+  "attempts": 1,
+  "media": "",
+  "key": "59c249d61f96709a6cf13c02",
+  "ts": "2026-12-13T08:22:09Z"
+ }
+}

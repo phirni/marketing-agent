@@ -1,0 +1,52 @@
+{
+ "response": {
+  "test_needed": "optional",
+  "decision_today": "Approve ad_01 in scope_289 ($81) and ad_05 in scope_290 ($68); exclude ad_05 in scope_289 (14.29% rejection rate exceeds the 12% guardrail). The model-check opening test in New York City is not runnable today: the test slot costs $50 but only $17 is unallocated, leaving a $33 shortfall. If the January 31 result deadline cannot be met, the test should be deferred until budget allows.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The only evidence is observational: ad_01 achieves $4.33/outcome with an 8.33% rejection rate, while ad_05 in scope_290 achieves $6.07/outcome with an 8.89% rejection rate. These are different ads in different scopes, not a controlled comparison of a single element change.",
+  "control": "ad_01 (image): copy \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\"; CTA \"Learn More\"; media image.",
+  "treatment": "ad_01 (image): copy \"Own an eligible IKEA dresser? Check your model and request the free anchoring kit.\"; CTA \"Learn More\"; media image.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "second sentence of copy (Check your model and request the free anchoring kit.)",
+   "offer terms (free anchoring kit)",
+   "ad_01 in scope_289 allocation ($81)",
+   "ad_05 in scope_290 allocation ($68)"
+  ],
+  "success_rule": "cost_per_outcome on confirmed_eligible_kit_request drops below $4.33 (the current ad_01 benchmark) in New York City",
+  "guardrail": "kit_eligibility_rejection_rate <= 12%",
+  "citations": [
+   {
+    "source_id": "ad_01 in scope_289",
+    "supports": "Baseline cost_per_outcome of $4.33 and rejection rate of 8.33%"
+   },
+   {
+    "source_id": "ad_05 in scope_289",
+    "supports": "Excluded due to 14.29% rejection rate exceeding 12% guardrail"
+   },
+   {
+    "source_id": "ad_05 in scope_290",
+    "supports": "Eligible at $6.07/outcome and 8.89% rejection rate"
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test not runnable today: $50 slot cost vs $17 available (short $33)"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.99,
+  "input_tokens": 1389,
+  "output_tokens": 618,
+  "thinking_tokens": 0,
+  "total_tokens": 2007,
+  "attempts": 1,
+  "media": "",
+  "key": "e78ff607ceae4820e607d5a1",
+  "ts": "2026-12-13T08:20:05Z"
+ }
+}

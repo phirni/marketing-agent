@@ -1,0 +1,52 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_117 is the stronger performer at $5.15/outcome vs ad_118's $7.02, and both clear the 10% return guardrail. Run a creative test on ad_117's caption to see if a third-party credibility framing can push cost_per_outcome lower while keeping returns under 10%. The Anker peer benchmark (delivery_2014) is not usable as a cost target \u2014 it measures a different brand's retained_aeroclip_order, not retained_eligible_soundgear_clips_order.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The only evidence is two concurrent ads: ad_117 ($5.15/outcome, 8.33% return) and ad_118 ($7.02/outcome, 7.14% return). This is a whole-version difference between two distinct ads, not a controlled single-element comparison.",
+  "control": "ad_117 as it runs today: copy \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\"; CTA \"Shop now\"; media video.",
+  "treatment": "ad_117 with the first sentence of the caption changed to: \"Mrwhosetheboss tested the clearest open-ear clip-on earbuds for calls \u2014 see how JBL Soundgear Clips fit.\" The second sentence and all other elements remain identical.",
+  "changed_element": "the first sentence of the caption",
+  "held_fixed": [
+   "CTA label (Shop now)",
+   "media type (video)",
+   "second sentence of caption",
+   "ad_117 video creative",
+   "scope_1118 targeting",
+   "daily budget $150"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_soundgear_clips_order drops below $5.15 (ad_117's current rate) with statistical confidence.",
+  "guardrail": "eligible_soundgear_clips_return_rate must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_117",
+    "supports": "Current best-performing ad at $5.15/outcome and 8.33% return rate; serves as control."
+   },
+   {
+    "source_id": "ad_118",
+    "supports": "Secondary ad at $7.02/outcome and 7.14% return rate; confirms ad_117 is the stronger baseline."
+   },
+   {
+    "source_id": "ad_122",
+    "supports": "Peer creative idea: third-party credibility framing (\"Mrwhosetheboss Tested\") and superlative clarity claim inspired the treatment's first-sentence rewrite."
+   },
+   {
+    "source_id": "delivery_2014",
+    "supports": "Reference extract confirming ad_122's engagement data (1104 clicks / 32484 impressions); benchmark not usable for cost_per_outcome because outcome metric differs from client's retained_eligible_soundgear_clips_order."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.16,
+  "input_tokens": 1668,
+  "output_tokens": 666,
+  "thinking_tokens": 0,
+  "total_tokens": 2334,
+  "attempts": 1,
+  "media": "",
+  "key": "8ef09db7ffc3e95e38516335",
+  "ts": "2026-12-13T08:20:07Z"
+ }
+}

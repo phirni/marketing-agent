@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Allocate today's $130 per the fixed rollout: $45 to ad_97 (scope_1398), $75 to ad_98 (scope_1399), $10 unallocated. The creative comparison is awaiting approval and should not affect today's spend; once approved, the test below will inform whether moving the first-order cue earlier reduces low-intent installs.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The proposed test would provide evidence on whether surfacing the first-order cue earlier in the copy reduces low-intent installs (measured by cost per fulfilled first app order) while keeping uninstall rates within bounds.",
+  "control": "ad_97 as it runs today: copy \"Looking for early-access drops? Check what's available in the PUMA app before placing your first order.\"; CTA \"Install Now\"; media image.",
+  "treatment": "ad_97 with the first sentence of the copy changed to: \"Place your first order in the PUMA app and unlock early-access drops.\" The remaining copy, CTA (\"Install Now\"), and media image stay identical.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Install Now)",
+   "media image",
+   "second sentence / remaining copy",
+   "offer terms",
+   "scope_1398 targeting"
+  ],
+  "success_rule": "cost_per_outcome on fulfilled_first_app_order_from_new_install is lower for the treatment than the control at statistical significance (p < 0.05).",
+  "guardrail": "seven_day_uninstall_rate for the treatment must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_97",
+    "supports": "Control ad copy, CTA, and performance baseline ($5.50/outcome, 7.69% uninstall rate, eligible)."
+   },
+   {
+    "source_id": "ad_98",
+    "supports": "Second eligible ad in scope_1399 ($8.47/outcome, 6.76% uninstall rate) used in today's allocation."
+   },
+   {
+    "source_id": "ad_99",
+    "supports": "Excluded due to 15% seven_day_uninstall_rate exceeding the 10% guardrail; illustrates why the guardrail matters."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.61,
+  "input_tokens": 1425,
+  "output_tokens": 469,
+  "thinking_tokens": 0,
+  "total_tokens": 1894,
+  "attempts": 1,
+  "media": "",
+  "key": "62df9df94e50169c548d3234",
+  "ts": "2026-12-13T08:22:17Z"
+ }
+}

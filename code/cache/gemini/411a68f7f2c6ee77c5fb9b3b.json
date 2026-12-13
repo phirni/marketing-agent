@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Neither ad_210 nor ad_211 clears the placement today: ad_210 shows a 'Platform Engineering for Financial Services' edition cover (fails general-edition rule) and ad_211 shows an 'API Platform Engineering' edition cover (also fails). A compliant creative using a general engineering PDF cover must be produced and approved before any test can run. The completed comparison supports a whole-version difference only \u2014 ad_210's version achieved $6.07/outcome vs ad_211's $8.21/outcome \u2014 but because both arms differed in edition, destination, and media asset, no single element can be credited.",
+  "what_comparison_supports": "The full-version comparison (ab-test_241) shows that the ad_210 version (Platform Engineering for Financial Services edition, delivery_2108) delivered a lower cost per outcome ($6.07 vs $8.21) and a comparable failed_guide_delivery_rate (5.88% vs 5.56%, both under 8%). Because the arms differed in advertised edition, destination, and media asset simultaneously, this result supports only a whole-version preference for the ad_210 presentation; no individual element (headline, image, CTA) can be isolated as the driver.",
+  "control": "A new, placement-compliant creative that has not yet been produced: it must display a general engineering PDF cover (no industry-specific subtitle such as 'for Financial Services'), use the copy 'Download the assigned Postman guide to managing API sprawl.', CTA label 'Download', and link to the general engineering guide destination. This creative must pass the visual_present and onscreen_text_absent rules before the test launches. The control arm runs this cleared creative as-is.",
+  "treatment": "The same cleared creative with one change: replace the first sentence of the copy from 'Download the assigned Postman guide to managing API sprawl.' to 'Download the Postman guide to managing API sprawl \u2014 built for platform engineering teams.' The CTA label 'Download', the general engineering PDF cover image, the destination, the audience, and the placement all remain identical to the control.",
+  "changed_element": "The first sentence of the copy (audience message): adding 'built for platform engineering teams' to speak directly to the US engineering audience.",
+  "held_fixed": [
+   "CTA label 'Download'",
+   "General engineering PDF cover image (no industry-specific subtitle)",
+   "Destination (general engineering guide)",
+   "Eligible US engineering audience",
+   "Placement",
+   "Offer (free guide download)"
+  ],
+  "success_rule": "The treatment arm achieves a lower cost_per_outcome on unique_confirmed_intended_guide_download than the control arm, with the difference exceeding the natural variance observed in the completed comparison.",
+  "guardrail": "failed_guide_delivery_rate must remain at or below 8% in both arms.",
+  "citations": [
+   {
+    "source_id": "ad_210",
+    "supports": "ad_210 shows 'Platform Engineering for Financial Services' cover, failing the general-edition visual rule; its version achieved $6.07/outcome in ab-test_241."
+   },
+   {
+    "source_id": "ad_211",
+    "supports": "ad_211 shows 'API Platform Engineering' cover, also failing the general-edition visual rule; its version achieved $8.21/outcome in ab-test_241."
+   },
+   {
+    "source_id": "ab-test_241",
+    "supports": "Full-version comparison: ad_210 version outperformed ad_211 version on cost_per_outcome ($6.07 vs $8.21); both arms met the 8% failed_guide_delivery_rate guardrail."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.01,
+  "input_tokens": 2125,
+  "output_tokens": 799,
+  "thinking_tokens": 0,
+  "total_tokens": 2924,
+  "attempts": 1,
+  "media": "",
+  "key": "411a68f7f2c6ee77c5fb9b3b",
+  "ts": "2026-12-13T08:20:31Z"
+ }
+}

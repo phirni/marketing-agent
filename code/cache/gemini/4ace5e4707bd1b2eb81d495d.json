@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The completed comparison (ab-test_219) cannot credit the new opening line to the copy change because automatic audience expansion contaminated assignment after the first treatment block; the observed $4.58 vs $8.46 cost-per-outcome difference is not attributable. A new test with clean first-install assignment is needed before promoting the added opening line. Today, continue running ad_13 at $130 in scope_137 and brief the clean retest.",
+  "what_comparison_supports": "ab-test_219 shows a whole-version difference between the two delivery blocks (ad_13 at $8.46/outcome vs ad_146 at $4.58/outcome), but the assignment was contaminated by automatic audience expansion that replaced the first-install roster with a general Seattle install pool mid-delivery. No single element\u2014including the added opening line\u2014can be credited or ruled out from this comparison.",
+  "control": "ad_13: copy \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\"; CTA \"Install Now\"; media video.",
+  "treatment": "ad_13 with one change: prepend the opening line to the caption so it reads \"Choose a pickup time in the Starbucks app before you leave. On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\" CTA, media, and all other copy remain identical to ad_13.",
+  "changed_element": "The first sentence of the caption (one new line prepended before the existing copy).",
+  "held_fixed": [
+   "CTA label (Install Now)",
+   "media (video)",
+   "offer terms (participating store, pickup time, Starbucks app)",
+   "market (Seattle)",
+   "channel",
+   "original body copy of ad_13"
+  ],
+  "success_rule": "cost_per_outcome on first_fulfilled_attributed_app_order is at least 20% lower for the treatment than for the control, with clean first-install assignment confirmed for the full delivery window.",
+  "guardrail": "seven_day_uninstall_rate <= 10% for the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ab-test_219",
+    "supports": "Completed comparison showing ad_13 vs ad_146 results but assignment contaminated by automatic audience expansion; difference cannot be credited to the copy change."
+   },
+   {
+    "source_id": "ad_13",
+    "supports": "Current rollout-ready control ad copy, CTA, and media."
+   },
+   {
+    "source_id": "ad_146",
+    "supports": "Treatment ad with the added opening line that the prior test attempted to evaluate."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.54,
+  "input_tokens": 1754,
+  "output_tokens": 571,
+  "thinking_tokens": 0,
+  "total_tokens": 2325,
+  "attempts": 1,
+  "media": "",
+  "key": "4ace5e4707bd1b2eb81d495d",
+  "ts": "2026-12-13T08:20:18Z"
+ }
+}
