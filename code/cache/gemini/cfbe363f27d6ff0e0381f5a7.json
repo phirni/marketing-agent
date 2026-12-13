@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep the current $70/$50 split; ad_131 leads on cost-per-outcome ($6.50 vs $9.10) and both sit within the 10% failure-rate guardrail. The draft-to-publish sequencing question is unsettled\u2014no completed comparison exists\u2014so run the test below once the shared cap is confirmed at $120.",
+  "what_comparison_supports": "Nothing yet. No completed comparison exists in the brief; the test is awaiting approval. The existing performance data shows ad_131 outperforms ad_132 on cost-per-outcome but does not address whether placing the draft-to-publish step before the high-level benefit improves outcomes.",
+  "control": "ad_131 as it runs today: copy \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\" CTA \"Learn More\" media image.",
+  "treatment": "ad_131 with the first sentence reordered so the draft-to-publish step leads: copy \"Take your first campaign from draft to published. New to LinkedIn Campaign Manager? Use the sandbox exercise to get started.\" CTA \"Learn More\" media image.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "offer terms (sandbox exercise, first campaign)",
+   "scope_1433 targeting",
+   "shared cap amount ($120)"
+  ],
+  "success_rule": "cost_per_outcome on verified_first_sandbox_campaign_published is at least 10% lower in the treatment than in the control over the test window.",
+  "guardrail": "first_sandbox_publish_failure_rate must remain at or below 10% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_131",
+    "supports": "Control copy, CTA, and media; current cost-per-outcome $6.50 and failure rate 8.33%"
+   },
+   {
+    "source_id": "ad_132",
+    "supports": "Peer cost-per-outcome $9.10 and failure rate 6.94% for context"
+   },
+   {
+    "source_id": "TRUST CHECK",
+    "supports": "No completed comparison exists; the sequencing question is unsettled"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.34,
+  "input_tokens": 1391,
+  "output_tokens": 489,
+  "thinking_tokens": 0,
+  "total_tokens": 1880,
+  "attempts": 1,
+  "media": "",
+  "key": "cfbe363f27d6ff0e0381f5a7",
+  "ts": "2026-12-13T08:24:02Z"
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_41 is the stronger performer at $6.18 per outcome vs ad_42's $8.43, and its return rate (7.69%) is well within the 10% guardrail. Run a creative test on ad_41's caption to see if a peer-inspired social-proof framing can lower cost_per_outcome further while keeping returns under 10%.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The peer ad (ad_44, Google Pixel) cannot serve as a benchmark because its outcome metric (completed_messaging_feature_demo / engagement_interaction) does not match the client's retained_eligible_fold8_switcher_order. The only usable signal is the internal ad_41 vs ad_42 comparison, which supports a whole-version difference favoring ad_41 on cost_per_outcome.",
+  "control": "ad_41 as it runs now: copy \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\"; CTA \"Learn More\"; media video.",
+  "treatment": "Same ad_41 video, CTA, and targeting, but replace the first sentence of the caption with: \"Your group chats just got an upgrade. See how conversations carry over to the Galaxy Z Fold8.\" The second sentence remains unchanged.",
+  "changed_element": "the first sentence of the caption",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media (video)",
+   "second sentence of caption",
+   "targeting and audience",
+   "offer terms",
+   "ad_41 video creative"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_fold8_switcher_order is lower for the treatment than the $6.18 baseline set by ad_41 at statistically significant confidence (p < 0.05).",
+  "guardrail": "eligible_fold8_return_rate <= 10% for the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_41",
+    "supports": "Baseline cost_per_outcome $6.18 and return rate 7.69%; control creative for the test."
+   },
+   {
+    "source_id": "ad_42",
+    "supports": "Comparison arm at $8.43 per outcome; confirms ad_41 is the stronger control."
+   },
+   {
+    "source_id": "ad_44",
+    "supports": "Peer creative idea: social-proof framing ('Your inner circle just got brighter') that celebrates the user's existing social graph as the hook. This inspired the treatment's 'Your group chats just got an upgrade' opener."
+   },
+   {
+    "source_id": "delivery_2064",
+    "supports": "Reference extract confirming ad_44's engagement metrics (3045 clicks / 141135 impressions) but not usable as a benchmark due to mismatched outcome metric."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.86,
+  "input_tokens": 1545,
+  "output_tokens": 621,
+  "thinking_tokens": 0,
+  "total_tokens": 2166,
+  "attempts": 1,
+  "media": "",
+  "key": "da492e4285f443ea998fc205",
+  "ts": "2026-12-13T08:23:54Z"
+ }
+}

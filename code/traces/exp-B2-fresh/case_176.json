@@ -1,0 +1,138 @@
+{
+ "case_id": "case_176",
+ "request": {
+  "case_id": "case_176",
+  "campaign_id": "campaign_09",
+  "question": "Can we use Google Pixel to set an engagement target for the next creative test? Which client spend still makes sense for retained Fold8 switcher orders? Use delivery_2064 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+  "as_of": "2026-03-28",
+  "decision_deadline": "2026-03-31",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_41",
+   "scope_id": "scope_1154",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2061"
+   ],
+   "spend": 1205.36,
+   "outcome_reports": [
+    "outcome-report_4331"
+   ],
+   "outcomes": 195,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2116"
+   ],
+   "sec": [
+    39,
+    507
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.16177739430543572,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_42",
+   "scope_id": "scope_1154",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2062"
+   ],
+   "spend": 1205.36,
+   "outcome_reports": [
+    "outcome-report_4333"
+   ],
+   "outcomes": 143,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2117"
+   ],
+   "sec": [
+    55,
+    693
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.11863675582398621,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_42",
+   "scope_id": "scope_1155",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2063"
+   ],
+   "spend": 1419.6,
+   "outcome_reports": [
+    "outcome-report_4335"
+   ],
+   "outcomes": 325,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2118"
+   ],
+   "sec": [
+    48,
+    624
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.22893772893772896,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_42",
+   "scope_id": "scope_1155",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_41",
+   "scope_id": "scope_1154",
+   "usd": 160.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_41@scope_1154: $160 stopped by budget",
+  "ad_42@scope_1154: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_41\", \"B: ad_41 with a line borrowing the peer's angle: \\u201cYour inner circle just got brighter.\\u201d\"], \"varied\": [\"first line of the copy (peer-inspired)\"], \"held_fixed\": [\"audience\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Set the target from the client's own control arm, not the peer extract. Switch to B only if cost per retained eligible fold8 switcher order falls and eligible fold8 return rate stays <= 10% after both arms settle.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"ad_41 is the stronger performer at $6.18 per outcome vs ad_42's $8.43, and its return rate (7.69%) is well within the 10% guardrail. Run a creative test on ad_41's caption to see if a peer-inspired social-proof framing can lower cost_per_outcome further while keeping returns under 10%.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The peer ad (ad_44, Google Pixel) cannot serve as a benchmark because its outcome metric (completed_messaging_feature_demo / engagement_interaction) does not match the client's retained_eligible_fold8_switcher_order. The only usable signal is the internal ad_41 vs ad_42 comparison, which supports a whole-version difference favoring ad_41 on cost_per_outcome.\", \"control\": \"ad_41 as it runs now: copy \\\"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\\\"; CTA \\\"Learn More\\\"; media video.\", \"treatment\": \"Same ad_41 video, CTA, and targeting, but replace the first sentence of the caption with: \\\"Your group chats just got an upgrade. See how conversations carry over to the Galaxy Z Fold8.\\\" The second sentence remains unchanged.\", \"changed_element\": \"the first sentence of the caption\", \"held_fixed\": [\"CTA label (Learn More)\", \"media (video)\", \"second sentence of caption\", \"targeting and audience\", \"offer terms\", \"ad_41 video creative\"], \"success_rule\": \"cost_per_outcome on retained_eligible_fold8_switcher_order is lower for the treatment than the $6.18 baseline set by ad_41 at statistically significant confidence (p < 0.05).\", \"guardrail\": \"eligible_fold8_return_rate <= 10% for the treatment arm.\", \"citations\": [{\"source_id\": \"ad_41\", \"supports\": \"Baseline cost_per_outcome $6.18 and return rate 7.69%; control creative for the test.\"}, {\"source_id\": \"ad_42\", \"supports\": \"Comparison arm at $8.43 per outcome; confirms ad_41 is the stronger control.\"}, {\"source_id\": \"ad_44\", \"supports\": \"Peer creative idea: social-proof framing ('Your inner circle just got brighter') that celebrates the user's existing social graph as the hook. This inspired the treatment's 'Your group chats just got an upgrade' opener.\"}, {\"source_id\": \"delivery_2064\", \"supports\": \"Reference extract confirming ad_44's engagement metrics (3045 clicks / 141135 impressions) but not usable as a benchmark due to mismatched outcome metric.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

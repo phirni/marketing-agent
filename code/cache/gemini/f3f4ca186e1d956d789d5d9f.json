@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "optional",
+  "decision_today": "Run ad_12 in scope_1335 at $130 \u2014 it is the only version that passes the signed placement note (text-only media, pickup-time promise in copy, CTA 'Install Now'). ad_13 is excluded because the placement requires text-only media and ad_13 serves video, regardless of its creative evidence. If a future test is commissioned for this placement, the suggested wording change is below.",
+  "what_comparison_supports": "No completed comparison exists in the brief. ad_12 and ad_13 show identical cost_per_outcome ($7.04) and identical outcome counts (104), but ad_13 is ineligible for this placement due to a creative rule failure (video media where text-only is required). No performance comparison between the two is valid for this placement.",
+  "control": "ad_12: copy \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\"; CTA \"Install Now\"; media none (text only)",
+  "treatment": "ad_12 with first sentence changed to: \"Short on time? Order in the Starbucks app and choose a pickup time at a participating store.\"; CTA \"Install Now\"; media none (text only)",
+  "changed_element": "the first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Install Now)",
+   "media type (text only)",
+   "second sentence of copy (Order in the Starbucks app and choose a pickup time at a participating store.)",
+   "placement (scope_1335)",
+   "offer terms"
+  ],
+  "success_rule": "cost_per_outcome on first_fulfilled_attributed_app_order is at or below $7.04 (current ad_12 benchmark)",
+  "guardrail": "seven_day_uninstall_rate <= 10%",
+  "citations": [
+   {
+    "source_id": "ad_12 in scope_1335 [verified_pass]",
+    "supports": "ad_12 passes all three placement rules: text-only media, pickup-time promise in copy, CTA equals Install Now"
+   },
+   {
+    "source_id": "ad_13 in scope_1335 [verified_fail]",
+    "supports": "ad_13 fails the media_type rule because served media is video, making it ineligible for this text-only placement"
+   },
+   {
+    "source_id": "ad_12 in scope_1335",
+    "supports": "Current performance: 104 outcomes on $732.08 ($7.04 each); seven_day_uninstall_rate 6.52%"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.74,
+  "input_tokens": 1768,
+  "output_tokens": 554,
+  "thinking_tokens": 0,
+  "total_tokens": 2322,
+  "attempts": 1,
+  "media": "",
+  "key": "f3f4ca186e1d956d789d5d9f",
+  "ts": "2026-12-13T08:24:04Z"
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The completed comparison (ab-test_409) is a full-version comparison: ad_213 achieved $14.07/outcome vs ad_212 at $19.15/outcome, but ad_213 fails the creative rule (dresser upright, drawers closed), so only the whole-version difference is creditable, not any single element. ad_212 is the only rollout-ready ad and can go live today at $120 in scope_1281; the follow-up test below proposes a single-element change to improve its cost_per_outcome.",
+  "what_comparison_supports": "The full-version comparison (ab-test_409) supports that ad_213's presentation delivered a lower cost_per_outcome ($14.07 vs $19.15) with both arms meeting the rejection-rate guardrail (8.82% and 9.80%, both <=12%). Because the arms used different media assets, this credit belongs to the whole version only; no single element (copy, CTA, or image detail) can be isolated as the driver. The guardrail is met in both arms, so the cost difference is the open question.",
+  "control": "ad_212: image showing a white dresser tilted forward with the bottom three drawers pulled open, revealing their contents; copy \"Check your dresser model before you request IKEA's free wall-anchoring kit.\"; CTA \"Learn More\"; destination unchanged.",
+  "treatment": "ad_212 with one change: replace the first sentence of the copy with \"Your dresser could tip\u2014here's how to keep it safe.\" The remaining copy (\"...before you request IKEA's free wall-anchoring kit.\"), the tilted-dresser-with-open-drawers image, the CTA \"Learn More\", the audience, placement, offer, and destination all stay identical to the control.",
+  "changed_element": "First sentence of the copy",
+  "held_fixed": [
+   "CTA label 'Learn More'",
+   "Image: tilted dresser with open drawers visible (required by creative rule ad-limit_898)",
+   "Audience",
+   "Placement (scope_1281)",
+   "Offer (free wall-anchoring kit)",
+   "Destination",
+   "Remaining copy after the first sentence"
+  ],
+  "success_rule": "cost_per_outcome on confirmed_eligible_kit_request drops below $19.15 (the control's current rate) with statistical confidence.",
+  "guardrail": "kit_eligibility_rejection_rate <= 12%.",
+  "citations": [
+   {
+    "source_id": "ab-test_409",
+    "supports": "Full-version comparison: ad_213 $14.07/outcome vs ad_212 $19.15/outcome; both arms meet rejection-rate guardrail; scope is full_version so only whole-version difference is creditable."
+   },
+   {
+    "source_id": "ad-limit_898",
+    "supports": "Creative rule requires tilted dresser with open drawers visible in the actual image; ad_212 passes, ad_213 fails."
+   },
+   {
+    "source_id": "ad_212",
+    "supports": "Rollout-ready ad with verified_pass creative; copy and CTA as stated."
+   },
+   {
+    "source_id": "ad_213",
+    "supports": "Excluded due to creative rule failure (dresser upright, drawers closed)."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.07,
+  "input_tokens": 2002,
+  "output_tokens": 735,
+  "thinking_tokens": 0,
+  "total_tokens": 2737,
+  "attempts": 1,
+  "media": "",
+  "key": "ac3d344df7f859b6d56f46e8",
+  "ts": "2026-12-13T08:23:58Z"
+ }
+}

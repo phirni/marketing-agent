@@ -1,0 +1,53 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The completed comparison supports a whole-version cost advantage for ad_213 ($14.07 vs $19.15 per outcome), but ad_213 fails the safety creative rule (dresser upright, drawers closed), so it cannot go live. Ad_212 is the only rollout-ready creative and can go live today at $19.15/outcome; the follow-up test below targets a single-element edit to ad_212's copy to try to close the cost gap while keeping the compliant visual.",
+  "what_comparison_supports": "The full-version comparison (ab-test_409) shows ad_213 delivered 49 outcomes at $14.07 each versus ad_212's 36 outcomes at $19.15 each, both with rejection rates well under the 12% guardrail. Because the arms used different media assets (full_version scope), this supports only a whole-version difference\u2014no single element (copy, CTA, or image) can be credited in isolation. Ad_213's lower cost is real but unusable because its image fails the safety rule requiring a tilted dresser with open drawers visible.",
+  "control": "ad_212 as currently served: copy 'Check your dresser model before you request IKEA's free wall-anchoring kit.', CTA 'Learn More', image showing a white dresser tilted forward with the bottom three drawers pulled open (verified_pass on ad-limit_898).",
+  "treatment": "ad_212 with one change to the first sentence of the copy: replace 'Check your dresser model before you request IKEA's free wall-anchoring kit.' with 'Your dresser could tip\u2014claim IKEA's free wall-anchoring kit today.' All other elements (CTA 'Learn More', tilted-dresser-with-open-drawers image, placement, audience, destination, offer) remain identical to the control.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label 'Learn More'",
+   "media image (tilted dresser with open drawers visible)",
+   "placement (New York wall-anchoring)",
+   "audience",
+   "offer (free wall-anchoring kit)",
+   "destination",
+   "trafficking note compliance"
+  ],
+  "success_rule": "cost_per_outcome on confirmed_eligible_kit_request is at or below $16.00 (midpoint between ad_213's $14.07 and ad_212's $19.15), demonstrating a meaningful improvement over the current rollout-ready creative.",
+  "guardrail": "kit_eligibility_rejection_rate <= 12%",
+  "citations": [
+   {
+    "source_id": "ab-test_409",
+    "supports": "Whole-version comparison: ad_213 $14.07/outcome (49 outcomes), ad_212 $19.15/outcome (36 outcomes); both arms meet the 12% rejection guardrail."
+   },
+   {
+    "source_id": "ad-limit_898",
+    "supports": "ad_212 verified_pass: image shows tilted dresser with open drawers, compliant with safety creative rule."
+   },
+   {
+    "source_id": "ad-limit_897",
+    "supports": "ad_213 verified_fail: dresser upright with closed drawers, fails safety creative rule\u2014cannot go live despite lower cost."
+   },
+   {
+    "source_id": "ad_212",
+    "supports": "Current rollout-ready creative copy and CTA used as control baseline."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.02,
+  "input_tokens": 1953,
+  "output_tokens": 759,
+  "thinking_tokens": 0,
+  "total_tokens": 2712,
+  "attempts": 1,
+  "media": "",
+  "key": "0f279e10edab2cc39be92b2e",
+  "ts": "2026-12-13T08:23:56Z"
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_212",
+    "element": "media_image",
+    "proposed_change": "Keep the tilted-dresser-with-open-drawers image. It passes the creative rule (ad-limit_898) and is the only rollout-eligible arm. Consider testing a brighter or higher-contrast version of the same safety visual to improve engagement without risking the visual_present rule.",
+    "reference": "ad-limit_898: visual_present 'tilted dresser with open drawers visible in the actual image' -> pass: The visual shows a white dresser tilted forward with the bottom three drawers pulled open, revealing their contents.",
+    "source_id": "ad_212",
+    "support": "established",
+    "support_note": "ab-test_409 completed comparison: ad_212 (tilted dresser) is the only arm that passes the creative rule and can go live. Its cost_per_outcome is $19.15 with rejection rate 9.80% (<=12%)."
+   },
+   {
+    "ad_variant_id": "ad_213",
+    "element": "media_image",
+    "proposed_change": "Do not ship. The image shows an upright dresser with closed drawers, failing the required visual_present rule. Replace with a tilted-dresser-with-open-drawers image before any future test.",
+    "reference": "ad-limit_897: visual_present 'tilted dresser with open drawers visible in the actual image' -> fail: The white dresser visible in the background is upright and its drawers are closed.",
+    "source_id": "ad_213",
+    "support": "established",
+    "support_note": "ab-test_409 confirmed ad_213 fails the creative rule despite lower cost_per_outcome ($14.07). It cannot go live regardless of performance."
+   },
+   {
+    "ad_variant_id": "ad_212",
+    "element": "headline_copy",
+    "proposed_change": "Test a shorter, more action-oriented headline (e.g., 'Is your dresser tip-over safe? Get your free anchor kit.') to improve CTR and lower cost_per_outcome from $19.15 while keeping the safety message.",
+    "reference": "Current copy: 'Check your dresser model before you request IKEA's free wall-anchoring kit.' \u2014 12 words, passive framing.",
+    "source_id": "ad_212",
+    "support": "hypothesis",
+    "support_note": "No completed comparison tested copy variation. A/B test needed: vary headline only, keep tilted-dresser image, measure cost_per_outcome with rejection rate <=12%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_212_current: headline 'Check your dresser model before you request IKEA's free wall-anchoring kit.' + tilted-dresser image",
+    "ad_212_variant: headline 'Is your dresser tip-over safe? Get your free anchor kit.' + same tilted-dresser image"
+   ],
+   "varied": [
+    "headline_copy"
+   ],
+   "held_fixed": [
+    "media_image (tilted dresser with open drawers)",
+    "CTA 'Learn More'",
+    "audience (eligible randomized NY wall-anchoring cohort)",
+    "placement (scope_1281)",
+    "offer (free wall-anchoring kit)",
+    "destination",
+    "delivery dates",
+    "budget $120/day"
+   ],
+   "decision_rule": "Ship the variant if cost_per_outcome on confirmed_eligible_kit_request is lower than $19.15 AND kit_eligibility_rejection_rate remains <=12%. If variant cost_per_outcome >= $19.15 or rejection rate >12%, retain current headline."
+  },
+  "answer_note": "COMPLETED COMPARISONS: ab-test_409 compared two arms. Arm 1 (ad_213, delivery_2238): upright dresser image, $14.07/outcome, 8.82% rejection \u2014 FAILS creative rule (visual_present). Arm 2 (ad_212, delivery_2239): tilted dresser with open drawers, $19.15/outcome, 9.80% rejection \u2014 PASSES creative rule. WHAT CHANGED: the media image (tilted vs. upright dresser). The completed comparison establishes that ad_212 is the only rollout-ready creative. WHAT CAN GO LIVE TODAY: ad_212 in scope_1281 at $120/day \u2014 it passes all creative rules, meets the secondary limit (9.80% <= 12%), and delivers confirmed eligible kit requests at $19.15 each. The proposed follow-up test varies only the headline copy on the rollout-ready ad_212 to attempt to lower cost_per_outcome while preserving the compliant image."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.55,
+  "input_tokens": 1508,
+  "output_tokens": 958,
+  "thinking_tokens": 0,
+  "total_tokens": 2466,
+  "attempts": 1,
+  "media": "",
+  "key": "46f6f291546185223eb61a73",
+  "ts": "2026-12-13T08:24:01Z"
+ }
+}

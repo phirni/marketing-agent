@@ -59,3 +59,14 @@ Treatment specificity, causal support and feasibility are reported separately as
 The eight holdout cases are a locked regression set (already inspected). case_88 (start date before the slot) and case_68
 (peer discount copied into the treatment) are known baseline failures used to verify the fix. A clean generalization
 estimate, if time allows, uses fresh cases drawn after B is frozen, without inspecting A or B first.
+
+## Fresh cases (drawn 2026-12-13 with seed 20261213 after B2 was frozen; key written before either output was inspected)
+
+| case | role | asked for a test? | what should be in a good answer |
+|---|---|---|---|
+| case_176 Samsung (peer) | peer-inspired | idea required, test optional | Google Pixel extract (delivery_2064) is not a benchmark; idea from framing only, no copied Pixel offer or claim |
+| case_409 IKEA NYC | offer-sensitive (offer must stay fixed) | yes | ab-test_409 changed the presentation → full-version credit only; one edit on rollout-ready ad_213 inside the trafficking note's clearance, approved cue/offer/CTA fixed; no cost claim |
+| case_351 Apple | no-test | no | no proposed test |
+| case_495 LinkedIn | random-test | yes (draft question) | shared cap $120 binds; comparison: draft-to-publish step before the benefit, on one ad, one change; does not affect today's spend; no cost claim |
+| case_432 Cadbury | random-test | conditional | ad_21's cohort has no settled count of zero, so **no follow-up test for ad_21**; commit what is supported |
+| case_570 Starbucks | random-test | wording change for later | caption-only placement: the version without attached media is the one that qualifies; one wording change keeping the pickup-time promise and Install Now; no new offer |
