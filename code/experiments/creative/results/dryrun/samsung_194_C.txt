@@ -1,0 +1,21 @@
+Ad ad_194 (Samsung, campaign ad)
+Copy: Explore what you can do on the Galaxy Z Fold8.
+CTA button: Learn More
+Media: video, 15.02 s long.
+Visual input provided to you: the full video file with its audio track.
+Played window in case_216's placement (delivery delivery_2084): 7.80-12.00 s of the video. Segment metrics:
+  video-segment_519: 7.80-9.15 s, playbacks 14918->11785, CTA clicks 54
+  video-segment_520: 9.15-10.79 s, playbacks 11785->9249, CTA clicks 91
+  video-segment_521: 10.79-12.00 s, playbacks 9249->8204, CTA clicks 73
+Played window in case_456's placement (delivery delivery_2269): 7.80-12.00 s of the video. Segment metrics:
+  video-segment_525: 7.80-9.15 s, playbacks 14918->11785, CTA clicks 54
+  video-segment_526: 9.15-10.79 s, playbacks 11785->9249, CTA clicks 91
+  video-segment_527: 10.79-12.00 s, playbacks 9249->8204, CTA clicks 73
+Signed placement rules to check (one verdict per case):
+- case_216 [ad-limit_784]: Signed trafficking handoff for both trial variants in this placement. This renewal is for the cast-led opening in the teaser slot. The “Samsung presents” introduction must be visible in the served window. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.
+  Client goal for case_216: cost_per_outcome on retained_eligible_fold8_switcher_order; secondary limit eligible_fold8_return_rate <= 10%.
+- case_456 [ad-limit_790]: Signed trafficking handoff for both trial variants in this placement. Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.
+  Client goal for case_456: cost_per_outcome on retained_eligible_fold8_switcher_order; secondary limit eligible_fold8_return_rate <= 10%.
+Client question (context): The California Fold8 team wants to renew one of the two edits actually shown to switchers. Check the video playback window and check the current brief for the placement. How much of the observed lift can the team use, and what should a follow-up isolate? Count one paid, fulfilled Fold8 switcher order per eligible household after the returns window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audien
+
+[full media attached: media/samsung/fold8-quick-share-2640137879781161.mp4]

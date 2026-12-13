@@ -1,0 +1,137 @@
+{
+ "case_id": "case_551",
+ "request": {
+  "case_id": "case_551",
+  "campaign_id": "campaign_29",
+  "question": "Which creative earns the next $125 when the client is optimizing for first submitted reviews of passing agent changes and caps the first exercise test failure rate at 12%? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-10",
+  "decision_deadline": "2026-10-13",
+  "budget_usd": "125",
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_135",
+   "scope_id": "scope_613",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1248"
+   ],
+   "spend": 307.74,
+   "outcome_reports": [
+    "outcome-report_2618"
+   ],
+   "outcomes": 66,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1317"
+   ],
+   "sec": [
+    26,
+    200
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": false,
+   "efficiency": 0.21446675765256384,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_136",
+   "scope_id": "scope_613",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1249"
+   ],
+   "spend": 307.74,
+   "outcome_reports": [
+    "outcome-report_2620"
+   ],
+   "outcomes": 51,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1318"
+   ],
+   "sec": [
+    26,
+    260
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1657243127315266,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_135",
+   "scope_id": "scope_614",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1250"
+   ],
+   "spend": 384.66,
+   "outcome_reports": [
+    "outcome-report_2622"
+   ],
+   "outcomes": 84,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1319"
+   ],
+   "sec": [
+    33,
+    300
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.21837466853844953,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_135",
+   "scope_id": "scope_613",
+   "why": "secondary metric misses the limit"
+  },
+  {
+   "ad_id": "ad_135",
+   "scope_id": "scope_614",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_136",
+   "scope_id": "scope_613",
+   "usd": 125.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_136@scope_613: $125 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": []
+}

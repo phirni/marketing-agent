@@ -1,0 +1,104 @@
+{
+ "case_id": "case_636",
+ "request": {
+  "case_id": "case_636",
+  "campaign_id": "campaign_30",
+  "question": "The release-notes team can reserve an experiment at $25 of media for each arm. First book the current Copilot ad with mature results up to the Northeast rollout cap. Draft a controlled test of the sentence about verification and tell the buyer how much room remains above the experiment's minimum. A rollout success is an attributed new install followed by a first assigned workflow whose output is verified.",
+  "as_of": "2026-11-22",
+  "decision_deadline": "2026-11-25",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "6"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_139",
+   "scope_id": "scope_327",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": "ad-limit_69",
+   "pair_cap": 90.0,
+   "deliveries": [
+    "delivery_810"
+   ],
+   "spend": 80.0,
+   "outcome_reports": [
+    "outcome-report_1620"
+   ],
+   "outcomes": 19,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_879"
+   ],
+   "sec": [
+    1,
+    20
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2375,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_142",
+   "scope_id": "scope_327",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_811"
+   ],
+   "spend": 80.0,
+   "outcome_reports": [
+    "outcome-report_1622"
+   ],
+   "outcomes": 22,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_880"
+   ],
+   "sec": [
+    2,
+    24
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": false,
+   "efficiency": 0.275,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_142",
+   "scope_id": "scope_327",
+   "why": "secondary metric misses the limit"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_139",
+   "scope_id": "scope_327",
+   "usd": 90.0,
+   "reason": "stopped by ad limit ad-limit_69",
+   "projected": null
+  }
+ ],
+ "unallocated": 60.0,
+ "blockers": [
+  "ad_139@scope_327: $90 stopped by ad limit ad-limit_69"
+ ],
+ "alternatives": [],
+ "ab_tests": []
+}

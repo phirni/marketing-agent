@@ -1,0 +1,144 @@
+{
+ "case_id": "case_58",
+ "request": {
+  "case_id": "case_58",
+  "campaign_id": "campaign_28",
+  "question": "Decide whether Texas should finance the newer LinkedIn sandbox ad for the next enrollment. Reconstruct the assigned-arm readout and verify what has actually passed the first-publication check. Say how to revise the comparison or what to wait for if the edit is not ready. Count one first sandbox campaign that passes publication verification per eligible marketer.",
+  "as_of": "2026-08-28",
+  "decision_deadline": "2026-08-31",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_131",
+   "scope_id": "scope_241",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_697"
+   ],
+   "spend": 615.9,
+   "outcome_reports": [
+    "outcome-report_1450"
+   ],
+   "outcomes": 55,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_795"
+   ],
+   "sec": [
+    28,
+    315
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.08930021107322618,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_184",
+   "scope_id": "scope_241",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_698",
+    "delivery_699"
+   ],
+   "spend": 615.9,
+   "outcome_reports": [
+    "outcome-report_5213",
+    "outcome-report_5215"
+   ],
+   "outcomes": null,
+   "outcome_status": "pending",
+   "secondary_reports": [
+    "secondary-report_796",
+    "secondary-report_797"
+   ],
+   "sec": [
+    50,
+    570
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": null,
+   "notes": [
+    "pooled 2 deliveries"
+   ]
+  },
+  {
+   "ad_id": "ad_132",
+   "scope_id": "scope_242",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_700"
+   ],
+   "spend": 523.5,
+   "outcome_reports": [
+    "outcome-report_1456"
+   ],
+   "outcomes": 135,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_798"
+   ],
+   "sec": [
+    35,
+    410
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.25787965616045844,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_184",
+   "scope_id": "scope_241",
+   "why": "primary outcome pending at cutoff"
+  },
+  {
+   "ad_id": "ad_132",
+   "scope_id": "scope_242",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_131",
+   "scope_id": "scope_241",
+   "usd": 120.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_131@scope_241: $120 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_58"
+ ]
+}

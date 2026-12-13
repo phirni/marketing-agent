@@ -1,0 +1,104 @@
+{
+ "case_id": "case_35",
+ "request": {
+  "case_id": "case_35",
+  "campaign_id": "campaign_17",
+  "question": "The cheaper West Midlands Renault dealer has stopped taking appointments. Use the two signed ad limits to place today's $70. Then tell the dealer which route you would ask to reopen to absorb the unused money and support that request with the historical cost per attended drive for both ads. Treat an attended drive in the featured trim as one result per eligible business.",
+  "as_of": "2026-04-15",
+  "decision_deadline": "2026-04-19",
+  "budget_usd": "70",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "18"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_75",
+   "scope_id": "scope_126",
+   "eligible": true,
+   "scope_cap": 70.0,
+   "limit_id": "ad-limit_07",
+   "pair_cap": 0.0,
+   "deliveries": [
+    "delivery_521"
+   ],
+   "spend": 45.0,
+   "outcome_reports": [
+    "outcome-report_1042"
+   ],
+   "outcomes": 15,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_582"
+   ],
+   "sec": [
+    2,
+    20
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3333333333333333,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_76",
+   "scope_id": "scope_126",
+   "eligible": true,
+   "scope_cap": 70.0,
+   "limit_id": "ad-limit_08",
+   "pair_cap": 50.0,
+   "deliveries": [
+    "delivery_522"
+   ],
+   "spend": 60.0,
+   "outcome_reports": [
+    "outcome-report_1044"
+   ],
+   "outcomes": 12,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_583"
+   ],
+   "sec": [
+    2,
+    20
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_75",
+   "scope_id": "scope_126",
+   "why": "ad limit ad-limit_07 allows $0"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_76",
+   "scope_id": "scope_126",
+   "usd": 50.0,
+   "reason": "stopped by ad limit ad-limit_08",
+   "projected": null
+  }
+ ],
+ "unallocated": 20.0,
+ "blockers": [
+  "ad_76@scope_126: $50 stopped by ad limit ad-limit_08"
+ ],
+ "alternatives": [],
+ "ab_tests": []
+}

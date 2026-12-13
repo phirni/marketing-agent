@@ -1,0 +1,135 @@
+{
+ "case_id": "case_486",
+ "request": {
+  "case_id": "case_486",
+  "campaign_id": "campaign_14",
+  "question": "The account team credits a single creative edit for the improvement in eligible attributed first app opens. What can we claim and where could we repeat it? Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-18",
+  "decision_deadline": "2026-09-20",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "5"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_165",
+   "scope_id": "scope_183",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_609"
+   ],
+   "spend": 614.18,
+   "outcome_reports": [
+    "outcome-report_1274"
+   ],
+   "outcomes": 189,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_701"
+   ],
+   "sec": [
+    24,
+    552
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.30772737633918396,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_63",
+   "scope_id": "scope_183",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_608"
+   ],
+   "spend": 614.18,
+   "outcome_reports": [
+    "outcome-report_1272"
+   ],
+   "outcomes": 91,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_700"
+   ],
+   "sec": [
+    15,
+    410
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1481650330521997,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_64",
+   "scope_id": "scope_184",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_610"
+   ],
+   "spend": 522.06,
+   "outcome_reports": [
+    "outcome-report_1276"
+   ],
+   "outcomes": 224,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_702"
+   ],
+   "sec": [
+    21,
+    609
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.4290694556181282,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_64",
+   "scope_id": "scope_184",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_165",
+   "scope_id": "scope_183",
+   "usd": 140.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_165@scope_183: $140 stopped by budget",
+  "ad_63@scope_183: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_486"
+ ]
+}

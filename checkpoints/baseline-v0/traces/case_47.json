@@ -1,0 +1,135 @@
+{
+ "case_id": "case_47",
+ "request": {
+  "case_id": "case_47",
+  "campaign_id": "campaign_13",
+  "question": "The account team credits a single creative edit for the improvement in first verified two-channel cross-posts. What can we claim and where could we repeat it? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-10",
+  "decision_deadline": "2026-04-13",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_162",
+   "scope_id": "scope_177",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_600"
+   ],
+   "spend": 453.12,
+   "outcome_reports": [
+    "outcome-report_1256"
+   ],
+   "outcomes": 104,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_692"
+   ],
+   "sec": [
+    40,
+    372
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.22951977401129944,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_58",
+   "scope_id": "scope_177",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_599"
+   ],
+   "spend": 453.12,
+   "outcome_reports": [
+    "outcome-report_1254"
+   ],
+   "outcomes": 48,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_691"
+   ],
+   "sec": [
+    40,
+    356
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1059322033898305,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_61",
+   "scope_id": "scope_178",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_601"
+   ],
+   "spend": 385.16,
+   "outcome_reports": [
+    "outcome-report_1258"
+   ],
+   "outcomes": 124,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_693"
+   ],
+   "sec": [
+    44,
+    396
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.32194412711600373,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_61",
+   "scope_id": "scope_178",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_162",
+   "scope_id": "scope_177",
+   "usd": 135.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_162@scope_177: $135 stopped by budget",
+  "ad_58@scope_177: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_47"
+ ]
+}

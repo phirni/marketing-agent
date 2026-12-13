@@ -1,0 +1,133 @@
+{
+ "case_id": "case_236",
+ "request": {
+  "case_id": "case_236",
+  "campaign_id": "campaign_03",
+  "question": "Seattle has one pickup slot left. Which existing version can we book under the latest placement approval? Use the clip itself and the video segment report to recommend what to bring into the opening of a later test. Count only first paid app orders from attributed installs once a participating store fulfills them.",
+  "as_of": "2026-06-04",
+  "decision_deadline": "2026-06-06",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_12",
+   "scope_id": "scope_1179",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": "ad-limit_629",
+   "pair_cap": 130.0,
+   "deliveries": [
+    "delivery_2098"
+   ],
+   "spend": 666.32,
+   "outcome_reports": [
+    "outcome-report_4408"
+   ],
+   "outcomes": 104,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2147"
+   ],
+   "sec": [
+    24,
+    368
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.15608116220434626,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_13",
+   "scope_id": "scope_1179",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": "ad-limit_626",
+   "pair_cap": 105.0,
+   "deliveries": [
+    "delivery_2097"
+   ],
+   "spend": 666.32,
+   "outcome_reports": [
+    "outcome-report_4406"
+   ],
+   "outcomes": 104,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2146"
+   ],
+   "sec": [
+    32,
+    408
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.15608116220434626,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_146",
+   "scope_id": "scope_1180",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2099"
+   ],
+   "spend": 753.52,
+   "outcome_reports": [
+    "outcome-report_4410"
+   ],
+   "outcomes": 152,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2148"
+   ],
+   "sec": [
+    55,
+    750
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.20171992780549952,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_146",
+   "scope_id": "scope_1180",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_12",
+   "scope_id": "scope_1179",
+   "usd": 130.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_12@scope_1179: $130 stopped by budget",
+  "ad_13@scope_1179: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": []
+}

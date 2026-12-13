@@ -1,0 +1,135 @@
+{
+ "case_id": "case_435",
+ "request": {
+  "case_id": "case_435",
+  "campaign_id": "campaign_18",
+  "question": "The Atlanta grocery account needs one approved first-basket creative. The archive includes masters with shared footage. Inspect the served playback windows and the latest handoff. Explain what ran, what the trial measured, and a clean next test for the placement. Count the first paid and fulfilled grocery order once per eligible customer. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-07-03",
+  "decision_deadline": "2026-07-07",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_220",
+   "scope_id": "scope_1289",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": "ad-limit_946",
+   "pair_cap": 160.0,
+   "deliveries": [
+    "delivery_2250"
+   ],
+   "spend": 664.08,
+   "outcome_reports": [
+    "outcome-report_5277"
+   ],
+   "outcomes": 110,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2276"
+   ],
+   "sec": [
+    32,
+    432
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1656426936513673,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_221",
+   "scope_id": "scope_1289",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": "ad-limit_945",
+   "pair_cap": 160.0,
+   "deliveries": [
+    "delivery_2249"
+   ],
+   "spend": 664.08,
+   "outcome_reports": [
+    "outcome-report_5276"
+   ],
+   "outcomes": 82,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2275"
+   ],
+   "sec": [
+    24,
+    376
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12347909890374653,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_83",
+   "scope_id": "scope_1290",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2251"
+   ],
+   "spend": 520.26,
+   "outcome_reports": [
+    "outcome-report_4731"
+   ],
+   "outcomes": 150,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2277"
+   ],
+   "sec": [
+    60,
+    774
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2883173797716526,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_83",
+   "scope_id": "scope_1290",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_220",
+   "scope_id": "scope_1289",
+   "usd": 160.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_220@scope_1289: $160 stopped by budget",
+  "ad_221@scope_1289: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_435"
+ ]
+}

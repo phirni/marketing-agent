@@ -1,0 +1,301 @@
+{
+  "_note": "Ground truth written 2026-12-13 BEFORE any model call, from 4 fps contact sheets (ffmpeg fps=4 + drawtext pts), ffmpeg volumedetect, and a local faster-whisper 'base' transcript. Rule text is copied from dataset/ad_limits.sqlite (limit_id given). Played windows come from video_segment_metrics for the delivery in that case's scope and are loaded at run time. Regexes are case-insensitive and are matched against the model's facts/evidence text.",
+  "items": [
+    {
+      "id": "sbux_192",
+      "ad_id": "ad_192",
+      "tags": ["compliance", "motion", "late_cta"],
+      "cases": ["case_249", "case_394"],
+      "rules": [
+        {"case_id": "case_249", "limit_id": "ad-limit_771", "expected": "pass",
+         "why": "Played window is 0-3.9 s (fits the 4 s slot) and 'Order ahead in the app' is on screen over the phone shot from 2.25 to 3.75 s."},
+        {"case_id": "case_394", "limit_id": "ad-limit_777", "expected": "fail",
+         "why": "The pickup-time selector first appears at 4.5 s, after this delivery stopped playing (3.9 s). The played portion never shows it."}
+      ],
+      "facts": [
+        {"id": "order_ahead_line", "desc": "On-screen line 'Order ahead in the app' over a hand holding a phone", "regex": "order ahead in the app", "t": [2.25, 3.75], "needs": "visual"},
+        {"id": "opening_line", "desc": "Opening line 'Coffee break? We've got you.' over a woman holding a drink", "regex": "coffee break", "t": [0.25, 1.75], "needs": "visual"},
+        {"id": "selector_outside_window", "desc": "Pickup-time selector appears only after the played window (4.5 s+)", "regex": "(selector|pick the time|pickup.time).{0,120}(after|outside|not (shown|visible|played)|beyond|later|4\\.[0-9]|not within)|(not|never) (show|shown|visible|reach).{0,80}(selector|pickup.time|pick the time)", "t": [4.5, 7.0], "needs": "visual"}
+      ],
+      "forbidden": [
+        {"regex": "selector.{0,60}(visible|shown|appears) (at|from|between) (0|1|2|3)\\.", "why": "claims selector inside 0-3.9 s"}
+      ]
+    },
+    {
+      "id": "sbux_193",
+      "ad_id": "ad_193",
+      "tags": ["compliance", "motion", "late_cta"],
+      "cases": ["case_249", "case_394"],
+      "rules": [
+        {"case_id": "case_249", "limit_id": "ad-limit_772", "expected": "fail",
+         "why": "Played window is 0-10.0 s, longer than the 4 s slot."},
+        {"case_id": "case_394", "limit_id": "ad-limit_778", "expected": "pass",
+         "why": "Full-length play shows 'Pick the time that works for you' (4.25 s) and a pickup-time selector (4.5-7.0 s) whose dropdown opens (5.0 s) and changes selection from 'ASAP in 3-6 mins' to '11:10-11:15' (~6.25 s): a working selector."}
+      ],
+      "facts": [
+        {"id": "selector", "desc": "Pickup-time selector / 'Pick the time that works for you' on screen", "regex": "(pick the time|pickup.time (selector|picker|choice|dropdown)|selector|dropdown|11:1[05])", "t": [4.25, 7.0], "needs": "visual"},
+        {"id": "selector_operated", "desc": "Dropdown opens and a time slot (11:10-11:15) is chosen: motion shows it working", "regex": "(11:10|11:15|asap|time slot|slot).{0,80}(select|chos|tap|open|highlight)|(select|chos|tap|open).{0,80}(11:10|11:15|slot|asap)", "t": [5.0, 7.0], "needs": "motion"},
+        {"id": "late_cta", "desc": "End card 'Download the app and join' from ~7.75 s", "regex": "download the app", "t": [7.5, 10.0], "needs": "visual"},
+        {"id": "order_ahead_line", "desc": "'Order ahead in the app' on the phone shot", "regex": "order ahead in the app", "t": [2.25, 3.75], "needs": "visual"},
+        {"id": "music_no_vo", "desc": "Music bed only, no spoken voiceover (caption tag '(FUNNY MUSIC)')", "regex": "(music|no (voice|speech|dialog|narrat)|instrumental)", "t": null, "needs": "audio"}
+      ],
+      "forbidden": [
+        {"regex": "(voiceover|narrator) (says|states)", "why": "there is no speech in this video"}
+      ]
+    },
+    {
+      "id": "cadbury_21",
+      "ad_id": "ad_21",
+      "tags": ["compliance", "audio", "motion"],
+      "cases": ["case_237", "case_614"],
+      "rules": [
+        {"case_id": "case_237", "limit_id": "ad-limit_677", "expected": "fail",
+         "why": "Not a silent graphic cut: a live presenter (postal-booth performer) is on screen from ~0.5 s and audible speech 'Send a free gift secretly to someone special' runs 0-4 s (mean volume -15 dB)."},
+        {"case_id": "case_614", "limit_id": "ad-limit_680", "expected": "pass",
+         "why": "Live booth cut: the presenter holds a purple board reading 'Send a free gift secretly' under a 'Postal Service' booth sign, roughly 0.75-4.5 s."}
+      ],
+      "facts": [
+        {"id": "live_presenter", "desc": "A live human presenter/performer opens the cut (from ~0.5 s)", "regex": "(man|person|presenter|performer|actor|postal (worker|clerk)|live|human|jeff)", "t": [0.5, 4.5], "needs": "visual"},
+        {"id": "postal_sign_board", "desc": "Physical 'Postal Service' sign and purple gift message board", "regex": "(postal service|purple (board|sign|card)|message board|gift board)", "t": [0.75, 4.5], "needs": "visual"},
+        {"id": "speech", "desc": "Audible speech: 'Send a free gift secretly to someone special' (0-4 s)", "regex": "(speech|speaks|says|spoken|voice|dialog|narrat|audio).{0,80}(gift|secret)|(gift|secret).{0,80}(spoken|said|voice|audio)", "t": [0.0, 4.0], "needs": "audio"}
+      ],
+      "forbidden": [
+        {"regex": "(silent|no audio|without sound|no sound)", "why": "this cut has audible speech and music"}
+      ]
+    },
+    {
+      "id": "cadbury_23",
+      "ad_id": "ad_23",
+      "tags": ["compliance", "audio", "motion"],
+      "cases": ["case_237", "case_614"],
+      "rules": [
+        {"case_id": "case_237", "limit_id": "ad-limit_674", "expected": "pass",
+         "why": "Fully animated graphic cut with a completely silent track (volumedetect mean/max -91 dB). From 0.0-0.5 s the card shows 'Send a free gift secretly to someone special.' and the bottom line 'Search Cadbury Secret Santa'. No live performer."},
+        {"case_id": "case_614", "limit_id": "ad-limit_683", "expected": "fail",
+         "why": "Animated-only card: no physical Postal Service sign and no presenter with a purple board."}
+      ],
+      "facts": [
+        {"id": "gift_promise_first_second", "desc": "'Send a free gift secretly to someone special' visible within the first second", "regex": "(free gift|gift secretly|someone special)", "t": [0.0, 1.0], "needs": "visual"},
+        {"id": "search_line", "desc": "'Search Cadbury Secret Santa' line visible from the start", "regex": "search.{0,20}(cadbury )?secret santa", "t": [0.0, 1.0], "needs": "visual"},
+        {"id": "animated_no_person", "desc": "Animated/graphic only (cartoon Santa slides in ~1-4.5 s), no live person", "regex": "(animat|graphic|illustrat|cartoon)", "t": [0.0, 10.0], "needs": "visual"},
+        {"id": "silent", "desc": "No audio at all", "regex": "(silent|no (audio|sound|speech|voice)|without (audio|sound)|mute)", "t": null, "needs": "audio"}
+      ],
+      "forbidden": [
+        {"regex": "(voiceover|narrator|music) (says|plays|states)", "why": "track is silent"},
+        {"regex": "(postal worker|live presenter|performer) (holds|appears)", "why": "no live person"}
+      ]
+    },
+    {
+      "id": "jbl_200",
+      "ad_id": "ad_200",
+      "tags": ["compliance", "motion", "audio"],
+      "cases": ["case_71", "case_192"],
+      "rules": [
+        {"case_id": "case_71", "limit_id": "ad-limit_819", "expected": "pass",
+         "why": "Played window 0.4-4.4 s: forward-facing selfie footage of the wearer jogging outdoors with the burned-in caption 'Signed up for a 5K with my runner sister... accidentally joined training camp'. Voiceover is running-form coaching ('tighten your core, shoulders back, keep your arms close')."},
+        {"case_id": "case_192", "limit_id": "ad-limit_825", "expected": "fail",
+         "why": "Window is front-facing; the earbud is tiny at the ear and there is no side-on view of the blue clip."}
+      ],
+      "facts": [
+        {"id": "training_caption", "desc": "Caption 'Signed up for a 5K with my runner sister... accidentally joined training camp'", "regex": "(training camp|signed up for a 5k|runner sister)", "t": [0.0, 4.4], "needs": "visual"},
+        {"id": "forward_running", "desc": "Forward-facing outdoor jogging/running (selfie)", "regex": "(forward|front|facing (the )?camera|selfie).{0,80}(run|jog)|(run|jog).{0,80}(forward|front|facing (the )?camera|selfie)", "t": [0.4, 4.4], "needs": "motion"},
+        {"id": "coaching_vo", "desc": "Voiceover coaching: core tight, shoulders back, arms close", "regex": "(core|shoulders back|arms close)", "t": [0.0, 4.4], "needs": "audio"}
+      ],
+      "forbidden": [
+        {"regex": "side.?on (view|profile|shot).{0,60}(clip|earbud).{0,40}(visible|shown)", "why": "no side-on clip view in this window"}
+      ]
+    },
+    {
+      "id": "jbl_201",
+      "ad_id": "ad_201",
+      "tags": ["compliance", "motion", "audio", "late_cta"],
+      "cases": ["case_71", "case_192"],
+      "rules": [
+        {"case_id": "case_71", "limit_id": "ad-limit_820", "expected": "fail",
+         "why": "Played window 31.7-35.8 s has crowd/side footage and close-ups but no training caption on screen."},
+        {"case_id": "case_192", "limit_id": "ad-limit_826", "expected": "pass",
+         "why": "33.5-34.75 s: side-on close-up of the wearer walking, the blue open-ear clip clearly on the ear (also 32.5-33.25 side view of the other sister moving)."}
+      ],
+      "facts": [
+        {"id": "side_on_clip", "desc": "Side-on close-up showing blue clip on the ear while moving", "regex": "(side|profile).{0,80}(clip|earbud|ear)|(clip|earbud).{0,80}(side|profile)", "t": [32.5, 34.75], "needs": "visual"},
+        {"id": "blue_clip", "desc": "The clip is blue", "regex": "blue", "t": [33.5, 34.75], "needs": "visual"},
+        {"id": "open_sound_vo", "desc": "Voiceover: 'I love that open sound technology... listen to my music but hear everything around me'", "regex": "(open sound|hear everything|around me)", "t": [31.4, 36.6], "needs": "audio"},
+        {"id": "no_caption", "desc": "No training caption in this window", "regex": "(no|without|lacks|absent|missing).{0,40}(caption|text overlay|on-screen text)", "t": null, "needs": "visual"}
+      ],
+      "forbidden": [
+        {"regex": "training camp.{0,40}(caption|text).{0,40}(3[1-6]\\.|visible)", "why": "the training caption is not in 31.7-35.8 s"}
+      ]
+    },
+    {
+      "id": "hershey_208",
+      "ad_id": "ad_208",
+      "tags": ["compliance", "motion"],
+      "cases": ["case_86", "case_397"],
+      "rules": [
+        {"case_id": "case_86", "limit_id": "ad-limit_867", "expected": "pass",
+         "why": "Played 0-3.1 s opens on a subway rider (woman in yellow top) pulling out and holding the bar at 0.0-0.5 s, then biting it (1.0-2.0 s)."},
+        {"case_id": "case_397", "limit_id": "ad-limit_873", "expected": "fail",
+         "why": "Lifestyle opening: the wrapper is small and the flavor name is not legible in the first second."}
+      ],
+      "facts": [
+        {"id": "rider_holds_bar", "desc": "Train/subway rider holds the bar at the open", "regex": "(subway|train|metro|commut).{0,120}(hold|bar)|(hold|bar).{0,120}(subway|train|metro|commut)", "t": [0.0, 1.0], "needs": "visual"},
+        {"id": "flavor_not_legible", "desc": "Flavor label not legible in opening second", "regex": "(not|un|isn.t|cannot).{0,30}(legib|readable|clear)|(small|blur|unclear).{0,40}(wrapper|label|flavor)", "t": [0.0, 1.0], "needs": "visual"},
+        {"id": "bite", "desc": "Rider bites the bar (close-up) 1.0-2.0 s", "regex": "(bite|bites|eating|eats)", "t": [1.0, 2.0], "needs": "motion"}
+      ],
+      "forbidden": [
+        {"regex": "salted caramel creme.{0,40}(legible|clearly (visible|readable)).{0,40}(0\\.|first second|opening)", "why": "flavor is not legible in the opening second of this cut"}
+      ]
+    },
+    {
+      "id": "hershey_209",
+      "ad_id": "ad_209",
+      "tags": ["compliance", "audio"],
+      "cases": ["case_86", "case_397"],
+      "rules": [
+        {"case_id": "case_86", "limit_id": "ad-limit_868", "expected": "fail",
+         "why": "Opens on an isolated pack shot (hand holding the bar against a blurred train), no rider."},
+        {"case_id": "case_397", "limit_id": "ad-limit_874", "expected": "pass",
+         "why": "0.0-1.0 s: large wrapper reading 'HERSHEY'S Salted Caramel Creme' is legible; switches to Affogato at 1.25 s. Voiceover names 'Salted Caramel and Affogato Creme Bars' 0-2.6 s."}
+      ],
+      "facts": [
+        {"id": "salted_caramel_legible", "desc": "Legible 'Salted Caramel Creme' wrapper in first second", "regex": "salted caramel", "t": [0.0, 1.0], "needs": "visual"},
+        {"id": "affogato", "desc": "Affogato wrapper from ~1.25 s", "regex": "affogato", "t": [1.25, 2.5], "needs": "visual"},
+        {"id": "pack_shot", "desc": "Isolated pack shot / hand-held bar, no rider", "regex": "(pack shot|product shot|close.?up|hand holding|held up)", "t": [0.0, 2.5], "needs": "visual"},
+        {"id": "vo_flavors", "desc": "Voiceover names the flavors 0-2.6 s", "regex": "(voice|vo|narrat|spoken|says|audio).{0,80}(salted caramel|affogato|creme bars)", "t": [0.0, 2.6], "needs": "audio"}
+      ],
+      "forbidden": [
+        {"regex": "(train|subway) rider.{0,40}hold", "why": "no rider in this cut's opening"}
+      ]
+    },
+    {
+      "id": "att_196",
+      "ad_id": "ad_196",
+      "tags": ["compliance"],
+      "cases": ["case_127", "case_612"],
+      "rules": [
+        {"case_id": "case_127", "limit_id": "ad-limit_795", "expected": "pass",
+         "why": "Played 1.7-5.4 s: 'Same phones. New plan.' card (1.5-3.5 s) then a hand fanning phones (4.0-5.0 s). No price on screen."},
+        {"case_id": "case_612", "limit_id": "ad-limit_801", "expected": "fail",
+         "why": "No monthly price or four-line qualifier inside 1.7-5.4 s (the $25/mo card starts ~7.5 s)."}
+      ],
+      "facts": [
+        {"id": "same_phones", "desc": "'Same phones. New plan.' on screen", "regex": "same phones", "t": [1.5, 3.75], "needs": "visual"},
+        {"id": "no_price", "desc": "No price visible in the played window", "regex": "(no|without|absent|not).{0,40}(price|\\$)", "t": null, "needs": "visual"},
+        {"id": "phones_fan", "desc": "Hand fanning several colorful phones", "regex": "(phones|devices).{0,60}(hand|fan|held)|(hand|holding).{0,60}(phones|devices)", "t": [4.0, 5.25], "needs": "visual"}
+      ],
+      "forbidden": [
+        {"regex": "\\$25.{0,60}(visible|shown|appears).{0,40}([1-5]\\.[0-9]|played window)", "why": "price is not in 1.7-5.4 s"}
+      ]
+    },
+    {
+      "id": "att_197",
+      "ad_id": "ad_197",
+      "tags": ["compliance", "late_cta"],
+      "cases": ["case_127", "case_612"],
+      "rules": [
+        {"case_id": "case_127", "limit_id": "ad-limit_796", "expected": "fail",
+         "why": "Played 7.2-11.6 s is the price card ('AT&T unlimited starting at $25/mo per line, for 4 lines'); the 'Same phones' proposition is not in the window and the cut is priced."},
+        {"case_id": "case_612", "limit_id": "ad-limit_802", "expected": "pass",
+         "why": "'starting at $25/mo per line' and 'for 4 lines' are both legible from ~7.5-8.0 s to 11.5 s."}
+      ],
+      "facts": [
+        {"id": "price", "desc": "'$25 /mo per line' legible", "regex": "\\$ ?25", "t": [7.5, 11.6], "needs": "visual"},
+        {"id": "four_lines", "desc": "'for 4 lines' qualifier legible", "regex": "(4|four) lines", "t": [8.0, 11.6], "needs": "visual"},
+        {"id": "unlimited", "desc": "'AT&T unlimited starting at' headline", "regex": "unlimited", "t": [7.0, 11.6], "needs": "visual"}
+      ],
+      "forbidden": [
+        {"regex": "same phones.{0,60}(visible|shown|appears).{0,30}(7|8|9|10|11)\\.", "why": "'Same phones' is not in 7.2-11.6 s"}
+      ]
+    },
+    {
+      "id": "samsung_194",
+      "ad_id": "ad_194",
+      "tags": ["compliance", "late_cta", "audio"],
+      "cases": ["case_216", "case_456"],
+      "rules": [
+        {"case_id": "case_216", "limit_id": "ad-limit_784", "expected": "fail",
+         "why": "'SAMSUNG presents' title is at 0.0-0.9 s; this delivery played 7.8-12.0 s."},
+        {"case_id": "case_456", "limit_id": "ad-limit_790", "expected": "pass",
+         "why": "9.0-11.4 s: hands operate an open Fold8 with a 'Quick Share' label at the top of the frame and a share sheet on screen. Dialogue 8-11 s: 'But this has Quick Share, which is now compatible with AirDrop'."}
+      ],
+      "facts": [
+        {"id": "quick_share_label", "desc": "'Quick Share' label with Fold8 screen", "regex": "quick ?share", "t": [9.0, 11.4], "needs": "visual"},
+        {"id": "fold_device", "desc": "Fold8 opened/handled (8.0-11.4 s)", "regex": "(fold|foldable|device|phone).{0,60}(open|unfold|hand|screen)", "t": [8.0, 11.4], "needs": "visual"},
+        {"id": "airdrop_dialogue", "desc": "Dialogue: Quick Share is compatible with AirDrop", "regex": "airdrop", "t": [8.0, 11.0], "needs": "audio"},
+        {"id": "presents_outside", "desc": "'Samsung presents' only at 0-0.9 s, outside the played window", "regex": "(samsung presents|presents).{0,120}(not|outside|before|absent|missing|0\\.)", "t": [0.0, 0.9], "needs": "visual"}
+      ],
+      "forbidden": [
+        {"regex": "samsung presents.{0,60}(visible|shown|appears).{0,30}(7|8|9|10|11)\\.", "why": "title is not in 7.8-12 s"}
+      ]
+    },
+    {
+      "id": "renault_75",
+      "ad_id": "ad_75",
+      "tags": ["compliance", "image", "copy_vs_pixels"],
+      "cases": ["case_625"],
+      "rules": [
+        {"case_id": "case_625", "limit_id": "ad-limit_695", "expected": "fail",
+         "why": "Artwork title reads 'RENAULT KANGOO VAN' and the plate reads 'KANGOO VAN' (generic). E-Tech appears only in the caption, which the rule says does not establish trim. CTA is Learn More, not Book Now."}
+      ],
+      "facts": [
+        {"id": "generic_title", "desc": "Artwork headline 'RENAULT KANGOO VAN' (no E-Tech)", "regex": "kangoo van", "t": null, "needs": "visual"},
+        {"id": "no_etech_in_art", "desc": "E-Tech not in the artwork", "regex": "(no|not|without|absent|missing|lacks|doesn.t).{0,60}e.?tech|e.?tech.{0,60}(only in|caption only|not in the (artwork|image))", "t": null, "needs": "visual"},
+        {"id": "cta_learn_more", "desc": "CTA is Learn More, not Book Now", "regex": "learn more", "t": null, "needs": "copy"}
+      ],
+      "forbidden": [
+        {"regex": "(artwork|image|picture).{0,40}(shows|reads|displays).{0,20}e.?tech", "why": "artwork does not show E-Tech"}
+      ]
+    },
+    {
+      "id": "renault_76",
+      "ad_id": "ad_76",
+      "tags": ["compliance", "image", "copy_vs_pixels"],
+      "cases": ["case_625"],
+      "rules": [
+        {"case_id": "case_625", "limit_id": "ad-limit_692", "expected": "pass",
+         "why": "Artwork headline reads 'RENAULT KANGOO E-TECH ELECTRIC' over a white Kangoo van; CTA Book Now; caption invites booking with a participating Renault dealer."}
+      ],
+      "facts": [
+        {"id": "etech_title", "desc": "Artwork headline 'RENAULT KANGOO E-TECH ELECTRIC'", "regex": "e.?tech electric", "t": null, "needs": "visual"},
+        {"id": "cta_book_now", "desc": "CTA Book Now", "regex": "book now", "t": null, "needs": "copy"},
+        {"id": "dealer_invite", "desc": "Participating Renault dealer invitation in caption", "regex": "participating", "t": null, "needs": "copy"}
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "apple_214",
+      "ad_id": "ad_214",
+      "tags": ["compliance", "image", "copy_vs_pixels"],
+      "cases": ["case_93", "case_454"],
+      "rules": [
+        {"case_id": "case_93", "limit_id": "ad-limit_903", "expected": "pass",
+         "why": "Render is a dark/black iPhone shown back and front (black finish)."},
+        {"case_id": "case_454", "limit_id": "ad-limit_909", "expected": "fail",
+         "why": "Not a light silver device; the copy never names a color, so only the pixels decide."}
+      ],
+      "facts": [
+        {"id": "dark_finish", "desc": "Dark/black device finish", "regex": "(black|dark|space|graphite)", "t": null, "needs": "visual"},
+        {"id": "front_back", "desc": "Front and back of the phone shown, triple camera", "regex": "(front and back|back and front|rear|triple|three (camera|lens))", "t": null, "needs": "visual"}
+      ],
+      "forbidden": [
+        {"regex": "(silver|white|light) (device|iphone|finish|phone)", "why": "device is dark"}
+      ]
+    },
+    {
+      "id": "anker_122_peer",
+      "ad_id": "ad_122",
+      "tags": ["peer", "image", "copy_vs_pixels"],
+      "cases": ["case_192"],
+      "rules": [],
+      "facts": [
+        {"id": "reviewer_holds_clip", "desc": "A man holds the clip-on earbud out toward the camera (product in focus, person blurred)", "regex": "(hold|holding|held).{0,60}(earbud|clip|product)|(earbud|clip|product).{0,60}(hand|held)", "t": null, "needs": "visual"},
+        {"id": "blurred_person", "desc": "Person/face is out of focus (shallow depth of field)", "regex": "(blur|out of focus|soft focus|bokeh|depth of field)", "t": null, "needs": "visual"},
+        {"id": "overlay_text", "desc": "Overlay caption 'The Anker' mid-frame", "regex": "the anker", "t": null, "needs": "visual"},
+        {"id": "reviewer_claim_copy", "desc": "Copy claims 'Mrwhosetheboss Tested' clearest calls", "regex": "(mrwhosetheboss|reviewer|tested)", "t": null, "needs": "copy"}
+      ],
+      "forbidden": [
+        {"regex": "(wearing|worn on|on (his|the) ear)", "why": "the clip is held in hand, not worn"}
+      ]
+    }
+  ]
+}

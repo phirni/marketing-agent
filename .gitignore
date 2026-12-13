@@ -1,0 +1,8 @@
+code/.venv/
+__pycache__/
+*.pyc
+code/experiments/creative/results/frames/
+code/experiments/creative/results/cache/
+agent-trace/
+*.zip
+submission-stage/

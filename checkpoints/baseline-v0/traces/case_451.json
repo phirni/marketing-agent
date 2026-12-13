@@ -1,0 +1,135 @@
+{
+ "case_id": "case_451",
+ "request": {
+  "case_id": "case_451",
+  "campaign_id": "campaign_11",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would a delivery promise callout help late gift shoppers? Placement approval requires the shipped creative to use Cozy Cottage unboxing or gift-focused copy. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": "125",
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": "26.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {
+  "*": 26.0
+ },
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_50",
+   "scope_id": "scope_1294",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2256"
+   ],
+   "spend": 719.12,
+   "outcome_reports": [
+    "outcome-report_4741"
+   ],
+   "outcomes": 88,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2281"
+   ],
+   "sec": [
+    24,
+    416
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 2.1816664812548674,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_51",
+   "scope_id": "scope_1294",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2257"
+   ],
+   "spend": 719.12,
+   "outcome_reports": [
+    "outcome-report_4743"
+   ],
+   "outcomes": 88,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2282"
+   ],
+   "sec": [
+    24,
+    488
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 2.1816664812548674,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_53",
+   "scope_id": "scope_1295",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2258"
+   ],
+   "spend": 794.32,
+   "outcome_reports": [
+    "outcome-report_4745"
+   ],
+   "outcomes": 136,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2283"
+   ],
+   "sec": [
+    49,
+    805
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 3.4516064054788997,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_53",
+   "scope_id": "scope_1295",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_50",
+   "scope_id": "scope_1294",
+   "usd": 125.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_50@scope_1294: $125 stopped by budget",
+  "ad_51@scope_1294: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": []
+}

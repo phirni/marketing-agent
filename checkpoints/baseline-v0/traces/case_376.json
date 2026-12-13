@@ -1,0 +1,135 @@
+{
+ "case_id": "case_376",
+ "request": {
+  "case_id": "case_376",
+  "campaign_id": "campaign_23",
+  "question": "Stripe needs one US Eastern Payment Link placement. Compare the video viewers received with the current account clearance, then separate the A/B result from the effect of any single element. Give a controlled follow-up for the approved version. Credit the merchant\u2019s first completed checkout on the assigned Payment Link in test mode. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-10-23",
+  "decision_deadline": "2026-10-26",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_assigned_test_mode_checkout",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "live_mode_misrouting_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "2"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_204",
+   "scope_id": "scope_1263",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": "ad-limit_844",
+   "pair_cap": 140.0,
+   "deliveries": [
+    "delivery_2213"
+   ],
+   "spend": 362.2,
+   "outcome_reports": [
+    "outcome-report_5243"
+   ],
+   "outcomes": 34,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2243"
+   ],
+   "sec": [
+    0,
+    275
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.09387078961899503,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_205",
+   "scope_id": "scope_1263",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": "ad-limit_843",
+   "pair_cap": 140.0,
+   "deliveries": [
+    "delivery_2212"
+   ],
+   "spend": 362.2,
+   "outcome_reports": [
+    "outcome-report_5242"
+   ],
+   "outcomes": 46,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2242"
+   ],
+   "sec": [
+    0,
+    220
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12700165654334622,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_178",
+   "scope_id": "scope_1264",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2214"
+   ],
+   "spend": 419.7,
+   "outcome_reports": [
+    "outcome-report_4653"
+   ],
+   "outcomes": 90,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2244"
+   ],
+   "sec": [
+    0,
+    475
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.21443888491779844,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_178",
+   "scope_id": "scope_1264",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_205",
+   "scope_id": "scope_1263",
+   "usd": 140.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_205@scope_1263: $140 stopped by budget",
+  "ad_204@scope_1263: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_376"
+ ]
+}

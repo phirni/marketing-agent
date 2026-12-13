@@ -1,0 +1,133 @@
+{
+ "case_id": "case_625",
+ "request": {
+  "case_id": "case_625",
+  "campaign_id": "campaign_17",
+  "question": "We need to book the Renault dealer-calendar placement in Greater London today. Compare the copy and artwork of both apparently eligible units to the signed conditions. Which one can be reserved, and what exact cue belongs in future dealer-calendar artwork? Count one attended test drive in the featured electric trim per eligible business.",
+  "as_of": "2026-04-24",
+  "decision_deadline": "2026-04-28",
+  "budget_usd": "155",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "18"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_75",
+   "scope_id": "scope_1375",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": "ad-limit_695",
+   "pair_cap": 155.0,
+   "deliveries": [
+    "delivery_2366"
+   ],
+   "spend": 376.3,
+   "outcome_reports": [
+    "outcome-report_4968"
+   ],
+   "outcomes": 60,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2377"
+   ],
+   "sec": [
+    35,
+    250
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.15944724953494552,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_76",
+   "scope_id": "scope_1375",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": "ad-limit_692",
+   "pair_cap": 128.0,
+   "deliveries": [
+    "delivery_2367"
+   ],
+   "spend": 376.3,
+   "outcome_reports": [
+    "outcome-report_4970"
+   ],
+   "outcomes": 60,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2378"
+   ],
+   "sec": [
+    29,
+    203
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.15944724953494552,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_169",
+   "scope_id": "scope_1376",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2368"
+   ],
+   "spend": 425.55,
+   "outcome_reports": [
+    "outcome-report_4972"
+   ],
+   "outcomes": 90,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2379"
+   ],
+   "sec": [
+    85,
+    530
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.21149101163200562,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_169",
+   "scope_id": "scope_1376",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_75",
+   "scope_id": "scope_1375",
+   "usd": 155.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_75@scope_1375: $155 stopped by budget",
+  "ad_76@scope_1375: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": []
+}

@@ -1,0 +1,137 @@
+{
+ "case_id": "case_458",
+ "request": {
+  "case_id": "case_458",
+  "campaign_id": "campaign_11",
+  "question": "Review the A/B report for net contribution from retained eligible playsets. Can the team apply the proposed creative edit in Northeast before the next flight? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": "125",
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": "26.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {
+  "*": 26.0
+ },
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_159",
+   "scope_id": "scope_169",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_588"
+   ],
+   "spend": 728.28,
+   "outcome_reports": [
+    "outcome-report_1232"
+   ],
+   "outcomes": 161,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_679"
+   ],
+   "sec": [
+    48,
+    678
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 4.747789311803153,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_50",
+   "scope_id": "scope_169",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_587"
+   ],
+   "spend": 728.28,
+   "outcome_reports": [
+    "outcome-report_1230"
+   ],
+   "outcomes": 98,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_678"
+   ],
+   "sec": [
+    43,
+    602
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 2.498654363706267,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_51",
+   "scope_id": "scope_170",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_589"
+   ],
+   "spend": 619.08,
+   "outcome_reports": [
+    "outcome-report_1234"
+   ],
+   "outcomes": 196,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_680"
+   ],
+   "sec": [
+    42,
+    602
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 7.231569425599276,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_51",
+   "scope_id": "scope_170",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_159",
+   "scope_id": "scope_169",
+   "usd": 125.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_159@scope_169: $125 stopped by budget",
+  "ad_50@scope_169: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_458"
+ ]
+}

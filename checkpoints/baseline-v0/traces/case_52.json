@@ -1,0 +1,168 @@
+{
+ "case_id": "case_52",
+ "request": {
+  "case_id": "case_52",
+  "campaign_id": "campaign_16",
+  "question": "Use the Nashik receipt pilot to reserve the next slot. The treatment looks better on the dashboard. Reconcile the assignment audit, paid receipts and rejected codes, state what can be credited to the new opening line, and give a clean comparison if needed. Count one paid receipt-verified purchase per eligible campaign code. Check the signed storefront artwork clearance for the next booking and say what must be displayed if you fund either supplied caption.",
+  "as_of": "2026-05-22",
+  "decision_deadline": "2026-05-24",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_167",
+   "scope_id": "scope_191",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": "ad-limit_704",
+   "pair_cap": 150.0,
+   "deliveries": [
+    "delivery_622"
+   ],
+   "spend": 211.32,
+   "outcome_reports": [
+    "outcome-report_1300"
+   ],
+   "outcomes": 24,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_715"
+   ],
+   "sec": [
+    15,
+    180
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1135718341851221,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_71",
+   "scope_id": "scope_191",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": "ad-limit_703",
+   "pair_cap": 150.0,
+   "deliveries": [
+    "delivery_621"
+   ],
+   "spend": 352.23,
+   "outcome_reports": [
+    "outcome-report_1298"
+   ],
+   "outcomes": 48,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_714"
+   ],
+   "sec": [
+    30,
+    327
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1362745933055106,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_192",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_624"
+   ],
+   "spend": 299.37,
+   "outcome_reports": [
+    "outcome-report_1304"
+   ],
+   "outcomes": 96,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_717"
+   ],
+   "sec": [
+    33,
+    372
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3206734141697565,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_167",
+   "scope_id": "scope_193",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_623"
+   ],
+   "spend": 140.91,
+   "outcome_reports": [
+    "outcome-report_1302"
+   ],
+   "outcomes": 57,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_716"
+   ],
+   "sec": [
+    12,
+    141
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.40451351926761764,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_192",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_167",
+   "scope_id": "scope_193",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_71",
+   "scope_id": "scope_191",
+   "usd": 150.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_71@scope_191: $150 stopped by budget",
+  "ad_167@scope_191: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_52"
+ ]
+}

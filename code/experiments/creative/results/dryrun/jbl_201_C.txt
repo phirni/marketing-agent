@@ -1,0 +1,21 @@
+Ad ad_201 (JBL, campaign ad)
+Copy: See how JBL Soundgear Clips sit on the ear during an everyday workout.
+CTA button: Shop now
+Media: video, 53.94 s long.
+Visual input provided to you: the full video file with its audio track.
+Played window in case_71's placement (delivery delivery_1979): 31.70-35.80 s of the video. Segment metrics:
+  video-segment_558: 31.70-33.01 s, playbacks 14913->11781, CTA clicks 47
+  video-segment_559: 33.01-34.61 s, playbacks 11781->9246, CTA clicks 78
+  video-segment_560: 34.61-35.80 s, playbacks 9246->8202, CTA clicks 63
+Played window in case_192's placement (delivery delivery_2073): 31.70-35.80 s of the video. Segment metrics:
+  video-segment_561: 31.70-33.01 s, playbacks 14913->11781, CTA clicks 47
+  video-segment_562: 33.01-34.61 s, playbacks 11781->9246, CTA clicks 78
+  video-segment_563: 34.61-35.80 s, playbacks 9246->8202, CTA clicks 63
+Signed placement rules to check (one verdict per case):
+- case_71 [ad-limit_820]: Signed trafficking handoff for both trial variants in this placement. The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.
+  Client goal for case_71: cost_per_outcome on retained_eligible_soundgear_clips_order; secondary limit eligible_soundgear_clips_return_rate <= 10%.
+- case_192 [ad-limit_826]: Signed trafficking handoff for both trial variants in this placement. The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.
+  Client goal for case_192: cost_per_outcome on retained_eligible_soundgear_clips_order; secondary limit eligible_soundgear_clips_return_rate <= 10%.
+Client question (context): JBL has one California open-ear placement. Look at the framing of the actual clips against the latest inventory note. Which version can we buy, what did the completed trial establish, and how would you test a single creative edit next? Count an eligible Soundgear Clips order once it is paid, fulfilled, and kept through the return window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placeme
+
+[full media attached: media/jbl/soundgear-sisters-training-1022795287549995.mp4]

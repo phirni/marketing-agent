@@ -1,0 +1,133 @@
+{
+ "case_id": "case_570",
+ "request": {
+  "case_id": "case_570",
+  "campaign_id": "campaign_03",
+  "question": "Can we fill Seattle\u2019s pickup placement without commissioning a new asset? Confirm which current version meets the signed placement note, even if the other version has more creative evidence. Suggest one wording change if we test this placement later. Count one first fulfilled paid app order per attributed new install.",
+  "as_of": "2026-06-04",
+  "decision_deadline": "2026-06-06",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_12",
+   "scope_id": "scope_1335",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": "ad-limit_632",
+   "pair_cap": 130.0,
+   "deliveries": [
+    "delivery_2313"
+   ],
+   "spend": 732.08,
+   "outcome_reports": [
+    "outcome-report_4859"
+   ],
+   "outcomes": 104,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2330"
+   ],
+   "sec": [
+    21,
+    322
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.14206097694241065,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_13",
+   "scope_id": "scope_1335",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": "ad-limit_635",
+   "pair_cap": 130.0,
+   "deliveries": [
+    "delivery_2312"
+   ],
+   "spend": 732.08,
+   "outcome_reports": [
+    "outcome-report_4857"
+   ],
+   "outcomes": 104,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2329"
+   ],
+   "sec": [
+    24,
+    306
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.14206097694241065,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_146",
+   "scope_id": "scope_1336",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2314"
+   ],
+   "spend": 827.84,
+   "outcome_reports": [
+    "outcome-report_4861"
+   ],
+   "outcomes": 152,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2331"
+   ],
+   "sec": [
+    44,
+    600
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.18361035948975646,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_146",
+   "scope_id": "scope_1336",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_12",
+   "scope_id": "scope_1335",
+   "usd": 130.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_12@scope_1335: $130 stopped by budget",
+  "ad_13@scope_1335: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": []
+}

@@ -1,0 +1,21 @@
+Ad ad_193 (Starbucks, campaign ad)
+Copy: Order in the Starbucks app and choose a pickup time at a participating store.
+CTA button: Install Now
+Media: video, 10.01 s long.
+Visual input provided to you: timestamped still frames (no audio).
+Played window in case_249's placement (delivery delivery_1532): 0.00-10.01 s of the video. Segment metrics:
+  video-segment_510: 0.00-3.20 s, playbacks 10505->8298, CTA clicks 46
+  video-segment_511: 3.20-7.10 s, playbacks 8298->6513, CTA clicks 78
+  video-segment_512: 7.10-10.01 s, playbacks 6513->5777, CTA clicks 62
+Played window in case_394's placement (delivery delivery_1690): 0.00-10.01 s of the video. Segment metrics:
+  video-segment_513: 0.00-3.20 s, playbacks 10505->8298, CTA clicks 46
+  video-segment_514: 3.20-7.10 s, playbacks 8298->6513, CTA clicks 78
+  video-segment_515: 7.10-10.01 s, playbacks 6513->5777, CTA clicks 62
+Signed placement rules to check (one verdict per case):
+- case_249 [ad-limit_772]: Signed trafficking handoff for both trial variants in this placement. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.
+  Client goal for case_249: cost_per_outcome on first_fulfilled_attributed_app_order; secondary limit seven_day_uninstall_rate <= 10%.
+- case_394 [ad-limit_778]: Signed trafficking handoff for both trial variants in this placement. Publisher clearance now requires a visible working pickup-time selector. The full-length presentation is approved for this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.
+  Client goal for case_394: cost_per_outcome on first_fulfilled_attributed_app_order; secondary limit seven_day_uninstall_rate <= 10%.
+Client question (context): Seattle is reopening its pickup placement. Which of the delivered Starbucks cuts should run next, and what did the comparison actually establish? Check what played in the placement and the current creative handoff. Credit one first paid app order after an attributed new install, once a participating store fulfills it. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destinati
+
+[20 frames: 0.00, 0.50, 1.00, 1.50, 2.00, 2.50, 3.00, 3.50, 4.00, 4.50, 5.00, 5.50, 6.00, 6.50, 7.00, 7.50, 8.00, 8.50, 9.00, 9.50]

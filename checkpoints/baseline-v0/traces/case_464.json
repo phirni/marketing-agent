@@ -1,0 +1,232 @@
+{
+ "case_id": "case_464",
+ "request": {
+  "case_id": "case_464",
+  "campaign_id": "campaign_02",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for net fulfilled featured Apple units? Explain which breakdown matters. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": "125",
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "6"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_09",
+   "scope_id": "scope_942",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1756"
+   ],
+   "spend": 388.4,
+   "outcome_reports": [
+    "outcome-report_3691"
+   ],
+   "outcomes": 76,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1825"
+   ],
+   "sec": [
+    14,
+    427
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1956745623069001,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_11",
+   "scope_id": "scope_942",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1757"
+   ],
+   "spend": 388.4,
+   "outcome_reports": [
+    "outcome-report_3693"
+   ],
+   "outcomes": 44,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1826"
+   ],
+   "sec": [
+    12,
+    357
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.11328527291452112,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_09",
+   "scope_id": "scope_943",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1758"
+   ],
+   "spend": 388.4,
+   "outcome_reports": [
+    "outcome-report_3695"
+   ],
+   "outcomes": 40,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1827"
+   ],
+   "sec": [
+    15,
+    432
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.10298661174047374,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_11",
+   "scope_id": "scope_943",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1759"
+   ],
+   "spend": 388.4,
+   "outcome_reports": [
+    "outcome-report_3697"
+   ],
+   "outcomes": 92,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1828"
+   ],
+   "sec": [
+    12,
+    360
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2368692070030896,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_09",
+   "scope_id": "scope_944",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1760"
+   ],
+   "spend": 1035.76,
+   "outcome_reports": [
+    "outcome-report_3699"
+   ],
+   "outcomes": 88,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1829"
+   ],
+   "sec": [
+    12,
+    368
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.08496176720475786,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_11",
+   "scope_id": "scope_944",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1761"
+   ],
+   "spend": 733.64,
+   "outcome_reports": [
+    "outcome-report_3701"
+   ],
+   "outcomes": 124,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1830"
+   ],
+   "sec": [
+    8,
+    232
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1690202279046944,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_09",
+   "scope_id": "scope_942",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_11",
+   "scope_id": "scope_942",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_09",
+   "scope_id": "scope_944",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_11",
+   "scope_id": "scope_944",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_11",
+   "scope_id": "scope_943",
+   "usd": 125.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_11@scope_943: $125 stopped by budget",
+  "ad_09@scope_943: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": []
+}

@@ -1,0 +1,133 @@
+{
+ "case_id": "case_257",
+ "request": {
+  "case_id": "case_257",
+  "campaign_id": "campaign_14",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would explaining the first session more plainly improve verified opens? Placement approval requires the shipped creative to use Battle Royale first-session explainer. Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-17",
+  "decision_deadline": "2026-09-19",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "5"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_63",
+   "scope_id": "scope_1192",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2116"
+   ],
+   "spend": 604.38,
+   "outcome_reports": [
+    "outcome-report_4445"
+   ],
+   "outcomes": 78,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2164"
+   ],
+   "sec": [
+    6,
+    360
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12905787749429168,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_64",
+   "scope_id": "scope_1192",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2117"
+   ],
+   "spend": 604.38,
+   "outcome_reports": [
+    "outcome-report_4447"
+   ],
+   "outcomes": 78,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2165"
+   ],
+   "sec": [
+    6,
+    264
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12905787749429168,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_164",
+   "scope_id": "scope_1193",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2118"
+   ],
+   "spend": 736.08,
+   "outcome_reports": [
+    "outcome-report_4449"
+   ],
+   "outcomes": 114,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2166"
+   ],
+   "sec": [
+    18,
+    804
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.15487447016628628,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_164",
+   "scope_id": "scope_1193",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_63",
+   "scope_id": "scope_1192",
+   "usd": 140.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_63@scope_1192: $140 stopped by budget",
+  "ad_64@scope_1192: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": []
+}

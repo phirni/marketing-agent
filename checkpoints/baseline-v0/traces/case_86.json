@@ -1,0 +1,135 @@
+{
+ "case_id": "case_86",
+ "request": {
+  "case_id": "case_86",
+  "campaign_id": "campaign_27",
+  "question": "A Northeast retail partner wants one Hershey\u2019s Creme Bar creative for the next placement. Match the delivered opening to the approved context, then tell the partner what the finished A/B result supports and what to test next. Count a paid fulfilled basket only while it retains an eligible featured Creme Bar after returns and substitutions. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-05-07",
+  "decision_deadline": "2026-05-11",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_208",
+   "scope_id": "scope_1106",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": "ad-limit_867",
+   "pair_cap": 160.0,
+   "deliveries": [
+    "delivery_1995"
+   ],
+   "spend": 791.44,
+   "outcome_reports": [
+    "outcome-report_5250"
+   ],
+   "outcomes": 101,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2059"
+   ],
+   "sec": [
+    24,
+    368
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12761548569695744,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_209",
+   "scope_id": "scope_1106",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": "ad-limit_868",
+   "pair_cap": 160.0,
+   "deliveries": [
+    "delivery_1996"
+   ],
+   "spend": 791.44,
+   "outcome_reports": [
+    "outcome-report_5251"
+   ],
+   "outcomes": 75,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2060"
+   ],
+   "sec": [
+    32,
+    432
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.09476397452744365,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_130",
+   "scope_id": "scope_1107",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1997"
+   ],
+   "spend": 835.44,
+   "outcome_reports": [
+    "outcome-report_4196"
+   ],
+   "outcomes": 168,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2061"
+   ],
+   "sec": [
+    80,
+    1112
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.20109164033323756,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_130",
+   "scope_id": "scope_1107",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_208",
+   "scope_id": "scope_1106",
+   "usd": 160.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_208@scope_1106: $160 stopped by budget",
+  "ad_209@scope_1106: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_86"
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "case_id": "case_610",
+ "request": {
+  "case_id": "case_610",
+  "campaign_id": "campaign_26",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would putting actual sku availability before the collection message help? Placement approval requires the shipped creative to use Coastal Collection open-ear earbuds still. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-19",
+  "decision_deadline": "2026-06-22",
+  "budget_usd": "155",
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": "42.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {
+  "*": 42.0
+ },
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_123",
+   "scope_id": "scope_1369",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2357"
+   ],
+   "spend": 518.72,
+   "outcome_reports": [
+    "outcome-report_4950"
+   ],
+   "outcomes": 112,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2368"
+   ],
+   "sec": [
+    18,
+    360
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 8.06847624922887,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_124",
+   "scope_id": "scope_1369",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2358"
+   ],
+   "spend": 518.72,
+   "outcome_reports": [
+    "outcome-report_4952"
+   ],
+   "outcomes": 112,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2369"
+   ],
+   "sec": [
+    12,
+    248
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 8.06847624922887,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_126",
+   "scope_id": "scope_1370",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2359"
+   ],
+   "spend": 560.0,
+   "outcome_reports": [
+    "outcome-report_4954"
+   ],
+   "outcomes": 160,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2370"
+   ],
+   "sec": [
+    28,
+    496
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 11.0,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_126",
+   "scope_id": "scope_1370",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_123",
+   "scope_id": "scope_1369",
+   "usd": 155.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_123@scope_1369: $155 stopped by budget",
+  "ad_124@scope_1369: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": []
+}

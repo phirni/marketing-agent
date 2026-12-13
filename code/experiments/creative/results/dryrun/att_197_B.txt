@@ -1,0 +1,21 @@
+Ad ad_197 (AT&T, campaign ad)
+Copy: Check which of your household’s unlocked phones qualify before transferring four lines.
+CTA button: Shop Now
+Media: video, 12.01 s long.
+Visual input provided to you: timestamped still frames (no audio).
+Played window in case_127's placement (delivery delivery_2019): 7.20-11.60 s of the video. Segment metrics:
+  video-segment_534: 7.20-8.61 s, playbacks 12526->9895, CTA clicks 40
+  video-segment_535: 8.61-10.32 s, playbacks 9895->7766, CTA clicks 66
+  video-segment_536: 10.32-11.60 s, playbacks 7766->6889, CTA clicks 53
+Played window in case_612's placement (delivery delivery_2361): 7.20-11.60 s of the video. Segment metrics:
+  video-segment_537: 7.20-8.61 s, playbacks 12526->9895, CTA clicks 40
+  video-segment_538: 8.61-10.32 s, playbacks 9895->7766, CTA clicks 66
+  video-segment_539: 10.32-11.60 s, playbacks 7766->6889, CTA clicks 53
+Signed placement rules to check (one verdict per case):
+- case_127 [ad-limit_796]: Signed trafficking handoff for both trial variants in this placement. Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.
+  Client goal for case_127: cost_per_outcome on four_distinct_lines_active_and_ports_complete; secondary limit number_transfer_failure_rate <= 10%.
+- case_612 [ad-limit_802]: Signed trafficking handoff for both trial variants in this placement. The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.
+  Client goal for case_612: cost_per_outcome on four_distinct_lines_active_and_ports_complete; secondary limit number_transfer_failure_rate <= 10%.
+Client question (context): AT&T needs a Dallas–Fort Worth four-line placement after the inventory handoff. Compare what the two delivered cuts actually show, reconcile the account terms, and decide what to reserve. Explain the historical result and design a useful next test. Credit one household after four eligible lines are active and the required transfers finish within seven days of the ad click. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the curre
+
+[21 frames: 0.00, 1.00, 2.00, 3.00, 4.00, 5.00, 6.00, 7.00, 7.20, 7.70, 8.00, 8.20, 8.70, 9.00, 9.20, 9.70, 10.00, 10.20, 10.70, 11.00, 11.20]

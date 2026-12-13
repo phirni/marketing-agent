@@ -1,0 +1,135 @@
+{
+ "case_id": "case_419",
+ "request": {
+  "case_id": "case_419",
+  "campaign_id": "campaign_01",
+  "question": "The latest performance deck credits one creative for verified eligible kit requests. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+  "as_of": "2026-01-28",
+  "decision_deadline": "2026-01-31",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_01",
+   "scope_id": "scope_906",
+   "eligible": true,
+   "scope_cap": 60.0,
+   "limit_id": "ad-limit_332",
+   "pair_cap": 60.0,
+   "deliveries": [
+    "delivery_1702"
+   ],
+   "spend": 224.19,
+   "outcome_reports": [
+    "outcome-report_3577"
+   ],
+   "outcomes": 63,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1771"
+   ],
+   "sec": [
+    35,
+    370
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2810116419108792,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_05",
+   "scope_id": "scope_906",
+   "eligible": true,
+   "scope_cap": 60.0,
+   "limit_id": "ad-limit_333",
+   "pair_cap": 60.0,
+   "deliveries": [
+    "delivery_1703"
+   ],
+   "spend": 224.19,
+   "outcome_reports": [
+    "outcome-report_3579"
+   ],
+   "outcomes": 45,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1772"
+   ],
+   "sec": [
+    21,
+    224
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.20072260136491368,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_05",
+   "scope_id": "scope_907",
+   "eligible": true,
+   "scope_cap": 35.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1704"
+   ],
+   "spend": 238.2,
+   "outcome_reports": [
+    "outcome-report_3581"
+   ],
+   "outcomes": 36,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1773"
+   ],
+   "sec": [
+    22,
+    226
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.15113350125944586,
+   "notes": []
+  }
+ ],
+ "excluded": [],
+ "allocations": [
+  {
+   "ad_id": "ad_01",
+   "scope_id": "scope_906",
+   "usd": 60.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_05",
+   "scope_id": "scope_907",
+   "usd": 35.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  }
+ ],
+ "unallocated": 25.0,
+ "blockers": [
+  "ad_01@scope_906: $60 stopped by placement cap",
+  "ad_05@scope_906: nothing left (placement cap)",
+  "ad_05@scope_907: $35 stopped by placement cap"
+ ],
+ "alternatives": [],
+ "ab_tests": []
+}

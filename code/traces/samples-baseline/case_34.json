@@ -1,0 +1,66 @@
+{
+ "case_id": "case_34",
+ "request": {
+  "case_id": "case_34",
+  "campaign_id": "campaign_03",
+  "question": "Seattle has already assigned the Starbucks spend. Compare CTA clicks per 100 playbacks at the start of the current opening and the later pickup-time selector. Recommend a single opening edit for a future test, give its timestamp, and state how you would evaluate the result once fulfilled orders and uninstalls settle. Judge the edit on fulfilled first paid orders from new customers who installed after clicking the ad.",
+  "as_of": "2026-06-15",
+  "decision_deadline": "2026-06-17",
+  "budget_usd": "0",
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_13",
+   "scope_id": "scope_125",
+   "eligible": true,
+   "scope_cap": 0.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_520"
+   ],
+   "spend": 54.0,
+   "outcome_reports": [
+    "outcome-report_1040"
+   ],
+   "outcomes": 9,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_581"
+   ],
+   "sec": [
+    3,
+    42
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.16666666666666666,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_13",
+   "scope_id": "scope_125",
+   "why": "placement spend cap is $0"
+  }
+ ],
+ "allocations": [],
+ "unallocated": 0.0,
+ "blockers": [],
+ "alternatives": [],
+ "ab_tests": []
+}

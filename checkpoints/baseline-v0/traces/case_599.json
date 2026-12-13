@@ -1,0 +1,133 @@
+{
+ "case_id": "case_599",
+ "request": {
+  "case_id": "case_599",
+  "campaign_id": "campaign_13",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the instruction point to the preview and both publishing statuses? Placement approval requires the shipped creative to use calendar-first text proof with no checklist. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-09",
+  "decision_deadline": "2026-04-12",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_58",
+   "scope_id": "scope_1358",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2342"
+   ],
+   "spend": 581.98,
+   "outcome_reports": [
+    "outcome-report_4918"
+   ],
+   "outcomes": 105,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2356"
+   ],
+   "sec": [
+    42,
+    434
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.180418571084917,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_61",
+   "scope_id": "scope_1358",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2343"
+   ],
+   "spend": 581.98,
+   "outcome_reports": [
+    "outcome-report_4920"
+   ],
+   "outcomes": 105,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2357"
+   ],
+   "sec": [
+    35,
+    427
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.180418571084917,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_59",
+   "scope_id": "scope_1359",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2344"
+   ],
+   "spend": 614.25,
+   "outcome_reports": [
+    "outcome-report_4922"
+   ],
+   "outcomes": 147,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2358"
+   ],
+   "sec": [
+    77,
+    756
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.23931623931623933,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_59",
+   "scope_id": "scope_1359",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_58",
+   "scope_id": "scope_1358",
+   "usd": 135.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_58@scope_1358: $135 stopped by budget",
+  "ad_61@scope_1358: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": []
+}

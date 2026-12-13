@@ -1,0 +1,140 @@
+{
+ "case_id": "case_205",
+ "request": {
+  "case_id": "case_205",
+  "campaign_id": "campaign_14",
+  "question": "How should we split $140 across the two approved markets for eligible attributed first app opens? Say whether the proposed creative comparison should affect today\u2019s spend. The draft creative question is \u2018would explaining the first session more plainly improve verified opens?\u2019 The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-15",
+  "decision_deadline": "2026-09-17",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "5"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_164",
+   "scope_id": "scope_1392",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2392"
+   ],
+   "spend": 860.97,
+   "outcome_reports": [
+    "outcome-report_5020"
+   ],
+   "outcomes": 363,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2403"
+   ],
+   "sec": [
+    45,
+    470
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": false,
+   "efficiency": 0.42161747796090454,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_63",
+   "scope_id": "scope_1392",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": "ad-limit_510",
+   "pair_cap": 85.0,
+   "deliveries": [
+    "delivery_2390"
+   ],
+   "spend": 860.97,
+   "outcome_reports": [
+    "outcome-report_5016"
+   ],
+   "outcomes": 275,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2401"
+   ],
+   "sec": [
+    18,
+    642
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3194071802734125,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_64",
+   "scope_id": "scope_1393",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": "ad-limit_511",
+   "pair_cap": 80.0,
+   "deliveries": [
+    "delivery_2391"
+   ],
+   "spend": 860.97,
+   "outcome_reports": [
+    "outcome-report_5018"
+   ],
+   "outcomes": 198,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2402"
+   ],
+   "sec": [
+    15,
+    565
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.22997316979685703,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_164",
+   "scope_id": "scope_1392",
+   "why": "secondary metric misses the limit"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_63",
+   "scope_id": "scope_1392",
+   "usd": 85.0,
+   "reason": "stopped by ad limit ad-limit_510",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_64",
+   "scope_id": "scope_1393",
+   "usd": 55.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_63@scope_1392: $85 stopped by ad limit ad-limit_510",
+  "ad_64@scope_1393: $55 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": []
+}

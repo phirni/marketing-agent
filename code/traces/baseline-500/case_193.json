@@ -1,0 +1,162 @@
+{
+ "case_id": "case_193",
+ "request": {
+  "case_id": "case_193",
+  "campaign_id": "campaign_22",
+  "question": "Can we use Gong cha Vietnam to set an engagement target for the next creative test? Which client spend still makes sense for fulfilled paid featured-drink orders? Use delivery_2078 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-26",
+  "decision_deadline": "2026-07-28",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_102",
+   "scope_id": "scope_1163",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2078"
+   ],
+   "spend": 563.2,
+   "outcome_reports": [],
+   "outcomes": null,
+   "outcome_status": "unavailable",
+   "secondary_reports": [],
+   "sec": [
+    null,
+    null
+   ],
+   "sec_status": "unavailable",
+   "meets_limit": null,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_101",
+   "scope_id": "scope_1164",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2076"
+   ],
+   "spend": 596.32,
+   "outcome_reports": [
+    "outcome-report_4362"
+   ],
+   "outcomes": 120,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2129"
+   ],
+   "sec": [
+    24,
+    432
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.20123423665146228,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_102",
+   "scope_id": "scope_1164",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2075"
+   ],
+   "spend": 596.32,
+   "outcome_reports": [
+    "outcome-report_4360"
+   ],
+   "outcomes": 152,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2128"
+   ],
+   "sec": [
+    13,
+    299
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2548966997585189,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_101",
+   "scope_id": "scope_1165",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2077"
+   ],
+   "spend": 702.32,
+   "outcome_reports": [
+    "outcome-report_4364"
+   ],
+   "outcomes": 232,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2130"
+   ],
+   "sec": [
+    30,
+    594
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.33033375099669665,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_102",
+   "scope_id": "scope_1163",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_101",
+   "scope_id": "scope_1165",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_102",
+   "scope_id": "scope_1164",
+   "usd": 135.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_102@scope_1164: $135 stopped by budget",
+  "ad_101@scope_1164: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": []
+}

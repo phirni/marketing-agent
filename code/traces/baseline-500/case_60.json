@@ -1,0 +1,137 @@
+{
+ "case_id": "case_60",
+ "request": {
+  "case_id": "case_60",
+  "campaign_id": "campaign_16",
+  "question": "Which creative earns the next $150 when the client is optimizing for receipt-verified eligible in-store purchases and caps the invalid campaign-code rate at 10%? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-23",
+  "decision_deadline": "2026-05-25",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_342",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_834"
+   ],
+   "spend": 373.48,
+   "outcome_reports": [
+    "outcome-report_1673"
+   ],
+   "outcomes": 60,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_903"
+   ],
+   "sec": [
+    44,
+    400
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": false,
+   "efficiency": 0.16065117275356108,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_71",
+   "scope_id": "scope_343",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_835"
+   ],
+   "spend": 373.48,
+   "outcome_reports": [
+    "outcome-report_1675"
+   ],
+   "outcomes": 40,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_904"
+   ],
+   "sec": [
+    32,
+    400
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1071007818357074,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_344",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_836"
+   ],
+   "spend": 466.84,
+   "outcome_reports": [
+    "outcome-report_1677"
+   ],
+   "outcomes": 84,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_905"
+   ],
+   "sec": [
+    27,
+    300
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1799331676805758,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_342",
+   "why": "secondary metric misses the limit"
+  },
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_344",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_71",
+   "scope_id": "scope_343",
+   "usd": 150.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_71@scope_343: $150 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": []
+}

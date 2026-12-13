@@ -1,0 +1,162 @@
+{
+ "case_id": "case_517",
+ "request": {
+  "case_id": "case_517",
+  "campaign_id": "campaign_07",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for retained eligible case orders? Use delivery_2304 as the reference extract for this review. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "as_of": "2026-05-17",
+  "decision_deadline": "2026-05-19",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_33",
+   "scope_id": "scope_1327",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2304"
+   ],
+   "spend": 622.08,
+   "outcome_reports": [],
+   "outcomes": null,
+   "outcome_status": "unavailable",
+   "secondary_reports": [],
+   "sec": [
+    null,
+    null
+   ],
+   "sec_status": "unavailable",
+   "meets_limit": null,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_33",
+   "scope_id": "scope_1328",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2301"
+   ],
+   "spend": 658.62,
+   "outcome_reports": [
+    "outcome-report_4833"
+   ],
+   "outcomes": 180,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2320"
+   ],
+   "sec": [
+    18,
+    297
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2732987154960372,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_34",
+   "scope_id": "scope_1328",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2302"
+   ],
+   "spend": 658.62,
+   "outcome_reports": [
+    "outcome-report_4835"
+   ],
+   "outcomes": 144,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2321"
+   ],
+   "sec": [
+    27,
+    396
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.21863897239682972,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_34",
+   "scope_id": "scope_1329",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2303"
+   ],
+   "spend": 775.71,
+   "outcome_reports": [
+    "outcome-report_4837"
+   ],
+   "outcomes": 270,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2322"
+   ],
+   "sec": [
+    72,
+    963
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.34806822137138876,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_33",
+   "scope_id": "scope_1327",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_34",
+   "scope_id": "scope_1329",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_33",
+   "scope_id": "scope_1328",
+   "usd": 150.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_33@scope_1328: $150 stopped by budget",
+  "ad_34@scope_1328: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": []
+}

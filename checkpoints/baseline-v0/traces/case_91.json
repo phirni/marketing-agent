@@ -1,0 +1,140 @@
+{
+ "case_id": "case_91",
+ "request": {
+  "case_id": "case_91",
+  "campaign_id": "campaign_13",
+  "question": "Fanout wants first-time workspaces to publish to both channels. Recommend a text-only A/B test for the workspace prompt. Use the mature evidence to fund the approved rollout placements in US Eastern and US Pacific up to their applicable caps. Assess a separate test slot in US Eastern using the balance after those rollout allocations. A useful comparison requires at least $24 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-07",
+  "decision_deadline": "2026-04-10",
+  "budget_usd": "174",
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_58",
+   "scope_id": "scope_313",
+   "eligible": true,
+   "scope_cap": 101.0,
+   "limit_id": "ad-limit_49",
+   "pair_cap": 83.0,
+   "deliveries": [
+    "delivery_789"
+   ],
+   "spend": 109.0,
+   "outcome_reports": [
+    "outcome-report_1577"
+   ],
+   "outcomes": 26,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_858"
+   ],
+   "sec": [
+    5,
+    53
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.23853211009174313,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_61",
+   "scope_id": "scope_313",
+   "eligible": true,
+   "scope_cap": 101.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_791"
+   ],
+   "spend": 109.0,
+   "outcome_reports": [
+    "outcome-report_1581"
+   ],
+   "outcomes": 33,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_860"
+   ],
+   "sec": [
+    9,
+    61
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": false,
+   "efficiency": 0.30275229357798167,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_61",
+   "scope_id": "scope_314",
+   "eligible": true,
+   "scope_cap": 64.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_790"
+   ],
+   "spend": 109.0,
+   "outcome_reports": [
+    "outcome-report_1579"
+   ],
+   "outcomes": 20,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_859"
+   ],
+   "sec": [
+    5,
+    50
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1834862385321101,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_61",
+   "scope_id": "scope_313",
+   "why": "secondary metric misses the limit"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_58",
+   "scope_id": "scope_313",
+   "usd": 83.0,
+   "reason": "stopped by ad limit ad-limit_49",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_61",
+   "scope_id": "scope_314",
+   "usd": 64.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  }
+ ],
+ "unallocated": 27.0,
+ "blockers": [
+  "ad_58@scope_313: $83 stopped by ad limit ad-limit_49",
+  "ad_61@scope_314: $64 stopped by placement cap"
+ ],
+ "alternatives": [],
+ "ab_tests": []
+}

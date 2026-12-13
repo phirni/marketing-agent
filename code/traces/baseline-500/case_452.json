@@ -1,0 +1,133 @@
+{
+ "case_id": "case_452",
+ "request": {
+  "case_id": "case_452",
+  "campaign_id": "campaign_16",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would showing the correct parlour name first reduce location errors? Placement approval requires the shipped creative to use Parbhani participating parlour wording and storefront creative. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-21",
+  "decision_deadline": "2026-05-23",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_71",
+   "scope_id": "scope_1296",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2259"
+   ],
+   "spend": 488.52,
+   "outcome_reports": [
+    "outcome-report_4747"
+   ],
+   "outcomes": 96,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2284"
+   ],
+   "sec": [
+    24,
+    312
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.19651191353475805,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_1297",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2260"
+   ],
+   "spend": 488.52,
+   "outcome_reports": [
+    "outcome-report_4749"
+   ],
+   "outcomes": 96,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2285"
+   ],
+   "sec": [
+    24,
+    300
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.19651191353475805,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_73",
+   "scope_id": "scope_1298",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2261"
+   ],
+   "spend": 565.98,
+   "outcome_reports": [
+    "outcome-report_4751"
+   ],
+   "outcomes": 132,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2286"
+   ],
+   "sec": [
+    54,
+    756
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2332237888264603,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_73",
+   "scope_id": "scope_1298",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_71",
+   "scope_id": "scope_1296",
+   "usd": 150.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_71@scope_1296: $150 stopped by budget",
+  "ad_72@scope_1297: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": []
+}

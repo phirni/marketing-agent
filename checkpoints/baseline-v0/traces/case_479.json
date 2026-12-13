@@ -1,0 +1,135 @@
+{
+ "case_id": "case_479",
+ "request": {
+  "case_id": "case_479",
+  "campaign_id": "campaign_25",
+  "question": "Review the A/B report for retained Soundgear Clips orders. Can the team apply the proposed creative edit in California before the next flight? Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-17",
+  "decision_deadline": "2026-07-20",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_117",
+   "scope_id": "scope_227",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_675"
+   ],
+   "spend": 1109.88,
+   "outcome_reports": [
+    "outcome-report_1406"
+   ],
+   "outcomes": 108,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_770"
+   ],
+   "sec": [
+    44,
+    472
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.09730781706130391,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_181",
+   "scope_id": "scope_227",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_676"
+   ],
+   "spend": 1109.88,
+   "outcome_reports": [
+    "outcome-report_1408"
+   ],
+   "outcomes": 189,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_771"
+   ],
+   "sec": [
+    54,
+    618
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.17028867985728185,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_118",
+   "scope_id": "scope_228",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_677"
+   ],
+   "spend": 943.38,
+   "outcome_reports": [
+    "outcome-report_1410"
+   ],
+   "outcomes": 234,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_772"
+   ],
+   "sec": [
+    64,
+    704
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2480442663613814,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_118",
+   "scope_id": "scope_228",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_181",
+   "scope_id": "scope_227",
+   "usd": 150.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_181@scope_227: $150 stopped by budget",
+  "ad_117@scope_227: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_479"
+ ]
+}

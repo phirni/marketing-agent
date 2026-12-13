@@ -1,0 +1,140 @@
+{
+ "case_id": "case_618",
+ "request": {
+  "case_id": "case_618",
+  "campaign_id": "campaign_09",
+  "question": "How should we split $160 across the two approved markets for retained Fold8 switcher orders? Say whether the proposed creative comparison should affect today\u2019s spend. The draft creative question is \u2018would showing the exact workflow earlier change qualified orders?\u2019 The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+  "as_of": "2026-03-24",
+  "decision_deadline": "2026-03-27",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_41",
+   "scope_id": "scope_1447",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": "ad-limit_614",
+   "pair_cap": 95.0,
+   "deliveries": [
+    "delivery_2459"
+   ],
+   "spend": 1671.74,
+   "outcome_reports": [
+    "outcome-report_5154"
+   ],
+   "outcomes": 308,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2470"
+   ],
+   "sec": [
+    28,
+    504
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.18423917594841302,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_45",
+   "scope_id": "scope_1447",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2461"
+   ],
+   "spend": 1671.74,
+   "outcome_reports": [
+    "outcome-report_5158"
+   ],
+   "outcomes": 420,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2472"
+   ],
+   "sec": [
+    168,
+    1120
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": false,
+   "efficiency": 0.25123523992965413,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_42",
+   "scope_id": "scope_1448",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": "ad-limit_615",
+   "pair_cap": 90.0,
+   "deliveries": [
+    "delivery_2460"
+   ],
+   "spend": 1671.74,
+   "outcome_reports": [
+    "outcome-report_5156"
+   ],
+   "outcomes": 210,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2471"
+   ],
+   "sec": [
+    70,
+    1050
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12561761996482707,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_45",
+   "scope_id": "scope_1447",
+   "why": "secondary metric misses the limit"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_41",
+   "scope_id": "scope_1447",
+   "usd": 95.0,
+   "reason": "stopped by ad limit ad-limit_614",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_42",
+   "scope_id": "scope_1448",
+   "usd": 65.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_41@scope_1447: $95 stopped by ad limit ad-limit_614",
+  "ad_42@scope_1448: $65 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": []
+}

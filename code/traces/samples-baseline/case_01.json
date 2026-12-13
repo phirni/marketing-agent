@@ -1,0 +1,175 @@
+{
+ "case_id": "case_01",
+ "request": {
+  "case_id": "case_01",
+  "campaign_id": "campaign_03",
+  "question": "Boston's cheaper Starbucks video is on the booking list and Seattle has a video and a text ad under review. Divide the $180 using the completed Boston comparison and the Seattle reports visible at cutoff. Explain why the pending Seattle text result cannot change today's booking, then propose a single opening-shot test with a timestamp. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+  "as_of": "2026-06-05",
+  "decision_deadline": "2026-06-07",
+  "budget_usd": "180.0",
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10.0"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_12",
+   "scope_id": "scope_29",
+   "eligible": true,
+   "scope_cap": 110.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_04"
+   ],
+   "spend": 90.0,
+   "outcome_reports": [
+    "outcome-report_08"
+   ],
+   "outcomes": 9,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_04"
+   ],
+   "sec": [
+    null,
+    28
+   ],
+   "sec_status": "pending",
+   "meets_limit": null,
+   "efficiency": 0.1,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_13",
+   "scope_id": "scope_29",
+   "eligible": true,
+   "scope_cap": 110.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_03"
+   ],
+   "spend": 90.0,
+   "outcome_reports": [
+    "outcome-report_06"
+   ],
+   "outcomes": 15,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_03"
+   ],
+   "sec": [
+    1,
+    30
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.16666666666666666,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_12",
+   "scope_id": "scope_110",
+   "eligible": true,
+   "scope_cap": 70.0,
+   "limit_id": "ad-limit_01",
+   "pair_cap": 55.0,
+   "deliveries": [
+    "delivery_02"
+   ],
+   "spend": 72.0,
+   "outcome_reports": [
+    "outcome-report_04"
+   ],
+   "outcomes": 8,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_02"
+   ],
+   "sec": [
+    1,
+    25
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1111111111111111,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_13",
+   "scope_id": "scope_110",
+   "eligible": true,
+   "scope_cap": 70.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_01"
+   ],
+   "spend": 72.0,
+   "outcome_reports": [
+    "outcome-report_02"
+   ],
+   "outcomes": 12,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_01"
+   ],
+   "sec": [
+    3,
+    25
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": false,
+   "efficiency": 0.16666666666666666,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_12",
+   "scope_id": "scope_29",
+   "why": "secondary metric pending at cutoff"
+  },
+  {
+   "ad_id": "ad_13",
+   "scope_id": "scope_110",
+   "why": "secondary metric misses the limit"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_13",
+   "scope_id": "scope_29",
+   "usd": 110.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_12",
+   "scope_id": "scope_110",
+   "usd": 55.0,
+   "reason": "stopped by ad limit ad-limit_01",
+   "projected": null
+  }
+ ],
+ "unallocated": 15.0,
+ "blockers": [
+  "ad_13@scope_29: $110 stopped by placement cap",
+  "ad_12@scope_110: $55 stopped by ad limit ad-limit_01"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_01"
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "case_id": "case_449",
+ "request": {
+  "case_id": "case_449",
+  "campaign_id": "campaign_20",
+  "question": "California has a proposed change to the Nike size message. Use the completed comparison and the latest returns review to decide what goes live, and say what the test supports even if the better sales result cannot ship. If needed, propose one way to reduce the return risk in a follow-up. Count one kept eligible Air Monarch IV order after the return window.",
+  "as_of": "2026-09-26",
+  "decision_deadline": "2026-09-29",
+  "budget_usd": "125",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_173",
+   "scope_id": "scope_206",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_644",
+    "delivery_645"
+   ],
+   "spend": 638.85,
+   "outcome_reports": [
+    "outcome-report_1344",
+    "outcome-report_1346"
+   ],
+   "outcomes": 120,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_738",
+    "secondary-report_739"
+   ],
+   "sec": [
+    50,
+    545
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1878375205447288,
+   "notes": [
+    "pooled 2 deliveries"
+   ]
+  },
+  {
+   "ad_id": "ad_92",
+   "scope_id": "scope_206",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_643"
+   ],
+   "spend": 638.85,
+   "outcome_reports": [
+    "outcome-report_1342"
+   ],
+   "outcomes": 65,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_737"
+   ],
+   "sec": [
+    50,
+    535
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.10174532362839477,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_93",
+   "scope_id": "scope_207",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_646"
+   ],
+   "spend": 663.42,
+   "outcome_reports": [
+    "outcome-report_1348"
+   ],
+   "outcomes": 174,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_740"
+   ],
+   "sec": [
+    54,
+    570
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2622772904042688,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_93",
+   "scope_id": "scope_207",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_173",
+   "scope_id": "scope_206",
+   "usd": 125.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_173@scope_206: $125 stopped by budget",
+  "ad_92@scope_206: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_449"
+ ]
+}

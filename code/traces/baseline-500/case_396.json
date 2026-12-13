@@ -1,0 +1,135 @@
+{
+ "case_id": "case_396",
+ "request": {
+  "case_id": "case_396",
+  "campaign_id": "campaign_10",
+  "question": "The latest performance deck credits one creative for unique confirmed AI factory guide downloads. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-20",
+  "decision_deadline": "2026-08-23",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_46",
+   "scope_id": "scope_898",
+   "eligible": true,
+   "scope_cap": 60.0,
+   "limit_id": "ad-limit_318",
+   "pair_cap": 60.0,
+   "deliveries": [
+    "delivery_1693"
+   ],
+   "spend": 478.38,
+   "outcome_reports": [
+    "outcome-report_3558"
+   ],
+   "outcomes": 133,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1762"
+   ],
+   "sec": [
+    28,
+    462
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.27802165642376353,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_47",
+   "scope_id": "scope_898",
+   "eligible": true,
+   "scope_cap": 60.0,
+   "limit_id": "ad-limit_319",
+   "pair_cap": 60.0,
+   "deliveries": [
+    "delivery_1694"
+   ],
+   "spend": 478.38,
+   "outcome_reports": [
+    "outcome-report_3560"
+   ],
+   "outcomes": 91,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1763"
+   ],
+   "sec": [
+    48,
+    822
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.19022534386889084,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_47",
+   "scope_id": "scope_899",
+   "eligible": true,
+   "scope_cap": 35.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1695"
+   ],
+   "spend": 508.27,
+   "outcome_reports": [
+    "outcome-report_3562"
+   ],
+   "outcomes": 70,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1764"
+   ],
+   "sec": [
+    21,
+    434
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.13772207684891888,
+   "notes": []
+  }
+ ],
+ "excluded": [],
+ "allocations": [
+  {
+   "ad_id": "ad_46",
+   "scope_id": "scope_898",
+   "usd": 60.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_47",
+   "scope_id": "scope_899",
+   "usd": 35.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  }
+ ],
+ "unallocated": 25.0,
+ "blockers": [
+  "ad_46@scope_898: $60 stopped by placement cap",
+  "ad_47@scope_898: nothing left (placement cap)",
+  "ad_47@scope_899: $35 stopped by placement cap"
+ ],
+ "alternatives": [],
+ "ab_tests": []
+}

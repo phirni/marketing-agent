@@ -1,0 +1,9 @@
+Ad ad_122 (Anker soundcore, peer ad)
+Copy: The world's clearest open-ear clip-on earbuds for calls, Mrwhosetheboss Tested. Anker soundcore AeroClip 2 Clear calls, open ears.
+CTA button: Shop now
+Media: single still image.
+Visual input provided to you: the full image.
+No placement rule applies (this is a peer ad used as a reference). Return an empty compliance list. The client's goal: cost_per_outcome on retained_eligible_soundgear_clips_order; secondary limit eligible_soundgear_clips_return_rate <= 10%. Propose a test for the client's own creative informed by what this ad does.
+Client question (context): JBL has one California open-ear placement. Look at the framing of the actual clips against the latest inventory note. Which version can we buy, what did the completed trial establish, and how would you test a single creative edit next? Count an eligible Soundgear Clips order once it is paid, fulfilled, and kept through the return window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placeme
+
+[full media attached: media/anker-soundcore/aeroclip-reviewer-call-clarity-preview-2595000334340609.jpg]

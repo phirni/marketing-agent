@@ -1,0 +1,141 @@
+{
+ "case_id": "case_399",
+ "request": {
+  "case_id": "case_399",
+  "campaign_id": "campaign_26",
+  "question": "Review the A/B report for net contribution from retained Coastal Collection orders. Can the team apply the proposed creative edit in New York before the next flight? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-20",
+  "decision_deadline": "2026-06-23",
+  "budget_usd": "155",
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": "42.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {
+  "*": 42.0
+ },
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_123",
+   "scope_id": "scope_233",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_684"
+   ],
+   "spend": 373.4,
+   "outcome_reports": [
+    "outcome-report_1424"
+   ],
+   "outcomes": 65,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_780"
+   ],
+   "sec": [
+    16,
+    242
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 6.311194429566149,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_182",
+   "scope_id": "scope_233",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_685"
+   ],
+   "spend": 373.4,
+   "outcome_reports": [
+    "outcome-report_1426"
+   ],
+   "outcomes": 110,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_781"
+   ],
+   "sec": [
+    null,
+    279
+   ],
+   "sec_status": "pending",
+   "meets_limit": null,
+   "efficiency": 11.372790573111946,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_124",
+   "scope_id": "scope_234",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_686"
+   ],
+   "spend": 317.45,
+   "outcome_reports": [
+    "outcome-report_1428"
+   ],
+   "outcomes": 135,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_783"
+   ],
+   "sec": [
+    30,
+    415
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 16.861080485115767,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_182",
+   "scope_id": "scope_233",
+   "why": "secondary metric pending at cutoff"
+  },
+  {
+   "ad_id": "ad_124",
+   "scope_id": "scope_234",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_123",
+   "scope_id": "scope_233",
+   "usd": 155.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_123@scope_233: $155 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_399"
+ ]
+}

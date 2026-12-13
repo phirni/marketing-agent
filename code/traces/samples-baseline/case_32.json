@@ -1,0 +1,101 @@
+{
+ "case_id": "case_32",
+ "request": {
+  "case_id": "case_32",
+  "campaign_id": "campaign_22",
+  "question": "CHAGEE's designer says the single-cup framing caused the Los Angeles lift. Recover the observed difference in fulfilled pickups at equal spend from the finished test. Decide which still to use for the existing $40 and specify a follow-up that can isolate the framing claim. Use fulfilled orders for the advertised tiramisu drinks, with each paid pickup counted once.",
+  "as_of": "2026-07-12",
+  "decision_deadline": "2026-07-14",
+  "budget_usd": "40",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_101",
+   "scope_id": "scope_123",
+   "eligible": true,
+   "scope_cap": 40.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_518"
+   ],
+   "spend": 36.0,
+   "outcome_reports": [
+    "outcome-report_1036"
+   ],
+   "outcomes": 12,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_579"
+   ],
+   "sec": [
+    3,
+    100
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3333333333333333,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_102",
+   "scope_id": "scope_123",
+   "eligible": true,
+   "scope_cap": 40.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_517"
+   ],
+   "spend": 36.0,
+   "outcome_reports": [
+    "outcome-report_1034"
+   ],
+   "outcomes": 18,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_578"
+   ],
+   "sec": [
+    2,
+    100
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.5,
+   "notes": []
+  }
+ ],
+ "excluded": [],
+ "allocations": [
+  {
+   "ad_id": "ad_102",
+   "scope_id": "scope_123",
+   "usd": 40.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_102@scope_123: $40 stopped by budget",
+  "ad_101@scope_123: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_32"
+ ]
+}

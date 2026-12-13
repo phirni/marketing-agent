@@ -1,0 +1,99 @@
+{
+ "case_id": "case_253",
+ "request": {
+  "case_id": "case_253",
+  "campaign_id": "campaign_15",
+  "question": "Can we commit the last $145 today? The client needs fulfilled featured multipack orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": 11,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_67",
+   "scope_id": "scope_453",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1003"
+   ],
+   "spend": 104.45,
+   "outcome_reports": [
+    "outcome-report_2066"
+   ],
+   "outcomes": 22,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1072"
+   ],
+   "sec": [
+    6,
+    96
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2106270943034945,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_68",
+   "scope_id": "scope_453",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": "ad-limit_96",
+   "pair_cap": 72.0,
+   "deliveries": [
+    "delivery_1004"
+   ],
+   "spend": 104.45,
+   "outcome_reports": [
+    "outcome-report_2064"
+   ],
+   "outcomes": 13,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1073"
+   ],
+   "sec": [
+    4,
+    74
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12446146481570129,
+   "notes": []
+  }
+ ],
+ "excluded": [],
+ "allocations": [
+  {
+   "ad_id": "ad_67",
+   "scope_id": "scope_453",
+   "usd": 145.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_67@scope_453: $145 stopped by budget",
+  "ad_68@scope_453: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": []
+}

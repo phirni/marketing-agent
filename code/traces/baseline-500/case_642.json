@@ -1,0 +1,139 @@
+{
+ "case_id": "case_642",
+ "request": {
+  "case_id": "case_642",
+  "campaign_id": "campaign_23",
+  "question": "Stripe must commit today\u2019s budget for the US Eastern Payment Link rollout. Both English and Spanish arms used the same video. Find the latest routing audit for the Spanish delivery. It covers a fixed 100-checkout cohort: 98 have been adjudicated and two are unresolved. The reconciler confirmed that each unresolved checkout can add at most one misroute and that the denominator stays 100. The audit handoff records 0 misroutes among the 98 adjudicated checkouts. Require the Spanish variant\u2019s worst-case rate to be at or below the 2% limit before spending today. For today\u2019s authorization, assume no new reports after the request cutoff. Report the best- and worst-case rates, the most additional misroutes the option can tolerate, and what evidence would change your decision. Credit the merchant\u2019s first completed checkout on the assigned Payment Link in test mode.",
+  "as_of": "2026-10-24",
+  "decision_deadline": "2026-10-27",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_assigned_test_mode_checkout",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "live_mode_misrouting_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "2"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_107",
+   "scope_id": "scope_1462",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2482"
+   ],
+   "spend": 112.7,
+   "outcome_reports": [
+    "outcome-report_5200"
+   ],
+   "outcomes": 14,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2493"
+   ],
+   "sec": [
+    1,
+    101
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12422360248447205,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_191",
+   "scope_id": "scope_1462",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2483"
+   ],
+   "spend": 112.7,
+   "outcome_reports": [
+    "outcome-report_5202"
+   ],
+   "outcomes": 28,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2494"
+   ],
+   "sec": [
+    null,
+    100
+   ],
+   "sec_status": "pending",
+   "meets_limit": null,
+   "efficiency": 0.2484472049689441,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_108",
+   "scope_id": "scope_1463",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2484"
+   ],
+   "spend": 95.79,
+   "outcome_reports": [
+    "outcome-report_5204"
+   ],
+   "outcomes": 33,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2495"
+   ],
+   "sec": [
+    1,
+    89
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3445036016285625,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_191",
+   "scope_id": "scope_1462",
+   "why": "secondary metric pending at cutoff"
+  },
+  {
+   "ad_id": "ad_108",
+   "scope_id": "scope_1463",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_107",
+   "scope_id": "scope_1462",
+   "usd": 140.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_107@scope_1462: $140 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_642"
+ ]
+}

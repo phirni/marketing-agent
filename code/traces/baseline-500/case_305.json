@@ -1,0 +1,135 @@
+{
+ "case_id": "case_305",
+ "request": {
+  "case_id": "case_305",
+  "campaign_id": "campaign_01",
+  "question": "IKEA has a single New York wall-anchoring placement under review. Inspect the delivered safety artwork and apply the current trafficking note. State what the existing comparison supports and a next edit that can be tested inside the clearance. Count each eligible wall-anchoring kit request once after fulfillment confirms it. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-01-29",
+  "decision_deadline": "2026-02-01",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_212",
+   "scope_id": "scope_1229",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": "ad-limit_892",
+   "pair_cap": 120.0,
+   "deliveries": [
+    "delivery_2167"
+   ],
+   "spend": 689.43,
+   "outcome_reports": [
+    "outcome-report_5259"
+   ],
+   "outcomes": 36,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2207"
+   ],
+   "sec": [
+    35,
+    357
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.0522170488664549,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_213",
+   "scope_id": "scope_1229",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": "ad-limit_891",
+   "pair_cap": 120.0,
+   "deliveries": [
+    "delivery_2166"
+   ],
+   "spend": 689.43,
+   "outcome_reports": [
+    "outcome-report_5258"
+   ],
+   "outcomes": 49,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2206"
+   ],
+   "sec": [
+    42,
+    476
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.07107320540156362,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_02",
+   "scope_id": "scope_1230",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2168"
+   ],
+   "spend": 818.65,
+   "outcome_reports": [
+    "outcome-report_4554"
+   ],
+   "outcomes": 161,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2208"
+   ],
+   "sec": [
+    70,
+    693
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.19666524155622062,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_02",
+   "scope_id": "scope_1230",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_213",
+   "scope_id": "scope_1229",
+   "usd": 120.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_213@scope_1229: $120 stopped by budget",
+  "ad_212@scope_1229: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_305"
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "case_id": "case_584",
+ "request": {
+  "case_id": "case_584",
+  "campaign_id": "campaign_09",
+  "question": "The latest performance deck credits one creative for retained Fold8 switcher orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+  "as_of": "2026-03-25",
+  "decision_deadline": "2026-03-28",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_41",
+   "scope_id": "scope_1033",
+   "eligible": true,
+   "scope_cap": 80.0,
+   "limit_id": "ad-limit_456",
+   "pair_cap": 80.0,
+   "deliveries": [
+    "delivery_1882"
+   ],
+   "spend": 948.09,
+   "outcome_reports": [
+    "outcome-report_3957"
+   ],
+   "outcomes": 88,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1951"
+   ],
+   "sec": [
+    42,
+    595
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.09281819236570367,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_42",
+   "scope_id": "scope_1033",
+   "eligible": true,
+   "scope_cap": 80.0,
+   "limit_id": "ad-limit_457",
+   "pair_cap": 80.0,
+   "deliveries": [
+    "delivery_1883"
+   ],
+   "spend": 948.09,
+   "outcome_reports": [
+    "outcome-report_3959"
+   ],
+   "outcomes": 154,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1952"
+   ],
+   "sec": [
+    43,
+    688
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.16243183663998143,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_42",
+   "scope_id": "scope_1034",
+   "eligible": true,
+   "scope_cap": 35.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1884"
+   ],
+   "spend": 1007.38,
+   "outcome_reports": [
+    "outcome-report_3961"
+   ],
+   "outcomes": 55,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1953"
+   ],
+   "sec": [
+    35,
+    483
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.05459707359685521,
+   "notes": []
+  }
+ ],
+ "excluded": [],
+ "allocations": [
+  {
+   "ad_id": "ad_42",
+   "scope_id": "scope_1033",
+   "usd": 80.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_42",
+   "scope_id": "scope_1034",
+   "usd": 35.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  }
+ ],
+ "unallocated": 45.0,
+ "blockers": [
+  "ad_42@scope_1033: $80 stopped by placement cap",
+  "ad_41@scope_1033: nothing left (placement cap)",
+  "ad_42@scope_1034: $35 stopped by placement cap"
+ ],
+ "alternatives": [],
+ "ab_tests": []
+}

@@ -1,0 +1,133 @@
+{
+ "case_id": "case_384",
+ "request": {
+  "case_id": "case_384",
+  "campaign_id": "campaign_20",
+  "question": "Can we use New Balance to set an engagement target for the next creative test? Which client spend still makes sense for retained eligible Air Monarch IV orders? Use delivery_2225 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+  "as_of": "2026-09-27",
+  "decision_deadline": "2026-09-30",
+  "budget_usd": "125",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_92",
+   "scope_id": "scope_1271",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2222"
+   ],
+   "spend": 1061.7,
+   "outcome_reports": [
+    "outcome-report_4670"
+   ],
+   "outcomes": 225,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2251"
+   ],
+   "sec": [
+    30,
+    480
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.21192427239333145,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_93",
+   "scope_id": "scope_1271",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2223"
+   ],
+   "spend": 1061.7,
+   "outcome_reports": [
+    "outcome-report_4672"
+   ],
+   "outcomes": 165,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2252"
+   ],
+   "sec": [
+    55,
+    748
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.15541113308844307,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_93",
+   "scope_id": "scope_1272",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2224"
+   ],
+   "spend": 1250.55,
+   "outcome_reports": [
+    "outcome-report_4674"
+   ],
+   "outcomes": 375,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2253"
+   ],
+   "sec": [
+    98,
+    1225
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.29986805805445604,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_93",
+   "scope_id": "scope_1272",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_92",
+   "scope_id": "scope_1271",
+   "usd": 125.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_92@scope_1271: $125 stopped by budget",
+  "ad_93@scope_1271: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": []
+}

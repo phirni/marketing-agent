@@ -1,0 +1,133 @@
+{
+ "case_id": "case_237",
+ "request": {
+  "case_id": "case_237",
+  "campaign_id": "campaign_04",
+  "question": "We need a London Cadbury Secret Santa placement that works without sound. Check the signed production note against what is actually visible in the first seconds. Which version is bookable, and which on-screen wording must be retained? A claim counts after an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-11",
+  "decision_deadline": "2026-12-13",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_21",
+   "scope_id": "scope_1181",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": "ad-limit_677",
+   "pair_cap": 135.0,
+   "deliveries": [
+    "delivery_2100"
+   ],
+   "spend": 554.64,
+   "outcome_reports": [
+    "outcome-report_4412"
+   ],
+   "outcomes": 108,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2149"
+   ],
+   "sec": [
+    18,
+    360
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1947209000432713,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_23",
+   "scope_id": "scope_1181",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": "ad-limit_674",
+   "pair_cap": 135.0,
+   "deliveries": [
+    "delivery_2101"
+   ],
+   "spend": 554.64,
+   "outcome_reports": [
+    "outcome-report_4414"
+   ],
+   "outcomes": 108,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2150"
+   ],
+   "sec": [
+    12,
+    264
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1947209000432713,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_18",
+   "scope_id": "scope_1182",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2102"
+   ],
+   "spend": 612.72,
+   "outcome_reports": [
+    "outcome-report_4416"
+   ],
+   "outcomes": 144,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2151"
+   ],
+   "sec": [
+    48,
+    816
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.23501762632197415,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_18",
+   "scope_id": "scope_1182",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_21",
+   "scope_id": "scope_1181",
+   "usd": 135.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_21@scope_1181: $135 stopped by budget",
+  "ad_23@scope_1181: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": []
+}
