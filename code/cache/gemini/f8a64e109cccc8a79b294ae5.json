@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep ad_92 live; the completed comparison shows ad_173 delivers a lower cost per outcome ($5.65 vs $9.83) but its return rate (10.46%) breaches the 10% guardrail, so it cannot ship as-is. The assignment was not clean (not randomized for every arm), so the cost-per-outcome difference cannot be fully credited to the copy change alone; a properly randomized follow-up test is needed to confirm the sales lift and to evaluate a return-reducing tweak.",
+  "what_comparison_supports": "The completed comparison (ab-test_161) shows ad_173 achieved 113 outcomes at $5.65 each versus ad_92's 65 outcomes at $9.83 each on identical spend ($638.85), suggesting the added size-check line drives more retained orders at lower cost. However, ad_173's return rate of 10.46% exceeds the 10% guardrail, and the assignment was not described as randomized for every arm, so the whole-version difference cannot be cleanly attributed to the single copy change.",
+  "control": "ad_92: copy \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_92 with one change: add a return-reducing line to the copy. New copy: \"Check available Air Monarch IV sizes before ordering. A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV. Order your usual size; free returns if the fit isn't right.\" CTA \"Shop Now\"; media image unchanged.",
+  "changed_element": "first sentence of the copy (adds the size-check line from ad_173 plus a new return-reassurance sentence)",
+  "held_fixed": [
+   "CTA (Shop Now)",
+   "media image",
+   "offer terms",
+   "market",
+   "channel",
+   "spend level ($638.85 per arm)"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_air_monarch_iv_order is at or below $5.65 (matching ad_173's result) with a properly randomized assignment.",
+  "guardrail": "eligible_air_monarch_iv_return_rate <= 10%",
+  "citations": [
+   {
+    "source_id": "ab-test_161",
+    "supports": "ad_173 achieved $5.65/outcome (113 outcomes) vs ad_92 $9.83/outcome (65 outcomes) on $638.85 spend; ad_173 return rate 10.46% misses guardrail; assignment not randomized for every arm"
+   },
+   {
+    "source_id": "ad_173",
+    "supports": "copy includes the size-check line that drove higher outcomes but higher returns"
+   },
+   {
+    "source_id": "ad_92",
+    "supports": "current control copy and return rate of 9.35% meets guardrail"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.6,
+  "input_tokens": 1740,
+  "output_tokens": 635,
+  "thinking_tokens": 0,
+  "total_tokens": 2375,
+  "attempts": 1,
+  "media": "",
+  "key": "f8a64e109cccc8a79b294ae5",
+  "ts": "2026-12-13T07:42:01Z"
+ }
+}

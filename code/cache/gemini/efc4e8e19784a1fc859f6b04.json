@@ -1,0 +1,52 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Approve ad_01 in scope_289 ($81) and ad_05 in scope_290 ($68); ad_05 in scope_289 is excluded for a 14.29% kit_eligibility_rejection_rate exceeding the 12% guardrail. The model-check opening test in New York City cannot run today \u2014 the test slot costs $50 but only $17 is unallocated, leaving a $33 shortfall; the January 31 deadline cannot be met without additional budget.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test would compare whether leading with a model-check prompt in the opening line lowers cost_per_outcome on confirmed_eligible_kit_request versus the current generic safety framing.",
+  "control": "ad_01 (image) with copy: \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\" CTA \"Learn More\".",
+  "treatment": "ad_01 (image) with the first sentence of the copy changed to: \"Not sure which IKEA dresser model you own? Check now and request your free anchoring kit.\" Remainder of copy and CTA \"Learn More\" unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image and crop/framing",
+   "second sentence of copy (\"Check your model and request the free anchoring kit.\")",
+   "offer terms (free anchoring kit, eligibility requirements)",
+   "ad_01 in scope_289 allocation ($81)",
+   "ad_05 in scope_290 allocation ($68)"
+  ],
+  "success_rule": "cost_per_outcome on confirmed_eligible_kit_request in the treatment arm is at least 15% lower than the control arm's $4.33 per outcome.",
+  "guardrail": "kit_eligibility_rejection_rate in the treatment arm must remain at or below 12%.",
+  "citations": [
+   {
+    "source_id": "ad_01 in scope_289",
+    "supports": "Control baseline: $4.33 cost_per_outcome, 8.33% rejection rate (eligible)."
+   },
+   {
+    "source_id": "ad_05 in scope_289",
+    "supports": "Excluded: 14.29% kit_eligibility_rejection_rate exceeds 12% guardrail."
+   },
+   {
+    "source_id": "ad_05 in scope_290",
+    "supports": "Approved: $6.07 cost_per_outcome, 8.89% rejection rate (eligible)."
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test slot costs $50; only $17 unallocated \u2014 $33 shortfall blocks execution today."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.86,
+  "input_tokens": 1381,
+  "output_tokens": 697,
+  "thinking_tokens": 0,
+  "total_tokens": 2078,
+  "attempts": 1,
+  "media": "",
+  "key": "efc4e8e19784a1fc859f6b04",
+  "ts": "2026-12-13T07:41:58Z"
+ }
+}

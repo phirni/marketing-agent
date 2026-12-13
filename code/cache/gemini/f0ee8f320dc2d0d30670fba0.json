@@ -1,0 +1,53 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements (ad_75 in scope_317 $85, ad_76 in scope_318 $78) up to their caps from the mature evidence. The A/B test of a clearer booking cue is not runnable today: the test slot requires $56 ($28 per arm) but only $41 remains after rollout allocations, a shortfall of $15. Revisit once additional budget frees up or the review date allows reallocation.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test would compare ad_75's current soft booking cue against a treatment with a direct booking instruction, measuring cost per attended eligible Kangoo E-Tech test drive and dealer no-show rate.",
+  "control": "ad_75 (image): copy \"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\"; CTA \"Learn More\"; media image.",
+  "treatment": "ad_75 (image) with the first sentence of the copy changed to: \"Book a test drive at a participating Renault dealer and see if the Kangoo E-Tech electric fits your fleet.\" CTA, media image, and remaining copy held identical to control.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "remaining copy after the first sentence",
+   "ad_75 in scope_317",
+   "ad_76 in scope_318",
+   "rollout allocations ($85 scope_317, $78 scope_318)",
+   "offer terms (one attended Kangoo E-Tech test drive in the featured trim per eligible business)"
+  ],
+  "success_rule": "Switch to the treatment if cost per attended eligible Kangoo E-Tech test drive is lower than the control's $4.52 benchmark with statistical confidence.",
+  "guardrail": "Dealer no-show rate must remain at or below 18% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_75 in scope_317",
+    "supports": "Control benchmark: $4.52 per outcome, 16.00% no-show rate (eligible)"
+   },
+   {
+    "source_id": "ad_76 in scope_317",
+    "supports": "Excluded due to 20.69% no-show rate exceeding 18% guardrail"
+   },
+   {
+    "source_id": "ad_76 in scope_318",
+    "supports": "Eligible rollout placement funded at $78; $6.50 per outcome, 15.22% no-show rate"
+   },
+   {
+    "source_id": "ad_77",
+    "supports": "Peer framing idea: direct booking cue ('Experience a 72-hour test drive') used by Ford Pro UK"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.65,
+  "input_tokens": 1521,
+  "output_tokens": 624,
+  "thinking_tokens": 0,
+  "total_tokens": 2145,
+  "attempts": 1,
+  "media": "",
+  "key": "f0ee8f320dc2d0d30670fba0",
+  "ts": "2026-12-13T07:42:11Z"
+ }
+}

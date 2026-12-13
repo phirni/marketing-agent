@@ -1,0 +1,50 @@
+{
+ "response": {
+  "test_needed": "no",
+  "decision_today": "Approve ad_01 in scope_289 ($81) and ad_05 in scope_290 ($68); ad_05 in scope_289 is excluded because its 14.29% kit_eligibility_rejection_rate exceeds the 12% guardrail. The model-check opening test in New York City cannot run today: the test slot costs $50 but only $17 is unallocated, leaving a $33 shortfall. If the January 31 result deadline cannot be met, the test should be deferred to the next funding window rather than rushed.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The candidate data shows ad_01 in scope_289 delivers $4.33 per outcome at an 8.33% rejection rate, and ad_05 in scope_290 delivers $6.07 per outcome at an 8.89% rejection rate, but these are cross-scope observations, not a controlled comparison of any single element change.",
+  "control": "ad_01 (image): copy 'Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.'; CTA 'Learn More'; media image.",
+  "treatment": "",
+  "changed_element": "",
+  "held_fixed": [
+   "CTA label",
+   "media image",
+   "offer terms (free anchoring kit, eligibility)",
+   "ad_05 creative"
+  ],
+  "success_rule": "cost_per_outcome on confirmed_eligible_kit_request in New York City drops below the current $4.33 benchmark for ad_01 in scope_289.",
+  "guardrail": "kit_eligibility_rejection_rate <= 12%.",
+  "citations": [
+   {
+    "source_id": "ad_01 in scope_289",
+    "supports": "Eligible candidate at $4.33/outcome, 8.33% rejection rate; approved for $81."
+   },
+   {
+    "source_id": "ad_05 in scope_290",
+    "supports": "Eligible candidate at $6.07/outcome, 8.89% rejection rate; approved for $68."
+   },
+   {
+    "source_id": "ad_05 in scope_289",
+    "supports": "Excluded: 14.29% rejection rate exceeds 12% guardrail."
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "New York test slot costs $50 vs $17 unallocated; short $33; not runnable today."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.56,
+  "input_tokens": 1337,
+  "output_tokens": 569,
+  "thinking_tokens": 0,
+  "total_tokens": 1906,
+  "attempts": 1,
+  "media": "",
+  "key": "bfaf2c282f0b21a1ed375d50",
+  "ts": "2026-12-13T07:41:56Z"
+ }
+}

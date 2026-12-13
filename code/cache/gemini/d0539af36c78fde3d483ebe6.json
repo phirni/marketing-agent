@@ -1,0 +1,50 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep ad_92 as the control and test a store-urgency framing on the first sentence of copy. The New Balance peer (delivery_1977) is not a benchmark for cost_per_outcome on retained_eligible_air_monarch_iv_order, but its format\u2014naming a specific destination and time window\u2014inspires a concrete, urgency-driven opening line.",
+  "what_comparison_supports": "No completed comparison exists in the brief. ad_92 leads ad_93 on cost_per_outcome ($4.54 vs $6.19) and return rate (6.25% vs 7.35%), but this is a whole-version difference, not attributable to a single element.",
+  "control": "ad_92: copy \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"; CTA \"Shop Now\"; media image",
+  "treatment": "ad_92 with first sentence changed to: \"Available now in stores\u2014see available sizes for the Nike Air Monarch IV.\" Second sentence and CTA \"Shop Now\" unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media image",
+   "second sentence (See available sizes for the Nike Air Monarch IV.)",
+   "product (Nike Air Monarch IV)"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_air_monarch_iv_order drops below $4.54 (ad_92's current rate) with statistical confidence",
+  "guardrail": "eligible_air_monarch_iv_return_rate <= 10%",
+  "citations": [
+   {
+    "source_id": "ad_92",
+    "supports": "Control baseline: $4.54 cost_per_outcome, 6.25% return rate"
+   },
+   {
+    "source_id": "ad_93",
+    "supports": "Comparison ad: $6.19 cost_per_outcome, 7.35% return rate"
+   },
+   {
+    "source_id": "delivery_1977",
+    "supports": "Peer New Balance ad format: names a specific destination (participating stores) and time window to drive urgency"
+   },
+   {
+    "source_id": "ad_95",
+    "supports": "Peer copy framing: concrete store reference and time-bound language that inspired the treatment's store-urgency opening"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.29,
+  "input_tokens": 1597,
+  "output_tokens": 474,
+  "thinking_tokens": 0,
+  "total_tokens": 2071,
+  "attempts": 1,
+  "media": "",
+  "key": "d0539af36c78fde3d483ebe6",
+  "ts": "2026-12-13T07:41:54Z"
+ }
+}

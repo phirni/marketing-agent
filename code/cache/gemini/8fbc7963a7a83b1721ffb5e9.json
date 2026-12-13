@@ -1,0 +1,46 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Reserve the $50 New York test slot (starts Jan 28, reads out Jan 31) to pit ad_01's model-check copy against a treatment that surfaces the eligible-model check earlier in the copy. No completed comparison exists in the brief, so this is the first direct test of whether front-loading the eligibility check lowers cost per confirmed eligible kit request while keeping rejections under 12%.",
+  "what_comparison_supports": "No completed comparison exists. ad_01 in scope_287 shows $4.33/outcome with an 8.33% rejection rate (eligible), and ad_05 in scope_288 shows $6.07/outcome with an 8.89% rejection rate (eligible), but these are full-version comparisons across different ads and scopes\u2014neither isolates the effect of surfacing the model check earlier in the copy.",
+  "control": "ad_01 as it runs now: copy \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\" CTA \"Learn More\" with image.",
+  "treatment": "Same ad_01 with one change to the first sentence of the copy: replace \"Own an eligible IKEA dresser and need a replacement wall anchor?\" with \"Check if your IKEA dresser is eligible for a free wall anchor kit.\" Remainder of copy, CTA, and image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "offer terms (free anchoring kit, eligibility requirements)",
+   "second sentence of copy (Check your model and request the free anchoring kit.)"
+  ],
+  "success_rule": "cost_per_outcome on confirmed_eligible_kit_request in the treatment arm is lower than the control arm's $4.33 benchmark, justifying a switch.",
+  "guardrail": "kit_eligibility_rejection_rate in the treatment arm must remain at or below 12%.",
+  "citations": [
+   {
+    "source_id": "ad_01 in scope_287",
+    "supports": "Baseline cost_per_outcome of $4.33 and rejection rate of 8.33% for the current control copy."
+   },
+   {
+    "source_id": "ad_05 in scope_288",
+    "supports": "Alternative ad achieves eligible rejection rate (8.89%) but at higher cost ($6.07), confirming cost efficiency is the differentiator."
+   },
+   {
+    "source_id": "ad_01",
+    "supports": "Current copy structure: eligibility is mentioned in the first sentence but the action cue (check your model) comes second."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.16,
+  "input_tokens": 1359,
+  "output_tokens": 580,
+  "thinking_tokens": 0,
+  "total_tokens": 1939,
+  "attempts": 1,
+  "media": "",
+  "key": "8fbc7963a7a83b1721ffb5e9",
+  "ts": "2026-12-13T07:41:51Z"
+ }
+}

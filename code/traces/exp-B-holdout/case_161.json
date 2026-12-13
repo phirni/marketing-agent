@@ -1,0 +1,149 @@
+{
+ "case_id": "case_161",
+ "request": {
+  "case_id": "case_161",
+  "campaign_id": "campaign_20",
+  "question": "California has a proposed change to the Nike size message. Use the completed comparison and the latest returns review to decide what goes live, and say what the test supports even if the better sales result cannot ship. If needed, propose one way to reduce the return risk in a follow-up. Count one kept eligible Air Monarch IV order after the return window.",
+  "as_of": "2026-09-26",
+  "decision_deadline": "2026-09-29",
+  "budget_usd": "125",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_173",
+   "scope_id": "scope_208",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_648",
+    "delivery_649"
+   ],
+   "spend": 638.85,
+   "outcome_reports": [
+    "outcome-report_1352",
+    "outcome-report_5217"
+   ],
+   "outcomes": 113,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_742",
+    "secondary-report_2500"
+   ],
+   "sec": [
+    57,
+    545
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": false,
+   "efficiency": 0.1768803318462863,
+   "notes": [
+    "pooled 2 deliveries"
+   ]
+  },
+  {
+   "ad_id": "ad_92",
+   "scope_id": "scope_208",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_647"
+   ],
+   "spend": 638.85,
+   "outcome_reports": [
+    "outcome-report_1350"
+   ],
+   "outcomes": 65,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_741"
+   ],
+   "sec": [
+    50,
+    535
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.10174532362839477,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_93",
+   "scope_id": "scope_209",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_650"
+   ],
+   "spend": 543.0,
+   "outcome_reports": [
+    "outcome-report_1356"
+   ],
+   "outcomes": 145,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_744"
+   ],
+   "sec": [
+    45,
+    475
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.26703499079189685,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_173",
+   "scope_id": "scope_208",
+   "why": "secondary metric misses the limit"
+  },
+  {
+   "ad_id": "ad_93",
+   "scope_id": "scope_209",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_92",
+   "scope_id": "scope_208",
+   "usd": 125.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_92@scope_208: $125 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_161"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Keep ad_92 live; the completed comparison shows ad_173 delivers a lower cost per outcome ($5.65 vs $9.83) but its return rate (10.46%) breaches the 10% guardrail, so it cannot ship as-is. The assignment was not clean (not randomized for every arm), so the cost-per-outcome difference cannot be fully credited to the copy change alone; a properly randomized follow-up test is needed to confirm the sales lift and to evaluate a return-reducing tweak.\", \"what_comparison_supports\": \"The completed comparison (ab-test_161) shows ad_173 achieved 113 outcomes at $5.65 each versus ad_92's 65 outcomes at $9.83 each on identical spend ($638.85), suggesting the added size-check line drives more retained orders at lower cost. However, ad_173's return rate of 10.46% exceeds the 10% guardrail, and the assignment was not described as randomized for every arm, so the whole-version difference cannot be cleanly attributed to the single copy change.\", \"control\": \"ad_92: copy \\\"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\\\"; CTA \\\"Shop Now\\\"; media image.\", \"treatment\": \"ad_92 with one change: add a return-reducing line to the copy. New copy: \\\"Check available Air Monarch IV sizes before ordering. A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV. Order your usual size; free returns if the fit isn't right.\\\" CTA \\\"Shop Now\\\"; media image unchanged.\", \"changed_element\": \"first sentence of the copy (adds the size-check line from ad_173 plus a new return-reassurance sentence)\", \"held_fixed\": [\"CTA (Shop Now)\", \"media image\", \"offer terms\", \"market\", \"channel\", \"spend level ($638.85 per arm)\"], \"success_rule\": \"cost_per_outcome on retained_eligible_air_monarch_iv_order is at or below $5.65 (matching ad_173's result) with a properly randomized assignment.\", \"guardrail\": \"eligible_air_monarch_iv_return_rate <= 10%\", \"citations\": [{\"source_id\": \"ab-test_161\", \"supports\": \"ad_173 achieved $5.65/outcome (113 outcomes) vs ad_92 $9.83/outcome (65 outcomes) on $638.85 spend; ad_173 return rate 10.46% misses guardrail; assignment not randomized for every arm\"}, {\"source_id\": \"ad_173\", \"supports\": \"copy includes the size-check line that drove higher outcomes but higher returns\"}, {\"source_id\": \"ad_92\", \"supports\": \"current control copy and return rate of 9.35% meets guardrail\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {\"ab-test_161\": {\"assignment_clean\": false, \"scope\": \"isolated\"}}, \"feasibility\": null}}"
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_195",
+    "element": "creative_version",
+    "proposed_change": "Renew ad_195 as-is. It is the rollout-ready creative: verified_pass on all creative rules, $8.34/outcome (26% cheaper than ad_194), return rate 6.56% well under 10% limit.",
+    "reference": "ad_195: 93 outcomes on $775.44 ($8.34 each); eligible_fold8_return_rate 28/427 = 6.56%; verified_pass on ad-limit_783 (cast-led opening at 0.00-5.20s, 'SAMSUNG presents' text at 0.00-1.00s).",
+    "source_id": "ab-test_216",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_216 changed the presentation (full version). ad_195 beat ad_194 on cost_per_outcome ($8.34 vs $11.24) and met the secondary limit (6.56% <= 10%). ad_194 also failed two creative rules (ad-limit_784 theme_match and onscreen_text_present)."
+   },
+   {
+    "ad_variant_id": "ad_194",
+    "element": "creative_version",
+    "proposed_change": "Retire ad_194. It fails two creative rules and costs 35% more per outcome.",
+    "reference": "ad_194 verified_fail: theme_match 'Cast-led opening' -> fail (feature demonstration Quick Share at 7.80-12.00s); onscreen_text_present 'Samsung presents' -> fail (no such text in sampled frames). $11.24/outcome.",
+    "source_id": "ab-test_216",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_216 confirms ad_194 is inferior on primary metric ($11.24 vs $8.34) and fails creative compliance rules ad-limit_784."
+   },
+   {
+    "ad_variant_id": "ad_195",
+    "element": "video_playback_window",
+    "proposed_change": "Keep the 0.00-5.20s playback window. The cast-led opening and 'SAMSUNG presents' text both land in this window, satisfying creative rules. No change needed.",
+    "reference": "ad_195 played 0.00-5.20s; 'SAMSUNG presents' visible 0.00-1.00s; cast-led opening confirmed 0.00-5.20s.",
+    "source_id": "ab-test_216",
+    "support": "established",
+    "support_note": "The verified_pass observation confirms both creative rules are satisfied within the current playback window. The window is already working."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_195 as-is (0.00-5.20s playback window, copy 'Explore what you can do on the Galaxy Z Fold8.', CTA 'Learn More')",
+    "arm_B: ad_195 with extended playback window to 7.80s to capture additional product-demo footage after the cast-led opening, same copy and CTA"
+   ],
+   "varied": [
+    "video_playback_window (0.00-5.20s vs 0.00-7.80s)"
+   ],
+   "held_fixed": [
+    "creative_version (ad_195 cast-led opening)",
+    "copy ('Explore what you can do on the Galaxy Z Fold8.')",
+    "CTA ('Learn More')",
+    "audience (eligible randomized Fold8 switchers)",
+    "placement (scope_1169)",
+    "offer",
+    "destination",
+    "delivery dates"
+   ],
+   "decision_rule": "Primary: cost_per_outcome on retained_eligible_fold8_switcher_order (one paid fulfilled order per eligible household after returns window). Secondary limit: eligible_fold8_return_rate <= 10%. Ship the arm with lower cost_per_outcome if it also meets the return-rate limit; if the difference is not statistically significant at p<0.05, keep the current 0.00-5.20s window (shorter, already proven)."
+  },
+  "answer_note": "The team can use the full lift from ab-test_216: ad_195 delivers $8.34/outcome vs ad_194's $11.24, a 26% improvement, with return rates well under the 10% cap (6.56% vs 7.46%). However, the trust check flags this as a full_version comparison\u2014the arms show different presentations and different playback windows\u2014so the lift is attributable to the whole version, not to any single element. ad_195 is rollout-ready today: it passes both creative rules (cast-led opening at 0.00-5.20s, 'SAMSUNG presents' text at 0.00-1.00s), meets the return-rate limit, and is the cheaper arm. ad_194 should be retired (creative rule failures + higher cost). The follow-up test isolates the playback window length on the winning creative to see whether extending beyond 5.20s improves or degrades cost_per_outcome, keeping all other elements fixed."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.52,
+  "input_tokens": 1947,
+  "output_tokens": 1302,
+  "thinking_tokens": 0,
+  "total_tokens": 3249,
+  "attempts": 1,
+  "media": "",
+  "key": "e75b3780db2b8911ba5ddabf",
+  "ts": "2026-12-13T07:42:08Z"
+ }
+}

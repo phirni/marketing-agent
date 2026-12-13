@@ -1,0 +1,60 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_92 is the stronger performer at $4.54 per retained eligible Air Monarch IV order vs ad_93's $6.19, and its return rate (6.25%) is well under the 10% guardrail. The New Balance peer benchmark is not usable for setting a cost-per-outcome target because its outcome metrics (engagement_interaction, verified_in_store_footwear_sale) do not match the client's retained_eligible_air_monarch_iv_order. Run a creative test on ad_92's copy to try to improve its already-strong cost_per_outcome further.",
+  "what_comparison_supports": "No completed comparison exists in the brief. ad_92 outperforms ad_93 on cost_per_outcome ($4.54 vs $6.19) and return rate (6.25% vs 7.35%), but this is a whole-version comparison across two different ads, not a controlled single-element test.",
+  "control": "ad_92: copy \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_92 with the first sentence of the copy changed to: \"Take up to 40% off select styles. See available sizes for the Nike Air Monarch IV.\" CTA \"Shop Now\" and media image held identical.",
+  "changed_element": "First sentence of the copy",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media image",
+   "product (Nike Air Monarch IV)",
+   "second sentence (See available sizes for the Nike Air Monarch IV.)",
+   "scope_1092",
+   "allocation ($125)"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_air_monarch_iv_order drops below $4.54 (ad_92's current rate) with statistical confidence.",
+  "guardrail": "eligible_air_monarch_iv_return_rate <= 10%",
+  "citations": [
+   {
+    "source_id": "ad_92",
+    "supports": "Current best-performing ad at $4.54/outcome and 6.25% return rate; serves as control."
+   },
+   {
+    "source_id": "ad_93",
+    "supports": "Underperforming ad at $6.19/outcome and 7.35% return rate; context for whole-version comparison."
+   },
+   {
+    "source_id": "ad_95",
+    "supports": "Peer (New Balance) copy framing 'Take up to 40% off select styles' used as inspiration for the treatment's first-sentence rewrite; format borrowed, not the discount itself."
+   },
+   {
+    "source_id": "delivery_1977",
+    "supports": "Reference extract confirming New Balance peer ad details (972 clicks / 42723 impressions); benchmark not usable because outcome metrics differ."
+   },
+   {
+    "source_id": "outcome-report_4154",
+    "supports": "New Balance engagement_interaction metric (1269) \u2014 confirms peer outcome type does not match client's retained_eligible_air_monarch_iv_order."
+   },
+   {
+    "source_id": "outcome-report_4155",
+    "supports": "New Balance verified_in_store_footwear_sale metric (72) \u2014 further confirms peer outcome mismatch."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.04,
+  "input_tokens": 1555,
+  "output_tokens": 716,
+  "thinking_tokens": 0,
+  "total_tokens": 2271,
+  "attempts": 1,
+  "media": "",
+  "key": "cc8e79d5f10ca11549a9b9eb",
+  "ts": "2026-12-13T07:41:53Z"
+ }
+}
