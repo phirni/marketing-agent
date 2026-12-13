@@ -1,0 +1,50 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements in Dallas\u2013Fort Worth (ad_28 in scope_301, $96) and Houston (ad_29 in scope_302, $75) from the $171 allocated, leaving $44 unallocated. A test slot in Dallas\u2013Fort Worth comparing ad_28 vs ad_29 would cost $64 ($32/arm minimum), which exceeds the $44 available by $20. The test is not runnable today; the blocker is insufficient unallocated budget. Revisit once additional media budget is freed or allocated. No completed comparison exists in the brief, so no prior evidence settles the question.",
+  "what_comparison_supports": "Nothing yet. No completed comparison exists in the brief. The mature evidence shows ad_28 achieves $3.58/outcome with a 7.55% transfer-failure rate (eligible), while ad_29 in the same scope_301 achieves $2.82/outcome but fails the guardrail at 13.11% transfer-failure rate. ad_29 in scope_302 is eligible at $4.43/outcome with 7.84% failure rate. A head-to-head test in Dallas\u2013Fort Worth could determine whether ad_29's lower cost per outcome can be achieved without breaching the transfer-failure guardrail, or whether ad_28's copy better qualifies households earlier.",
+  "control": "ad_28 in scope_301: copy 'Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.'; CTA 'Shop Now'; media image",
+  "treatment": "ad_29 in scope_301: copy 'Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.'; CTA 'Learn More'; media video",
+  "changed_element": "Full ad creative (copy, CTA label, and media format)",
+  "held_fixed": [
+   "scope_301 (Dallas\u2013Fort Worth targeting)",
+   "credit definition: four distinct lines active and required transfers complete within seven days of ad click",
+   "objective: cost_per_outcome on four_distinct_lines_active_and_ports_complete",
+   "guardrail metric: number_transfer_failure_rate <= 10%"
+  ],
+  "success_rule": "ad_29 achieves a lower cost_per_outcome on four_distinct_lines_active_and_ports_complete than ad_28 in scope_301 with statistical confidence, justifying switching the Dallas\u2013Fort Worth rollout to ad_29's creative.",
+  "guardrail": "number_transfer_failure_rate must remain at or below 10% for ad_29 in scope_301; if it exceeds 10%, the switch is not justified regardless of cost_per_outcome.",
+  "citations": [
+   {
+    "source_id": "ad_28 in scope_301",
+    "supports": "Baseline performance: $3.58/outcome, 7.55% transfer-failure rate (eligible)"
+   },
+   {
+    "source_id": "ad_29 in scope_301",
+    "supports": "Lower cost ($2.82/outcome) but 13.11% transfer-failure rate exceeds 10% guardrail; excluded from rollout"
+   },
+   {
+    "source_id": "ad_29 in scope_302",
+    "supports": "ad_29 is eligible in Houston at $4.43/outcome with 7.84% failure rate, confirming the creative can meet the guardrail in a different market"
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test slot costs $64 vs $44 available (short $20); not runnable today"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.62,
+  "input_tokens": 1205,
+  "output_tokens": 778,
+  "thinking_tokens": 0,
+  "total_tokens": 1983,
+  "attempts": 1,
+  "media": "",
+  "key": "707c01dc779cef5e424d5775",
+  "ts": "2026-12-13T07:32:42Z"
+ }
+}

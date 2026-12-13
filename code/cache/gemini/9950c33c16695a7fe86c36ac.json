@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "No test or rollout can run today: the $37 unallocated budget falls $19 short of the $56 minimum needed for any single arm-pair (Mumbai rollout, Delhi NCR rollout, or Mumbai test slot). Once at least $56 is freed, the Mumbai test slot comparing a compatibility-first headline against the current copy is the recommended next step.",
+  "what_comparison_supports": "No completed comparison exists in the brief. Mature evidence shows ad_33 in scope_305 achieves $5.00 per retained eligible Stack Leatherette order with a 6.38% return rate (eligible), and ad_34 in scope_306 achieves $7.14 per order with a 6.82% return rate (eligible), but ad_34 in scope_305 is excluded for a 12.73% return rate exceeding the 10% cap. These are whole-version differences across different scopes, not a controlled test of the compatibility-first framing.",
+  "control": "ad_33 as it runs today: copy \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\" with media image, no CTA.",
+  "treatment": "Same ad_33 layout and media image, but the first sentence of the copy is replaced with: \"Check your phone model first \u2014 the Stack Leatherette case is built to fit it exactly.\" The second sentence (\"pick the colour that suits you.\") remains unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "media image",
+   "CTA (None)",
+   "second sentence of copy",
+   "product (Stack Leatherette case)",
+   "placement scope (Mumbai test slot)"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_stack_case_order in the treatment arm is at least 20% lower than the control arm's cost_per_outcome, justifying a switch to the compatibility-first headline.",
+  "guardrail": "eligible_case_return_rate in the treatment arm must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_33 in scope_305",
+    "supports": "Baseline cost_per_outcome of $5.00 and eligible return rate of 6.38% for the current copy variant."
+   },
+   {
+    "source_id": "ad_34 in scope_305",
+    "supports": "Excluded variant (12.73% return rate) confirming the 10% guardrail is a binding constraint."
+   },
+   {
+    "source_id": "ad_34 in scope_306",
+    "supports": "Alternative eligible variant at $7.14 per outcome with 6.82% return rate, providing a secondary benchmark."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 4.01,
+  "input_tokens": 1385,
+  "output_tokens": 597,
+  "thinking_tokens": 0,
+  "total_tokens": 1982,
+  "attempts": 1,
+  "media": "",
+  "key": "9950c33c16695a7fe86c36ac",
+  "ts": "2026-12-13T07:35:51Z"
+ }
+}

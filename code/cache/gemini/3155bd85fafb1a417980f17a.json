@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_117 is the stronger performer at $5.15/outcome vs ad_118's $7.02, and both clear the 10% return guardrail. The Anker peer benchmark is not usable for target-setting (different brand, product, and outcome metric), so the next step is a creative test on ad_117 to push cost-per-outcome lower still.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The Anker soundcore delivery_2014 data (1104 clicks, 32 retained AeroClip orders) is a peer-brand benchmark and cannot be used to set a target for the client's retained_eligible_soundgear_clips_order metric.",
+  "control": "ad_117: copy \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\"; CTA \"Shop now\"; media video.",
+  "treatment": "ad_117 with first caption sentence changed to: \"The clearest open-ear clip-on you'll find \u2014 see how JBL Soundgear Clips fit and stay put.\"; CTA \"Shop now\"; media video.",
+  "changed_element": "the first sentence of the caption",
+  "held_fixed": [
+   "CTA label (Shop now)",
+   "media type (video)",
+   "second sentence of caption",
+   "product (JBL Soundgear Clips)",
+   "offer terms"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_soundgear_clips_order drops below $5.15 (ad_117's current rate) with statistical confidence.",
+  "guardrail": "eligible_soundgear_clips_return_rate <= 10%",
+  "citations": [
+   {
+    "source_id": "ad_117",
+    "supports": "Current best cost-per-outcome at $5.15; return rate 8.33% within guardrail."
+   },
+   {
+    "source_id": "ad_118",
+    "supports": "Secondary candidate at $7.02/outcome; return rate 7.14%."
+   },
+   {
+    "source_id": "ad_122",
+    "supports": "Peer creative framing \u2014 'clearest open-ear clip-on earbuds' superlative clarity claim inspired the treatment's opening line."
+   },
+   {
+    "source_id": "delivery_2014",
+    "supports": "Reference extract confirming Anker peer data is not a usable benchmark for the client's metric."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.16,
+  "input_tokens": 1668,
+  "output_tokens": 537,
+  "thinking_tokens": 0,
+  "total_tokens": 2205,
+  "attempts": 1,
+  "media": "",
+  "key": "3155bd85fafb1a417980f17a",
+  "ts": "2026-12-13T07:39:46Z"
+ }
+}

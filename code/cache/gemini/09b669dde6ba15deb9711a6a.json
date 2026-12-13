@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Continue running ad_117 as the control while preparing a creative test that borrows the peer's direct product-benefit framing (from ad_122's \"Clear calls, open ears\" style) without borrowing any third-party endorsement or claim the client does not make. The peer benchmark is not usable for target-setting (different brand, different outcome metric), so the engagement target must be set from the client's own $5.15 cost-per-outcome baseline on ad_117.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The peer delivery_2014 (Anker soundcore) reports 1104 clicks and 32 retained AeroClip orders but measures a different brand's outcome (retained_aeroclip_order), so it cannot serve as a benchmark for the client's retained_eligible_soundgear_clips_order metric.",
+  "control": "ad_117: video ad with copy \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\" CTA \"Shop now\" in scope_1118.",
+  "treatment": "ad_117 with the first sentence of the caption changed to: \"Open ears, all-day clarity. See how JBL Soundgear Clips fit on the ear.\" \u2014 borrowing the direct benefit-forward framing from ad_122's \"Clear calls, open ears\" structure without any third-party endorsement or claim the client does not make. CTA \"Shop now\" and video media remain identical.",
+  "changed_element": "First sentence of the caption",
+  "held_fixed": [
+   "CTA label (Shop now)",
+   "Media type (video)",
+   "Second sentence of caption",
+   "Scope (scope_1118)",
+   "Allocation ($150)"
+  ],
+  "success_rule": "Cost per retained eligible Soundgear Clips order drops below $5.15 (the current ad_117 baseline) with statistical confidence at the standard threshold.",
+  "guardrail": "Eligible Soundgear Clips return rate stays at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_117",
+    "supports": "Baseline cost per outcome ($5.15) and return rate (8.33%) for the control ad"
+   },
+   {
+    "source_id": "ad_122",
+    "supports": "Peer framing inspiration: direct benefit-forward copy structure (\"Clear calls, open ears\") borrowed as a format, not a claim"
+   },
+   {
+    "source_id": "delivery_2014",
+    "supports": "Reference extract confirming peer ad performance (1104 clicks / 32484 impressions) but not usable as a benchmark due to different brand and outcome metric"
+   },
+   {
+    "source_id": "outcome-report_4232",
+    "supports": "Peer outcome (32 retained AeroClip orders) confirms metric mismatch \u2014 cannot set client target from peer data"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.92,
+  "input_tokens": 1677,
+  "output_tokens": 589,
+  "thinking_tokens": 0,
+  "total_tokens": 2266,
+  "attempts": 1,
+  "media": "",
+  "key": "09b669dde6ba15deb9711a6a",
+  "ts": "2026-12-13T07:35:22Z"
+ }
+}

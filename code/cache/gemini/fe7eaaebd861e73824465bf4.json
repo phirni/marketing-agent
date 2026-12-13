@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The test is not runnable today: the Mumbai test slot requires $56 ($20 per arm + $16 setup) but only $37 remains after funding the approved rollout placements, leaving a $19 shortfall. The buyer should continue the rollout allocations and revisit the test once additional budget becomes available or the review date approaches.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The only evidence is that ad_33 achieves $5.00 per outcome with a 6.38% return rate in scope_305, while ad_34 in the same scope is excluded for exceeding the 10% return-rate cap. No data yet speaks to whether leading with compatibility improves cost_per_outcome.",
+  "control": "ad_33 as it runs today: copy \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\" with media image, no CTA.",
+  "treatment": "Same ad_33 layout and image, but the first sentence of the copy is replaced with: \"Check your phone model first \u2014 the Stack Leatherette case is built to fit it exactly.\" The second sentence (\"pick the colour that suits you.\") remains unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "media image",
+   "CTA (none)",
+   "second sentence of copy",
+   "product (Stack Leatherette case)",
+   "placement scope (Mumbai test slot)"
+  ],
+  "success_rule": "Treatment cost_per_outcome on retained_eligible_stack_case_order is at least 15% lower than control's $5.00 benchmark (i.e., \u2264 $4.25 per outcome).",
+  "guardrail": "Eligible case return rate in the treatment arm must remain \u2264 10%.",
+  "citations": [
+   {
+    "source_id": "ad_33 in scope_305",
+    "supports": "Baseline cost_per_outcome of $5.00 and return rate of 6.38% for the control ad."
+   },
+   {
+    "source_id": "ad_34 in scope_305",
+    "supports": "Shows a peer ad with same copy but higher return rate (12.73%), excluded by guardrail \u2014 confirms return-rate risk is real."
+   },
+   {
+    "source_id": "ad_34 in scope_306",
+    "supports": "Demonstrates that scope matters; ad_34 performs differently in Delhi NCR ($7.14/outcome, 6.82% return rate)."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.2,
+  "input_tokens": 1349,
+  "output_tokens": 547,
+  "thinking_tokens": 0,
+  "total_tokens": 1896,
+  "attempts": 1,
+  "media": "",
+  "key": "fe7eaaebd861e73824465bf4",
+  "ts": "2026-12-13T07:38:17Z"
+ }
+}

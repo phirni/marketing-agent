@@ -111,6 +111,10 @@ def case_brief(ds: Dataset, cp: CasePlan, comps: list[dict]) -> tuple[str, dict]
         L += ["", "COMPLETED COMPARISONS:"]
         for c in analyzed:
             assign = "; ".join(sorted({r["assignment_method"] for r in ds.ab_by_id.get(c["comparison_id"], [])}))[:500]
+            from .treatment import comparison_scope
+            scope, why_s = comparison_scope(ds, ds.ab_by_id.get(c["comparison_id"], []))
+            facts.setdefault("scope", {})[c["comparison_id"]] = scope
+            L.append(f"  TRUST CHECK (Python): scope {scope}" + (f" ({'; '.join(why_s)}); credit only the whole version, not any single element." if scope == "full_version" else ""))
             L.append(f"- {c['comparison_id']}: changed: {'; '.join(c['varied'])}. Held fixed: {'; '.join(c['held_fixed'])}. "
                      f"Assignment: {assign}. Result: {c['finding']}")
             facts["sources"].add(c["comparison_id"]); facts["comparisons"][c["comparison_id"]] = c
@@ -148,6 +152,9 @@ def validate(ans: dict, facts: dict, cp: CasePlan) -> tuple[list[dict], dict | N
         if secs and facts["windows"] and not all(any(lo - 0.3 <= t <= hi + 0.3 for lo, hi in facts["windows"]) for t in secs):
             notes.append(f"timestamp outside played windows -> removed: {ref[:60]}")
             r["reference"] = None
+        if r.get("support") == "established" and facts.get("scope", {}).get(r.get("source_id")) == "full_version":
+            r["support"] = "hypothesis"
+            r["support_note"] = (r.get("support_note") or "") + " (Python: the comparison changed the whole version, so no single element is established.)"
         if r.get("support") == "established":
             comp = facts["comparisons"].get(r.get("source_id"))
             el = (r.get("element") or "").lower()
@@ -156,6 +163,30 @@ def validate(ans: dict, facts: dict, cp: CasePlan) -> tuple[list[dict], dict | N
             if not isolated or "misses" in comp.get("finding", "") or "pending" in comp.get("finding", ""):
                 r["support"] = "hypothesis"
                 r["support_note"] = (r.get("support_note") or "") + " (Python: no completed comparison isolates this element, so it is a hypothesis.)"
+        full = any(v == "full_version" for v in facts.get("scope", {}).values())
+        pc = (r.get("proposed_change") or "") + " " + (r.get("support_note") or "")
+        if full and (re.search(r"attributable to|is due to|caused by|drove the|winning (creative|element)|the difference is .* (cover|image|copy|cta)", pc, re.I)
+                     or (re.search(r"under-?performed|out-?performed|lost to|beat", pc, re.I)
+                         and re.search(r"\b(cover|image|headline|opening|caption|cta|button|line)\b", (r.get("element") or "") + " " + (r.get("proposed_change") or ""), re.I))):
+            notes.append(f"dropped: credits a single element of a full-version comparison: {pc[:80]}")
+            continue
+        failed = {k[0]: c for k, c in cp.creative.items() if c.status == "verified_fail"}
+        if r.get("ad_variant_id") in failed and re.search(r"^\s*(keep|retain)\b", r.get("proposed_change") or "", re.I):
+            fails = " ".join(x.check["target"].lower() for x in failed[r["ad_variant_id"]].checks if x.result == "fail")
+            if any(w in fails for w in re.findall(r"[a-z]{5,}", (r.get("element") or "").lower())):
+                notes.append(f"dropped: keeps an element that fails the placement rule: {r.get('element')}")
+                continue
+        forbidden = [x.check["target"] for c in cp.creative.values() for x in c.checks
+                     if x.check["kind"] in ("visual_absent", "onscreen_text_absent", "copy_must_not_mention")]
+        hit = next((f for f in forbidden for qf in re.findall(r"[\"“']([^\"”']{4,})[\"”']", f) or [f]
+                    if qf.lower().strip() in (r.get("proposed_change") or "").lower()), None)
+        if hit and re.search(r"\b(add|adding|keep|retain|reinforce|include|show)\b", r.get("proposed_change") or "", re.I):
+            notes.append(f"dropped: proposes an element the placement rule forbids ({hit})")
+            continue
+        pend = next((p for p in cp.pairs if p.ad_id == r.get("ad_variant_id") and p.sec_status == "pending"), None)
+        if pend and "settle" not in (r.get("proposed_change") or "").lower():
+            r["proposed_change"] = (r.get("proposed_change") or "").rstrip(".") + \
+                f". Apply only after its {cp.req['secondary_metric']} settles {cp.req['secondary_operator']} {float(cp.req['secondary_limit_pct']):g}%."
         if r.get("element") and r.get("proposed_change"):
             recs.append(r)
     test = ans.get("proposed_test")
@@ -190,7 +221,7 @@ def answer(gem, ds: Dataset, cp: CasePlan, comps: list[dict], need_creative: boo
     text = brief + "\n\nPROVIDE: " + " and ".join(asks) + "."
     res = None
     if gem is not None:
-        key = gem.key_for("creative-answer-v3", gem.model, SYSTEM, SCHEMA, text)
+        key = gem.key_for("creative-answer-v4", gem.model, SYSTEM, SCHEMA, text)
         res = gem.generate_json(key=key, payload={"text": text}, system=SYSTEM, schema=SCHEMA, purpose="creative_answer")
     tmpl_recs, _ = template_answer(ds, cp, comps)
     if res is None:

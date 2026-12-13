@@ -1,0 +1,46 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "No completed comparison exists in the brief, so there is no settled finding to act on. Run the proposed creative test to explore whether a superlative-plus-social-proof framing (inspired by Anker soundcore's ad_122) can lower cost per retained order below ad_117's current $5.15.",
+  "what_comparison_supports": "No completed comparison exists. The peer delivery_2014 (Anker soundcore) is not a usable benchmark because its outcome metric (retained_aeroclip_order) differs from the client's retained_eligible_soundgear_clips_order.",
+  "control": "ad_117: video with copy \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\" CTA \"Shop now\".",
+  "treatment": "ad_117 with the first sentence of the caption changed to: \"The open-ear clip that's turning heads \u2014 see how JBL Soundgear Clips fit.\" Rest of the caption, CTA, and video remain identical to the control.",
+  "changed_element": "First sentence of the caption",
+  "held_fixed": [
+   "CTA label (Shop now)",
+   "Video media",
+   "Second sentence of caption (\"Take a closer look at the fit of JBL Soundgear Clips.\")",
+   "Allocation ($150 in scope_1118)"
+  ],
+  "success_rule": "Cost per retained eligible Soundgear Clips order drops below $5.15 (ad_117's current rate) with statistical confidence.",
+  "guardrail": "Eligible Soundgear Clips return rate stays at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_122",
+    "supports": "Framing inspiration: Anker soundcore opens with a superlative hook (\"The world's clearest open-ear clip-on earbuds\") followed by a social-proof tag (\"Mrwhosetheboss Tested\"). The treatment borrows the superlative-plus-social-proof structure without copying the specific claims the client does not make."
+   },
+   {
+    "source_id": "ad_117",
+    "supports": "Control baseline: $5.15 per outcome, 8.33% return rate, eligible."
+   },
+   {
+    "source_id": "delivery_2014",
+    "supports": "Reference extract confirming ad_122's engagement data (1104 clicks / 32484 impressions) and that its outcome metric is not comparable to the client's."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.78,
+  "input_tokens": 1702,
+  "output_tokens": 517,
+  "thinking_tokens": 0,
+  "total_tokens": 2219,
+  "attempts": 1,
+  "media": "",
+  "key": "1feb698e4564db19971cc035",
+  "ts": "2026-12-13T07:37:56Z"
+ }
+}

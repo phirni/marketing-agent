@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The test is not runnable today: Standard reads out 2026-02-26, after the 2026-02-25 deadline, and Accelerated needs 16 per arm but only 13 are approved. The buyer should either request a deadline extension to Feb 26 (enabling Standard) or secure 3 additional approved slots for Accelerated before the Feb 25 readout; otherwise no test can be reported on that date.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The only evidence is that ad_24 outperforms ad_25 on cost_per_outcome ($5.29 vs $7.40) and failed_guide_delivery_rate (4.65% vs 6.38%), but these are two different ads with different copy and audience framing, not a controlled single-element test.",
+  "control": "ad_24 (image): copy \"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\"; CTA \"Download\"; media image.",
+  "treatment": "ad_24 (image) with the first sentence of the copy changed to: \"Worried about API sprawl and governance gaps? Download Postman's platform engineering guide for ways to improve API ownership and governance.\" CTA \"Download\" and media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label 'Download'",
+   "media image",
+   "placement",
+   "PDF guide offer",
+   "second sentence of copy"
+  ],
+  "success_rule": "cost_per_outcome on unique_confirmed_intended_guide_download is at least 15% lower in the treatment arm than in the control arm.",
+  "guardrail": "failed_guide_delivery_rate <= 8% in both arms.",
+  "citations": [
+   {
+    "source_id": "ad_24",
+    "supports": "Baseline cost_per_outcome $5.29 and failed_guide_delivery_rate 4.65% for the control ad."
+   },
+   {
+    "source_id": "ad_25",
+    "supports": "Comparison ad showing $7.40 cost_per_outcome and 6.38% failed_guide_delivery_rate, confirming ad_24 is the stronger control."
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test is not runnable today: Standard reads out 2026-02-26 (after deadline); Accelerated needs 16 per arm but only 13 are approved."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.08,
+  "input_tokens": 1302,
+  "output_tokens": 547,
+  "thinking_tokens": 0,
+  "total_tokens": 1849,
+  "attempts": 1,
+  "media": "",
+  "key": "a6a08b2a7bb22d2efcbf62b6",
+  "ts": "2026-12-13T07:40:08Z"
+ }
+}

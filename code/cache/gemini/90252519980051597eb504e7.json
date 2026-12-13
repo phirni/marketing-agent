@@ -1,0 +1,53 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Reserve ad_197 in scope_1371 for the DFW four-line placement. It is the only eligible creative (ad_196 fails two creative rules: no on-screen monthly price or four-line qualifier visible in frames 1.70\u20135.40s). ad_197 delivers $23.07/outcome vs. $31.57 for ad_196, with a 6.45% transfer-failure rate well under the 10% guardrail. The completed comparison (ab-test_612) is a full-version comparison \u2014 both CTA and presentation window differ \u2014 so it supports a whole-version preference for ad_197 but cannot isolate which element drives the lift. A follow-up test is needed to isolate the CTA effect on the rollout-ready creative. No price, slot, or date is given; make no cost or timing claim.",
+  "what_comparison_supports": "ab-test_612 is a full-version comparison: the arms differ in CTA label ('Shop Now' vs. 'Learn More') and in the played video window (ad_197 plays 7.20\u201311.60s with on-screen '$25 mo per line' and 'for 4 lines'; ad_196 plays 1.70\u20135.40s with no qualifying on-screen text). The result supports that ad_197's full version outperforms ad_196's full version on cost_per_outcome ($23.07 vs. $31.57) and that both arms meet the transfer-failure guardrail. It does not isolate whether the CTA label, the on-screen price/qualifier text, or the later video segment drives the difference.",
+  "control": "ad_197 as currently approved: copy 'Check which of your household's unlocked phones qualify before transferring four lines.', CTA 'Shop Now', video segment 7.20\u201311.60s with on-screen '$25 mo per line' (from 7.70s) and 'for 4 lines' (from 8.20s).",
+  "treatment": "ad_197 with a single change: replace the CTA label 'Shop Now' with 'Learn More'. All other elements remain identical \u2014 same copy, same video segment (7.20\u201311.60s), same on-screen text ('$25 mo per line', 'for 4 lines'), same audience, placement, offer, and destination.",
+  "changed_element": "CTA label: 'Shop Now' \u2192 'Learn More'",
+  "held_fixed": [
+   "ad copy: 'Check which of your household's unlocked phones qualify before transferring four lines.'",
+   "video creative and played window (7.20\u201311.60s)",
+   "on-screen text: '$25 mo per line' from 7.70s, 'for 4 lines' from 8.20s",
+   "eligible randomized audience",
+   "placement (scope_1371, DFW four-line)",
+   "offer and destination",
+   "credit rule: one household after four eligible lines active and required transfers finish within seven days of ad click"
+  ],
+  "success_rule": "cost_per_outcome on four_distinct_lines_active_and_ports_complete is lower in the treatment arm than in the control arm at the same spend level.",
+  "guardrail": "number_transfer_failure_rate <= 10% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ab-test_612",
+    "supports": "Full-version comparison result: ad_197 $23.07/outcome vs. ad_196 $31.57/outcome; both arms meet transfer-failure guardrail (6.45% and 7.35%)."
+   },
+   {
+    "source_id": "ad_197",
+    "supports": "Eligible creative with verified on-screen '$25 mo per line' (7.70s) and 'for 4 lines' (8.20s); CTA 'Shop Now'; 26 outcomes on $599.76."
+   },
+   {
+    "source_id": "ad_196",
+    "supports": "Creative rule fails: no on-screen monthly price or four-line qualifier in frames 1.70\u20135.40s; CTA 'Learn More'; 19 outcomes on $599.76."
+   },
+   {
+    "source_id": "ad-limit_802",
+    "supports": "Verified pass for ad_197: '$25 mo per line' visible 7.70\u201311.50s; 'for 4 lines' visible 8.20\u201311.50s."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 7.58,
+  "input_tokens": 2103,
+  "output_tokens": 1033,
+  "thinking_tokens": 0,
+  "total_tokens": 3136,
+  "attempts": 1,
+  "media": "",
+  "key": "90252519980051597eb504e7",
+  "ts": "2026-12-13T07:33:15Z"
+ }
+}

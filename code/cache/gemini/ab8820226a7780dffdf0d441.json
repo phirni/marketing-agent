@@ -1,0 +1,45 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "No opening-copy test can be run by the February 25 readout. The feasibility check confirms two blockers: (1) Standard reads out 2026-02-26, one day after the deadline; (2) Accelerated requires 16 per arm but only 13 are approved. The team should either request an accelerated readout date extension to at least 2026-02-27 or secure approval for 3 additional slots (to reach 16 per arm) before a test can launch. In the meantime, ad_24 is the stronger performer on cost_per_outcome ($5.29 vs $7.40) and has a lower failed_guide_delivery_rate (4.65% vs 6.38%), so it should remain the default placement while the test is blocked.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The only evidence is observational: ad_24 outperforms ad_25 on both cost_per_outcome and failed_guide_delivery_rate, but these are different ads with different copy targeting different audiences (general platform engineering vs. FinServ), so no causal inference about opening-copy effect is available.",
+  "control": "ad_24 copy: \"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\"",
+  "treatment": "ad_25 copy: \"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\"",
+  "changed_element": "Opening copy (headline + body text)",
+  "held_fixed": [
+   "CTA label (Download)",
+   "Media type (image)",
+   "Placement (scope_1306)"
+  ],
+  "success_rule": "cost_per_outcome on unique_confirmed_intended_guide_download is lower for the treatment arm than the control arm at statistical significance (p < 0.05)",
+  "guardrail": "failed_guide_delivery_rate <= 8% in both arms",
+  "citations": [
+   {
+    "source_id": "ad_24",
+    "supports": "Control copy, current cost_per_outcome ($5.29), failed_guide_delivery_rate (4.65%), eligible status"
+   },
+   {
+    "source_id": "ad_25",
+    "supports": "Treatment copy, current cost_per_outcome ($7.40), failed_guide_delivery_rate (6.38%), eligible status"
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test is not runnable today: Standard reads out 2026-02-26 (after deadline); Accelerated needs 16 per arm but only 13 approved"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.72,
+  "input_tokens": 1114,
+  "output_tokens": 543,
+  "thinking_tokens": 0,
+  "total_tokens": 1657,
+  "attempts": 1,
+  "media": "",
+  "key": "ab8820226a7780dffdf0d441",
+  "ts": "2026-12-13T07:33:07Z"
+ }
+}

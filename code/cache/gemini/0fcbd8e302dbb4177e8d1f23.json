@@ -1,0 +1,46 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Maintain the current rollout allocation ($45 ad_97 / $75 ad_98 / $10 unallocated) and do not shift spend based on the creative question. The draft test is awaiting approval and no completed comparison exists in the brief, so there is no evidence yet that moving the first-order cue earlier reduces low-intent installs or improves cost per fulfilled first app order.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The proposed test would provide evidence on whether front-loading the first-order cue in ad_97's copy reduces low-intent installs (as proxied by seven-day uninstall rate) and improves cost per fulfilled first app order, but that evidence does not yet exist.",
+  "control": "ad_97 as currently running: copy \"Looking for early-access drops? Check what's available in the PUMA app before placing your first order.\"; CTA \"Install Now\"; media image.",
+  "treatment": "ad_97 with the first sentence of the copy changed to: \"Place your first app order and unlock early-access drops.\" The remaining copy, CTA, and media image stay identical.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Install Now)",
+   "media image",
+   "second sentence of copy (Check what's available in the PUMA app before placing your first order.)",
+   "ad placement and targeting (scope_1398)"
+  ],
+  "success_rule": "cost_per_outcome on fulfilled_first_app_order_from_new_install is lower for the treatment than for the control at statistical significance (p < 0.05).",
+  "guardrail": "seven_day_uninstall_rate for the treatment must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_97",
+    "supports": "Control ad baseline: $5.50 per outcome, 7.69% seven-day uninstall rate, eligible on both metrics."
+   },
+   {
+    "source_id": "ad_98",
+    "supports": "Second eligible ad in scope_1399: $8.47 per outcome, 6.76% seven-day uninstall rate."
+   },
+   {
+    "source_id": "ad_99",
+    "supports": "Excluded ad: 15.00% seven-day uninstall rate exceeds the 10% guardrail, illustrating why the uninstall guardrail matters when testing copy changes."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.34,
+  "input_tokens": 1394,
+  "output_tokens": 585,
+  "thinking_tokens": 0,
+  "total_tokens": 1979,
+  "attempts": 1,
+  "media": "",
+  "key": "0fcbd8e302dbb4177e8d1f23",
+  "ts": "2026-12-13T07:38:05Z"
+ }
+}

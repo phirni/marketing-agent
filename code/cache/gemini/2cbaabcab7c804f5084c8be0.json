@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep ad_117 as the control and test a peer-inspired framing that leads with the product's open-ear clip-on form factor. The Anker soundcore peer benchmark (delivery_2014) is not usable as a cost-per-outcome target because it measures a different product and outcome; it can only inspire creative framing.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The peer delivery_2014 (Anker soundcore) reports outbound_click and retained_aeroclip_order \u2014 a different brand, product, and outcome metric \u2014 so it cannot set a cost-per-outcome benchmark for retained_eligible_soundgear_clips_order.",
+  "control": "ad_117: copy \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\"; CTA \"Shop now\"; media video.",
+  "treatment": "ad_117 with the first sentence of the caption changed to: \"Open-ear clip-on earbuds \u2014 see how JBL Soundgear Clips fit.\" The remainder of the ad (CTA \"Shop now\", video media, second sentence) stays identical.",
+  "changed_element": "First sentence of the caption",
+  "held_fixed": [
+   "CTA label (Shop now)",
+   "media type (video)",
+   "second sentence of caption",
+   "offer terms",
+   "ad_117 video creative"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_soundgear_clips_order is lower than ad_117's current $5.15 per outcome.",
+  "guardrail": "eligible_soundgear_clips_return_rate <= 10%",
+  "citations": [
+   {
+    "source_id": "ad_122",
+    "supports": "Peer framing that leads with 'open-ear clip-on earbuds' as the product descriptor \u2014 borrowed as a format/framing idea, not a claim or benchmark."
+   },
+   {
+    "source_id": "delivery_2014",
+    "supports": "Reference extract confirming Anker soundcore is a peer brand measuring a different outcome (retained_aeroclip_order), so it cannot serve as a cost-per-outcome benchmark."
+   },
+   {
+    "source_id": "ad_117",
+    "supports": "Current control copy and performance baseline ($5.15/outcome, 8.33% return rate)."
+   },
+   {
+    "source_id": "outcome-report_4232",
+    "supports": "Peer outcome metric is retained_aeroclip_order, not retained_eligible_soundgear_clips_order \u2014 confirms benchmark is not directly comparable."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.06,
+  "input_tokens": 1708,
+  "output_tokens": 558,
+  "thinking_tokens": 0,
+  "total_tokens": 2266,
+  "attempts": 1,
+  "media": "",
+  "key": "2cbaabcab7c804f5084c8be0",
+  "ts": "2026-12-13T07:39:48Z"
+ }
+}

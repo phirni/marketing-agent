@@ -1,0 +1,53 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Run ad_193 in the Seattle pickup placement today. It is the only eligible creative (ad_192 fails the visual rule ad-limit_777: the phone screen is not visible to the camera in the second shot, so no working pickup-time selector can be seen). The completed comparison (ab-test_394) shows ad_193 at $15.62 per outcome vs ad_192 at $21.19, but the trust check flags this as a full-version comparison: the arms differ in both CTA label and presentation/played window, so the result supports a whole-version difference, not attribution to any single element. The follow-up test below isolates the CTA on the rollout-ready ad_193 creative. No price, slot, or date is given; make no cost or timing claim.",
+  "what_comparison_supports": "ab-test_394 supports a whole-version difference: ad_193 (CTA 'Install Now', 10.01s presentation with visible pickup-time selector at 5.00\u20137.50s) delivered $15.62/outcome vs ad_192 (CTA 'Learn More', 3.90s presentation with no visible selector) at $21.19/outcome. Because the arms differ in CTA label, presentation length, and visual content simultaneously, no single element can be credited. Both arms met the uninstall guardrail (6.54% and 5.13%, both \u226410%).",
+  "control": "ad_193 as currently approved: copy 'Order in the Starbucks app and choose a pickup time at a participating store.', CTA 'Install Now', 10.01s video showing the pickup-time selector UI at 5.00\u20137.50s.",
+  "treatment": "Identical ad_193 creative with one change: replace the CTA button label 'Install Now' with 'Order Now'. All other elements\u2014copy line, video presentation, pickup-time selector visual at 5.00\u20137.50s, duration, audience, placement, offer, destination\u2014remain unchanged.",
+  "changed_element": "CTA button label: 'Install Now' \u2192 'Order Now'",
+  "held_fixed": [
+   "copy line ('Order in the Starbucks app and choose a pickup time at a participating store.')",
+   "video presentation and played window (10.01s, pickup-time selector visible at 5.00\u20137.50s)",
+   "audience (eligible randomized audience in scope_896)",
+   "placement (Seattle pickup placement)",
+   "offer (participating store pickup)",
+   "destination (Starbucks app)",
+   "delivery dates and qualifying cohort"
+  ],
+  "success_rule": "cost_per_outcome on first_fulfilled_attributed_app_order for the 'Order Now' CTA arm is at or below $15.62 (the current ad_193 rate), justifying the switch.",
+  "guardrail": "seven_day_uninstall_rate \u2264 10% for the 'Order Now' CTA arm.",
+  "citations": [
+   {
+    "source_id": "ab-test_394",
+    "supports": "Whole-version comparison result: ad_193 $15.62/outcome vs ad_192 $21.19/outcome; both arms meet uninstall guardrail; trust check flags full_version scope (CTA and presentation differ simultaneously)."
+   },
+   {
+    "source_id": "ad_193",
+    "supports": "Rollout-ready creative: CTA 'Install Now', copy line, 10.01s video, verified_pass on visual_present 'working pickup-time selector visible' at 5.00\u20137.50s."
+   },
+   {
+    "source_id": "ad_192",
+    "supports": "Excluded creative: verified_fail on visual_present rule\u2014phone screen not visible to camera in second shot (frames 0.00\u20133.90s); CTA 'Learn More'."
+   },
+   {
+    "source_id": "video-segment_514",
+    "supports": "ad_193 mid-segment (3.20\u20137.10s) has highest CTA clicks (78), overlapping the verified pickup-time selector window at 5.00\u20137.50s."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 4.4,
+  "input_tokens": 2120,
+  "output_tokens": 1017,
+  "thinking_tokens": 0,
+  "total_tokens": 3137,
+  "attempts": 1,
+  "media": "",
+  "key": "c70439f48ab9699b0cd1af46",
+  "ts": "2026-12-13T07:32:55Z"
+ }
+}

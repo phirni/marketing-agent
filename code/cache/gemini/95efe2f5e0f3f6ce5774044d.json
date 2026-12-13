@@ -1,0 +1,53 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Run ad_193 ($15.62/outcome, uninstall 6.54%) in the reopened Seattle pickup placement today; it is the only eligible creative and the comparison supports a whole-version advantage, not a single-element cause. A follow-up test on scene order within ad_193 is proposed below to explore whether the pickup-time selector's late appearance (5.00\u20137.50s) is leaving outcomes on the table.",
+  "what_comparison_supports": "The full-version comparison (ab-test_394) establishes that ad_193 as a whole outperformed ad_192 on cost_per_outcome ($15.62 vs $21.19) with both arms meeting the uninstall guardrail. Because the arms differ in CTA label, presentation length, and scene content simultaneously, no single element (CTA, scene order, or copy) can be credited as the sole driver; only the whole-version difference is supported.",
+  "control": "ad_193 as currently running: video with scene order video-segment_513 (0.00\u20133.20s), video-segment_514 (3.20\u20137.10s, pickup-time selector visible at 5.00\u20137.50s), video-segment_515 (7.10\u201310.01s); copy \"Order in the Starbucks app and choose a pickup time at a participating store.\"; CTA \"Install Now\".",
+  "treatment": "ad_193 with one change: reorder the three video segments so the pickup-time selector scene (currently video-segment_514, 3.20\u20137.10s) plays first, followed by video-segment_513 (0.00\u20133.20s), then video-segment_515 (7.10\u201310.01s). New segment order: video-segment_514 \u2192 video-segment_513 \u2192 video-segment_515. All other elements unchanged.",
+  "changed_element": "the order of scenes inside the played window",
+  "held_fixed": [
+   "CTA label 'Install Now'",
+   "caption copy 'Order in the Starbucks app and choose a pickup time at a participating store.'",
+   "audience (eligible randomized audience in scope_896)",
+   "placement (Seattle pickup placement)",
+   "offer (choose a pickup time at a participating store)",
+   "destination (Starbucks app)",
+   "video segments themselves (same three clips, same durations)"
+  ],
+  "success_rule": "cost_per_outcome on first_fulfilled_attributed_app_order in the treatment arm is at least 15% lower than the control arm's $15.62 benchmark (i.e., \u2264 $13.28), justifying a switch.",
+  "guardrail": "seven_day_uninstall_rate in the treatment arm must remain \u2264 10%.",
+  "citations": [
+   {
+    "source_id": "ab-test_394",
+    "supports": "Whole-version comparison: ad_193 $15.62/outcome vs ad_192 $21.19/outcome; both arms meet uninstall guardrail; scope is full_version so no single element credited."
+   },
+   {
+    "source_id": "ad_193",
+    "supports": "Eligible creative; pickup-time selector visible at 5.00\u20137.50s (video-segment_514); CTA 'Install Now'; copy line confirmed."
+   },
+   {
+    "source_id": "ad_192",
+    "supports": "Excluded for creative rule fail: working pickup-time selector not visible in played window (0.00\u20133.90s)."
+   },
+   {
+    "source_id": "video-segment_514",
+    "supports": "Contains the pickup-time selector UI element (3.20\u20137.10s in current order); proposed to move to first position."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.0,
+  "input_tokens": 2356,
+  "output_tokens": 859,
+  "thinking_tokens": 0,
+  "total_tokens": 3215,
+  "attempts": 1,
+  "media": "",
+  "key": "95efe2f5e0f3f6ce5774044d",
+  "ts": "2026-12-13T07:38:23Z"
+ }
+}

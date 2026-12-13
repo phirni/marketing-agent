@@ -1,0 +1,53 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Do not promote ad_146's opening line as a proven winner. The completed comparison (ab-test_219) showed a large cost-per-outcome difference ($4.58 vs $8.46), but the assignment was contaminated by automatic audience expansion that replaced the first-install roster with the general Seattle install pool mid-flight, and the retained treatment portion was paced to a high-intent pickup audience. No causal credit can be assigned to the copy change. Today, continue running ad_13 at $130 in scope_137 as the control. Commission a new test with clean first-install assignment enforced for the full flight duration before making any promotion decision on the new opening line.",
+  "what_comparison_supports": "ab-test_219 observed a whole-version difference between the two delivery blocks (ad_13 vs ad_146) on cost_per_outcome and seven_day_uninstall_rate, but because the assignment was not clean\u2014automatic audience expansion replaced the first-install roster and the retained treatment was paced to a high-intent audience\u2014the difference cannot be attributed to the copy change. The test supports no causal conclusion about the opening line.",
+  "control": "ad_13: copy \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\"; CTA \"Install Now\"; media video",
+  "treatment": "ad_146: copy \"Choose a pickup time in the Starbucks app before you leave. On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\"; CTA \"Install Now\"; media video",
+  "changed_element": "Opening caption line: treatment adds \"Choose a pickup time in the Starbucks app before you leave.\" before the original first sentence",
+  "held_fixed": [
+   "CTA label (Install Now)",
+   "Media type (video)",
+   "Original body copy retained in treatment",
+   "Offer (no discount or price change)",
+   "Market (Seattle)",
+   "Channel",
+   "Outcome definition: first paid app order from an attributed new install fulfilled by a participating store"
+  ],
+  "success_rule": "cost_per_outcome on first_fulfilled_attributed_app_order for the treatment arm is at least 15% lower than the control arm, with clean first-install assignment maintained for the full flight",
+  "guardrail": "seven_day_uninstall_rate <= 10% for both arms",
+  "citations": [
+   {
+    "source_id": "ab-test_219",
+    "supports": "Completed comparison showing ad_146 at $4.58/outcome vs ad_13 at $8.46/outcome, but assignment contaminated by automatic audience expansion replacing first-install roster; no causal credit possible"
+   },
+   {
+    "source_id": "ad_13",
+    "supports": "Current control copy and CTA; eligible with 8.73% uninstall rate"
+   },
+   {
+    "source_id": "ad_146",
+    "supports": "Treatment copy with added opening line; eligible with 8.00% uninstall rate"
+   },
+   {
+    "source_id": "TRUST CHECK",
+    "supports": "Confirms assignment NOT clean for ab-test_219; scope isolated (one copy line differs)"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 5.95,
+  "input_tokens": 1557,
+  "output_tokens": 677,
+  "thinking_tokens": 0,
+  "total_tokens": 2234,
+  "attempts": 1,
+  "media": "",
+  "key": "683dee3f3b971f04225c73e3",
+  "ts": "2026-12-13T07:32:32Z"
+ }
+}

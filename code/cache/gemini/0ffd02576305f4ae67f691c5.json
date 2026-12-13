@@ -1,0 +1,57 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The completed comparison (ab-test_241) is a full-version comparison: both arms differ in advertised PDF edition, destination, and media asset. It supports a whole-version finding \u2014 ad_210 (Platform Engineering for Financial Services edition) delivered 92 outcomes at $6.07 each vs. ad_211 (API Platform Engineering edition) at 68 outcomes and $8.21 each \u2014 but no single element can be credited. Both arms passed the failed_guide_delivery_rate guardrail (5.88% and 5.56%, both \u22648%). However, both ads are excluded from live use due to creative rule failures: ad_210 shows a 'Platform Engineering for Financial Services' cover instead of the required general engineering edition, and ad_211 shows an 'API Platform Engineering' cover instead of the general edition. Neither can go live today as-is. The blocker is that a compliant general-edition creative must be produced before any test can run. The proposed follow-up A/B test below assumes a compliant general-edition creative is produced; no cost or timing claim is made because no price, slot, or date is given.",
+  "what_comparison_supports": "ab-test_241 is a full-version comparison (different editions, destinations, and media). It supports a whole-version difference: the Financial Services edition (ad_210) achieved a lower cost_per_outcome ($6.07 vs. $8.21) and higher outcome count (92 vs. 68) at equal spend ($558.46). Both arms met the \u22648% failed_guide_delivery_rate guardrail. No individual element (copy, CTA, or visual) can be isolated as the driver because the arms differ on multiple dimensions simultaneously.",
+  "control": "ad_210 creative with the copy replaced: 'Download the Postman guide to managing API sprawl.' (removing 'assigned'), CTA 'Download', media image showing the general-edition Postman engineering PDF cover (no edition-specific subtitle visible).",
+  "treatment": "ad_210 creative with the copy replaced: 'Download your Postman guide to managing API sprawl.' (replacing 'the assigned' with 'your'), CTA 'Download', media image showing the general-edition Postman engineering PDF cover (no edition-specific subtitle visible).",
+  "changed_element": "The possessive pronoun in the ad copy: 'the assigned' \u2192 'your'. This is a single-word change testing whether a personalized framing ('your guide') outperforms a neutral framing ('the assigned guide') on cost_per_outcome.",
+  "held_fixed": [
+   "CTA label ('Download')",
+   "Audience (US engineering)",
+   "Placement (scope_1186)",
+   "Offer (guide download)",
+   "Destination (general-edition guide landing page)",
+   "Media image (general-edition PDF cover)",
+   "Failed guide delivery rate guardrail (\u22648%)"
+  ],
+  "success_rule": "Switch to the treatment if cost_per_outcome on unique_confirmed_intended_guide_download is at least 10% lower than control with statistical significance (p < 0.05).",
+  "guardrail": "failed_guide_delivery_rate must remain \u2264 8% in both arms; if the treatment arm exceeds 8%, do not switch regardless of cost_per_outcome.",
+  "citations": [
+   {
+    "source_id": "ab-test_241",
+    "supports": "Full-version comparison result: ad_210 arm achieved $6.07/outcome (92 outcomes), ad_211 arm achieved $8.21/outcome (68 outcomes); both arms met \u22648% failed_guide_delivery_rate guardrail."
+   },
+   {
+    "source_id": "ad_210",
+    "supports": "Current copy 'Download the assigned Postman guide to managing API sprawl.' and CTA 'Download' serve as the baseline for the proposed single-element change."
+   },
+   {
+    "source_id": "ad_210",
+    "supports": "Creative rule failure: visual shows 'Platform Engineering for Financial Services' cover, not a general engineering edition \u2014 blocker for going live today."
+   },
+   {
+    "source_id": "ad_211",
+    "supports": "Creative rule failure: visual shows 'API Platform Engineering' cover, not a general engineering edition \u2014 confirms neither arm is compliant for live use."
+   },
+   {
+    "source_id": "ad_211",
+    "supports": "onscreen_text_absent rule passed for ad_211 (no 'for Financial Services' label), confirming the two arms differ in edition-specific visual content."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.85,
+  "input_tokens": 1833,
+  "output_tokens": 976,
+  "thinking_tokens": 0,
+  "total_tokens": 2809,
+  "attempts": 1,
+  "media": "",
+  "key": "0ffd02576305f4ae67f691c5",
+  "ts": "2026-12-13T07:32:46Z"
+ }
+}

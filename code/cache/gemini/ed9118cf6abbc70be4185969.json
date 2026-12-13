@@ -1,0 +1,50 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The team cannot yet apply the creative edit in Colorado before the next flight. ab-test_85 shows ad_174 (added opening line) achieved $3.24/outcome vs ad_97's $5.68/outcome on the primary metric, but ad_174's seven_day_uninstall_rate is still pending at the 2026-10-17 cutoff, so the guardrail (<=10%) is unverified. A follow-up test is needed to collect the secondary metric on the treatment arm. No price, slot, or date information is available, so no cost or timing claim can be made about the next flight.",
+  "what_comparison_supports": "ab-test_85 (clean assignment, isolated scope) supports a whole-version difference: ad_174 delivered 43% lower cost per outcome ($3.24 vs $5.68) at equal spend ($476.84 each). However, ad_174's seven_day_uninstall_rate is pending, so the guardrail cannot be confirmed and the edit cannot be approved today.",
+  "control": "ad_97 in scope_213: copy \"Looking for early-access drops? Check what's available in the PUMA app before placing your first order.\"; CTA \"Install Now\"; media image.",
+  "treatment": "ad_174 in scope_213: copy \"Check the PUMA app for products you can order during the drop. Looking for early-access drops? Check what's available in the PUMA app before placing your first order.\"; CTA \"Install Now\"; media image.",
+  "changed_element": "Opening line added to ad copy: \"Check the PUMA app for products you can order during the drop.\" prepended to the existing body copy.",
+  "held_fixed": [
+   "audience eligibility",
+   "platform and placement",
+   "delivery dates",
+   "media asset",
+   "offer",
+   "original body copy",
+   "CTA label",
+   "total arm spend"
+  ],
+  "success_rule": "cost_per_outcome on fulfilled_first_app_order_from_new_install is at least 10% lower than control (i.e., <= $5.11/outcome, given control at $5.68)",
+  "guardrail": "seven_day_uninstall_rate <= 10%",
+  "citations": [
+   {
+    "source_id": "ab-test_85",
+    "supports": "Clean randomized comparison showing ad_174 at $3.24/outcome vs ad_97 at $5.68/outcome; ad_97 guardrail met at 9.47%; ad_174 secondary metric pending"
+   },
+   {
+    "source_id": "ad_174",
+    "supports": "Treatment copy and CTA details; 147 outcomes on $476.84; seven_day_uninstall_rate pending at cutoff"
+   },
+   {
+    "source_id": "ad_97",
+    "supports": "Control copy and CTA details; 84 outcomes on $476.84; seven_day_uninstall_rate 9.47% (eligible)"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.57,
+  "input_tokens": 1469,
+  "output_tokens": 633,
+  "thinking_tokens": 0,
+  "total_tokens": 2102,
+  "attempts": 1,
+  "media": "",
+  "key": "ed9118cf6abbc70be4185969",
+  "ts": "2026-12-13T07:32:23Z"
+ }
+}

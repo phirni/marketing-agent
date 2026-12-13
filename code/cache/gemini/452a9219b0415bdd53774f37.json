@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The completed comparison (ab-test_219) shows ad_146 at $4.58/outcome vs ad_13 at $8.46, but the assignment was contaminated by automatic audience expansion mid-delivery, so the lift cannot be credited to the new opening line. A clean re-test is needed before promoting the new caption. Today, continue running ad_13 at $130 in scope_137 while the clean test is set up.",
+  "what_comparison_supports": "ab-test_219 supports only a whole-version difference between the two delivery blocks; because automatic audience expansion replenished both arms from the general Seattle install pool after the first treatment block and the late delivery never used the first-install assignment roster, no single-element credit (the added opening line) can be assigned to the observed cost-per-outcome gap.",
+  "control": "ad_13: video ad with caption \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\" CTA \"Install Now\".",
+  "treatment": "ad_13 with one change to the first sentence of the caption: \"Choose a pickup time in the Starbucks app before you leave. On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\" CTA \"Install Now\", same video media.",
+  "changed_element": "the first sentence of the caption",
+  "held_fixed": [
+   "CTA label (Install Now)",
+   "video media",
+   "offer terms (participating store, pickup time, app order)",
+   "market (Seattle)",
+   "channel",
+   "original body copy retained as second sentence"
+  ],
+  "success_rule": "cost_per_outcome on first_fulfilled_attributed_app_order for the treatment arm is at or below $8.46 (the control's observed rate) with a clean first-install assignment roster maintained for the full delivery.",
+  "guardrail": "seven_day_uninstall_rate <= 10% for the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ab-test_219",
+    "supports": "Completed comparison showing ad_146 at $4.58/outcome vs ad_13 at $8.46/outcome, but assignment contaminated by automatic audience expansion; no single-element credit possible."
+   },
+   {
+    "source_id": "ad_13",
+    "supports": "Control ad copy and CTA used as the baseline for the new test."
+   },
+   {
+    "source_id": "ad_146",
+    "supports": "Source of the added opening line \"Choose a pickup time in the Starbucks app before you leave.\" that the new test will isolate."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.98,
+  "input_tokens": 1754,
+  "output_tokens": 564,
+  "thinking_tokens": 0,
+  "total_tokens": 2318,
+  "attempts": 1,
+  "media": "",
+  "key": "452a9219b0415bdd53774f37",
+  "ts": "2026-12-13T07:39:50Z"
+ }
+}

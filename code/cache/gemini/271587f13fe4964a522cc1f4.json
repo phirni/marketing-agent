@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_193",
+    "element": "CTA",
+    "proposed_change": "Keep CTA 'Install Now' \u2014 it is the winning arm and the only eligible creative.",
+    "reference": "ad_193 CTA 'Install Now' delivered $15.62/outcome vs ad_192 'Learn More' at $21.19/outcome; ad_193 is the only verified_pass creative.",
+    "source_id": "ab-test_394",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_394 shows ad_193 (CTA 'Install Now') at $15.62/outcome vs ad_192 (CTA 'Learn More') at $21.19/outcome on identical spend ($593.44). Both arms met the uninstall limit. However, the trust check flags that the arms differ in both presentation and CTA, so the CTA effect is confounded with the presentation difference. The whole-version result is established; the isolated CTA effect is not."
+   },
+   {
+    "ad_variant_id": "ad_193",
+    "element": "Video presentation / pickup-time selector visibility",
+    "proposed_change": "Keep the 10.01s presentation that shows the 'Pickup time' UI selector with '3-6 mins or schedule' dropdown at 5.00\u20137.50s.",
+    "reference": "ad-limit_778 visual_present pass: 'A UI element labeled Pickup time with a selector showing 3-6 mins or schedule and a dropdown list of times is visible. at 5.00-7.50s'",
+    "source_id": "ab-test_394",
+    "support": "established",
+    "support_note": "ad_193 passed the creative rule (ad-limit_778) by showing a working pickup-time selector at 5.00\u20137.50s; ad_192 failed (ad-limit_777) because the phone screen was not visible to camera (0.00\u20133.90s). The full-version comparison (ab-test_394) confirms ad_193's presentation delivered 26% lower cost_per_outcome ($15.62 vs $21.19) while meeting the uninstall limit."
+   },
+   {
+    "ad_variant_id": "ad_192",
+    "element": "Entire creative",
+    "proposed_change": "Retire ad_192. It fails the creative rule and is more expensive per outcome.",
+    "reference": "ad-limit_777 verified_fail: 'the screen is not visible to the camera, so no working pickup-time selector can be seen' (0.00\u20133.90s); $21.19/outcome vs $15.62.",
+    "source_id": "ab-test_394",
+    "support": "established",
+    "support_note": "ad_192 fails the creative rule (visual_present 'working pickup-time selector visible') and cost $21.19/outcome vs ad_193's $15.62 in the completed comparison. No reason to run it."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_193 with CTA 'Install Now' (current)",
+    "arm_B: ad_193 with CTA 'Learn More'"
+   ],
+   "varied": [
+    "CTA text only ('Install Now' vs 'Learn More')"
+   ],
+   "held_fixed": [
+    "Creative rule (ad-limit_778)",
+    "Video presentation (10.01s cut with pickup-time selector at 5.00\u20137.50s)",
+    "Copy: 'Order in the Starbucks app and choose a pickup time at a participating store.'",
+    "Audience (scope_896 eligible randomized)",
+    "Placement (Seattle pickup placement)",
+    "Offer",
+    "Destination",
+    "Seven-day uninstall rate limit <=10%"
+   ],
+   "decision_rule": "Run until each arm reaches >=30 qualifying outcomes or 14 days, whichever comes first. Promote arm_B only if cost_per_outcome is statistically indistinguishable from or lower than arm_A AND seven_day_uninstall_rate stays <=10%. Otherwise keep 'Install Now'."
+  },
+  "answer_note": "The completed comparison (ab-test_394) established that the full ad_193 version \u2014 10.01s presentation showing a working pickup-time selector UI at 5.00\u20137.50s with CTA 'Install Now' \u2014 outperformed ad_192 on cost_per_outcome ($15.62 vs $21.19, a 26% improvement) while both arms met the secondary limit (uninstall rates 6.54% and 5.13%, both <=10%). Because the trust check flags that the arms differ in both presentation and CTA, the comparison credits the whole version, not any single element. ad_193 is the only eligible creative and should continue running at the fixed $130/day allocation. ad_192 should be retired (creative rule fail + higher CPA). The proposed follow-up A/B test isolates the CTA element on the winning presentation to determine whether 'Install Now' is independently driving the advantage or whether the longer, selector-visible presentation is the primary driver."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.72,
+  "input_tokens": 1901,
+  "output_tokens": 1168,
+  "thinking_tokens": 0,
+  "total_tokens": 3069,
+  "attempts": 1,
+  "media": "",
+  "key": "271587f13fe4964a522cc1f4",
+  "ts": "2026-12-13T07:38:27Z"
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_117 leads on cost-per-outcome ($5.15 vs $7.02) and both ads clear the 10% return-rate guardrail, so keep ad_117 as the control. The peer Anker soundcore delivery_2014 cannot supply a usable engagement benchmark \u2014 its outcome metric (retained_aeroclip_order) does not match the client's retained_eligible_soundgear_clips_order \u2014 but its copy structure offers a creative idea worth testing.",
+  "what_comparison_supports": "No completed comparison exists in the brief. ad_117 shows a lower cost-per-outcome ($5.15) and ad_118 a lower return rate (7.14% vs 8.33%), but both are eligible and no head-to-head test has been run.",
+  "control": "ad_117: copy \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\"; CTA \"Shop now\"; media video.",
+  "treatment": "ad_117 with the first sentence of the caption changed to: \"The clearest open-ear clip-on earbuds for calls \u2014 see how JBL Soundgear Clips fit.\"; CTA \"Shop now\"; media video unchanged.",
+  "changed_element": "first sentence of the caption",
+  "held_fixed": [
+   "CTA label (Shop now)",
+   "media type (video)",
+   "second sentence of caption",
+   "ad_117 video creative"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_soundgear_clips_order is lower than ad_117's current $5.15 benchmark",
+  "guardrail": "eligible_soundgear_clips_return_rate <= 10%",
+  "citations": [
+   {
+    "source_id": "ad_122",
+    "supports": "Copy structure: leads with a superlative product claim (\"The world's clearest open-ear clip-on earbuds for calls\") followed by a third-party credibility signal (\"Mrwhosetheboss Tested\"). Treatment borrows the superlative-claim framing without the third-party endorsement the client does not have."
+   },
+   {
+    "source_id": "delivery_2014",
+    "supports": "Peer reference extract: 1104 clicks / 32484 impressions; outcome metric is retained_aeroclip_order (32), not the client's retained_eligible_soundgear_clips_order \u2014 benchmark not usable for engagement targets."
+   },
+   {
+    "source_id": "ad_117",
+    "supports": "Current control: $5.15 cost-per-outcome, 8.33% return rate, eligible."
+   },
+   {
+    "source_id": "ad_118",
+    "supports": "Comparison candidate: $7.02 cost-per-outcome, 7.14% return rate, eligible."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 9.25,
+  "input_tokens": 1637,
+  "output_tokens": 628,
+  "thinking_tokens": 0,
+  "total_tokens": 2265,
+  "attempts": 1,
+  "media": "",
+  "key": "5a9300adc5b4b6eea949437f",
+  "ts": "2026-12-13T07:35:15Z"
+ }
+}

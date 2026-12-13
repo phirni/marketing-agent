@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Allocate today's $130 as $45 to ad_97 (scope_1398) and $75 to ad_98 (scope_1399), leaving $10 unallocated. ad_99 is excluded because its seven_day_uninstall_rate of 15.00% breaches the 10% guardrail. The draft creative comparison (first-order cue placement) is awaiting approval and must not affect today's spend; run the current rollout-ready ads as-is. ad_97 delivers $5.50/outcome and ad_98 delivers $8.47/outcome, but both are eligible and the current split is fixed.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The proposed test would compare whether moving the first-order cue earlier in ad_97's copy reduces low-intent installs (measured by seven_day_uninstall_rate) without degrading cost_per_outcome on fulfilled_first_app_order_from_new_install. Until that test is approved and run, no conclusion about cue placement can be drawn.",
+  "control": "ad_97 copy: \"Looking for early-access drops? Check what's available in the PUMA app before placing your first order.\" CTA: \"Install Now\"; media image.",
+  "treatment": "ad_97 copy: \"Place your first app order and unlock early-access drops. Check what's available in the PUMA app now.\" CTA: \"Install Now\"; media image.",
+  "changed_element": "Copy \u2014 the first-order cue is moved from the end of the sentence to the opening clause, making the purchase action the lead message rather than a trailing detail.",
+  "held_fixed": [
+   "CTA label (Install Now)",
+   "Media type (image)",
+   "Brand (PUMA)",
+   "Scope (scope_1398)",
+   "Primary metric (cost_per_outcome on fulfilled_first_app_order_from_new_install)",
+   "Guardrail metric (seven_day_uninstall_rate)"
+  ],
+  "success_rule": "Treatment achieves a lower cost_per_outcome on fulfilled_first_app_order_from_new_install than the control ad_97 baseline of $5.50, with statistical confidence.",
+  "guardrail": "Treatment seven_day_uninstall_rate must remain at or below 10%; if it exceeds 10%, the treatment is rejected regardless of cost_per_outcome.",
+  "citations": [
+   {
+    "source_id": "ad_97",
+    "supports": "Control copy and current cost_per_outcome ($5.50) and seven_day_uninstall_rate (7.69%) baseline."
+   },
+   {
+    "source_id": "ad_98",
+    "supports": "Eligible alternative in scope_1399 at $8.47/outcome; used in today's allocation but not part of the creative test."
+   },
+   {
+    "source_id": "ad_99",
+    "supports": "Excluded from allocation due to seven_day_uninstall_rate of 15.00% exceeding the 10% guardrail."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 7.04,
+  "input_tokens": 1228,
+  "output_tokens": 713,
+  "thinking_tokens": 0,
+  "total_tokens": 1941,
+  "attempts": 1,
+  "media": "",
+  "key": "8576816684989854ca227395",
+  "ts": "2026-12-13T07:32:39Z"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The completed comparison (ab-test_219) shows ad_146 at $4.58/outcome vs ad_13 at $8.46/outcome, but the assignment is not clean\u2014automatic audience expansion replenished both arms from the general Seattle install pool after the first treatment block, so the difference cannot be credited to the added opening line. A new test with a clean first-install assignment roster is needed before promoting the new caption. Today, continue running ad_13 at $130 in scope_137.",
+  "what_comparison_supports": "The comparison supports a whole-version difference between ad_13 and ad_146 (the two ads as delivered), but because assignment was contaminated by automatic audience expansion replenishing from the general Seattle install pool after the first treatment block, no single element\u2014including the added opening line\u2014can be credited with the observed cost-per-outcome gap.",
+  "control": "ad_13: copy \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\"; CTA \"Install Now\"; media video.",
+  "treatment": "ad_13 with the first sentence of the caption changed to: \"Choose a pickup time in the Starbucks app before you leave. On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\" CTA \"Install Now\"; media video unchanged.",
+  "changed_element": "The first sentence of the caption: prepend \"Choose a pickup time in the Starbucks app before you leave.\" before the existing opening line.",
+  "held_fixed": [
+   "CTA label (Install Now)",
+   "Media (video)",
+   "Market (Seattle)",
+   "Channel",
+   "Offer",
+   "Second sentence of caption (On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.)",
+   "Assignment roster (clean first-install assignment only, no automatic audience expansion replenishment)"
+  ],
+  "success_rule": "Cost per first fulfilled attributed app order on the treatment arm is at least 15% lower than the control arm ($8.46 baseline), i.e., \u2264 $7.19 per outcome.",
+  "guardrail": "Seven-day uninstall rate on the treatment arm must remain \u2264 10%.",
+  "citations": [
+   {
+    "source_id": "ab-test_219",
+    "supports": "Completed comparison showing ad_13 at $8.46/outcome and ad_146 at $4.58/outcome, but assignment not clean due to automatic audience expansion replenishment from the general Seattle install pool."
+   },
+   {
+    "source_id": "ad_13",
+    "supports": "Control ad copy, CTA, and media format."
+   },
+   {
+    "source_id": "ad_146",
+    "supports": "Source of the added opening line \"Choose a pickup time in the Starbucks app before you leave.\" used as the treatment change."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.09,
+  "input_tokens": 1771,
+  "output_tokens": 619,
+  "thinking_tokens": 0,
+  "total_tokens": 2390,
+  "attempts": 1,
+  "media": "",
+  "key": "1416ab30f1bfb7d5eef2d8d5",
+  "ts": "2026-12-13T07:38:00Z"
+ }
+}

@@ -103,6 +103,7 @@ def feasibility(gem, ds: Dataset, cp: CasePlan) -> tuple[dict | None, list[dict]
             return {"status": "terms_unavailable"}, refs
         terms = {"slots": [{"name": "test slot", "media_per_arm_usd": float(m.group(1)), "one_time_fee_usd": float(f.group(1)) if f else 0}],
                  "result_needed_by": None, "min_media_per_arm_usd": float(m.group(1))}
+    terms["slots"] = [x for x in terms.get("slots", []) if not re.search(r"rollout", x.get("name") or "", re.I)]  # rollout placements are not test slots
     if not terms.get("slots") and terms.get("min_media_per_arm_usd"):
         f = re.search(r"one-time \$(\d+(?:\.\d+)?)", req["question"])
         terms["slots"] = [{"name": "test slot", "media_per_arm_usd": terms["min_media_per_arm_usd"], "one_time_fee_usd": float(f.group(1)) if f else 0}]
@@ -159,8 +160,34 @@ def feasibility(gem, ds: Dataset, cp: CasePlan) -> tuple[dict | None, list[dict]
         (min(out_slots, key=lambda r: r["estimated_cost_usd"] if r["estimated_cost_usd"] is not None else 1e9) if out_slots else None)
     keys = ("slot", "estimated_cost_usd", "available_for_test_usd", "fits_budget", "shortfall_usd", "fits_deadline",
             "sample_per_arm", "timing", "earliest_start", "expected_readout")
-    return {"slots": out_slots, "result_needed_by": terms.get("result_needed_by"),
-            "chosen": {k: chosen[k] for k in keys if chosen and k in chosen}}, refs
+    for r in out_slots:
+        b = []
+        if r.get("fits_budget") is False:
+            b.append(f"costs ${r['estimated_cost_usd']:g} vs ${r['available_for_test_usd']:g} available (short ${r['shortfall_usd']:g})")
+        sp = r.get("sample_per_arm")
+        if sp and not sp["enough"]:
+            b.append(f"needs {sp['required']:g} per arm but only {sp['available']:g} are approved")
+        if r.get("fits_deadline") is False:
+            b.append(f"reads out {r['expected_readout']}, after the {terms.get('result_needed_by')} deadline")
+        r["blockers"] = b
+    ch = {k: chosen[k] for k in keys if chosen and k in chosen}
+    if chosen:
+        ch["blockers"] = chosen["blockers"]
+    return {"slots": out_slots, "result_needed_by": terms.get("result_needed_by"), "any_feasible": bool(feas_rows),
+            "chosen": ch}, refs
+
+
+def feasibility_summary(feas: dict | None) -> str | None:
+    """One sentence Python states about whether the test can run, and why not."""
+    if not feas or not feas.get("slots"):
+        return None
+    if feas.get("any_feasible"):
+        c = feas["chosen"]
+        return (f"Feasible: {c.get('slot') or 'the test slot'} costs ${c.get('estimated_cost_usd'):g} of ${c.get('available_for_test_usd'):g} available"
+                + (f", starts {c['earliest_start']}" if c.get("earliest_start") else "")
+                + (f", reads out {c['expected_readout']}" if c.get("expected_readout") else "") + ".")
+    parts = [f"{r.get('slot') or 'the test slot'} " + " and ".join(r["blockers"]) for r in feas["slots"]]
+    return "Not runnable today: " + "; ".join(parts) + "."
 
 
 def _best_segment(ds: Dataset, cp: CasePlan, ad_id: str):

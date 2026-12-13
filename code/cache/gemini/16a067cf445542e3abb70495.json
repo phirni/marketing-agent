@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "No supplied ad clears the placement today: ad_210 fails because its cover shows 'Platform Engineering for Financial Services' (a specific edition, not a general engineering PDF cover) and the 'for Financial Services' label is visible on-screen. A compliant creative must be produced and approved before any test runs. The completed comparison (ab-test_241) supports a whole-version difference \u2014 ad_210's edition achieved $6.07/outcome vs. ad_211's $8.21/outcome \u2014 but because both arms differed in edition, destination, and media, no single element can be credited. The $140 unallocated budget cannot be deployed until a cleared creative exists.",
+  "what_comparison_supports": "The full-version comparison (ab-test_241) shows that the ad_210 edition (Platform Engineering for Financial Services) delivered 92 outcomes at $6.07 each with a 5.88% failed-guide-delivery rate, while the ad_211 edition (API Platform Engineering) delivered 68 outcomes at $8.21 each with a 5.56% failed-guide-delivery rate. Because the arms differed in advertised edition, destination, and media asset, this supports only a whole-version difference; no single element (copy, CTA, or image) can be isolated as the driver.",
+  "control": "A cleared version of ad_210 that must exist before the test runs: the same ad with the 'Platform Engineering for Financial Services' cover replaced by a general engineering PDF cover (no edition-specific subtitle visible), retaining the copy 'Download the assigned Postman guide to managing API sprawl.', CTA 'Download', same image layout, same destination, same audience, and same placement. This creative must pass the ad-limit_880 rules (visual_present 'General engineering PDF cover (general edition)' and onscreen_text_absent 'for Financial Services' label) before the test can begin.",
+  "treatment": "The cleared control creative with one change to the audience message: replace the first sentence of the copy from 'Download the assigned Postman guide to managing API sprawl.' to 'Download the Postman guide to taming API sprawl across your platform.' The CTA remains 'Download'; the cover image, destination, audience, and placement are unchanged.",
+  "changed_element": "The first sentence of the copy (audience message): from 'Download the assigned Postman guide to managing API sprawl.' to 'Download the Postman guide to taming API sprawl across your platform.'",
+  "held_fixed": [
+   "CTA label 'Download'",
+   "Cover image (general engineering PDF cover, cleared version)",
+   "Destination (guide download page)",
+   "Audience (US engineering)",
+   "Placement (guide placement)",
+   "Offer (guide download)"
+  ],
+  "success_rule": "cost_per_outcome on unique_confirmed_intended_guide_download is lower in the treatment arm than in the control arm at statistical significance (p < 0.05).",
+  "guardrail": "failed_guide_delivery_rate <= 8% in both arms.",
+  "citations": [
+   {
+    "source_id": "ad_210",
+    "supports": "ad_210 achieved $6.07/outcome (92 outcomes on $558.46) with 5.88% failed-guide-delivery rate; fails creative rules because cover shows 'Platform Engineering for Financial Services' (specific edition) and 'for Financial Services' text is visible."
+   },
+   {
+    "source_id": "ad_211",
+    "supports": "ad_211 achieved $8.21/outcome (68 outcomes on $558.46) with 5.56% failed-guide-delivery rate; fails creative rules because cover shows 'API Platform Engineering: From API Sprawl to Governed by Default' (specific edition)."
+   },
+   {
+    "source_id": "ab-test_241",
+    "supports": "Full-version comparison: assignment is clean (randomized from same audience) but scope is full_version (different edition, destination, and media), so only a whole-version difference can be credited, not any single element."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.67,
+  "input_tokens": 2125,
+  "output_tokens": 886,
+  "thinking_tokens": 0,
+  "total_tokens": 3011,
+  "attempts": 1,
+  "media": "",
+  "key": "16a067cf445542e3abb70495",
+  "ts": "2026-12-13T07:39:59Z"
+ }
+}

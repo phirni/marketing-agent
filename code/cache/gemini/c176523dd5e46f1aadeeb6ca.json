@@ -1,0 +1,50 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_117 is the stronger performer at $5.15 per retained eligible Soundgear Clips order vs. ad_118 at $7.02, with both return rates under the 10% guardrail (8.33% and 7.14%). Keep ad_117 as the control. The peer Anker soundcore delivery_2014 (ad_122) cannot serve as a benchmark \u2014 its outcomes (outbound_click, retained_aeroclip_order) are not the client's retained_eligible_soundgear_clips_order \u2014 but its copy framing offers a creative idea worth testing. No cost or timing claims can be made; no price, slot, or date is given.",
+  "what_comparison_supports": "ad_117 outperforms ad_118 on cost_per_outcome ($5.15 vs. $7.02) and both meet the return-rate guardrail. This is a whole-version comparison (different copy and framing); no single element can be isolated as the driver.",
+  "control": "ad_117: copy \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\"; CTA \"Shop now\"; media video.",
+  "treatment": "ad_117 with copy changed to: \"The world's clearest open-ear clips for calls and commutes. JBL Soundgear Clips \u2014 Hear everything, stay open.\"; CTA \"Shop now\"; media video unchanged.",
+  "changed_element": "Copy \u2014 replacing the curiosity/fit framing with a clarity-and-openness claim inspired by the Anker soundcore peer ad's \"clearest open-ear\" positioning.",
+  "held_fixed": [
+   "CTA (\"Shop now\")",
+   "media type (video)",
+   "product (JBL Soundgear Clips)",
+   "ad_117 as the base creative"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_soundgear_clips_order lower than $5.15 (ad_117's current rate).",
+  "guardrail": "eligible_soundgear_clips_return_rate <= 10%.",
+  "citations": [
+   {
+    "source_id": "ad_117",
+    "supports": "Control creative and current cost_per_outcome of $5.15; return rate 8.33% within guardrail."
+   },
+   {
+    "source_id": "ad_118",
+    "supports": "Comparison creative at $7.02 cost_per_outcome; return rate 7.14% within guardrail."
+   },
+   {
+    "source_id": "ad_122",
+    "supports": "Peer copy framing \"clearest open-ear clip-on earbuds for calls\" \u2014 the clarity-and-openness positioning borrowed as a framing idea for the treatment copy."
+   },
+   {
+    "source_id": "delivery_2014",
+    "supports": "Reference extract confirming ad_122's engagement data (1104 clicks / 32484 impressions); peer benchmark not usable for client outcome comparison."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.98,
+  "input_tokens": 1480,
+  "output_tokens": 664,
+  "thinking_tokens": 0,
+  "total_tokens": 2144,
+  "attempts": 1,
+  "media": "",
+  "key": "c176523dd5e46f1aadeeb6ca",
+  "ts": "2026-12-13T07:32:26Z"
+ }
+}

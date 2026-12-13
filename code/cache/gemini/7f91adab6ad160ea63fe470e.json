@@ -1,0 +1,85 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_197",
+    "element": "CTA",
+    "proposed_change": "Keep CTA 'Shop Now' \u2014 it is part of the winning arm and is the only element that can be isolated in a follow-up test.",
+    "reference": "ad_197 CTA 'Shop Now'; arm_01 result $23.07/outcome vs arm_02 $31.57/outcome",
+    "source_id": "ab-test_612",
+    "support": "hypothesis",
+    "support_note": "The completed comparison changed the full presentation (CTA + onscreen text + played window), so CTA alone cannot be credited. A single-element A/B test on CTA is needed to establish its independent contribution."
+   },
+   {
+    "ad_variant_id": "ad_197",
+    "element": "onscreen_text_starting_monthly_price",
+    "proposed_change": "Keep onscreen text '$25 mo per line' visible from 7.70s onward \u2014 it is a required compliance element and is present in the winning arm.",
+    "reference": "ad-limit_802 pass: '$25 mo per line' clearly visible starting at 7.70s at 7.70-11.50s",
+    "source_id": "ad_197",
+    "support": "established",
+    "support_note": "ad_197 passes the onscreen_text_present rule for starting monthly price; ad_196 fails the same rule. The winning arm includes this element and the losing arm does not."
+   },
+   {
+    "ad_variant_id": "ad_197",
+    "element": "onscreen_text_four_line_qualifier",
+    "proposed_change": "Keep onscreen text 'for 4 lines' visible from 8.20s onward \u2014 it is a required compliance element and is present in the winning arm.",
+    "reference": "ad-limit_802 pass: 'for 4 lines' clearly visible below the price starting at 8.20s at 8.20-11.50s",
+    "source_id": "ad_197",
+    "support": "established",
+    "support_note": "ad_197 passes the onscreen_text_present rule for four-line qualifier; ad_196 fails the same rule. The winning arm includes this element and the losing arm does not."
+   },
+   {
+    "ad_variant_id": "ad_196",
+    "element": "creative_compliance",
+    "proposed_change": "Retire ad_196 \u2014 it fails two creative rules (no onscreen monthly price, no four-line qualifier) and cannot go live regardless of performance.",
+    "reference": "ad_196 verified_fail: onscreen_text_present 'starting monthly price' -> fail; onscreen_text_present 'four-line qualifier' -> fail",
+    "source_id": "ad_196",
+    "support": "established",
+    "support_note": "Both creative rules failed in the verified observation. ad_196 is ineligible for placement."
+   },
+   {
+    "ad_variant_id": "ad_197",
+    "element": "played_window",
+    "proposed_change": "Keep the 7.20-11.60s playback window \u2014 CTA clicks peak at 66 in segment 8.61-10.32s, the highest single-segment click count across both arms.",
+    "reference": "video-segment_538 8.61-10.32s plays 9958->7766, CTA clicks 66",
+    "source_id": "ad_197",
+    "support": "hypothesis",
+    "support_note": "The played window differs between arms and cannot be isolated from the full-presentation comparison. A test holding the window constant while varying one element would establish whether the window itself drives the click peak."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_197 (CTA 'Shop Now', onscreen '$25 mo per line' + 'for 4 lines', played window 7.20-11.60s)",
+    "ad_197-cta-alt (CTA 'Learn More', onscreen '$25 mo per line' + 'for 4 lines', played window 7.20-11.60s)"
+   ],
+   "varied": [
+    "CTA text only: 'Shop Now' vs 'Learn More'"
+   ],
+   "held_fixed": [
+    "ad copy: 'Check which of your household's unlocked phones qualify before transferring four lines.'",
+    "onscreen text: '$25 mo per line' and 'for 4 lines'",
+    "played window: 7.20-11.60s",
+    "audience: DFW randomized eligible cohort",
+    "placement: scope_1371",
+    "offer and destination",
+    "delivery dates"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on four_distinct_lines_active_and_ports_complete. Adopt the arm with lower cost_per_outcome if the difference is >=15% and the secondary limit number_transfer_failure_rate <=10% is met in both arms. If the difference is <15%, retain 'Shop Now' (current approved CTA) as the default."
+  },
+  "answer_note": "ad_197 is the only rollout-ready creative: it passes both creative rules (onscreen '$25 mo per line' at 7.70s, 'for 4 lines' at 8.20s), delivers $23.07/outcome (27% lower than ad_196's $31.57), and meets the transfer-failure secondary limit at 6.45%. ad_196 is excluded for creative-rule failures and also underperforms on cost. The completed comparison (ab-test_612) changed the full presentation \u2014 CTA, onscreen text, and played window \u2014 so no single element can be credited independently. Today's $145 allocation to ad_197 in scope_1371 is correct. The proposed follow-up test isolates CTA ('Shop Now' vs 'Learn More') on the rollout-ready ad_197 creative to determine whether the CTA wording independently drives the cost advantage."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.95,
+  "input_tokens": 1884,
+  "output_tokens": 1492,
+  "thinking_tokens": 0,
+  "total_tokens": 3376,
+  "attempts": 1,
+  "media": "",
+  "key": "7f91adab6ad160ea63fe470e",
+  "ts": "2026-12-13T07:38:37Z"
+ }
+}

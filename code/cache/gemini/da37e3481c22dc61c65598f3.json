@@ -1,0 +1,58 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_146",
+    "element": "Opening line",
+    "proposed_change": "Keep the added opening line \"Choose a pickup time in the Starbucks app before you leave.\" in the creative for the next booking.",
+    "reference": "ad_146 copy begins with the new opening; ad_13 lacks it.",
+    "source_id": "ab-test_219",
+    "support": "hypothesis",
+    "support_note": "The completed comparison (ab-test_219) showed ad_146 at $4.58/outcome vs ad_13 at $8.46/outcome, but the brief explicitly states \"The assignment not clean\u2026 so the difference cannot be credited to the change.\" Automatic audience expansion replenished both arms from the general Seattle install pool after the first treatment block, and the late delivery never used the first-install assignment roster. The result is confounded; a clean test is needed to establish causation."
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "element": "Opening line",
+    "proposed_change": "Add a pre-leave framing line (e.g., \"Choose a pickup time in the Starbucks app before you leave.\") before the existing body copy to match ad_146.",
+    "reference": "ad_13 copy starts with \"On a tight break?\" with no pre-leave framing.",
+    "source_id": "ab-test_219",
+    "support": "hypothesis",
+    "support_note": "Same confound as above. The observed cost advantage of ad_146 cannot be attributed to the opening line because audience expansion contaminated the assignment. A clean A/B test with first-install-only assignment throughout is required."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_13 copy (no opening line) \u2014 \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\"",
+    "arm_B: ad_146 copy (with opening line) \u2014 \"Choose a pickup time in the Starbucks app before you leave. On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\""
+   ],
+   "varied": [
+    "Opening line: presence vs. absence of \"Choose a pickup time in the Starbucks app before you leave.\""
+   ],
+   "held_fixed": [
+    "CTA (Install Now)",
+    "Media (video)",
+    "Body copy (\"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\")",
+    "Market (Seattle)",
+    "Channel",
+    "Offer",
+    "Audience assignment: first-install assignment roster only for the entire delivery window \u2014 no automatic audience expansion or replenishment from the general install pool"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on first_fulfilled_attributed_app_order (counted only when a participating store fulfills it). Promote the opening line if arm_B achieves lower cost_per_outcome than arm_A at a statistically significant level (p < 0.05) while seven_day_uninstall_rate for arm_B remains \u2264 10%. If arm_B fails the uninstall limit, retain ad_13 copy. If no significant difference, retain ad_13 (simpler copy) and re-test with a larger sample."
+  },
+  "answer_note": "We cannot credit the new opening line or promote it yet. The completed comparison (ab-test_219) showed a large cost-per-outcome advantage for ad_146 ($4.58 vs $8.46), but the brief explicitly flags the assignment as not clean: automatic audience expansion replenished both arms from the general Seattle install pool after the first treatment block, and the late delivery never used the first-install assignment roster. The observed difference is confounded by audience composition drift, not the creative change. The next test must lock the first-install assignment roster for the full delivery window with no expansion, vary only the opening line, and use cost_per_outcome on first_fulfilled_attributed_app_order (participating-store fulfillment only) as the primary metric with seven_day_uninstall_rate \u2264 10% as the secondary limit."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.95,
+  "input_tokens": 1300,
+  "output_tokens": 966,
+  "thinking_tokens": 0,
+  "total_tokens": 2266,
+  "attempts": 1,
+  "media": "",
+  "key": "da37e3481c22dc61c65598f3",
+  "ts": "2026-12-13T07:38:03Z"
+ }
+}

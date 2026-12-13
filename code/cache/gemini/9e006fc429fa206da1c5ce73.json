@@ -1,0 +1,55 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Ad_117 leads on cost-per-outcome ($5.15 vs $7.02) and both ads clear the 10% return guardrail, but no completed comparison exists for the proposed creative change. Run the test below to see whether borrowing Anker soundcore's third-party-endorsement framing (delivery_2014 / ad_122) can lower cost-per-outcome further on ad_117.",
+  "what_comparison_supports": "No completed comparison exists in the brief. Ad_117 currently outperforms ad_118 on cost-per-outcome ($5.15 vs $7.02) and both are eligible on return rate (8.33% and 7.14%). The peer delivery_2014 benchmark is not usable for target-setting because Anker soundcore measures retained_aeroclip_order, not retained_eligible_soundgear_clips_order.",
+  "control": "ad_117: video with caption \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\" CTA \"Shop now\".",
+  "treatment": "ad_117: same video, same CTA \"Shop now\", but the first sentence of the caption is changed to \"Tested by Mrwhosetheboss for the clearest open-ear fit. Take a closer look at the JBL Soundgear Clips.\"",
+  "changed_element": "First sentence of the caption",
+  "held_fixed": [
+   "Video creative",
+   "CTA label (Shop now)",
+   "Second sentence of caption",
+   "Ad placement (scope_1118)",
+   "Budget ($150)"
+  ],
+  "success_rule": "Cost per retained eligible Soundgear Clips order drops below $5.15 (ad_117's current rate) with statistical confidence.",
+  "guardrail": "Eligible Soundgear Clips return rate stays at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_117",
+    "supports": "Current best cost-per-outcome ($5.15) and eligible return rate (8.33%); serves as control baseline."
+   },
+   {
+    "source_id": "ad_118",
+    "supports": "Secondary candidate at $7.02 per outcome; confirms ad_117 is the stronger control."
+   },
+   {
+    "source_id": "delivery_2014",
+    "supports": "Peer ad ad_122 uses third-party endorsement (\"Mrwhosetheboss Tested\") as a trust signal; this framing is borrowed as a creative idea, not as a benchmark."
+   },
+   {
+    "source_id": "ad_122",
+    "supports": "Copy structure pairs a third-party credibility claim with a product benefit; inspired the treatment's endorsement-led opening line."
+   },
+   {
+    "source_id": "outcome-report_4232",
+    "supports": "Confirms peer outcome metric (retained_aeroclip_order) differs from client metric, so no direct benchmark is usable."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.64,
+  "input_tokens": 1637,
+  "output_tokens": 612,
+  "thinking_tokens": 0,
+  "total_tokens": 2249,
+  "attempts": 1,
+  "media": "",
+  "key": "9e006fc429fa206da1c5ce73",
+  "ts": "2026-12-13T07:37:54Z"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The completed comparison (ab-test_219) cannot be credited to the new opening line because automatic audience expansion contaminated the assignment after the first treatment block; the $4.58 vs $8.46 difference is not attributable to the copy change. A clean re-test is needed before promoting the new opening. Today, continue running ad_13 at $130 in scope_137 while the follow-up test is set up with proper first-install assignment locked for both arms.",
+  "what_comparison_supports": "ab-test_219 shows a whole-version difference between the two delivery blocks (ad_13 at $8.46/outcome vs ad_146 at $4.58/outcome), but because automatic audience expansion replenished the treatment from the general Seattle install pool after the first block and the late delivery never used the first-install assignment roster, the assignment is not clean. No single element\u2014including the new opening line\u2014can be credited with the observed difference.",
+  "control": "ad_13: copy \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\"; CTA \"Install Now\"; media video.",
+  "treatment": "ad_13 with the first sentence of the caption changed to: \"Choose a pickup time in the Starbucks app before you leave. On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\" CTA \"Install Now\"; media video unchanged.",
+  "changed_element": "The first sentence of the caption: prepend \"Choose a pickup time in the Starbucks app before you leave.\" before the original opening line.",
+  "held_fixed": [
+   "CTA label (Install Now)",
+   "Media (video)",
+   "Market (Seattle)",
+   "Channel",
+   "Offer and body copy after the first sentence",
+   "Participating-store fulfillment requirement",
+   "Attribution rule (first paid app order from attributed new install, participating store fulfills)"
+  ],
+  "success_rule": "cost_per_outcome on first_fulfilled_attributed_app_order for the treatment arm is at or below the control arm's cost_per_outcome, with a clean first-install assignment confirmed for both arms.",
+  "guardrail": "seven_day_uninstall_rate <= 10% for both arms.",
+  "citations": [
+   {
+    "source_id": "ab-test_219",
+    "supports": "Completed comparison showing ad_13 at $8.46/outcome and ad_146 at $4.58/outcome, but assignment contaminated by automatic audience expansion replenishing from the general Seattle install pool after the first treatment block."
+   },
+   {
+    "source_id": "ad_13",
+    "supports": "Current rollout-ready control ad with original caption copy."
+   },
+   {
+    "source_id": "ad_146",
+    "supports": "Treatment ad from the contaminated test, adding the new opening line before the original copy."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 5.53,
+  "input_tokens": 1713,
+  "output_tokens": 615,
+  "thinking_tokens": 0,
+  "total_tokens": 2328,
+  "attempts": 1,
+  "media": "",
+  "key": "3ee0017a1178117126331590",
+  "ts": "2026-12-13T07:35:28Z"
+ }
+}

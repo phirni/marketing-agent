@@ -1,0 +1,57 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Reserve the full $145 DFW four-line allocation on ad_197 (CTA 'Shop Now', verified_pass creative with '$25 mo per line' at 7.70s and 'for 4 lines' at 8.20s). Ad_196 is excluded by creative-rule failure (no onscreen price or four-line qualifier visible in its 1.70\u20135.40s window). The completed comparison (ab-test_612) is a full-version comparison \u2014 both CTA and creative presentation differ \u2014 so it supports a whole-version preference for ad_197's package but cannot isolate which element drives the cost advantage. The proposed follow-up test below isolates the CTA on the rollout-ready ad_197 creative. No price, slot, or date is given; make no cost or timing claim.",
+  "what_comparison_supports": "ab-test_612 is a full-version comparison (scope full_version): ad_197 and ad_196 differ in both CTA label ('Shop Now' vs. 'Learn More') and creative presentation (ad_197 shows '$25 mo per line' at 7.70s and 'for 4 lines' at 8.20s; ad_196 shows neither). The result \u2014 $23.07 vs. $31.57 per outcome \u2014 supports a whole-version advantage for ad_197's package but cannot attribute the difference to CTA alone or creative alone.",
+  "control": "ad_197 as currently running: copy 'Check which of your household's unlocked phones qualify before transferring four lines.', CTA 'Shop Now', video creative with '$25 mo per line' visible at 7.70s and 'for 4 lines' at 8.20s (delivery_2361).",
+  "treatment": "Identical ad_197 creative and copy, but CTA changed from 'Shop Now' to 'Learn More'. All other elements \u2014 video creative, onscreen price text, onscreen four-line qualifier, audience, placement, offer, destination \u2014 remain exactly as in the rollout-ready ad_197.",
+  "changed_element": "CTA label: 'Shop Now' \u2192 'Learn More'",
+  "held_fixed": [
+   "ad copy ('Check which of your household's unlocked phones qualify before transferring four lines.')",
+   "video creative (onscreen '$25 mo per line' at 7.70s, 'for 4 lines' at 8.20s)",
+   "audience (eligible randomized DFW four-line cohort)",
+   "placement (DFW four-line placement)",
+   "offer",
+   "destination",
+   "ad_197 creative presentation and played window"
+  ],
+  "success_rule": "Cost per outcome on four_distinct_lines_active_and_ports_complete is lower for the 'Learn More' CTA arm than the 'Shop Now' CTA arm, justifying a switch.",
+  "guardrail": "number_transfer_failure_rate <= 10% in both arms.",
+  "citations": [
+   {
+    "source_id": "ab-test_612",
+    "supports": "Full-version comparison result: ad_197 $23.07/outcome vs. ad_196 $31.57/outcome; both arms meet transfer-failure guardrail."
+   },
+   {
+    "source_id": "ad_197",
+    "supports": "Rollout-ready creative: CTA 'Shop Now', verified_pass with '$25 mo per line' at 7.70s and 'for 4 lines' at 8.20s."
+   },
+   {
+    "source_id": "ad_196",
+    "supports": "Excluded creative: verified_fail \u2014 no onscreen price or four-line qualifier in 1.70\u20135.40s window."
+   },
+   {
+    "source_id": "ad-limit_802",
+    "supports": "ad_197 passes onscreen text rules for price and four-line qualifier."
+   },
+   {
+    "source_id": "ad-limit_801",
+    "supports": "ad_196 fails onscreen text rules for price and four-line qualifier."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 10.47,
+  "input_tokens": 2138,
+  "output_tokens": 898,
+  "thinking_tokens": 0,
+  "total_tokens": 3036,
+  "attempts": 1,
+  "media": "",
+  "key": "a01ec494a8a75b3e7ff9cd84",
+  "ts": "2026-12-13T07:33:25Z"
+ }
+}

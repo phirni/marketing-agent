@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements: ad_28 in scope_301 at $96 and ad_29 in scope_302 at $75, leaving $44 unallocated. The test slot in Dallas\u2013Fort Worth is not runnable today \u2014 it requires $64 ($32 per arm) but only $44 remains after rollout allocations, a shortfall of $20. The test design below is ready to launch once the budget gap is resolved or additional funds are freed.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test would compare whether adding a qualifying cue for smaller households (two or three lines) to ad_28's copy reduces cost per outcome on four_distinct_lines_active_and_ports_complete without breaching the 10% transfer-failure guardrail.",
+  "control": "ad_28 (image) in scope_301: copy \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_28 (image) in scope_301 with the first sentence of the copy changed to: \"Bring two to four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.\" The second sentence (\"Review the terms before transferring your numbers.\") is unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media image",
+   "second sentence of the copy",
+   "ad format (image)",
+   "placement (scope_301 / Dallas\u2013Fort Worth)"
+  ],
+  "success_rule": "Switch to the treatment if its cost_per_outcome on four_distinct_lines_active_and_ports_complete is equal to or lower than the control's $3.58.",
+  "guardrail": "number_transfer_failure_rate must remain at or below 10% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_28 in scope_301",
+    "supports": "Control baseline: $3.58 cost per outcome, 7.55% transfer-failure rate (eligible)."
+   },
+   {
+    "source_id": "ad_29 in scope_301",
+    "supports": "Excluded from rollout due to 13.11% transfer-failure rate exceeding the 10% guardrail."
+   },
+   {
+    "source_id": "ad_29 in scope_302",
+    "supports": "Eligible for rollout at $4.43 cost per outcome with 7.84% transfer-failure rate."
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test slot requires $64 but only $44 is available after rollout allocations; shortfall of $20."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.02,
+  "input_tokens": 1369,
+  "output_tokens": 568,
+  "thinking_tokens": 0,
+  "total_tokens": 1937,
+  "attempts": 1,
+  "media": "",
+  "key": "05f980c57625d7d4a4ae1ad0",
+  "ts": "2026-12-13T07:38:07Z"
+ }
+}

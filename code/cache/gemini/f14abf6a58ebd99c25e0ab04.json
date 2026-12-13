@@ -1,0 +1,58 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_174",
+    "element": "ad_copy_opening_line",
+    "proposed_change": "Keep the added opening line 'Check the PUMA app for products you can order during the drop.' before the existing body copy. This edit reduced cost_per_outcome from $5.68 to $3.24 (\u221243%) at equal spend.",
+    "reference": "Arm B (ad_174) added an opening line to ad_97's copy; result: $3.24/outcome vs $5.68/outcome on identical $476.84 spend.",
+    "source_id": "ab-test_85",
+    "support": "hypothesis",
+    "support_note": "The completed comparison changed exactly the copy element and showed a large cost_per_outcome improvement, but the secondary metric (seven_day_uninstall_rate) for ad_174 is pending at cutoff. A test must confirm seven_day_uninstall_rate \u2264 10% before the edit can be applied. Once that metric clears, this becomes established."
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "element": "ad_copy_opening_line",
+    "proposed_change": "Add the opening line 'Check the PUMA app for products you can order during the drop.' to match ad_174's copy, pending secondary metric confirmation.",
+    "reference": "ad_97 is the only ad in today's fixed allocation ($130). Its copy lacks the opening line that ad_174 added. Matching ad_174's copy is the path to the observed \u221243% cost_per_outcome improvement.",
+    "source_id": "ab-test_85",
+    "support": "hypothesis",
+    "support_note": "Same caveat as ad_174: the A/B test result is promising on cost_per_outcome but seven_day_uninstall_rate is pending. If the secondary metric clears \u2264 10%, this edit is established. Today's budget is fixed at $130 on ad_97; the creative edit can be applied to ad_97's copy without changing allocation."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_97 copy (no opening line) \u2014 control",
+    "Arm B: ad_174 copy (with opening line 'Check the PUMA app for products you can order during the drop.') \u2014 treatment"
+   ],
+   "varied": [
+    "ad_copy_opening_line"
+   ],
+   "held_fixed": [
+    "audience eligibility",
+    "platform and placement (Instagram feed, Colorado)",
+    "media asset",
+    "CTA label ('Install Now')",
+    "offer",
+    "original body copy",
+    "total arm spend"
+   ],
+   "decision_rule": "Adopt the opening-line edit (ad_174 copy) if cost_per_outcome on fulfilled_first_app_order_from_new_install is lower for Arm B than Arm A AND Arm B's seven_day_uninstall_rate \u2264 10%. If Arm B's seven_day_uninstall_rate exceeds 10%, retain ad_97 copy regardless of cost_per_outcome. Run until both arms reach \u2265 100 outcomes or the secondary metric is calculable, whichever comes first."
+  },
+  "answer_note": "The team cannot yet apply the proposed creative edit in Colorado before the next flight. The A/B test (ab-test_85) shows a strong cost_per_outcome improvement (\u221243%, $3.24 vs $5.68) from adding the opening line, but ad_174's seven_day_uninstall_rate is pending at the 2026-10-17 cutoff and is therefore excluded from eligibility. The secondary limit (\u2264 10%) must be confirmed before the edit is safe to ship. Today's allocation ($130 on ad_97) is fixed and unchanged. Recommended action: wait for ad_174's seven_day_uninstall_rate data; if it clears \u2264 10%, apply the opening-line edit to ad_97's copy before the next flight. If it exceeds 10%, retain current copy."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 7.34,
+  "input_tokens": 1190,
+  "output_tokens": 962,
+  "thinking_tokens": 0,
+  "total_tokens": 2152,
+  "attempts": 1,
+  "media": "",
+  "key": "f14abf6a58ebd99c25e0ab04",
+  "ts": "2026-12-13T07:37:51Z"
+ }
+}

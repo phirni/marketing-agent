@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements (ad_28 in scope_301 at $96, ad_29 in scope_302 at $75) up to their caps using mature evidence. The qualifying-earlier test in Dallas\u2013Fort Worth is not runnable today: the $64 needed (two arms \u00d7 $32 minimum) exceeds the $44 unallocated balance by $20. Hold the test design ready and revisit when additional budget frees up.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test would compare whether adding an early-qualification cue to ad_28's copy reduces cost per outcome on four_distinct_lines_active_and_ports_complete versus the current ad_28 copy, without raising the number_transfer_failure_rate above 10%.",
+  "control": "ad_28 (image): copy \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_28 (image): copy \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Check now whether your household already has four lines. Review the terms before transferring your numbers.\"; CTA \"Shop Now\"; media image.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media type (image)",
+   "offer terms (four eligible phones, port requirements)",
+   "ad_29 rollout placements and budgets",
+   "scope_301 and scope_302 allocations"
+  ],
+  "success_rule": "Switch to the treatment if cost_per_outcome on four_distinct_lines_active_and_ports_complete is lower than the control's $3.58 benchmark at statistical significance.",
+  "guardrail": "number_transfer_failure_rate must remain at or below 10% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_28 in scope_301",
+    "supports": "Control benchmark: $3.58 per outcome, 7.55% transfer failure rate (eligible)"
+   },
+   {
+    "source_id": "ad_29 in scope_302",
+    "supports": "Rollout placement funded at $75; eligible at $4.43 per outcome, 7.84% transfer failure rate"
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test not runnable today: $64 needed vs $44 available (short $20)"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.91,
+  "input_tokens": 1400,
+  "output_tokens": 516,
+  "thinking_tokens": 0,
+  "total_tokens": 1916,
+  "attempts": 1,
+  "media": "",
+  "key": "d173d160d810e39c1a48d9ab",
+  "ts": "2026-12-13T07:39:54Z"
+ }
+}

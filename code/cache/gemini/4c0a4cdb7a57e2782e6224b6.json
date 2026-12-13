@@ -1,0 +1,55 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Reserve the full $145 DFW four-line allocation on ad_197 (delivery_2361), which delivered $23.07/outcome vs. $31.57 for ad_196 and passed both creative-rule checks. The completed comparison is a full-version result (CTA and played window both differ), so it supports the whole ad_197 version but cannot isolate which element drove the gain; the proposed follow-up test isolates one element on the rollout-ready creative.",
+  "what_comparison_supports": "ab-test_612 is a full-version comparison: ad_197 and ad_196 differ in CTA label ('Shop Now' vs. 'Learn More') and in played window (7.20\u201311.60s vs. 1.70\u20135.40s), and ad_196 additionally failed two creative rules (no on-screen price or four-line qualifier visible). The result supports the whole ad_197 version at $23.07/outcome with a 6.45% transfer-failure rate, but no single element (CTA, scene timing, or on-screen text) can be credited independently.",
+  "control": "ad_197 as currently running: video with CTA 'Shop Now', caption 'Check which of your household's unlocked phones qualify before transferring four lines.', played window 7.20\u201311.60s showing '$25 mo per line' (from 7.70s) and 'for 4 lines' (from 8.20s).",
+  "treatment": "Same ad_197 video, same CTA 'Shop Now', same caption, same played window. Change one on-screen text line: replace the price overlay '$25 mo per line' with 'Starting at $25/mo per line' to add the qualifier 'Starting at' while keeping the price and four-line qualifier intact.",
+  "changed_element": "One on-screen text line: the price overlay changes from '$25 mo per line' to 'Starting at $25/mo per line'.",
+  "held_fixed": [
+   "CTA label 'Shop Now'",
+   "Caption copy",
+   "Audience (DFW four-line eligible)",
+   "Placement (scope_1371)",
+   "Offer terms (price, eligibility, line count)",
+   "Destination URL",
+   "Video creative and scene order",
+   "Played window 7.20\u201311.60s",
+   "Four-line qualifier on-screen text 'for 4 lines'"
+  ],
+  "success_rule": "cost_per_outcome on four_distinct_lines_active_and_ports_complete is at or below $23.07 (the current ad_197 benchmark) with statistical confidence.",
+  "guardrail": "number_transfer_failure_rate must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ab-test_612",
+    "supports": "Full-version comparison result: ad_197 $23.07/outcome vs. ad_196 $31.57/outcome; both arms meet the 10% transfer-failure guardrail."
+   },
+   {
+    "source_id": "ad_197",
+    "supports": "Rollout-ready creative: 26 outcomes on $599.76, 6.45% transfer-failure rate, passed both creative rules (price visible at 7.70s, four-line qualifier visible at 8.20s)."
+   },
+   {
+    "source_id": "ad_196",
+    "supports": "Excluded arm: failed creative rules (no on-screen price or four-line qualifier), 19 outcomes on $599.76, 7.35% transfer-failure rate."
+   },
+   {
+    "source_id": "ad-limit_802",
+    "supports": "ad_197 passes onscreen_text_present for both 'starting monthly price' ($25 mo per line at 7.70s) and 'four-line qualifier' (for 4 lines at 8.20s)."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.92,
+  "input_tokens": 2335,
+  "output_tokens": 885,
+  "thinking_tokens": 0,
+  "total_tokens": 3220,
+  "attempts": 1,
+  "media": "",
+  "key": "4c0a4cdb7a57e2782e6224b6",
+  "ts": "2026-12-13T07:40:11Z"
+ }
+}

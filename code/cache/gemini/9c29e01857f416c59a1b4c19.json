@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements: ad_28 in scope_301 at $96 and ad_29 in scope_302 at $75, leaving $44 unallocated. The qualify test is not runnable today \u2014 the $64 minimum (two arms \u00d7 $32) exceeds the $44 available by $20; revisit once additional budget frees up.",
+  "what_comparison_supports": "No completed comparison exists in the brief. Mature evidence shows ad_28 in scope_301 at $3.58/outcome (eligible) and ad_29 in scope_302 at $4.43/outcome (eligible), but neither addresses earlier qualification for households with fewer than four eligible phones.",
+  "control": "ad_28 (image): copy \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_28 (image) with the first sentence of the copy changed to: \"Already have two or more eligible phones? See whether your household qualifies for the advertised AT&T unlimited plan.\" The second sentence (\"Review the terms before transferring your numbers.\"), CTA (\"Shop Now\"), and media image remain identical.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "second sentence of the copy",
+   "CTA label",
+   "media image",
+   "placement (scope_301)",
+   "ad format (image)"
+  ],
+  "success_rule": "cost_per_outcome on four_distinct_lines_active_and_ports_complete is lower than the control's $3.58 benchmark",
+  "guardrail": "number_transfer_failure_rate \u2264 10%",
+  "citations": [
+   {
+    "source_id": "ad_28 in scope_301",
+    "supports": "Control benchmark: 26 outcomes on $93 ($3.58 each); transfer failure rate 7.55% (eligible)"
+   },
+   {
+    "source_id": "ad_29 in scope_302",
+    "supports": "Secondary eligible ad: 21 outcomes on $93 ($4.43 each); transfer failure rate 7.84%"
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test slot costs $64 vs $44 available (short $20); not runnable today"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 8.32,
+  "input_tokens": 1403,
+  "output_tokens": 490,
+  "thinking_tokens": 0,
+  "total_tokens": 1893,
+  "attempts": 1,
+  "media": "",
+  "key": "9c29e01857f416c59a1b4c19",
+  "ts": "2026-12-13T07:35:44Z"
+ }
+}

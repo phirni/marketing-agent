@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements (ad_28 in scope_301 at $96, ad_29 in scope_302 at $75) up to their caps using mature evidence. The proposed qualification test in Dallas\u2013Fort Worth is not runnable today: the test slot requires $64 ($32 per arm) but only $44 remains after rollout allocations, leaving a $20 shortfall. Revisit the test once additional budget becomes available or rollout caps are reduced.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The request asks for a new test to qualify households with fewer than four eligible phones earlier in the funnel, but no prior data supports any specific copy change for this purpose.",
+  "control": "ad_28 (image): copy \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_28 (image) with first sentence changed to: \"Not sure if all four phones are eligible? See whether your household qualifies for the advertised AT&T unlimited plan.\"; CTA \"Shop Now\"; media image.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media type (image)",
+   "second sentence of copy (Review the terms before transferring your numbers.)",
+   "offer terms",
+   "placement scope"
+  ],
+  "success_rule": "cost_per_outcome on four_distinct_lines_active_and_ports_complete is lower for the treatment than for the control at the same confidence level, with at least $32 media per arm.",
+  "guardrail": "number_transfer_failure_rate <= 10% for the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_28 in scope_301",
+    "supports": "Mature evidence: 26 outcomes on $93 ($3.58 each); number_transfer_failure_rate 7.55%; eligible for rollout funding."
+   },
+   {
+    "source_id": "ad_29 in scope_302",
+    "supports": "Mature evidence: 21 outcomes on $93 ($4.43 each); number_transfer_failure_rate 7.84%; eligible for rollout funding."
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test slot costs $64 vs $44 available (short $20); not runnable today."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 4.68,
+  "input_tokens": 1369,
+  "output_tokens": 531,
+  "thinking_tokens": 0,
+  "total_tokens": 1900,
+  "attempts": 1,
+  "media": "",
+  "key": "500042d158edd7f792dd6935",
+  "ts": "2026-12-13T07:35:36Z"
+ }
+}

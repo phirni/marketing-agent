@@ -1,0 +1,42 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The opening-copy test is not runnable by the February 25 readout: the standard readout lands February 26 (one day late) and the accelerated readout needs 16 per arm but only 13 are approved. The Postman team should fund the supported US general guide on ad_24 today and revisit the copy test once additional approved slots or a later readout date become available.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The visible evidence shows ad_24 outperforming ad_25 on cost_per_outcome ($5.29 vs $7.40) and failed_guide_delivery_rate (4.65% vs 6.38%), but these are two different ads with different copy and audience targeting, not a controlled opening-copy test on a single ad.",
+  "control": "ad_24: copy \"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\"; CTA \"Download\"; media image.",
+  "treatment": "ad_24 with the first sentence of the copy changed to: \"Wasting budget on duplicate API work? Download Postman's platform engineering guide for ways to improve API ownership and governance.\" CTA \"Download\" and media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label 'Download'",
+   "media image",
+   "placement",
+   "PDF guide"
+  ],
+  "success_rule": "cost_per_outcome on unique_confirmed_intended_guide_download is at least 15% lower in the treatment arm than in the control arm.",
+  "guardrail": "failed_guide_delivery_rate <= 8% in both arms.",
+  "citations": [
+   {
+    "source_id": "ad_24",
+    "supports": "Control ad copy, CTA, and current performance ($5.29/outcome, 4.65% delivery failure rate)."
+   },
+   {
+    "source_id": "ad_25",
+    "supports": "Peer ad showing a different copy angle; not a controlled comparison but provides directional context."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.68,
+  "input_tokens": 1271,
+  "output_tokens": 449,
+  "thinking_tokens": 0,
+  "total_tokens": 1720,
+  "attempts": 1,
+  "media": "",
+  "key": "9c0f33e93c75e7cbc9872ed5",
+  "ts": "2026-12-13T07:38:29Z"
+ }
+}

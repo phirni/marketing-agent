@@ -1,0 +1,53 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The completed comparison (ab-test_241) supports a whole-version difference: ad_210 (Platform Engineering for Financial Services edition) delivered $6.07/outcome vs. ad_211 (API Platform Engineering edition) at $8.21/outcome, with both arms meeting the \u22648% delivery-failure guardrail. However, both ads failed creative rules (ad_210 shows a specific edition cover and 'for Financial Services' label; ad_211 shows a specific edition cover), so neither is rollout-ready as-is. Today, the buyer should commission a compliant general-edition creative before any new test can launch; the proposed audience-message test below is ready to brief once that creative exists.",
+  "what_comparison_supports": "This is a full-version comparison (different PDF editions, different destinations, different media assets), so only the whole-version difference is creditable: the Financial Services edition (ad_210) outperformed the API Platform Engineering edition (ad_11) on cost_per_outcome ($6.07 vs. $8.21) with both arms passing the failed_guide_delivery_rate guardrail (5.88% and 5.56% respectively). No single element (copy, CTA, image crop) can be credited independently because every visual and destination element differed between arms.",
+  "control": "ad_210 creative with a compliant general-edition PDF cover image (no edition-specific title visible), copy: \"Download the assigned Postman guide to managing API sprawl.\", CTA: \"Download\", image media format, US engineering audience, same placement and destination.",
+  "treatment": "Identical to control except the first sentence of the copy is changed to: \"Download the Postman guide to managing API sprawl \u2014 built for your stack.\" CTA remains \"Download\", image remains the compliant general-edition cover, same audience, placement, and destination.",
+  "changed_element": "First sentence of the copy: control reads \"Download the assigned Postman guide to managing API sprawl.\"; treatment reads \"Download the Postman guide to managing API sprawl \u2014 built for your stack.\" The word \"assigned\" is replaced with a direct audience-relevance cue (\"built for your stack\") to test whether a more personalized audience message improves download intent.",
+  "held_fixed": [
+   "CTA label: 'Download'",
+   "Audience: US engineering",
+   "Placement: same guide placement",
+   "Offer: same guide download",
+   "Destination: same guide landing page",
+   "Media format: image",
+   "PDF cover: compliant general-edition cover (no edition-specific title)"
+  ],
+  "success_rule": "Treatment achieves a lower cost_per_outcome on unique_confirmed_intended_guide_download than control, with the difference exceeding the natural variance observed in ab-test_241 (approximately $2.14 spread between arms).",
+  "guardrail": "failed_guide_delivery_rate \u2264 8% in both arms.",
+  "citations": [
+   {
+    "source_id": "ab-test_241",
+    "supports": "Whole-version comparison result: ad_210 at $6.07/outcome (92 outcomes, $558.46 spend, 5.88% failure rate) vs. ad_211 at $8.21/outcome (68 outcomes, $558.46 spend, 5.56% failure rate); both arms meet \u22648% guardrail."
+   },
+   {
+    "source_id": "ad_210",
+    "supports": "Control creative: copy 'Download the assigned Postman guide to managing API sprawl.', CTA 'Download', image showing 'Platform Engineering for Financial Services' edition cover (creative rule fail)."
+   },
+   {
+    "source_id": "ad_211",
+    "supports": "Comparison arm creative: same copy and CTA, image showing 'API Platform Engineering: From API Sprawl to Governed by Default' edition cover (creative rule fail)."
+   },
+   {
+    "source_id": "scope_1186",
+    "supports": "Both ads ran in the same scope with identical spend ($558.46 each), confirming equal budget allocation for the completed comparison."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.13,
+  "input_tokens": 2047,
+  "output_tokens": 965,
+  "thinking_tokens": 0,
+  "total_tokens": 3012,
+  "attempts": 1,
+  "media": "",
+  "key": "d3455960a4fba77a728529df",
+  "ts": "2026-12-13T07:38:10Z"
+ }
+}

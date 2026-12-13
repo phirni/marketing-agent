@@ -1,0 +1,42 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The test is not runnable today: the Standard readout lands 2026-02-26 (after the 2026-02-25 deadline) and the Accelerated readout needs 16 per arm but only 13 are approved. The Postman team should fund the supported US general guide now and revisit the opening-copy test once additional approved slots are available or the deadline is extended.",
+  "what_comparison_supports": "No completed comparison exists in the brief; ad_24's $5.29 cost-per-outcome and 4.65% failed-guide-delivery rate are its own standalone performance, not a tested difference against any variant.",
+  "control": "ad_24 (image): copy \"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\"; CTA \"Download\"; media image.",
+  "treatment": "ad_24 (image): first sentence of copy changed to \"Stop rebuilding the same API from scratch. Download Postman's platform engineering guide for ways to improve API ownership and governance.\"; CTA \"Download\"; media image.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label 'Download'",
+   "media image",
+   "placement",
+   "PDF guide"
+  ],
+  "success_rule": "cost_per_outcome on unique_confirmed_intended_guide_download is at least 20% lower for the treatment than the control's $5.29 benchmark (i.e., \u2264 $4.23 per outcome).",
+  "guardrail": "failed_guide_delivery_rate \u2264 8% for the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_24",
+    "supports": "Control copy, CTA, and current cost-per-outcome ($5.29) and failed-guide-delivery rate (4.65%)."
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test is not runnable today: Standard reads out 2026-02-26 (after deadline); Accelerated needs 16 per arm but only 13 approved."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 4.39,
+  "input_tokens": 1271,
+  "output_tokens": 462,
+  "thinking_tokens": 0,
+  "total_tokens": 1733,
+  "attempts": 1,
+  "media": "",
+  "key": "62ab939e3fcc5a9a55c3ce7a",
+  "ts": "2026-12-13T07:36:09Z"
+ }
+}

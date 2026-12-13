@@ -1,0 +1,61 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Run ad_193 in the reopened Seattle pickup placement today \u2014 it is the only eligible creative, passes the visual rule, and delivered $15.62 per outcome vs. $21.19 for ad_192. The comparison is a full-version result (CTA and presentation both differ), so it supports the whole ad_193 version, not any single element within it.",
+  "what_comparison_supports": "The completed comparison (ab-test_394) is a full-version comparison: ad_193 and ad_192 differ in both CTA label ('Install Now' vs. 'Learn More') and video presentation (10.01 s with a visible pickup-time selector UI at 5.00\u20137.50 s vs. 3.90 s with no selector visible). It establishes that the ad_193 version as a whole outperformed ad_192 on cost_per_outcome ($15.62 vs. $21.19) and that both arms met the uninstall guardrail (6.54% and 5.13%, both \u2264 10%). It does not isolate whether the CTA label, the scene order, or the selector visibility drove the difference.",
+  "control": "ad_193 as it runs today: video 0.00\u201310.01 s showing the pickup-time selector UI ('Pickup time' with '3-6 mins or schedule' dropdown) at 5.00\u20137.50 s; copy 'Order in the Starbucks app and choose a pickup time at a participating store.'; CTA 'Install Now'.",
+  "treatment": "ad_193 with one change: reorder the scene sequence so the pickup-time selector UI (currently at 5.00\u20137.50 s) appears earlier in the video, within the first 3 seconds of the played window. All other scenes, copy, CTA, and visual elements remain identical.",
+  "changed_element": "Scene order within the played video window \u2014 move the pickup-time selector scene from its current 5.00\u20137.50 s position to the first 0.00\u20133.00 s position.",
+  "held_fixed": [
+   "CTA label 'Install Now'",
+   "Caption copy 'Order in the Starbucks app and choose a pickup time at a participating store.'",
+   "Audience (eligible randomized cohort in scope_896)",
+   "Placement (Seattle pickup placement)",
+   "Offer and destination (Starbucks app, participating store)",
+   "All scenes and visual content (only order changes)",
+   "Video duration and media type"
+  ],
+  "success_rule": "cost_per_outcome on first_fulfilled_attributed_app_order is lower in the treatment arm than in the control arm at statistical significance (p < 0.05).",
+  "guardrail": "seven_day_uninstall_rate \u2264 10% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ab-test_394",
+    "supports": "Full-version comparison result: ad_193 $15.62/outcome vs. ad_192 $21.19/outcome; both arms meet uninstall guardrail."
+   },
+   {
+    "source_id": "ad_193",
+    "supports": "Eligible creative; CTA 'Install Now'; copy line; $15.62 cost_per_outcome; 6.54% seven_day_uninstall_rate."
+   },
+   {
+    "source_id": "ad_192",
+    "supports": "Excluded creative (visual rule fail: no working pickup-time selector visible in 0.00\u20133.90 s); $21.19 cost_per_outcome."
+   },
+   {
+    "source_id": "ad-limit_778",
+    "supports": "ad_193 passes visual rule: pickup-time selector UI visible at 5.00\u20137.50 s."
+   },
+   {
+    "source_id": "ad-limit_777",
+    "supports": "ad_192 fails visual rule: phone screen not visible to camera, no selector shown."
+   },
+   {
+    "source_id": "video-segment_514",
+    "supports": "ad_193 mid-video segment (3.20\u20137.10 s) has highest CTA clicks (78), suggesting the selector scene drives engagement."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.32,
+  "input_tokens": 2352,
+  "output_tokens": 939,
+  "thinking_tokens": 0,
+  "total_tokens": 3291,
+  "attempts": 1,
+  "media": "",
+  "key": "202feac64e16d08db254ae0d",
+  "ts": "2026-12-13T07:40:06Z"
+ }
+}

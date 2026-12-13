@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The Mumbai test slot is not runnable today: the required $56 (two arms at $20 each plus $16 setup) exceeds the $37 available after funding the approved rollout placements, leaving a $19 shortfall. No completed comparison exists in the brief, so the compatibility-first framing is untested; revisit once additional budget frees up or the review date approaches.",
+  "what_comparison_supports": "No completed comparison exists. The only evidence is that ad_33 in scope_305 achieves $5.00 per outcome with a 6.38% return rate, while ad_34 in scope_305 is excluded for a 12.73% return rate and ad_34 in scope_306 costs $7.14 per outcome at 6.82% returns. None of these isolate the effect of leading with compatibility.",
+  "control": "ad_33 as it runs today: copy \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\" with media image, no CTA.",
+  "treatment": "Same ad as control but with the first sentence of the copy changed to: \"Check your phone model first \u2014 the Stack Leatherette case is built to fit it perfectly, then pick the colour that suits you.\" All other elements (image, CTA, product, offer) remain identical.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "media image",
+   "CTA",
+   "product (Stack Leatherette case)",
+   "offer terms",
+   "placement scope"
+  ],
+  "success_rule": "Switch to compatibility-first copy if cost_per_outcome on retained_eligible_stack_case_order is lower in the treatment arm than in the control arm.",
+  "guardrail": "eligible_case_return_rate must remain at or below 10% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_33 in scope_305",
+    "supports": "Baseline cost_per_outcome of $5.00 and return rate of 6.38% for the current control copy."
+   },
+   {
+    "source_id": "ad_34 in scope_305",
+    "supports": "Excluded due to 12.73% return rate exceeding the 10% guardrail; not usable as a comparison."
+   },
+   {
+    "source_id": "ad_34 in scope_306",
+    "supports": "Alternative placement shows $7.14 per outcome at 6.82% returns, confirming scope_306 is eligible but more expensive per outcome."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.92,
+  "input_tokens": 1380,
+  "output_tokens": 556,
+  "thinking_tokens": 0,
+  "total_tokens": 1936,
+  "attempts": 1,
+  "media": "",
+  "key": "0838970e7b731192a9e3ea59",
+  "ts": "2026-12-13T07:40:03Z"
+ }
+}

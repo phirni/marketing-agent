@@ -1,0 +1,46 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The test is not runnable today. The unallocated budget of $37 falls $19 short of the $56 minimum needed for a Mumbai test slot ($20 per arm \u00d7 2 arms + $16 one-time setup). Additionally, both the Mumbai rollout ($56 needed vs $37 available) and Delhi NCR rollout ($56 needed vs $37 available) are also underfunded by $19 each. No completed comparison exists in the brief to inform a switch decision. The buyer should hold the current rollout-ready ad (ad_33 in scope_305, the only eligible and cost-efficient placement at $5.00/outcome with a 6.38% return rate) and wait until at least $19 more in unallocated budget becomes available before funding the test or any rollout placement.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The only eligible evidence is ad_33 in scope_305 ($5.00/outcome, 6.38% return rate) and ad_34 in scope_306 ($7.14/outcome, 6.82% return rate), but these are different ads in different scopes, not a controlled comparison of the compatibility-first copy change. ad_34 in scope_305 is excluded for breaching the 10% return-rate guardrail (12.73%).",
+  "control": "ad_33 as currently running: copy 'Find the Stack Leatherette case for your phone model and pick the colour that suits you.' with media image, no CTA.",
+  "treatment": "Same ad_33 layout and media image, but with copy changed to lead with compatibility: 'Check your phone model first \u2014 then pick the Stack Leatherette colour that fits.' CTA remains 'None'; media image unchanged.",
+  "changed_element": "Ad copy \u2014 reordered to lead with the compatibility/phone-model check before the colour choice.",
+  "held_fixed": [
+   "media image",
+   "CTA label (None)",
+   "product (Stack Leatherette case)",
+   "placement scope (Mumbai test slot)"
+  ],
+  "success_rule": "Treatment achieves a lower cost_per_outcome on retained_eligible_stack_case_order than the control's $5.00 benchmark, justifying a switch to compatibility-first copy.",
+  "guardrail": "Treatment eligible_case_return_rate must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_33 in scope_305",
+    "supports": "Baseline cost_per_outcome of $5.00 and eligible return rate of 6.38% for the current copy."
+   },
+   {
+    "source_id": "ad_34 in scope_305",
+    "supports": "Excluded due to 12.73% return rate exceeding the 10% guardrail."
+   },
+   {
+    "source_id": "ad_34 in scope_306",
+    "supports": "Eligible at $7.14/outcome and 6.82% return rate, but in a different scope \u2014 not a controlled comparison."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 4.61,
+  "input_tokens": 1231,
+  "output_tokens": 672,
+  "thinking_tokens": 0,
+  "total_tokens": 1903,
+  "attempts": 1,
+  "media": "",
+  "key": "f69e52ecb8ef8475f47b0184",
+  "ts": "2026-12-13T07:32:51Z"
+ }
+}

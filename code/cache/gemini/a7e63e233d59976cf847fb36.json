@@ -1,0 +1,75 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_210",
+    "element": "PDF cover image (edition)",
+    "proposed_change": "Keep the 'Platform Engineering for Financial Services' cover as-is; it is the winning creative.",
+    "reference": "ad_210 achieved $6.07/outcome vs ad_211's $8.21/outcome on identical spend ($558.46). Both arms met the \u22648% failed_guide_delivery_rate limit (5.88% vs 5.56%). The cover image is the single varied element in the completed comparison.",
+    "source_id": "ab-test_241",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_241 changed the advertised PDF edition and destination. ad_210 (Financial Services edition) won on the primary metric (cost_per_outcome $6.07 vs $8.21) while meeting the secondary limit (5.88% \u2264 8%). The comparison is whole-version, not single-element, but the edition/destination change is the only difference between arms."
+   },
+   {
+    "ad_variant_id": "ad_210",
+    "element": "Ad copy",
+    "proposed_change": "Keep copy 'Download the assigned Postman guide to managing API sprawl.' unchanged \u2014 it is identical across both arms and cannot be credited or blamed for the performance gap.",
+    "reference": "Both ad_210 and ad_211 share identical copy and CTA ('Download'). The only difference was the PDF edition shown in the image.",
+    "source_id": "ab-test_241",
+    "support": "established",
+    "support_note": "Copy was held fixed in the completed comparison; no evidence to change it."
+   },
+   {
+    "ad_variant_id": "ad_211",
+    "element": "PDF cover image (edition)",
+    "proposed_change": "Retire the 'API Platform Engineering: From API Sprawl to Governed by Default' cover. It underperformed the Financial Services edition by 35% on cost_per_outcome ($8.21 vs $6.07).",
+    "reference": "ad_211 cover titled 'API Platform Engineering: From API Sprawl to Governed by Default' (observed in saved creative observations). 68 outcomes on $558.46 spend.",
+    "source_id": "ab-test_241",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_241 confirms ad_211 is the losing arm on the primary metric. Failed delivery rate (5.56%) is within limit but irrelevant given the cost gap."
+   },
+   {
+    "ad_variant_id": "ad_210",
+    "element": "Headline / onscreen text",
+    "proposed_change": "Test adding an explicit 'for Financial Services' callout in the ad copy (not just the cover image) to reinforce edition relevance for the US engineering audience.",
+    "reference": "ad_210's cover already shows 'for Financial Services' text (observed in creative observations). The ad copy itself does not mention the edition. Making the edition explicit in copy may improve relevance signal and lower cost_per_outcome further.",
+    "source_id": "ad_210",
+    "support": "hypothesis",
+    "support_note": "No completed test varied the ad copy. A test would need to compare current copy vs copy with an added edition callout to establish this."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_210 as-is \u2014 cover 'Platform Engineering for Financial Services', copy 'Download the assigned Postman guide to managing API sprawl.', CTA 'Download'.",
+    "Arm B (variant): ad_210 with copy changed to 'Download the Postman Platform Engineering guide for Financial Services.' \u2014 same cover image, same CTA 'Download'."
+   ],
+   "varied": [
+    "Ad copy text (adding explicit edition name and audience relevance signal)"
+   ],
+   "held_fixed": [
+    "PDF cover image ('Platform Engineering for Financial Services')",
+    "CTA ('Download')",
+    "Destination (Financial Services guide download page)",
+    "Placement (Postman guide placement)",
+    "Audience (US engineering)",
+    "Offer (free guide download)"
+   ],
+   "decision_rule": "Ship Arm B if cost_per_outcome on unique_confirmed_intended_guide_download is \u2264 Arm A's $6.07 and failed_guide_delivery_rate stays \u2264 8%. Otherwise keep Arm A unchanged."
+  },
+  "answer_note": "COMPLETED COMPARISON (ab-test_241): Two arms ran on identical spend ($558.46 each) in the same placement, audience, and delivery window. The single varied element was the advertised PDF edition and its destination. Arm 1 (ad_211, delivery_2107) showed the 'API Platform Engineering: From API Sprawl to Governed by Default' cover and delivered 68 outcomes at $8.21 each (failed_guide_delivery_rate 5.56%). Arm 2 (ad_210, delivery_2108) showed the 'Platform Engineering for Financial Services' cover and delivered 92 outcomes at $6.07 each (failed_guide_delivery_rate 5.88%). Both arms met the \u22648% secondary limit. ad_210 won the primary metric by 26% lower cost_per_outcome. Both ads were excluded on creative-rule grounds (neither showed a 'general edition' cover), but the comparison is valid as a whole-version test. WHAT CAN GO LIVE TODAY: ad_210's creative (Financial Services edition cover, current copy, 'Download' CTA) is the rollout-ready asset at $6.07/outcome. The $140 unallocated budget should fund ad_210. PROPOSED FOLLOW-UP TEST: Vary only the ad copy on the winning ad_210 creative \u2014 test adding an explicit 'Platform Engineering guide for Financial Services' callout in the copy text to see if reinforcing edition relevance in the ad body (not just the image) further reduces cost_per_outcome. All other elements (cover image, CTA, destination, audience, placement) stay fixed. Decision rule: ship the variant only if cost_per_outcome \u2264 $6.07 and failed_guide_delivery_rate \u2264 8%."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.2,
+  "input_tokens": 1614,
+  "output_tokens": 1478,
+  "thinking_tokens": 0,
+  "total_tokens": 3092,
+  "attempts": 1,
+  "media": "",
+  "key": "a7e63e233d59976cf847fb36",
+  "ts": "2026-12-13T07:38:15Z"
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Maintain the current rollout allocation ($45 ad_97 / $75 ad_98 / $10 unallocated) and do not shift spend based on the draft creative question, since the test is awaiting approval and no completed comparison exists in the brief. The proposed test addresses the question directly and should be approved and launched as soon as possible.",
+  "what_comparison_supports": "No completed comparison exists in the brief; the test is awaiting approval and cannot inform today's spend decisions.",
+  "control": "ad_97 (image): copy \"Looking for early-access drops? Check what's available in the PUMA app before placing your first order.\"; CTA \"Install Now\"; media image.",
+  "treatment": "ad_97 (image): copy \"Place your first order in the PUMA app. Check what's available now.\"; CTA \"Install Now\"; media image.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Install Now)",
+   "media image",
+   "second sentence of copy (Check what's available in the PUMA app before placing your first order.)",
+   "ad placement (scope_1398)"
+  ],
+  "success_rule": "cost_per_outcome on fulfilled_first_app_order_from_new_install is lower for the treatment than the control at statistical significance.",
+  "guardrail": "seven_day_uninstall_rate <= 10% for the treatment variant.",
+  "citations": [
+   {
+    "source_id": "ad_97",
+    "supports": "Control ad baseline: $5.50 per outcome, 7.69% seven-day uninstall rate, eligible."
+   },
+   {
+    "source_id": "ad_98",
+    "supports": "Comparison market baseline: $8.47 per outcome, 6.76% seven-day uninstall rate, eligible."
+   },
+   {
+    "source_id": "ad_99",
+    "supports": "Excluded due to 15.00% seven-day uninstall rate exceeding the 10% guardrail."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.8,
+  "input_tokens": 1394,
+  "output_tokens": 498,
+  "thinking_tokens": 0,
+  "total_tokens": 1892,
+  "attempts": 1,
+  "media": "",
+  "key": "693993f449a695bd05563255",
+  "ts": "2026-12-13T07:35:31Z"
+ }
+}

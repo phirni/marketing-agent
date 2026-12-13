@@ -23,7 +23,7 @@ NEEDS_TEST = re.compile(
     r"(propose|recommend|design|draft|specify|sketch|suggest)\b[^.?]{0,80}\b(test|comparison|experiment|A/B)|"
     r"how would you test|what should happen to the test|follow-up (A/B )?test|what should a follow-up isolate|"
     r"next test need|clean comparison|controlled (next )?test|test slot|opening-copy test|run a meaningful|"
-    r"can the team apply the proposed creative edit|what part of the design would you change|"
+    r"what part of the design would you change|"
     r"whether the proposed creative comparison|recommend a comparison|copy experiment|experiment|propose one way|in a follow-up|"
     r"\btest that surfaces|opening test|price the test|buy the [\w -]{0,40}test", re.I)
 

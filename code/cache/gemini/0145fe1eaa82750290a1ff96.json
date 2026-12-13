@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "No completed comparison exists in the brief, so no switching decision is warranted yet. The Anker soundcore peer data (delivery_2014) cannot serve as a benchmark because its outcome metric (retained_aeroclip_order) differs from the client's target (retained_eligible_soundgear_clips_order); run the proposed test to generate a valid comparison.",
+  "what_comparison_supports": "Nothing yet \u2014 no completed comparison exists in the brief. The peer Anker soundcore delivery_2014 reports retained_aeroclip_order, not retained_eligible_soundgear_clips_order, so it cannot benchmark the client's cost_per_outcome.",
+  "control": "ad_117: video ad with copy \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\" CTA \"Shop now\".",
+  "treatment": "ad_117 variant: video ad with copy \"Tested and loved \u2014 see how JBL Soundgear Clips fit on the ear in an everyday setting.\" CTA \"Shop now\". Same video, same CTA, same placement.",
+  "changed_element": "first sentence of the caption",
+  "held_fixed": [
+   "CTA label (Shop now)",
+   "media type (video)",
+   "placement (scope_1118)",
+   "product (JBL Soundgear Clips)",
+   "allocation ($150)"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_soundgear_clips_order is lower for the treatment than the control at statistical significance (p < 0.05).",
+  "guardrail": "eligible_soundgear_clips_return_rate <= 10% for the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_122",
+    "supports": "Peer creative uses a third-party endorsement framing ('Mrwhosetheboss Tested') to build credibility; treatment borrows that endorsement-style framing ('Tested and loved') without copying the specific claim or third party."
+   },
+   {
+    "source_id": "delivery_2014",
+    "supports": "Reference extract confirming Anker soundcore peer ad structure and metrics; benchmark unusable due to mismatched outcome metric."
+   },
+   {
+    "source_id": "ad_117",
+    "supports": "Control ad baseline: 195 outcomes on $1003.99 ($5.15 each); return rate 8.33%."
+   },
+   {
+    "source_id": "ad_118",
+    "supports": "Secondary candidate context: 143 outcomes on $1003.99 ($7.02 each); return rate 7.14%."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.95,
+  "input_tokens": 1677,
+  "output_tokens": 574,
+  "thinking_tokens": 0,
+  "total_tokens": 2251,
+  "attempts": 1,
+  "media": "",
+  "key": "0145fe1eaa82750290a1ff96",
+  "ts": "2026-12-13T07:35:18Z"
+ }
+}

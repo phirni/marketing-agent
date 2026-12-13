@@ -1,0 +1,50 @@
+{
+ "response": {
+  "test_needed": "no",
+  "decision_today": "The completed A/B test (ab-test_85) already answers the primary-metric question: ad_174 (with the added opening line) delivered 147 outcomes at $3.24 each versus ad_97's 84 outcomes at $5.68 each, a 43% cost-per-outcome improvement on equal spend. However, ad_174's seven_day_uninstall_rate is still pending at the cutoff, so the guardrail (\u226410%) cannot be confirmed. The team should hold off on applying the creative edit in Colorado before the next flight until ad_174's seven_day_uninstall_rate clears the 10% threshold. If it does, the evidence supports switching to ad_174's copy. No new test is needed; the existing comparison is sufficient once the guardrail resolves.",
+  "what_comparison_supports": "ab-test_85 is a clean, randomized comparison in Colorado on Instagram feed. It supports a whole-version difference: adding the opening line 'Check the PUMA app for products you can order during the drop.' to the existing copy reduced cost_per_outcome from $5.68 to $3.24 (75% more outcomes at equal spend). The guardrail (seven_day_uninstall_rate \u226410%) is confirmed for ad_97 (9.47%) but remains pending for ad_174, so the switch cannot yet be fully validated.",
+  "control": "ad_97 in scope_213: copy 'Looking for early-access drops? Check what's available in the PUMA app before placing your first order.'; CTA 'Install Now'; media image",
+  "treatment": "ad_174 in scope_213: copy 'Check the PUMA app for products you can order during the drop. Looking for early-access drops? Check what's available in the PUMA app before placing your first order.'; CTA 'Install Now'; media image",
+  "changed_element": "Added an opening line to the existing ad copy: 'Check the PUMA app for products you can order during the drop.'",
+  "held_fixed": [
+   "audience eligibility",
+   "platform and placement",
+   "delivery dates",
+   "media asset",
+   "offer",
+   "original body copy",
+   "CTA label",
+   "total arm spend"
+  ],
+  "success_rule": "cost_per_outcome on fulfilled_first_app_order_from_new_install is lower for the treatment (ad_174) than the control (ad_97) at comparable spend",
+  "guardrail": "seven_day_uninstall_rate \u2264 10% for the treatment arm",
+  "citations": [
+   {
+    "source_id": "ab-test_85",
+    "supports": "Clean randomized comparison showing ad_174 achieves $3.24/outcome vs ad_97 at $5.68/outcome; ad_97 guardrail met at 9.47%; ad_174 guardrail pending"
+   },
+   {
+    "source_id": "ad_174",
+    "supports": "Treatment ad with added opening line; 147 outcomes on $476.84; seven_day_uninstall_rate pending at cutoff"
+   },
+   {
+    "source_id": "ad_97",
+    "supports": "Control ad; 84 outcomes on $476.84; seven_day_uninstall_rate 9.47% (meets \u226410% guardrail)"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.46,
+  "input_tokens": 1425,
+  "output_tokens": 810,
+  "thinking_tokens": 0,
+  "total_tokens": 2235,
+  "attempts": 1,
+  "media": "",
+  "key": "1526866f5cb478e81a627c46",
+  "ts": "2026-12-13T07:32:20Z"
+ }
+}
