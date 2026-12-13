@@ -1,0 +1,44 @@
+{
+ "response": {
+  "slots": [
+   {
+    "name": "Approved rollout placements \u2014 Los Angeles and Orange County",
+    "start_date": null,
+    "media_per_arm_usd": null,
+    "total_media_usd": null,
+    "one_time_fee_usd": null,
+    "required_per_arm": null,
+    "available_per_arm": null,
+    "per_arm_per_day": null,
+    "review_days": null
+   },
+   {
+    "name": "Separate test slot \u2014 Los Angeles",
+    "start_date": null,
+    "media_per_arm_usd": null,
+    "total_media_usd": null,
+    "one_time_fee_usd": null,
+    "required_per_arm": null,
+    "available_per_arm": null,
+    "per_arm_per_day": null,
+    "review_days": null
+   }
+  ],
+  "result_needed_by": null,
+  "min_media_per_arm_usd": 27
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "test_terms",
+  "latency_s": 0.99,
+  "input_tokens": 553,
+  "output_tokens": 147,
+  "thinking_tokens": 0,
+  "total_tokens": 700,
+  "attempts": 1,
+  "media": "",
+  "key": "8c9cf844f523d1a0a1a2c478",
+  "ts": "2026-12-13T02:09:13Z"
+ }
+}

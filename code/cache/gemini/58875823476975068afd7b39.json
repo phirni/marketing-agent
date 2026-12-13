@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The text 'AirPods Max 2' is not present in the ad copy or the image."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image features a large, close-up view of an Apple Watch with a heart rate display on the screen."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.72,
+  "input_tokens": 1030,
+  "output_tokens": 212,
+  "thinking_tokens": 0,
+  "total_tokens": 1242,
+  "attempts": 1,
+  "media": "ad_09:image:frames",
+  "key": "58875823476975068afd7b39",
+  "ts": "2026-12-13T02:05:19Z"
+ }
+}

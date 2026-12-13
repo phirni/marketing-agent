@@ -1,0 +1,50 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image prominently features a green matcha drink labeled 'te'ramisu Matcha Latte'."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The image shows two matcha drinks, but does not show a Da Hong Pao oolong drink."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "There are two distinct plastic cups of matcha drinks shown side-by-side in the center of the image."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 2.35,
+  "input_tokens": 1187,
+  "output_tokens": 272,
+  "thinking_tokens": 0,
+  "total_tokens": 1459,
+  "attempts": 1,
+  "media": "ad_101:image:frames",
+  "key": "8ddb1adde6851cfb7b0c42aa",
+  "ts": "2026-12-13T02:11:35Z"
+ }
+}

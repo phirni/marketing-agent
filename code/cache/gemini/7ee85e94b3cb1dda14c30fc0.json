@@ -1,0 +1,52 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "c2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.25,
+      10.01
+     ]
+    ],
+    "evidence": "The on-screen text 'Send a free gift secretly to someone special.' is visible."
+   },
+   {
+    "id": "c3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      10.01
+     ]
+    ],
+    "evidence": "The on-screen text 'Search Cadbury Secret Santa' is visible at the bottom of the screen throughout the video."
+   },
+   {
+    "id": "c4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video features an animated illustration of Santa Claus, but no live performer is visible."
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.94,
+  "input_tokens": 18900,
+  "output_tokens": 262,
+  "thinking_tokens": 0,
+  "total_tokens": 19162,
+  "attempts": 1,
+  "media": "ad_23:video:frames",
+  "key": "7ee85e94b3cb1dda14c30fc0",
+  "ts": "2026-12-13T02:00:19Z"
+ }
+}

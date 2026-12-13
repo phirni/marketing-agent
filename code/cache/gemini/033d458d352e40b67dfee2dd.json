@@ -1,0 +1,83 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      3.2,
+      6.1
+     ]
+    ],
+    "evidence": "A modal dialog titled 'New automation' is clearly visible on screen, containing fields for setting up the workflow."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No generated draft or 'Highlights' section is visible in any of the frames; the video only shows the setup process."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "Generated notes are never shown alone; the setup dialog remains on screen until the end of the clip."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      3.2,
+      6.1
+     ]
+    ],
+    "evidence": "The 'New automation' setup modal is displayed without any generated result visible in the background or foreground."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      3.2,
+      6.1
+     ]
+    ],
+    "evidence": "The setup dialog explicitly shows fields labeled 'Trigger', 'Time of day', and 'Day of week'."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 2.7,
+    "end_s": 3.2,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 3.2,
+    "end_s": 6.2,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.42,
+  "input_tokens": 5984,
+  "output_tokens": 515,
+  "thinking_tokens": 0,
+  "total_tokens": 6499,
+  "attempts": 1,
+  "media": "ad_202:video:frames",
+  "key": "033d458d352e40b67dfee2dd",
+  "ts": "2026-12-13T02:27:11Z"
+ }
+}

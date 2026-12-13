@@ -1,0 +1,83 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      10.01
+     ]
+    ],
+    "evidence": "The text 'Search Cadbury Secret Santa' is clearly visible in white font at the bottom of the screen throughout the entire video."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.25,
+      10.01
+     ]
+    ],
+    "evidence": "The text 'Send a free gift secretly to someone special.' appears at the top of the screen starting from 0.25s."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video features an animated felt Santa Claus character, but no live human performer is visible."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      10.01
+     ]
+    ],
+    "evidence": "The entire visual consists of a purple animated card with felt-style graphics and text, with no live-action footage."
+   },
+   {
+    "id": "t5",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no physical Postal Service sign or mailbox visible in the frames."
+   },
+   {
+    "id": "t6",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "While the background is purple, there is no specific 'gift message board' held by a presenter; the text is overlaid directly on the background."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 10.01,
+    "subject_facing": "toward_camera",
+    "framing": "close_up"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 3.31,
+  "input_tokens": 19369,
+  "output_tokens": 545,
+  "thinking_tokens": 0,
+  "total_tokens": 19914,
+  "attempts": 1,
+  "media": "ad_23:video:frames",
+  "key": "8b2ef6d983df79bde78af81a",
+  "ts": "2026-12-13T02:23:23Z"
+ }
+}

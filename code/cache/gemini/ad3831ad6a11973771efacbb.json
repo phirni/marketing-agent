@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The visual shows tabs for 'Overview', 'Briefing', 'API keys', and 'People', but does not display a breakdown by team, project, or key-level ownership."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The text 'Trace changes by provider and model.' is visible on the screen."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 1,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.09,
+  "input_tokens": 1201,
+  "output_tokens": 222,
+  "thinking_tokens": 0,
+  "total_tokens": 1423,
+  "attempts": 1,
+  "media": "ad_55:image:frames",
+  "key": "ad3831ad6a11973771efacbb",
+  "ts": "2026-12-13T02:23:34Z"
+ }
+}

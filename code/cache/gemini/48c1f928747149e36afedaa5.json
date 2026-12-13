@@ -1,0 +1,50 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The on-screen text reads 'RENAULT KANGOO VAN' and 'KANGOO VAN', but does not include the words 'E-Tech Electric'."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy asks 'Could the Kangoo E-Tech electric work for your next route?'"
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no on-screen text mentioning a participating-dealer invitation."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "three_quarter",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.4,
+  "input_tokens": 1060,
+  "output_tokens": 277,
+  "thinking_tokens": 0,
+  "total_tokens": 1337,
+  "attempts": 1,
+  "media": "ad_75:image:frames",
+  "key": "48c1f928747149e36afedaa5",
+  "ts": "2026-12-13T02:09:06Z"
+ }
+}

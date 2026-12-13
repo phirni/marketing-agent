@@ -1,0 +1,56 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The text 'E-Tech' or 'Electric' is not visible anywhere on the vehicle or in the background of the image."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "Neither the ad copy nor the on-screen text mentions participating dealers."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy asks, 'Could the Kangoo E-Tech electric work for your next route?'"
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The text 'RENAULT KANGOO VAN' is clearly visible in the top left corner of the image."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "three_quarter",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.44,
+  "input_tokens": 1196,
+  "output_tokens": 332,
+  "thinking_tokens": 0,
+  "total_tokens": 1528,
+  "attempts": 1,
+  "media": "ad_75:image:frames",
+  "key": "05f8dbf0a0d57e1f0a93a471",
+  "ts": "2026-12-13T02:18:07Z"
+ }
+}

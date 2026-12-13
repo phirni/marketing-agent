@@ -1,0 +1,33 @@
+{
+ "response": {
+  "checks": [
+   {
+    "id": "chk_1",
+    "kind": "text_anywhere",
+    "target": "The ad copy must explicitly reference 'provider' and 'model' as the dimensions for tracing AI spend.",
+    "window": "played"
+   },
+   {
+    "id": "chk_2",
+    "kind": "cta_equals",
+    "target": "The CTA button must read 'Request a demo'.",
+    "window": "played",
+    "value": "Request a demo"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse",
+  "latency_s": 0.7,
+  "input_tokens": 938,
+  "output_tokens": 79,
+  "thinking_tokens": 0,
+  "total_tokens": 1017,
+  "attempts": 1,
+  "media": "",
+  "key": "71f2194c571aebe5edc4db19",
+  "ts": "2026-12-13T02:20:57Z"
+ }
+}

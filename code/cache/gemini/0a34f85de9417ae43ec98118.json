@@ -1,0 +1,88 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      1.75
+     ]
+    ],
+    "evidence": "From 0.00s to 1.75s, a still image displays open-ear earbuds in cases stacked next to headphones with the text 'COASTAL LIMITED-EDITION COLLECTION'."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      1.75
+     ],
+     [
+      6.0,
+      8.0
+     ]
+    ],
+    "evidence": "The headphones creative is shown in the opening still with 'COASTAL LIMITED-EDITION COLLECTION' text, and later on the model with the text 'QuietComfort Headphones (2nd Gen)'."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 1.75,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 1.75,
+    "end_s": 3.5,
+    "subject_facing": "toward_camera",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 3.5,
+    "end_s": 6.0,
+    "subject_facing": "toward_camera",
+    "framing": "medium"
+   },
+   {
+    "start_s": 6.0,
+    "end_s": 8.0,
+    "subject_facing": "three_quarter",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 8.0,
+    "end_s": 9.5,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 9.5,
+    "end_s": 13.14,
+    "subject_facing": "side_profile",
+    "framing": "close_up"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 6.42,
+  "input_tokens": 17272,
+  "output_tokens": 577,
+  "thinking_tokens": 0,
+  "total_tokens": 17849,
+  "attempts": 1,
+  "media": "ad_124:video:frames",
+  "key": "0a34f85de9417ae43ec98118",
+  "ts": "2026-12-13T02:05:43Z"
+ }
+}

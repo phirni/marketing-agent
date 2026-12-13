@@ -1,0 +1,50 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image shows a person wearing blue earbuds with the text 'Sport Open Earbuds' and 'Flex a cool hue'."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The image displays open-ear earbuds, not over-ear QuietComfort headphones."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "side_profile",
+    "framing": "medium"
+   },
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.47,
+  "input_tokens": 1161,
+  "output_tokens": 182,
+  "thinking_tokens": 0,
+  "total_tokens": 1343,
+  "attempts": 1,
+  "media": "ad_123:image:frames",
+  "key": "d2e4cf76b21c2f37196903a3",
+  "ts": "2026-12-13T02:11:42Z"
+ }
+}

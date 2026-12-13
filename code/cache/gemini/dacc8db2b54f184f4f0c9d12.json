@@ -1,0 +1,60 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      2.9
+     ]
+    ],
+    "evidence": "A presenter is visible sitting at a desk with an open laptop in front of him throughout the entire clip."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The presenter is wearing a dark blue or black sweater, not a green sweater."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      2.9
+     ]
+    ],
+    "evidence": "An open Apple laptop is clearly visible on the desk in the foreground in all frames."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 3.0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.45,
+  "input_tokens": 5516,
+  "output_tokens": 312,
+  "thinking_tokens": 0,
+  "total_tokens": 5828,
+  "attempts": 1,
+  "media": "ad_207:video:frames",
+  "key": "dacc8db2b54f184f4f0c9d12",
+  "ts": "2026-12-13T02:16:52Z"
+ }
+}

@@ -1,0 +1,11 @@
+item,mode,model,latency_s,prompt_tokens,output_tokens,thought_tokens,media_tokens,prompt_details,cost_usd,cost_usd_2027
+cadbury_21,A,gemini-3.8-flash,7.65,453,393,,0,"[{""modality"": ""MediaModality.TEXT"", ""tokens"": 453}]",0.001814,0.003627
+cadbury_23,A,gemini-3.8-flash,10.46,454,407,,0,"[{""modality"": ""MediaModality.TEXT"", ""tokens"": 454}]",0.001867,0.003733
+cadbury_21,B,gemini-3.8-flash,11.17,14883,840,,14300,"[{""modality"": ""MediaModality.IMAGE"", ""tokens"": 14300}, {""modality"": ""MediaModality.TEXT"", ""tokens"": 583}]",0.014312,0.028625
+cadbury_23,B,gemini-3.8-flash,6.39,22654,765,,22000,"[{""modality"": ""MediaModality.IMAGE"", ""tokens"": 22000}, {""modality"": ""MediaModality.TEXT"", ""tokens"": 654}]",0.019859,0.039718
+cadbury_21,Bl,gemini-3.8-flash,10.46,4015,852,,3432,"[{""modality"": ""MediaModality.TEXT"", ""tokens"": 583}, {""modality"": ""MediaModality.IMAGE"", ""tokens"": 3432}]",0.006206,0.012412
+cadbury_23,Bl,gemini-3.8-flash,8.26,5934,808,,5280,"[{""modality"": ""MediaModality.IMAGE"", ""tokens"": 5280}, {""modality"": ""MediaModality.TEXT"", ""tokens"": 654}]",0.00748,0.014961
+cadbury_21,C4,gemini-3.8-flash,16.46,2185,842,,1734,"[{""modality"": ""MediaModality.TEXT"", ""tokens"": 451}, {""modality"": ""MediaModality.VIDEO"", ""tokens"": 1734}]",0.004796,0.009593
+cadbury_23,C4,gemini-3.8-flash,5.47,3342,754,,2890,"[{""modality"": ""MediaModality.VIDEO"", ""tokens"": 2890}, {""modality"": ""MediaModality.TEXT"", ""tokens"": 452}]",0.005334,0.010668
+cadbury_21,C,gemini-3.8-flash,14.25,997,803,,546,"[{""modality"": ""MediaModality.TEXT"", ""tokens"": 451}, {""modality"": ""MediaModality.VIDEO"", ""tokens"": 546}]",0.003759,0.007518
+cadbury_23,C,gemini-3.8-flash,13.98,1362,620,,910,"[{""modality"": ""MediaModality.TEXT"", ""tokens"": 452}, {""modality"": ""MediaModality.VIDEO"", ""tokens"": 910}]",0.003346,0.006693

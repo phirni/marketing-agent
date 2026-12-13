@@ -1,0 +1,94 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video features an animated felt illustration of Santa Claus rather than a live human performer."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      10.01
+     ]
+    ],
+    "evidence": "The text 'Search Cadbury Secret Santa' is clearly visible in white at the bottom of the screen throughout the entire video."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      10.01
+     ]
+    ],
+    "evidence": "The entire creative consists of an animated graphic card with a purple background, snowflakes, and an animated Santa figure."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.25,
+      10.01
+     ]
+    ],
+    "evidence": "The text 'Send a free gift secretly to someone special.' appears at the top of the screen starting at 0.25 s."
+   },
+   {
+    "id": "t5",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No physical Postal Service sign or real-world environment is shown in the animation."
+   },
+   {
+    "id": "t6",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no presenter or physical purple gift message board visible in the video."
+   },
+   {
+    "id": "t7",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      10.01
+     ]
+    ],
+    "evidence": "The video is a fully animated graphic card with no live-action footage, matching the description of an animated-only version."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 10.01,
+    "subject_facing": "toward_camera",
+    "framing": "close_up"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 3.24,
+  "input_tokens": 19411,
+  "output_tokens": 617,
+  "thinking_tokens": 0,
+  "total_tokens": 20028,
+  "attempts": 1,
+  "media": "ad_23:video:frames",
+  "key": "db359334a65aee5cde3a609d",
+  "ts": "2026-12-13T02:24:24Z"
+ }
+}

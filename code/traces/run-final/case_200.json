@@ -1,0 +1,141 @@
+{
+ "case_id": "case_200",
+ "request": {
+  "case_id": "case_200",
+  "campaign_id": "campaign_18",
+  "question": "Review the A/B report for fulfilled first grocery orders. Can the team apply the proposed creative edit in Atlanta before the next flight? Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-04",
+  "decision_deadline": "2026-07-08",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_170",
+   "scope_id": "scope_200",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_635"
+   ],
+   "spend": 790.32,
+   "outcome_reports": [
+    "outcome-report_1326"
+   ],
+   "outcomes": 132,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_728"
+   ],
+   "sec": [
+    null,
+    528
+   ],
+   "sec_status": "pending",
+   "meets_limit": null,
+   "efficiency": 0.16702095353780747,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_81",
+   "scope_id": "scope_200",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_634"
+   ],
+   "spend": 790.32,
+   "outcome_reports": [
+    "outcome-report_1324"
+   ],
+   "outcomes": 78,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_727"
+   ],
+   "sec": [
+    60,
+    678
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.09869419981779531,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_82",
+   "scope_id": "scope_201",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_636"
+   ],
+   "spend": 671.82,
+   "outcome_reports": [
+    "outcome-report_1328"
+   ],
+   "outcomes": 162,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_730"
+   ],
+   "sec": [
+    66,
+    720
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.24113601857640438,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_170",
+   "scope_id": "scope_200",
+   "why": "secondary metric pending at cutoff"
+  },
+  {
+   "ad_id": "ad_82",
+   "scope_id": "scope_201",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_81",
+   "scope_id": "scope_200",
+   "usd": 160.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_81@scope_200: $160 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_200"
+ ],
+ "creative": {},
+ "ambiguity": null
+}

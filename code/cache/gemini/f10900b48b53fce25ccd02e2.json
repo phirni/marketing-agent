@@ -1,0 +1,43 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "Ad copy states 'Order in the Starbucks app and choose a pickup time at a participating store.'"
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "Ad copy states 'choose a pickup time at a participating store.'"
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "Media is text only; no video showing a pickup-time choice interaction."
+   }
+  ],
+  "shots": [],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_text_frames",
+  "latency_s": 0.77,
+  "input_tokens": 932,
+  "output_tokens": 147,
+  "thinking_tokens": 0,
+  "total_tokens": 1079,
+  "attempts": 1,
+  "media": "ad_12:text:frames",
+  "key": "f10900b48b53fce25ccd02e2",
+  "ts": "2026-12-13T02:22:15Z"
+ }
+}

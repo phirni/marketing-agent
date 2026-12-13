@@ -1,0 +1,30 @@
+{
+ "response": {
+  "ads": [
+   {
+    "ad_id": "ad_71",
+    "observed": "no",
+    "evidence": "The address on the image is 'MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA', which is not Panchvati, Nashik."
+   },
+   {
+    "ad_id": "ad_72",
+    "observed": "no",
+    "evidence": "The address on the image is 'VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA', which is not Panchvati, Nashik."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "theme_compare",
+  "latency_s": 1.07,
+  "input_tokens": 997,
+  "output_tokens": 168,
+  "thinking_tokens": 0,
+  "total_tokens": 1165,
+  "attempts": 1,
+  "media": "case_595:2 ads",
+  "key": "855cef2c911d330cd31a0d2e",
+  "ts": "2026-12-13T02:28:51Z"
+ }
+}

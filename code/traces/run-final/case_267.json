@@ -1,0 +1,178 @@
+{
+ "case_id": "case_267",
+ "request": {
+  "case_id": "case_267",
+  "campaign_id": "campaign_10",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the sizing guide show its audience more explicitly? Placement approval requires the shipped creative to use cost and capacity sizing guide message. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-21",
+  "decision_deadline": "2026-08-24",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_46",
+   "scope_id": "scope_1194",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2119"
+   ],
+   "spend": 174.39,
+   "outcome_reports": [
+    "outcome-report_4451"
+   ],
+   "outcomes": 45,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2167"
+   ],
+   "sec": [
+    9,
+    180
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2580423189403062,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_47",
+   "scope_id": "scope_1194",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2120"
+   ],
+   "spend": 174.39,
+   "outcome_reports": [
+    "outcome-report_4453"
+   ],
+   "outcomes": 45,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2168"
+   ],
+   "sec": [
+    9,
+    147
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2580423189403062,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_49",
+   "scope_id": "scope_1195",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2121"
+   ],
+   "spend": 197.22,
+   "outcome_reports": [
+    "outcome-report_4455"
+   ],
+   "outcomes": 63,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2169"
+   ],
+   "sec": [
+    13,
+    221
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.31944021904472164,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_46",
+   "scope_id": "scope_1194",
+   "why": "creative rule fails: theme_match 'cost and capacity sizing guide message' -> fail (The copy mentions 'systems and infrastructure choices' but does not include the specific terms 'cost' or 'capacity'. (side-by-side comparison))"
+  },
+  {
+   "ad_id": "ad_49",
+   "scope_id": "scope_1195",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_47",
+   "scope_id": "scope_1194",
+   "usd": 120.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_47@scope_1194: $120 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {
+  "ad_46@scope_1194": {
+   "status": "verified_fail",
+   "window": null,
+   "checks": [
+    {
+     "source": "case_267",
+     "rule": "The shipped creative must use cost and capacity sizing guide message.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "cost and capacity sizing guide message",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The copy mentions 'systems and infrastructure choices' but does not include the specific terms 'cost' or 'capacity'. (side-by-side comparison)",
+     "method": "gemini:C"
+    }
+   ]
+  },
+  "ad_47@scope_1194": {
+   "status": "verified_pass",
+   "window": null,
+   "checks": [
+    {
+     "source": "case_267",
+     "rule": "The shipped creative must use cost and capacity sizing guide message.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "cost and capacity sizing guide message",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The copy explicitly states 'explore cost and capacity considerations', which matches the required message. (side-by-side comparison)",
+     "method": "gemini:C"
+    }
+   ]
+  }
+ },
+ "ambiguity": null
+}

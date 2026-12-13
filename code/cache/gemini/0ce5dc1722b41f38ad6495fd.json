@@ -1,0 +1,38 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The image shows a model wearing a black polo shirt with no visible text or graphic elements explaining an offer."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 5,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.54,
+  "input_tokens": 1146,
+  "output_tokens": 152,
+  "thinking_tokens": 0,
+  "total_tokens": 1298,
+  "attempts": 1,
+  "media": "ad_216:image:frames",
+  "key": "0ce5dc1722b41f38ad6495fd",
+  "ts": "2026-12-13T02:07:24Z"
+ }
+}

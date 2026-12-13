@@ -1,0 +1,30 @@
+{
+ "response": {
+  "ads": [
+   {
+    "ad_id": "ad_67",
+    "observed": "no",
+    "evidence": "Copy references 'Getting together over the holidays?' which is a holiday-themed message, not a weekend retailer availability message."
+   },
+   {
+    "ad_id": "ad_68",
+    "observed": "yes",
+    "evidence": "Copy explicitly states 'Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer,' directly matching the weekend retailer availability multipack message."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "theme_compare",
+  "latency_s": 1.11,
+  "input_tokens": 3194,
+  "output_tokens": 110,
+  "thinking_tokens": 0,
+  "total_tokens": 3304,
+  "attempts": 1,
+  "media": "case_171:2 ads",
+  "key": "c60465cffb035d3a48018be4",
+  "ts": "2026-12-13T02:18:16Z"
+ }
+}

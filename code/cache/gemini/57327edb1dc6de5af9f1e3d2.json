@@ -1,0 +1,38 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The image displays a smartphone with a black or dark graphite finish, not a light silver finish."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 10,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.07,
+  "input_tokens": 1233,
+  "output_tokens": 151,
+  "thinking_tokens": 0,
+  "total_tokens": 1384,
+  "attempts": 1,
+  "media": "ad_214:image:frames",
+  "key": "57327edb1dc6de5af9f1e3d2",
+  "ts": "2026-12-13T02:20:03Z"
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no on-screen text or visual element in the image that conveys an AI factory build and infrastructure guide message."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no on-screen text visible in the image regarding a cost and capacity sizing guide."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "wide"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.52,
+  "input_tokens": 1176,
+  "output_tokens": 211,
+  "thinking_tokens": 0,
+  "total_tokens": 1387,
+  "attempts": 1,
+  "media": "ad_47:image:frames",
+  "key": "b95e07089d14dee3deac950e",
+  "ts": "2026-12-13T02:08:30Z"
+ }
+}

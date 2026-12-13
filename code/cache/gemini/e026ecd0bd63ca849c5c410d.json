@@ -1,0 +1,61 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video shows a scheduling dashboard interface, but there is no group-chat interface or conversation visible."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      6.3,
+      11.4
+     ]
+    ],
+    "evidence": "The screen displays a 'This week' schedule grid with populated shift times (e.g., '3-10p', '6a-1p') for multiple staff members."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video shows a populated schedule interface throughout, with no prompt-only screen visible."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 6.3,
+    "end_s": 9.7,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 9.8,
+    "end_s": 11.4,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 5.48,
+  "input_tokens": 9090,
+  "output_tokens": 359,
+  "thinking_tokens": 0,
+  "total_tokens": 9449,
+  "attempts": 1,
+  "media": "ad_198:video:frames",
+  "key": "e026ecd0bd63ca849c5c410d",
+  "ts": "2026-12-13T02:06:18Z"
+ }
+}

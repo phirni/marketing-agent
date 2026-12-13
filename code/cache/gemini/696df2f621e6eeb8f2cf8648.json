@@ -1,0 +1,89 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The on-screen text reads 'Cadbury Secret Santa Postal Service' and 'Send a free gift secretly', but does not contain the specific search line 'Look out for a poster near you'."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.75,
+      4.5
+     ]
+    ],
+    "evidence": "A live-action male postal worker is visible standing behind the counter from 0.75s to 4.5s."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video features a live-action performer and physical set elements rather than an animated-only card."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      6.0
+     ]
+    ],
+    "evidence": "A physical purple sign reading 'Cadbury Secret Santa Postal Service' is visible above the window throughout the entire video."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.0,
+      4.5
+     ]
+    ],
+    "evidence": "The presenter holds up a purple board with the text 'Send a free gift secretly' starting at 1.0s."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 0.75,
+    "subject_facing": "no_person",
+    "framing": "medium"
+   },
+   {
+    "start_s": 0.75,
+    "end_s": 4.5,
+    "subject_facing": "toward_camera",
+    "framing": "medium"
+   },
+   {
+    "start_s": 4.5,
+    "end_s": 6.0,
+    "subject_facing": "no_person",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 5.32,
+  "input_tokens": 14223,
+  "output_tokens": 588,
+  "thinking_tokens": 0,
+  "total_tokens": 14811,
+  "attempts": 1,
+  "media": "ad_21:video:frames",
+  "key": "696df2f621e6eeb8f2cf8648",
+  "ts": "2026-12-13T02:17:04Z"
+ }
+}

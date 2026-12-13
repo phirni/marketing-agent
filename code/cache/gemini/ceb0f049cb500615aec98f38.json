@@ -1,0 +1,43 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The storefront photo is located in the upper middle section of the image and is not cropped to the top 76% of the image height."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The address text at the bottom of the image is for an Amul parlour in Mahalaxmi Layout, not another store."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy mentions 'Nashik', but the on-screen text displays a different location: 'MAHAVEER NAGAR... MAHARASHTRA-431136'."
+   }
+  ],
+  "shots": [],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.22,
+  "input_tokens": 1244,
+  "output_tokens": 258,
+  "thinking_tokens": 0,
+  "total_tokens": 1502,
+  "attempts": 1,
+  "media": "ad_167:image:frames",
+  "key": "ceb0f049cb500615aec98f38",
+  "ts": "2026-12-13T02:22:22Z"
+ }
+}

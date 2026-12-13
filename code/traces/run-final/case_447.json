@@ -1,0 +1,234 @@
+{
+ "case_id": "case_447",
+ "request": {
+  "case_id": "case_447",
+  "campaign_id": "campaign_01",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for verified eligible kit requests? Explain which breakdown matters. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+  "as_of": "2026-01-30",
+  "decision_deadline": "2026-02-02",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_01",
+   "scope_id": "scope_929",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1733"
+   ],
+   "spend": 259.88,
+   "outcome_reports": [
+    "outcome-report_3644"
+   ],
+   "outcomes": 68,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1802"
+   ],
+   "sec": [
+    33,
+    357
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2616592273356934,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_05",
+   "scope_id": "scope_929",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1734"
+   ],
+   "spend": 259.88,
+   "outcome_reports": [
+    "outcome-report_3646"
+   ],
+   "outcomes": 36,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1803"
+   ],
+   "sec": [
+    28,
+    292
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1385254732953671,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_01",
+   "scope_id": "scope_930",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1735"
+   ],
+   "spend": 259.88,
+   "outcome_reports": [
+    "outcome-report_3648"
+   ],
+   "outcomes": 32,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1804"
+   ],
+   "sec": [
+    51,
+    516
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12313375404032631,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_05",
+   "scope_id": "scope_930",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1736"
+   ],
+   "spend": 259.88,
+   "outcome_reports": [
+    "outcome-report_3650"
+   ],
+   "outcomes": 84,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1805"
+   ],
+   "sec": [
+    27,
+    258
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3232261043558566,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_01",
+   "scope_id": "scope_931",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1737"
+   ],
+   "spend": 693.0,
+   "outcome_reports": [
+    "outcome-report_3652"
+   ],
+   "outcomes": 80,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1806"
+   ],
+   "sec": [
+    16,
+    168
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.11544011544011544,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_05",
+   "scope_id": "scope_931",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1738"
+   ],
+   "spend": 490.88,
+   "outcome_reports": [
+    "outcome-report_3654"
+   ],
+   "outcomes": 116,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1807"
+   ],
+   "sec": [
+    20,
+    200
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2363102998696219,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_01",
+   "scope_id": "scope_929",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_05",
+   "scope_id": "scope_929",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_01",
+   "scope_id": "scope_931",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_05",
+   "scope_id": "scope_931",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_05",
+   "scope_id": "scope_930",
+   "usd": 120.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_05@scope_930: $120 stopped by budget",
+  "ad_01@scope_930: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null
+}

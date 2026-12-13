@@ -1,0 +1,107 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      33.45,
+      34.7
+     ]
+    ],
+    "evidence": "A blue open-ear clip is clearly visible on the ear of the woman in the pink top."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The side profile shots are not the sole visual; the video includes wide shots of a street and other camera angles."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      32.7,
+      34.7
+     ]
+    ],
+    "evidence": "The camera captures the wearers from a side-on profile angle while they are moving."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The footage shows people running away from the camera, not forward-facing footage of the runners."
+   },
+   {
+    "id": "t5",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no training caption visible on screen, nor is the word 'training' present in the ad copy."
+   },
+   {
+    "id": "t6",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      31.7,
+      35.8
+     ]
+    ],
+    "evidence": "The people in the video are actively moving, running down the street and sidewalks."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 31.7,
+    "end_s": 31.95,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 31.95,
+    "end_s": 32.7,
+    "subject_facing": "away_from_camera",
+    "framing": "wide"
+   },
+   {
+    "start_s": 32.7,
+    "end_s": 33.45,
+    "subject_facing": "side_profile",
+    "framing": "medium"
+   },
+   {
+    "start_s": 33.45,
+    "end_s": 34.7,
+    "subject_facing": "side_profile",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 34.7,
+    "end_s": 35.8,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 11.52,
+  "input_tokens": 10577,
+  "output_tokens": 729,
+  "thinking_tokens": 0,
+  "total_tokens": 11306,
+  "attempts": 1,
+  "media": "ad_201:video:frames",
+  "key": "0f99223bd955b0bacbad06a3",
+  "ts": "2026-12-13T02:11:05Z"
+ }
+}

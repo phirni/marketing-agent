@@ -48,3 +48,43 @@ model=anthropic/claude-opus-5-5
 Parent agent for subagent entries: 63ad38b3-22a7-4d41-94f3-2a434b3f3b69
 Open: creative-compliance placement rules in ad_limits.reason (e.g. 4-second slot, artwork must show trim) are not yet applied; they need the creative step.
 Note: the Agent Response Summary is a summary.
+
+## [2026-12-13T01:55:00Z] Creative eligibility pipeline, free-tier quota, switch toward Modal
+
+User Prompt:
+(several turns, summarized) Save a checkpoint of the baseline. Make creative eligibility the first priority: Gemini returns observations with timestamp/frame evidence, Python applies rules, track verified pass / verified fail / unknown, show ambiguity that changes funding. Pilot 6 of 15 creatives across five modes, prioritizing silent-cut, early-voiceover and brief-visual-cue cases; cheapest reliable mode per rule type; cache and resume. Then rerun 500, evaluator must surface funded ads with failed/unverified creative rules, show allocation changes, templates for routine text, test proposals, usage report, README, archives. Follow-ups: "is gemini my best option", "can i use lor itself for requests?", "modal?", "no i have good 50 dollars there".
+
+Agent Response Summary:
+Checkpointed baseline (git tag baseline-v0, checkpoints/baseline-v0). Built creative eligibility (agent/creative_rules.py: rule parse -> typed checks; Python checks for CTA, media type, copy language, played-window length, ffmpeg silence; model observations for visual/speech with timestamps; pass/fail/unknown per pair; unknown is never funded and ambiguity is recorded). Added test proposals (agent/tests_design.py) with priced feasibility; samples case_636/637 cost fields match. Evaluator now fails funded pairs without a verified creative check: baseline-v0 has 64 such FAIL cases, 3 independently confirmed wrong (not silent, 10 s in a 4 s slot, wrong CTA). Measured Gemini free tier = 20 requests/day/model; pilot stopped after 10 calls (Cadbury pair: copy-only abstained, frames could not approve the silent cut, full video decided all 4 rules). Explained Lor's model router is not callable from the pipeline. User chose Modal ($50 credit): wrote serving/modal_omni.py (Qwen3-Omni-30B-A3B-Instruct on vLLM, video+audio) and agent/omni_client.py backend; waiting for Modal tokens via secure paste.
+
+Actions:
+- git commit fdd5b3d + tag baseline-v0
+- New: code/agent/gemini.py, creative_rules.py, tests_design.py, omni_client.py, code/serving/modal_omni.py; main.py --creative/--backend/--model flags, batched prepass
+- Gemini key stored via Lor secure paste (never printed)
+- Subagent 7e5c45cc (parent 63ad38b3) ran the pilot in code/experiments/creative (report.md, results/summary.md)
+
+Context:
+tool=Lor (Mirendil), web app interface
+model=anthropic/claude-opus-5-5
+Open: Modal tokens; pilot on Modal for the remaining 4 creatives; full 500 rerun with creative checks.
+Note: summarized; secrets redacted by design (never shown).
+
+## [2026-12-13T02:40:00Z] Hosted Modal endpoint, production-path pilot, full run, evaluator, packaging
+
+User Prompt:
+(several turns, summarized) "how long will it keep running", "why are you downloading model weights?", "no", "you can get models from modal", "so its working without installing the model right?", then: Continue with the hosted creative-obs endpoint. Finish the interrupted client write and check the diff, make one real request with timestamped frames from a labeled asset, verify schema, record latency and tokens; bounded retries while it starts. Rerun the six-creative pilot first (exact playback window, denser frames for brief cues, silence measured in the window, voiceover only from evidence that establishes speech, else unknown), report by rule type and false passes, fix systematic errors and rerun, estimate cost from measured tokens, then run creative checks with cache/resume, rerun all 500, run the evaluator, show changes vs baseline, unresolved items and counts, finish usage report, README and the three submission files; keep the Modal credential out of repo, traces and archives. Also: "howw long will it take".
+
+Agent Response Summary:
+Stopped the self-hosted Qwen3-Omni deploy before any GPU or weight download. Created a Modal shared endpoint creative-obs (Qwen/Qwen4-35B-A3B, text+image, per-token) and a proxy token stored in ~/.config/orchestrate (outside the repo). Wrote agent/modal_api.py (frames from the exact played window: 0.25 s steps for the first 2 s, then 0.5 s). One real request on ad_192 0-3.9 s: schema valid, 1.79 s latency, 10,094 input / 201 output tokens; matched ground truth. Speech is decided by ffmpeg + local faster-whisper (unknown when not established); silence by ffmpeg in the window. Pilot found systematic errors (compound targets, 'caption' meaning, camera angle, hand-vs-person, boilerplate parsed as a check, media_type keyword bugs incl. 'still pending'); fixed each with Python-side rules or prompt/parse changes and reran: pilot 11/11, held-out 15/15, and the labelled pairs inside the scored run 26/26, no false passes. Full run cost $0.035 (105 requests, 430k tokens). Evaluator on final output: PASS 270 / WARN 230 / FAIL 0; 38 allocations changed vs baseline-v0; creative statuses 55 verified_pass, 72 verified_fail, 0 unknown. Cache-only rerun reproduces output.csv byte-identically.
+
+Actions:
+- New/changed: code/agent/modal_api.py, creative_rules.py, tests_design.py (peer reference template), planner.py, main.py; code/evaluation/usage_report.py, compare_runs.py; code/experiments/creative/pilot_modal.py, check_run_labels.py, heldout_cases.json; code/README.md, requirements.txt, .env.example
+- Evaluator caught one funded ad in a caption-only placement (case_570) from a media_type bug; fixed and rerun
+- Secret scan of the repo against the real credential values: no hits
+- Subagent 7e5c45cc (parent 63ad38b3) ran the Gemini mode comparison earlier
+
+Context:
+tool=Lor (Mirendil), web app interface
+model=anthropic/claude-opus-5-5
+Known limits: model observations are borderline in some cases (borderline verdicts may flip on a fresh live run; the submitted run is pinned by the cache). Remaining evaluator warnings are mostly missing creative recommendations in creative-themed questions and 48 requests whose test wording the templates do not cover.
+Note: summarized; no credentials appear in this log.

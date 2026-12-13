@@ -1,0 +1,92 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The creative shows a Calico Critters 'Red Roof Cozy Cottage Starter Home' playset, but the specific text 'Country Home' is not visible on screen."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy mentions 'Cozy Cottage playset' but does not contain unboxing or gift-focused wording."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 1.75,
+    "subject_facing": "no_person",
+    "framing": "wide"
+   },
+   {
+    "start_s": 1.75,
+    "end_s": 2.5,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 2.5,
+    "end_s": 4.0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 4.0,
+    "end_s": 5.5,
+    "subject_facing": "three_quarter",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 5.5,
+    "end_s": 7.0,
+    "subject_facing": "no_person",
+    "framing": "wide"
+   },
+   {
+    "start_s": 7.0,
+    "end_s": 8.5,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 8.5,
+    "end_s": 10.5,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 10.5,
+    "end_s": 12.0,
+    "subject_facing": "three_quarter",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 12.0,
+    "end_s": 15.02,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 3.48,
+  "input_tokens": 9016,
+  "output_tokens": 631,
+  "thinking_tokens": 0,
+  "total_tokens": 9647,
+  "attempts": 1,
+  "media": "ad_50:video:frames",
+  "key": "a6fa0bbb350ea05d26c13139",
+  "ts": "2026-12-13T02:08:37Z"
+ }
+}

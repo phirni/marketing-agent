@@ -1,0 +1,50 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy contains the text 'Open on the calendar'."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The media is described as 'text' and no visual checklist is present in the provided information."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy contains 'Schedule a test post' but does not include specific scheduled-post preview wording such as a date, time, or post preview content."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_text_frames",
+  "latency_s": 1.08,
+  "input_tokens": 920,
+  "output_tokens": 163,
+  "thinking_tokens": 0,
+  "total_tokens": 1083,
+  "attempts": 1,
+  "media": "ad_58:text:frames",
+  "key": "71e3ede950792c74078f4963",
+  "ts": "2026-12-13T02:17:49Z"
+ }
+}

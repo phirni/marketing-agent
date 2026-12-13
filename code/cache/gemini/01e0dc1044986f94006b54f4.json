@@ -1,0 +1,83 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video features an animated felt Santa Claus character rather than a live human performer."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      10.01
+     ]
+    ],
+    "evidence": "The entire video consists of an animated graphic card with a felt-style Santa Claus and text."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      10.01
+     ]
+    ],
+    "evidence": "The text 'Search Cadbury Secret Santa' is clearly visible at the bottom of the screen throughout the video."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.25,
+      10.01
+     ]
+    ],
+    "evidence": "The text 'Send a free gift secretly to someone special.' appears on screen starting at 0.25 s."
+   },
+   {
+    "id": "t5",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no physical Postal Service sign visible in the video."
+   },
+   {
+    "id": "t6",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no presenter or physical purple gift message board shown in the video."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 10.01,
+    "subject_facing": "toward_camera",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 3.31,
+  "input_tokens": 19345,
+  "output_tokens": 514,
+  "thinking_tokens": 0,
+  "total_tokens": 19859,
+  "attempts": 1,
+  "media": "ad_23:video:frames",
+  "key": "01e0dc1044986f94006b54f4",
+  "ts": "2026-12-13T02:10:32Z"
+ }
+}

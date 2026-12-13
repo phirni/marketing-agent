@@ -1,0 +1,51 @@
+{
+ "response": {
+  "checks": [
+   {
+    "id": "media_type_single_image",
+    "kind": "media_type",
+    "target": "single image (not video, not gallery)",
+    "window": "played",
+    "value": "image"
+   },
+   {
+    "id": "visual_present_real_hand",
+    "kind": "visual_present",
+    "target": "a real hand (a person's hand, not just a hand-shaped object or illustration) holding the case",
+    "window": "played"
+   },
+   {
+    "id": "visual_present_dark_red_case",
+    "kind": "visual_present",
+    "target": "dark-red case held in the hand",
+    "window": "played"
+   },
+   {
+    "id": "visual_present_camera_cutout",
+    "kind": "visual_present",
+    "target": "visible camera cutout on the case",
+    "window": "played"
+   },
+   {
+    "id": "visual_absent_multiple_colorways",
+    "kind": "visual_absent",
+    "target": "cover showing multiple colorways of the case",
+    "window": "played"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse",
+  "latency_s": 0.74,
+  "input_tokens": 944,
+  "output_tokens": 160,
+  "thinking_tokens": 0,
+  "total_tokens": 1104,
+  "attempts": 1,
+  "media": "",
+  "key": "7be49ad6de14a095764e23bb",
+  "ts": "2026-12-13T02:21:20Z"
+ }
+}

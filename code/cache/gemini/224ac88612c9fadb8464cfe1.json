@@ -1,0 +1,54 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "check_2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.75,
+      4.75
+     ]
+    ],
+    "evidence": "The text 'Send a free gift secretly' appears on a purple sign held by the postal worker."
+   },
+   {
+    "id": "check_3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No search bar or Cadbury Secret Santa search line is present on the screen."
+   },
+   {
+    "id": "check_4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "A live-action human performer acting as a postal worker is visible from approximately 0.50 s to 4.75 s."
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [
+    [
+     0.9,
+     3.6
+    ]
+   ],
+   "music": "yes"
+  }
+ },
+ "usage": {
+  "model": "gemini-3.8-flash",
+  "purpose": "observe_video_C4",
+  "latency_s": 12.98,
+  "input_tokens": 2056,
+  "output_tokens": 250,
+  "thinking_tokens": 0,
+  "total_tokens": 2306,
+  "input_by_modality": {
+   "VIDEO": 1734,
+   "TEXT": 322
+  },
+  "media": "ad_21:video:C4",
+  "key": "224ac88612c9fadb8464cfe1",
+  "ts": "2026-12-13T01:25:37Z"
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      6.02
+     ]
+    ],
+    "evidence": "The ad copy explicitly mentions 'Getting together over the holidays?' and the visuals show festive holiday elements like reindeer, antlers, and a sleigh alongside Red Bull cans."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy mentions 'a participating retailer' but does not mention 'weekend', and the visuals do not contain any weekend-specific messaging."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 2.75,
+    "subject_facing": "three_quarter",
+    "framing": "wide"
+   },
+   {
+    "start_s": 2.75,
+    "end_s": 4.25,
+    "subject_facing": "away_from_camera",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 4.25,
+    "end_s": 6.02,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.29,
+  "input_tokens": 13435,
+  "output_tokens": 365,
+  "thinking_tokens": 0,
+  "total_tokens": 13800,
+  "attempts": 1,
+  "media": "ad_67:video:frames",
+  "key": "69f895a73e7a31010b442932",
+  "ts": "2026-12-13T02:28:23Z"
+ }
+}

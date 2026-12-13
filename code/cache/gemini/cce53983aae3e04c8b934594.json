@@ -1,0 +1,84 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      1.75
+     ]
+    ],
+    "evidence": "The video displays a stack of open-ear earbuds and charging cases on the left side of the screen alongside the text 'COASTAL LIMITED-EDITION COLLECTION'."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      13.04
+     ]
+    ],
+    "evidence": "The light blue over-ear headphones are visible throughout the entire video, both in the product shots and being worn by the model."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 1.75,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 1.75,
+    "end_s": 3.5,
+    "subject_facing": "toward_camera",
+    "framing": "medium"
+   },
+   {
+    "start_s": 3.5,
+    "end_s": 6.0,
+    "subject_facing": "toward_camera",
+    "framing": "wide"
+   },
+   {
+    "start_s": 6.0,
+    "end_s": 8.0,
+    "subject_facing": "three_quarter",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 8.0,
+    "end_s": 9.5,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 9.5,
+    "end_s": 13.04,
+    "subject_facing": "side_profile",
+    "framing": "close_up"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.82,
+  "input_tokens": 17362,
+  "output_tokens": 534,
+  "thinking_tokens": 0,
+  "total_tokens": 17896,
+  "attempts": 1,
+  "media": "ad_124:video:frames",
+  "key": "cce53983aae3e04c8b934594",
+  "ts": "2026-12-13T02:15:27Z"
+ }
+}

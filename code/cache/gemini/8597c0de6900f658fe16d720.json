@@ -1,0 +1,78 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No 'Samsung presents' text is visible in any of the sampled frames."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad focuses on a feature demonstration (Quick Share) rather than a cast-led opening version."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      7.8,
+      11.3
+     ]
+    ],
+    "evidence": "The screen of the Galaxy Z Fold8 is clearly visible, displaying a clock interface and then a photo gallery."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      9.05,
+      11.3
+     ]
+    ],
+    "evidence": "The text 'Quick Share' appears in the top left corner of the screen while the feature is being demonstrated."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 7.8,
+    "end_s": 8.8,
+    "subject_facing": "three_quarter",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 9.05,
+    "end_s": 11.3,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 11.8,
+    "end_s": 11.9,
+    "subject_facing": "side_profile",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.28,
+  "input_tokens": 8207,
+  "output_tokens": 480,
+  "thinking_tokens": 0,
+  "total_tokens": 8687,
+  "attempts": 1,
+  "media": "ad_194:video:frames",
+  "key": "8597c0de6900f658fe16d720",
+  "ts": "2026-12-13T02:26:45Z"
+ }
+}

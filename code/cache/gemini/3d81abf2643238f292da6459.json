@@ -1,0 +1,91 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "A live person is visible acting as a postal worker, but there is no indication of a live performer."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.5,
+      4.5
+     ]
+    ],
+    "evidence": "A male postal worker is visible standing behind the counter holding a sign."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video features a live-action scene rather than an animated-only card."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      6.0
+     ]
+    ],
+    "evidence": "The text 'Cadbury Secret Santa' is clearly visible on the top sign and the window blind."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.0,
+      4.5
+     ]
+    ],
+    "evidence": "The text 'Send a free gift secretly' is displayed on the purple board held by the presenter."
+   },
+   {
+    "id": "t6",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      6.0
+     ]
+    ],
+    "evidence": "The physical sign above the window reads 'Postal Service'."
+   },
+   {
+    "id": "t7",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.0,
+      4.5
+     ]
+    ],
+    "evidence": "The presenter is holding a purple message board with white text."
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 4.11,
+  "input_tokens": 13977,
+  "output_tokens": 535,
+  "thinking_tokens": 0,
+  "total_tokens": 14512,
+  "attempts": 1,
+  "media": "ad_21:video:frames",
+  "key": "3d81abf2643238f292da6459",
+  "ts": "2026-12-13T02:02:06Z"
+ }
+}

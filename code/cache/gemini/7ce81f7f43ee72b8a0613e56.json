@@ -1,0 +1,53 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The candy bars are shown being held in a person's hand against a moving background, rather than as an isolated pack shot."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      1.25
+     ]
+    ],
+    "evidence": "The wrapper text 'Salted Caramel Creme' is clearly legible on the front of the bar."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The flavor labels 'Salted Caramel Creme' and 'Affogato' are clearly legible on the wrappers, and the final shot does not show a labeled bar."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "While hands are shown holding the bars in front of a train background, the final shot showing riders on the train does not show anyone holding a bar."
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.55,
+  "input_tokens": 6351,
+  "output_tokens": 329,
+  "thinking_tokens": 0,
+  "total_tokens": 6680,
+  "attempts": 1,
+  "media": "ad_209:video:frames",
+  "key": "7ce81f7f43ee72b8a0613e56",
+  "ts": "2026-12-13T02:01:27Z"
+ }
+}

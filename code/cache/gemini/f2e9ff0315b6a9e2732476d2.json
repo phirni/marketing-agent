@@ -1,0 +1,50 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy reads 'Schedule a test post / Open on the calendar' with a CTA button 'Schedule a test post'; the calendar is secondary, not the primary message."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "Media type is text only; no checklist visual is present."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy and CTA button both contain the wording 'Schedule a test post', which is scheduled-post preview wording."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_text_frames",
+  "latency_s": 1.23,
+  "input_tokens": 930,
+  "output_tokens": 204,
+  "thinking_tokens": 0,
+  "total_tokens": 1134,
+  "attempts": 1,
+  "media": "ad_58:text:frames",
+  "key": "f2e9ff0315b6a9e2732476d2",
+  "ts": "2026-12-13T02:28:15Z"
+ }
+}

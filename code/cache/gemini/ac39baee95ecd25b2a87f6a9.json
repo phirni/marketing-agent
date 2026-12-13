@@ -1,0 +1,35 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "c3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      2.5,
+      3.8
+     ]
+    ],
+    "evidence": "The on-screen text 'Order ahead in the app' is clearly visible in the frames from 2.50 s to 3.80 s."
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.52,
+  "input_tokens": 10058,
+  "output_tokens": 132,
+  "thinking_tokens": 0,
+  "total_tokens": 10190,
+  "attempts": 1,
+  "media": "ad_192:video:frames",
+  "key": "ac39baee95ecd25b2a87f6a9",
+  "ts": "2026-12-13T02:00:32Z"
+ }
+}

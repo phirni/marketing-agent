@@ -1,0 +1,62 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image shows a large white dresser physically tilted forward with its drawers open, illustrating a tipping hazard."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The image contains a photograph of a person and a physical dresser, not just a text-based comparison asset."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy text explicitly says 'Check your dresser model'."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The visual shows a white dresser leaning forward with multiple drawers pulled open, revealing their contents."
+   },
+   {
+    "id": "t5",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no text visible in the pixels of the image itself."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "toward_camera",
+    "framing": "wide"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.85,
+  "input_tokens": 1167,
+  "output_tokens": 372,
+  "thinking_tokens": 0,
+  "total_tokens": 1539,
+  "attempts": 1,
+  "media": "ad_212:image:frames",
+  "key": "0e4c78440aec8c156d4d934b",
+  "ts": "2026-12-13T02:13:17Z"
+ }
+}

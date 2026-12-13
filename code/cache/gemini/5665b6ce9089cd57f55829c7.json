@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The visual shows a breakdown by AI model (Claude Opus 4.6) and token volume, but does not show a visual breakdown by team, project, or key."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The text 'Claude Opus 4.6' is visible on the screen, representing the provider and model dimension."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.22,
+  "input_tokens": 1174,
+  "output_tokens": 230,
+  "thinking_tokens": 0,
+  "total_tokens": 1404,
+  "attempts": 1,
+  "media": "ad_54:image:frames",
+  "key": "5665b6ce9089cd57f55829c7",
+  "ts": "2026-12-13T02:13:57Z"
+ }
+}

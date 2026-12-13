@@ -1,0 +1,78 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      10.2,
+      11.5
+     ]
+    ],
+    "evidence": "The text 'Highlights' appears as a bold section header in the generated document starting at t=10.20 s."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video shows the automation running in the main view, but no setup dialog or modal window is visible."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      8.7,
+      11.5
+     ]
+    ],
+    "evidence": "The main content area displays a generated draft with the title 'Release notes draft \u2014 August 17\u201321, 2026'."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The view includes both the automation steps (e.g., 'Fetch this week's merged pull requests') and the generated notes, not just the notes."
+   },
+   {
+    "id": "t5",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No setup modal or overlay window is present in the frames."
+   },
+   {
+    "id": "t6",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "Since there is no setup dialog visible, there are no trigger fields shown."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 8.7,
+    "end_s": 11.5,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 5.68,
+  "input_tokens": 5493,
+  "output_tokens": 513,
+  "thinking_tokens": 0,
+  "total_tokens": 6006,
+  "attempts": 1,
+  "media": "ad_203:video:frames",
+  "key": "e2e3a95ff7bec0a19cdf1046",
+  "ts": "2026-12-13T02:06:42Z"
+ }
+}

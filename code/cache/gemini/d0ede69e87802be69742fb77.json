@@ -1,0 +1,66 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      6.02
+     ]
+    ],
+    "evidence": "The video features festive visuals including reindeer antlers, Santa hats, and a sleigh, combined with the ad copy 'Picking up drinks for the weekend?' which frames the product as a multipack for a festive get-together."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      6.02
+     ]
+    ],
+    "evidence": "The ad copy explicitly states 'Check whether the featured Red Bull multipack is available from your retailer', which directly matches the message of weekend retailer availability."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 2.75,
+    "subject_facing": "three_quarter",
+    "framing": "wide"
+   },
+   {
+    "start_s": 2.75,
+    "end_s": 4.25,
+    "subject_facing": "away_from_camera",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 4.25,
+    "end_s": 6.02,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.13,
+  "input_tokens": 9669,
+  "output_tokens": 403,
+  "thinking_tokens": 0,
+  "total_tokens": 10072,
+  "attempts": 1,
+  "media": "ad_68:video:frames",
+  "key": "d0ede69e87802be69742fb77",
+  "ts": "2026-12-13T02:14:17Z"
+ }
+}

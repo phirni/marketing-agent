@@ -1,0 +1,116 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video shows a medium shot of a person running and talking to the camera, rather than a dedicated close-up shot focused solely on the ear fit."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "A full person is visible running down a residential street throughout the entire clip."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "The runner is wearing a blue clip-style earbud on her left ear, which is visible in multiple frames."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "A blue open-ear clip device is clearly visible attached to the outer edge of the person's left ear."
+   },
+   {
+    "id": "t5",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The camera is positioned in front of the runner facing backward at her, rather than a forward-facing perspective of the path ahead."
+   },
+   {
+    "id": "t6",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "The background shows an outdoor residential street with houses, trees, and a clear sky."
+   },
+   {
+    "id": "t7",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The camera angle is primarily a three-quarter front view of the runner, not a direct side-on profile angle."
+   },
+   {
+    "id": "t8",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "The on-screen text 'Signed up for a 5K with my runner sister... accidentally joined training camp' is visible throughout the video."
+   },
+   {
+    "id": "t9",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "The person is actively moving and running forward throughout the entire sequence."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.4,
+    "end_s": 4.4,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.99,
+  "input_tokens": 10566,
+  "output_tokens": 774,
+  "thinking_tokens": 0,
+  "total_tokens": 11340,
+  "attempts": 1,
+  "media": "ad_200:video:frames",
+  "key": "9672a9bb8020b6cf75980c13",
+  "ts": "2026-12-13T02:02:50Z"
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "case_id": "case_378",
+ "request": {
+  "case_id": "case_378",
+  "campaign_id": "campaign_22",
+  "question": "The account team credits a single creative edit for the improvement in fulfilled paid featured-drink orders. What can we claim and where could we repeat it? Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-25",
+  "decision_deadline": "2026-07-27",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_102",
+   "scope_id": "scope_215",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_657"
+   ],
+   "spend": 637.14,
+   "outcome_reports": [
+    "outcome-report_1370"
+   ],
+   "outcomes": 78,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_752"
+   ],
+   "sec": [
+    35,
+    530
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12242207364158585,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_175",
+   "scope_id": "scope_215",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_658"
+   ],
+   "spend": 637.14,
+   "outcome_reports": [
+    "outcome-report_1372"
+   ],
+   "outcomes": 162,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_753"
+   ],
+   "sec": [
+    40,
+    540
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.254261229870986,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_101",
+   "scope_id": "scope_216",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_659"
+   ],
+   "spend": 541.56,
+   "outcome_reports": [
+    "outcome-report_1374"
+   ],
+   "outcomes": 192,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_754"
+   ],
+   "sec": [
+    42,
+    606
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3545313538666076,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_101",
+   "scope_id": "scope_216",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_175",
+   "scope_id": "scope_215",
+   "usd": 135.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_175@scope_215: $135 stopped by budget",
+  "ad_102@scope_215: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_378"
+ ],
+ "creative": {},
+ "ambiguity": null
+}

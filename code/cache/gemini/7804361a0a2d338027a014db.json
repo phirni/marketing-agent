@@ -1,0 +1,66 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The phrase 'Same phones' does not appear anywhere in the on-screen text across the sampled frames."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      8.2,
+      11.5
+     ]
+    ],
+    "evidence": "The text 'for 4 lines' is clearly legible directly below the price starting at t=8.20 s."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      7.7,
+      11.5
+     ]
+    ],
+    "evidence": "The text '$25 mo per line' is clearly legible on screen starting at t=7.70 s."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The creative explicitly displays a starting monthly price of '$25 mo per line', so it is not an unpriced creative."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 7.2,
+    "end_s": 11.6,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.41,
+  "input_tokens": 6787,
+  "output_tokens": 397,
+  "thinking_tokens": 0,
+  "total_tokens": 7184,
+  "attempts": 1,
+  "media": "ad_197:video:frames",
+  "key": "7804361a0a2d338027a014db",
+  "ts": "2026-12-13T02:10:52Z"
+ }
+}

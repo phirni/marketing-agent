@@ -1,0 +1,50 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "chk_01",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video displays a shift scheduling interface with a calendar grid and time-off requests, but no group-chat interface or conversation is visible."
+   },
+   {
+    "id": "chk_02",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video shows a user interacting with a scheduling calendar and approving time off, but no workflow building process is shown."
+   },
+   {
+    "id": "chk_04",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy mentions building a starter workflow and verifying a URL, while the video shows a shift scheduling interface with the text 'One schedule the whole team can see', indicating a mismatch."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 6.3,
+    "end_s": 11.4,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.9,
+  "input_tokens": 9218,
+  "output_tokens": 307,
+  "thinking_tokens": 0,
+  "total_tokens": 9525,
+  "attempts": 1,
+  "media": "ad_198:video:frames",
+  "key": "83953ec2b9fe96ba0bf41bba",
+  "ts": "2026-12-13T02:21:04Z"
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "case_id": "case_361",
+ "request": {
+  "case_id": "case_361",
+  "campaign_id": "campaign_19",
+  "question": "Which creative earns the next $120 when the client is optimizing for first paid delivered eligible app orders and caps the first-order delivery failure rate at 10%? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-21",
+  "decision_deadline": "2026-11-24",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_85",
+   "scope_id": "scope_513",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1095"
+   ],
+   "spend": 708.62,
+   "outcome_reports": [
+    "outcome-report_2276"
+   ],
+   "outcomes": 187,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1164"
+   ],
+   "sec": [
+    87,
+    870
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.26389320086929524,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_86",
+   "scope_id": "scope_513",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1096"
+   ],
+   "spend": 708.62,
+   "outcome_reports": [
+    "outcome-report_2278"
+   ],
+   "outcomes": 132,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1165"
+   ],
+   "sec": [
+    88,
+    1100
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.18627755355479664,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_85",
+   "scope_id": "scope_514",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1097"
+   ],
+   "spend": 885.72,
+   "outcome_reports": [
+    "outcome-report_2280"
+   ],
+   "outcomes": 253,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1166"
+   ],
+   "sec": [
+    90,
+    1000
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2856433184302037,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_85",
+   "scope_id": "scope_514",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_85",
+   "scope_id": "scope_513",
+   "usd": 120.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_85@scope_513: $120 stopped by budget",
+  "ad_86@scope_513: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null
+}

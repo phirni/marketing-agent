@@ -1,0 +1,67 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "train_rider_holding_bar",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "While the background suggests a train interior and a hand holds the bar from 0.00s to 2.50s, no train rider is visibly holding the bar; the final frame at 3.00s shows people on a train but without the bar."
+   },
+   {
+    "id": "not_isolated_pack_shot",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      2.5
+     ]
+    ],
+    "evidence": "The Hershey's bars are shown being held by a hand with long nails from 0.00s to 2.50s, meaning the shots are not isolated pack shots."
+   },
+   {
+    "id": "theme_commuter_story",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy 'Check which featured HERSHEY\u2019S Creme Bars are available at a participating retailer.' and the visuals of a hand holding a bar against a blurred background followed by a dancing scene do not convey a commuter-story theme."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 1.25,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 1.5,
+    "end_s": 2.5,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 3.0,
+    "end_s": 3.1,
+    "subject_facing": "toward_camera",
+    "framing": "wide"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.79,
+  "input_tokens": 6647,
+  "output_tokens": 486,
+  "thinking_tokens": 0,
+  "total_tokens": 7133,
+  "attempts": 1,
+  "media": "ad_209:video:frames",
+  "key": "d00043c06441fe8aaf03369f",
+  "ts": "2026-12-13T02:20:49Z"
+ }
+}

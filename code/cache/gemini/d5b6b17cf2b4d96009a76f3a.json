@@ -1,0 +1,210 @@
+{
+ "response": {
+  "rules": [
+   {
+    "index": 0,
+    "checks": [
+     {
+      "id": "r0_pickup_selector",
+      "kind": "visual_present",
+      "target": "A visible working pickup-time selector",
+      "window": "played"
+     },
+     {
+      "id": "r0_media",
+      "kind": "media_type",
+      "target": "Full-length presentation",
+      "window": "played",
+      "value": "video"
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "checks": [
+     {
+      "id": "r0_postal_sign",
+      "kind": "visual_present",
+      "target": "Physical Postal Service sign",
+      "window": "played"
+     },
+     {
+      "id": "r0_purple_board",
+      "kind": "visual_present",
+      "target": "Presenter's purple gift message board",
+      "window": "played"
+     },
+     {
+      "id": "r0_no_animated_card",
+      "kind": "visual_absent",
+      "target": "Animated-only card",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "checks": [
+     {
+      "id": "r2_rider_holding_bar",
+      "kind": "visual_present",
+      "target": "Train rider visibly holding the bar",
+      "window": "played"
+     },
+     {
+      "id": "r2_no_isolated_pack",
+      "kind": "visual_absent",
+      "target": "Isolated pack shot",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "checks": [
+     {
+      "id": "r3_side_view",
+      "kind": "visual_present",
+      "target": "Side-on view making the position of the blue open-ear clip visible",
+      "window": "played"
+     },
+     {
+      "id": "r3_wearer_moving",
+      "kind": "visual_present",
+      "target": "Wearer moving",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "checks": [
+     {
+      "id": "r4_wrapper_legible",
+      "kind": "onscreen_text_present",
+      "target": "Legible Salted Caramel Creme wrapper",
+      "window": "opening",
+      "opening_seconds": 1
+     },
+     {
+      "id": "r4_no_uncertain_flavor",
+      "kind": "visual_absent",
+      "target": "Lifestyle shot with an uncertain flavor label",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 5,
+    "checks": [
+     {
+      "id": "r5_max_seconds",
+      "kind": "max_played_seconds",
+      "target": "Maximum 4-second video slot",
+      "window": "played",
+      "value": "4"
+     },
+     {
+      "id": "r5_order_ahead",
+      "kind": "onscreen_text_present",
+      "target": "Order-ahead message",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 6,
+    "checks": [
+     {
+      "id": "r6_forward_facing",
+      "kind": "visual_present",
+      "target": "Forward-facing outdoor running footage",
+      "window": "played"
+     },
+     {
+      "id": "r6_training_caption",
+      "kind": "onscreen_text_present",
+      "target": "Training caption",
+      "window": "played"
+     },
+     {
+      "id": "r6_no_side_profile_only",
+      "kind": "visual_absent",
+      "target": "Fit-only side profile",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 7,
+    "checks": [
+     {
+      "id": "r7_cta",
+      "kind": "cta_equals",
+      "target": "Book Now",
+      "window": "played",
+      "value": "Book Now"
+     },
+     {
+      "id": "r7_etech_trim",
+      "kind": "visual_present",
+      "target": "Exact E-Tech Electric trim in the artwork itself",
+      "window": "played"
+     },
+     {
+      "id": "r7_dealer_invitation",
+      "kind": "onscreen_text_present",
+      "target": "Participating-dealer invitation",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 8,
+    "checks": [
+     {
+      "id": "r8_silent",
+      "kind": "audio_silent",
+      "target": "Silent graphic cut",
+      "window": "played"
+     },
+     {
+      "id": "r8_gift_promise",
+      "kind": "onscreen_text_present",
+      "target": "Gift promise",
+      "window": "opening",
+      "opening_seconds": 1
+     },
+     {
+      "id": "r8_secret_santa",
+      "kind": "onscreen_text_present",
+      "target": "Cadbury Secret Santa search line",
+      "window": "opening",
+      "opening_seconds": 1
+     },
+     {
+      "id": "r8_no_live_performer",
+      "kind": "visual_absent",
+      "target": "Live performer",
+      "window": "opening",
+      "opening_seconds": 1
+     }
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse_batch",
+  "latency_s": 2.05,
+  "input_tokens": 1232,
+  "output_tokens": 709,
+  "thinking_tokens": 0,
+  "total_tokens": 1941,
+  "attempts": 1,
+  "media": "",
+  "key": "d5b6b17cf2b4d96009a76f3a",
+  "ts": "2026-12-13T02:01:19Z"
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "response": {
+  "checks": [
+   {
+    "id": "c1",
+    "kind": "audio_silent",
+    "target": "silent graphic cut",
+    "window": "played"
+   },
+   {
+    "id": "c2",
+    "kind": "onscreen_text_present",
+    "target": "gift promise",
+    "window": "opening",
+    "opening_seconds": 1
+   },
+   {
+    "id": "c3",
+    "kind": "onscreen_text_present",
+    "target": "Cadbury Secret Santa search line",
+    "window": "opening",
+    "opening_seconds": 1
+   },
+   {
+    "id": "c4",
+    "kind": "visual_absent",
+    "target": "live performer",
+    "window": "opening",
+    "opening_seconds": 1
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse",
+  "latency_s": 0.97,
+  "input_tokens": 570,
+  "output_tokens": 107,
+  "thinking_tokens": 0,
+  "total_tokens": 677,
+  "attempts": 1,
+  "media": "",
+  "key": "a6f2b5c867370d38b2ebb50b",
+  "ts": "2026-12-13T02:00:07Z"
+ }
+}

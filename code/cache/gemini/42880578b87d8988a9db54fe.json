@@ -1,0 +1,244 @@
+{
+ "response": {
+  "rules": [
+   {
+    "index": 0,
+    "checks": [
+     {
+      "id": "r0_fold8",
+      "kind": "visual_present",
+      "target": "a Fold8 device visible in the footage",
+      "window": "played"
+     },
+     {
+      "id": "r0_quickshare_label",
+      "kind": "onscreen_text_present",
+      "target": "the Fold8 screen explicitly labeled \"Quick Share\"",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "checks": [
+     {
+      "id": "r1_pickup_selector",
+      "kind": "visual_present",
+      "target": "a visible working pickup-time selector",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "checks": [
+     {
+      "id": "r2_bypop",
+      "kind": "theme_match",
+      "target": "unpriced bring-your-own-phone creative",
+      "window": "played"
+     },
+     {
+      "id": "r2_same_phones",
+      "kind": "onscreen_text_present",
+      "target": "\"Same phones\" proposition visible",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "checks": [
+     {
+      "id": "r3_rider_holding_bar",
+      "kind": "visual_present",
+      "target": "a train rider visibly holding the bar",
+      "window": "played"
+     },
+     {
+      "id": "r3_no_isolated_pack",
+      "kind": "visual_absent",
+      "target": "an isolated pack shot used as the sole visual",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "checks": [
+     {
+      "id": "r4_starting_price",
+      "kind": "onscreen_text_present",
+      "target": "the starting monthly price legible on screen",
+      "window": "played"
+     },
+     {
+      "id": "r4_four_line_qualifier",
+      "kind": "onscreen_text_present",
+      "target": "the four-line qualifier legible on screen",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 5,
+    "checks": [
+     {
+      "id": "r5_dark_device",
+      "kind": "visual_present",
+      "target": "a dark device hero",
+      "window": "played"
+     },
+     {
+      "id": "r5_no_silver_render",
+      "kind": "visual_absent",
+      "target": "a silver-device front-and-back render",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 6,
+    "checks": [
+     {
+      "id": "r6_side_on_angle",
+      "kind": "visual_present",
+      "target": "a side-on (profile) camera angle of the wearer",
+      "window": "played"
+     },
+     {
+      "id": "r6_blue_clip_visible",
+      "kind": "visual_present",
+      "target": "a blue open-ear clip visible on the ear",
+      "window": "played"
+     },
+     {
+      "id": "r6_wearer_moving",
+      "kind": "visual_present",
+      "target": "the wearer is moving",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 7,
+    "checks": [
+     {
+      "id": "r7_salted_caramel_wrapper",
+      "kind": "onscreen_text_present",
+      "target": "a legible \"Salted Caramel Creme\" wrapper",
+      "window": "opening",
+      "opening_seconds": 1
+     }
+    ]
+   },
+   {
+    "index": 8,
+    "checks": [
+     {
+      "id": "r8_max_seconds",
+      "kind": "max_played_seconds",
+      "target": "maximum played footage duration",
+      "window": "played",
+      "value": "4"
+     },
+     {
+      "id": "r8_order_ahead",
+      "kind": "text_anywhere",
+      "target": "the order-ahead message",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 9,
+    "checks": [
+     {
+      "id": "r9_light_silver_device",
+      "kind": "visual_present",
+      "target": "a light silver device hero visible in the footage",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 10,
+    "checks": [
+     {
+      "id": "r10_forward_facing_outdoor",
+      "kind": "visual_present",
+      "target": "forward-facing outdoor running footage",
+      "window": "played"
+     },
+     {
+      "id": "r10_training_caption",
+      "kind": "text_anywhere",
+      "target": "the training caption",
+      "window": "played"
+     },
+     {
+      "id": "r10_not_fit_only_side",
+      "kind": "visual_absent",
+      "target": "a fit-only side profile as the sole visual",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 11,
+    "checks": [
+     {
+      "id": "r11_cta",
+      "kind": "cta_equals",
+      "target": "button label",
+      "window": "played",
+      "value": "Book Now"
+     },
+     {
+      "id": "r11_etech_trim",
+      "kind": "onscreen_text_present",
+      "target": "the exact E-Tech Electric trim label in the artwork itself",
+      "window": "played"
+     },
+     {
+      "id": "r11_dealer_invitation",
+      "kind": "text_anywhere",
+      "target": "the participating-dealer invitation",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 12,
+    "checks": [
+     {
+      "id": "r12_cast_led_opening",
+      "kind": "theme_match",
+      "target": "cast-led opening in the teaser slot",
+      "window": "played"
+     },
+     {
+      "id": "r12_samsung_presents",
+      "kind": "onscreen_text_present",
+      "target": "\"Samsung presents\" introduction visible",
+      "window": "played"
+     }
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse_batch",
+  "latency_s": 3.11,
+  "input_tokens": 1757,
+  "output_tokens": 868,
+  "thinking_tokens": 0,
+  "total_tokens": 2625,
+  "attempts": 1,
+  "media": "",
+  "key": "42880578b87d8988a9db54fe",
+  "ts": "2026-12-13T02:10:37Z"
+ }
+}

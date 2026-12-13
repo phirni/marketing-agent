@@ -1,0 +1,67 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video shows only a single person at a time; there is no family present at the table."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "While a table is visible, there is no shared meal or food on it; only a single mug is present."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      7.4,
+      9.4
+     ]
+    ],
+    "evidence": "A solo man is shown standing at a kitchen counter preparing and drinking a green smoothie."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 4.9,
+    "end_s": 7.4,
+    "subject_facing": "toward_camera",
+    "framing": "medium"
+   },
+   {
+    "start_s": 7.4,
+    "end_s": 9.9,
+    "subject_facing": "side_profile",
+    "framing": "medium"
+   },
+   {
+    "start_s": 9.9,
+    "end_s": 10.4,
+    "subject_facing": "toward_camera",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.06,
+  "input_tokens": 9173,
+  "output_tokens": 395,
+  "thinking_tokens": 0,
+  "total_tokens": 9568,
+  "attempts": 1,
+  "media": "ad_220:video:frames",
+  "key": "16cf908c2c6dd4e2cb254915",
+  "ts": "2026-12-13T02:17:18Z"
+ }
+}

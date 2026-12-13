@@ -1,0 +1,31 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The text 'See spend by team, project or key where available.' is visible on the image."
+   }
+  ],
+  "shots": [],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 0.85,
+  "input_tokens": 1171,
+  "output_tokens": 103,
+  "thinking_tokens": 0,
+  "total_tokens": 1274,
+  "attempts": 1,
+  "media": "ad_54:image:frames",
+  "key": "9a60033de734032c7edcd76d",
+  "ts": "2026-12-13T02:20:23Z"
+ }
+}

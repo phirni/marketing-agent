@@ -1,0 +1,77 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video shows a woman holding a drink and then a hand holding a phone, but no app interface or pickup-time selector is visible on screen."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      3.9
+     ]
+    ],
+    "evidence": "The video creative is shown alongside the ad copy 'Order in the Starbucks app...' and the 'Learn More' CTA button."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      3.9
+     ]
+    ],
+    "evidence": "The video plays from 0.00s to 3.90s, which represents the full duration of the asset provided."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      2.5,
+      3.9
+     ]
+    ],
+    "evidence": "The text 'Order ahead in the app' appears on screen from 2.50s to 3.90s, and the phrase 'Order in the Starbucks app' is in the ad copy."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 2.5,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 2.5,
+    "end_s": 3.9,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.43,
+  "input_tokens": 10561,
+  "output_tokens": 425,
+  "thinking_tokens": 0,
+  "total_tokens": 10986,
+  "attempts": 1,
+  "media": "ad_192:video:frames",
+  "key": "defe9baf5366df254cef10fa",
+  "ts": "2026-12-13T02:24:09Z"
+ }
+}

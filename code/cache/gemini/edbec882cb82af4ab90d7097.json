@@ -1,0 +1,72 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The visual shows a single presenter speaking directly to the camera in a solo shot, rather than a framing depicting a discussion or conversation."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The presenter is wearing a dark navy or black sweater, not a green sweater."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy and visuals present a direct instructional message ('Open the assigned starter repository...') rather than an interview excerpt or dialogue teaser."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      2.9
+     ]
+    ],
+    "evidence": "An open laptop with an Apple logo is clearly visible on the desk in front of the presenter in all frames."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      2.9
+     ]
+    ],
+    "evidence": "The presenter is seated at a desk with the open laptop positioned directly in front of him, looking towards it and the camera."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 3.0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.44,
+  "input_tokens": 5576,
+  "output_tokens": 452,
+  "thinking_tokens": 0,
+  "total_tokens": 6028,
+  "attempts": 1,
+  "media": "ad_207:video:frames",
+  "key": "edbec882cb82af4ab90d7097",
+  "ts": "2026-12-13T02:27:27Z"
+ }
+}

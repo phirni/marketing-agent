@@ -1,0 +1,56 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The text 'for Financial Services' is not visible on the guide cover or anywhere else in the image."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The edition name 'API Platform Engineering' is visible in orange text on the cover of the guide."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The guide cover explicitly says 'API Platform Engineering', not Financial Services."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The guide cover is titled 'API Platform Engineering: From API Sprawl to Governed by Default'."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.41,
+  "input_tokens": 1331,
+  "output_tokens": 234,
+  "thinking_tokens": 0,
+  "total_tokens": 1565,
+  "attempts": 1,
+  "media": "ad_211:image:frames",
+  "key": "8f4aedc9487c24a1e00df717",
+  "ts": "2026-12-13T02:17:07Z"
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "case_id": "case_492",
+ "request": {
+  "case_id": "case_492",
+  "campaign_id": "campaign_26",
+  "question": "Which additional spend can we actually use for net contribution from retained Coastal Collection orders before the next operating cutoff? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-18",
+  "decision_deadline": "2026-06-21",
+  "budget_usd": "155",
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": "42.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {
+  "*": 42.0
+ },
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_123",
+   "scope_id": "scope_966",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": "ad-limit_387",
+   "pair_cap": 0.0,
+   "deliveries": [
+    "delivery_1787"
+   ],
+   "spend": 943.32,
+   "outcome_reports": [
+    "outcome-report_3754"
+   ],
+   "outcomes": 276,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1856"
+   ],
+   "sec": [
+    24,
+    504
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 11.288512911843277,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_124",
+   "scope_id": "scope_967",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": "ad-limit_389",
+   "pair_cap": 77.0,
+   "deliveries": [
+    "delivery_1788"
+   ],
+   "spend": 943.32,
+   "outcome_reports": [
+    "outcome-report_3756"
+   ],
+   "outcomes": 204,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1857"
+   ],
+   "sec": [
+    12,
+    276
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 8.082813891362422,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_123",
+   "scope_id": "scope_966",
+   "why": "ad limit ad-limit_387 allows $0"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_124",
+   "scope_id": "scope_967",
+   "usd": 77.0,
+   "reason": "stopped by ad limit ad-limit_389",
+   "projected": null
+  }
+ ],
+ "unallocated": 78.0,
+ "blockers": [
+  "ad_124@scope_967: $77 stopped by ad limit ad-limit_389"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null
+}

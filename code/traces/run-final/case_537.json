@@ -1,0 +1,137 @@
+{
+ "case_id": "case_537",
+ "request": {
+  "case_id": "case_537",
+  "campaign_id": "campaign_12",
+  "question": "The latest performance deck credits one creative for attended qualified demos. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-14",
+  "decision_deadline": "2026-01-18",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "20"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_54",
+   "scope_id": "scope_996",
+   "eligible": true,
+   "scope_cap": 65.0,
+   "limit_id": "ad-limit_414",
+   "pair_cap": 65.0,
+   "deliveries": [
+    "delivery_1829"
+   ],
+   "spend": 480.15,
+   "outcome_reports": [
+    "outcome-report_3844"
+   ],
+   "outcomes": 35,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1898"
+   ],
+   "sec": [
+    46,
+    256
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.07289388732687702,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_55",
+   "scope_id": "scope_996",
+   "eligible": true,
+   "scope_cap": 65.0,
+   "limit_id": "ad-limit_415",
+   "pair_cap": 65.0,
+   "deliveries": [
+    "delivery_1830"
+   ],
+   "spend": 480.15,
+   "outcome_reports": [
+    "outcome-report_3846"
+   ],
+   "outcomes": 65,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1899"
+   ],
+   "sec": [
+    21,
+    135
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1353743621784859,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_55",
+   "scope_id": "scope_997",
+   "eligible": true,
+   "scope_cap": 35.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1831"
+   ],
+   "spend": 510.15,
+   "outcome_reports": [
+    "outcome-report_3848"
+   ],
+   "outcomes": 20,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1900"
+   ],
+   "sec": [
+    51,
+    288
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.039204155640497895,
+   "notes": []
+  }
+ ],
+ "excluded": [],
+ "allocations": [
+  {
+   "ad_id": "ad_55",
+   "scope_id": "scope_996",
+   "usd": 65.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_55",
+   "scope_id": "scope_997",
+   "usd": 35.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  }
+ ],
+ "unallocated": 30.0,
+ "blockers": [
+  "ad_55@scope_996: $65 stopped by placement cap",
+  "ad_54@scope_996: nothing left (placement cap)",
+  "ad_55@scope_997: $35 stopped by placement cap"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null
+}

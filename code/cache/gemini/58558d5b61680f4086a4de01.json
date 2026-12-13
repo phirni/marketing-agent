@@ -1,0 +1,50 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy mentions 'Schedule a test post' and 'Scheduling checklist' but contains no calendar-first text proof (no calendar icon, date picker, or calendar-related wording)."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The media is text-only; no visual checklist (checkboxes, tick marks, or list items) is present."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy contains the exact phrase 'Open on the scheduled post preview', which is scheduled-post preview wording."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_text_frames",
+  "latency_s": 1.59,
+  "input_tokens": 898,
+  "output_tokens": 213,
+  "thinking_tokens": 0,
+  "total_tokens": 1111,
+  "attempts": 1,
+  "media": "ad_61:text:frames",
+  "key": "58558d5b61680f4086a4de01",
+  "ts": "2026-12-13T02:14:05Z"
+ }
+}

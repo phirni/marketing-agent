@@ -1,0 +1,97 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy and on-screen text refer to the 'Cozy Cottage playset' and 'Red Roof Cozy Cottage Starter Home', with no mention of a 'Country Home' playset."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      15.02
+     ]
+    ],
+    "evidence": "The ad copy explicitly says 'Take a closer look at the Cozy Cottage playset', which fits the description of Cozy Cottage-focused copy."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 1.75,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 1.75,
+    "end_s": 2.5,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 2.5,
+    "end_s": 4.0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 4.0,
+    "end_s": 5.5,
+    "subject_facing": "three_quarter",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 5.5,
+    "end_s": 7.0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 7.0,
+    "end_s": 8.5,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 8.5,
+    "end_s": 10.5,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 10.5,
+    "end_s": 12.0,
+    "subject_facing": "three_quarter",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 12.0,
+    "end_s": 15.02,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 3.13,
+  "input_tokens": 9130,
+  "output_tokens": 669,
+  "thinking_tokens": 0,
+  "total_tokens": 9799,
+  "attempts": 1,
+  "media": "ad_50:video:frames",
+  "key": "731709d2979f380c576bf71b",
+  "ts": "2026-12-13T02:17:38Z"
+ }
+}

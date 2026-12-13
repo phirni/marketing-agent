@@ -1,0 +1,415 @@
+[
+ {
+  "item": "cadbury_21",
+  "case": "case_237",
+  "limit": "ad-limit_677",
+  "active_limit": "ad-limit_677",
+  "type": "silent_cut",
+  "expected": "fail",
+  "got": "fail",
+  "window": [
+   0.0,
+   6.059
+  ],
+  "seconds": 0.0,
+  "checks": [
+   {
+    "kind": "audio_silent",
+    "target": "Silent graphic cut",
+    "window": "played",
+    "result": "fail",
+    "method": "python-ffmpeg",
+    "evidence": "audio peaks at 0 dB in 0.00-6.06 s"
+   },
+   {
+    "kind": "onscreen_text_present",
+    "target": "Gift promise",
+    "window": "opening",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "The presenter holds a purple board with the text 'Send a free gift secretly'. at 1.00-4.50s"
+   },
+   {
+    "kind": "onscreen_text_present",
+    "target": "Cadbury Secret Santa search line",
+    "window": "opening",
+    "result": "fail",
+    "method": "gemini:C4",
+    "evidence": "The on-screen text displays 'Cadbury Secret Santa Postal Service' and 'Send a free gift secretly', but no search line is visible."
+   },
+   {
+    "kind": "visual_absent",
+    "target": "Live performer",
+    "window": "opening",
+    "result": "fail",
+    "method": "gemini:C4",
+    "evidence": "A live-action man in a grey vest is visible behind the counter. at 0.50-4.50s"
+   }
+  ]
+ },
+ {
+  "item": "cadbury_21",
+  "case": "case_614",
+  "limit": "ad-limit_680",
+  "active_limit": "ad-limit_680",
+  "type": "visual_cue_in_window",
+  "expected": "pass",
+  "got": "pass",
+  "window": [
+   0.0,
+   6.059
+  ],
+  "seconds": 0.0,
+  "checks": [
+   {
+    "kind": "visual_present",
+    "target": "Physical Postal Service sign",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "A purple sign reading 'Cadbury Secret Santa Postal Service' is visible above the window throughout the video. at 0.00-6.00s"
+   },
+   {
+    "kind": "visual_present",
+    "target": "Presenter's purple gift message board",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "The presenter holds up a purple board with white text. at 1.00-4.50s"
+   },
+   {
+    "kind": "visual_absent",
+    "target": "Animated-only card",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "The video features a live-action presenter and a physical set rather than an animated-only card."
+   }
+  ]
+ },
+ {
+  "item": "cadbury_23",
+  "case": "case_237",
+  "limit": "ad-limit_674",
+  "active_limit": "ad-limit_674",
+  "type": "silent_cut",
+  "expected": "pass",
+  "got": "pass",
+  "window": [
+   0.0,
+   10.005
+  ],
+  "seconds": 0.0,
+  "checks": [
+   {
+    "kind": "audio_silent",
+    "target": "Silent graphic cut",
+    "window": "played",
+    "result": "pass",
+    "method": "python-ffmpeg",
+    "evidence": "no audio above -50 dB in 0.00-10.01 s (peak -91 dB)"
+   },
+   {
+    "kind": "onscreen_text_present",
+    "target": "Gift promise",
+    "window": "opening",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "The text 'Send a free gift secretly to someone special.' appears at the top of the screen starting at 0.25s. at 0.25-10.01s"
+   },
+   {
+    "kind": "onscreen_text_present",
+    "target": "Cadbury Secret Santa search line",
+    "window": "opening",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "The text 'Search Cadbury Secret Santa' is clearly visible at the bottom of the screen in all frames. at 0.00-10.01s"
+   },
+   {
+    "kind": "visual_absent",
+    "target": "Live performer",
+    "window": "opening",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "No live human performer is visible in the video; only an animated Santa Claus character is shown."
+   }
+  ]
+ },
+ {
+  "item": "cadbury_23",
+  "case": "case_614",
+  "limit": "ad-limit_683",
+  "active_limit": "ad-limit_683",
+  "type": "visual_cue_in_window",
+  "expected": "fail",
+  "got": "fail",
+  "window": [
+   0.0,
+   10.005
+  ],
+  "seconds": 0.0,
+  "checks": [
+   {
+    "kind": "visual_present",
+    "target": "Physical Postal Service sign",
+    "window": "played",
+    "result": "fail",
+    "method": "gemini:C4",
+    "evidence": "There is no physical Postal Service sign visible in any of the frames."
+   },
+   {
+    "kind": "visual_present",
+    "target": "Presenter's purple gift message board",
+    "window": "played",
+    "result": "fail",
+    "method": "gemini:C4",
+    "evidence": "There is no presenter or physical purple gift message board visible in the video."
+   },
+   {
+    "kind": "visual_absent",
+    "target": "Animated-only card",
+    "window": "played",
+    "result": "fail",
+    "method": "gemini:C4",
+    "evidence": "The entire video consists of an animated graphic card with a purple background, animated snow, and an animated Santa Claus character. at 0.00-10.01s"
+   }
+  ]
+ },
+ {
+  "item": "hershey_209",
+  "case": "case_86",
+  "limit": "ad-limit_868",
+  "active_limit": "ad-limit_868",
+  "type": "brief_visual_cue_in_window",
+  "expected": "fail",
+  "got": "fail",
+  "window": [
+   0.0,
+   3.1
+  ],
+  "seconds": 0.0,
+  "checks": [
+   {
+    "kind": "visual_present",
+    "target": "Train rider visibly holding the bar",
+    "window": "played",
+    "result": "fail",
+    "method": "gemini:C4",
+    "evidence": "While hands are shown holding the bars in front of a train background, the final shot showing riders on the train does not show anyone holding a bar."
+   },
+   {
+    "kind": "visual_absent",
+    "target": "Isolated pack shot",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "The candy bars are shown being held in a person's hand against a moving background, rather than as an isolated pack shot."
+   }
+  ]
+ },
+ {
+  "item": "hershey_209",
+  "case": "case_397",
+  "limit": "ad-limit_874",
+  "active_limit": "ad-limit_874",
+  "type": "brief_visual_cue_in_window",
+  "expected": "pass",
+  "got": "pass",
+  "window": [
+   0.0,
+   3.1
+  ],
+  "seconds": 0.0,
+  "checks": [
+   {
+    "kind": "onscreen_text_present",
+    "target": "Legible Salted Caramel Creme wrapper",
+    "window": "opening",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "The wrapper text 'Salted Caramel Creme' is clearly legible on the front of the bar. at 0.00-1.25s"
+   },
+   {
+    "kind": "visual_absent",
+    "target": "Lifestyle shot with an uncertain flavor label",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "The flavor labels 'Salted Caramel Creme' and 'Affogato' are clearly legible on the wrappers, and the final shot does not show a labeled bar."
+   }
+  ]
+ },
+ {
+  "item": "sbux_192",
+  "case": "case_249",
+  "limit": "ad-limit_771",
+  "active_limit": "ad-limit_771",
+  "type": "brief_visual_cue_in_window",
+  "expected": "pass",
+  "got": "pass",
+  "window": [
+   0.0,
+   3.9
+  ],
+  "seconds": 0.0,
+  "checks": [
+   {
+    "kind": "max_played_seconds",
+    "target": "Maximum 4-second video slot",
+    "window": "played",
+    "result": "pass",
+    "method": "python",
+    "evidence": "played 0.00-3.90 s = 3.90 s vs max 4 s"
+   },
+   {
+    "kind": "onscreen_text_present",
+    "target": "Order-ahead message",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "The on-screen text 'Order ahead in the app' is clearly visible in the frames from 2.50 s to 3.80 s. at 2.50-3.80s"
+   }
+  ]
+ },
+ {
+  "item": "sbux_192",
+  "case": "case_394",
+  "limit": "ad-limit_777",
+  "active_limit": "ad-limit_777",
+  "type": "brief_visual_cue_in_window",
+  "expected": "fail",
+  "got": "fail",
+  "window": [
+   0.0,
+   3.9
+  ],
+  "seconds": 0.0,
+  "checks": [
+   {
+    "kind": "visual_present",
+    "target": "A visible working pickup-time selector",
+    "window": "played",
+    "result": "fail",
+    "method": "gemini:C4",
+    "evidence": "The video shows a person holding a physical phone and a drink cup, but no app interface or pickup-time selector is visible on the screen."
+   },
+   {
+    "kind": "media_type",
+    "target": "Full-length presentation",
+    "window": "played",
+    "result": "pass",
+    "method": "python",
+    "evidence": "served media is video"
+   }
+  ]
+ },
+ {
+  "item": "renault_75",
+  "case": "case_625",
+  "limit": "ad-limit_695",
+  "active_limit": "ad-limit_695",
+  "type": "artwork_text",
+  "expected": "fail",
+  "got": "fail",
+  "window": null,
+  "seconds": 0.0,
+  "checks": [
+   {
+    "kind": "cta_equals",
+    "target": "Book Now",
+    "window": "played",
+    "result": "fail",
+    "method": "python",
+    "evidence": "served CTA is 'Learn More'"
+   },
+   {
+    "kind": "visual_present",
+    "target": "Exact E-Tech Electric trim in the artwork itself",
+    "window": "played",
+    "result": "fail",
+    "method": "gemini:C",
+    "evidence": "The text on the image reads 'RENAULT KANGOO VAN' and 'KANGOO VAN', but does not contain the words 'E-Tech Electric'."
+   },
+   {
+    "kind": "onscreen_text_present",
+    "target": "Participating-dealer invitation",
+    "window": "played",
+    "result": "fail",
+    "method": "gemini:C",
+    "evidence": "There is no text on the image inviting the viewer to a participating dealer."
+   }
+  ]
+ },
+ {
+  "item": "jbl_200",
+  "case": "case_71",
+  "limit": "ad-limit_819",
+  "active_limit": "ad-limit_819",
+  "type": "visual_cue_in_window",
+  "expected": "pass",
+  "got": "pass",
+  "window": [
+   0.4,
+   4.4
+  ],
+  "seconds": 0.0,
+  "checks": [
+   {
+    "kind": "visual_present",
+    "target": "Forward-facing outdoor running footage",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "The wearer is shown running forward along a residential street with houses and trees in the background. at 0.40-4.40s"
+   },
+   {
+    "kind": "onscreen_text_present",
+    "target": "Training caption",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "The on-screen text reads 'Signed up for a 5K with my runner sister... accidentally joined training camp'. at 0.40-4.40s"
+   },
+   {
+    "kind": "visual_absent",
+    "target": "Fit-only side profile",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "The video shows a three-quarter angled view of the wearer's face and upper body rather than a strict, fit-only side profile."
+   }
+  ]
+ },
+ {
+  "item": "jbl_200",
+  "case": "case_192",
+  "limit": "ad-limit_825",
+  "active_limit": "ad-limit_825",
+  "type": "visual_cue_in_window",
+  "expected": "fail",
+  "got": "pass",
+  "window": [
+   0.4,
+   4.4
+  ],
+  "seconds": 0.0,
+  "checks": [
+   {
+    "kind": "visual_present",
+    "target": "Side-on view making the position of the blue open-ear clip visible",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "The blue open-ear clip is clearly visible on the side of the wearer's ear throughout the video. at 0.40-4.40s"
+   },
+   {
+    "kind": "visual_present",
+    "target": "Wearer moving",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "The wearer is actively moving her arms and body in a running motion across all frames. at 0.40-4.40s"
+   }
+  ]
+ }
+]

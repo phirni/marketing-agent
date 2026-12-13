@@ -1,0 +1,89 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video features an animated illustration of Santa Claus, but no live human performer is visible."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No human presenter is shown in the video; only an animated Santa character is present."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      10.01
+     ]
+    ],
+    "evidence": "The entire video consists of an animated graphic card with moving text and an animated Santa character."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      10.01
+     ]
+    ],
+    "evidence": "The text 'Search Cadbury Secret Santa' is clearly visible at the bottom of the screen throughout the video."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.25,
+      10.01
+     ]
+    ],
+    "evidence": "The text 'Send a free gift secretly to someone special.' appears at the top of the screen starting at 0.25s."
+   },
+   {
+    "id": "t6",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no physical Postal Service sign visible in the video frames."
+   },
+   {
+    "id": "t7",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "While the background is purple, there is no distinct gift message board shown."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 10.01,
+    "subject_facing": "toward_camera",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.63,
+  "input_tokens": 19305,
+  "output_tokens": 577,
+  "thinking_tokens": 0,
+  "total_tokens": 19882,
+  "attempts": 1,
+  "media": "ad_23:video:frames",
+  "key": "28720b789dd5d4b25f08d0ef",
+  "ts": "2026-12-13T02:03:05Z"
+ }
+}

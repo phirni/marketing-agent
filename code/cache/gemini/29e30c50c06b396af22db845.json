@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy explicitly mentions 'Download the NVIDIA DGX guide' and the visual shows server racks, which together convey an AI factory infrastructure guide message."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy explicitly states 'explore cost and capacity considerations', which matches the cost and capacity sizing guide message."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 1,
+    "subject_facing": "no_person",
+    "framing": "wide"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.04,
+  "input_tokens": 1288,
+  "output_tokens": 222,
+  "thinking_tokens": 0,
+  "total_tokens": 1510,
+  "attempts": 1,
+  "media": "ad_47:image:frames",
+  "key": "29e30c50c06b396af22db845",
+  "ts": "2026-12-13T02:17:32Z"
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The image shows models wearing PUMA clothing and shoes in a room setting, but there are no visual elements specifically indicating an 'early-access drop' (such as countdown timers, 'exclusive' badges, or vault imagery)."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy text explicitly contains the phrase 'Looking for early-access drops?'."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The image does not show a mobile phone, a user interface, or a person browsing an app; it is a lifestyle shot of two models."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy text explicitly contains the phrase 'Check what\u2019s available in the PUMA app before placing your first order'."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "toward_camera",
+    "framing": "wide"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.44,
+  "input_tokens": 1120,
+  "output_tokens": 362,
+  "thinking_tokens": 0,
+  "total_tokens": 1482,
+  "attempts": 1,
+  "media": "ad_97:image:frames",
+  "key": "3fe6646297384e77263f9c92",
+  "ts": "2026-12-13T02:14:25Z"
+ }
+}

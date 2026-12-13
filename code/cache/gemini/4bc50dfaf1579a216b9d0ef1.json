@@ -1,0 +1,74 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The text 'Milk tea with Cap' appears at the bottom of the image."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The image displays a Da Hong Pao tea drink and a swatch of tea liquid, but no matcha presentation is visible."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The cup shown has a brown cocoa-dusted top, not a green top."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The main drink featured is a milk tea, not a matcha drink."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "A single cup with a brown cocoa-dusted top is shown in the center."
+   },
+   {
+    "id": "t6",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "A polaroid-style image showing the Da Hong Pao tea liquid is labeled 'Da Hong Pao tea'."
+   },
+   {
+    "id": "t7",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "Only one served drink cup is visible in the image."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 2.13,
+  "input_tokens": 1215,
+  "output_tokens": 489,
+  "thinking_tokens": 0,
+  "total_tokens": 1704,
+  "attempts": 1,
+  "media": "ad_102:image:frames",
+  "key": "4bc50dfaf1579a216b9d0ef1",
+  "ts": "2026-12-13T02:05:23Z"
+ }
+}

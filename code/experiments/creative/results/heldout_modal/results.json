@@ -1,0 +1,489 @@
+[
+ {
+  "item": "sbux_193",
+  "case": "case_249",
+  "limit": "ad-limit_772",
+  "active_limit": "ad-limit_772",
+  "type": "heldout:compliance/motion/late_cta",
+  "expected": "fail",
+  "got": "fail",
+  "window": [
+   0.0,
+   10.005
+  ],
+  "seconds": 0.0,
+  "checks": [
+   {
+    "kind": "max_played_seconds",
+    "target": "maximum played footage duration",
+    "window": "played",
+    "result": "fail",
+    "method": "python",
+    "evidence": "played 0.00-10.01 s = 10.01 s vs max 4 s"
+   },
+   {
+    "kind": "text_anywhere",
+    "target": "order-ahead message",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "The text 'Order ahead in the app' is displayed on screen. at 2.50-4.50s"
+   }
+  ]
+ },
+ {
+  "item": "sbux_193",
+  "case": "case_394",
+  "limit": "ad-limit_778",
+  "active_limit": "ad-limit_778",
+  "type": "heldout:compliance/motion/late_cta",
+  "expected": "pass",
+  "got": "pass",
+  "window": [
+   0.0,
+   10.005
+  ],
+  "seconds": 0.0,
+  "checks": [
+   {
+    "kind": "visual_present",
+    "target": "a working pickup-time selector visible in the creative",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "A UI element labeled 'Pickup time' with a dropdown menu showing options like 'ASAP in 3-6 mins' and '11:10-11:15' is visible on screen. at 5.00-7.50s"
+   },
+   {
+    "kind": "media_type",
+    "target": "full-length presentation video",
+    "window": "played",
+    "result": "pass",
+    "method": "python",
+    "evidence": "served media is video"
+   }
+  ]
+ },
+ {
+  "item": "jbl_201",
+  "case": "case_71",
+  "limit": "ad-limit_820",
+  "active_limit": "ad-limit_820",
+  "type": "heldout:compliance/motion/audio/late_cta",
+  "expected": "fail",
+  "got": "fail",
+  "window": [
+   31.7,
+   35.8
+  ],
+  "seconds": 0.0,
+  "checks": [
+   {
+    "kind": "theme_match",
+    "target": "forward-facing outdoor running footage (training-story version)",
+    "window": "played",
+    "result": "pass",
+    "method": "model-shot-log+python",
+    "evidence": "shot log: three_quarter/toward_camera at 31.70-31.70s, 35.20-35.70s"
+   },
+   {
+    "kind": "visual_absent",
+    "target": "fit-only side profile of the runner",
+    "window": "played",
+    "result": "fail",
+    "method": "model-shot-log+python",
+    "evidence": "shot log: side_profile at 32.70-33.20s, 33.45-34.70s"
+   },
+   {
+    "kind": "text_anywhere",
+    "target": "training caption",
+    "window": "played",
+    "result": "fail",
+    "method": "gemini:C4",
+    "evidence": "There is no training caption visible on the screen, nor does the ad copy contain a specific training caption."
+   }
+  ]
+ },
+ {
+  "item": "jbl_201",
+  "case": "case_192",
+  "limit": "ad-limit_826",
+  "active_limit": "ad-limit_826",
+  "type": "heldout:compliance/motion/audio/late_cta",
+  "expected": "pass",
+  "got": "pass",
+  "window": [
+   31.7,
+   35.8
+  ],
+  "seconds": 0.0,
+  "checks": [
+   {
+    "kind": "visual_present",
+    "target": "side-on (profile) camera angle of the wearer",
+    "window": "played",
+    "result": "pass",
+    "method": "model-shot-log+python",
+    "evidence": "shot log: side_profile at 32.70-33.20s, 33.45-34.70s"
+   },
+   {
+    "kind": "visual_present",
+    "target": "blue open-ear clip visible on the ear",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "A blue open-ear clip is clearly visible on the ear of the wearer in the close-up shots at 31.70s and 33.45s-34.70s. at 31.70-31.70s, 33.45-34.70s"
+   },
+   {
+    "kind": "visual_present",
+    "target": "wearer in motion",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "The individuals are actively moving, running, and walking down the street throughout the entire clip. at 31.70-35.70s"
+   }
+  ]
+ },
+ {
+  "item": "hershey_208",
+  "case": "case_86",
+  "limit": "ad-limit_867",
+  "active_limit": "ad-limit_867",
+  "type": "heldout:compliance/motion",
+  "expected": "pass",
+  "got": "pass",
+  "window": [
+   0.0,
+   3.1
+  ],
+  "seconds": 0.0,
+  "checks": [
+   {
+    "kind": "visual_present",
+    "target": "a train rider visibly holding the bar",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "The woman is standing inside a subway train car holding the Hershey's bar in her hand. at 0.00-1.25s, 3.00-3.10s"
+   },
+   {
+    "kind": "visual_absent",
+    "target": "an isolated pack shot with no person",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "The product is only shown being held by a person or being eaten; there is no isolated pack shot without a person."
+   }
+  ]
+ },
+ {
+  "item": "hershey_208",
+  "case": "case_397",
+  "limit": "ad-limit_873",
+  "active_limit": "ad-limit_873",
+  "type": "heldout:compliance/motion",
+  "expected": "fail",
+  "got": "fail",
+  "window": [
+   0.0,
+   3.1
+  ],
+  "seconds": 0.0,
+  "checks": [
+   {
+    "kind": "onscreen_text_present",
+    "target": "\"Salted Caramel Creme\" wrapper label legible in the artwork",
+    "window": "opening",
+    "result": "fail",
+    "method": "gemini:C4",
+    "evidence": "The wrapper text visible at 0.75s and 1.00s reads 'HERSHEY'S' followed by illegible smaller text; the words 'Salted Caramel Creme' are not legible."
+   },
+   {
+    "kind": "visual_absent",
+    "target": "flavor label that is uncertain or illegible",
+    "window": "played",
+    "result": "fail",
+    "method": "gemini:C4",
+    "evidence": "While the brand name 'HERSHEY'S' is clear, the specific flavor text printed directly below it on the wrapper is blurry and illegible. at 0.75-1.25s"
+   }
+  ]
+ },
+ {
+  "item": "att_196",
+  "case": "case_127",
+  "limit": "ad-limit_795",
+  "active_limit": "ad-limit_795",
+  "type": "heldout:compliance",
+  "expected": "pass",
+  "got": "pass",
+  "window": [
+   1.7,
+   5.4
+  ],
+  "seconds": 0.0,
+  "checks": [
+   {
+    "kind": "theme_match",
+    "target": "unpriced bring-your-own-phone creative",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "The ad copy mentions checking 'unlocked phones' and the visuals show a hand holding multiple unlocked phones, with no pricing information presented anywhere. at 1.70-5.40s"
+   },
+   {
+    "kind": "text_anywhere",
+    "target": "\"Same phones\" proposition",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "The text 'Same phones.' is clearly visible on screen throughout the video, and the phrase is also present in the ad copy. at 1.70-5.40s"
+   }
+  ]
+ },
+ {
+  "item": "att_196",
+  "case": "case_612",
+  "limit": "ad-limit_801",
+  "active_limit": "ad-limit_801",
+  "type": "heldout:compliance",
+  "expected": "fail",
+  "got": "fail",
+  "window": [
+   1.7,
+   5.4
+  ],
+  "seconds": 0.0,
+  "checks": [
+   {
+    "kind": "onscreen_text_present",
+    "target": "starting monthly price legible on screen",
+    "window": "played",
+    "result": "fail",
+    "method": "gemini:C4",
+    "evidence": "There is no text indicating a starting monthly price visible on the screen in any of the frames."
+   },
+   {
+    "kind": "onscreen_text_present",
+    "target": "four-line qualifier legible on screen",
+    "window": "played",
+    "result": "fail",
+    "method": "gemini:C4",
+    "evidence": "The phrase 'four lines' appears in the ad copy, but there is no corresponding text visible on the screen in any of the frames."
+   }
+  ]
+ },
+ {
+  "item": "att_197",
+  "case": "case_127",
+  "limit": "ad-limit_796",
+  "active_limit": "ad-limit_796",
+  "type": "heldout:compliance/late_cta",
+  "expected": "fail",
+  "got": "fail",
+  "window": [
+   7.2,
+   11.6
+  ],
+  "seconds": 0.0,
+  "checks": [
+   {
+    "kind": "theme_match",
+    "target": "unpriced bring-your-own-phone creative",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "The ad copy mentions 'unlocked phones' and the visuals show people holding various existing phones, with no new devices or device prices shown. at 7.20-11.50s"
+   },
+   {
+    "kind": "text_anywhere",
+    "target": "\"Same phones\" proposition",
+    "window": "played",
+    "result": "fail",
+    "method": "gemini:C4",
+    "evidence": "The phrase 'Same phones' does not appear in the ad copy or in the on-screen text."
+   }
+  ]
+ },
+ {
+  "item": "att_197",
+  "case": "case_612",
+  "limit": "ad-limit_802",
+  "active_limit": "ad-limit_802",
+  "type": "heldout:compliance/late_cta",
+  "expected": "pass",
+  "got": "pass",
+  "window": [
+   7.2,
+   11.6
+  ],
+  "seconds": 0.0,
+  "checks": [
+   {
+    "kind": "onscreen_text_present",
+    "target": "starting monthly price legible on screen",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "The text '$25 mo per line' is clearly visible on screen. at 7.70-11.50s"
+   },
+   {
+    "kind": "onscreen_text_present",
+    "target": "four-line qualifier legible on screen",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "The text 'for 4 lines' is clearly visible below the price. at 8.20-11.50s"
+   }
+  ]
+ },
+ {
+  "item": "samsung_194",
+  "case": "case_216",
+  "limit": "ad-limit_784",
+  "active_limit": "ad-limit_784",
+  "type": "heldout:compliance/late_cta/audio",
+  "expected": "fail",
+  "got": "fail",
+  "window": [
+   7.8,
+   12.0
+  ],
+  "seconds": 0.0,
+  "checks": [
+   {
+    "kind": "theme_match",
+    "target": "cast-led opening version of the teaser",
+    "window": "played",
+    "result": "fail",
+    "method": "gemini:C4",
+    "evidence": "The video focuses on a user demonstrating a software feature on the device rather than presenting a cast-led narrative opening."
+   },
+   {
+    "kind": "onscreen_text_present",
+    "target": "\"Samsung presents\" introduction",
+    "window": "played",
+    "result": "fail",
+    "method": "gemini:C4",
+    "evidence": "The text 'Samsung presents' does not appear anywhere in the provided frames."
+   }
+  ]
+ },
+ {
+  "item": "samsung_194",
+  "case": "case_456",
+  "limit": "ad-limit_790",
+  "active_limit": "ad-limit_790",
+  "type": "heldout:compliance/late_cta/audio",
+  "expected": "pass",
+  "got": "pass",
+  "window": [
+   7.8,
+   12.0
+  ],
+  "seconds": 0.0,
+  "checks": [
+   {
+    "kind": "visual_present",
+    "target": "a Fold8 screen visible in the creative",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "The screen of the Galaxy Z Fold8 is visible throughout the sequence, first showing a lock screen clock and then a home screen. at 7.80-11.30s"
+   },
+   {
+    "kind": "onscreen_text_present",
+    "target": "\"Quick Share\" label legible on the Fold8 screen in the artwork itself",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C4",
+    "evidence": "The text 'Quick Share' is clearly legible in the top left corner of the screen on the unfolded device. at 9.05-11.30s"
+   }
+  ]
+ },
+ {
+  "item": "renault_76",
+  "case": "case_625",
+  "limit": "ad-limit_692",
+  "active_limit": "ad-limit_692",
+  "type": "heldout:compliance/image/copy_vs_pixels",
+  "expected": "pass",
+  "got": "pass",
+  "window": null,
+  "seconds": 0.0,
+  "checks": [
+   {
+    "kind": "cta_equals",
+    "target": "Book Now button label",
+    "window": "played",
+    "result": "pass",
+    "method": "python",
+    "evidence": "served CTA is 'Book Now'"
+   },
+   {
+    "kind": "visual_present",
+    "target": "exact E-Tech Electric trim visible in the artwork itself",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C",
+    "evidence": "The text 'E-TECH ELECTRIC' is clearly visible in the top left corner of the image."
+   },
+   {
+    "kind": "text_anywhere",
+    "target": "participating-dealer invitation",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C",
+    "evidence": "The ad copy contains the phrase 'with a participating Renault dealer'."
+   }
+  ]
+ },
+ {
+  "item": "apple_214",
+  "case": "case_93",
+  "limit": "ad-limit_903",
+  "active_limit": "ad-limit_903",
+  "type": "heldout:compliance/image/copy_vs_pixels",
+  "expected": "pass",
+  "got": "pass",
+  "window": null,
+  "seconds": 0.0,
+  "checks": [
+   {
+    "kind": "visual_present",
+    "target": "dark device hero",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C",
+    "evidence": "The image features a dark-colored smartphone as the main subject."
+   },
+   {
+    "kind": "visual_absent",
+    "target": "silver-device front-and-back render",
+    "window": "played",
+    "result": "pass",
+    "method": "gemini:C",
+    "evidence": "While the image shows both the front and back of the device, the finish is dark, not silver."
+   }
+  ]
+ },
+ {
+  "item": "apple_214",
+  "case": "case_454",
+  "limit": "ad-limit_909",
+  "active_limit": "ad-limit_909",
+  "type": "heldout:compliance/image/copy_vs_pixels",
+  "expected": "fail",
+  "got": "fail",
+  "window": null,
+  "seconds": 0.0,
+  "checks": [
+   {
+    "kind": "visual_present",
+    "target": "light silver device hero finish visible in the creative",
+    "window": "played",
+    "result": "fail",
+    "method": "gemini:C",
+    "evidence": "The device shown has a dark, black finish, not a light silver finish."
+   }
+  ]
+ }
+]

@@ -1,0 +1,56 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The text 'E-TECH ELECTRIC' is clearly visible in the top left corner of the image."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy explicitly states 'with a participating Renault dealer'."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy asks to 'see how it fits your workday', which does not specifically mention a route."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The on-screen text is 'RENAULT KANGOO E-TECH ELECTRIC', which includes the specific trim rather than just a generic title."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "three_quarter",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.37,
+  "input_tokens": 1169,
+  "output_tokens": 337,
+  "thinking_tokens": 0,
+  "total_tokens": 1506,
+  "attempts": 1,
+  "media": "ad_76:image:frames",
+  "key": "b8715fa76d69f427acfea39a",
+  "ts": "2026-12-13T02:14:24Z"
+ }
+}

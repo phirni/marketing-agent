@@ -1,0 +1,62 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy asks 'Could the Kangoo E-Tech electric work for your next route?'"
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The combination of the ad copy inviting a closer look and the image of the van presents it as a consideration page for the vehicle."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The visual only shows a van and text; there is no calendar or booking interface visible."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The van in the artwork has a visible exhaust pipe on the rear side, indicating it is a combustion model, not the E-Tech Electric trim."
+   },
+   {
+    "id": "t5",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "Neither the ad copy nor the on-screen text mentions participating dealers or an invitation to a specific dealer location."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "three_quarter",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.68,
+  "input_tokens": 1228,
+  "output_tokens": 403,
+  "thinking_tokens": 0,
+  "total_tokens": 1631,
+  "attempts": 1,
+  "media": "ad_75:image:frames",
+  "key": "182754adc788db25537b891d",
+  "ts": "2026-12-13T02:28:32Z"
+ }
+}

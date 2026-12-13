@@ -1,0 +1,141 @@
+{
+ "case_id": "case_85",
+ "request": {
+  "case_id": "case_85",
+  "campaign_id": "campaign_21",
+  "question": "Review the A/B report for fulfilled first app orders. Can the team apply the proposed creative edit in Colorado before the next flight? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-17",
+  "decision_deadline": "2026-10-21",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_174",
+   "scope_id": "scope_213",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_655"
+   ],
+   "spend": 476.84,
+   "outcome_reports": [
+    "outcome-report_1366"
+   ],
+   "outcomes": 147,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_749"
+   ],
+   "sec": [
+    null,
+    791
+   ],
+   "sec_status": "pending",
+   "meets_limit": null,
+   "efficiency": 0.3082795067527892,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_97",
+   "scope_id": "scope_213",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_654"
+   ],
+   "spend": 476.84,
+   "outcome_reports": [
+    "outcome-report_1364"
+   ],
+   "outcomes": 84,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_748"
+   ],
+   "sec": [
+    63,
+    665
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.17615971814445097,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_98",
+   "scope_id": "scope_214",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_656"
+   ],
+   "spend": 405.37,
+   "outcome_reports": [
+    "outcome-report_1368"
+   ],
+   "outcomes": 182,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_751"
+   ],
+   "sec": [
+    70,
+    791
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.4489725436021412,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_174",
+   "scope_id": "scope_213",
+   "why": "secondary metric pending at cutoff"
+  },
+  {
+   "ad_id": "ad_98",
+   "scope_id": "scope_214",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_97",
+   "scope_id": "scope_213",
+   "usd": 130.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_97@scope_213: $130 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_85"
+ ],
+ "creative": {},
+ "ambiguity": null
+}

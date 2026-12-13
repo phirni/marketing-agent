@@ -1,0 +1,32 @@
+{
+ "response": {
+  "checks": [
+   {
+    "id": "chk_dark_device_hero",
+    "kind": "theme_match",
+    "target": "Dark device hero version of the ad creative",
+    "window": "played"
+   },
+   {
+    "id": "chk_no_silver_device",
+    "kind": "visual_absent",
+    "target": "Silver-device front-and-back render",
+    "window": "played"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse",
+  "latency_s": 0.62,
+  "input_tokens": 967,
+  "output_tokens": 59,
+  "thinking_tokens": 0,
+  "total_tokens": 1026,
+  "attempts": 1,
+  "media": "",
+  "key": "6e652145f44b2ef1897250b3",
+  "ts": "2026-12-13T02:20:50Z"
+ }
+}

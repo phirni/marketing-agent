@@ -1,0 +1,61 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The frames only show a solid purple background with text; no example checkout interface is visible."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no payment-method list visible in the frames, only a title card."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No checkout capture or transaction screen is shown in the provided frames."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      20.7,
+      24.4
+     ]
+    ],
+    "evidence": "The frames display a purple title card with the readable text 'Start selling in minutes with payment links'."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 20.7,
+    "end_s": 24.4,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.92,
+  "input_tokens": 10530,
+  "output_tokens": 347,
+  "thinking_tokens": 0,
+  "total_tokens": 10877,
+  "attempts": 1,
+  "media": "ad_204:video:frames",
+  "key": "455f0208907636a53a7e4239",
+  "ts": "2026-12-13T02:16:45Z"
+ }
+}

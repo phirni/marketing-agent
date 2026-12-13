@@ -1,0 +1,78 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.7,
+      5.4
+     ]
+    ],
+    "evidence": "The text 'Same phones.' is clearly visible on screen throughout the video."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      4.2,
+      5.4
+     ]
+    ],
+    "evidence": "The video shows a hand holding multiple unlocked smartphones without any pricing information."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The phrase 'four lines' does not appear anywhere in the on-screen text."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no pricing information displayed on the screen."
+   },
+   {
+    "id": "t5",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no starting monthly price visible on the screen."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 1.7,
+    "end_s": 4.2,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 4.2,
+    "end_s": 5.4,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.24,
+  "input_tokens": 6381,
+  "output_tokens": 451,
+  "thinking_tokens": 0,
+  "total_tokens": 6832,
+  "attempts": 1,
+  "media": "ad_196:video:frames",
+  "key": "f112151ca9bb180db8b79cd9",
+  "ts": "2026-12-13T02:12:15Z"
+ }
+}

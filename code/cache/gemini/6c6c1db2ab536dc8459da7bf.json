@@ -1,0 +1,50 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image shows a person wearing a blue ear-hook style earbud with the text 'Sport Open Earbuds' overlaid next to it."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The visual shows open-ear sport earbuds, not over-ear QuietComfort headphones."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "side_profile",
+    "framing": "medium"
+   },
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "side_profile",
+    "framing": "close_up"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.12,
+  "input_tokens": 1189,
+  "output_tokens": 262,
+  "thinking_tokens": 0,
+  "total_tokens": 1451,
+  "attempts": 1,
+  "media": "ad_123:image:frames",
+  "key": "6c6c1db2ab536dc8459da7bf",
+  "ts": "2026-12-13T02:15:22Z"
+ }
+}

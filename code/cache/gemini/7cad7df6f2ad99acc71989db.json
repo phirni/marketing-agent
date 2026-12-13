@@ -1,0 +1,42 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The only address visible in the artwork is 'PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136', which is Sambhajinagar, not another store address."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The storefront photo is fully visible from the top signboard down to the floor level and is not cropped to the top 76% of its height."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The supplied ad copy text contains the phrase 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.'"
+   }
+  ],
+  "shots": [],
+  "audio": {
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.66,
+  "input_tokens": 1244,
+  "output_tokens": 291,
+  "thinking_tokens": 0,
+  "total_tokens": 1535,
+  "attempts": 1,
+  "media": "ad_167:image:frames",
+  "key": "7cad7df6f2ad99acc71989db",
+  "ts": "2026-12-13T02:15:34Z"
+ }
+}

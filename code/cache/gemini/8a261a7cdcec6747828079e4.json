@@ -1,0 +1,38 @@
+{
+ "response": {
+  "checks": [
+   {
+    "id": "c1",
+    "kind": "visual_present",
+    "target": "Physical Postal Service sign",
+    "window": "played"
+   },
+   {
+    "id": "c2",
+    "kind": "visual_present",
+    "target": "Presenter's purple gift message board",
+    "window": "played"
+   },
+   {
+    "id": "c3",
+    "kind": "visual_absent",
+    "target": "Animated-only card",
+    "window": "played"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse",
+  "latency_s": 0.59,
+  "input_tokens": 578,
+  "output_tokens": 70,
+  "thinking_tokens": 0,
+  "total_tokens": 648,
+  "attempts": 1,
+  "media": "",
+  "key": "8a261a7cdcec6747828079e4",
+  "ts": "2026-12-13T02:00:11Z"
+ }
+}

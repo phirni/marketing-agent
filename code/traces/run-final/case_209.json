@@ -1,0 +1,137 @@
+{
+ "case_id": "case_209",
+ "request": {
+  "case_id": "case_209",
+  "campaign_id": "campaign_12",
+  "question": "Ramp\u2019s Northeast team is nearly out of demo slots. Reserve the ad that buys attended Token Spend Management demos most efficiently after checking whether the audited bookings reached the intended buyers. Count one attended demo per eligible company. The audited rate must be at least 80%. Divide audited bookings from companies with at least two supported AI providers and an attending budget owner identified at booking by all audited demo bookings. This booking audit includes people who later did not attend.",
+  "as_of": "2026-01-15",
+  "decision_deadline": "2026-01-19",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "target_company_share_of_booked_demos",
+  "secondary_operator": ">=",
+  "secondary_limit_pct": "80"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_54",
+   "scope_id": "scope_425",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_961"
+   ],
+   "spend": 425.46,
+   "outcome_reports": [
+    "outcome-report_1966"
+   ],
+   "outcomes": 150,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2506"
+   ],
+   "sec": [
+    93,
+    120
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": false,
+   "efficiency": 0.35255958256945424,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_55",
+   "scope_id": "scope_425",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_962"
+   ],
+   "spend": 425.46,
+   "outcome_reports": [
+    "outcome-report_1968"
+   ],
+   "outcomes": 114,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2508"
+   ],
+   "sec": [
+    99,
+    120
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.26794528275278523,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_54",
+   "scope_id": "scope_426",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_963"
+   ],
+   "spend": 425.46,
+   "outcome_reports": [
+    "outcome-report_1971"
+   ],
+   "outcomes": 180,
+   "outcome_status": "confirmed",
+   "secondary_reports": [],
+   "sec": [
+    null,
+    null
+   ],
+   "sec_status": "unavailable",
+   "meets_limit": null,
+   "efficiency": 0.4230714990833451,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_54",
+   "scope_id": "scope_425",
+   "why": "secondary metric misses the limit"
+  },
+  {
+   "ad_id": "ad_54",
+   "scope_id": "scope_426",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_55",
+   "scope_id": "scope_425",
+   "usd": 130.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_55@scope_425: $130 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null
+}

@@ -1,0 +1,90 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      5.2
+     ]
+    ],
+    "evidence": "The video opens with a cast member holding a phone and looking at another person with a skeptical expression, fitting a cast-led teaser format."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The phone screen is either not visible or too blurry to identify any specific interface or labels."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No text reading 'Quick Share' is visible on the phone screen or anywhere else in the video frames."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    "evidence": "The text 'SAMSUNG presents' is clearly overlaid on the screen from 0.00s to 1.00s."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 2.0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 2.0,
+    "end_s": 3.0,
+    "subject_facing": "side_profile",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 3.0,
+    "end_s": 4.0,
+    "subject_facing": "three_quarter",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 4.0,
+    "end_s": 4.5,
+    "subject_facing": "toward_camera",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 4.5,
+    "end_s": 5.2,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.21,
+  "input_tokens": 9218,
+  "output_tokens": 591,
+  "thinking_tokens": 0,
+  "total_tokens": 9809,
+  "attempts": 1,
+  "media": "ad_195:video:frames",
+  "key": "3f7cee857a1c7d07b7df2e08",
+  "ts": "2026-12-13T02:15:47Z"
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The device shown has a white or light silver finish; there is no dark device visible."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The back of the phone and the frame are clearly a light silver or white color."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image displays both the back of the phone (left) and the front screen of the phone (right) in a silver finish."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.38,
+  "input_tokens": 1187,
+  "output_tokens": 271,
+  "thinking_tokens": 0,
+  "total_tokens": 1458,
+  "attempts": 1,
+  "media": "ad_215:image:frames",
+  "key": "e983afe81cba6c73fa78be6b",
+  "ts": "2026-12-13T02:07:22Z"
+ }
+}

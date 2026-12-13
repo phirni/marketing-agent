@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The text 'Trace changes by provider and model.' is visible below the main headline."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The image displays tabs for 'Overview', 'Briefing', 'API keys', and 'People', but does not explicitly show text for a team, project, or key-level ownership breakdown."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.95,
+  "input_tokens": 1106,
+  "output_tokens": 225,
+  "thinking_tokens": 0,
+  "total_tokens": 1331,
+  "attempts": 1,
+  "media": "ad_55:image:frames",
+  "key": "eb1f57a77e1d55b2631f38eb",
+  "ts": "2026-12-13T02:08:47Z"
+ }
+}

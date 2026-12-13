@@ -1,0 +1,56 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The text on the image only says 'RENAULT KANGOO VAN' and 'KANGOO VAN', with no mention of the E-Tech Electric trim."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy mentions booking a test drive, but there is no mention of participating dealers."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy asks if the 'Kangoo E-Tech electric' works for a route, but the image does not show the exact electric trim."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The text 'RENAULT KANGOO VAN' is clearly visible in the top left corner of the image."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "three_quarter",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 2.09,
+  "input_tokens": 1168,
+  "output_tokens": 355,
+  "thinking_tokens": 0,
+  "total_tokens": 1523,
+  "attempts": 1,
+  "media": "ad_75:image:frames",
+  "key": "8391009fcde65bd60836b563",
+  "ts": "2026-12-13T02:14:23Z"
+ }
+}

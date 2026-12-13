@@ -1,0 +1,50 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy '3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads' does not contain any reference to a 'first sandbox publish walkthrough'."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy explicitly contains the phrase 'views and no conversions'."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The visual creative shows a woman looking at a smoking coffee mug, not a visual representation of views without conversions."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.67,
+  "input_tokens": 1045,
+  "output_tokens": 283,
+  "thinking_tokens": 0,
+  "total_tokens": 1328,
+  "attempts": 1,
+  "media": "ad_132:image:frames",
+  "key": "a153448e1f844d914b120d3c",
+  "ts": "2026-12-13T02:05:50Z"
+ }
+}

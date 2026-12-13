@@ -1,0 +1,80 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video features a live-action presenter and a physical set rather than an animated-only card."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The on-screen text displays 'Cadbury Secret Santa Postal Service' and 'Send a free gift secretly', but no search line is visible."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.0,
+      4.5
+     ]
+    ],
+    "evidence": "The presenter holds a purple board with the text 'Send a free gift secretly'."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.5,
+      4.5
+     ]
+    ],
+    "evidence": "A live-action man in a grey vest is visible behind the counter."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      6.0
+     ]
+    ],
+    "evidence": "A purple sign reading 'Cadbury Secret Santa Postal Service' is visible above the window throughout the video."
+   },
+   {
+    "id": "t6",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.0,
+      4.5
+     ]
+    ],
+    "evidence": "The presenter holds up a purple board with white text."
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.92,
+  "input_tokens": 13942,
+  "output_tokens": 470,
+  "thinking_tokens": 0,
+  "total_tokens": 14412,
+  "attempts": 1,
+  "media": "ad_21:video:frames",
+  "key": "327b0ae04a2159b55653d0a6",
+  "ts": "2026-12-13T02:01:31Z"
+ }
+}

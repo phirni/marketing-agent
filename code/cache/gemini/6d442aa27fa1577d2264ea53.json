@@ -1,0 +1,61 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      4.5,
+      5.92
+     ]
+    ],
+    "evidence": "From 4.50 s to 5.92 s, a two-can Red Bull multipack (Zero and Pink Edition) is shown resting in a festive pink sleigh with a green ribbon."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No retailer, storefront, or weekend availability signage is visible in any of the frames."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 2.75,
+    "subject_facing": "three_quarter",
+    "framing": "wide"
+   },
+   {
+    "start_s": 3.0,
+    "end_s": 4.25,
+    "subject_facing": "away_from_camera",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 4.5,
+    "end_s": 5.92,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.26,
+  "input_tokens": 13317,
+  "output_tokens": 312,
+  "thinking_tokens": 0,
+  "total_tokens": 13629,
+  "attempts": 1,
+  "media": "ad_67:video:frames",
+  "key": "6d442aa27fa1577d2264ea53",
+  "ts": "2026-12-13T02:08:58Z"
+ }
+}

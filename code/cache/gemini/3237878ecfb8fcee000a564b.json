@@ -1,0 +1,100 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.5,
+      4.5
+     ]
+    ],
+    "evidence": "A live-action man wearing a postal vest is visible behind the counter window."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video features live-action footage of a person and a physical set rather than an animated-only card."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The text 'Cadbury Secret Santa' is visible, but the specific search line text is not present on screen."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.0,
+      4.5
+     ]
+    ],
+    "evidence": "The presenter holds a purple board with the text 'Send a free gift secretly'."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      6.0
+     ]
+    ],
+    "evidence": "A purple sign reading 'Cadbury Secret Santa Postal Service' is visible above the window throughout the video."
+   },
+   {
+    "id": "t6",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.0,
+      4.5
+     ]
+    ],
+    "evidence": "The presenter holds up a purple board with white text."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 0.5,
+    "subject_facing": "no_person",
+    "framing": "medium"
+   },
+   {
+    "start_s": 0.5,
+    "end_s": 5.0,
+    "subject_facing": "toward_camera",
+    "framing": "medium"
+   },
+   {
+    "start_s": 5.0,
+    "end_s": 6.06,
+    "subject_facing": "no_person",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 8.06,
+  "input_tokens": 14220,
+  "output_tokens": 623,
+  "thinking_tokens": 0,
+  "total_tokens": 14843,
+  "attempts": 1,
+  "media": "ad_21:video:frames",
+  "key": "3237878ecfb8fcee000a564b",
+  "ts": "2026-12-13T02:10:27Z"
+ }
+}

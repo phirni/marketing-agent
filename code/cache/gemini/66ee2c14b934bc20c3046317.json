@@ -1,0 +1,62 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The image only shows a brown Da Hong Pao tea drink and a picture of dry tea leaves; there is no green-topped matcha cup present."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no matcha drink visible in the creative, only a brown milk tea."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The main visual is a single plastic cup filled with brown liquid and topped with a dark cocoa layer, labeled 'Da Hong Pao Milk tea with Cap'."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The image shows a single served drink, not a standalone artwork or packaging illustration of the oolong tea."
+   },
+   {
+    "id": "t5",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "Only one served drink cup is visible in the image."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 2.74,
+  "input_tokens": 1242,
+  "output_tokens": 350,
+  "thinking_tokens": 0,
+  "total_tokens": 1592,
+  "attempts": 1,
+  "media": "ad_102:image:frames",
+  "key": "66ee2c14b934bc20c3046317",
+  "ts": "2026-12-13T02:11:37Z"
+ }
+}

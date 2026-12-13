@@ -1,0 +1,79 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    "evidence": "The text 'SAMSUNG presents' is clearly visible on screen from 0.00s to 1.00s."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "While a phone is visible in the woman's hand, the screen is not clearly shown or labeled with 'Quick Share'."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The text 'Quick Share' does not appear anywhere in the provided video frames."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 2.0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 2.0,
+    "end_s": 3.0,
+    "subject_facing": "side_profile",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 3.0,
+    "end_s": 4.0,
+    "subject_facing": "three_quarter",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 4.0,
+    "end_s": 4.5,
+    "subject_facing": "toward_camera",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 4.5,
+    "end_s": 5.2,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.08,
+  "input_tokens": 9184,
+  "output_tokens": 503,
+  "thinking_tokens": 0,
+  "total_tokens": 9687,
+  "attempts": 1,
+  "media": "ad_195:video:frames",
+  "key": "8e6f843e107c95e8f4f90650",
+  "ts": "2026-12-13T02:22:30Z"
+ }
+}

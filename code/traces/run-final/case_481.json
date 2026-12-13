@@ -1,0 +1,135 @@
+{
+ "case_id": "case_481",
+ "request": {
+  "case_id": "case_481",
+  "campaign_id": "campaign_23",
+  "question": "Which creative earns the next $140 when the client is optimizing for first completed assigned test-mode checkouts and caps the live-mode misrouting rate at 2%? Credit the merchant\u2019s first completed checkout on the assigned Payment Link in test mode.",
+  "as_of": "2026-10-25",
+  "decision_deadline": "2026-10-28",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_assigned_test_mode_checkout",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "live_mode_misrouting_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "2"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_107",
+   "scope_id": "scope_572",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1184"
+   ],
+   "spend": 283.2,
+   "outcome_reports": [
+    "outcome-report_2475"
+   ],
+   "outcomes": 76,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1253"
+   ],
+   "sec": [
+    7,
+    350
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.268361581920904,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_108",
+   "scope_id": "scope_572",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1185"
+   ],
+   "spend": 283.2,
+   "outcome_reports": [
+    "outcome-report_2477"
+   ],
+   "outcomes": 56,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1254"
+   ],
+   "sec": [
+    0,
+    400
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1977401129943503,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_107",
+   "scope_id": "scope_573",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1186"
+   ],
+   "spend": 353.96,
+   "outcome_reports": [
+    "outcome-report_2479"
+   ],
+   "outcomes": 100,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1255"
+   ],
+   "sec": [
+    3,
+    300
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.28251779862131315,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_107",
+   "scope_id": "scope_573",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_107",
+   "scope_id": "scope_572",
+   "usd": 140.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_107@scope_572: $140 stopped by budget",
+  "ad_108@scope_572: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null
+}

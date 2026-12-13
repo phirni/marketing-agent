@@ -1,0 +1,30 @@
+{
+ "response": {
+  "ads": [
+   {
+    "ad_id": "ad_131",
+    "observed": "no",
+    "evidence": "The copy 'New to LinkedIn Campaign Manager? Use the sandbox exercise...' focuses on onboarding and does not mention views or conversions."
+   },
+   {
+    "ad_id": "ad_132",
+    "observed": "yes",
+    "evidence": "The copy explicitly states '3M+ views and no conversions?' which directly matches the required message."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "theme_compare",
+  "latency_s": 0.89,
+  "input_tokens": 759,
+  "output_tokens": 99,
+  "thinking_tokens": 0,
+  "total_tokens": 858,
+  "attempts": 1,
+  "media": "case_64:2 ads",
+  "key": "5373ab5e0eeca96ad4c108d6",
+  "ts": "2026-12-13T02:18:37Z"
+ }
+}

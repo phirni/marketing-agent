@@ -1,0 +1,135 @@
+{
+ "case_id": "case_283",
+ "request": {
+  "case_id": "case_283",
+  "campaign_id": "campaign_09",
+  "question": "Can we use Google Pixel to set an engagement target for the next creative test? Which client spend still makes sense for retained Fold8 switcher orders? Use delivery_2143 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+  "as_of": "2026-03-28",
+  "decision_deadline": "2026-03-31",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_41",
+   "scope_id": "scope_1210",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2140"
+   ],
+   "spend": 1349.4,
+   "outcome_reports": [
+    "outcome-report_4494"
+   ],
+   "outcomes": 195,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2185"
+   ],
+   "sec": [
+    39,
+    507
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1445086705202312,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_42",
+   "scope_id": "scope_1210",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2141"
+   ],
+   "spend": 1349.4,
+   "outcome_reports": [
+    "outcome-report_4496"
+   ],
+   "outcomes": 143,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2186"
+   ],
+   "sec": [
+    45,
+    567
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.10597302504816955,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_42",
+   "scope_id": "scope_1211",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2142"
+   ],
+   "spend": 1589.25,
+   "outcome_reports": [
+    "outcome-report_4498"
+   ],
+   "outcomes": 325,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2187"
+   ],
+   "sec": [
+    38,
+    494
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.20449897750511248,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_42",
+   "scope_id": "scope_1211",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_41",
+   "scope_id": "scope_1210",
+   "usd": 160.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_41@scope_1210: $160 stopped by budget",
+  "ad_42@scope_1210: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null
+}

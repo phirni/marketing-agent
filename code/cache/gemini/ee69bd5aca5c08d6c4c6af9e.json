@@ -1,0 +1,68 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image shows a real hand holding a dark-red phone case."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The image is a single photograph of a person holding a case, not a card showing several case colors."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no cover or graphic showing multiple colorways, only a single dark-red case."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The image is a single frame, so there are no later cards."
+   },
+   {
+    "id": "t5",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The image is a lifestyle shot with a person, not a stand-alone single tile."
+   },
+   {
+    "id": "t6",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The camera cutout is clearly visible on the top left corner of the dark-red case."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 2.89,
+  "input_tokens": 1285,
+  "output_tokens": 427,
+  "thinking_tokens": 0,
+  "total_tokens": 1712,
+  "attempts": 1,
+  "media": "ad_34:image:frames",
+  "key": "ee69bd5aca5c08d6c4c6af9e",
+  "ts": "2026-12-13T02:28:04Z"
+ }
+}

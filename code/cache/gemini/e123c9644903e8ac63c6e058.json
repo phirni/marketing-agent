@@ -1,0 +1,66 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The visual shows a single presenter sitting at a desk with a laptop, rather than a group discussion or conversation."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The presenter is wearing a dark blue or black sweater, not a green sweater."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      3.0
+     ]
+    ],
+    "evidence": "An open Apple laptop is clearly visible on the desk in front of the presenter throughout the entire clip."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      3.0
+     ]
+    ],
+    "evidence": "The presenter is visibly seated at an open laptop from the very first frame at 0.00 s."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 3.0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.01,
+  "input_tokens": 5449,
+  "output_tokens": 377,
+  "thinking_tokens": 0,
+  "total_tokens": 5826,
+  "attempts": 1,
+  "media": "ad_207:video:frames",
+  "key": "e123c9644903e8ac63c6e058",
+  "ts": "2026-12-13T02:06:54Z"
+ }
+}

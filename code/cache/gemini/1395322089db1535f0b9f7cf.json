@@ -1,0 +1,55 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "Card 1 shows a fanned-out arrangement of multiple phone cases in different colors (blue, red, beige, black) at the start of the gallery."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "Card 1 displays multiple colorways of the case together in a single cover image."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "Card 3 features a person holding a dark-red case, which appears later in the gallery sequence."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "Card 3 clearly shows a real hand holding the dark-red case."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "Card 4 shows a close-up of the case with a clearly visible camera cutout and raised bezel."
+   }
+  ],
+  "shots": [],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.75,
+  "input_tokens": 3319,
+  "output_tokens": 344,
+  "thinking_tokens": 0,
+  "total_tokens": 3663,
+  "attempts": 1,
+  "media": "ad_33:image:frames",
+  "key": "1395322089db1535f0b9f7cf",
+  "ts": "2026-12-13T02:13:38Z"
+ }
+}

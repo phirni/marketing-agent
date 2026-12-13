@@ -1,0 +1,164 @@
+{
+ "case_id": "case_217",
+ "request": {
+  "case_id": "case_217",
+  "campaign_id": "campaign_28",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified first sandbox campaigns published? Use delivery_2089 as the reference extract for this review. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+  "as_of": "2026-08-29",
+  "decision_deadline": "2026-09-01",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_131",
+   "scope_id": "scope_1171",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2089"
+   ],
+   "spend": 488.16,
+   "outcome_reports": [],
+   "outcomes": null,
+   "outcome_status": "unavailable",
+   "secondary_reports": [],
+   "sec": [
+    null,
+    null
+   ],
+   "sec_status": "unavailable",
+   "meets_limit": null,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_131",
+   "scope_id": "scope_1172",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2086"
+   ],
+   "spend": 516.88,
+   "outcome_reports": [
+    "outcome-report_4383"
+   ],
+   "outcomes": 72,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2137"
+   ],
+   "sec": [
+    16,
+    192
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.13929732239591394,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_132",
+   "scope_id": "scope_1172",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2087"
+   ],
+   "spend": 516.88,
+   "outcome_reports": [
+    "outcome-report_4385"
+   ],
+   "outcomes": 56,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2138"
+   ],
+   "sec": [
+    16,
+    208
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.10834236186348863,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_132",
+   "scope_id": "scope_1173",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2088"
+   ],
+   "spend": 608.76,
+   "outcome_reports": [
+    "outcome-report_4387"
+   ],
+   "outcomes": 112,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2139"
+   ],
+   "sec": [
+    32,
+    400
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1839805506275051,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_131",
+   "scope_id": "scope_1171",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_132",
+   "scope_id": "scope_1173",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_131",
+   "scope_id": "scope_1172",
+   "usd": 120.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_131@scope_1172: $120 stopped by budget",
+  "ad_132@scope_1172: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null
+}

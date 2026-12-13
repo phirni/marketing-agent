@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "Neither the ad copy ('Shopping PUMA on your phone? Open the app to browse what\u2019s available and place your first app order.') nor the visual contains any wording or imagery related to an early-access drop."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy explicitly states 'browse what\u2019s available and place your first app order', and the visual supports this by showing a person interacting with a smartphone app."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.32,
+  "input_tokens": 1135,
+  "output_tokens": 244,
+  "thinking_tokens": 0,
+  "total_tokens": 1379,
+  "attempts": 1,
+  "media": "ad_98:image:frames",
+  "key": "3f4b65d1025a3159b5070e29",
+  "ts": "2026-12-13T02:28:36Z"
+ }
+}

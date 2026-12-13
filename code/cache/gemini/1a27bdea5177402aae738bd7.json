@@ -1,0 +1,30 @@
+{
+ "response": {
+  "ads": [
+   {
+    "ad_id": "ad_63",
+    "observed": "no",
+    "evidence": "The copy and image focus on introducing a specific game mode ('Battle Royale') rather than explaining the general first session experience."
+   },
+   {
+    "ad_id": "ad_64",
+    "observed": "yes",
+    "evidence": "The copy explicitly states 'see what the first session looks like', which matches the required first-app-session explainer message."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "theme_compare",
+  "latency_s": 0.95,
+  "input_tokens": 761,
+  "output_tokens": 87,
+  "thinking_tokens": 0,
+  "total_tokens": 848,
+  "attempts": 1,
+  "media": "case_61:2 ads",
+  "key": "1a27bdea5177402aae738bd7",
+  "ts": "2026-12-13T02:18:36Z"
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The image shows two models in a room with retro decor and a boombox, but contains no visual elements indicating an early-access drop."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The phrase 'early-access drops' appears in the provided ad copy."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The image does not show a mobile phone, app interface, or anyone browsing for a first order."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The phrase 'first order' appears in the provided ad copy."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 10,
+    "subject_facing": "toward_camera",
+    "framing": "wide"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.51,
+  "input_tokens": 1148,
+  "output_tokens": 323,
+  "thinking_tokens": 0,
+  "total_tokens": 1471,
+  "attempts": 1,
+  "media": "ad_97:image:frames",
+  "key": "803c7e5cdda36da8e54a8239",
+  "ts": "2026-12-13T02:18:10Z"
+ }
+}

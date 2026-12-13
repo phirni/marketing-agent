@@ -1,0 +1,49 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The text 'for Financial Services' is not visible on the guide cover or anywhere else in the image."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The guide cover displays the title 'API Platform Engineering' but does not show a specific edition name (e.g., 'Financial Services Edition')."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy and the title 'API Platform Engineering' on the cover indicate a general engineering focus, not a specific financial services edition."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The guide cover explicitly reads 'API Platform Engineering', which corresponds to the general engineering edition."
+   }
+  ],
+  "shots": [],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.45,
+  "input_tokens": 1303,
+  "output_tokens": 221,
+  "thinking_tokens": 0,
+  "total_tokens": 1524,
+  "attempts": 1,
+  "media": "ad_211:image:frames",
+  "key": "cc5fc95aa75e4331d2199368",
+  "ts": "2026-12-13T02:13:15Z"
+ }
+}

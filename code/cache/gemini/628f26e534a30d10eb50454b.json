@@ -1,0 +1,56 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The text 'Panchvati, Nashik' is not present in the ad copy or on the screen."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The visual shows a storefront in Parbhani, not Panchvati, Nashik."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy text explicitly mentions 'Near a participating Amul parlour in Parbhani?'."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image displays a red Amul parlour storefront with text below indicating the location is Parbhani."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 1,
+    "subject_facing": "toward_camera",
+    "framing": "wide"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.02,
+  "input_tokens": 1334,
+  "output_tokens": 241,
+  "thinking_tokens": 0,
+  "total_tokens": 1575,
+  "attempts": 1,
+  "media": "ad_72:image:frames",
+  "key": "628f26e534a30d10eb50454b",
+  "ts": "2026-12-13T02:18:06Z"
+ }
+}

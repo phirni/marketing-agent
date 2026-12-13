@@ -1,0 +1,222 @@
+{
+ "response": {
+  "rules": [
+   {
+    "index": 0,
+    "checks": [
+     {
+      "id": "r0_c1",
+      "kind": "visual_present",
+      "target": "physical Postal Service sign visible in the footage",
+      "window": "played"
+     },
+     {
+      "id": "r0_c2",
+      "kind": "visual_present",
+      "target": "presenter's purple gift message board visible in the footage",
+      "window": "played"
+     },
+     {
+      "id": "r0_c3",
+      "kind": "visual_absent",
+      "target": "animated-only card",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "checks": [
+     {
+      "id": "r1_c1",
+      "kind": "visual_present",
+      "target": "original group-chat problem visible",
+      "window": "played"
+     },
+     {
+      "id": "r1_c2",
+      "kind": "theme_match",
+      "target": "awareness slot: group-chat problem shown before introducing any build workflow",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "checks": [
+     {
+      "id": "r2_c1",
+      "kind": "visual_present",
+      "target": "all-black shoe",
+      "window": "played"
+     },
+     {
+      "id": "r2_c2",
+      "kind": "visual_absent",
+      "target": "white SKU shoe",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "checks": [
+     {
+      "id": "r3_c1",
+      "kind": "visual_present",
+      "target": "train rider visibly holding the bar",
+      "window": "played"
+     },
+     {
+      "id": "r3_c2",
+      "kind": "visual_absent",
+      "target": "isolated pack shot",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "checks": [
+     {
+      "id": "r4_c1",
+      "kind": "cta_equals",
+      "target": "Learn More",
+      "window": "played",
+      "value": "Learn More"
+     },
+     {
+      "id": "r4_c2",
+      "kind": "text_anywhere",
+      "target": "caption asks how the exact electric trim fits a route",
+      "window": "played"
+     },
+     {
+      "id": "r4_c3",
+      "kind": "theme_match",
+      "target": "consideration page for the electric Kangoo Van trim",
+      "window": "played"
+     },
+     {
+      "id": "r4_c4",
+      "kind": "visual_absent",
+      "target": "dealer-calendar booking content",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 5,
+    "checks": [
+     {
+      "id": "r5_c1",
+      "kind": "copy_language",
+      "target": "body copy",
+      "window": "played",
+      "value": "Telugu"
+     },
+     {
+      "id": "r5_c2",
+      "kind": "text_anywhere",
+      "target": "offer explanation in the body copy",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 6,
+    "checks": [
+     {
+      "id": "r6_c1",
+      "kind": "visual_present",
+      "target": "both matcha presentations shown together",
+      "window": "played"
+     },
+     {
+      "id": "r6_c2",
+      "kind": "visual_present",
+      "target": "green-topped cup",
+      "window": "played"
+     },
+     {
+      "id": "r6_c3",
+      "kind": "visual_absent",
+      "target": "single-serve oolong artwork",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 7,
+    "checks": [
+     {
+      "id": "r7_c1",
+      "kind": "onscreen_text_present",
+      "target": "starting monthly price",
+      "window": "played"
+     },
+     {
+      "id": "r7_c2",
+      "kind": "onscreen_text_present",
+      "target": "four-line qualifier",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 8,
+    "checks": [
+     {
+      "id": "r8_c1",
+      "kind": "visual_present",
+      "target": "dark device",
+      "window": "played"
+     },
+     {
+      "id": "r8_c2",
+      "kind": "visual_absent",
+      "target": "silver-device front-and-back render",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 9,
+    "checks": [
+     {
+      "id": "r9_c1",
+      "kind": "visual_present",
+      "target": "green-sweater discussion shot",
+      "window": "played"
+     },
+     {
+      "id": "r9_c2",
+      "kind": "visual_absent",
+      "target": "laptop in frame",
+      "window": "played"
+     },
+     {
+      "id": "r9_c3",
+      "kind": "theme_match",
+      "target": "interview excerpt / dialogue teaser",
+      "window": "played"
+     }
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse_batch",
+  "latency_s": 2.27,
+  "input_tokens": 1306,
+  "output_tokens": 718,
+  "thinking_tokens": 0,
+  "total_tokens": 2024,
+  "attempts": 1,
+  "media": "",
+  "key": "f5af23015307ff788ec40875",
+  "ts": "2026-12-13T02:26:01Z"
+ }
+}

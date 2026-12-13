@@ -1,0 +1,52 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "c1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No physical postal service sign or branding is visible in any of the sampled frames."
+   },
+   {
+    "id": "c2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      9.9
+     ]
+    ],
+    "evidence": "The entire background of the creative is a purple board with stitched borders displaying the gift message."
+   },
+   {
+    "id": "c3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.25,
+      9.9
+     ]
+    ],
+    "evidence": "An animated Santa Claus character appears and moves across the screen."
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.77,
+  "input_tokens": 18899,
+  "output_tokens": 247,
+  "thinking_tokens": 0,
+  "total_tokens": 19146,
+  "attempts": 1,
+  "media": "ad_23:video:frames",
+  "key": "eb915f97c15baa20288e3427",
+  "ts": "2026-12-13T02:00:24Z"
+ }
+}

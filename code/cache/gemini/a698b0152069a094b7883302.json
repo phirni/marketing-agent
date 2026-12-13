@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image features the text 'INTRODUCING' above a large 'BATTLE ROYALE' logo, presenting it as a new feature."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "While the image includes the NFL and DraftKings logos, it does not contain any visual elements or text specifically referencing the 'football-season'."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.77,
+  "input_tokens": 1022,
+  "output_tokens": 230,
+  "thinking_tokens": 0,
+  "total_tokens": 1252,
+  "attempts": 1,
+  "media": "ad_63:image:frames",
+  "key": "a698b0152069a094b7883302",
+  "ts": "2026-12-13T02:08:53Z"
+ }
+}

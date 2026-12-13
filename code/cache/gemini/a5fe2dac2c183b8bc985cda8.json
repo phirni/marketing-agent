@@ -1,0 +1,57 @@
+{
+ "response": {
+  "checks": [
+   {
+    "id": "chk_01",
+    "kind": "visual_present",
+    "target": "original group-chat problem visible (e.g. a group-chat interface or conversation showing a problem)",
+    "window": "opening",
+    "opening_seconds": null,
+    "value": null
+   },
+   {
+    "id": "chk_02",
+    "kind": "visual_absent",
+    "target": "build workflow shown before the group-chat problem is visible",
+    "window": "opening",
+    "opening_seconds": null,
+    "value": null
+   },
+   {
+    "id": "chk_03",
+    "kind": "media_type",
+    "target": "video",
+    "window": "played",
+    "value": "video"
+   },
+   {
+    "id": "chk_04",
+    "kind": "theme_match",
+    "target": "the delivered ad from the approved package",
+    "window": "played",
+    "value": null
+   },
+   {
+    "id": "chk_05",
+    "kind": "cta_equals",
+    "target": "the CTA from the approved package",
+    "window": "played",
+    "value": null
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse",
+  "latency_s": 1.53,
+  "input_tokens": 956,
+  "output_tokens": 174,
+  "thinking_tokens": 0,
+  "total_tokens": 1130,
+  "attempts": 1,
+  "media": "",
+  "key": "a5fe2dac2c183b8bc985cda8",
+  "ts": "2026-12-13T02:21:01Z"
+ }
+}

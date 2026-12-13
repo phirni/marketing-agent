@@ -1,0 +1,37 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The on-screen text states 'See spend by team, project or key where available.'"
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The graphic displays 'Claude Opus 4.6' as a specific model dimension for the spend breakdown."
+   }
+  ],
+  "shots": [],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.08,
+  "input_tokens": 1204,
+  "output_tokens": 161,
+  "thinking_tokens": 0,
+  "total_tokens": 1365,
+  "attempts": 1,
+  "media": "ad_54:image:frames",
+  "key": "1a1780b3be4f9274a9a34cf6",
+  "ts": "2026-12-13T02:23:32Z"
+ }
+}

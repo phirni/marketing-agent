@@ -1,21 +1,11 @@
 Ad ad_209 (Hershey’s, campaign ad)
-Copy: Check which featured HERSHEY’S Creme Bars are available at a participating retailer.
+Copy (caption shown beside the media): Check which featured HERSHEY’S Creme Bars are available at a participating retailer.
 CTA button: Shop Now
 Media: video, 6.06 s long.
-Visual input provided to you: the full video file with its audio track.
-Played window in case_86's placement (delivery delivery_1996): 0.00-3.10 s of the video. Segment metrics:
-  video-segment_603: 0.00-1.00 s, playbacks 15685->12391, CTA clicks 61
-  video-segment_604: 1.00-2.22 s, playbacks 12391->9724, CTA clicks 102
-  video-segment_605: 2.22-3.10 s, playbacks 9724->8626, CTA clicks 82
-Played window in case_397's placement (delivery delivery_2233): 0.00-3.10 s of the video. Segment metrics:
-  video-segment_612: 0.00-1.00 s, playbacks 15685->12391, CTA clicks 61
-  video-segment_613: 1.00-2.22 s, playbacks 12391->9724, CTA clicks 102
-  video-segment_614: 2.22-3.10 s, playbacks 9724->8626, CTA clicks 82
-Signed placement rules to check (one verdict per case):
-- case_86 [ad-limit_868]: Signed trafficking handoff for both trial variants in this placement. The commuter-story placement must introduce the bar with the train rider visibly holding it. An isolated pack shot cannot fill this reservation. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.
-  Client goal for case_86: cost_per_outcome on retained_order_with_featured_creme_bar; secondary limit featured_bar_substitution_rate <= 10%.
-- case_397 [ad-limit_874]: Signed trafficking handoff for both trial variants in this placement. The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. A lifestyle shot with an uncertain flavor label is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.
-  Client goal for case_397: cost_per_outcome on retained_order_with_featured_creme_bar; secondary limit featured_bar_substitution_rate <= 10%.
-Client question (context): A Northeast retail partner wants one Hershey’s Creme Bar creative for the next placement. Match the delivered opening to the approved context, then tell the partner what the finished A/B result supports and what to test next. Count a paid fulfilled basket only while it retains an eligible featured Creme Bar after returns and substitutions. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, place
+Inputs given to you: the full video file including its audio track.
+Report these cues (use exactly these cue_id values):
+- salted_caramel_wrapper_legible: A wrapper whose flavor name 'Salted Caramel Creme' is legible
+- affogato_wrapper_legible: A wrapper whose flavor name 'Affogato' is legible
+- train_rider_holding_bar: A train/subway rider (a person, not just a hand) is shown holding the bar
 
 [full media attached: media/hersheys/creme-bars-6s-1071196952278470.mp4]

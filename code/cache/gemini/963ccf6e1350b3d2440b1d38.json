@@ -1,0 +1,100 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The on-screen text reads 'Cadbury Secret Santa' and 'Send a free gift secretly', but does not contain the word 'search' or a search line."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.0,
+      4.5
+     ]
+    ],
+    "evidence": "The purple board held by the presenter clearly displays the text 'Send a free gift secretly'."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.5,
+      4.5
+     ]
+    ],
+    "evidence": "A live-action man is visible inside the postal service window."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video features a live-action presenter and a physical set, not an animated-only card."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      6.0
+     ]
+    ],
+    "evidence": "A physical sign reading 'Cadbury Secret Santa Postal Service' is visible above the window throughout the video."
+   },
+   {
+    "id": "t6",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.0,
+      4.5
+     ]
+    ],
+    "evidence": "The presenter holds up a purple board with white text."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 0.5,
+    "subject_facing": "no_person",
+    "framing": "medium"
+   },
+   {
+    "start_s": 0.5,
+    "end_s": 4.5,
+    "subject_facing": "toward_camera",
+    "framing": "medium"
+   },
+   {
+    "start_s": 4.5,
+    "end_s": 6.0,
+    "subject_facing": "no_person",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.79,
+  "input_tokens": 14253,
+  "output_tokens": 629,
+  "thinking_tokens": 0,
+  "total_tokens": 14882,
+  "attempts": 1,
+  "media": "ad_21:video:frames",
+  "key": "963ccf6e1350b3d2440b1d38",
+  "ts": "2026-12-13T02:27:37Z"
+ }
+}

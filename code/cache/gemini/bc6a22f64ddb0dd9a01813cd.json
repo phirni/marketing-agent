@@ -1,0 +1,77 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      2.5,
+      4.0
+     ]
+    ],
+    "evidence": "On-screen text reads 'Order ahead in the app'."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      5.0,
+      7.0
+     ]
+    ],
+    "evidence": "On-screen text reads 'Pick the time that works for you' above a 'Pickup time' selector."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      5.0,
+      7.0
+     ]
+    ],
+    "evidence": "A UI mockup shows a 'Pickup time' dropdown with options 'ASAP in 3-6 mins', '11:10-11:15', and '11:15-11:20'."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 2.5,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 2.5,
+    "end_s": 4.5,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 4.5,
+    "end_s": 10.01,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "yes"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.98,
+  "input_tokens": 19198,
+  "output_tokens": 397,
+  "thinking_tokens": 0,
+  "total_tokens": 19595,
+  "attempts": 1,
+  "media": "ad_13:video:frames",
+  "key": "bc6a22f64ddb0dd9a01813cd",
+  "ts": "2026-12-13T02:05:47Z"
+ }
+}

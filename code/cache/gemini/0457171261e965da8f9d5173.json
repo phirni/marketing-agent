@@ -1,0 +1,55 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "c1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image shows a plastic cup with a dark brown flat top, labeled 'Milk tea with Cap'."
+   },
+   {
+    "id": "c2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "There is exactly one served cup of drink shown in the main polaroid frame."
+   },
+   {
+    "id": "c3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The dark brown top of the cup is labeled 'cocoa dusting'."
+   },
+   {
+    "id": "c4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "Only one served drink is visible; the second inset image shows a close-up of liquid texture, not a served drink."
+   },
+   {
+    "id": "c5",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The hero product is a brown tea drink labeled 'Da Hong Pao tea', not a green matcha drink."
+   }
+  ],
+  "shots": [],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_C",
+  "latency_s": 1.52,
+  "input_tokens": 1287,
+  "output_tokens": 340,
+  "thinking_tokens": 0,
+  "total_tokens": 1627,
+  "attempts": 1,
+  "media": "ad_102:image:C",
+  "key": "0457171261e965da8f9d5173",
+  "ts": "2026-12-13T02:20:57Z"
+ }
+}

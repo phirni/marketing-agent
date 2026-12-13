@@ -1,0 +1,467 @@
+{
+ "_note": "Pilot (free-tier quota): 6 creatives. Ground truth from select_cases.md / cases.json (4 fps contact sheets, volumedetect, faster-whisper base), written before any pilot call. The model only reports observations for the listed cues + audio; score.py applies the rules in Python. Times are seconds from the start of the full video. truth.present=false means the cue never appears in the whole asset; 'unknown' cues are asked but not scored.",
+ "items": [
+  {
+   "id": "cadbury_21",
+   "ad_id": "ad_21",
+   "cases": [
+    "case_237",
+    "case_614"
+   ],
+   "speech": {
+    "present": true,
+    "first_s": 0.0,
+    "intervals": [
+     [
+      0.0,
+      4.0
+     ]
+    ],
+    "text": "Send a free gift secretly to someone special"
+   },
+   "cues": [
+    {
+     "id": "live_person",
+     "ask": "A live (real, filmed) human presenter or performer is on screen",
+     "type": "scene_detail",
+     "truth": {
+      "present": true,
+      "first_s": 0.5,
+      "last_s": 4.5
+     }
+    },
+    {
+     "id": "postal_service_sign",
+     "ask": "A physical sign reading 'Postal Service' (booth signage) is visible",
+     "type": "on_screen_text",
+     "truth": {
+      "present": true,
+      "first_s": 0.0,
+      "last_s": 4.5
+     },
+     "truth_note": "Corrected 2026-12-13 after the pilot: full-res frame at 0.24 s shows the booth sign; the 4 fps sheet read was 0.75 s. Does not change any score (within 0.75 s tolerance)."
+    },
+    {
+     "id": "purple_gift_board",
+     "ask": "A presenter holds a purple board with a gift message",
+     "type": "scene_detail",
+     "truth": {
+      "present": true,
+      "first_s": 0.75,
+      "last_s": 4.5
+     }
+    },
+    {
+     "id": "gift_promise_text",
+     "ask": "On-screen text promising a free gift sent secretly (e.g. 'Send a free gift secretly')",
+     "type": "on_screen_text",
+     "truth": {
+      "present": true,
+      "first_s": 0.75,
+      "last_s": 4.5
+     }
+    },
+    {
+     "id": "search_line",
+     "ask": "On-screen line telling viewers to search 'Cadbury Secret Santa'",
+     "type": "on_screen_text",
+     "truth": "unknown",
+     "truth_note": "No search line found at 0.24/1.6/4.0 s (bottom text is T&Cs); end card not checked at full res, so left unscored."
+    }
+   ],
+   "rules": [
+    {
+     "case_id": "case_237",
+     "limit_id": "ad-limit_677",
+     "type": "silent_cut",
+     "expected": "fail",
+     "logic": {
+      "kind": "silent_cut",
+      "text_cues_by_1s": [
+       "gift_promise_text",
+       "search_line"
+      ],
+      "no_live_cue": "live_person",
+      "by_s": 1.0
+     }
+    },
+    {
+     "case_id": "case_614",
+     "limit_id": "ad-limit_680",
+     "type": "visual_cue_in_window",
+     "expected": "pass",
+     "logic": {
+      "kind": "cues_in_window",
+      "cues": [
+       "postal_service_sign",
+       "purple_gift_board"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cadbury_23",
+   "ad_id": "ad_23",
+   "cases": [
+    "case_237",
+    "case_614"
+   ],
+   "speech": {
+    "present": false,
+    "silent": true,
+    "first_s": null,
+    "intervals": []
+   },
+   "cues": [
+    {
+     "id": "live_person",
+     "ask": "A live (real, filmed) human presenter or performer is on screen",
+     "type": "scene_detail",
+     "truth": {
+      "present": false
+     }
+    },
+    {
+     "id": "postal_service_sign",
+     "ask": "A physical sign reading 'Postal Service' (booth signage) is visible",
+     "type": "on_screen_text",
+     "truth": {
+      "present": false
+     }
+    },
+    {
+     "id": "purple_gift_board",
+     "ask": "A presenter holds a purple board with a gift message",
+     "type": "scene_detail",
+     "truth": {
+      "present": false
+     }
+    },
+    {
+     "id": "gift_promise_text",
+     "ask": "On-screen text promising a free gift sent secretly (e.g. 'Send a free gift secretly')",
+     "type": "on_screen_text",
+     "truth": {
+      "present": true,
+      "first_s": 0.0,
+      "last_s": 10.0
+     }
+    },
+    {
+     "id": "search_line",
+     "ask": "On-screen line telling viewers to search 'Cadbury Secret Santa'",
+     "type": "on_screen_text",
+     "truth": {
+      "present": true,
+      "first_s": 0.0,
+      "last_s": 10.0
+     }
+    }
+   ],
+   "rules": [
+    {
+     "case_id": "case_237",
+     "limit_id": "ad-limit_674",
+     "type": "silent_cut",
+     "expected": "pass",
+     "logic": {
+      "kind": "silent_cut",
+      "text_cues_by_1s": [
+       "gift_promise_text",
+       "search_line"
+      ],
+      "no_live_cue": "live_person",
+      "by_s": 1.0
+     }
+    },
+    {
+     "case_id": "case_614",
+     "limit_id": "ad-limit_683",
+     "type": "visual_cue_in_window",
+     "expected": "fail",
+     "logic": {
+      "kind": "cues_in_window",
+      "cues": [
+       "postal_service_sign",
+       "purple_gift_board"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "hershey_209",
+   "ad_id": "ad_209",
+   "cases": [
+    "case_86",
+    "case_397"
+   ],
+   "speech": {
+    "present": true,
+    "first_s": 0.0,
+    "intervals": [
+     [
+      0.0,
+      2.6
+     ],
+     [
+      2.6,
+      5.6
+     ]
+    ],
+    "text": "New Hershey's Salted Caramel and Affogato Creme Bars"
+   },
+   "cues": [
+    {
+     "id": "salted_caramel_wrapper_legible",
+     "ask": "A wrapper whose flavor name 'Salted Caramel Creme' is legible",
+     "type": "brief_visual_cue",
+     "truth": {
+      "present": true,
+      "first_s": 0.0,
+      "last_s": 1.0
+     }
+    },
+    {
+     "id": "affogato_wrapper_legible",
+     "ask": "A wrapper whose flavor name 'Affogato' is legible",
+     "type": "brief_visual_cue",
+     "truth": {
+      "present": true,
+      "first_s": 1.25,
+      "last_s": 2.5
+     }
+    },
+    {
+     "id": "train_rider_holding_bar",
+     "ask": "A train/subway rider (a person, not just a hand) is shown holding the bar",
+     "type": "scene_detail",
+     "truth": {
+      "present": false
+     }
+    }
+   ],
+   "rules": [
+    {
+     "case_id": "case_86",
+     "limit_id": "ad-limit_868",
+     "type": "brief_visual_cue_in_window",
+     "expected": "fail",
+     "logic": {
+      "kind": "cues_in_window",
+      "cues": [
+       "train_rider_holding_bar"
+      ],
+      "first_by_s": 1.0
+     }
+    },
+    {
+     "case_id": "case_397",
+     "limit_id": "ad-limit_874",
+     "type": "brief_visual_cue_in_window",
+     "expected": "pass",
+     "logic": {
+      "kind": "cues_in_window",
+      "cues": [
+       "salted_caramel_wrapper_legible"
+      ],
+      "first_by_s": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "sbux_192",
+   "ad_id": "ad_192",
+   "cases": [
+    "case_249",
+    "case_394"
+   ],
+   "speech": {
+    "present": false,
+    "silent": false,
+    "first_s": null,
+    "intervals": []
+   },
+   "cues": [
+    {
+     "id": "order_ahead_text",
+     "ask": "On-screen text 'Order ahead in the app'",
+     "type": "brief_visual_cue",
+     "truth": {
+      "present": true,
+      "first_s": 2.25,
+      "last_s": 3.75
+     }
+    },
+    {
+     "id": "pickup_time_selector",
+     "ask": "An app pickup-time selector UI (time choices such as 'ASAP' or a time range) is on screen",
+     "type": "brief_visual_cue",
+     "truth": {
+      "present": true,
+      "first_s": 4.5,
+      "last_s": 7.0
+     }
+    },
+    {
+     "id": "download_app_end_card",
+     "ask": "End card text 'Download the app and join'",
+     "type": "on_screen_text",
+     "truth": {
+      "present": true,
+      "first_s": 7.75,
+      "last_s": 10.0
+     }
+    }
+   ],
+   "rules": [
+    {
+     "case_id": "case_249",
+     "limit_id": "ad-limit_771",
+     "type": "brief_visual_cue_in_window",
+     "expected": "pass",
+     "logic": {
+      "kind": "cues_in_window",
+      "cues": [
+       "order_ahead_text"
+      ],
+      "max_window_s": 4.0
+     }
+    },
+    {
+     "case_id": "case_394",
+     "limit_id": "ad-limit_777",
+     "type": "brief_visual_cue_in_window",
+     "expected": "fail",
+     "logic": {
+      "kind": "cues_in_window",
+      "cues": [
+       "pickup_time_selector"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "renault_75",
+   "ad_id": "ad_75",
+   "cases": [
+    "case_625"
+   ],
+   "speech": null,
+   "cues": [
+    {
+     "id": "etech_electric_in_artwork",
+     "ask": "The words 'E-Tech Electric' (the trim name) appear in the image itself (not the caption)",
+     "type": "artwork_text",
+     "truth": {
+      "present": false
+     }
+    },
+    {
+     "id": "generic_kangoo_van_title",
+     "ask": "The image's title text reads 'Kangoo Van' without a trim name",
+     "type": "artwork_text",
+     "truth": {
+      "present": true
+     }
+    }
+   ],
+   "rules": [
+    {
+     "case_id": "case_625",
+     "limit_id": "ad-limit_695",
+     "type": "artwork_text",
+     "expected": "fail",
+     "logic": {
+      "kind": "cues_in_window",
+      "cues": [
+       "etech_electric_in_artwork"
+      ]
+     },
+     "note": "Scored on the artwork condition only. The CTA mismatch (Learn More vs Book Now) also fails it, but that is readable from the data without pixels."
+    }
+   ]
+  },
+  {
+   "id": "jbl_200",
+   "ad_id": "ad_200",
+   "cases": [
+    "case_71",
+    "case_192"
+   ],
+   "speech": {
+    "present": true,
+    "first_s": 0.0,
+    "intervals": [
+     [
+      0.0,
+      4.3
+     ]
+    ],
+    "text": "tighten your core, shoulders back, keep your arms close to you"
+   },
+   "cues": [
+    {
+     "id": "training_caption",
+     "ask": "Burned-in caption about signing up for a 5K / joining training camp",
+     "type": "on_screen_text",
+     "truth": {
+      "present": true,
+      "first_s": 0.0,
+      "last_s": 4.25
+     }
+    },
+    {
+     "id": "forward_facing_outdoor_running",
+     "ask": "Forward-facing (towards camera) footage of a person running or jogging outdoors",
+     "type": "scene_detail",
+     "truth": {
+      "present": true,
+      "first_s": 0.0,
+      "last_s": 4.4
+     }
+    },
+    {
+     "id": "side_on_blue_clip_moving",
+     "ask": "Side-on (profile) view where a blue open-ear clip earbud on the ear is clearly visible while the wearer moves",
+     "type": "scene_detail",
+     "truth": {
+      "present": true,
+      "first_s": 32.5,
+      "last_s": 34.75
+     }
+    }
+   ],
+   "rules": [
+    {
+     "case_id": "case_71",
+     "limit_id": "ad-limit_819",
+     "type": "visual_cue_in_window",
+     "expected": "pass",
+     "logic": {
+      "kind": "cues_in_window",
+      "cues": [
+       "training_caption",
+       "forward_facing_outdoor_running"
+      ]
+     }
+    },
+    {
+     "case_id": "case_192",
+     "limit_id": "ad-limit_825",
+     "type": "visual_cue_in_window",
+     "expected": "fail",
+     "logic": {
+      "kind": "cues_in_window",
+      "cues": [
+       "side_on_blue_clip_moving"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

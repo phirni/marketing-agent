@@ -1,0 +1,11 @@
+Ad ad_200 (JBL, campaign ad)
+Copy (caption shown beside the media): See how JBL Soundgear Clips sit on the ear during an everyday workout.
+CTA button: Shop now
+Media: video, 53.94 s long.
+Inputs given to you: timestamped still frames from the video (no audio).
+Report these cues (use exactly these cue_id values):
+- training_caption: Burned-in caption about signing up for a 5K / joining training camp
+- forward_facing_outdoor_running: Forward-facing (towards camera) footage of a person running or jogging outdoors
+- side_on_blue_clip_moving: Side-on (profile) view where a blue open-ear clip earbud on the ear is clearly visible while the wearer moves
+
+[27 frames: 0.00, 0.40, 0.90, 1.40, 1.90, 2.40, 2.90, 3.00, 3.40, 3.90, 4.40, 6.00, 9.00, 12.00, 15.00, 18.00, 21.00, 24.00, 27.00, 30.00, 33.00, 36.00, 39.00, 42.00, 45.00, 48.00, 51.00]

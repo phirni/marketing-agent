@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The UI mockup displays a 'People' tab alongside 'Briefing' and 'API keys', indicating a breakdown by team or personnel."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The text 'Trace changes by provider and model.' is visible below the main headline."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 0.93,
+  "input_tokens": 1171,
+  "output_tokens": 215,
+  "thinking_tokens": 0,
+  "total_tokens": 1386,
+  "attempts": 1,
+  "media": "ad_55:image:frames",
+  "key": "8744fdef3abdd733e0d80d06",
+  "ts": "2026-12-13T02:13:58Z"
+ }
+}

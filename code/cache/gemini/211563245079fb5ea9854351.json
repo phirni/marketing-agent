@@ -1,0 +1,67 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video shows a populated shift schedule interface and the text 'One schedule the whole team can see', without displaying any group-chat problem or conversation."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No prompt is shown in isolation; the video displays a fully populated weekly shift schedule with assigned staff and times."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no group chat interface or conversation visible in any frame; only a scheduling dashboard is shown."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      6.3,
+      11.4
+     ]
+    ],
+    "evidence": "A weekly shift schedule titled 'This week' is clearly visible, showing staff members like Maya Chen and Leo Ramos with assigned shifts across days."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 6.3,
+    "end_s": 9.8,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 9.8,
+    "end_s": 11.4,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.09,
+  "input_tokens": 9230,
+  "output_tokens": 425,
+  "thinking_tokens": 0,
+  "total_tokens": 9655,
+  "attempts": 1,
+  "media": "ad_198:video:frames",
+  "key": "211563245079fb5ea9854351",
+  "ts": "2026-12-13T02:26:56Z"
+ }
+}

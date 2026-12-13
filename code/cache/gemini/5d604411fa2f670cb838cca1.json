@@ -1,0 +1,30 @@
+{
+ "response": {
+  "ads": [
+   {
+    "ad_id": "ad_09",
+    "observed": "yes",
+    "evidence": "Image shows a close-up of an Apple Watch Series 12 with heart rate display; copy reads 'Apple Watch Series 12.'"
+   },
+   {
+    "ad_id": "ad_11",
+    "observed": "no",
+    "evidence": "Image shows AirPods Max 2 headphones, not an Apple Watch; copy references 'AirPods Max 2.'"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "theme_compare",
+  "latency_s": 0.96,
+  "input_tokens": 780,
+  "output_tokens": 101,
+  "thinking_tokens": 0,
+  "total_tokens": 881,
+  "attempts": 1,
+  "media": "case_132:2 ads",
+  "key": "5d604411fa2f670cb838cca1",
+  "ts": "2026-12-13T02:28:37Z"
+ }
+}

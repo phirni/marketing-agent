@@ -1,0 +1,65 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      2.5
+     ],
+     [
+      4.5,
+      5.92
+     ]
+    ],
+    "evidence": "The video depicts a festive party scene with characters wearing antlers and string lights, followed by a shot of a Red Bull 2-can multipack presented in a decorated holiday sleigh."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no visual representation of a retailer, storefront, or any indication of retail availability in the video frames."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 2.5,
+    "subject_facing": "three_quarter",
+    "framing": "wide"
+   },
+   {
+    "start_s": 2.5,
+    "end_s": 4.5,
+    "subject_facing": "away_from_camera",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 4.5,
+    "end_s": 5.92,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.45,
+  "input_tokens": 9580,
+  "output_tokens": 376,
+  "thinking_tokens": 0,
+  "total_tokens": 9956,
+  "attempts": 1,
+  "media": "ad_68:video:frames",
+  "key": "a1a8797c31b47b0b96214d3a",
+  "ts": "2026-12-13T02:09:02Z"
+ }
+}

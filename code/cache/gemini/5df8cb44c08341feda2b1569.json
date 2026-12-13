@@ -1,0 +1,78 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The text 'Samsung presents' is not visible in any of the provided frames."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      9.05,
+      11.3
+     ]
+    ],
+    "evidence": "The text 'Quick Share' is clearly displayed on the screen of the unfolded smartphone."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad focuses on a software feature demonstration (Quick Share) rather than a cast-led opening."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      9.05,
+      11.3
+     ]
+    ],
+    "evidence": "The text 'Quick Share' is visible on the screen of the device."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 7.8,
+    "end_s": 9.05,
+    "subject_facing": "three_quarter",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 9.05,
+    "end_s": 11.8,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 11.8,
+    "end_s": 12.0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.38,
+  "input_tokens": 8207,
+  "output_tokens": 472,
+  "thinking_tokens": 0,
+  "total_tokens": 8679,
+  "attempts": 1,
+  "media": "ad_194:video:frames",
+  "key": "5df8cb44c08341feda2b1569",
+  "ts": "2026-12-13T02:24:35Z"
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video shows a woman sitting alone at a table and a man standing alone in a kitchen; no family is visible together at a table."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The table in front of the woman only has a single mug on it, with no food or meal items present."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      7.4,
+      9.4
+     ]
+    ],
+    "evidence": "A man is shown standing alone at a kitchen counter holding a green drink."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 4.9,
+    "end_s": 7.15,
+    "subject_facing": "toward_camera",
+    "framing": "medium"
+   },
+   {
+    "start_s": 7.4,
+    "end_s": 9.65,
+    "subject_facing": "side_profile",
+    "framing": "medium"
+   },
+   {
+    "start_s": 9.9,
+    "end_s": 10.4,
+    "subject_facing": "toward_camera",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.93,
+  "input_tokens": 9145,
+  "output_tokens": 402,
+  "thinking_tokens": 0,
+  "total_tokens": 9547,
+  "attempts": 1,
+  "media": "ad_220:video:frames",
+  "key": "36088a08fa231b072330f21b",
+  "ts": "2026-12-13T02:13:28Z"
+ }
+}

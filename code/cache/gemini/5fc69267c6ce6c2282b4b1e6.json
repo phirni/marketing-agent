@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The on-screen text in the image reads 'RENAULT KANGOO VAN' and 'KANGOO VAN', but does not contain the specific 'E-Tech Electric' trim label."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy and on-screen text do not contain any invitation to visit or participate with a dealer."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "three_quarter",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.21,
+  "input_tokens": 1133,
+  "output_tokens": 230,
+  "thinking_tokens": 0,
+  "total_tokens": 1363,
+  "attempts": 1,
+  "media": "ad_75:image:frames",
+  "key": "5fc69267c6ce6c2282b4b1e6",
+  "ts": "2026-12-13T02:25:24Z"
+ }
+}

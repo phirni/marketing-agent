@@ -1,0 +1,61 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.7,
+      3.7
+     ]
+    ],
+    "evidence": "The on-screen text 'Same phones.' is clearly visible in white font on a blue background from t=1.70 s to t=3.70 s."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The text 'four-line' or any reference to four lines is not visible in any of the provided frames."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No starting monthly price or dollar amount is visible in any of the provided frames."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 1.7,
+    "end_s": 4.2,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 4.2,
+    "end_s": 5.4,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.86,
+  "input_tokens": 6245,
+  "output_tokens": 358,
+  "thinking_tokens": 0,
+  "total_tokens": 6603,
+  "attempts": 1,
+  "media": "ad_196:video:frames",
+  "key": "acf9944e11390b222822ab73",
+  "ts": "2026-12-13T02:06:09Z"
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The text on the image reads 'RENAULT KANGOO VAN' and 'KANGOO VAN', but does not contain the words 'E-Tech Electric'."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no text on the image inviting the viewer to a participating dealer."
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 0.97,
+  "input_tokens": 827,
+  "output_tokens": 166,
+  "thinking_tokens": 0,
+  "total_tokens": 993,
+  "attempts": 1,
+  "media": "ad_75:image:frames",
+  "key": "825294795c8ef682f750a9cc",
+  "ts": "2026-12-13T02:01:37Z"
+ }
+}

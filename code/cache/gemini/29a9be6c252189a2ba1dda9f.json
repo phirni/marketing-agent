@@ -1,0 +1,88 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video shows the wearer primarily in a three-quarter or forward-facing angle while talking to the camera, rather than a strict side profile focused solely on the fit."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "The footage shows a woman running forward along a residential street outdoors."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "The on-screen text reads 'Signed up for a 5K with my runner sister... accidentally joined training camp'."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "A blue open-ear clip style earbud is clearly visible on the wearer's ear throughout the clip."
+   },
+   {
+    "id": "t5",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The camera angle is mostly a three-quarter view or front-facing view of the wearer, not a strict side-on profile angle."
+   },
+   {
+    "id": "t6",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "The wearer is visibly moving forward in a running motion across all frames."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.4,
+    "end_s": 4.4,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.31,
+  "input_tokens": 10582,
+  "output_tokens": 548,
+  "thinking_tokens": 0,
+  "total_tokens": 11130,
+  "attempts": 1,
+  "media": "ad_200:video:frames",
+  "key": "29a9be6c252189a2ba1dda9f",
+  "ts": "2026-12-13T02:16:16Z"
+ }
+}

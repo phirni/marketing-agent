@@ -1,0 +1,104 @@
+{
+ "case_id": "case_158",
+ "request": {
+  "case_id": "case_158",
+  "campaign_id": "campaign_26",
+  "question": "We can run one more $155 block for Bose. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-06-16 are $22 per qualifying unit for ad_123 and $25 for ad_124. These amounts already reflect returns and offer credits. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-17",
+  "decision_deadline": "2026-06-20",
+  "budget_usd": "155",
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {
+  "ad_123": 22.0,
+  "ad_124": 25.0
+ },
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_123",
+   "scope_id": "scope_1387",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2383"
+   ],
+   "spend": 996.93,
+   "outcome_reports": [
+    "outcome-report_5002"
+   ],
+   "outcomes": 220,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2394"
+   ],
+   "sec": [
+    44,
+    858
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 3.8549045569899594,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_124",
+   "scope_id": "scope_1387",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2384"
+   ],
+   "spend": 996.93,
+   "outcome_reports": [
+    "outcome-report_5004"
+   ],
+   "outcomes": 176,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2395"
+   ],
+   "sec": [
+    30,
+    720
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 3.4135495972635996,
+   "notes": []
+  }
+ ],
+ "excluded": [],
+ "allocations": [
+  {
+   "ad_id": "ad_123",
+   "scope_id": "scope_1387",
+   "usd": 155.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_123@scope_1387: $155 stopped by budget",
+  "ad_124@scope_1387: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null
+}

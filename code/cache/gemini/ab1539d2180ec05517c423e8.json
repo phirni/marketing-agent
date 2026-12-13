@@ -1,0 +1,55 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "c2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image shows a photo of an Amul storefront with glass windows and seating."
+   },
+   {
+    "id": "c3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The storefront photo appears to show the full height of the entrance down to the floor level, not cropped at the top 76%."
+   },
+   {
+    "id": "c4",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The bottom of the storefront image, including the floor and base of the chairs, is fully visible."
+   },
+   {
+    "id": "c5",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The address text at the bottom lists a location in Maharashtra (WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA-431136), which is not the Nashik location mentioned in the ad copy."
+   },
+   {
+    "id": "c6",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The text 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' does not appear in the ad copy or on the screen."
+   }
+  ],
+  "shots": [],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_C",
+  "latency_s": 2.02,
+  "input_tokens": 1306,
+  "output_tokens": 398,
+  "thinking_tokens": 0,
+  "total_tokens": 1704,
+  "attempts": 1,
+  "media": "ad_71:image:C",
+  "key": "ab1539d2180ec05517c423e8",
+  "ts": "2026-12-13T02:20:42Z"
+ }
+}

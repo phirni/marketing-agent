@@ -1,0 +1,135 @@
+{
+ "case_id": "case_553",
+ "request": {
+  "case_id": "case_553",
+  "campaign_id": "campaign_30",
+  "question": "Which creative earns the next $130 when the client is optimizing for first verified assigned workflows after install and caps the workflow verification failure rate at 12%? Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+  "as_of": "2026-11-15",
+  "decision_deadline": "2026-11-18",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_139",
+   "scope_id": "scope_615",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1251"
+   ],
+   "spend": 386.16,
+   "outcome_reports": [
+    "outcome-report_2624"
+   ],
+   "outcomes": 84,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1320"
+   ],
+   "sec": [
+    45,
+    375
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.21752641392169048,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_140",
+   "scope_id": "scope_615",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1252"
+   ],
+   "spend": 386.16,
+   "outcome_reports": [
+    "outcome-report_2626"
+   ],
+   "outcomes": 64,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1321"
+   ],
+   "sec": [
+    39,
+    390
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.16573441060700228,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_139",
+   "scope_id": "scope_616",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1253"
+   ],
+   "spend": 482.72,
+   "outcome_reports": [
+    "outcome-report_2628"
+   ],
+   "outcomes": 108,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1322"
+   ],
+   "sec": [
+    44,
+    400
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.22373218428902883,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_139",
+   "scope_id": "scope_616",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_139",
+   "scope_id": "scope_615",
+   "usd": 130.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_139@scope_615: $130 stopped by budget",
+  "ad_140@scope_615: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null
+}

@@ -1,0 +1,55 @@
+{
+ "response": {
+  "slots": [
+   {
+    "name": "Northeast Rollout",
+    "start_date": null,
+    "media_per_arm_usd": null,
+    "total_media_usd": null,
+    "one_time_fee_usd": null,
+    "required_per_arm": null,
+    "available_per_arm": null,
+    "per_arm_per_day": null,
+    "review_days": null
+   },
+   {
+    "name": "West Coast Rollout",
+    "start_date": null,
+    "media_per_arm_usd": null,
+    "total_media_usd": null,
+    "one_time_fee_usd": null,
+    "required_per_arm": null,
+    "available_per_arm": null,
+    "per_arm_per_day": null,
+    "review_days": null
+   },
+   {
+    "name": "Northeast Test Slot",
+    "start_date": null,
+    "media_per_arm_usd": null,
+    "total_media_usd": null,
+    "one_time_fee_usd": null,
+    "required_per_arm": null,
+    "available_per_arm": null,
+    "per_arm_per_day": null,
+    "review_days": null
+   }
+  ],
+  "result_needed_by": null,
+  "min_media_per_arm_usd": 24
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "test_terms",
+  "latency_s": 0.9,
+  "input_tokens": 543,
+  "output_tokens": 198,
+  "thinking_tokens": 0,
+  "total_tokens": 741,
+  "attempts": 1,
+  "media": "",
+  "key": "30cae532efa00d823cc43829",
+  "ts": "2026-12-13T02:09:15Z"
+ }
+}

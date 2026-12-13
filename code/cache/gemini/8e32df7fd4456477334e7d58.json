@@ -1,0 +1,30 @@
+{
+ "response": {
+  "ads": [
+   {
+    "ad_id": "ad_50",
+    "observed": "yes",
+    "evidence": "Copy names the 'Cozy Cottage playset' and frames show a child actively playing with the house and figures, fitting a Country Home play-focused creative."
+   },
+   {
+    "ad_id": "ad_51",
+    "observed": "no",
+    "evidence": "Copy mentions 'Country Home playset' but the visuals are holiday/winter-themed (snow, Christmas tree, piano) and focus on product display rather than play."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "theme_compare",
+  "latency_s": 1.23,
+  "input_tokens": 2552,
+  "output_tokens": 115,
+  "thinking_tokens": 0,
+  "total_tokens": 2667,
+  "attempts": 1,
+  "media": "case_407:2 ads",
+  "key": "8e32df7fd4456477334e7d58",
+  "ts": "2026-12-13T02:18:29Z"
+ }
+}

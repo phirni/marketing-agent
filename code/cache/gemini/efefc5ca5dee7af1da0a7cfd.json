@@ -1,0 +1,32 @@
+{
+ "response": {
+  "checks": [
+   {
+    "id": "chk_1",
+    "kind": "visual_present",
+    "target": "a populated weekly shift schedule (a calendar or grid showing assigned shifts across the days of the week, with entries filled in \u2014 not blank or empty)",
+    "window": "played"
+   },
+   {
+    "id": "chk_2",
+    "kind": "visual_absent",
+    "target": "a window showing only the prompt (e.g., a blank or empty schedule, or a prompt/instruction screen without populated shift data)",
+    "window": "played"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse",
+  "latency_s": 1.22,
+  "input_tokens": 963,
+  "output_tokens": 97,
+  "thinking_tokens": 0,
+  "total_tokens": 1060,
+  "attempts": 1,
+  "media": "",
+  "key": "efefc5ca5dee7af1da0a7cfd",
+  "ts": "2026-12-13T02:21:35Z"
+ }
+}

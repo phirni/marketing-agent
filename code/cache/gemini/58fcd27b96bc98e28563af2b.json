@@ -1,0 +1,30 @@
+{
+ "response": {
+  "ads": [
+   {
+    "ad_id": "ad_97",
+    "observed": "yes",
+    "evidence": "Copy explicitly states 'Looking for early-access drops?' which directly matches the required early-access drop wording."
+   },
+   {
+    "ad_id": "ad_98",
+    "observed": "no",
+    "evidence": "Copy mentions 'browse what\u2019s available' but lacks any reference to 'early-access' or 'drops'."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "theme_compare",
+  "latency_s": 1.23,
+  "input_tokens": 736,
+  "output_tokens": 93,
+  "thinking_tokens": 0,
+  "total_tokens": 829,
+  "attempts": 1,
+  "media": "case_242:2 ads",
+  "key": "58fcd27b96bc98e28563af2b",
+  "ts": "2026-12-13T02:28:41Z"
+ }
+}

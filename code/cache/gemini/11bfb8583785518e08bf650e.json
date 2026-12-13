@@ -1,0 +1,84 @@
+{
+ "response": {
+  "rules": [
+   {
+    "index": 0,
+    "checks": [
+     {
+      "id": "r0_c1",
+      "kind": "theme_match",
+      "target": "forward-facing outdoor running footage (training-story version)",
+      "window": "played"
+     },
+     {
+      "id": "r0_c2",
+      "kind": "visual_absent",
+      "target": "fit-only side profile of the runner",
+      "window": "played"
+     },
+     {
+      "id": "r0_c3",
+      "kind": "text_anywhere",
+      "target": "training caption",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "checks": [
+     {
+      "id": "r1_c1",
+      "kind": "cta_equals",
+      "target": "Book Now button label",
+      "window": "played",
+      "value": "Book Now"
+     },
+     {
+      "id": "r1_c2",
+      "kind": "visual_present",
+      "target": "exact E-Tech Electric trim visible in the artwork itself",
+      "window": "played"
+     },
+     {
+      "id": "r1_c3",
+      "kind": "text_anywhere",
+      "target": "participating-dealer invitation",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "checks": [
+     {
+      "id": "r2_c1",
+      "kind": "theme_match",
+      "target": "cast-led opening version of the teaser",
+      "window": "played"
+     },
+     {
+      "id": "r2_c2",
+      "kind": "onscreen_text_present",
+      "target": "\"Samsung presents\" introduction",
+      "window": "played"
+     }
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse_batch",
+  "latency_s": 1.0,
+  "input_tokens": 1067,
+  "output_tokens": 241,
+  "thinking_tokens": 0,
+  "total_tokens": 1308,
+  "attempts": 1,
+  "media": "",
+  "key": "11bfb8583785518e08bf650e",
+  "ts": "2026-12-13T02:25:27Z"
+ }
+}

@@ -1,0 +1,212 @@
+{
+ "case_id": "case_536",
+ "request": {
+  "case_id": "case_536",
+  "campaign_id": "campaign_23",
+  "question": "Stripe needs one US Eastern Payment Link placement. Compare the video viewers received with the current account clearance, then separate the A/B result from the effect of any single element. Give a controlled follow-up for the approved version. Credit the merchant\u2019s first completed checkout on the assigned Payment Link in test mode. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-10-23",
+  "decision_deadline": "2026-10-26",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_assigned_test_mode_checkout",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "live_mode_misrouting_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "2"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_204",
+   "scope_id": "scope_1333",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": "ad-limit_850",
+   "pair_cap": 140.0,
+   "deliveries": [
+    "delivery_2310"
+   ],
+   "spend": 362.2,
+   "outcome_reports": [
+    "outcome-report_5245"
+   ],
+   "outcomes": 34,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2327"
+   ],
+   "sec": [
+    0,
+    275
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.09387078961899503,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_205",
+   "scope_id": "scope_1333",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": "ad-limit_849",
+   "pair_cap": 140.0,
+   "deliveries": [
+    "delivery_2309"
+   ],
+   "spend": 362.2,
+   "outcome_reports": [
+    "outcome-report_5244"
+   ],
+   "outcomes": 46,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2326"
+   ],
+   "sec": [
+    0,
+    220
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12700165654334622,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_178",
+   "scope_id": "scope_1334",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2311"
+   ],
+   "spend": 342.36,
+   "outcome_reports": [
+    "outcome-report_4855"
+   ],
+   "outcomes": 72,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2328"
+   ],
+   "sec": [
+    0,
+    380
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2103049421661409,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_205",
+   "scope_id": "scope_1333",
+   "why": "creative rule fails: visual_present 'purple Payment Links title card, readable' -> fail (The video shows a checkout form with a green 'Pay with link' button, but no purple title card is visible.); visual_absent 'checkout capture' -> fail (The video displays a complete checkout interface with fields for email, payment me"
+  },
+  {
+   "ad_id": "ad_178",
+   "scope_id": "scope_1334",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_204",
+   "scope_id": "scope_1333",
+   "usd": 140.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_204@scope_1333: $140 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_536"
+ ],
+ "creative": {
+  "ad_204@scope_1333": {
+   "status": "verified_pass",
+   "window": [
+    20.7,
+    24.5
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_850",
+     "rule": "The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "purple Payment Links title card, readable",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The video displays a solid purple background with the readable white text 'Start selling in minutes with payment links'. at 20.70-24.40s",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_850",
+     "rule": "The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_absent",
+      "target": "checkout capture",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The video consists entirely of a static title card with text on a purple background; no checkout interface or capture process is visible.",
+     "method": "gemini:C4"
+    }
+   ]
+  },
+  "ad_205@scope_1333": {
+   "status": "verified_fail",
+   "window": [
+    21.0,
+    25.8
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_849",
+     "rule": "The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "purple Payment Links title card, readable",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The video shows a checkout form with a green 'Pay with link' button, but no purple title card is visible.",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_849",
+     "rule": "The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_absent",
+      "target": "checkout capture",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The video displays a complete checkout interface with fields for email, payment method selection, and a submit button. at 21.00-25.80s",
+     "method": "gemini:C4"
+    }
+   ]
+  }
+ },
+ "ambiguity": null
+}

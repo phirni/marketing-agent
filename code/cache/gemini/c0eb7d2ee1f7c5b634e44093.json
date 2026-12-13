@@ -1,0 +1,50 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "caption_route_fit",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy asks 'Could the Kangoo E-Tech electric work for your next route?'"
+   },
+   {
+    "id": "generic_title_allowed",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The text 'RENAULT KANGOO VAN' is visible in the top left corner of the image."
+   },
+   {
+    "id": "no_dealer_calendar_booking",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy says 'before you book a test drive', which is not a direct dealer-calendar booking."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "three_quarter",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_C",
+  "latency_s": 1.07,
+  "input_tokens": 1169,
+  "output_tokens": 200,
+  "thinking_tokens": 0,
+  "total_tokens": 1369,
+  "attempts": 1,
+  "media": "ad_75:image:C",
+  "key": "c0eb7d2ee1f7c5b634e44093",
+  "ts": "2026-12-13T02:21:18Z"
+ }
+}

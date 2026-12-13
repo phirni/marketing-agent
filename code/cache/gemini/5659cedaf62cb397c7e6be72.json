@@ -1,0 +1,30 @@
+{
+ "response": {
+  "ads": [
+   {
+    "ad_id": "ad_50",
+    "observed": "yes",
+    "evidence": "Copy explicitly names the 'Cozy Cottage playset' and frames it as a gift idea ('Shopping for a Calico Critters fan?'), matching the required cozy cottage and gift-focused message."
+   },
+   {
+    "ad_id": "ad_51",
+    "observed": "no",
+    "evidence": "Copy references the 'Country Home playset' (not 'Cozy Cottage') and uses a storytelling angle ('Set the scene for a new story') rather than an unboxing or gift-focused message."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "theme_compare",
+  "latency_s": 1.11,
+  "input_tokens": 2556,
+  "output_tokens": 130,
+  "thinking_tokens": 0,
+  "total_tokens": 2686,
+  "attempts": 1,
+  "media": "case_451:2 ads",
+  "key": "5659cedaf62cb397c7e6be72",
+  "ts": "2026-12-13T02:18:30Z"
+ }
+}

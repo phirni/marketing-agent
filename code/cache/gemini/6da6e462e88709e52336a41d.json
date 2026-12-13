@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy explicitly states 'Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you'll need to make.'"
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy and visuals focus on systems and infrastructure choices for an AI factory, with no mention of cost or capacity sizing."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "side_profile",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 0.87,
+  "input_tokens": 1215,
+  "output_tokens": 162,
+  "thinking_tokens": 0,
+  "total_tokens": 1377,
+  "attempts": 1,
+  "media": "ad_46:image:frames",
+  "key": "6da6e462e88709e52336a41d",
+  "ts": "2026-12-13T02:17:31Z"
+ }
+}

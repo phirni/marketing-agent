@@ -1,0 +1,62 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy asks how it fits your 'workday', not a route."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The combination of the Kangoo E-Tech Electric image and the copy inviting a test drive serves as a consideration step for the vehicle."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The visual shows a van parked outside a building, with no calendar or booking interface visible."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The text 'RENAULT KANGOO E-TECH ELECTRIC' is displayed on the image above the vehicle."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy explicitly mentions booking with a 'participating Renault dealer'."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "three_quarter",
+    "framing": "wide"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.55,
+  "input_tokens": 1229,
+  "output_tokens": 389,
+  "thinking_tokens": 0,
+  "total_tokens": 1618,
+  "attempts": 1,
+  "media": "ad_76:image:frames",
+  "key": "4fc15a481a214880f8a3e718",
+  "ts": "2026-12-13T02:28:34Z"
+ }
+}

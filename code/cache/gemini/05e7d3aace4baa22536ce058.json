@@ -1,0 +1,56 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "visual_present_real_hand",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "A person's hand with visible skin texture and a ring is holding the phone case."
+   },
+   {
+    "id": "visual_present_dark_red_case",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The phone case being held is a dark red color."
+   },
+   {
+    "id": "visual_present_camera_cutout",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The case has a large opening at the top left that exposes the phone's camera module."
+   },
+   {
+    "id": "visual_absent_multiple_colorways",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "Only one dark red case is visible in the image."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_C",
+  "latency_s": 1.32,
+  "input_tokens": 1260,
+  "output_tokens": 317,
+  "thinking_tokens": 0,
+  "total_tokens": 1577,
+  "attempts": 1,
+  "media": "ad_34:image:C",
+  "key": "05e7d3aace4baa22536ce058",
+  "ts": "2026-12-13T02:21:23Z"
+ }
+}

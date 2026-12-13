@@ -1,0 +1,30 @@
+{
+ "response": {
+  "ads": [
+   {
+    "ad_id": "ad_46",
+    "observed": "no",
+    "evidence": "The copy mentions 'systems and infrastructure choices' but does not include the specific keywords 'cost' or 'capacity'."
+   },
+   {
+    "ad_id": "ad_47",
+    "observed": "yes",
+    "evidence": "The copy explicitly states 'explore cost and capacity considerations', which matches the required message."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "theme_compare",
+  "latency_s": 9.24,
+  "input_tokens": 989,
+  "output_tokens": 94,
+  "thinking_tokens": 0,
+  "total_tokens": 1083,
+  "attempts": 1,
+  "media": "case_267:2 ads",
+  "key": "4d55b6086077a6eb859cc9ed",
+  "ts": "2026-12-13T02:18:26Z"
+ }
+}

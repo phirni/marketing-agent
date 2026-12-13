@@ -1,0 +1,56 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image depicts a white dresser leaning precariously forward with its bottom drawers open, visually demonstrating a tipping hazard."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no text overlaid on the image pixels that mentions checking a model."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The visual shows a white dresser tilted forward with the bottom three drawers pulled open, revealing their contents."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no written headline regarding anchoring safety visible in the image pixels."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "toward_camera",
+    "framing": "wide"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.83,
+  "input_tokens": 1165,
+  "output_tokens": 322,
+  "thinking_tokens": 0,
+  "total_tokens": 1487,
+  "attempts": 1,
+  "media": "ad_212:image:frames",
+  "key": "dd3d482d081398669e7929dc",
+  "ts": "2026-12-13T02:27:41Z"
+ }
+}

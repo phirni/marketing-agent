@@ -1,0 +1,55 @@
+{
+ "response": {
+  "checks": [
+   {
+    "id": "c1",
+    "kind": "media_type",
+    "target": "video",
+    "window": "played",
+    "value": null
+   },
+   {
+    "id": "c2",
+    "kind": "visual_present",
+    "target": "person wearing a green sweater",
+    "window": "played",
+    "value": null
+   },
+   {
+    "id": "c3",
+    "kind": "visual_present",
+    "target": "discussion / interview setting",
+    "window": "played",
+    "value": null
+   },
+   {
+    "id": "c4",
+    "kind": "visual_absent",
+    "target": "laptop",
+    "window": "played",
+    "value": null
+   },
+   {
+    "id": "c5",
+    "kind": "speech_present",
+    "target": "spoken dialogue / interview excerpt",
+    "window": "played",
+    "value": null
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse",
+  "latency_s": 1.22,
+  "input_tokens": 967,
+  "output_tokens": 128,
+  "thinking_tokens": 0,
+  "total_tokens": 1095,
+  "attempts": 1,
+  "media": "",
+  "key": "276cf955124c13a178c95dd7",
+  "ts": "2026-12-13T02:21:49Z"
+ }
+}

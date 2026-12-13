@@ -1,0 +1,61 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The visual shows a single person sitting at a desk talking, without any visual elements indicating a discussion or conversation (such as another person, chat bubbles, or dialogue graphics)."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      2.8
+     ]
+    ],
+    "evidence": "A man wearing a green sweater is visible sitting at a desk throughout the entire video."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No laptop is visible in any of the frames; the desk in front of the person is empty."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The presenter is sitting at a desk, but there is no open laptop visible in front of him."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 2.8,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.25,
+  "input_tokens": 8971,
+  "output_tokens": 366,
+  "thinking_tokens": 0,
+  "total_tokens": 9337,
+  "attempts": 1,
+  "media": "ad_206:video:frames",
+  "key": "299d23fed4ebc1ce9c31b349",
+  "ts": "2026-12-13T02:06:51Z"
+ }
+}

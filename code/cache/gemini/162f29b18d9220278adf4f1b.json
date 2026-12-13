@@ -1,0 +1,223 @@
+{
+ "response": {
+  "rules": [
+   {
+    "index": 0,
+    "checks": [
+     {
+      "id": "r0_side_on_angle",
+      "kind": "visual_present",
+      "target": "side-on (profile) camera angle of the wearer",
+      "window": "played"
+     },
+     {
+      "id": "r0_blue_clip_visible",
+      "kind": "visual_present",
+      "target": "blue open-ear clip visible on the ear",
+      "window": "played"
+     },
+     {
+      "id": "r0_wearer_moving",
+      "kind": "visual_present",
+      "target": "a person (not just a hand) who is moving",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "checks": [
+     {
+      "id": "r1_wrapper_legible",
+      "kind": "onscreen_text_present",
+      "target": "legible 'Salted Caramel Creme' flavor label on the wrapper",
+      "window": "opening",
+      "opening_seconds": 1
+     },
+     {
+      "id": "r1_no_uncertain_flavor",
+      "kind": "visual_absent",
+      "target": "a lifestyle shot with an uncertain or illegible flavor label",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "checks": [
+     {
+      "id": "r2_meal_table_visible",
+      "kind": "visual_present",
+      "target": "shared meal table visibly on screen",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "checks": [
+     {
+      "id": "r3_safety_headline",
+      "kind": "onscreen_text_present",
+      "target": "written anchoring safety headline",
+      "window": "played"
+     },
+     {
+      "id": "r3_model_check_caption",
+      "kind": "onscreen_text_present",
+      "target": "model-check caption",
+      "window": "played"
+     },
+     {
+      "id": "r3_no_tilt_visual",
+      "kind": "visual_absent",
+      "target": "demonstration-only tilt visual",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "checks": [
+     {
+      "id": "r4_automation_dialog",
+      "kind": "visual_present",
+      "target": "actual automation setup dialog",
+      "window": "played"
+     },
+     {
+      "id": "r4_trigger_fields",
+      "kind": "visual_present",
+      "target": "trigger fields within the automation setup dialog",
+      "window": "played"
+     },
+     {
+      "id": "r4_no_generated_notes_only",
+      "kind": "visual_absent",
+      "target": "generated notes shown alone without the setup dialog",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 5,
+    "checks": [
+     {
+      "id": "r5_highlights_section",
+      "kind": "visual_present",
+      "target": "generated draft with its Highlights section visible",
+      "window": "played"
+     },
+     {
+      "id": "r5_no_setup_modal_only",
+      "kind": "visual_absent",
+      "target": "setup modal shown without a generated result",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 6,
+    "checks": [
+     {
+      "id": "r6_single_image",
+      "kind": "media_type",
+      "target": "single image",
+      "window": "played",
+      "value": "image"
+     },
+     {
+      "id": "r6_hand_holding_case",
+      "kind": "visual_present",
+      "target": "a real hand holding the dark-red case",
+      "window": "played"
+     },
+     {
+      "id": "r6_camera_cutout",
+      "kind": "visual_present",
+      "target": "visible camera cutout on the case",
+      "window": "played"
+     },
+     {
+      "id": "r6_no_multiple_colorways",
+      "kind": "visual_absent",
+      "target": "cover showing multiple colorways",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 7,
+    "checks": [
+     {
+      "id": "r7_kitchen_counter",
+      "kind": "visual_present",
+      "target": "solo kitchen-counter sequence",
+      "window": "played"
+     },
+     {
+      "id": "r7_no_family_table",
+      "kind": "visual_absent",
+      "target": "family table version",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 8,
+    "checks": [
+     {
+      "id": "r8_cap_only",
+      "kind": "visual_present",
+      "target": "Da Hong Pao with Cap only",
+      "window": "played"
+     },
+     {
+      "id": "r8_single_cocoa_cup",
+      "kind": "visual_present",
+      "target": "single served cocoa-topped cup",
+      "window": "played"
+     },
+     {
+      "id": "r8_no_two_drinks",
+      "kind": "visual_absent",
+      "target": "two served drinks",
+      "window": "played"
+     },
+     {
+      "id": "r8_no_matcha",
+      "kind": "visual_absent",
+      "target": "any matcha hero",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 9,
+    "checks": [
+     {
+      "id": "r9_english_copy",
+      "kind": "copy_language",
+      "target": "body copy",
+      "window": "played",
+      "value": "English"
+     }
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse_batch",
+  "latency_s": 2.48,
+  "input_tokens": 1298,
+  "output_tokens": 780,
+  "thinking_tokens": 0,
+  "total_tokens": 2078,
+  "attempts": 1,
+  "media": "",
+  "key": "162f29b18d9220278adf4f1b",
+  "ts": "2026-12-13T02:26:03Z"
+ }
+}

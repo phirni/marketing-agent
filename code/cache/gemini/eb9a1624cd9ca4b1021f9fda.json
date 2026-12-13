@@ -1,0 +1,105 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video shows the wearer turning her head toward the camera to speak, rather than maintaining a static side profile focused solely on the product fit."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.3
+     ]
+    ],
+    "evidence": "The subject is consistently facing the camera lens while running and talking to the viewer."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.3
+     ]
+    ],
+    "evidence": "The background shows a residential street with houses, trees, and a paved road, indicating an outdoor running environment."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The camera angle is primarily frontal or slightly angled, capturing the wearer's face directly rather than a strict side-on profile view."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.3
+     ]
+    ],
+    "evidence": "A blue open-ear clip style earbud is clearly visible clipped onto the wearer's left ear throughout the clip."
+   },
+   {
+    "id": "t6",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The provided frames show the video content and on-screen caption but do not display the 'Shop now' CTA button or the full ad layout with the specific ad copy text."
+   },
+   {
+    "id": "t7",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.3
+     ]
+    ],
+    "evidence": "The on-screen text reads 'Signed up for a 5K with my runner sister... accidentally joined training camp', which describes the training context."
+   },
+   {
+    "id": "t8",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.3
+     ]
+    ],
+    "evidence": "The wearer's body posture, hair movement, and background shifting indicate she is actively running or jogging."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.4,
+    "end_s": 4.3,
+    "subject_facing": "toward_camera",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.81,
+  "input_tokens": 10652,
+  "output_tokens": 717,
+  "thinking_tokens": 0,
+  "total_tokens": 11369,
+  "attempts": 1,
+  "media": "ad_200:video:frames",
+  "key": "eb9a1624cd9ca4b1021f9fda",
+  "ts": "2026-12-13T02:24:13Z"
+ }
+}

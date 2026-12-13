@@ -1,0 +1,81 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "c2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      2.5,
+      10.01
+     ]
+    ],
+    "evidence": "The video displays the text 'Order ahead in the app' and 'Download the app and join' alongside visuals of a person using a smartphone and an app interface."
+   },
+   {
+    "id": "c3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      5.0,
+      7.5
+     ]
+    ],
+    "evidence": "A UI element labeled 'Pickup time' is visible with a dropdown menu showing selectable time slots like 'ASAP in 3-6 mins' and '11:10-11:15'."
+   },
+   {
+    "id": "c4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      2.5,
+      4.5
+     ],
+     [
+      8.0,
+      10.01
+     ]
+    ],
+    "evidence": "The text 'Order ahead in the app' and 'Download the app and join' is clearly visible in the video frames."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 2.5,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 2.5,
+    "end_s": 4.5,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 4.5,
+    "end_s": 10.01,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 3.15,
+  "input_tokens": 19330,
+  "output_tokens": 506,
+  "thinking_tokens": 0,
+  "total_tokens": 19836,
+  "attempts": 1,
+  "media": "ad_13:video:frames",
+  "key": "224dc5a1d9aa06dc2cdb0da3",
+  "ts": "2026-12-13T02:21:47Z"
+ }
+}

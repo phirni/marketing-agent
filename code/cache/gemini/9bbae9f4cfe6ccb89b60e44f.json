@@ -1,0 +1,90 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The phone held by the woman is closed and its screen is never visible in any of the frames."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no phone screen visible to display a 'Quick Share' label."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    "evidence": "The text 'SAMSUNG presents' is clearly visible overlaid on the screen from 0.00s to 1.00s."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      1.75
+     ]
+    ],
+    "evidence": "The video opens with a cast member (woman on the couch) featured prominently in the first shot."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 2.0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 2.0,
+    "end_s": 3.0,
+    "subject_facing": "side_profile",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 3.0,
+    "end_s": 4.0,
+    "subject_facing": "three_quarter",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 4.0,
+    "end_s": 4.5,
+    "subject_facing": "toward_camera",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 4.5,
+    "end_s": 5.2,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.89,
+  "input_tokens": 9103,
+  "output_tokens": 582,
+  "thinking_tokens": 0,
+  "total_tokens": 9685,
+  "attempts": 1,
+  "media": "ad_195:video:frames",
+  "key": "9bbae9f4cfe6ccb89b60e44f",
+  "ts": "2026-12-13T02:06:06Z"
+ }
+}

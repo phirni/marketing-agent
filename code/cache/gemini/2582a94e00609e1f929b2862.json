@@ -1,0 +1,61 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video consists entirely of a static title card with text on a purple background; no checkout interface or capture process is visible."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      20.7,
+      24.4
+     ]
+    ],
+    "evidence": "The video displays a solid purple background with the readable white text 'Start selling in minutes with payment links'."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No example checkout interface, form, or product details are shown in the frames."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No list of payment methods (such as cards, wallets, or bank logos) is visible in the video."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 20.7,
+    "end_s": 24.5,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.98,
+  "input_tokens": 10532,
+  "output_tokens": 364,
+  "thinking_tokens": 0,
+  "total_tokens": 10896,
+  "attempts": 1,
+  "media": "ad_204:video:frames",
+  "key": "2582a94e00609e1f929b2862",
+  "ts": "2026-12-13T02:27:17Z"
+ }
+}

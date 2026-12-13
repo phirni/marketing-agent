@@ -1,0 +1,120 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      31.7,
+      31.7
+     ],
+     [
+      33.45,
+      34.7
+     ]
+    ],
+    "evidence": "A blue open-ear clip device is clearly visible on the ear of the woman in the pink top at 31.70s and in close-up profile shots from 33.45s to 34.70s."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video includes wide shots of a group running and medium shots of the women talking, not just a fit-only side profile."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      31.95,
+      32.45
+     ]
+    ],
+    "evidence": "The frames show a group of runners moving forward towards the camera on an outdoor street."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      32.7,
+      33.2
+     ],
+     [
+      33.45,
+      34.7
+     ]
+    ],
+    "evidence": "The camera captures the women from a direct side-on profile angle while they are running and talking."
+   },
+   {
+    "id": "t5",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No training-related captions or text overlays are visible in any of the provided frames."
+   },
+   {
+    "id": "t6",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      31.95,
+      34.7
+     ]
+    ],
+    "evidence": "The subjects are shown in motion, running on the street and sidewalk."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 31.7,
+    "end_s": 31.7,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 31.95,
+    "end_s": 32.45,
+    "subject_facing": "toward_camera",
+    "framing": "wide"
+   },
+   {
+    "start_s": 32.7,
+    "end_s": 33.2,
+    "subject_facing": "side_profile",
+    "framing": "medium"
+   },
+   {
+    "start_s": 33.45,
+    "end_s": 34.7,
+    "subject_facing": "side_profile",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 35.2,
+    "end_s": 35.7,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 3.89,
+  "input_tokens": 10505,
+  "output_tokens": 824,
+  "thinking_tokens": 0,
+  "total_tokens": 11329,
+  "attempts": 1,
+  "media": "ad_201:video:frames",
+  "key": "8c4183974622e1b2e86bbee8",
+  "ts": "2026-12-13T02:04:31Z"
+ }
+}

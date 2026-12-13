@@ -1,0 +1,50 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The text 'E-TECH ELECTRIC' is clearly visible in the top left corner of the image."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy mentions 'see how it fits your workday', but does not contain the specific phrase 'how the exact electric trim fits a route'."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no on-screen text inviting the user to a participating dealer; the only text is the vehicle name and logo."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "three_quarter",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.49,
+  "input_tokens": 1061,
+  "output_tokens": 287,
+  "thinking_tokens": 0,
+  "total_tokens": 1348,
+  "attempts": 1,
+  "media": "ad_76:image:frames",
+  "key": "1e92f2414cc0d8fab436b67c",
+  "ts": "2026-12-13T02:09:07Z"
+ }
+}

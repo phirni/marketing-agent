@@ -1,0 +1,29 @@
+{
+ "response": {
+  "checks": [
+   {
+    "id": "chk_1",
+    "kind": "visual_present",
+    "target": "pickup-time selector",
+    "window": "played",
+    "opening_seconds": null,
+    "value": null
+   }
+  ]
+ },
+ "usage": {
+  "model": "gemini-3.8-flash",
+  "purpose": "rule_parse",
+  "latency_s": 21.02,
+  "input_tokens": 374,
+  "output_tokens": 36,
+  "thinking_tokens": 0,
+  "total_tokens": 410,
+  "input_by_modality": {
+   "TEXT": 374
+  },
+  "media": "",
+  "key": "ab2c88f106da2858d0366776",
+  "ts": "2026-12-13T01:26:24Z"
+ }
+}

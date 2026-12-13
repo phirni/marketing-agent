@@ -1,0 +1,113 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video shows a medium shot of the person running and talking to the camera, rather than a dedicated close-up side profile shot focused solely on the fit."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "A full person is visible running down a residential street throughout the entire clip."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "The full person is visible wearing the blue clip on her ear while running."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "A blue open-ear clip is clearly visible attached to the person's ear in all frames."
+   },
+   {
+    "id": "t5",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The camera is positioned in front of the runner facing backward at her, rather than a forward-facing perspective of the path ahead."
+   },
+   {
+    "id": "t6",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "The background shows an outdoor residential street with houses, trees, and a clear sky."
+   },
+   {
+    "id": "t7",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "The camera captures the wearer primarily from a side-on or three-quarter profile angle as she runs."
+   },
+   {
+    "id": "t8",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "The on-screen text 'Signed up for a 5K with my runner sister... accidentally joined training camp' is visible throughout the clip."
+   },
+   {
+    "id": "t9",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "The wearer is shown in continuous motion, running down the street."
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 3.71,
+  "input_tokens": 10363,
+  "output_tokens": 726,
+  "thinking_tokens": 0,
+  "total_tokens": 11089,
+  "attempts": 1,
+  "media": "ad_200:video:frames",
+  "key": "46d85c53fa1b9391e685111a",
+  "ts": "2026-12-13T02:01:58Z"
+ }
+}

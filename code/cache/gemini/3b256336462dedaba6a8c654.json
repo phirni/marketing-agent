@@ -1,0 +1,44 @@
+{
+ "response": {
+  "checks": [
+   {
+    "id": "chk_1",
+    "kind": "visual_present",
+    "target": "runner facing forward toward camera",
+    "window": "played"
+   },
+   {
+    "id": "chk_2",
+    "kind": "visual_present",
+    "target": "outdoor running setting",
+    "window": "played"
+   },
+   {
+    "id": "chk_3",
+    "kind": "visual_absent",
+    "target": "side-profile-only framing",
+    "window": "played"
+   },
+   {
+    "id": "chk_4",
+    "kind": "copy_mentions",
+    "target": "training",
+    "window": "played"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse",
+  "latency_s": 0.7,
+  "input_tokens": 595,
+  "output_tokens": 92,
+  "thinking_tokens": 0,
+  "total_tokens": 687,
+  "attempts": 1,
+  "media": "",
+  "key": "3b256336462dedaba6a8c654",
+  "ts": "2026-12-13T02:00:37Z"
+ }
+}

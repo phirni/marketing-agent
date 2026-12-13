@@ -1,0 +1,187 @@
+{
+ "case_id": "case_145",
+ "request": {
+  "case_id": "case_145",
+  "campaign_id": "campaign_20",
+  "question": "The California Nike team has reserved one Air Monarch IV media block. Compare the signed per-order contribution, the expected retained mix and the incentive before recommending which ad should fill it. Count an eligible paid and fulfilled Air Monarch IV order after the return window if it was kept. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-09-25",
+  "decision_deadline": "2026-09-28",
+  "budget_usd": "125",
+  "objective": "net_value",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "2.00",
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "blocks",
+ "value_terms": {
+  "ad_92": 28.0,
+  "ad_93": 18.0
+ },
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": {
+  "naive_per_dollar_block": {
+   "ad_id": "ad_92",
+   "scope_id": "scope_389",
+   "price": 125.0,
+   "projected_outcomes": 18,
+   "objective_value": 343.0,
+   "per_dollar_hist": 2.8801515325450584,
+   "fits_budget": true
+  },
+  "optimizer": [
+   {
+    "ad_id": "ad_92",
+    "scope_id": "scope_389",
+    "price": 125.0,
+    "projected_outcomes": 18,
+    "objective_value": 343.0,
+    "per_dollar_hist": 2.8801515325450584,
+    "fits_budget": true
+   },
+   {
+    "ad_id": "ad_93",
+    "scope_id": "scope_389",
+    "price": 125.0,
+    "projected_outcomes": 24,
+    "objective_value": 259.0,
+    "per_dollar_hist": 2.122488807255195,
+    "fits_budget": true
+   }
+  ]
+ },
+ "candidates": [
+  {
+   "ad_id": "ad_92",
+   "scope_id": "scope_389",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": "ad-limit_749",
+   "pair_cap": 125.0,
+   "deliveries": [
+    "delivery_906"
+   ],
+   "spend": 1480.87,
+   "outcome_reports": [
+    "outcome-report_1844"
+   ],
+   "outcomes": 221,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_975"
+   ],
+   "sec": [
+    102,
+    1428
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 2.8801515325450584,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_93",
+   "scope_id": "scope_389",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": "ad-limit_751",
+   "pair_cap": 125.0,
+   "deliveries": [
+    "delivery_907"
+   ],
+   "spend": 1480.87,
+   "outcome_reports": [
+    "outcome-report_1843"
+   ],
+   "outcomes": 289,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_976"
+   ],
+   "sec": [
+    119,
+    1700
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 2.122488807255195,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_92",
+   "scope_id": "scope_390",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_908"
+   ],
+   "spend": 1480.87,
+   "outcome_reports": [
+    "outcome-report_1846"
+   ],
+   "outcomes": 476,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_977"
+   ],
+   "sec": [
+    170,
+    2227
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 7.357249454712433,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_92",
+   "scope_id": "scope_390",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_92",
+   "scope_id": "scope_389",
+   "usd": 125.0,
+   "reason": "signed indivisible block",
+   "projected": {
+    "outcomes": 18,
+    "value": 343.0
+   }
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [],
+ "alternatives": [
+  {
+   "ad_id": "ad_92",
+   "scope_id": "scope_389",
+   "price": 125.0,
+   "projected_outcomes": 18,
+   "objective_value": 343.0,
+   "per_dollar_hist": 2.8801515325450584,
+   "fits_budget": true
+  },
+  {
+   "ad_id": "ad_93",
+   "scope_id": "scope_389",
+   "price": 125.0,
+   "projected_outcomes": 24,
+   "objective_value": 259.0,
+   "per_dollar_hist": 2.122488807255195,
+   "fits_budget": true
+  }
+ ],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null
+}

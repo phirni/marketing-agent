@@ -1,0 +1,62 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image displays a sneaker that is entirely black, including the upper, sole, and laces."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The Nike Swoosh logo on the side of the shoe is black, matching the rest of the upper, rather than being a contrasting color."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The upper part of the shoe is black; there is no light or white upper visible."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no text, label, or packaging visible in the image that displays a SKU."
+   },
+   {
+    "id": "t5",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The shoe shown is black, not white."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 2.73,
+  "input_tokens": 1316,
+  "output_tokens": 382,
+  "thinking_tokens": 0,
+  "total_tokens": 1698,
+  "attempts": 1,
+  "media": "ad_218:image:frames",
+  "key": "f060db19382138bd3713b428",
+  "ts": "2026-12-13T02:27:52Z"
+ }
+}

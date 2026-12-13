@@ -1,0 +1,85 @@
+{
+ "response": {
+  "rules": [
+   {
+    "index": 0,
+    "checks": [
+     {
+      "id": "r0-cast-led-opening",
+      "kind": "theme_match",
+      "target": "Cast-led opening version of the teaser slot creative",
+      "window": "played"
+     },
+     {
+      "id": "r0-samsung-presents",
+      "kind": "onscreen_text_present",
+      "target": "\"Samsung presents\" introduction text",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "checks": [
+     {
+      "id": "r1-general-edition",
+      "kind": "visual_present",
+      "target": "General engineering PDF cover (general edition)",
+      "window": "played"
+     },
+     {
+      "id": "r1-no-financial-services",
+      "kind": "onscreen_text_absent",
+      "target": "\"for Financial Services\" label",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "checks": [
+     {
+      "id": "r2-silent",
+      "kind": "audio_silent",
+      "target": "Silent graphic cut",
+      "window": "played"
+     },
+     {
+      "id": "r2-gift-promise",
+      "kind": "onscreen_text_present",
+      "target": "Gift promise line",
+      "window": "opening",
+      "opening_seconds": 1
+     },
+     {
+      "id": "r2-cadbury-search",
+      "kind": "onscreen_text_present",
+      "target": "Cadbury Secret Santa search line",
+      "window": "opening",
+      "opening_seconds": 1
+     },
+     {
+      "id": "r2-no-live-performer",
+      "kind": "visual_absent",
+      "target": "Live performer",
+      "window": "played"
+     }
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse_batch",
+  "latency_s": 1.02,
+  "input_tokens": 1061,
+  "output_tokens": 257,
+  "thinking_tokens": 0,
+  "total_tokens": 1318,
+  "attempts": 1,
+  "media": "",
+  "key": "141e04e6f10061c34c8a8301",
+  "ts": "2026-12-13T02:26:10Z"
+ }
+}

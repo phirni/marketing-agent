@@ -1,0 +1,79 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video displays over-ear headphones and the text 'QuietComfort Headphones (2nd Gen)', not open-ear earbuds."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      13.04
+     ]
+    ],
+    "evidence": "The video features QuietComfort headphones with on-screen text 'COASTAL LIMITED-EDITION COLLECTION' and 'QuietComfort Headphones (2nd Gen)'."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 1.75,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 1.75,
+    "end_s": 3.5,
+    "subject_facing": "toward_camera",
+    "framing": "medium"
+   },
+   {
+    "start_s": 3.5,
+    "end_s": 6.0,
+    "subject_facing": "toward_camera",
+    "framing": "medium"
+   },
+   {
+    "start_s": 6.0,
+    "end_s": 8.0,
+    "subject_facing": "three_quarter",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 8.0,
+    "end_s": 9.5,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 9.5,
+    "end_s": 13.04,
+    "subject_facing": "side_profile",
+    "framing": "close_up"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 3.12,
+  "input_tokens": 17387,
+  "output_tokens": 509,
+  "thinking_tokens": 0,
+  "total_tokens": 17896,
+  "attempts": 1,
+  "media": "ad_124:video:frames",
+  "key": "74f89747d4e23ff67367b7a7",
+  "ts": "2026-12-13T02:19:22Z"
+ }
+}

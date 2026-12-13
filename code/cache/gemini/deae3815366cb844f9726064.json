@@ -1,0 +1,30 @@
+{
+ "response": {
+  "ads": [
+   {
+    "ad_id": "ad_131",
+    "observed": "yes",
+    "evidence": "Copy explicitly mentions 'sandbox exercise' and 'first campaign from draft to published', matching the required walkthrough message."
+   },
+   {
+    "ad_id": "ad_132",
+    "observed": "no",
+    "evidence": "Copy focuses on '3M+ views and no conversions' and 'bullspend', with no mention of sandbox or first publish walkthrough."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "theme_compare",
+  "latency_s": 1.33,
+  "input_tokens": 756,
+  "output_tokens": 103,
+  "thinking_tokens": 0,
+  "total_tokens": 859,
+  "attempts": 1,
+  "media": "case_572:2 ads",
+  "key": "deae3815366cb844f9726064",
+  "ts": "2026-12-13T02:28:48Z"
+ }
+}

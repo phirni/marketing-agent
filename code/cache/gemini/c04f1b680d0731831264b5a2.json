@@ -1,0 +1,38 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The presenter is sitting at a wooden table, but there is no laptop visible in any of the frames."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 2.9,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.36,
+  "input_tokens": 8990,
+  "output_tokens": 106,
+  "thinking_tokens": 0,
+  "total_tokens": 9096,
+  "attempts": 1,
+  "media": "ad_206:video:frames",
+  "key": "c04f1b680d0731831264b5a2",
+  "ts": "2026-12-13T02:19:43Z"
+ }
+}

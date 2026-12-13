@@ -86,6 +86,56 @@ class Raw:
         return max(rows, key=lambda l: (l["effective_on"], l["reported_on"])) if rows else None
 
 
+GENERIC_LIMIT = re.compile(
+    r"^(Placement approval for this variant and segment\.|Current signed spend clearance|Current approved ceiling|Approved local backup|"
+    r"Earlier provisional|Next allocation window|Provisional clearance before|Revised placement clearance|Signed indivisible|"
+    r"Signed account finance|Signed placement clearance for the current rollout\.$|Next-cycle finance|The available stock supports|"
+    r"Signed Northeast rollout|Provisional allocation before|Updated operations approval|Next release for|Boston operations|"
+    r"The dealer|The creative names the other market)")
+
+
+def creative_rule_present(raw, req, sid, ad) -> str | None:
+    lim = raw.active_limit(sid, ad, req["as_of"])
+    if lim and not GENERIC_LIMIT.search(lim["reason"]) and not re.search(r"per arm|test slot|Both slots attach|readout setup", lim["reason"], re.I):
+        return lim["limit_id"]
+    if re.search(r"Placement approval requires the shipped creative to use", req["question"]):
+        return req["case_id"]
+    return None
+
+
+def independent_creative_checks(raw, req, sid, ad, rule_src) -> list[str]:
+    """Checks the evaluator can do without a model: slot length, silent cut, caption-only, CTA."""
+    probs = []
+    lim = raw.active_limit(sid, ad, req["as_of"])
+    text = lim["reason"] if lim else ""
+    a = raw.ads.get(ad, {})
+    m = re.search(r"maximum (\d+(?:\.\d+)?)-second", text)
+    if m:
+        segs = [s for d in raw.deliv if d["scope_id"] == sid and d["ad_id"] == ad for s in raw.seg if s["delivery_id"] == d["delivery_id"]]
+        if segs:
+            dur = (max(s["segment_end_ms"] for s in segs) - min(s["segment_start_ms"] for s in segs)) / 1000
+            if dur > float(m.group(1)) + 0.05:
+                probs.append(f"{ad}@{sid} played {dur:.2f}s > {m.group(1)}s slot")
+    if re.search(r"caption-only|no attached image or video", text) and a.get("media_path"):
+        probs.append(f"{ad}@{sid} has attached media in a caption-only placement")
+    m = re.search(r"uses (Learn More|Book Now|Request a demo|Shop Now|Install Now)", text)
+    if m and (a.get("cta") or "").lower() != m.group(1).lower():
+        probs.append(f"{ad}@{sid} CTA '{a.get('cta')}' but placement requires '{m.group(1)}'")
+    if re.search(r"silent", text, re.I) and a.get("media_path", "").endswith(".mp4"):
+        import subprocess
+        try:
+            import imageio_ffmpeg
+            exe = imageio_ffmpeg.get_ffmpeg_exe()
+        except Exception:  # noqa: BLE001
+            exe = "ffmpeg"
+        out = subprocess.run([exe, "-i", str(raw.root / a["media_path"]), "-vn", "-af", "volumedetect", "-f", "null", "-"],
+                             capture_output=True, text=True).stderr
+        mv = re.search(r"max_volume: (-?\d+(?:\.\d+)?) dB", out)
+        if mv and float(mv.group(1)) > -50:
+            probs.append(f"{ad}@{sid} is not silent (peak {mv.group(1)} dB) in a silent-cut placement")
+    return probs
+
+
 def meets(v, op, lim):
     return v <= lim + 1e-9 if op == "<=" else v >= lim - 1e-9
 
@@ -140,6 +190,24 @@ def evaluate_case(raw: Raw, req: dict, row: dict, ref: dict | None) -> dict:
             elif not meets(round(100 * st["num"] / st["den"], 2), req["secondary_operator"], float(req["secondary_limit_pct"])):
                 issues["decision"].append(f"{ad}@{sid} funded but {req['secondary_metric']} {100*st['num']/st['den']:.2f}% misses limit")
         steps.append(f"{ad}@{sid} ${usd:g}: spend {st['spend']:g}, outcomes {st['outcomes']}, secondary {st['num']}/{st['den']}")
+        src = creative_rule_present(raw, req, sid, ad)
+        if src:
+            for pr in independent_creative_checks(raw, req, sid, ad, src):
+                issues["decision"].append(f"creative rule {src}: {pr}")
+            crc = next((m.get("creative_rule_check") for m in json.loads(row["decision_metrics_json"])
+                        if m.get("ad_variant_id") == ad and m.get("scope", {}).get("scope_id") == sid), None)
+            if not crc:
+                issues["decision"].append(f"{ad}@{sid} funded under creative rule {src} with no creative check reported")
+            elif crc.get("status") == "verified_fail":
+                issues["decision"].append(f"{ad}@{sid} funded although creative rule {src} failed")
+            elif crc.get("status") != "verified_pass":
+                issues["decision"].append(f"{ad}@{sid} funded with unverified creative rule {src}")
+            else:
+                ev = [c for c in crc.get("checks", []) if c.get("method", "").startswith("gemini") and not re.search(r"\d", c.get("evidence", ""))
+                      and raw.ads.get(ad, {}).get("media_path", "").endswith(".mp4")]
+                if ev:
+                    warn["evidence"].append(f"{ad}@{sid} video creative check without timestamp evidence")
+                steps.append(f"creative rule {src} verified ({len(crc.get('checks', []))} checks)")
     for sid, tot in by_scope.items():
         cap = raw.scopes[sid]["max_spend_usd"]
         if cap is not None and tot > cap + 1e-9:

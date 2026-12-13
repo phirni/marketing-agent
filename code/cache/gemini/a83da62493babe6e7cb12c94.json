@@ -1,0 +1,71 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The on-screen text reads 'Learn how to get AT&T unlimited starting at $25 mo per line for 4 lines', but does not contain the phrase 'same phones' or any synonymous proposition."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      7.7,
+      11.5
+     ]
+    ],
+    "evidence": "The visual shows multiple hands holding various standalone smartphones together, which is characteristic of a bring-your-own-phone proposition rather than a bundled device offer."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      8.2,
+      11.5
+     ]
+    ],
+    "evidence": "The text 'for 4 lines' is clearly legible directly below the price."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      7.7,
+      11.5
+     ]
+    ],
+    "evidence": "The text '$25 mo per line' is clearly legible on screen."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 7.2,
+    "end_s": 11.6,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.99,
+  "input_tokens": 6702,
+  "output_tokens": 426,
+  "thinking_tokens": 0,
+  "total_tokens": 7128,
+  "attempts": 1,
+  "media": "ad_197:video:frames",
+  "key": "a83da62493babe6e7cb12c94",
+  "ts": "2026-12-13T02:04:26Z"
+ }
+}

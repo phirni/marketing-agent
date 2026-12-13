@@ -1,0 +1,77 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The text 'Payment Links' does not appear on screen; the visible text includes 'Pay with link', 'Payment method', and 'Powered by stripe'."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      21.0,
+      25.8
+     ]
+    ],
+    "evidence": "A checkout form is visible throughout the clip, featuring fields like 'Email', 'Card information', and 'Pay' buttons."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      21.0,
+      25.8
+     ]
+    ],
+    "evidence": "A list of payment methods is clearly visible, including 'Card', 'AU BECS Direct Debit', 'WeChat', and 'Alipay'."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      21.0,
+      25.8
+     ]
+    ],
+    "evidence": "The entire video displays a checkout capture interface where a user interacts with payment options."
+   },
+   {
+    "id": "t5",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no purple title card; the video consists of a white interface with green and blue buttons."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 21.0,
+    "end_s": 25.8,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.05,
+  "input_tokens": 12021,
+  "output_tokens": 420,
+  "thinking_tokens": 0,
+  "total_tokens": 12441,
+  "attempts": 1,
+  "media": "ad_205:video:frames",
+  "key": "ebd764dc26798d748f5a4d4d",
+  "ts": "2026-12-13T02:23:00Z"
+ }
+}

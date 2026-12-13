@@ -1,0 +1,187 @@
+{
+ "response": {
+  "rules": [
+   {
+    "index": 0,
+    "checks": [
+     {
+      "id": "r0_theme",
+      "kind": "theme_match",
+      "target": "views-without-conversions creative and copy",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "checks": [
+     {
+      "id": "r1_theme",
+      "kind": "theme_match",
+      "target": "weekend retailer availability multipack video",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "checks": [
+     {
+      "id": "r2_edition_name",
+      "kind": "onscreen_text_present",
+      "target": "edition name visible in the delivered artwork",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "checks": [
+     {
+      "id": "r3_checkout",
+      "kind": "visual_present",
+      "target": "readable example checkout",
+      "window": "played"
+     },
+     {
+      "id": "r3_payment_methods",
+      "kind": "visual_present",
+      "target": "visible payment-method list",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "checks": [
+     {
+      "id": "r4_finish",
+      "kind": "visual_present",
+      "target": "light silver device finish visible in the creative",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 5,
+    "checks": [
+     {
+      "id": "r5_footage",
+      "kind": "visual_present",
+      "target": "forward-facing outdoor running footage",
+      "window": "played"
+     },
+     {
+      "id": "r5_caption",
+      "kind": "onscreen_text_present",
+      "target": "training caption",
+      "window": "played"
+     },
+     {
+      "id": "r5_no_side_profile",
+      "kind": "visual_absent",
+      "target": "fit-only side profile",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 6,
+    "checks": [
+     {
+      "id": "r6_white_sku",
+      "kind": "visual_present",
+      "target": "white SKU display",
+      "window": "played"
+     },
+     {
+      "id": "r6_light_upper",
+      "kind": "visual_present",
+      "target": "light upper visible",
+      "window": "played"
+     },
+     {
+      "id": "r6_swoosh",
+      "kind": "visual_present",
+      "target": "contrasting Swoosh visible",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 7,
+    "checks": [
+     {
+      "id": "r7_presenter_laptop",
+      "kind": "visual_present",
+      "target": "presenter visibly at an open laptop",
+      "window": "opening",
+      "opening_seconds": 5
+     },
+     {
+      "id": "r7_no_discussion_only",
+      "kind": "visual_absent",
+      "target": "discussion-only framing",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 8,
+    "checks": [
+     {
+      "id": "r8_ownership_breakdown",
+      "kind": "visual_present",
+      "target": "team, project or key-level ownership breakdown",
+      "window": "played"
+     },
+     {
+      "id": "r8_cta",
+      "kind": "cta_equals",
+      "target": "Learn More",
+      "window": "played",
+      "value": "Learn More"
+     }
+    ]
+   },
+   {
+    "index": 9,
+    "checks": [
+     {
+      "id": "r9_cta",
+      "kind": "cta_equals",
+      "target": "Book Now",
+      "window": "played",
+      "value": "Book Now"
+     },
+     {
+      "id": "r9_trim",
+      "kind": "visual_present",
+      "target": "exact E-Tech Electric trim visible in the artwork itself",
+      "window": "played"
+     },
+     {
+      "id": "r9_dealer",
+      "kind": "text_anywhere",
+      "target": "participating-dealer invitation",
+      "window": "played"
+     }
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse_batch",
+  "latency_s": 3.19,
+  "input_tokens": 1272,
+  "output_tokens": 570,
+  "thinking_tokens": 0,
+  "total_tokens": 1842,
+  "attempts": 1,
+  "media": "",
+  "key": "25219350e7c41cd12c7e01cd",
+  "ts": "2026-12-13T02:26:09Z"
+ }
+}

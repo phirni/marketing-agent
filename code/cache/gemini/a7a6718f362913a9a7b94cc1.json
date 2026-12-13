@@ -1,0 +1,83 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The wearer is filmed from the front or three-quarter angle while talking to the camera; there is no dedicated fit-only side profile shot of the earbud."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The camera angle is consistently a front-facing or three-quarter view of the runner's face, never a true side-on profile."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The footage is shot from a forward-facing perspective (camera in front of the runner looking back at her), not a forward-facing POV of the path ahead."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.3
+     ]
+    ],
+    "evidence": "A blue open-ear clip style earbud is clearly visible clipped onto her left ear throughout the clip."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.3
+     ]
+    ],
+    "evidence": "The on-screen text reads 'Signed up for a 5K with my runner sister... accidentally joined training camp', which is a training caption."
+   },
+   {
+    "id": "t6",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.3
+     ]
+    ],
+    "evidence": "The woman is jogging down a residential street while holding a phone and sunglasses."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.4,
+    "end_s": 4.3,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.66,
+  "input_tokens": 10558,
+  "output_tokens": 412,
+  "thinking_tokens": 0,
+  "total_tokens": 10970,
+  "attempts": 1,
+  "media": "ad_200:video:frames",
+  "key": "a7a6718f362913a9a7b94cc1",
+  "ts": "2026-12-13T02:10:15Z"
+ }
+}

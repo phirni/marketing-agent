@@ -1,0 +1,71 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      21.0,
+      25.7
+     ]
+    ],
+    "evidence": "A checkout form is shown throughout with fields like 'Email', 'Payment method', and 'Card information'."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      21.0,
+      25.7
+     ]
+    ],
+    "evidence": "The 'Payment method' section lists options including 'Card', 'AU BECS Direct Debit', 'WeChat', and 'Alipay'."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      21.0,
+      25.7
+     ]
+    ],
+    "evidence": "The video displays a checkout interface where a user can enter details and click 'Pay' or 'Continue with Alipay'."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No purple title card with the text 'Payment Links' is visible in the provided frames."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 21.0,
+    "end_s": 25.7,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.9,
+  "input_tokens": 11996,
+  "output_tokens": 341,
+  "thinking_tokens": 0,
+  "total_tokens": 12337,
+  "attempts": 1,
+  "media": "ad_205:video:frames",
+  "key": "9905dd39412d68c8ed7b9c4b",
+  "ts": "2026-12-13T02:16:48Z"
+ }
+}

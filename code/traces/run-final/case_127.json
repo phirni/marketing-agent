@@ -1,0 +1,240 @@
+{
+ "case_id": "case_127",
+ "request": {
+  "case_id": "case_127",
+  "campaign_id": "campaign_06",
+  "question": "AT&T needs a Dallas\u2013Fort Worth four-line placement after the inventory handoff. Compare what the two delivered cuts actually show, reconcile the account terms, and decide what to reserve. Explain the historical result and design a useful next test. Credit one household after four eligible lines are active and the required transfers finish within seven days of the ad click. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-03-13",
+  "decision_deadline": "2026-03-17",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_196",
+   "scope_id": "scope_1122",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": "ad-limit_795",
+   "pair_cap": 145.0,
+   "deliveries": [
+    "delivery_2018"
+   ],
+   "spend": 599.76,
+   "outcome_reports": [
+    "outcome-report_5226"
+   ],
+   "outcomes": 19,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2080"
+   ],
+   "sec": [
+    25,
+    340
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.031679338402027475,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_197",
+   "scope_id": "scope_1122",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": "ad-limit_796",
+   "pair_cap": 145.0,
+   "deliveries": [
+    "delivery_2019"
+   ],
+   "spend": 599.76,
+   "outcome_reports": [
+    "outcome-report_5227"
+   ],
+   "outcomes": 26,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2081"
+   ],
+   "sec": [
+    24,
+    372
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.04335067360277444,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_151",
+   "scope_id": "scope_1123",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2020"
+   ],
+   "spend": 633.06,
+   "outcome_reports": [
+    "outcome-report_4244"
+   ],
+   "outcomes": 90,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2082"
+   ],
+   "sec": [
+    42,
+    574
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1421666192777936,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_197",
+   "scope_id": "scope_1122",
+   "why": "creative rule fails: text_anywhere 'Same phones proposition visible' -> fail (The ad copy mentions 'unlocked phones' but the on-screen text only says 'AT&T unlimited starting at $25 mo per line for 4 lines' without mentioning unlocked phones.)"
+  },
+  {
+   "ad_id": "ad_151",
+   "scope_id": "scope_1123",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_196",
+   "scope_id": "scope_1122",
+   "usd": 145.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_196@scope_1122: $145 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_127"
+ ],
+ "creative": {
+  "ad_196@scope_1122": {
+   "status": "verified_pass",
+   "window": [
+    1.7,
+    5.4
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_795",
+     "rule": "Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the \u201cSame phones\u201d proposition visible.",
+     "check": {
+      "id": "c1",
+      "kind": "media_type",
+      "target": "bring-your-own-phone creative",
+      "window": "played",
+      "value": "image"
+     },
+     "result": "pass",
+     "evidence": "rule names no media format (check not applicable)",
+     "method": "python"
+    },
+    {
+     "source": "ad-limit_795",
+     "rule": "Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the \u201cSame phones\u201d proposition visible.",
+     "check": {
+      "id": "c2",
+      "kind": "text_anywhere",
+      "target": "Same phones proposition visible",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The text 'Same phones.' is clearly visible on screen throughout the entire video. at 1.70-5.40s",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_795",
+     "rule": "Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the \u201cSame phones\u201d proposition visible.",
+     "check": {
+      "id": "c3",
+      "kind": "copy_must_not_mention",
+      "target": "pricing or rate-card information",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The ad copy text does not contain any pricing or rate-card information.",
+     "method": "gemini:C4"
+    }
+   ]
+  },
+  "ad_197@scope_1122": {
+   "status": "verified_fail",
+   "window": [
+    7.2,
+    11.6
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_796",
+     "rule": "Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the \u201cSame phones\u201d proposition visible.",
+     "check": {
+      "id": "c1",
+      "kind": "media_type",
+      "target": "bring-your-own-phone creative",
+      "window": "played",
+      "value": "image"
+     },
+     "result": "pass",
+     "evidence": "rule names no media format (check not applicable)",
+     "method": "python"
+    },
+    {
+     "source": "ad-limit_796",
+     "rule": "Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the \u201cSame phones\u201d proposition visible.",
+     "check": {
+      "id": "c2",
+      "kind": "text_anywhere",
+      "target": "Same phones proposition visible",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The ad copy mentions 'unlocked phones' but the on-screen text only says 'AT&T unlimited starting at $25 mo per line for 4 lines' without mentioning unlocked phones.",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_796",
+     "rule": "Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the \u201cSame phones\u201d proposition visible.",
+     "check": {
+      "id": "c3",
+      "kind": "copy_must_not_mention",
+      "target": "pricing or rate-card information",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The ad copy text 'Check which of your household\u2019s unlocked phones qualify before transferring four lines.' does not contain any pricing or rate-card information.",
+     "method": "gemini:C4"
+    }
+   ]
+  }
+ },
+ "ambiguity": null
+}

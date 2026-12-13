@@ -1,0 +1,61 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy text contains the phrase 'In Panchvati, Nashik?'."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The word 'Parbhani' does not appear in the ad copy or on the screen."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image displays the exterior facade and entrance of an Amul Scooping Parlour store."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The storefront photo is presented in a standard rectangular frame with rounded corners, not cropped to the top 76% of its height."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The address at the bottom reads 'WALUJ MAHANAGAR', which is a different location than Panchvati, Nashik mentioned in the copy."
+   },
+   {
+    "id": "t6",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy text contains the phrase 'In Panchvati, Nashik'."
+   }
+  ],
+  "shots": [],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 2.03,
+  "input_tokens": 1319,
+  "output_tokens": 412,
+  "thinking_tokens": 0,
+  "total_tokens": 1731,
+  "attempts": 1,
+  "media": "ad_71:image:frames",
+  "key": "f4d9ee5a25445dee412e8414",
+  "ts": "2026-12-13T02:23:38Z"
+ }
+}

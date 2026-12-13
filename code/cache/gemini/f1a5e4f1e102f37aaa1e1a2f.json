@@ -1,0 +1,61 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "chk_01",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    "evidence": "A group chat interface titled 'Damson & Rye crew \u00b7 10' is visible from 0.00s to 1.00s, showing messages like 'Anyone take my Thu close?' and 'Running 10 late'."
+   },
+   {
+    "id": "chk_02",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The group chat problem is shown first (0.00s-1.00s), and the workflow creation (typing in the 'Ask Lovable...' box) is shown afterwards starting at 1.00s."
+   },
+   {
+    "id": "chk_04",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy 'Build the assigned starter workflow, check that it works, and verify the URL after you publish.' is not present in the video's visuals or text."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 1.0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 1.0,
+    "end_s": 5.2,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.2,
+  "input_tokens": 9213,
+  "output_tokens": 425,
+  "thinking_tokens": 0,
+  "total_tokens": 9638,
+  "attempts": 1,
+  "media": "ad_199:video:frames",
+  "key": "f1a5e4f1e102f37aaa1e1a2f",
+  "ts": "2026-12-13T02:21:07Z"
+ }
+}

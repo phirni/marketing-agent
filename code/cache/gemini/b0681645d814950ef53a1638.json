@@ -1,0 +1,97 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy and on-screen text refer to the 'Cozy Cottage playset' and 'Red Roof Cozy Cottage Starter Home', not a 'Country Home' playset."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      15.02
+     ]
+    ],
+    "evidence": "The ad copy explicitly mentions 'Take a closer look at the Cozy Cottage playset', and the video shows children reacting with excitement to the product, fitting a gift-focused message."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 1.75,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 1.75,
+    "end_s": 2.5,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 2.5,
+    "end_s": 4.0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 4.0,
+    "end_s": 5.5,
+    "subject_facing": "three_quarter",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 5.5,
+    "end_s": 7.0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 7.0,
+    "end_s": 8.5,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 8.5,
+    "end_s": 10.5,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 10.5,
+    "end_s": 12.0,
+    "subject_facing": "three_quarter",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 12.0,
+    "end_s": 15.02,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.77,
+  "input_tokens": 9102,
+  "output_tokens": 673,
+  "thinking_tokens": 0,
+  "total_tokens": 9775,
+  "attempts": 1,
+  "media": "ad_50:video:frames",
+  "key": "b0681645d814950ef53a1638",
+  "ts": "2026-12-13T02:13:48Z"
+ }
+}

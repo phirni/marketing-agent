@@ -1,0 +1,89 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The on-screen text reads 'Cadbury Secret Santa Postal Service' and 'Send a free gift secretly', but the specific search line 'Look out for a poster near you' is not visible in the pixels."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.5,
+      4.5
+     ]
+    ],
+    "evidence": "A live male performer wearing a vest is visible behind the counter window from 0.50s to 4.50s."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video features a live-action performer and a physical set, not an animated-only card."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      6.0
+     ]
+    ],
+    "evidence": "A purple sign with the text 'Postal Service' is clearly visible above the window throughout the video."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.0,
+      4.5
+     ]
+    ],
+    "evidence": "The presenter holds up a purple board with the text 'Send a free gift secretly' starting at 1.00s."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 0.5,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 0.5,
+    "end_s": 4.5,
+    "subject_facing": "toward_camera",
+    "framing": "medium"
+   },
+   {
+    "start_s": 4.5,
+    "end_s": 6.06,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.78,
+  "input_tokens": 14195,
+  "output_tokens": 509,
+  "thinking_tokens": 0,
+  "total_tokens": 14704,
+  "attempts": 1,
+  "media": "ad_21:video:frames",
+  "key": "45c97bcd1e8620ab7e017388",
+  "ts": "2026-12-13T02:13:12Z"
+ }
+}

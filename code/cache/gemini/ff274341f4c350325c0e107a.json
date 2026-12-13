@@ -1,0 +1,33 @@
+{
+ "response": {
+  "checks": [
+   {
+    "id": "chk_1",
+    "kind": "visual_present",
+    "target": "working pickup-time selector",
+    "window": "played"
+   },
+   {
+    "id": "chk_2",
+    "kind": "max_played_seconds",
+    "target": "full-length presentation",
+    "window": "played",
+    "value": "full"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse",
+  "latency_s": 0.5,
+  "input_tokens": 589,
+  "output_tokens": 54,
+  "thinking_tokens": 0,
+  "total_tokens": 643,
+  "attempts": 1,
+  "media": "",
+  "key": "ff274341f4c350325c0e107a",
+  "ts": "2026-12-13T02:00:32Z"
+ }
+}

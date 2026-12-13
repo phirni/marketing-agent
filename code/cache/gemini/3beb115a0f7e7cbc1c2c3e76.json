@@ -1,0 +1,114 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "chk_2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      31.7,
+      31.7
+     ],
+     [
+      32.7,
+      35.7
+     ]
+    ],
+    "evidence": "At 31.70s the women are seen in profile; from 32.70s to 35.70s the camera films the wearer from a clear side-on profile angle while she runs."
+   },
+   {
+    "id": "chk_3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      31.7,
+      31.7
+     ],
+     [
+      33.45,
+      34.7
+     ]
+    ],
+    "evidence": "A distinct blue open-ear clip is clearly visible on the wearer's ear in the close-up frames from 33.45s to 34.70s."
+   },
+   {
+    "id": "chk_4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      31.7,
+      35.7
+     ]
+    ],
+    "evidence": "The video shows a person wearing the device on her ear while running, not just a hand holding the product."
+   },
+   {
+    "id": "chk_5",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      31.7,
+      35.7
+     ]
+    ],
+    "evidence": "The wearer is actively moving, shown running down the street and swinging her arms throughout the clip."
+   },
+   {
+    "id": "chk_6",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The camera angles are predominantly side-profile or three-quarter views that clearly show the ear and the clip position, rather than front-on or rear-only angles that obscure it."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 31.7,
+    "end_s": 31.7,
+    "subject_facing": "side_profile",
+    "framing": "medium"
+   },
+   {
+    "start_s": 31.95,
+    "end_s": 32.45,
+    "subject_facing": "away_from_camera",
+    "framing": "wide"
+   },
+   {
+    "start_s": 32.7,
+    "end_s": 33.2,
+    "subject_facing": "side_profile",
+    "framing": "medium"
+   },
+   {
+    "start_s": 33.45,
+    "end_s": 34.7,
+    "subject_facing": "side_profile",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 35.2,
+    "end_s": 35.7,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 3.55,
+  "input_tokens": 10594,
+  "output_tokens": 688,
+  "thinking_tokens": 0,
+  "total_tokens": 11282,
+  "attempts": 1,
+  "media": "ad_201:video:frames",
+  "key": "3beb115a0f7e7cbc1c2c3e76",
+  "ts": "2026-12-13T02:21:34Z"
+ }
+}

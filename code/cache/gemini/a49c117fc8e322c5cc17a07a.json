@@ -1,0 +1,38 @@
+{
+ "response": {
+  "checks": [
+   {
+    "id": "train_rider_holding_bar",
+    "kind": "visual_present",
+    "target": "a train rider visibly holding the bar",
+    "window": "played"
+   },
+   {
+    "id": "not_isolated_pack_shot",
+    "kind": "visual_absent",
+    "target": "an isolated pack shot of the bar with no person holding it",
+    "window": "played"
+   },
+   {
+    "id": "theme_commuter_story",
+    "kind": "theme_match",
+    "target": "the commuter-story placement introducing the bar",
+    "window": "played"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse",
+  "latency_s": 0.53,
+  "input_tokens": 963,
+  "output_tokens": 93,
+  "thinking_tokens": 0,
+  "total_tokens": 1056,
+  "attempts": 1,
+  "media": "",
+  "key": "a49c117fc8e322c5cc17a07a",
+  "ts": "2026-12-13T02:20:43Z"
+ }
+}

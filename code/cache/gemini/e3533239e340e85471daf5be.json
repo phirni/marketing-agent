@@ -1,0 +1,30 @@
+{
+ "response": {
+  "ads": [
+   {
+    "ad_id": "ad_63",
+    "observed": "yes",
+    "evidence": "The image displays 'INTRODUCING BATTLE ROYALE' and the copy asks 'Want to see how Battle Royale works?', directly matching the Battle Royale first-session explainer requirement."
+   },
+   {
+    "ad_id": "ad_64",
+    "observed": "no",
+    "evidence": "The image promotes a '$50,000' prize contest with a lineup screenshot, and the copy mentions 'first session' generically without referencing Battle Royale."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "theme_compare",
+  "latency_s": 0.9,
+  "input_tokens": 760,
+  "output_tokens": 124,
+  "thinking_tokens": 0,
+  "total_tokens": 884,
+  "attempts": 1,
+  "media": "case_257:2 ads",
+  "key": "e3533239e340e85471daf5be",
+  "ts": "2026-12-13T02:18:17Z"
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "chk_2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "The camera captures the wearer from a side-on profile angle for the duration of the clip, showing the side of her head and ear."
+   },
+   {
+    "id": "chk_3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "A blue open-ear clip device is clearly visible attached to the wearer's ear in all frames."
+   },
+   {
+    "id": "chk_4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "The video shows a full person wearing the product while running, not just a hand or a standalone product shot."
+   },
+   {
+    "id": "chk_5",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "The person is visibly moving, with her body and arms in a running motion throughout the video."
+   },
+   {
+    "id": "chk_6",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The camera angle remains side-on/profile, clearly showing the clip position on the ear rather than obscuring it with a front or rear view."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.4,
+    "end_s": 4.4,
+    "subject_facing": "side_profile",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 3.4,
+  "input_tokens": 10579,
+  "output_tokens": 500,
+  "thinking_tokens": 0,
+  "total_tokens": 11079,
+  "attempts": 1,
+  "media": "ad_200:video:frames",
+  "key": "a5fe4413e0b5d832042e10d1",
+  "ts": "2026-12-13T02:21:29Z"
+ }
+}

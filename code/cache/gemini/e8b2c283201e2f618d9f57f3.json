@@ -1,0 +1,73 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      1.25
+     ]
+    ],
+    "evidence": "The wrapper text 'HERSHEY'S Salted Caramel Creme' is clearly legible on the bar held in the hand."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "All flavor labels shown (Salted Caramel Creme, Affogato) are clearly legible and not uncertain."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "While the background suggests a train interior, the final shot showing people on the train does not show anyone holding the bar."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The product is always shown being held by a hand, not as an isolated pack shot."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 1.5,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 1.5,
+    "end_s": 2.75,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 2.75,
+    "end_s": 3.1,
+    "subject_facing": "toward_camera",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.52,
+  "input_tokens": 6646,
+  "output_tokens": 404,
+  "thinking_tokens": 0,
+  "total_tokens": 7050,
+  "attempts": 1,
+  "media": "ad_209:video:frames",
+  "key": "e8b2c283201e2f618d9f57f3",
+  "ts": "2026-12-13T02:25:13Z"
+ }
+}

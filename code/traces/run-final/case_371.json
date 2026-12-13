@@ -1,0 +1,135 @@
+{
+ "case_id": "case_371",
+ "request": {
+  "case_id": "case_371",
+  "campaign_id": "campaign_17",
+  "question": "Can we use Ford Pro UK to set an engagement target for the next creative test? Which client spend still makes sense for attended eligible Kangoo E-Tech test drives? Use delivery_2211 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+  "as_of": "2026-04-26",
+  "decision_deadline": "2026-04-30",
+  "budget_usd": "155",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "18"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_75",
+   "scope_id": "scope_1261",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2208"
+   ],
+   "spend": 600.88,
+   "outcome_reports": [
+    "outcome-report_4640"
+   ],
+   "outcomes": 120,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2239"
+   ],
+   "sec": [
+    25,
+    175
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1997070962588204,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_76",
+   "scope_id": "scope_1261",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2209"
+   ],
+   "spend": 600.88,
+   "outcome_reports": [
+    "outcome-report_4642"
+   ],
+   "outcomes": 88,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2240"
+   ],
+   "sec": [
+    27,
+    192
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.14645187058980164,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_76",
+   "scope_id": "scope_1262",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2210"
+   ],
+   "spend": 707.68,
+   "outcome_reports": [
+    "outcome-report_4644"
+   ],
+   "outcomes": 200,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2241"
+   ],
+   "sec": [
+    66,
+    429
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.28261361067148993,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_76",
+   "scope_id": "scope_1262",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_75",
+   "scope_id": "scope_1261",
+   "usd": 155.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_75@scope_1261: $155 stopped by budget",
+  "ad_76@scope_1261: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null
+}

@@ -1,11 +1,10 @@
 Ad ad_75 (Renault, campaign ad)
-Copy: Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.
+Copy (caption shown beside the media): Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.
 CTA button: Learn More
 Media: single still image.
-Visual input provided to you: the image, as a single frame.
-Signed placement rules to check (one verdict per case):
-- case_625 [ad-limit_695]: Cross-check this unit against the same placement sign-off. This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.
-  Client goal for case_625: cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive; secondary limit dealer_no_show_rate <= 18%.
-Client question (context): We need to book the Renault dealer-calendar placement in Greater London today. Compare the copy and artwork of both apparently eligible units to the signed conditions. Which one can be reserved, and what exact cue belongs in future dealer-calendar artwork? Count one attended test drive in the featured electric trim per eligible business.
+Inputs given to you: the image (as a single frame), no audio.
+Report these cues (use exactly these cue_id values):
+- etech_electric_in_artwork: The words 'E-Tech Electric' (the trim name) appear in the image itself (not the caption)
+- generic_kangoo_van_title: The image's title text reads 'Kangoo Van' without a trim name
 
 [1 frames: 0.00]

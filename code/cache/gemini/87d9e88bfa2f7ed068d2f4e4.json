@@ -1,0 +1,83 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      2.5,
+      4.0
+     ]
+    ],
+    "evidence": "The on-screen text 'Order ahead in the app' is clearly visible from 2.50s to 4.00s."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy text 'On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.' does not appear on screen; instead, different text like 'Coffee break? We've got you.' is shown."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      10.01
+     ]
+    ],
+    "evidence": "The ad copy explicitly states 'choose a pickup time at a participating store', which is a promise regarding pickup time."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      5.0,
+      7.0
+     ]
+    ],
+    "evidence": "A visual UI element showing a 'Pickup time' selector with options like 'ASAP in 3-6 mins' and specific time slots is visible from 5.00s to 7.00s."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 2.5,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 2.5,
+    "end_s": 4.5,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 4.5,
+    "end_s": 10.01,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 3.47,
+  "input_tokens": 19333,
+  "output_tokens": 567,
+  "thinking_tokens": 0,
+  "total_tokens": 19900,
+  "attempts": 1,
+  "media": "ad_13:video:frames",
+  "key": "87d9e88bfa2f7ed068d2f4e4",
+  "ts": "2026-12-13T02:26:29Z"
+ }
+}

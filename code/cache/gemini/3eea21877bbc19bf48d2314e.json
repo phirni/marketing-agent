@@ -1,0 +1,37 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "chk_1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      4.5,
+      7.0
+     ]
+    ],
+    "evidence": "An interactive graphic for 'Pickup time' showing '3-6 mins or schedule' with a dropdown displaying time options appears on screen."
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "yes"
+  }
+ },
+ "usage": {
+  "model": "gemini-3.8-flash",
+  "purpose": "observe_video_C4",
+  "latency_s": 3.95,
+  "input_tokens": 3148,
+  "output_tokens": 119,
+  "thinking_tokens": 0,
+  "total_tokens": 3267,
+  "input_by_modality": {
+   "TEXT": 258,
+   "VIDEO": 2890
+  },
+  "media": "ad_193:video:C4",
+  "key": "3eea21877bbc19bf48d2314e",
+  "ts": "2026-12-13T01:26:42Z"
+ }
+}

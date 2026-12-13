@@ -1,0 +1,55 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The presenter is sitting at a wooden table, but there is no laptop visible in front of him or anywhere in the frame."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      2.8
+     ]
+    ],
+    "evidence": "The video shows a continuous shot of a man wearing a green sweater, appearing to be in a discussion or interview setting."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no laptop visible in the scene; the table in front of the presenter is empty."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 2.8,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.56,
+  "input_tokens": 9038,
+  "output_tokens": 304,
+  "thinking_tokens": 0,
+  "total_tokens": 9342,
+  "attempts": 1,
+  "media": "ad_206:video:frames",
+  "key": "d6cc338d7df3d07cbc1611a3",
+  "ts": "2026-12-13T02:16:51Z"
+ }
+}

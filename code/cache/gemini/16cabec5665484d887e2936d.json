@@ -1,0 +1,88 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The camera angle is primarily front-facing or three-quarter, not a strict side profile."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "The footage shows a woman running forward on a residential street outdoors."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "The on-screen text reads 'Signed up for a 5K with my runner sister... accidentally joined training camp'."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "A blue open-ear clip device is clearly visible attached to the wearer's ear."
+   },
+   {
+    "id": "t5",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The camera captures the wearer from the front or a three-quarter angle, not a side-on profile."
+   },
+   {
+    "id": "t6",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "The wearer's body posture and moving background indicate she is actively running."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.4,
+    "end_s": 4.4,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 4.07,
+  "input_tokens": 10554,
+  "output_tokens": 524,
+  "thinking_tokens": 0,
+  "total_tokens": 11078,
+  "attempts": 1,
+  "media": "ad_200:video:frames",
+  "key": "16cabec5665484d887e2936d",
+  "ts": "2026-12-13T02:12:33Z"
+ }
+}

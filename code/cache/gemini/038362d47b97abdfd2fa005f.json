@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "chk_dark_device_hero",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The device shown in the image is white or silver, not dark."
+   },
+   {
+    "id": "chk_no_silver_device",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image displays a silver-colored smartphone with both the front screen and the back camera module visible."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_C",
+  "latency_s": 1.11,
+  "input_tokens": 1275,
+  "output_tokens": 208,
+  "thinking_tokens": 0,
+  "total_tokens": 1483,
+  "attempts": 1,
+  "media": "ad_215:image:C",
+  "key": "038362d47b97abdfd2fa005f",
+  "ts": "2026-12-13T02:20:52Z"
+ }
+}

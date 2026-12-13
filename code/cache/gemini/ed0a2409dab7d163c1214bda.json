@@ -1,0 +1,72 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video shows a prompt being typed to create a schedule, but no actual workflow interface or built workflow is introduced."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    "evidence": "A group chat interface titled 'Damson & Rye crew' is visible with messages about shift coverage."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No populated weekly shift schedule is visible; only a text prompt to create one is shown."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.0,
+      5.2
+     ]
+    ],
+    "evidence": "The screen displays a prompt input field with the text 'Create a shared shift schedule...' without any populated schedule visible."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 1.0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 1.0,
+    "end_s": 5.2,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.89,
+  "input_tokens": 9206,
+  "output_tokens": 431,
+  "thinking_tokens": 0,
+  "total_tokens": 9637,
+  "attempts": 1,
+  "media": "ad_199:video:frames",
+  "key": "ed0a2409dab7d163c1214bda",
+  "ts": "2026-12-13T02:22:40Z"
+ }
+}

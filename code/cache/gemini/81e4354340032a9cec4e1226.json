@@ -1,0 +1,72 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      10.01
+     ]
+    ],
+    "evidence": "The text 'Search Cadbury Secret Santa' is clearly visible in white font at the bottom of the screen throughout the entire video."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.25,
+      10.01
+     ]
+    ],
+    "evidence": "The text 'Send a free gift secretly to someone special.' appears at the top of the screen starting from 0.25s and remains visible until the end."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video features an animated illustration of a Santa Claus character, not a live human performer."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 1.25,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 1.25,
+    "end_s": 4.5,
+    "subject_facing": "three_quarter",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 4.5,
+    "end_s": 10.01,
+    "subject_facing": "toward_camera",
+    "framing": "close_up"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 3.55,
+  "input_tokens": 19298,
+  "output_tokens": 445,
+  "thinking_tokens": 0,
+  "total_tokens": 19743,
+  "attempts": 1,
+  "media": "ad_23:video:frames",
+  "key": "81e4354340032a9cec4e1226",
+  "ts": "2026-12-13T02:20:12Z"
+ }
+}

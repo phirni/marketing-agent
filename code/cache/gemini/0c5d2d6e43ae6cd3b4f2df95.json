@@ -1,0 +1,30 @@
+{
+ "response": {
+  "ads": [
+   {
+    "ad_id": "ad_63",
+    "observed": "no",
+    "evidence": "Copy focuses on explaining a specific game mode ('Want to see how Battle Royale works?') rather than a general first session explainer."
+   },
+   {
+    "ad_id": "ad_64",
+    "observed": "yes",
+    "evidence": "Copy explicitly states 'see what the first session looks like,' which matches the required first-app-session explainer message."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "theme_compare",
+  "latency_s": 1.57,
+  "input_tokens": 761,
+  "output_tokens": 89,
+  "thinking_tokens": 0,
+  "total_tokens": 850,
+  "attempts": 1,
+  "media": "case_61:2 ads",
+  "key": "0c5d2d6e43ae6cd3b4f2df95",
+  "ts": "2026-12-13T02:28:53Z"
+ }
+}

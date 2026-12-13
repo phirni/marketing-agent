@@ -1,0 +1,62 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The text 'Panchvati, Nashik' is not present anywhere in the image; the only address shown is for Waluj Mahanagar, Sambhajinagar."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The text 'Parbhani' is not present in the image."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The text 'PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136' is visible at the bottom."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The storefront photo is displayed in a rectangular frame in the upper half of the image, not cropped specifically to the top 76% of its height."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image prominently features a photo of an Amul storefront with glass windows and seating."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 1,
+    "subject_facing": "no_person",
+    "framing": "wide"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.67,
+  "input_tokens": 1184,
+  "output_tokens": 445,
+  "thinking_tokens": 0,
+  "total_tokens": 1629,
+  "attempts": 1,
+  "media": "ad_71:image:frames",
+  "key": "952ba01c14a67dab1d04a3b9",
+  "ts": "2026-12-13T02:09:03Z"
+ }
+}

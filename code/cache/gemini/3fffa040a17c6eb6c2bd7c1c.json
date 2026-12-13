@@ -1,0 +1,56 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The dresser in the background is standing flat on the floor; there is no visual demonstration of it tilting."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The only on-screen text is 'Anchoring furniture keeps homes safer'; there is no text mentioning checking a model."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The white dresser visible in the background is upright and its drawers are closed."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The text 'Anchoring furniture keeps homes safer' is clearly written at the top of the image."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 10,
+    "subject_facing": "toward_camera",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.95,
+  "input_tokens": 1165,
+  "output_tokens": 331,
+  "thinking_tokens": 0,
+  "total_tokens": 1496,
+  "attempts": 1,
+  "media": "ad_213:image:frames",
+  "key": "3fffa040a17c6eb6c2bd7c1c",
+  "ts": "2026-12-13T02:27:43Z"
+ }
+}

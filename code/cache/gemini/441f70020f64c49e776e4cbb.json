@@ -1,0 +1,36 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "visual_e_tech_trim",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image shows a Renault Kangoo van, which the ad copy identifies as the 'Kangoo E-Tech electric' model."
+   },
+   {
+    "id": "copy_mentions_dealer",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy 'Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.' does not contain any wording inviting the user to a dealer."
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_C",
+  "latency_s": 0.83,
+  "input_tokens": 734,
+  "output_tokens": 147,
+  "thinking_tokens": 0,
+  "total_tokens": 881,
+  "attempts": 1,
+  "media": "ad_75:image:C",
+  "key": "441f70020f64c49e776e4cbb",
+  "ts": "2026-12-13T02:00:36Z"
+ }
+}

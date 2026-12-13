@@ -1,0 +1,33 @@
+{
+ "response": {
+  "slots": [
+   {
+    "name": "ad-limit_22",
+    "start_date": "2026-12-10",
+    "media_per_arm_usd": 23,
+    "total_media_usd": null,
+    "one_time_fee_usd": 0,
+    "required_per_arm": 19,
+    "available_per_arm": 24,
+    "per_arm_per_day": 21,
+    "review_days": 2
+   }
+  ],
+  "result_needed_by": "2026-12-13",
+  "min_media_per_arm_usd": null
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "test_terms",
+  "latency_s": 0.59,
+  "input_tokens": 630,
+  "output_tokens": 102,
+  "thinking_tokens": 0,
+  "total_tokens": 732,
+  "attempts": 1,
+  "media": "",
+  "key": "80d2ce37fd160d7d5c216371",
+  "ts": "2026-12-13T02:09:14Z"
+ }
+}

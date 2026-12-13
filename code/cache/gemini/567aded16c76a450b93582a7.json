@@ -1,0 +1,78 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "chk-1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.7,
+      5.4
+     ]
+    ],
+    "evidence": "The ad copy mentions 'unlocked phones' and the visuals show a hand holding multiple consumer devices with the text 'Same phones. New plan.', indicating a bring-your-own-phone proposition rather than a priced device bundle."
+   },
+   {
+    "id": "chk-2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.7,
+      5.4
+     ]
+    ],
+    "evidence": "The text 'Same phones.' is clearly visible in white letters on the blue background."
+   },
+   {
+    "id": "chk-3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy text 'Check which of your household\u2019s unlocked phones qualify' describes a bring-your-own-phone proposition."
+   },
+   {
+    "id": "chk-4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy does not contain any device prices, monthly prices, or dollar amounts."
+   },
+   {
+    "id": "chk-5",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No prices, dollar amounts, or monthly payment figures are visible in the video frames."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 1.7,
+    "end_s": 4.2,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 4.2,
+    "end_s": 5.4,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.96,
+  "input_tokens": 6456,
+  "output_tokens": 509,
+  "thinking_tokens": 0,
+  "total_tokens": 6965,
+  "attempts": 1,
+  "media": "ad_196:video:frames",
+  "key": "567aded16c76a450b93582a7",
+  "ts": "2026-12-13T02:21:11Z"
+ }
+}

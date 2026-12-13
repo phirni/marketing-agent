@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy explicitly mentions 'AI deployment' and 'infrastructure', and the visual shows a large-scale server room, which together convey an AI factory build and infrastructure guide message."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy explicitly states 'explore cost and capacity considerations', which directly matches the cost and capacity sizing guide message."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 1,
+    "subject_facing": "no_person",
+    "framing": "wide"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.0,
+  "input_tokens": 1260,
+  "output_tokens": 229,
+  "thinking_tokens": 0,
+  "total_tokens": 1489,
+  "attempts": 1,
+  "media": "ad_47:image:frames",
+  "key": "f0df6272ea3cb8ab0e1d4639",
+  "ts": "2026-12-13T02:13:43Z"
+ }
+}

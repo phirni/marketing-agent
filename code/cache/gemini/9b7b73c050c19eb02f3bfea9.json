@@ -1,0 +1,72 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.7,
+      3.7
+     ]
+    ],
+    "evidence": "The text 'Same phones.' is clearly visible in white font on the blue background."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      4.2,
+      5.3
+     ]
+    ],
+    "evidence": "A hand is shown holding multiple smartphones, which visually represents a bring-your-own-phone concept."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no on-screen text mentioning 'four lines' or any specific number of lines."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no on-screen text displaying a starting monthly price."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 1.7,
+    "end_s": 4.2,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 4.2,
+    "end_s": 5.4,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.89,
+  "input_tokens": 6370,
+  "output_tokens": 412,
+  "thinking_tokens": 0,
+  "total_tokens": 6782,
+  "attempts": 1,
+  "media": "ad_196:video:frames",
+  "key": "9b7b73c050c19eb02f3bfea9",
+  "ts": "2026-12-13T02:24:38Z"
+ }
+}

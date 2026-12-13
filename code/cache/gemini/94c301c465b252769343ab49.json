@@ -1,0 +1,55 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "chk_1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video displays a group chat interface and a text input field, but never shows a calendar or grid with populated shift entries."
+   },
+   {
+    "id": "chk_2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.0,
+      5.2
+     ]
+    ],
+    "evidence": "From 1.00 s to 5.20 s, the screen shows a prompt input field with the text 'Create a shared shift schedule with attendance and leave' and no populated schedule data."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 1.0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 1.0,
+    "end_s": 5.2,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.98,
+  "input_tokens": 9198,
+  "output_tokens": 315,
+  "thinking_tokens": 0,
+  "total_tokens": 9513,
+  "attempts": 1,
+  "media": "ad_199:video:frames",
+  "key": "94c301c465b252769343ab49",
+  "ts": "2026-12-13T02:21:41Z"
+ }
+}

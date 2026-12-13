@@ -1,0 +1,45 @@
+{
+ "response": {
+  "checks": [
+   {
+    "id": "cta_learn_more",
+    "kind": "cta_equals",
+    "target": "button label",
+    "window": "played",
+    "value": "Learn More"
+   },
+   {
+    "id": "caption_route_fit",
+    "kind": "copy_mentions",
+    "target": "the caption asks how the exact electric trim fits a route",
+    "window": "played"
+   },
+   {
+    "id": "generic_title_allowed",
+    "kind": "onscreen_text_present",
+    "target": "generic Kangoo Van title (may appear in the picture)",
+    "window": "played"
+   },
+   {
+    "id": "no_dealer_calendar_booking",
+    "kind": "copy_must_not_mention",
+    "target": "direct dealer-calendar booking",
+    "window": "played"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse",
+  "latency_s": 0.65,
+  "input_tokens": 948,
+  "output_tokens": 118,
+  "thinking_tokens": 0,
+  "total_tokens": 1066,
+  "attempts": 1,
+  "media": "",
+  "key": "0abae63a2088f59d88de47df",
+  "ts": "2026-12-13T02:21:17Z"
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      1.25
+     ]
+    ],
+    "evidence": "A hand is holding a Hershey's bar with a tan wrapper that clearly reads 'Salted Caramel Creme'."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      1.25
+     ]
+    ],
+    "evidence": "The text 'Salted Caramel Creme' is clearly legible on the front of the product wrapper."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The product is not shown as an isolated pack shot; it is being held in a person's hand in all frames."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "While the background suggests a train interior, no train rider is visibly shown holding the bar."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 2.75,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 2.75,
+    "end_s": 3.1,
+    "subject_facing": "toward_camera",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.27,
+  "input_tokens": 6552,
+  "output_tokens": 437,
+  "thinking_tokens": 0,
+  "total_tokens": 6989,
+  "attempts": 1,
+  "media": "ad_209:video:frames",
+  "key": "515ececc4393a8b1fb6a334c",
+  "ts": "2026-12-13T02:07:00Z"
+ }
+}

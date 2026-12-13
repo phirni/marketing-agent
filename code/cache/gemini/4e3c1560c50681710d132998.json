@@ -1,0 +1,66 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      5.4,
+      10.4
+     ]
+    ],
+    "evidence": "A woman and two children are shown sitting together around a dining table filled with food."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      5.4,
+      10.4
+     ]
+    ],
+    "evidence": "The table is visibly covered with plates of sandwiches, fruit, and drinks."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video shows a phone screen and a family dining table, but no solo kitchen counter sequence."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 4.9,
+    "end_s": 5.4,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 5.4,
+    "end_s": 10.5,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.97,
+  "input_tokens": 9145,
+  "output_tokens": 361,
+  "thinking_tokens": 0,
+  "total_tokens": 9506,
+  "attempts": 1,
+  "media": "ad_221:video:frames",
+  "key": "4e3c1560c50681710d132998",
+  "ts": "2026-12-13T02:13:31Z"
+ }
+}

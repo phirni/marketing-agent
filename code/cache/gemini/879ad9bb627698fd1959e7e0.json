@@ -1,0 +1,39 @@
+{
+ "response": {
+  "checks": [
+   {
+    "id": "cta_book_now",
+    "kind": "cta_equals",
+    "target": "Book Now button label",
+    "window": "played",
+    "value": "Book Now"
+   },
+   {
+    "id": "visual_e_tech_trim",
+    "kind": "visual_present",
+    "target": "E-Tech Electric trim vehicle shown in the artwork",
+    "window": "played"
+   },
+   {
+    "id": "copy_mentions_dealer",
+    "kind": "copy_mentions",
+    "target": "participating dealer invitation",
+    "window": "played"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse",
+  "latency_s": 0.58,
+  "input_tokens": 575,
+  "output_tokens": 86,
+  "thinking_tokens": 0,
+  "total_tokens": 661,
+  "attempts": 1,
+  "media": "",
+  "key": "879ad9bb627698fd1959e7e0",
+  "ts": "2026-12-13T02:00:35Z"
+ }
+}

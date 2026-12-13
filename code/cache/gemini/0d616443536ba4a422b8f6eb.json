@@ -1,0 +1,73 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      6.02
+     ]
+    ],
+    "evidence": "The ad copy states 'Getting together over the holidays? Look for the featured Red Bull multipack', and the visuals show festive characters dancing and a Red Bull multipack in a sleigh."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy mentions 'a participating retailer' but does not mention 'weekend' availability."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 2.0,
+    "subject_facing": "three_quarter",
+    "framing": "wide"
+   },
+   {
+    "start_s": 2.0,
+    "end_s": 2.5,
+    "subject_facing": "three_quarter",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 2.5,
+    "end_s": 3.0,
+    "subject_facing": "three_quarter",
+    "framing": "wide"
+   },
+   {
+    "start_s": 3.0,
+    "end_s": 4.5,
+    "subject_facing": "away_from_camera",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 4.5,
+    "end_s": 6.02,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.45,
+  "input_tokens": 13434,
+  "output_tokens": 454,
+  "thinking_tokens": 0,
+  "total_tokens": 13888,
+  "attempts": 1,
+  "media": "ad_67:video:frames",
+  "key": "0d616443536ba4a422b8f6eb",
+  "ts": "2026-12-13T02:17:57Z"
+ }
+}

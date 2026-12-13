@@ -1,0 +1,137 @@
+{
+ "case_id": "case_76",
+ "request": {
+  "case_id": "case_76",
+  "campaign_id": "campaign_04",
+  "question": "Cadbury wants the London budget to support the participating Secret Santa poster network. Check the source audit before comparing cost per confirmed gift claim. Count only eligible claims confirmed for dispatch. The audited rate must be at least 88%. Divide audited QR sessions initiated at signed Greater London campaign posters by all audited QR sessions attributed to the ad, including sessions that never submitted a claim.",
+  "as_of": "2026-12-11",
+  "decision_deadline": "2026-12-13",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "approved_poster_share_of_qr_entries",
+  "secondary_operator": ">=",
+  "secondary_limit_pct": "88"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_21",
+   "scope_id": "scope_353",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_850"
+   ],
+   "spend": 1234.08,
+   "outcome_reports": [
+    "outcome-report_1710"
+   ],
+   "outcomes": 288,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2511"
+   ],
+   "sec": [
+    90,
+    108
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": false,
+   "efficiency": 0.23337222870478413,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_23",
+   "scope_id": "scope_353",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_851"
+   ],
+   "spend": 1234.08,
+   "outcome_reports": [
+    "outcome-report_1712"
+   ],
+   "outcomes": 192,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2512"
+   ],
+   "sec": [
+    97,
+    110
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.15558148580318942,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_21",
+   "scope_id": "scope_354",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_852"
+   ],
+   "spend": 1234.08,
+   "outcome_reports": [
+    "outcome-report_1715"
+   ],
+   "outcomes": 368,
+   "outcome_status": "confirmed",
+   "secondary_reports": [],
+   "sec": [
+    null,
+    null
+   ],
+   "sec_status": "unavailable",
+   "meets_limit": null,
+   "efficiency": 0.2981978477894464,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_21",
+   "scope_id": "scope_353",
+   "why": "secondary metric misses the limit"
+  },
+  {
+   "ad_id": "ad_21",
+   "scope_id": "scope_354",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_23",
+   "scope_id": "scope_353",
+   "usd": 135.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_23@scope_353: $135 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null
+}

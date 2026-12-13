@@ -1,0 +1,71 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      21.0,
+      25.8
+     ]
+    ],
+    "evidence": "The video displays a complete checkout interface with fields for email, payment method selection, and a submit button."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video shows a checkout form with a green 'Pay with link' button, but no purple title card is visible."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      21.0,
+      25.8
+     ]
+    ],
+    "evidence": "The checkout form displays example placeholder text such as 'email@example.com' and '1234 1234 1234 1234'."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      21.0,
+      25.8
+     ]
+    ],
+    "evidence": "The interface lists payment methods including 'Card', 'AU BECS Direct Debit', 'WeChat', and 'Alipay'."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 21.0,
+    "end_s": 25.8,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.59,
+  "input_tokens": 11998,
+  "output_tokens": 436,
+  "thinking_tokens": 0,
+  "total_tokens": 12434,
+  "attempts": 1,
+  "media": "ad_205:video:frames",
+  "key": "9d55fb70dcfeaa4553a4d058",
+  "ts": "2026-12-13T02:27:20Z"
+ }
+}

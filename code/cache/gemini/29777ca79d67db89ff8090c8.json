@@ -1,0 +1,36 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The text on the vehicle and in the image reads 'KANGOO VAN' and 'RENAULT KANGOO VAN', with no mention of 'E-Tech Electric'."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The only on-screen text visible is 'RENAULT KANGOO VAN' and 'KANGOO VAN'; there is no text inviting participation from a dealer."
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.29,
+  "input_tokens": 828,
+  "output_tokens": 186,
+  "thinking_tokens": 0,
+  "total_tokens": 1014,
+  "attempts": 1,
+  "media": "ad_75:image:frames",
+  "key": "29777ca79d67db89ff8090c8",
+  "ts": "2026-12-13T02:02:14Z"
+ }
+}

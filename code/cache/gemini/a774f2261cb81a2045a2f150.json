@@ -1,0 +1,85 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video opens with a cinematic scene of people on a couch and title cards reading 'SAMSUNG presents' and 'switchers', rather than a cast-led teaser."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No Fold8 screen is explicitly shown or labeled with 'Quick Share' in any of the provided frames."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The text 'Quick Share' does not appear on screen in any of the sampled frames."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    "evidence": "The text 'SAMSUNG presents' is clearly visible overlaid on the screen from 0.00s to 1.00s."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 2.0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 2.0,
+    "end_s": 3.0,
+    "subject_facing": "side_profile",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 3.0,
+    "end_s": 4.0,
+    "subject_facing": "three_quarter",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 4.0,
+    "end_s": 4.5,
+    "subject_facing": "toward_camera",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 4.5,
+    "end_s": 5.2,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.29,
+  "input_tokens": 9190,
+  "output_tokens": 577,
+  "thinking_tokens": 0,
+  "total_tokens": 9767,
+  "attempts": 1,
+  "media": "ad_195:video:frames",
+  "key": "a774f2261cb81a2045a2f150",
+  "ts": "2026-12-13T02:12:12Z"
+ }
+}

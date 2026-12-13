@@ -1,0 +1,30 @@
+{
+ "response": {
+  "ads": [
+   {
+    "ad_id": "ad_46",
+    "observed": "yes",
+    "evidence": "The copy explicitly mentions 'Planning an AI factory?' and 'infrastructure choices', directly matching the required message."
+   },
+   {
+    "ad_id": "ad_47",
+    "observed": "no",
+    "evidence": "The copy focuses on 'Sizing your next AI deployment' and 'cost and capacity considerations', which is a different message than the AI factory build guide."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "theme_compare",
+  "latency_s": 1.06,
+  "input_tokens": 990,
+  "output_tokens": 134,
+  "thinking_tokens": 0,
+  "total_tokens": 1124,
+  "attempts": 1,
+  "media": "case_276:2 ads",
+  "key": "20638fb0ce2c8e27ce0537a4",
+  "ts": "2026-12-13T02:18:27Z"
+ }
+}

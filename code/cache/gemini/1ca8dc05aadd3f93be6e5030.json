@@ -1,0 +1,84 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      1.25
+     ]
+    ],
+    "evidence": "The wrapper text 'HERSHEY'S Salted Caramel Creme' is clearly legible on the front of the bar."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "All flavor labels shown on the wrappers (Salted Caramel Creme and Affogato) are clearly legible."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      2.5
+     ]
+    ],
+    "evidence": "A hand is visibly holding the Hershey's bar in front of a blurred background that resembles a moving train interior."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The product is consistently shown being held by a hand rather than as an isolated pack shot."
+   },
+   {
+    "id": "t5",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video frames do not display the ad copy text or the 'Shop Now' CTA button."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 1.5,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 1.5,
+    "end_s": 2.75,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 2.75,
+    "end_s": 3.1,
+    "subject_facing": "toward_camera",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.02,
+  "input_tokens": 6693,
+  "output_tokens": 546,
+  "thinking_tokens": 0,
+  "total_tokens": 7239,
+  "attempts": 1,
+  "media": "ad_209:video:frames",
+  "key": "1ca8dc05aadd3f93be6e5030",
+  "ts": "2026-12-13T02:24:15Z"
+ }
+}

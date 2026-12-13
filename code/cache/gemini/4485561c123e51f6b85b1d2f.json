@@ -1,0 +1,62 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image visually demonstrates a white dresser tipping forward due to open drawers, with a person holding it."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no comparison text visible on the image."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no caption text visible on the image."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "A white dresser is shown tilted forward with its bottom three drawers pulled open."
+   },
+   {
+    "id": "t5",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no written headline text visible on the image."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "toward_camera",
+    "framing": "wide"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 3.17,
+  "input_tokens": 1087,
+  "output_tokens": 353,
+  "thinking_tokens": 0,
+  "total_tokens": 1440,
+  "attempts": 1,
+  "media": "ad_212:image:frames",
+  "key": "4485561c123e51f6b85b1d2f",
+  "ts": "2026-12-13T02:07:13Z"
+ }
+}

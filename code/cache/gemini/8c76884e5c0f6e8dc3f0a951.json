@@ -1,0 +1,50 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The only on-screen text is the ad copy 'Schedule a test post' and 'Open on the calendar'; no calendar-first text proof is visible."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No checklist text appears in the creative."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No scheduled-post preview wording is visible on screen."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_text_frames",
+  "latency_s": 1.94,
+  "input_tokens": 820,
+  "output_tokens": 180,
+  "thinking_tokens": 0,
+  "total_tokens": 1000,
+  "attempts": 1,
+  "media": "ad_58:text:frames",
+  "key": "8c76884e5c0f6e8dc3f0a951",
+  "ts": "2026-12-13T02:08:49Z"
+ }
+}

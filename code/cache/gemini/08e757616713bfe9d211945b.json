@@ -1,0 +1,72 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy mentions 'unlocked phones' but the on-screen text only says 'AT&T unlimited starting at $25 mo per line for 4 lines' without mentioning unlocked phones."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      8.2,
+      11.5
+     ]
+    ],
+    "evidence": "The text 'for 4 lines' is clearly visible on screen below the price starting at 8.20s."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy text 'Check which of your household\u2019s unlocked phones qualify before transferring four lines.' does not contain any pricing or rate-card information."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      7.7,
+      11.5
+     ]
+    ],
+    "evidence": "The text '$25 mo per line' is clearly visible on screen starting at 7.70s."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 7.2,
+    "end_s": 7.45,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 7.7,
+    "end_s": 11.5,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.14,
+  "input_tokens": 6795,
+  "output_tokens": 465,
+  "thinking_tokens": 0,
+  "total_tokens": 7260,
+  "attempts": 1,
+  "media": "ad_197:video:frames",
+  "key": "08e757616713bfe9d211945b",
+  "ts": "2026-12-13T02:26:53Z"
+ }
+}

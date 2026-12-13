@@ -1,0 +1,184 @@
+{
+ "items": [
+  {
+   "id": "sbux_193",
+   "ad_id": "ad_193",
+   "rules": [
+    {
+     "case_id": "case_249",
+     "limit_id": "ad-limit_772",
+     "type": "heldout:compliance/motion/late_cta",
+     "expected": "fail"
+    }
+   ]
+  },
+  {
+   "id": "sbux_193",
+   "ad_id": "ad_193",
+   "rules": [
+    {
+     "case_id": "case_394",
+     "limit_id": "ad-limit_778",
+     "type": "heldout:compliance/motion/late_cta",
+     "expected": "pass"
+    }
+   ]
+  },
+  {
+   "id": "jbl_201",
+   "ad_id": "ad_201",
+   "rules": [
+    {
+     "case_id": "case_71",
+     "limit_id": "ad-limit_820",
+     "type": "heldout:compliance/motion/audio/late_cta",
+     "expected": "fail"
+    }
+   ]
+  },
+  {
+   "id": "jbl_201",
+   "ad_id": "ad_201",
+   "rules": [
+    {
+     "case_id": "case_192",
+     "limit_id": "ad-limit_826",
+     "type": "heldout:compliance/motion/audio/late_cta",
+     "expected": "pass"
+    }
+   ]
+  },
+  {
+   "id": "hershey_208",
+   "ad_id": "ad_208",
+   "rules": [
+    {
+     "case_id": "case_86",
+     "limit_id": "ad-limit_867",
+     "type": "heldout:compliance/motion",
+     "expected": "pass"
+    }
+   ]
+  },
+  {
+   "id": "hershey_208",
+   "ad_id": "ad_208",
+   "rules": [
+    {
+     "case_id": "case_397",
+     "limit_id": "ad-limit_873",
+     "type": "heldout:compliance/motion",
+     "expected": "fail"
+    }
+   ]
+  },
+  {
+   "id": "att_196",
+   "ad_id": "ad_196",
+   "rules": [
+    {
+     "case_id": "case_127",
+     "limit_id": "ad-limit_795",
+     "type": "heldout:compliance",
+     "expected": "pass"
+    }
+   ]
+  },
+  {
+   "id": "att_196",
+   "ad_id": "ad_196",
+   "rules": [
+    {
+     "case_id": "case_612",
+     "limit_id": "ad-limit_801",
+     "type": "heldout:compliance",
+     "expected": "fail"
+    }
+   ]
+  },
+  {
+   "id": "att_197",
+   "ad_id": "ad_197",
+   "rules": [
+    {
+     "case_id": "case_127",
+     "limit_id": "ad-limit_796",
+     "type": "heldout:compliance/late_cta",
+     "expected": "fail"
+    }
+   ]
+  },
+  {
+   "id": "att_197",
+   "ad_id": "ad_197",
+   "rules": [
+    {
+     "case_id": "case_612",
+     "limit_id": "ad-limit_802",
+     "type": "heldout:compliance/late_cta",
+     "expected": "pass"
+    }
+   ]
+  },
+  {
+   "id": "samsung_194",
+   "ad_id": "ad_194",
+   "rules": [
+    {
+     "case_id": "case_216",
+     "limit_id": "ad-limit_784",
+     "type": "heldout:compliance/late_cta/audio",
+     "expected": "fail"
+    }
+   ]
+  },
+  {
+   "id": "samsung_194",
+   "ad_id": "ad_194",
+   "rules": [
+    {
+     "case_id": "case_456",
+     "limit_id": "ad-limit_790",
+     "type": "heldout:compliance/late_cta/audio",
+     "expected": "pass"
+    }
+   ]
+  },
+  {
+   "id": "renault_76",
+   "ad_id": "ad_76",
+   "rules": [
+    {
+     "case_id": "case_625",
+     "limit_id": "ad-limit_692",
+     "type": "heldout:compliance/image/copy_vs_pixels",
+     "expected": "pass"
+    }
+   ]
+  },
+  {
+   "id": "apple_214",
+   "ad_id": "ad_214",
+   "rules": [
+    {
+     "case_id": "case_93",
+     "limit_id": "ad-limit_903",
+     "type": "heldout:compliance/image/copy_vs_pixels",
+     "expected": "pass"
+    }
+   ]
+  },
+  {
+   "id": "apple_214",
+   "ad_id": "ad_214",
+   "rules": [
+    {
+     "case_id": "case_454",
+     "limit_id": "ad-limit_909",
+     "type": "heldout:compliance/image/copy_vs_pixels",
+     "expected": "fail"
+    }
+   ]
+  }
+ ]
+}

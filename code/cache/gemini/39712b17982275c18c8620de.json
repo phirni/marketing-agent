@@ -1,0 +1,59 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "check_2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      10.01
+     ]
+    ],
+    "evidence": "The text \"Send a free gift secretly to someone special.\" is displayed at the top of the screen."
+   },
+   {
+    "id": "check_3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      10.01
+     ]
+    ],
+    "evidence": "The text \"Search Cadbury Secret Santa\" is visible near the bottom of the screen."
+   },
+   {
+    "id": "check_4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      10.01
+     ]
+    ],
+    "evidence": "Only an animated cartoon Santa figure appears; no live performer is present."
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "gemini-3.8-flash",
+  "purpose": "observe_video_C4",
+  "latency_s": 26.02,
+  "input_tokens": 3213,
+  "output_tokens": 258,
+  "thinking_tokens": 0,
+  "total_tokens": 3471,
+  "input_by_modality": {
+   "VIDEO": 2890,
+   "TEXT": 323
+  },
+  "media": "ad_23:video:C4",
+  "key": "39712b17982275c18c8620de",
+  "ts": "2026-12-13T01:26:03Z"
+ }
+}

@@ -1,0 +1,11 @@
+Ad ad_209 (Hershey’s, campaign ad)
+Copy (caption shown beside the media): Check which featured HERSHEY’S Creme Bars are available at a participating retailer.
+CTA button: Shop Now
+Media: video, 6.06 s long.
+Inputs given to you: the full video file including its audio track.
+Report these cues (use exactly these cue_id values):
+- salted_caramel_wrapper_legible: A wrapper whose flavor name 'Salted Caramel Creme' is legible
+- affogato_wrapper_legible: A wrapper whose flavor name 'Affogato' is legible
+- train_rider_holding_bar: A train/subway rider (a person, not just a hand) is shown holding the bar
+
+[full media attached: media/hersheys/creme-bars-6s-1071196952278470.mp4]

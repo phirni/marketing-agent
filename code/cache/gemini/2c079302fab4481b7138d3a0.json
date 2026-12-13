@@ -1,0 +1,129 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      31.7,
+      31.7
+     ],
+     [
+      33.45,
+      34.7
+     ]
+    ],
+    "evidence": "A blue open-ear clip is clearly visible on the ear of the wearer in the close-up shots at 31.70s and 33.45s-34.70s."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      32.7,
+      33.2
+     ],
+     [
+      33.45,
+      34.7
+     ]
+    ],
+    "evidence": "The camera shows a strict side profile of the runners' faces and the earbud fit from 32.70s to 33.20s and 33.45s to 34.70s."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      31.7,
+      35.7
+     ]
+    ],
+    "evidence": "The video shows people in athletic wear running and walking outdoors in a group, fitting the training-story version."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      32.7,
+      33.2
+     ],
+     [
+      33.45,
+      34.7
+     ]
+    ],
+    "evidence": "The camera angle captures the wearer's head directly from the side (profile view) during the running shots."
+   },
+   {
+    "id": "t5",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no training caption visible on the screen, nor does the ad copy contain a specific training caption."
+   },
+   {
+    "id": "t6",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      31.7,
+      35.7
+     ]
+    ],
+    "evidence": "The individuals are actively moving, running, and walking down the street throughout the entire clip."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 31.7,
+    "end_s": 31.7,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 31.95,
+    "end_s": 32.45,
+    "subject_facing": "away_from_camera",
+    "framing": "wide"
+   },
+   {
+    "start_s": 32.7,
+    "end_s": 33.2,
+    "subject_facing": "side_profile",
+    "framing": "medium"
+   },
+   {
+    "start_s": 33.45,
+    "end_s": 34.7,
+    "subject_facing": "side_profile",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 35.2,
+    "end_s": 35.7,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 3.41,
+  "input_tokens": 10616,
+  "output_tokens": 900,
+  "thinking_tokens": 0,
+  "total_tokens": 11516,
+  "attempts": 1,
+  "media": "ad_201:video:frames",
+  "key": "2c079302fab4481b7138d3a0",
+  "ts": "2026-12-13T02:25:46Z"
+ }
+}

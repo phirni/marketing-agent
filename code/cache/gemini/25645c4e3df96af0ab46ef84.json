@@ -1,0 +1,43 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "c2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy reads 'On a tight break? Order in the Starbucks app and choose a pickup time at a participating store,' which is an app order-ahead message."
+   },
+   {
+    "id": "c3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The media is a static text ad; no video footage or selectable pickup-time picker/time-slot UI is visible."
+   },
+   {
+    "id": "c4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The media is a text ad with no video footage; no on-screen text in video pixels is present."
+   }
+  ],
+  "shots": [],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_text_C",
+  "latency_s": 0.98,
+  "input_tokens": 961,
+  "output_tokens": 177,
+  "thinking_tokens": 0,
+  "total_tokens": 1138,
+  "attempts": 1,
+  "media": "ad_12:text:C",
+  "key": "25645c4e3df96af0ab46ef84",
+  "ts": "2026-12-13T02:21:43Z"
+ }
+}

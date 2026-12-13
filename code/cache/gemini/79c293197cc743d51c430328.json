@@ -1,0 +1,193 @@
+{
+ "response": {
+  "rules": [
+   {
+    "index": 0,
+    "checks": [
+     {
+      "id": "r0_c1",
+      "kind": "visual_present",
+      "target": "a Fold8 screen visible in the creative",
+      "window": "played"
+     },
+     {
+      "id": "r0_c2",
+      "kind": "onscreen_text_present",
+      "target": "\"Quick Share\" label legible on the Fold8 screen in the artwork itself",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "checks": [
+     {
+      "id": "r1_c1",
+      "kind": "visual_present",
+      "target": "a working pickup-time selector visible in the creative",
+      "window": "played"
+     },
+     {
+      "id": "r1_c2",
+      "kind": "media_type",
+      "target": "full-length presentation video",
+      "window": "played",
+      "value": "video"
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "checks": [
+     {
+      "id": "r2_c1",
+      "kind": "theme_match",
+      "target": "unpriced bring-your-own-phone creative",
+      "window": "played"
+     },
+     {
+      "id": "r2_c2",
+      "kind": "text_anywhere",
+      "target": "\"Same phones\" proposition",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "checks": [
+     {
+      "id": "r3_c1",
+      "kind": "visual_present",
+      "target": "a train rider visibly holding the bar",
+      "window": "played"
+     },
+     {
+      "id": "r3_c2",
+      "kind": "visual_absent",
+      "target": "an isolated pack shot with no person",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "checks": [
+     {
+      "id": "r4_c1",
+      "kind": "onscreen_text_present",
+      "target": "starting monthly price legible on screen",
+      "window": "played"
+     },
+     {
+      "id": "r4_c2",
+      "kind": "onscreen_text_present",
+      "target": "four-line qualifier legible on screen",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 5,
+    "checks": [
+     {
+      "id": "r5_c1",
+      "kind": "visual_present",
+      "target": "dark device hero",
+      "window": "played"
+     },
+     {
+      "id": "r5_c2",
+      "kind": "visual_absent",
+      "target": "silver-device front-and-back render",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 6,
+    "checks": [
+     {
+      "id": "r6_c1",
+      "kind": "visual_present",
+      "target": "side-on (profile) camera angle of the wearer",
+      "window": "played"
+     },
+     {
+      "id": "r6_c2",
+      "kind": "visual_present",
+      "target": "blue open-ear clip visible on the ear",
+      "window": "played"
+     },
+     {
+      "id": "r6_c3",
+      "kind": "visual_present",
+      "target": "wearer in motion",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 7,
+    "checks": [
+     {
+      "id": "r7_c1",
+      "kind": "onscreen_text_present",
+      "target": "\"Salted Caramel Creme\" wrapper label legible in the artwork",
+      "window": "opening",
+      "opening_seconds": 1
+     },
+     {
+      "id": "r7_c2",
+      "kind": "visual_absent",
+      "target": "flavor label that is uncertain or illegible",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 8,
+    "checks": [
+     {
+      "id": "r8_c1",
+      "kind": "max_played_seconds",
+      "target": "maximum played footage duration",
+      "window": "played",
+      "value": "4"
+     },
+     {
+      "id": "r8_c2",
+      "kind": "text_anywhere",
+      "target": "order-ahead message",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 9,
+    "checks": [
+     {
+      "id": "r9_c1",
+      "kind": "visual_present",
+      "target": "light silver device hero finish visible in the creative",
+      "window": "played"
+     }
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse_batch",
+  "latency_s": 1.71,
+  "input_tokens": 1274,
+  "output_tokens": 642,
+  "thinking_tokens": 0,
+  "total_tokens": 1916,
+  "attempts": 1,
+  "media": "",
+  "key": "79c293197cc743d51c430328",
+  "ts": "2026-12-13T02:25:26Z"
+ }
+}

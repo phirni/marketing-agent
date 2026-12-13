@@ -1,0 +1,66 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    "evidence": "A group chat interface titled 'Damson & Rye crew' with messages about shift coverage is visible from 0.00s to 1.00s, before the prompt input screen appears."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No populated weekly shift schedule or calendar grid is visible in any of the frames; the video only shows a chat interface and a text prompt input."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.0,
+      5.2
+     ]
+    ],
+    "evidence": "From 1.00s to 5.20s, the screen displays a prompt input field with the text 'Create a shared shift schedule...' and no populated schedule is visible."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 1.0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 1.0,
+    "end_s": 5.2,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.71,
+  "input_tokens": 9184,
+  "output_tokens": 417,
+  "thinking_tokens": 0,
+  "total_tokens": 9601,
+  "attempts": 1,
+  "media": "ad_199:video:frames",
+  "key": "80884947ec42e97a81129c94",
+  "ts": "2026-12-13T02:16:12Z"
+ }
+}

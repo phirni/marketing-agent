@@ -1,0 +1,26 @@
+{
+ "response": {
+  "checks": [
+   {
+    "id": "apple_watch_closeup",
+    "kind": "visual_present",
+    "target": "Apple Watch shown in close-up",
+    "window": "played"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse",
+  "latency_s": 0.51,
+  "input_tokens": 917,
+  "output_tokens": 30,
+  "thinking_tokens": 0,
+  "total_tokens": 947,
+  "attempts": 1,
+  "media": "",
+  "key": "ef88163df7635b9c1ec9e1a0",
+  "ts": "2026-12-13T02:21:15Z"
+ }
+}

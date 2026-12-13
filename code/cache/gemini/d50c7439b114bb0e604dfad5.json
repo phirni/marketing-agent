@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "A dark blue Nike Swoosh logo is clearly visible on the side of the white shoe, creating a strong contrast."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The upper part of the sneaker is primarily white leather, which is a light color."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 0.95,
+  "input_tokens": 1253,
+  "output_tokens": 148,
+  "thinking_tokens": 0,
+  "total_tokens": 1401,
+  "attempts": 1,
+  "media": "ad_219:image:frames",
+  "key": "d50c7439b114bb0e604dfad5",
+  "ts": "2026-12-13T02:20:07Z"
+ }
+}

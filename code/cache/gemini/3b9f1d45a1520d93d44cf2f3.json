@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad features an Apple Watch and text referencing 'WATCH SERIES 12', not AirPods Max."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The visual is a close-up of an Apple Watch displaying a heart rate interface, accompanied by the text 'Apple Watch Series 12'."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.39,
+  "input_tokens": 1117,
+  "output_tokens": 219,
+  "thinking_tokens": 0,
+  "total_tokens": 1336,
+  "attempts": 1,
+  "media": "ad_09:image:frames",
+  "key": "3b9f1d45a1520d93d44cf2f3",
+  "ts": "2026-12-13T02:11:32Z"
+ }
+}

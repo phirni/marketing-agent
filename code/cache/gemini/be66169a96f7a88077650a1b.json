@@ -1,0 +1,72 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The text 'Samsung presents' is not visible in any of the provided frames."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      9.05,
+      11.3
+     ]
+    ],
+    "evidence": "The text 'Quick Share' appears on the screen of the unfolded phone, labeling the feature being demonstrated."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      9.05,
+      11.3
+     ]
+    ],
+    "evidence": "The text 'Quick Share' is clearly visible in the top left corner of the screen from 9.05s to 11.3s."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 7.8,
+    "end_s": 9.05,
+    "subject_facing": "three_quarter",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 9.05,
+    "end_s": 11.8,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 11.8,
+    "end_s": 12.0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.83,
+  "input_tokens": 8166,
+  "output_tokens": 435,
+  "thinking_tokens": 0,
+  "total_tokens": 8601,
+  "attempts": 1,
+  "media": "ad_194:video:frames",
+  "key": "be66169a96f7a88077650a1b",
+  "ts": "2026-12-13T02:22:27Z"
+ }
+}

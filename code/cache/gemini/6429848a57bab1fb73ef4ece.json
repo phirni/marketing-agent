@@ -1,0 +1,50 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image prominently features a green matcha drink labeled 'tearomisu Matcha Latte'."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "While there is a cup with a cocoa-topped cap, it is a green matcha drink labeled 'tearomisu Matcha Latte with Cap', not Da Hong Pao."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The central image displays two distinct plastic cups of tea side-by-side."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.52,
+  "input_tokens": 1215,
+  "output_tokens": 282,
+  "thinking_tokens": 0,
+  "total_tokens": 1497,
+  "attempts": 1,
+  "media": "ad_101:image:frames",
+  "key": "6429848a57bab1fb73ef4ece",
+  "ts": "2026-12-13T02:22:11Z"
+ }
+}

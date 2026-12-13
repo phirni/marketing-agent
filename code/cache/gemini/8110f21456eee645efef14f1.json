@@ -1,0 +1,50 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "Ad copy contains 'Open on the calendar', which is calendar-first text."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "Media is text only; no checklist visual is present."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "Ad copy and CTA button both read 'Schedule a test post', which is scheduled-post preview wording."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_text_frames",
+  "latency_s": 5.3,
+  "input_tokens": 892,
+  "output_tokens": 179,
+  "thinking_tokens": 0,
+  "total_tokens": 1071,
+  "attempts": 1,
+  "media": "ad_58:text:frames",
+  "key": "8110f21456eee645efef14f1",
+  "ts": "2026-12-13T02:14:03Z"
+ }
+}

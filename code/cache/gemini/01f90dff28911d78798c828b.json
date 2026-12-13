@@ -1,0 +1,67 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The visual shows a single person sitting at a table in an interview-style shot, with no visual indicators of a discussion or meeting."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      2.9
+     ]
+    ],
+    "evidence": "A man wearing a green sweater is visible in the frame throughout the entire video."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy describes a technical task ('run the tests, then submit your first review'), which does not match an interview excerpt or dialogue teaser."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The frame shows a wooden table in the foreground, but no laptop is visible on it or anywhere else in the scene."
+   },
+   {
+    "id": "t5",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The presenter is sitting at a table with his hands out of frame, but there is no open laptop visible in front of him."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 2.9,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 3.02,
+  "input_tokens": 9098,
+  "output_tokens": 435,
+  "thinking_tokens": 0,
+  "total_tokens": 9533,
+  "attempts": 1,
+  "media": "ad_206:video:frames",
+  "key": "01f90dff28911d78798c828b",
+  "ts": "2026-12-13T02:27:24Z"
+ }
+}

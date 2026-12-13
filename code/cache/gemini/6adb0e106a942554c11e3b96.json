@@ -1,0 +1,48 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "c1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      6.06
+     ]
+    ],
+    "evidence": "A purple sign reading 'Cadbury Secret Santa Postal Service' is visible at the top of the frame throughout the entire video."
+   },
+   {
+    "id": "c2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.0,
+      4.75
+     ]
+    ],
+    "evidence": "The presenter holds up a purple board with the text 'Send a free gift secretly' starting at 1.00 s."
+   },
+   {
+    "id": "c3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video consists of a physical set and a live-action presenter; no animated-only card is visible."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.17,
+  "input_tokens": 13774,
+  "output_tokens": 247,
+  "thinking_tokens": 0,
+  "total_tokens": 14021,
+  "attempts": 1,
+  "media": "ad_21:video:frames",
+  "key": "6adb0e106a942554c11e3b96",
+  "ts": "2026-12-13T02:00:15Z"
+ }
+}

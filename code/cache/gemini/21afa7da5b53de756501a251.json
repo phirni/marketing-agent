@@ -1,0 +1,66 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      0.75
+     ]
+    ],
+    "evidence": "A group chat interface titled 'Damson & Rye crew \u00b7 10' is visible with messages like 'Anyone take my Thu close?' and 'Running 10 late'."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No populated weekly shift schedule is visible; the video only shows a group chat and a text input field."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.0,
+      5.1
+     ]
+    ],
+    "evidence": "A prompt input screen is shown with the text 'Create a shared shift schedule with attendance and leave' being typed, without any populated schedule."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 0.75,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 1.0,
+    "end_s": 5.1,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 5.57,
+  "input_tokens": 9085,
+  "output_tokens": 396,
+  "thinking_tokens": 0,
+  "total_tokens": 9481,
+  "attempts": 1,
+  "media": "ad_199:video:frames",
+  "key": "21afa7da5b53de756501a251",
+  "ts": "2026-12-13T02:06:24Z"
+ }
+}

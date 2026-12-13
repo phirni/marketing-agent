@@ -1,0 +1,50 @@
+{
+ "response": {
+  "checks": [
+   {
+    "id": "c1",
+    "kind": "visual_present",
+    "target": "Da Hong Pao tea drink served in a cup with a lid/cap on top",
+    "window": "played"
+   },
+   {
+    "id": "c2",
+    "kind": "visual_present",
+    "target": "exactly one served cup of drink (single cup, not multiple)",
+    "window": "played"
+   },
+   {
+    "id": "c3",
+    "kind": "visual_present",
+    "target": "cocoa topping visible on the drink",
+    "window": "played"
+   },
+   {
+    "id": "c4",
+    "kind": "visual_absent",
+    "target": "two or more served drinks visible in the creative",
+    "window": "played"
+   },
+   {
+    "id": "c5",
+    "kind": "visual_absent",
+    "target": "matcha drink as the hero product",
+    "window": "played"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse",
+  "latency_s": 1.24,
+  "input_tokens": 950,
+  "output_tokens": 145,
+  "thinking_tokens": 0,
+  "total_tokens": 1095,
+  "attempts": 1,
+  "media": "",
+  "key": "72b7be3000cf5c51355ba6cf",
+  "ts": "2026-12-13T02:20:54Z"
+ }
+}

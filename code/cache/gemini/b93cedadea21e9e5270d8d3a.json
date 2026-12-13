@@ -1,0 +1,61 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "Card 3 shows a real hand holding a dark-red case."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "Card 1 is the opening card and shows several case colors."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "Card 1 shows a cover arrangement of multiple colorways."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "Card 3 is a later card showing a dark-red case in-hand."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "Card 2 is a stand-alone single tile showing one case."
+   },
+   {
+    "id": "t6",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "Card 4 shows a visible camera cutout on the case."
+   }
+  ],
+  "shots": [],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.52,
+  "input_tokens": 3372,
+  "output_tokens": 357,
+  "thinking_tokens": 0,
+  "total_tokens": 3729,
+  "attempts": 1,
+  "media": "ad_33:image:frames",
+  "key": "b93cedadea21e9e5270d8d3a",
+  "ts": "2026-12-13T02:28:01Z"
+ }
+}

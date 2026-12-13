@@ -1,0 +1,37 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy states 'Want to see how Battle Royale works?' and the image displays 'INTRODUCING BATTLE ROYALE', indicating an explainer for the format."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad focuses specifically on the 'Battle Royale' format rather than a general football-season first-app-session explainer."
+   }
+  ],
+  "shots": [],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.5,
+  "input_tokens": 1137,
+  "output_tokens": 182,
+  "thinking_tokens": 0,
+  "total_tokens": 1319,
+  "attempts": 1,
+  "media": "ad_63:image:frames",
+  "key": "b20d87569384a8ea4337e747",
+  "ts": "2026-12-13T02:28:18Z"
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy explicitly mentions 'Download the NVIDIA DGX guide to explore cost and capacity considerations', which aligns with the cost and capacity sizing guide message."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 1,
+    "subject_facing": "no_person",
+    "framing": "wide"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 3.79,
+  "input_tokens": 1250,
+  "output_tokens": 110,
+  "thinking_tokens": 0,
+  "total_tokens": 1360,
+  "attempts": 1,
+  "media": "ad_47:image:frames",
+  "key": "8c3e840fc92c7cd2b39aebc8",
+  "ts": "2026-12-13T02:20:17Z"
+ }
+}

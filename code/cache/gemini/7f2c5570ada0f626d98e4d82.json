@@ -1,0 +1,38 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "apple_watch_closeup",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image features a large, detailed view of two Apple Watches with brown bands and active screens in the center."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_C",
+  "latency_s": 1.17,
+  "input_tokens": 1100,
+  "output_tokens": 155,
+  "thinking_tokens": 0,
+  "total_tokens": 1255,
+  "attempts": 1,
+  "media": "ad_09:image:C",
+  "key": "7f2c5570ada0f626d98e4d82",
+  "ts": "2026-12-13T02:21:16Z"
+ }
+}

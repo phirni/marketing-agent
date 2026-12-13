@@ -1,0 +1,56 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The image features 'tearomisu Matcha Latte' drinks and does not show any Da Hong Pao tea."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image prominently displays two green matcha drinks labeled 'tearomisu Matcha Latte'."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The drink on the right is a single cup topped with a brown layer labeled 'Silky cap'."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The central image shows two distinct cups of drinks side-by-side."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 1,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.43,
+  "input_tokens": 1235,
+  "output_tokens": 328,
+  "thinking_tokens": 0,
+  "total_tokens": 1563,
+  "attempts": 1,
+  "media": "ad_101:image:frames",
+  "key": "cb9994ccbdc5fcf271a54a07",
+  "ts": "2026-12-13T02:26:13Z"
+ }
+}

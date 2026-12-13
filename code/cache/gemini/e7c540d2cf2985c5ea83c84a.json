@@ -1,0 +1,38 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "chk_1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy mentions tracing costs to 'teams' and 'projects', and the on-screen text mentions 'team, project or key', but neither explicitly references 'provider' and 'model' as dimensions."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 10,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_C",
+  "latency_s": 1.0,
+  "input_tokens": 1189,
+  "output_tokens": 174,
+  "thinking_tokens": 0,
+  "total_tokens": 1363,
+  "attempts": 1,
+  "media": "ad_54:image:C",
+  "key": "e7c540d2cf2985c5ea83c84a",
+  "ts": "2026-12-13T02:20:58Z"
+ }
+}

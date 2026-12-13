@@ -1,0 +1,184 @@
+{
+ "case_id": "case_171",
+ "request": {
+  "case_id": "case_171",
+  "campaign_id": "campaign_15",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should retailer availability appear before the festive montage? Placement approval requires the shipped creative to use weekend retailer availability multipack video. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_67",
+   "scope_id": "scope_1151",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2058"
+   ],
+   "spend": 546.98,
+   "outcome_reports": [
+    "outcome-report_4325"
+   ],
+   "outcomes": 119,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2113"
+   ],
+   "sec": [
+    21,
+    420
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.21755822882006653,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_68",
+   "scope_id": "scope_1151",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2059"
+   ],
+   "spend": 546.98,
+   "outcome_reports": [
+    "outcome-report_4327"
+   ],
+   "outcomes": 119,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2114"
+   ],
+   "sec": [
+    21,
+    350
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.21755822882006653,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_70",
+   "scope_id": "scope_1152",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2060"
+   ],
+   "spend": 649.53,
+   "outcome_reports": [
+    "outcome-report_4329"
+   ],
+   "outcomes": 161,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2115"
+   ],
+   "sec": [
+    49,
+    847
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.24787153788123722,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_67",
+   "scope_id": "scope_1151",
+   "why": "creative rule fails: theme_match 'weekend retailer availability multipack video' -> fail (Copy references 'holidays' not 'weekend', and frames show holiday-themed reindeer and Christmas decorations. (side-by-side comparison))"
+  },
+  {
+   "ad_id": "ad_70",
+   "scope_id": "scope_1152",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_68",
+   "scope_id": "scope_1151",
+   "usd": 145.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_68@scope_1151: $145 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {
+  "ad_67@scope_1151": {
+   "status": "verified_fail",
+   "window": [
+    0.0,
+    6.02
+   ],
+   "checks": [
+    {
+     "source": "case_171",
+     "rule": "The shipped creative must use weekend retailer availability multipack video.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "weekend retailer availability multipack video",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "Copy references 'holidays' not 'weekend', and frames show holiday-themed reindeer and Christmas decorations. (side-by-side comparison)",
+     "method": "gemini:C4"
+    }
+   ]
+  },
+  "ad_68@scope_1151": {
+   "status": "verified_pass",
+   "window": [
+    0.0,
+    6.02
+   ],
+   "checks": [
+    {
+     "source": "case_171",
+     "rule": "The shipped creative must use weekend retailer availability multipack video.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "weekend retailer availability multipack video",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "Copy explicitly states 'Picking up drinks for the weekend?' and 'Check whether the featured Red Bull multipack is available from your retailer.' (side-by-side comparison)",
+     "method": "gemini:C4"
+    }
+   ]
+  }
+ },
+ "ambiguity": null
+}

@@ -1,0 +1,44 @@
+{
+ "response": {
+  "checks": [
+   {
+    "id": "c1",
+    "kind": "media_type",
+    "target": "video",
+    "window": "played",
+    "opening_seconds": null,
+    "value": "video"
+   },
+   {
+    "id": "c2",
+    "kind": "max_played_seconds",
+    "target": "footage",
+    "window": "played",
+    "opening_seconds": null,
+    "value": "4"
+   },
+   {
+    "id": "c3",
+    "kind": "onscreen_text_present",
+    "target": "order-ahead message",
+    "window": "played",
+    "opening_seconds": null,
+    "value": null
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse",
+  "latency_s": 0.61,
+  "input_tokens": 594,
+  "output_tokens": 93,
+  "thinking_tokens": 0,
+  "total_tokens": 687,
+  "attempts": 1,
+  "media": "",
+  "key": "768565189d7b44cbf2e7bedb",
+  "ts": "2026-12-13T02:00:29Z"
+ }
+}

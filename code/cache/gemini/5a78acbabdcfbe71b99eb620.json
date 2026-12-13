@@ -1,0 +1,38 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "chk_1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The text on screen reads 'Trace changes by provider and model.'"
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 1,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_C",
+  "latency_s": 0.97,
+  "input_tokens": 1186,
+  "output_tokens": 145,
+  "thinking_tokens": 0,
+  "total_tokens": 1331,
+  "attempts": 1,
+  "media": "ad_55:image:C",
+  "key": "5a78acbabdcfbe71b99eb620",
+  "ts": "2026-12-13T02:20:59Z"
+ }
+}

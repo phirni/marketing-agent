@@ -1,0 +1,67 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image shows a single cup with a dark brown top layer, labeled 'Da Hong Pao Milk tea with Cap' and 'milky cap & cocoa dusting'."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no green-colored drink or matcha beverage visible in the image; the drinks shown are brown and orange."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No matcha presentations are shown in the image."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The cup on the left has a dark brown cap, not a green-topped cup."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image features a single cup with a dark brown cocoa-dusted top layer."
+   },
+   {
+    "id": "t6",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image displays a single-serve cup of milk tea labeled as Da Hong Pao."
+   },
+   {
+    "id": "t7",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The image shows one cup of milk tea and a separate square graphic of tea liquid, not two served drinks."
+   }
+  ],
+  "shots": [],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 2.27,
+  "input_tokens": 1308,
+  "output_tokens": 459,
+  "thinking_tokens": 0,
+  "total_tokens": 1767,
+  "attempts": 1,
+  "media": "ad_102:image:frames",
+  "key": "85998944c09d03e65b9ce96a",
+  "ts": "2026-12-13T02:26:15Z"
+ }
+}

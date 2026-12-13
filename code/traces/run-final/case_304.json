@@ -1,0 +1,183 @@
+{
+ "case_id": "case_304",
+ "request": {
+  "case_id": "case_304",
+  "campaign_id": "campaign_26",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would putting actual sku availability before the collection message help? Placement approval requires the shipped creative to use QuietComfort Coastal Collection headphones creative. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-19",
+  "decision_deadline": "2026-06-22",
+  "budget_usd": "155",
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": "42.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {
+  "*": 42.0
+ },
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_123",
+   "scope_id": "scope_1227",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2163"
+   ],
+   "spend": 395.22,
+   "outcome_reports": [
+    "outcome-report_4544"
+   ],
+   "outcomes": 84,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2203"
+   ],
+   "sec": [
+    18,
+    360
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 7.926673751328373,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_124",
+   "scope_id": "scope_1227",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2164"
+   ],
+   "spend": 395.22,
+   "outcome_reports": [
+    "outcome-report_4546"
+   ],
+   "outcomes": 84,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2204"
+   ],
+   "sec": [
+    15,
+    310
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 7.926673751328373,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_126",
+   "scope_id": "scope_1228",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2165"
+   ],
+   "spend": 426.72,
+   "outcome_reports": [
+    "outcome-report_4548"
+   ],
+   "outcomes": 120,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2205"
+   ],
+   "sec": [
+    42,
+    744
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 10.811023622047243,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_123",
+   "scope_id": "scope_1227",
+   "why": "creative rule fails: theme_match 'QuietComfort Coastal Collection headphones creative' -> fail (The copy and on-screen text identify the product as 'Bose Sport Open Earbuds', not QuietComfort headphones. (side-by-side comparison))"
+  },
+  {
+   "ad_id": "ad_126",
+   "scope_id": "scope_1228",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_124",
+   "scope_id": "scope_1227",
+   "usd": 155.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_124@scope_1227: $155 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {
+  "ad_123@scope_1227": {
+   "status": "verified_fail",
+   "window": null,
+   "checks": [
+    {
+     "source": "case_304",
+     "rule": "The shipped creative must use QuietComfort Coastal Collection headphones creative.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "QuietComfort Coastal Collection headphones creative",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The copy and on-screen text identify the product as 'Bose Sport Open Earbuds', not QuietComfort headphones. (side-by-side comparison)",
+     "method": "gemini:C"
+    }
+   ]
+  },
+  "ad_124@scope_1227": {
+   "status": "verified_pass",
+   "window": [
+    0.0,
+    13.14
+   ],
+   "checks": [
+    {
+     "source": "case_304",
+     "rule": "The shipped creative must use QuietComfort Coastal Collection headphones creative.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "QuietComfort Coastal Collection headphones creative",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The copy explicitly names 'QuietComfort Headphones (2nd Gen)' and the frames show the Coastal Collection headphones. (side-by-side comparison)",
+     "method": "gemini:C4"
+    }
+   ]
+  }
+ },
+ "ambiguity": null
+}

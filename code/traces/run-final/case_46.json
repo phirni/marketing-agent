@@ -1,0 +1,164 @@
+{
+ "case_id": "case_46",
+ "request": {
+  "case_id": "case_46",
+  "campaign_id": "campaign_13",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first verified two-channel cross-posts? Use delivery_1963 as the reference extract for this review. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-11",
+  "decision_deadline": "2026-04-14",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_58",
+   "scope_id": "scope_1081",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1963"
+   ],
+   "spend": 292.9,
+   "outcome_reports": [],
+   "outcomes": null,
+   "outcome_status": "unavailable",
+   "secondary_reports": [],
+   "sec": [
+    null,
+    null
+   ],
+   "sec_status": "unavailable",
+   "meets_limit": null,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_58",
+   "scope_id": "scope_1082",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1960"
+   ],
+   "spend": 310.15,
+   "outcome_reports": [
+    "outcome-report_4120"
+   ],
+   "outcomes": 75,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2029"
+   ],
+   "sec": [
+    25,
+    240
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.24181847493148478,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_61",
+   "scope_id": "scope_1082",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1961"
+   ],
+   "spend": 310.15,
+   "outcome_reports": [
+    "outcome-report_4122"
+   ],
+   "outcomes": 55,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2030"
+   ],
+   "sec": [
+    25,
+    255
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.17733354828308884,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_61",
+   "scope_id": "scope_1083",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1962"
+   ],
+   "spend": 365.25,
+   "outcome_reports": [
+    "outcome-report_4124"
+   ],
+   "outcomes": 125,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2031"
+   ],
+   "sec": [
+    24,
+    254
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.34223134839151265,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_58",
+   "scope_id": "scope_1081",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_61",
+   "scope_id": "scope_1083",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_58",
+   "scope_id": "scope_1082",
+   "usd": 135.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_58@scope_1082: $135 stopped by budget",
+  "ad_61@scope_1082: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null
+}

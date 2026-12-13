@@ -1,0 +1,106 @@
+{
+ "case_id": "case_129",
+ "request": {
+  "case_id": "case_129",
+  "campaign_id": "campaign_05",
+  "question": "Can we commit the last $140 today? The client needs unique intended PDF downloads and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+  "as_of": "2026-02-18",
+  "decision_deadline": "2026-02-21",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": 9,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_24",
+   "scope_id": "scope_383",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_896"
+   ],
+   "spend": 108.27,
+   "outcome_reports": [
+    "outcome-report_1820"
+   ],
+   "outcomes": null,
+   "outcome_status": "pending",
+   "secondary_reports": [
+    "secondary-report_965"
+   ],
+   "sec": [
+    7,
+    120
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_25",
+   "scope_id": "scope_383",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": "ad-limit_84",
+   "pair_cap": 70.0,
+   "deliveries": [
+    "delivery_897"
+   ],
+   "spend": 108.27,
+   "outcome_reports": [
+    "outcome-report_1819"
+   ],
+   "outcomes": 11,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_966"
+   ],
+   "sec": [
+    6,
+    103
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.10159785720882979,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_24",
+   "scope_id": "scope_383",
+   "why": "primary outcome pending at cutoff"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_25",
+   "scope_id": "scope_383",
+   "usd": 70.0,
+   "reason": "stopped by ad limit ad-limit_84",
+   "projected": null
+  }
+ ],
+ "unallocated": 70.0,
+ "blockers": [
+  "ad_25@scope_383: $70 stopped by ad limit ad-limit_84"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null
+}

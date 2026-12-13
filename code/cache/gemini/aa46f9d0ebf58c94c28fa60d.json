@@ -1,0 +1,66 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      2.5,
+      7.5
+     ]
+    ],
+    "evidence": "On-screen text 'Order ahead in the app' and 'Pick the time that works for you' appears alongside the ad copy about ordering ahead."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      5.0,
+      7.5
+     ]
+    ],
+    "evidence": "A UI element labeled 'Pickup time' with a selector showing '3-6 mins or schedule' and a dropdown list of times is visible."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 2.5,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 2.5,
+    "end_s": 4.5,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 4.5,
+    "end_s": 10.01,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.31,
+  "input_tokens": 19269,
+  "output_tokens": 324,
+  "thinking_tokens": 0,
+  "total_tokens": 19593,
+  "attempts": 1,
+  "media": "ad_193:video:frames",
+  "key": "aa46f9d0ebf58c94c28fa60d",
+  "ts": "2026-12-13T02:26:41Z"
+ }
+}

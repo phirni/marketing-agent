@@ -1,0 +1,49 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "visual_present_real_hand",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "Card 3 shows a real person's hand holding the red case, and Card 6 shows a real person's hand holding a black case."
+   },
+   {
+    "id": "visual_present_dark_red_case",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "Card 3 shows a dark-red case being held in the person's hand."
+   },
+   {
+    "id": "visual_present_camera_cutout",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "Card 4 shows a close-up of the case with a visible cutout for the camera lenses."
+   },
+   {
+    "id": "visual_absent_multiple_colorways",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "Card 1 shows multiple cases in different colors (blue, red, beige, black) arranged together."
+   }
+  ],
+  "shots": [],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_C",
+  "latency_s": 1.37,
+  "input_tokens": 3347,
+  "output_tokens": 298,
+  "thinking_tokens": 0,
+  "total_tokens": 3645,
+  "attempts": 1,
+  "media": "ad_33:image:C",
+  "key": "97b5c7f6132628a5ff54818f",
+  "ts": "2026-12-13T02:21:22Z"
+ }
+}

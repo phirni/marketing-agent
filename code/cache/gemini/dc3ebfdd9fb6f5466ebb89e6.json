@@ -1,0 +1,66 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      5.0,
+      7.0
+     ]
+    ],
+    "evidence": "A UI element labeled 'Pickup time' is visible with a dropdown menu showing options like 'ASAP in 3-6 mins' and '11:10-11:15'."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      2.5,
+      4.0
+     ]
+    ],
+    "evidence": "The on-screen text 'Order ahead in the app' is displayed."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 2.5,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 2.5,
+    "end_s": 4.5,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 4.5,
+    "end_s": 10.01,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.96,
+  "input_tokens": 19238,
+  "output_tokens": 376,
+  "thinking_tokens": 0,
+  "total_tokens": 19614,
+  "attempts": 1,
+  "media": "ad_193:video:frames",
+  "key": "dc3ebfdd9fb6f5466ebb89e6",
+  "ts": "2026-12-13T02:10:42Z"
+ }
+}

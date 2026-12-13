@@ -1,0 +1,86 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.5,
+      1.0
+     ]
+    ],
+    "evidence": "The wrapper shown has a tan background with an image of a caramel-filled chocolate bar, which corresponds to the Salted Caramel Creme variety."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The text 'Salted Caramel Creme' is not legible on the wrapper in any of the provided frames."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The product is only shown being held by a person on a train, not as an isolated pack shot."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.25,
+      2.5
+     ],
+     [
+      3.0,
+      3.0
+     ]
+    ],
+    "evidence": "The person on the train is visibly holding the Hershey's bar in her hand."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 1.0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 1.25,
+    "end_s": 2.5,
+    "subject_facing": "side_profile",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 3.0,
+    "end_s": 3.0,
+    "subject_facing": "toward_camera",
+    "framing": "wide"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.46,
+  "input_tokens": 6552,
+  "output_tokens": 524,
+  "thinking_tokens": 0,
+  "total_tokens": 7076,
+  "attempts": 1,
+  "media": "ad_208:video:frames",
+  "key": "dcbbfb1168b84449fc0f4e32",
+  "ts": "2026-12-13T02:06:57Z"
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy mentions Panchvati, Nashik, but the on-screen address at the bottom of the image is for Waluj Mahanagar, Maharashtra."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no mention of Parbhani in the ad copy or the on-screen text."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The text at the bottom reads 'PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136', which is not the Nashik address."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The storefront image appears to be a complete graphic composition rather than a photo cropped to a specific percentage of its height."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The storefront graphic is displayed fully without cropping, showing the entire sign and window area."
+   },
+   {
+    "id": "t6",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The supplied caption 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' is present in the ad copy text."
+   }
+  ],
+  "shots": [],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 2.32,
+  "input_tokens": 1340,
+  "output_tokens": 473,
+  "thinking_tokens": 0,
+  "total_tokens": 1813,
+  "attempts": 1,
+  "media": "ad_71:image:frames",
+  "key": "a91686794e97322a4a83467f",
+  "ts": "2026-12-13T02:28:29Z"
+ }
+}

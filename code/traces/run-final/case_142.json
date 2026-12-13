@@ -1,0 +1,164 @@
+{
+ "case_id": "case_142",
+ "request": {
+  "case_id": "case_142",
+  "campaign_id": "campaign_27",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for retained orders containing a featured Creme Bar? Use delivery_2039 as the reference extract for this review. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+  "as_of": "2026-05-09",
+  "decision_deadline": "2026-05-13",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_127",
+   "scope_id": "scope_1135",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2039"
+   ],
+   "spend": 1476.6,
+   "outcome_reports": [],
+   "outcomes": null,
+   "outcome_status": "unavailable",
+   "secondary_reports": [],
+   "sec": [
+    null,
+    null
+   ],
+   "sec_status": "unavailable",
+   "meets_limit": null,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_127",
+   "scope_id": "scope_1136",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2036"
+   ],
+   "spend": 1563.3,
+   "outcome_reports": [
+    "outcome-report_4279"
+   ],
+   "outcomes": 330,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2095"
+   ],
+   "sec": [
+    45,
+    555
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.21109192093648052,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_128",
+   "scope_id": "scope_1136",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2037"
+   ],
+   "spend": 1563.3,
+   "outcome_reports": [
+    "outcome-report_4281"
+   ],
+   "outcomes": 270,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2096"
+   ],
+   "sec": [
+    75,
+    960
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.17271157167530224,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_128",
+   "scope_id": "scope_1137",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2038"
+   ],
+   "spend": 1841.25,
+   "outcome_reports": [
+    "outcome-report_4283"
+   ],
+   "outcomes": 480,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2097"
+   ],
+   "sec": [
+    105,
+    1365
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2606924643584521,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_127",
+   "scope_id": "scope_1135",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_128",
+   "scope_id": "scope_1137",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_127",
+   "scope_id": "scope_1136",
+   "usd": 160.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_127@scope_1136: $160 stopped by budget",
+  "ad_128@scope_1136: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null
+}

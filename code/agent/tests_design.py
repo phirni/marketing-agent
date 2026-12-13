@@ -1,0 +1,247 @@
+"""Proposed A/B tests: templated design + priced feasibility.
+
+Design (template, no model call): what varies comes from the request (draft creative
+question in quotes, 'test that ...' phrase) or from evidence (best CTA segment of a
+video, a failed creative rule); everything else is held fixed; the decision rule is
+the client's primary metric with the secondary limit.
+
+Feasibility: when the request or a signed note prices the test, Gemini extracts the
+terms as JSON (text only, cached) and Python does the arithmetic: cost of both arms +
+one-time fees vs the balance after rollout, and result date = start + delivery days +
+review days vs the requested date.
+"""
+from __future__ import annotations
+
+import math
+import re
+from datetime import date, timedelta
+
+from .data import Dataset
+from .planner import CasePlan
+
+ASK_TEST = re.compile(r"\b(propose|proposed|recommend|design|draft|specify|sketch|suggest)\b[^.?]*\b(test|comparison|experiment|A/B)\b|"
+                      r"\bfollow-up (A/B )?test\b|\bnext test\b|\btest (should|would)\b|\bwhat to test\b|\bhow would you test\b|"
+                      r"\bwhat should a follow-up isolate\b|\bnext creative test\b|\bidea from the peer creative\b|\bclean comparison\b|\bcontrolled (next )?test\b|\bexperiment\b", re.I)
+
+TERMS_SYSTEM = """Extract test-slot terms from advertising notes into JSON. Copy numbers exactly; use null when a value is not stated.
+For each distinct slot option: start_date (YYYY-MM-DD; if the text says a clearance begins on a date, that is the earliest start),
+media_per_arm_usd, total_media_usd (only if the note quotes one total for both arms), one_time_fee_usd,
+required_per_arm (people/recipients each arm must book), available_per_arm (total unique available per arm),
+per_arm_per_day (how many can be assigned or delivered per arm per day), review_days (days to wait after delivery).
+Also extract result_needed_by (YYYY-MM-DD) from the request if it asks for a result or review by a date, and
+min_media_per_arm_usd if the request states a minimum per arm."""
+TERMS_SCHEMA = {"type": "object", "properties": {
+    "slots": {"type": "array", "items": {"type": "object", "properties": {
+        "name": {"type": "string"}, "start_date": {"type": ["string", "null"]}, "media_per_arm_usd": {"type": ["number", "null"]},
+        "total_media_usd": {"type": ["number", "null"]}, "one_time_fee_usd": {"type": ["number", "null"]},
+        "required_per_arm": {"type": ["number", "null"]}, "available_per_arm": {"type": ["number", "null"]},
+        "per_arm_per_day": {"type": ["number", "null"]}, "review_days": {"type": ["number", "null"]}}, "required": ["name"]}},
+    "result_needed_by": {"type": ["string", "null"]}, "min_media_per_arm_usd": {"type": ["number", "null"]}},
+    "required": ["slots"]}
+
+PRICE_HINT = re.compile(r"per arm|per-arm|each arm|setup|fee|by (January|February|March|April|May|June|July|August|September|October|November|December) \d+|"
+                        r"settle by|report by|result (date|by)|signed (test|production|New York placement) (inventory|note|quote)", re.I)
+
+
+def wants_test(req: dict) -> bool:
+    q = req["question"]
+    if re.search(r"Recommend a follow-up creative test for ad_\d+ only if", q):
+        return True
+    return bool(ASK_TEST.search(q))
+
+
+def metric_phrase(req: dict) -> str:
+    return {"cost_per_outcome": f"cost per {req['success_event'].replace('_', ' ')} falls",
+            "max_confirmed_outcomes": f"confirmed {req['success_event'].replace('_', ' ')} count rises",
+            "net_value": "net value per dollar rises"}.get(req["objective"], "the primary metric improves")
+
+
+def test_notes(ds: Dataset, cp: CasePlan) -> list[dict]:
+    notes = []
+    for s in ds.scopes_by_case[cp.req["case_id"]]:
+        for (sid, ad), lims in ds.limits.items():
+            if sid != s["scope_id"]:
+                continue
+            for l in lims:
+                if l["reported_on"] <= cp.req["as_of"] and l["effective_on"] <= cp.req["as_of"] and re.search(r"per arm|test slot|slot|arm", l["reason"]) \
+                        and re.search(r"\$\d", l["reason"]) and re.search(r"arm", l["reason"]):
+                    notes.append(l)
+    # keep only the latest note per (scope, ad)
+    latest = {}
+    for l in notes:
+        k = (l["scope_id"], l["ad_id"])
+        if k not in latest or (l["effective_on"], l["reported_on"]) > (latest[k]["effective_on"], latest[k]["reported_on"]):
+            latest[k] = l
+    uniq, seen = [], set()
+    for l in latest.values():
+        if l["reason"] not in seen:
+            uniq.append(l); seen.add(l["reason"])
+    return uniq
+
+
+def feasibility(gem, ds: Dataset, cp: CasePlan) -> tuple[dict | None, list[dict]]:
+    req = cp.req
+    notes = test_notes(ds, cp)
+    if not (notes or PRICE_HINT.search(req["question"])):
+        return None, []
+    refs = [{"source_id": l["limit_id"], "detail": "signed test terms used for cost and timing"} for l in notes]
+    text = "REQUEST:\n" + req["question"] + "".join(f"\n\nNOTE {l['limit_id']} (effective {l['effective_on']}):\n{l['reason']}" for l in notes)
+    terms = None
+    if gem is not None:
+        key = gem.key_for("terms-v1", gem.model, TERMS_SYSTEM, TERMS_SCHEMA, text)
+        terms = gem.generate_json(key=key, payload={"text": text}, system=TERMS_SYSTEM,
+                                  schema=TERMS_SCHEMA, purpose="test_terms", thinking="low")
+    if terms is None:  # regex fallback for the plain per-arm template
+        m = (re.search(r"at least \$(\d+(?:\.\d+)?) of media per arm", req["question"])
+             or re.search(r"\$(\d+(?:\.\d+)?)[ -]per[ -]arm", req["question"])
+             or re.search(r"\$(\d+(?:\.\d+)?) of media for each arm", req["question"]))
+        f = re.search(r"one-time \$(\d+(?:\.\d+)?)", req["question"])
+        if not m:
+            return {"status": "terms_unavailable"}, refs
+        terms = {"slots": [{"name": "test slot", "media_per_arm_usd": float(m.group(1)), "one_time_fee_usd": float(f.group(1)) if f else 0}],
+                 "result_needed_by": None, "min_media_per_arm_usd": float(m.group(1))}
+    avail = cp.plan.unallocated
+    out_slots = []
+    for s in terms.get("slots", []):
+        per_arm = s.get("media_per_arm_usd") or terms.get("min_media_per_arm_usd")
+        cost = s.get("total_media_usd") if s.get("total_media_usd") is not None else (2 * per_arm if per_arm is not None else None)
+        if cost is not None:
+            cost += s.get("one_time_fee_usd") or 0
+        row = {"slot": s.get("name"), "estimated_cost_usd": None if cost is None else round(cost, 2),
+               "available_for_test_usd": round(avail, 2), "fits_budget": None if cost is None else cost <= avail + 1e-9}
+        req_n, av, per_day = s.get("required_per_arm"), s.get("available_per_arm"), s.get("per_arm_per_day")
+        if req_n is not None and av is not None:
+            row["sample_per_arm"] = {"required": req_n, "available": av, "enough": av >= req_n}
+        if req_n and per_day and s.get("start_date"):
+            ddays = math.ceil(req_n / per_day)
+            rdays = int(s.get("review_days") or 0)
+            try:
+                start = date.fromisoformat(s["start_date"])
+                result = start + timedelta(days=ddays + rdays)
+                row["timing"] = {"start": s["start_date"], "delivery_days": ddays, "review_days": rdays, "result_date": result.isoformat()}
+                if terms.get("result_needed_by"):
+                    row["fits_deadline"] = result <= date.fromisoformat(terms["result_needed_by"])
+            except ValueError:
+                pass
+        ok = [row.get("fits_budget"), row.get("sample_per_arm", {}).get("enough"), row.get("fits_deadline")]
+        row["feasible"] = all(x is not False for x in ok) and row.get("fits_budget") is not None
+        out_slots.append(row)
+    return {"slots": out_slots, "result_needed_by": terms.get("result_needed_by")}, refs
+
+
+def _best_segment(ds: Dataset, cp: CasePlan, ad_id: str):
+    best = None
+    for p in cp.pairs:
+        if p.ad_id != ad_id:
+            continue
+        for d in p.deliveries:
+            for s in ds.segments_for(d["delivery_id"], cp.req["as_of"]):
+                if s["cta_clicks"] is None:
+                    continue
+                rate = s["cta_clicks"] / max(1, (s["segment_end_ms"] - s["segment_start_ms"]) / 1000)
+                if best is None or rate > best[0]:
+                    best = (rate, s)
+    return best[1] if best else None
+
+
+def ts(ms: int) -> str:
+    s = ms / 1000
+    return f"{int(s // 60):02d}:{s % 60:05.2f}".replace(".00", "")
+
+
+def peer_reference(ds: Dataset, cp: CasePlan):
+    """'Use delivery_X as the reference extract': judge whether the peer result is a usable benchmark and take one idea."""
+    req = cp.req
+    m = re.search(r"Use (delivery_\d+) as the reference extract", req["question"])
+    if not m or m.group(1) not in ds.deliveries:
+        return None
+    d = ds.deliveries[m.group(1)]
+    ad = ds.ads.get(d["ad_id"], {})
+    outs = [o for o in ds.outcomes.get(d["delivery_id"], []) if o["reported_on"] <= req["as_of"]]
+    events = sorted({o["event"] for o in outs})
+    same_goal = req["success_event"] in events
+    ctr = d["clicks"] / d["impressions"] if d["impressions"] else None
+    first = re.split(r"(?<=[.!?])\s+", (ad.get("ad_copy") or "").strip())[0][:140]
+    why = []
+    if ad.get("ad_source") == "peer":
+        why.append(f"{ad.get('brand')} is a peer brand")
+    if not same_goal:
+        why.append(f"its outcome is {', '.join(events) or 'not reported'}, not the client's {req['success_event']}")
+    defs = "; ".join(sorted({o["measurement_definition"] for o in outs if o["measurement_definition"]}))[:200]
+    usable = same_goal and ad.get("ad_source") != "peer"
+    refs = [{"source_id": d["delivery_id"], "detail": f"reference extract: {ad.get('brand')} {d['ad_id']}, {d['clicks']} clicks / {d['impressions']} impressions"
+             + (f" ({100*ctr:.2f}% CTR)" if ctr is not None else "")}] + \
+           [{"source_id": o["report_id"], "detail": f"{o['event']} {o['count']} ({(o['measurement_definition'] or '')[:90]})"} for o in outs[:3]] + \
+           [{"source_id": d["ad_id"], "detail": f"peer copy: {first}"}]
+    return {"delivery": d, "ad": ad, "usable": usable, "why": why, "defs": defs, "first": first, "ctr": ctr, "refs": refs}
+
+
+def propose(gem, ds: Dataset, cp: CasePlan) -> tuple[list[dict], list[dict], list[dict]]:
+    """Returns (comparisons, creative_recommendations, evidence_refs)."""
+    req = cp.req
+    if not wants_test(req):
+        return [], [], []
+    q = req["question"]
+    peer = peer_reference(ds, cp)
+    if peer:
+        base = cp.plan.allocations[0].ad_id if cp.plan.allocations else None
+        idea = f"a line borrowing the peer's angle: “{peer['first']}”"
+        rec = {"ad_variant_id": base, "element": "primary copy (first line)", "proposed_change": f"Test {idea}, rewritten for the client's offer.",
+               "reference": peer["first"], "source_id": peer["ad"].get("ad_id"),
+               "benchmark_usable": peer["usable"],
+               "benchmark_note": ("Not a usable target: " + "; ".join(peer["why"]) + ". Use it only as a creative idea.") if not peer["usable"]
+               else "Comparable goal and measurement; usable as a reference."}
+        sec = f"{req['secondary_metric'].replace('_', ' ')} stays {req['secondary_operator']} {float(req['secondary_limit_pct']):g}%"
+        comp = {"status": "proposed", "comparison_id": None,
+                "arms": [f"A: current {base}" if base else "A: current creative", f"B: {base or 'current creative'} with {idea}"],
+                "varied": ["first line of the copy (peer-inspired)"],
+                "held_fixed": ["audience", "placement", "offer", "CTA", "destination", "spend per arm", "delivery dates"],
+                "decision_rule": f"Set the target from the client's own control arm, not the peer extract. Switch to B only if {metric_phrase(req)} and {sec} after both arms settle.",
+                "affects_todays_allocation": False}
+        return [comp], [rec], peer["refs"]
+    funded = [a.ad_id for a in cp.plan.allocations]
+    m0 = re.search(r"Recommend a follow-up creative test for (ad_\d+) only if the current cohort has a settled count of zero", q)
+    recs, refs = [], []
+    if m0:
+        ad = m0.group(1)
+        p = next((p for p in cp.pairs if p.ad_id == ad and p.eligible), None)
+        if p is None or p.outcome_status != "confirmed" or p.outcomes != 0:
+            why = "pending" if p is not None and p.outcome_status == "pending" else (f"{p.outcomes}" if p is not None else "no cohort")
+            return ([{"status": "proposed", "comparison_id": None, "arms": [], "varied": [], "held_fixed": [],
+                      "decision_rule": f"No follow-up test for {ad}: the account note requires a settled count of zero, and the current cohort count is {why}."}],
+                    [], [{"source_id": o["report_id"], "detail": f"{ad} cohort count {o['count']}"} for o in (p.outcome_reports if p else [])])
+        base = ad
+    else:
+        base = funded[0] if funded else next((p.ad_id for p in cp.pairs if p.eligible), None)
+    change, reference = None, None
+    m = re.search(r"draft creative question is ‘([^’]+)’", q) or re.search(r"(?:test|experiment) (?:that|which|to) ([^.?]+)[.?]", q) \
+        or re.search(r"(?:[Ss]ketch|[Dd]raft|[Dd]esign|[Pp]ropose|[Rr]ecommend) (?:a |an |the )?(?:controlled |two-arm |single |text-only )*([\w -]+?) (?:test|experiment|A/B test)\b", q) \
+        or re.search(r"(?:Propose|Recommend|Design) an? ([^.?]*?(?:test|comparison)[^.?]*)[.?]", q)
+    if m:
+        change = re.split(r" and (?:tell|say|give|find|calculate|state|explain)\b", m.group(1).strip().rstrip("?"))[0][:140]
+    seg = _best_segment(ds, cp, base) if base else None
+    if change is None and seg is not None:
+        change = f"open with the {ts(seg['segment_start_ms'])}–{ts(seg['segment_end_ms'])} scene"
+        reference = f"{ts(seg['segment_start_ms'])}–{ts(seg['segment_end_ms'])}"
+        refs.append({"source_id": seg["segment_report_id"], "detail": f"{seg['cta_clicks']} CTA clicks in {ts(seg['segment_start_ms'])}–{ts(seg['segment_end_ms'])}, the highest click rate per second"})
+        recs.append({"ad_variant_id": base, "element": "video opening", "reference": reference,
+                     "proposed_change": f"Test a cut that opens with the {reference} scene.", "source_id": seg["segment_report_id"]})
+    if change is None:
+        change = "one creative element (the single change named in the request)"
+    sec = f"{req['secondary_metric'].replace('_', ' ')} stays {req['secondary_operator']} {float(req['secondary_limit_pct']):g}%"
+    scope = next((ds.scopes[a.scope_id] for a in cp.plan.allocations if a.ad_id == base), None)
+    held = ["audience" + (f" ({scope['region']} {scope['audience'][:50]})" if scope else ""), "placement", "offer", "CTA", "destination",
+            "spend per arm", "delivery dates"]
+    comp = {"status": "proposed", "comparison_id": None,
+            "arms": [f"A: current {base}", f"B: {base} with {change}"] if base else ["A: current creative", f"B: {change}"],
+            "varied": [change], "held_fixed": held,
+            "decision_rule": f"Randomize the eligible audience between arms. After both arms settle, switch to B only if {metric_phrase(req)} and {sec}; otherwise keep A.",
+            "affects_todays_allocation": False}
+    feas, frefs = feasibility(gem, ds, cp)
+    refs += frefs
+    if feas and feas.get("slots"):
+        best = next((s for s in feas["slots"] if s.get("feasible")), feas["slots"][0])
+        comp.update({k: v for k, v in best.items() if k in ("estimated_cost_usd", "available_for_test_usd", "fits_budget", "fits_deadline", "sample_per_arm", "timing")})
+        if len(feas["slots"]) > 1:
+            comp["slot_options"] = feas["slots"]
+    return [comp], recs, refs

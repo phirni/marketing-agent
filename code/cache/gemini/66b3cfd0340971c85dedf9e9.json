@@ -1,0 +1,38 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy text 'Check the first-order offer in the app' explains the offer."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 0.8,
+  "input_tokens": 1243,
+  "output_tokens": 149,
+  "thinking_tokens": 0,
+  "total_tokens": 1392,
+  "attempts": 1,
+  "media": "ad_216:image:frames",
+  "key": "66b3cfd0340971c85dedf9e9",
+  "ts": "2026-12-13T02:23:13Z"
+ }
+}

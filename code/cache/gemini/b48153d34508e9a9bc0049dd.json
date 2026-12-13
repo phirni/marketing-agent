@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy explicitly mentions an 'NVIDIA DGX guide' for 'AI deployment', and the visual shows server racks typical of an AI factory infrastructure."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy explicitly states the guide is to 'explore cost and capacity considerations'."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "wide"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.47,
+  "input_tokens": 1288,
+  "output_tokens": 218,
+  "thinking_tokens": 0,
+  "total_tokens": 1506,
+  "attempts": 1,
+  "media": "ad_47:image:frames",
+  "key": "b48153d34508e9a9bc0049dd",
+  "ts": "2026-12-13T02:28:07Z"
+ }
+}

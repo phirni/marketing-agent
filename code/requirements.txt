@@ -1,0 +1,11 @@
+# core (allocation, evaluator)
+numpy==2.5.5
+scipy==1.18.1
+# creative checks
+httpx==0.29.0
+imageio-ffmpeg==0.8.2
+faster-whisper==1.2.1
+jsonschema==4.26.0
+# optional backends
+google-genai==3.9.0
+modal==1.7.0

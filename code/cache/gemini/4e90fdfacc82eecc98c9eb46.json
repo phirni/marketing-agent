@@ -1,0 +1,30 @@
+{
+ "response": {
+  "ads": [
+   {
+    "ad_id": "ad_123",
+    "observed": "no",
+    "evidence": "The copy and on-screen text identify the product as 'Bose Sport Open Earbuds', not QuietComfort headphones."
+   },
+   {
+    "ad_id": "ad_124",
+    "observed": "yes",
+    "evidence": "The copy explicitly names 'QuietComfort Headphones (2nd Gen)' and the frames show the Coastal Collection headphones."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "theme_compare",
+  "latency_s": 0.79,
+  "input_tokens": 1818,
+  "output_tokens": 100,
+  "thinking_tokens": 0,
+  "total_tokens": 1918,
+  "attempts": 1,
+  "media": "case_304:2 ads",
+  "key": "4e90fdfacc82eecc98c9eb46",
+  "ts": "2026-12-13T02:20:34Z"
+ }
+}

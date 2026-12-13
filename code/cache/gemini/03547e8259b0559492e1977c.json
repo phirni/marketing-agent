@@ -1,0 +1,708 @@
+{
+ "response": {
+  "rules": [
+   {
+    "index": 0,
+    "checks": [
+     {
+      "id": "r0-1",
+      "kind": "visual_present",
+      "target": "tilted dresser with open drawers visible in the actual image",
+      "window": "played"
+     },
+     {
+      "id": "r0-2",
+      "kind": "visual_absent",
+      "target": "headline-only comparison asset (no actual product image)",
+      "window": "played"
+     },
+     {
+      "id": "r0-3",
+      "kind": "media_type",
+      "target": "media as served",
+      "window": "played",
+      "value": "image"
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "checks": [
+     {
+      "id": "r1-1",
+      "kind": "visual_present",
+      "target": "common storefront photo cropped to top 76% of its height",
+      "window": "played"
+     },
+     {
+      "id": "r1-2",
+      "kind": "visual_absent",
+      "target": "another store address visible in the artwork",
+      "window": "played"
+     },
+     {
+      "id": "r1-3",
+      "kind": "text_anywhere",
+      "target": "supplied Nashik caption",
+      "window": "played"
+     },
+     {
+      "id": "r1-4",
+      "kind": "cta_equals",
+      "target": "supplied CTA unchanged",
+      "window": "played",
+      "value": null
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "checks": [
+     {
+      "id": "r2-1",
+      "kind": "visual_present",
+      "target": "populated weekly shift schedule visible to viewers",
+      "window": "played"
+     },
+     {
+      "id": "r2-2",
+      "kind": "visual_absent",
+      "target": "prompt-only screen with no populated schedule",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "checks": [
+     {
+      "id": "r3-1",
+      "kind": "media_type",
+      "target": "no attached image or video",
+      "window": "played",
+      "value": "text_only"
+     },
+     {
+      "id": "r3-2",
+      "kind": "text_anywhere",
+      "target": "pickup-time promise in copy",
+      "window": "played"
+     },
+     {
+      "id": "r3-3",
+      "kind": "cta_equals",
+      "target": "Install Now",
+      "window": "played",
+      "value": "Install Now"
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "checks": [
+     {
+      "id": "r4-1",
+      "kind": "visual_present",
+      "target": "Fold8 screen explicitly labeled Quick Share",
+      "window": "played"
+     },
+     {
+      "id": "r4-2",
+      "kind": "onscreen_text_present",
+      "target": "Quick Share label on Fold8 screen",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 5,
+    "checks": [
+     {
+      "id": "r5-1",
+      "kind": "onscreen_text_present",
+      "target": "provider and model as dimensions for tracing AI spend",
+      "window": "played"
+     },
+     {
+      "id": "r5-2",
+      "kind": "cta_equals",
+      "target": "Request a demo",
+      "window": "played",
+      "value": "Request a demo"
+     }
+    ]
+   },
+   {
+    "index": 6,
+    "checks": [
+     {
+      "id": "r6-1",
+      "kind": "visual_present",
+      "target": "working pickup-time selector visible",
+      "window": "played"
+     },
+     {
+      "id": "r6-2",
+      "kind": "media_type",
+      "target": "full-length presentation",
+      "window": "played",
+      "value": "video"
+     }
+    ]
+   },
+   {
+    "index": 7,
+    "checks": [
+     {
+      "id": "r7-1",
+      "kind": "visual_present",
+      "target": "bring-your-own-phone creative (unpriced)",
+      "window": "played"
+     },
+     {
+      "id": "r7-2",
+      "kind": "text_anywhere",
+      "target": "Same phones proposition visible",
+      "window": "played"
+     },
+     {
+      "id": "r7-3",
+      "kind": "onscreen_text_absent",
+      "target": "pricing information",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 8,
+    "checks": [
+     {
+      "id": "r8-1",
+      "kind": "text_anywhere",
+      "target": "app order-ahead message",
+      "window": "played"
+     },
+     {
+      "id": "r8-2",
+      "kind": "visual_present",
+      "target": "working pickup-time choice in the video itself",
+      "window": "played"
+     },
+     {
+      "id": "r8-3",
+      "kind": "media_type",
+      "target": "Seattle mobile video",
+      "window": "played",
+      "value": "video"
+     }
+    ]
+   },
+   {
+    "index": 9,
+    "checks": [
+     {
+      "id": "r9-1",
+      "kind": "media_type",
+      "target": "Stack Leatherette gallery (not a stand-alone tile)",
+      "window": "played",
+      "value": "image"
+     },
+     {
+      "id": "r9-2",
+      "kind": "visual_present",
+      "target": "card showing several case colors at the start",
+      "window": "opening",
+      "opening_seconds": null
+     },
+     {
+      "id": "r9-3",
+      "kind": "visual_present",
+      "target": "dark-red in-hand frame later in the gallery",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 10,
+    "checks": [
+     {
+      "id": "r10-1",
+      "kind": "visual_present",
+      "target": "physical Postal Service sign visible",
+      "window": "played"
+     },
+     {
+      "id": "r10-2",
+      "kind": "visual_present",
+      "target": "presenter's purple gift message board visible",
+      "window": "played"
+     },
+     {
+      "id": "r10-3",
+      "kind": "visual_absent",
+      "target": "animated-only card",
+      "window": "played"
+     },
+     {
+      "id": "r10-4",
+      "kind": "media_type",
+      "target": "live postal booth talent window",
+      "window": "played",
+      "value": "video"
+     }
+    ]
+   },
+   {
+    "index": 11,
+    "checks": [
+     {
+      "id": "r11-1",
+      "kind": "visual_present",
+      "target": "original group-chat problem visible before any build workflow",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 12,
+    "checks": [
+     {
+      "id": "r12-1",
+      "kind": "visual_present",
+      "target": "all-black shoe in the image",
+      "window": "played"
+     },
+     {
+      "id": "r12-2",
+      "kind": "visual_absent",
+      "target": "white SKU shoe",
+      "window": "played"
+     },
+     {
+      "id": "r12-3",
+      "kind": "media_type",
+      "target": "media as served",
+      "window": "played",
+      "value": "image"
+     }
+    ]
+   },
+   {
+    "index": 13,
+    "checks": [
+     {
+      "id": "r13-1",
+      "kind": "visual_present",
+      "target": "train rider visibly holding the bar",
+      "window": "played"
+     },
+     {
+      "id": "r13-2",
+      "kind": "visual_absent",
+      "target": "isolated pack shot with no person",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 14,
+    "checks": [
+     {
+      "id": "r14-1",
+      "kind": "cta_equals",
+      "target": "Learn More",
+      "window": "played",
+      "value": "Learn More"
+     },
+     {
+      "id": "r14-2",
+      "kind": "text_anywhere",
+      "target": "caption asking how the exact electric trim fits a route",
+      "window": "played"
+     },
+     {
+      "id": "r14-3",
+      "kind": "onscreen_text_present",
+      "target": "generic Kangoo Van title on the picture",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 15,
+    "checks": [
+     {
+      "id": "r15-1",
+      "kind": "copy_language",
+      "target": "offer explanation in Telugu body copy",
+      "window": "played",
+      "value": "Telugu"
+     }
+    ]
+   },
+   {
+    "index": 16,
+    "checks": [
+     {
+      "id": "r16-1",
+      "kind": "visual_present",
+      "target": "both matcha presentations together including the green-topped cup",
+      "window": "played"
+     },
+     {
+      "id": "r16-2",
+      "kind": "visual_absent",
+      "target": "single-serve oolong artwork",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 17,
+    "checks": [
+     {
+      "id": "r17-1",
+      "kind": "onscreen_text_present",
+      "target": "starting monthly price legible on screen",
+      "window": "played"
+     },
+     {
+      "id": "r17-2",
+      "kind": "onscreen_text_present",
+      "target": "four-line qualifier legible on screen",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 18,
+    "checks": [
+     {
+      "id": "r18-1",
+      "kind": "visual_present",
+      "target": "dark device hero",
+      "window": "played"
+     },
+     {
+      "id": "r18-2",
+      "kind": "visual_absent",
+      "target": "silver-device front-and-back render",
+      "window": "played"
+     },
+     {
+      "id": "r18-3",
+      "kind": "media_type",
+      "target": "media as served",
+      "window": "played",
+      "value": "image"
+     }
+    ]
+   },
+   {
+    "index": 19,
+    "checks": [
+     {
+      "id": "r19-1",
+      "kind": "visual_present",
+      "target": "green-sweater discussion shot",
+      "window": "played"
+     },
+     {
+      "id": "r19-2",
+      "kind": "visual_absent",
+      "target": "laptop in frame",
+      "window": "played"
+     },
+     {
+      "id": "r19-3",
+      "kind": "media_type",
+      "target": "dialogue teaser / interview excerpt",
+      "window": "played",
+      "value": "video"
+     }
+    ]
+   },
+   {
+    "index": 20,
+    "checks": [
+     {
+      "id": "r20-1",
+      "kind": "visual_present",
+      "target": "side-on (profile) camera angle of the wearer",
+      "window": "played"
+     },
+     {
+      "id": "r20-2",
+      "kind": "visual_present",
+      "target": "blue open-ear clip visible on the ear",
+      "window": "played"
+     },
+     {
+      "id": "r20-3",
+      "kind": "visual_present",
+      "target": "wearer is moving",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 21,
+    "checks": [
+     {
+      "id": "r21-1",
+      "kind": "visual_present",
+      "target": "legible Salted Caramel Creme wrapper",
+      "window": "opening",
+      "opening_seconds": 1
+     },
+     {
+      "id": "r21-2",
+      "kind": "onscreen_text_present",
+      "target": "Salted Caramel Creme flavor label legible",
+      "window": "opening",
+      "opening_seconds": 1
+     }
+    ]
+   },
+   {
+    "index": 22,
+    "checks": [
+     {
+      "id": "r22-1",
+      "kind": "visual_present",
+      "target": "shared meal table visibly on screen",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 23,
+    "checks": [
+     {
+      "id": "r23-1",
+      "kind": "onscreen_text_present",
+      "target": "written anchoring safety headline",
+      "window": "played"
+     },
+     {
+      "id": "r23-2",
+      "kind": "text_anywhere",
+      "target": "model-check caption",
+      "window": "played"
+     },
+     {
+      "id": "r23-3",
+      "kind": "visual_absent",
+      "target": "demonstration-only tilt visual",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 24,
+    "checks": [
+     {
+      "id": "r24-1",
+      "kind": "visual_present",
+      "target": "actual automation setup dialog with trigger fields",
+      "window": "played"
+     },
+     {
+      "id": "r24-2",
+      "kind": "visual_absent",
+      "target": "generated notes shown alone without setup dialog",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 25,
+    "checks": [
+     {
+      "id": "r25-1",
+      "kind": "visual_present",
+      "target": "generated draft with its Highlights section visible",
+      "window": "played"
+     },
+     {
+      "id": "r25-2",
+      "kind": "visual_absent",
+      "target": "setup modal shown as the result",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 26,
+    "checks": [
+     {
+      "id": "r26-1",
+      "kind": "media_type",
+      "target": "exactly one image",
+      "window": "played",
+      "value": "image"
+     },
+     {
+      "id": "r26-2",
+      "kind": "visual_present",
+      "target": "real hand holding the dark-red case",
+      "window": "played"
+     },
+     {
+      "id": "r26-3",
+      "kind": "visual_present",
+      "target": "visible camera cutout on the case",
+      "window": "played"
+     },
+     {
+      "id": "r26-4",
+      "kind": "visual_absent",
+      "target": "cover showing multiple colorways",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 27,
+    "checks": [
+     {
+      "id": "r27-1",
+      "kind": "visual_present",
+      "target": "solo kitchen-counter sequence",
+      "window": "played"
+     },
+     {
+      "id": "r27-2",
+      "kind": "visual_absent",
+      "target": "family table version",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 28,
+    "checks": [
+     {
+      "id": "r28-1",
+      "kind": "visual_present",
+      "target": "single served cocoa-topped cup of Da Hong Pao with Cap",
+      "window": "played"
+     },
+     {
+      "id": "r28-2",
+      "kind": "visual_absent",
+      "target": "two served drinks",
+      "window": "played"
+     },
+     {
+      "id": "r28-3",
+      "kind": "visual_absent",
+      "target": "matcha hero",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 29,
+    "checks": [
+     {
+      "id": "r29-1",
+      "kind": "copy_language",
+      "target": "English body copy",
+      "window": "played",
+      "value": "English"
+     }
+    ]
+   },
+   {
+    "index": 30,
+    "checks": [
+     {
+      "id": "r30-1",
+      "kind": "max_played_seconds",
+      "target": "played portion must fit the 4-second slot",
+      "window": "played",
+      "value": "4"
+     },
+     {
+      "id": "r30-2",
+      "kind": "text_anywhere",
+      "target": "order-ahead message",
+      "window": "played"
+     },
+     {
+      "id": "r30-3",
+      "kind": "media_type",
+      "target": "video slot",
+      "window": "played",
+      "value": "video"
+     }
+    ]
+   },
+   {
+    "index": 31,
+    "checks": [
+     {
+      "id": "r31-1",
+      "kind": "visual_present",
+      "target": "purple Payment Links title card readable",
+      "window": "played"
+     },
+     {
+      "id": "r31-2",
+      "kind": "visual_absent",
+      "target": "checkout capture",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 32,
+    "checks": [
+     {
+      "id": "r32-1",
+      "kind": "theme_match",
+      "target": "AI factory build and infrastructure guide message",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 33,
+    "checks": [
+     {
+      "id": "r33-1",
+      "kind": "theme_match",
+      "target": "AirPods Max 2 creative",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 34,
+    "checks": [
+     {
+      "id": "r34-1",
+      "kind": "theme_match",
+      "target": "Apple Watch close-up",
+      "window": "played"
+     }
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse_batch",
+  "latency_s": 11.6,
+  "input_tokens": 2848,
+  "output_tokens": 2547,
+  "thinking_tokens": 0,
+  "total_tokens": 5395,
+  "attempts": 1,
+  "media": "",
+  "key": "03547e8259b0559492e1977c",
+  "ts": "2026-12-13T02:11:26Z"
+ }
+}

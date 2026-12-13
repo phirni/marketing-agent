@@ -1,0 +1,50 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The text mentions 'PARBHANI' and 'VIDYA NAGAR, NANDKHEDA ROAD', but does not contain the wording 'Panchvati, Nashik'."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The text at the bottom of the image reads 'AMUL PARLOUR NOW OPEN AT VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI'."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image displays a red Amul storefront with a striped awning, shelves of products, and staff members inside."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "toward_camera",
+    "framing": "wide"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 2.07,
+  "input_tokens": 1306,
+  "output_tokens": 267,
+  "thinking_tokens": 0,
+  "total_tokens": 1573,
+  "attempts": 1,
+  "media": "ad_72:image:frames",
+  "key": "c9d98f7980a393c1a824836f",
+  "ts": "2026-12-13T02:20:30Z"
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The text '\uf8ffAirPods Max 2' is visible at the top of the image."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The image displays a close-up of AirPods Max headphones, not an Apple Watch."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.7,
+  "input_tokens": 1031,
+  "output_tokens": 143,
+  "thinking_tokens": 0,
+  "total_tokens": 1174,
+  "attempts": 1,
+  "media": "ad_11:image:frames",
+  "key": "5af9a6d36b34e430fe0188b4",
+  "ts": "2026-12-13T02:05:25Z"
+ }
+}

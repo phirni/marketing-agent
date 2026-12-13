@@ -1,0 +1,145 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      30.02
+     ]
+    ],
+    "evidence": "The ad copy explicitly mentions the 'Calico Critters Country Home playset', and the video visually showcases this specific playset being played with and its packaging."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy and on-screen text refer to the 'Country Home' playset, not 'Cozy Cottage', and the video focuses on play features rather than an unboxing or gift-focused narrative."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 3.0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 3.0,
+    "end_s": 4.0,
+    "subject_facing": "side_profile",
+    "framing": "medium"
+   },
+   {
+    "start_s": 4.0,
+    "end_s": 6.0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 6.0,
+    "end_s": 8.0,
+    "subject_facing": "side_profile",
+    "framing": "wide"
+   },
+   {
+    "start_s": 8.0,
+    "end_s": 10.0,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 10.0,
+    "end_s": 12.0,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 12.0,
+    "end_s": 13.0,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 13.0,
+    "end_s": 14.0,
+    "subject_facing": "toward_camera",
+    "framing": "medium"
+   },
+   {
+    "start_s": 14.0,
+    "end_s": 15.0,
+    "subject_facing": "toward_camera",
+    "framing": "medium"
+   },
+   {
+    "start_s": 15.0,
+    "end_s": 17.0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 17.0,
+    "end_s": 19.0,
+    "subject_facing": "side_profile",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 19.0,
+    "end_s": 22.0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 22.0,
+    "end_s": 24.0,
+    "subject_facing": "no_person",
+    "framing": "wide"
+   },
+   {
+    "start_s": 24.0,
+    "end_s": 26.0,
+    "subject_facing": "side_profile",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 26.0,
+    "end_s": 27.0,
+    "subject_facing": "toward_camera",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 27.0,
+    "end_s": 28.0,
+    "subject_facing": "toward_camera",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 28.0,
+    "end_s": 30.02,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 5.47,
+  "input_tokens": 28106,
+  "output_tokens": 1080,
+  "thinking_tokens": 0,
+  "total_tokens": 29186,
+  "attempts": 1,
+  "media": "ad_51:video:frames",
+  "key": "b9569a245228824d8fc5d2ca",
+  "ts": "2026-12-13T02:17:45Z"
+ }
+}

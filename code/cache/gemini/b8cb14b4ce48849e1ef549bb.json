@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad promotes an NFL Pick'em contest with a $50,000 prize and does not mention or show a Battle Royale game mode."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad focuses on winning a specific contest ('THIS PLAYER WON $50,000') rather than explaining the experience of a first app session."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.23,
+  "input_tokens": 1137,
+  "output_tokens": 231,
+  "thinking_tokens": 0,
+  "total_tokens": 1368,
+  "attempts": 1,
+  "media": "ad_64:image:frames",
+  "key": "b8cb14b4ce48849e1ef549bb",
+  "ts": "2026-12-13T02:17:53Z"
+ }
+}

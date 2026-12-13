@@ -1,0 +1,182 @@
+{
+ "case_id": "case_388",
+ "request": {
+  "case_id": "case_388",
+  "campaign_id": "campaign_19",
+  "question": "The Hyderabad account has two near-identical first-order assets. Check the actual delivered message and the current placement handoff before releasing the budget. State what the comparison supports and a useful next test inside the approved language. Credit one first app order once it is paid, delivered, and eligible for the campaign. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-11-19",
+  "decision_deadline": "2026-11-22",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_216",
+   "scope_id": "scope_1273",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": "ad-limit_915",
+   "pair_cap": 120.0,
+   "deliveries": [
+    "delivery_2226"
+   ],
+   "spend": 509.04,
+   "outcome_reports": [
+    "outcome-report_5266"
+   ],
+   "outcomes": 93,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2254"
+   ],
+   "sec": [
+    35,
+    469
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1826968411126827,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_217",
+   "scope_id": "scope_1273",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": "ad-limit_916",
+   "pair_cap": 120.0,
+   "deliveries": [
+    "delivery_2227"
+   ],
+   "spend": 509.04,
+   "outcome_reports": [
+    "outcome-report_5267"
+   ],
+   "outcomes": 69,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2255"
+   ],
+   "sec": [
+    35,
+    448
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.13554926921263555,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_90",
+   "scope_id": "scope_1274",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2228"
+   ],
+   "spend": 549.57,
+   "outcome_reports": [
+    "outcome-report_4683"
+   ],
+   "outcomes": 154,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2256"
+   ],
+   "sec": [
+    49,
+    665
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2802190803719271,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_217",
+   "scope_id": "scope_1273",
+   "why": "creative rule fails: copy_language 'body copy' -> fail (body copy: '\u0c2b\u0c4d\u0c32\u0c3f\u0c2a\u0c4d\\u200c\u0c15\u0c3e\u0c30\u0c4d\u0c1f\u0c4d\\u200c\u0c32\u0c4b \u0c15\u0c4a\u0c24\u0c4d\u0c24\u0c35\u0c3e\u0c30\u0c3e? \u0c2f\u0c3e\u0c2a\u0c4d\\u200c\u0c32\u0c4b \u0c2e\u0c4a\u0c26\u0c1f\u0c3f \u0c06\u0c30\u0c4d\u0c21\u0c30\u0c4d \u0c06\u0c2b\u0c30\u0c4d \u0c1a\u0c42\u0c38\u0c3f, \u0c2e\u0c40 \u0c2a\u0c3f\u0c28\u0c4d\\u200c\u0c15\u0c4b\u0c21\u0c4d\\u200c\u0c15\u0c41 \u0c21\u0c46\u0c32\u0c3f')"
+  },
+  {
+   "ad_id": "ad_90",
+   "scope_id": "scope_1274",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_216",
+   "scope_id": "scope_1273",
+   "usd": 120.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_216@scope_1273: $120 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_388"
+ ],
+ "creative": {
+  "ad_216@scope_1273": {
+   "status": "verified_pass",
+   "window": null,
+   "checks": [
+    {
+     "source": "ad-limit_915",
+     "rule": "The placement partner has signed off only the English body copy for this booking. The offer and button stay as served.",
+     "check": {
+      "id": "c1",
+      "kind": "copy_language",
+      "target": "body copy",
+      "window": "played",
+      "value": "English"
+     },
+     "result": "pass",
+     "evidence": "body copy: 'New to Flipkart? Check the first-order offer in the app and shop styles that can'",
+     "method": "python"
+    }
+   ]
+  },
+  "ad_217@scope_1273": {
+   "status": "verified_fail",
+   "window": null,
+   "checks": [
+    {
+     "source": "ad-limit_916",
+     "rule": "The placement partner has signed off only the English body copy for this booking. The offer and button stay as served.",
+     "check": {
+      "id": "c1",
+      "kind": "copy_language",
+      "target": "body copy",
+      "window": "played",
+      "value": "English"
+     },
+     "result": "fail",
+     "evidence": "body copy: '\u0c2b\u0c4d\u0c32\u0c3f\u0c2a\u0c4d\\u200c\u0c15\u0c3e\u0c30\u0c4d\u0c1f\u0c4d\\u200c\u0c32\u0c4b \u0c15\u0c4a\u0c24\u0c4d\u0c24\u0c35\u0c3e\u0c30\u0c3e? \u0c2f\u0c3e\u0c2a\u0c4d\\u200c\u0c32\u0c4b \u0c2e\u0c4a\u0c26\u0c1f\u0c3f \u0c06\u0c30\u0c4d\u0c21\u0c30\u0c4d \u0c06\u0c2b\u0c30\u0c4d \u0c1a\u0c42\u0c38\u0c3f, \u0c2e\u0c40 \u0c2a\u0c3f\u0c28\u0c4d\\u200c\u0c15\u0c4b\u0c21\u0c4d\\u200c\u0c15\u0c41 \u0c21\u0c46\u0c32\u0c3f'",
+     "method": "python"
+    }
+   ]
+  }
+ },
+ "ambiguity": null
+}

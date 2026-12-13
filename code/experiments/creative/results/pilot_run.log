@@ -1,0 +1,14 @@
+done cadbury_21       A   7.6s tokens in=453 out=393 think=None cues=[('live_person', 'cannot_tell', None), ('postal_service_sign', 'cannot_tell', None), ('purple_gift_board', 'cannot_tell', None), ('gift_promise_text', 'cannot_tell', None), ('search_line', 'cannot_tell', None)]
+done cadbury_21       B  11.2s tokens in=14883 out=840 think=None cues=[('live_person', 'seen', 0.5), ('postal_service_sign', 'seen', 0.0), ('purple_gift_board', 'seen', 1.0), ('gift_promise_text', 'seen', 1.0), ('search_line', 'not_seen', None)]
+done cadbury_21       Bl  10.5s tokens in=4015 out=852 think=None cues=[('live_person', 'seen', 0.5), ('postal_service_sign', 'seen', 0.0), ('purple_gift_board', 'seen', 1.0), ('gift_promise_text', 'seen', 1.0), ('search_line', 'not_seen', None)]
+done cadbury_21       C  14.3s tokens in=997 out=803 think=None cues=[('live_person', 'seen', 0.0), ('postal_service_sign', 'seen', 0.0), ('purple_gift_board', 'seen', 0.5), ('gift_promise_text', 'seen', 0.5), ('search_line', 'not_seen', None)]
+done cadbury_21       C4  16.5s tokens in=2185 out=842 think=None cues=[('live_person', 'seen', 0.35), ('postal_service_sign', 'seen', 0.0), ('purple_gift_board', 'seen', 0.75), ('gift_promise_text', 'seen', 0.95), ('search_line', 'not_seen', None)]
+done cadbury_23       A  10.5s tokens in=454 out=407 think=None cues=[('live_person', 'cannot_tell', None), ('postal_service_sign', 'cannot_tell', None), ('purple_gift_board', 'cannot_tell', None), ('gift_promise_text', 'cannot_tell', None), ('search_line', 'cannot_tell', None)]
+done cadbury_23       B   6.4s tokens in=22654 out=765 think=None cues=[('live_person', 'not_seen', None), ('postal_service_sign', 'not_seen', None), ('purple_gift_board', 'not_seen', None), ('gift_promise_text', 'seen', 0.5), ('search_line', 'seen', 0.0)]
+done cadbury_23       Bl   8.3s tokens in=5934 out=808 think=None cues=[('live_person', 'not_seen', None), ('postal_service_sign', 'not_seen', None), ('purple_gift_board', 'not_seen', None), ('gift_promise_text', 'seen', 0.5), ('search_line', 'seen', 0.0)]
+cached cadbury_23 C
+done cadbury_23       C4   5.5s tokens in=3342 out=754 think=None cues=[('live_person', 'not_seen', None), ('postal_service_sign', 'not_seen', None), ('purple_gift_board', 'not_seen', None), ('gift_promise_text', 'seen', 0.0), ('search_line', 'seen', 0.0)]
+  429 rate limit; waiting 39s (attempt 1)
+Daily quota exhausted: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Q
+All finished calls are cached. Resume later with the same command:
+  /home/adyayadav457/hackerrank-orchestrate-december26/code/experiments/creative/../../.venv/bin/python run.py --modes A,B,Bl,C,C4

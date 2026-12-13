@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The visual shows two models in PUMA clothing in a room setting, but there are no visual elements or on-screen text indicating early-access drops."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The visual does not show a smartphone, app interface, or any indication of browsing for a first order."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "toward_camera",
+    "framing": "wide"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.05,
+  "input_tokens": 1115,
+  "output_tokens": 220,
+  "thinking_tokens": 0,
+  "total_tokens": 1335,
+  "attempts": 1,
+  "media": "ad_97:image:frames",
+  "key": "699a6dfc19a2784a2483246d",
+  "ts": "2026-12-13T02:28:35Z"
+ }
+}

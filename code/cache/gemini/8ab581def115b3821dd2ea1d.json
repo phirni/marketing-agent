@@ -1,0 +1,56 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The Nike Swoosh logo is visible on the side of the shoe but is black, blending in with the black upper rather than contrasting against it."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The upper of the shoe is entirely black, including the mesh and leather sections; there is no light-colored upper."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image displays a single shoe that is black in color from the sole to the upper."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The shoe shown is black, not white."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.28,
+  "input_tokens": 1300,
+  "output_tokens": 286,
+  "thinking_tokens": 0,
+  "total_tokens": 1586,
+  "attempts": 1,
+  "media": "ad_218:image:frames",
+  "key": "8ab581def115b3821dd2ea1d",
+  "ts": "2026-12-13T02:23:15Z"
+ }
+}

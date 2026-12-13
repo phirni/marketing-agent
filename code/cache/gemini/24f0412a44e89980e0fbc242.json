@@ -1,0 +1,56 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The text 'tearamisu Matcha Latte with Cap' appears at the bottom of the image."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image prominently features a green matcha drink layer labeled 'Matcha tea base'."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The drinks shown are topped with green matcha powder or a brown 'Silky cap', not cocoa."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "There are two distinct plastic cups of drinks displayed side-by-side in the center of the image."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.76,
+  "input_tokens": 1143,
+  "output_tokens": 327,
+  "thinking_tokens": 0,
+  "total_tokens": 1470,
+  "attempts": 1,
+  "media": "ad_101:image:frames",
+  "key": "24f0412a44e89980e0fbc242",
+  "ts": "2026-12-13T02:05:21Z"
+ }
+}

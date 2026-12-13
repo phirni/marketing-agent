@@ -1,0 +1,261 @@
+{
+ "response": {
+  "rules": [
+   {
+    "index": 0,
+    "checks": [
+     {
+      "id": "r0_c1",
+      "kind": "visual_present",
+      "target": "tilted dresser with open drawers visible in the actual image",
+      "window": "played"
+     },
+     {
+      "id": "r0_c2",
+      "kind": "media_type",
+      "target": "must include an actual image, not headline-only",
+      "window": "played",
+      "value": "image"
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "checks": [
+     {
+      "id": "r1_c1",
+      "kind": "visual_present",
+      "target": "common storefront photo cropped to top 76% of its height",
+      "window": "played"
+     },
+     {
+      "id": "r1_c2",
+      "kind": "visual_absent",
+      "target": "full uncropped storefront image",
+      "window": "played"
+     },
+     {
+      "id": "r1_c3",
+      "kind": "visual_absent",
+      "target": "a store address other than the Nashik address",
+      "window": "played"
+     },
+     {
+      "id": "r1_c4",
+      "kind": "text_anywhere",
+      "target": "supplied Nashik caption unchanged",
+      "window": "played"
+     },
+     {
+      "id": "r1_c5",
+      "kind": "cta_equals",
+      "target": "supplied CTA unchanged",
+      "window": "played",
+      "value": null
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "checks": [
+     {
+      "id": "r2_c1",
+      "kind": "visual_present",
+      "target": "populated weekly shift schedule visible to viewers",
+      "window": "played"
+     },
+     {
+      "id": "r2_c2",
+      "kind": "visual_absent",
+      "target": "only the prompt shown without the populated schedule",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "checks": [
+     {
+      "id": "r3_c1",
+      "kind": "media_type",
+      "target": "no attached image or video",
+      "window": "played",
+      "value": "text_only"
+     },
+     {
+      "id": "r3_c2",
+      "kind": "text_anywhere",
+      "target": "pickup-time promise in copy",
+      "window": "played"
+     },
+     {
+      "id": "r3_c3",
+      "kind": "cta_equals",
+      "target": "Install Now",
+      "window": "played",
+      "value": "Install Now"
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "checks": [
+     {
+      "id": "r4_c1",
+      "kind": "visual_present",
+      "target": "Fold8 screen visible to viewers",
+      "window": "played"
+     },
+     {
+      "id": "r4_c2",
+      "kind": "onscreen_text_present",
+      "target": "Quick Share label on the Fold8 screen",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 5,
+    "checks": [
+     {
+      "id": "r5_c1",
+      "kind": "onscreen_text_present",
+      "target": "provider and model used as dimensions for tracing AI spend",
+      "window": "played"
+     },
+     {
+      "id": "r5_c2",
+      "kind": "cta_equals",
+      "target": "Request a demo",
+      "window": "played",
+      "value": "Request a demo"
+     }
+    ]
+   },
+   {
+    "index": 6,
+    "checks": [
+     {
+      "id": "r6_c1",
+      "kind": "visual_present",
+      "target": "working pickup-time selector visible",
+      "window": "played"
+     },
+     {
+      "id": "r6_c2",
+      "kind": "media_type",
+      "target": "full-length presentation approved",
+      "window": "played",
+      "value": "video"
+     }
+    ]
+   },
+   {
+    "index": 7,
+    "checks": [
+     {
+      "id": "r7_c1",
+      "kind": "media_type",
+      "target": "bring-your-own-phone creative",
+      "window": "played",
+      "value": "image"
+     },
+     {
+      "id": "r7_c2",
+      "kind": "text_anywhere",
+      "target": "Same phones proposition visible",
+      "window": "played"
+     },
+     {
+      "id": "r7_c3",
+      "kind": "copy_must_not_mention",
+      "target": "pricing or rate-card information",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 8,
+    "checks": [
+     {
+      "id": "r8_c1",
+      "kind": "media_type",
+      "target": "mobile video",
+      "window": "played",
+      "value": "video"
+     },
+     {
+      "id": "r8_c2",
+      "kind": "text_anywhere",
+      "target": "app order-ahead message",
+      "window": "played"
+     },
+     {
+      "id": "r8_c3",
+      "kind": "visual_present",
+      "target": "working pickup-time choice visible in the video itself",
+      "window": "played"
+     },
+     {
+      "id": "r8_c4",
+      "kind": "text_anywhere",
+      "target": "caption unchanged",
+      "window": "played"
+     },
+     {
+      "id": "r8_c5",
+      "kind": "cta_equals",
+      "target": "destination unchanged",
+      "window": "played",
+      "value": null
+     }
+    ]
+   },
+   {
+    "index": 9,
+    "checks": [
+     {
+      "id": "r9_c1",
+      "kind": "media_type",
+      "target": "full Stack Leatherette gallery",
+      "window": "played",
+      "value": "gallery"
+     },
+     {
+      "id": "r9_c2",
+      "kind": "visual_present",
+      "target": "card showing several case colors as the opening card",
+      "window": "opening",
+      "opening_seconds": 3
+     },
+     {
+      "id": "r9_c3",
+      "kind": "visual_present",
+      "target": "dark-red in-hand frame in a later card",
+      "window": "played"
+     },
+     {
+      "id": "r9_c4",
+      "kind": "visual_absent",
+      "target": "stand-alone single tile",
+      "window": "played"
+     }
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse_batch",
+  "latency_s": 2.17,
+  "input_tokens": 1324,
+  "output_tokens": 901,
+  "thinking_tokens": 0,
+  "total_tokens": 2225,
+  "attempts": 1,
+  "media": "",
+  "key": "33d2629d164d6de6decdb469",
+  "ts": "2026-12-13T02:25:58Z"
+ }
+}

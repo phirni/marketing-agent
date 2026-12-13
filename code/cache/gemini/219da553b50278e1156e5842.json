@@ -1,0 +1,464 @@
+{
+ "response": {
+  "rules": [
+   {
+    "index": 0,
+    "checks": [
+     {
+      "id": "r0-theme",
+      "kind": "theme_match",
+      "target": "Battle Royale first-session explainer",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "checks": [
+     {
+      "id": "r1-media",
+      "kind": "media_type",
+      "target": "Still image required",
+      "window": "played",
+      "value": "image"
+     },
+     {
+      "id": "r1-theme",
+      "kind": "theme_match",
+      "target": "Coastal Collection open-ear earbuds",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "checks": [
+     {
+      "id": "r2-theme",
+      "kind": "theme_match",
+      "target": "Country Home play-focused creative",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "checks": [
+     {
+      "id": "r3-theme",
+      "kind": "theme_match",
+      "target": "Cozy Cottage unboxing or gift-focused copy",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "checks": [
+     {
+      "id": "r4-text",
+      "kind": "text_anywhere",
+      "target": "Panchvati, Nashik parlour wording",
+      "window": "played"
+     },
+     {
+      "id": "r4-visual",
+      "kind": "visual_present",
+      "target": "Storefront creative",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 5,
+    "checks": [
+     {
+      "id": "r5-text",
+      "kind": "text_anywhere",
+      "target": "Parbhani participating parlour wording",
+      "window": "played"
+     },
+     {
+      "id": "r5-visual",
+      "kind": "visual_present",
+      "target": "Storefront creative",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 6,
+    "checks": [
+     {
+      "id": "r6-theme",
+      "kind": "theme_match",
+      "target": "QuietComfort Coastal Collection headphones creative",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 7,
+    "checks": [
+     {
+      "id": "r7-text",
+      "kind": "text_anywhere",
+      "target": "Calendar-first text proof",
+      "window": "played"
+     },
+     {
+      "id": "r7-nochecklist",
+      "kind": "visual_absent",
+      "target": "Checklist",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 8,
+    "checks": [
+     {
+      "id": "r8-theme",
+      "kind": "theme_match",
+      "target": "Cost and capacity sizing guide message",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 9,
+    "checks": [
+     {
+      "id": "r9-text",
+      "kind": "text_anywhere",
+      "target": "Early-access drop wording",
+      "window": "played"
+     },
+     {
+      "id": "r9-visual",
+      "kind": "visual_present",
+      "target": "Early-access drop visual",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 10,
+    "checks": [
+     {
+      "id": "r10-media",
+      "kind": "media_type",
+      "target": "Video required",
+      "window": "played",
+      "value": "video"
+     },
+     {
+      "id": "r10-theme",
+      "kind": "theme_match",
+      "target": "Festive get-together multipack",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 11,
+    "checks": [
+     {
+      "id": "r11-text",
+      "kind": "text_anywhere",
+      "target": "First app order browsing wording",
+      "window": "played"
+     },
+     {
+      "id": "r11-visual",
+      "kind": "visual_present",
+      "target": "First app order browsing visual",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 12,
+    "checks": [
+     {
+      "id": "r12-theme",
+      "kind": "theme_match",
+      "target": "First sandbox publish walkthrough copy",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 13,
+    "checks": [
+     {
+      "id": "r13-theme",
+      "kind": "theme_match",
+      "target": "Football-season first-app-session explainer",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 14,
+    "checks": [
+     {
+      "id": "r14-text",
+      "kind": "text_anywhere",
+      "target": "Scheduled-post preview wording",
+      "window": "played"
+     },
+     {
+      "id": "r14-checklist",
+      "kind": "visual_present",
+      "target": "Checklist",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 15,
+    "checks": [
+     {
+      "id": "r15-theme",
+      "kind": "theme_match",
+      "target": "Views-without-conversions creative and copy",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 16,
+    "checks": [
+     {
+      "id": "r16-media",
+      "kind": "media_type",
+      "target": "Video required",
+      "window": "played",
+      "value": "video"
+     },
+     {
+      "id": "r16-theme",
+      "kind": "theme_match",
+      "target": "Weekend retailer availability multipack",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 17,
+    "checks": [
+     {
+      "id": "r17-edition",
+      "kind": "onscreen_text_present",
+      "target": "Financial-services edition name visible in the delivered artwork",
+      "window": "played"
+     },
+     {
+      "id": "r17-no-general",
+      "kind": "onscreen_text_absent",
+      "target": "General edition label (wrong edition)",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 18,
+    "checks": [
+     {
+      "id": "r18-checkout",
+      "kind": "visual_present",
+      "target": "Readable example checkout",
+      "window": "played"
+     },
+     {
+      "id": "r18-payment",
+      "kind": "visual_present",
+      "target": "Visible payment-method list",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 19,
+    "checks": [
+     {
+      "id": "r19-finish",
+      "kind": "visual_present",
+      "target": "Light silver device finish visible in the artwork",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 20,
+    "checks": [
+     {
+      "id": "r20-angle",
+      "kind": "visual_present",
+      "target": "Forward-facing outdoor running footage",
+      "window": "played"
+     },
+     {
+      "id": "r20-caption",
+      "kind": "text_anywhere",
+      "target": "Training caption",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 21,
+    "checks": [
+     {
+      "id": "r21-media",
+      "kind": "media_type",
+      "target": "Still image required",
+      "window": "played",
+      "value": "image"
+     },
+     {
+      "id": "r21-upper",
+      "kind": "visual_present",
+      "target": "Light upper visible on the shoe",
+      "window": "played"
+     },
+     {
+      "id": "r21-swoosh",
+      "kind": "visual_present",
+      "target": "Contrasting Swoosh visible",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 22,
+    "checks": [
+     {
+      "id": "r22-opening",
+      "kind": "visual_present",
+      "target": "Presenter visibly at an open laptop",
+      "window": "opening",
+      "opening_seconds": null
+     }
+    ]
+   },
+   {
+    "index": 23,
+    "checks": [
+     {
+      "id": "r23-breakdown",
+      "kind": "visual_present",
+      "target": "Team, project or key-level ownership breakdown in artwork",
+      "window": "played"
+     },
+     {
+      "id": "r23-cta",
+      "kind": "cta_equals",
+      "target": "Low-commitment CTA",
+      "window": "played",
+      "value": "Learn More"
+     }
+    ]
+   },
+   {
+    "index": 24,
+    "checks": [
+     {
+      "id": "r24-cta",
+      "kind": "cta_equals",
+      "target": "Direct-booking CTA",
+      "window": "played",
+      "value": "Book Now"
+     },
+     {
+      "id": "r24-trim",
+      "kind": "visual_present",
+      "target": "Exact E-Tech Electric trim visible in the artwork itself",
+      "window": "played"
+     },
+     {
+      "id": "r24-dealer",
+      "kind": "text_anywhere",
+      "target": "Participating-dealer invitation",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 25,
+    "checks": [
+     {
+      "id": "r25-intro",
+      "kind": "onscreen_text_present",
+      "target": "\"Samsung presents\" introduction visible in the served window",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 26,
+    "checks": [
+     {
+      "id": "r26-edition",
+      "kind": "onscreen_text_present",
+      "target": "General edition cover visible",
+      "window": "played"
+     },
+     {
+      "id": "r26-no-fs",
+      "kind": "onscreen_text_absent",
+      "target": "\"for Financial Services\" label",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 27,
+    "checks": [
+     {
+      "id": "r27-silent",
+      "kind": "audio_silent",
+      "target": "Silent graphic cut",
+      "window": "played"
+     },
+     {
+      "id": "r27-gift",
+      "kind": "onscreen_text_present",
+      "target": "Gift promise",
+      "window": "opening",
+      "opening_seconds": 1
+     },
+     {
+      "id": "r27-search",
+      "kind": "onscreen_text_present",
+      "target": "Cadbury Secret Santa search line",
+      "window": "opening",
+      "opening_seconds": 1
+     },
+     {
+      "id": "r27-no-performer",
+      "kind": "visual_absent",
+      "target": "Live performer",
+      "window": "opening",
+      "opening_seconds": 1
+     }
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse_batch",
+  "latency_s": 6.84,
+  "input_tokens": 1939,
+  "output_tokens": 1525,
+  "thinking_tokens": 0,
+  "total_tokens": 3464,
+  "attempts": 1,
+  "media": "",
+  "key": "219da553b50278e1156e5842",
+  "ts": "2026-12-13T02:19:16Z"
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      21.0,
+      25.7
+     ]
+    ],
+    "evidence": "A checkout form interface is visible throughout the clip, featuring fields for 'Email', 'Payment method', and 'Card information' with example placeholder text like 'email@example.com' and '1234 1234 1234 1234'."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      21.0,
+      25.7
+     ]
+    ],
+    "evidence": "The 'Payment method' section clearly lists selectable options including 'Card', 'AU BECS Direct Debit', 'WeChat', and 'Alipay'."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 21.0,
+    "end_s": 25.7,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.07,
+  "input_tokens": 11950,
+  "output_tokens": 315,
+  "thinking_tokens": 0,
+  "total_tokens": 12265,
+  "attempts": 1,
+  "media": "ad_205:video:frames",
+  "key": "1bd1709c245002bba8643916",
+  "ts": "2026-12-13T02:19:41Z"
+ }
+}

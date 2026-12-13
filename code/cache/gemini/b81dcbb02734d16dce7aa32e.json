@@ -1,0 +1,30 @@
+{
+ "response": {
+  "ads": [
+   {
+    "ad_id": "ad_58",
+    "observed": "no",
+    "evidence": "Copy says 'Open on the calendar' with no mention of a scheduled-post preview."
+   },
+   {
+    "ad_id": "ad_61",
+    "observed": "yes",
+    "evidence": "Copy explicitly includes 'Open on the scheduled post preview', directly matching the required scheduled-post preview wording."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "theme_compare",
+  "latency_s": 1.03,
+  "input_tokens": 300,
+  "output_tokens": 88,
+  "thinking_tokens": 0,
+  "total_tokens": 388,
+  "attempts": 1,
+  "media": "case_326:2 ads",
+  "key": "b81dcbb02734d16dce7aa32e",
+  "ts": "2026-12-13T02:28:44Z"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The shoe shown is primarily white with dark blue accents, not all-black."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "A dark blue Nike Swoosh is clearly visible on the side of the white shoe."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The upper part of the shoe is predominantly white."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no SKU display visible in the image."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The shoe shown is predominantly white."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 10,
+    "subject_facing": "side_profile",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.72,
+  "input_tokens": 1227,
+  "output_tokens": 348,
+  "thinking_tokens": 0,
+  "total_tokens": 1575,
+  "attempts": 1,
+  "media": "ad_219:image:frames",
+  "key": "250d65fc2e3f9e5bea1bec47",
+  "ts": "2026-12-13T02:07:30Z"
+ }
+}

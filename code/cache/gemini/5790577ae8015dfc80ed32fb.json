@@ -1,0 +1,55 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      2.5,
+      3.8
+     ]
+    ],
+    "evidence": "The text 'Order ahead in the app' is visible on screen starting at t=2.50 s."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "While a person is holding a phone, the screen is not visible to show a working pickup-time selector."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 2.5,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 2.5,
+    "end_s": 3.9,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.63,
+  "input_tokens": 10479,
+  "output_tokens": 290,
+  "thinking_tokens": 0,
+  "total_tokens": 10769,
+  "attempts": 1,
+  "media": "ad_192:video:frames",
+  "key": "5790577ae8015dfc80ed32fb",
+  "ts": "2026-12-13T02:15:37Z"
+ }
+}

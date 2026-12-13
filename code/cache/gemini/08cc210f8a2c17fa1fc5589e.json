@@ -1,0 +1,45 @@
+{
+ "response": {
+  "checks": [
+   {
+    "id": "c1",
+    "kind": "media_type",
+    "target": "video",
+    "window": "played",
+    "value": "video"
+   },
+   {
+    "id": "c2",
+    "kind": "theme_match",
+    "target": "app order-ahead message",
+    "window": "played"
+   },
+   {
+    "id": "c3",
+    "kind": "visual_present",
+    "target": "a working pickup-time choice shown in the video itself (e.g. a selectable pickup time picker or time-slot UI visible on screen)",
+    "window": "played"
+   },
+   {
+    "id": "c4",
+    "kind": "onscreen_text_present",
+    "target": "app order-ahead message text visible in the video footage",
+    "window": "played"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse",
+  "latency_s": 0.76,
+  "input_tokens": 938,
+  "output_tokens": 120,
+  "thinking_tokens": 0,
+  "total_tokens": 1058,
+  "attempts": 1,
+  "media": "",
+  "key": "08cc210f8a2c17fa1fc5589e",
+  "ts": "2026-12-13T02:21:42Z"
+ }
+}

@@ -24,6 +24,7 @@ import os
 import sqlite3
 import subprocess
 import sys
+import re
 import time
 from pathlib import Path
 
@@ -35,54 +36,44 @@ FRAMES = RES / "frames"
 CACHE = RES / "cache"
 DEFAULT_MODEL = "gemini-3.8-flash"
 
-PROMPT_VERSION = "v1"
-SYSTEM = """You audit ad creatives for a campaign-budget agent. You receive an ad's copy and CTA, delivery
-facts (which part of a video actually played in the placement, with segment metrics), the signed placement
-rules that decide whether the ad may be funded there, and possibly visual/audio inputs.
+PROMPT_VERSION = "v2-observe"
+SYSTEM = """You are a careful observer of ad creatives. You report what is seen and heard, with timestamps.
+You do NOT judge whether the ad is allowed anywhere; another system applies the rules to your observations.
 
 Rules for your answer:
-- Only state facts you can support from the inputs you were actually given. Cite the source of each fact:
-  "copy", "metrics", "frame" (a provided still), "video" (the provided video's pictures), or "audio".
-- Give timestamps in seconds from the start of the full video. A timestamp must come from a frame label or
-  from the video itself; never guess one from the copy.
-- Placement rules apply to the footage that actually played in that placement (the played window).
-- For each rule return pass, fail, or insufficient_evidence. Use insufficient_evidence when the inputs you
-  have cannot show whether the requirement is met (for example a visual requirement with no visual input).
-- Propose one A/B test for the next flight that isolates one creative element: what varies, what is held
-  fixed, and a decision rule on the client's primary metric and secondary limit.
+- Only report what the inputs you were actually given support. If you were given no pictures, every visual cue
+  is "cannot_tell". If you were given no audio, speech is null and audio status is "not_provided".
+- Timestamps are seconds from the start of the full video. Take them from frame labels or from the video itself.
+  Never derive a timestamp from the copy. For a still image use null timestamps.
+- For each named cue: status "seen", "not_seen" (you had the relevant input and it is absent), or "cannot_tell".
+  For "seen", give first_visible_s and last_visible_s as precisely as the input allows, and a short evidence note
+  (the frame times or what is visible/legible).
+- List the on-screen text you can read, with times.
 Return JSON only, matching the schema."""
 
 SCHEMA = {
     "type": "object",
     "properties": {
-        "facts": {"type": "array", "items": {"type": "object", "properties": {
-            "claim": {"type": "string"},
-            "source": {"type": "string", "enum": ["copy", "metrics", "frame", "video", "audio"]},
-            "start_s": {"type": ["number", "null"]},
-            "end_s": {"type": ["number", "null"]},
-        }, "required": ["claim", "source"]}},
         "audio": {"type": "object", "properties": {
             "status": {"type": "string", "enum": ["speech", "music_only", "silent", "not_provided", "unknown"]},
-            "notes": {"type": "string"},
-        }, "required": ["status"]},
-        "first_cta_or_product_s": {"type": ["number", "null"],
-                                    "description": "When the CTA/end card or product demo first appears, if observed"},
-        "compliance": {"type": "array", "items": {"type": "object", "properties": {
-            "case_id": {"type": "string"},
-            "verdict": {"type": "string", "enum": ["pass", "fail", "insufficient_evidence"]},
+            "speech_present": {"type": ["boolean", "null"]},
+            "speech_intervals": {"type": "array", "items": {"type": "object", "properties": {
+                "start_s": {"type": "number"}, "end_s": {"type": "number"}, "text": {"type": "string"}},
+                "required": ["start_s", "end_s"]}},
+        }, "required": ["status", "speech_present", "speech_intervals"]},
+        "cues": {"type": "array", "items": {"type": "object", "properties": {
+            "cue_id": {"type": "string"},
+            "status": {"type": "string", "enum": ["seen", "not_seen", "cannot_tell"]},
+            "first_visible_s": {"type": ["number", "null"]},
+            "last_visible_s": {"type": ["number", "null"]},
             "evidence": {"type": "string"},
-            "evidence_start_s": {"type": ["number", "null"]},
-            "evidence_end_s": {"type": ["number", "null"]},
-        }, "required": ["case_id", "verdict", "evidence"]}},
-        "proposed_test": {"type": "object", "properties": {
-            "varied": {"type": "string"},
-            "held_fixed": {"type": "array", "items": {"type": "string"}},
-            "decision_rule": {"type": "string"},
-            "why": {"type": "string"},
-        }, "required": ["varied", "held_fixed", "decision_rule"]},
-        "recommendation": {"type": "string"},
+        }, "required": ["cue_id", "status", "first_visible_s", "last_visible_s", "evidence"]}},
+        "on_screen_text": {"type": "array", "items": {"type": "object", "properties": {
+            "text": {"type": "string"}, "first_visible_s": {"type": ["number", "null"]},
+            "last_visible_s": {"type": ["number", "null"]}}, "required": ["text"]}},
+        "visual_summary": {"type": "string"},
     },
-    "required": ["facts", "audio", "compliance", "proposed_test", "recommendation"],
+    "required": ["audio", "cues", "on_screen_text", "visual_summary"],
 }
 
 
@@ -149,7 +140,7 @@ def build_context(item: dict, reqs: dict) -> dict:
     return {"ad_id": ad_id, "brand": brand, "ad_source": source, "copy": copy, "cta": cta,
             "media_path": media_path.split("\n")[0], "path": str(path),
             "kind": "video" if path.suffix.lower() == ".mp4" else "image",
-            "duration_s": dur, "segments": segs, "rules": rules,
+            "duration_s": dur, "segments": segs, "rules": rules, "cues": item.get("cues", []),
             "question": req0.get("question", ""),
             "primary": f'{req0.get("objective")} on {req0.get("success_event")}',
             "secondary": f'{req0.get("secondary_metric")} {req0.get("secondary_operator")} {req0.get("secondary_limit_pct")}%'}
@@ -163,35 +154,18 @@ def played_window(ctx: dict) -> tuple[float, float] | None:
 
 
 def context_text(ctx: dict, mode: str) -> str:
-    L = []
-    L.append(f"Ad {ctx['ad_id']} ({ctx['brand']}, {ctx['ad_source']} ad)")
-    L.append(f"Copy: {ctx['copy']}")
-    L.append(f"CTA button: {ctx['cta']}")
-    if ctx["kind"] == "video":
-        L.append(f"Media: video, {ctx['duration_s']:.2f} s long.")
-    else:
-        L.append("Media: single still image.")
-    L.append({"A": "Visual/audio input provided to you: NONE (copy and metrics only).",
-              "B": "Visual input provided to you: timestamped still frames (no audio)." if ctx["kind"] == "video"
-                   else "Visual input provided to you: the image, as a single frame.",
-              "C": "Visual input provided to you: the full video file with its audio track." if ctx["kind"] == "video"
-                   else "Visual input provided to you: the full image."}[mode])
-    for cid, rows in ctx["segments"].items():
-        if rows:
-            L.append(f"Played window in {cid}'s placement (delivery {rows[0][6]}): "
-                     f"{rows[0][1]/1000:.2f}-{rows[-1][2]/1000:.2f} s of the video. Segment metrics:")
-            for r in rows:
-                L.append(f"  {r[0]}: {r[1]/1000:.2f}-{r[2]/1000:.2f} s, playbacks {r[3]}->{r[4]}, CTA clicks {r[5]}")
-    if ctx["rules"]:
-        L.append("Signed placement rules to check (one verdict per case):")
-        for r in ctx["rules"]:
-            L.append(f"- {r['case_id']} [{r['limit_id']}]: {r['rule']}")
-            L.append(f"  Client goal for {r['case_id']}: {r['objective']} on {r['success_event']}; secondary limit {r['secondary']}.")
-    else:
-        L.append(f"No placement rule applies (this is a {ctx['ad_source']} ad used as a reference). "
-                 f"Return an empty compliance list. The client's goal: {ctx['primary']}; secondary limit {ctx['secondary']}. "
-                 f"Propose a test for the client's own creative informed by what this ad does.")
-    L.append(f"Client question (context): {ctx['question'][:600]}")
+    L = [f"Ad {ctx['ad_id']} ({ctx['brand']}, {ctx['ad_source']} ad)",
+         f"Copy (caption shown beside the media): {ctx['copy']}",
+         f"CTA button: {ctx['cta']}"]
+    L.append(f"Media: video, {ctx['duration_s']:.2f} s long." if ctx["kind"] == "video" else "Media: single still image.")
+    L.append({"A": "Inputs given to you: copy and CTA only. NO pictures and NO audio.",
+              "B": "Inputs given to you: timestamped still frames from the video (no audio)." if ctx["kind"] == "video"
+                   else "Inputs given to you: the image (as a single frame), no audio.",
+              "C": "Inputs given to you: the full video file including its audio track." if ctx["kind"] == "video"
+                   else "Inputs given to you: the full image, no audio."}[mode])
+    L.append("Report these cues (use exactly these cue_id values):")
+    for c in ctx["cues"]:
+        L.append(f"- {c['id']}: {c['ask']}")
     return "\n".join(L)
 
 
@@ -263,8 +237,7 @@ def build_parts(ctx: dict, mode: str):
     if base_mode(mode) == "B":
         for t, p in extract_frames(ctx):
             if ctx["kind"] == "video":
-                inside = " (inside played window)" if win and win[0] <= t <= win[1] else ""
-                parts.append(types.Part.from_text(text=f"Frame at t={t:.2f} s{inside}:"))
+                parts.append(types.Part.from_text(text=f"Frame at t={t:.2f} s:"))
             else:
                 parts.append(types.Part.from_text(text="Frame (still image, t=0):"))
             parts.append(types.Part.from_bytes(data=p.read_bytes(), mime_type="image/jpeg", **res))
@@ -287,6 +260,15 @@ def prompt_hash(ctx: dict, mode: str, args) -> str:
     return h.hexdigest()[:12]
 
 
+class DailyQuota(Exception):
+    pass
+
+
+def _retry_delay(msg: str) -> float | None:
+    m = re.search(r"retryDelay['\"]?:\s*['\"]?(\d+(?:\.\d+)?)s", msg) or re.search(r"retry in (\d+(?:\.\d+)?)s", msg, re.I)
+    return float(m.group(1)) if m else None
+
+
 def call(client, model: str, parts, args) -> tuple[dict, dict, float, str]:
     from google.genai import types
     cfg = dict(system_instruction=SYSTEM, response_mime_type="application/json", response_json_schema=SCHEMA)
@@ -295,7 +277,7 @@ def call(client, model: str, parts, args) -> tuple[dict, dict, float, str]:
     if args.temperature is not None:
         cfg["temperature"] = args.temperature
     last = None
-    for attempt in range(5):
+    for attempt in range(6):
         t0 = time.time()
         try:
             resp = client.models.generate_content(model=model, contents=[types.Content(role="user", parts=parts)],
@@ -312,11 +294,18 @@ def call(client, model: str, parts, args) -> tuple[dict, dict, float, str]:
             except json.JSONDecodeError:
                 parsed = {"_parse_error": True}
             return parsed, usage, lat, text
-        except Exception as e:  # retry 429/5xx
+        except Exception as e:
             last = e
             msg = str(e)
-            if any(c in msg for c in ("429", "500", "503", "RESOURCE_EXHAUSTED", "UNAVAILABLE", "DEADLINE")):
-                time.sleep(5 * (attempt + 1))
+            if "429" in msg or "RESOURCE_EXHAUSTED" in msg:
+                if re.search(r"PerDay|per_day|daily", msg, re.I):
+                    raise DailyQuota(msg[:300])
+                wait = _retry_delay(msg) or 20 * (attempt + 1)
+                print(f"  429 rate limit; waiting {wait:.0f}s (attempt {attempt + 1})", flush=True)
+                time.sleep(wait + 1)
+                continue
+            if any(c in msg for c in ("500", "503", "UNAVAILABLE", "DEADLINE", "504")):
+                time.sleep(10 * (attempt + 1))
                 continue
             raise
     raise last
@@ -334,6 +323,9 @@ def main() -> None:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--list-models", action="store_true")
     ap.add_argument("--force", action="store_true", help="ignore cache")
+    ap.add_argument("--cases", default="pilot_cases.json")
+    ap.add_argument("--rpm", type=float, default=float(os.environ.get("GEMINI_RPM", "5")),
+                    help="max requests per minute (free tier pacing)")
     args = ap.parse_args()
     if args.thinking_level == "":
         args.thinking_level = None
@@ -352,13 +344,14 @@ def main() -> None:
                 print(m.name, "|", getattr(m, "display_name", ""), "|", getattr(m, "version", ""))
         return
 
-    items = json.loads((HERE / "cases.json").read_text())["items"]
+    items = json.loads((HERE / args.cases).read_text())["items"]
     if args.items:
         want = set(args.items.split(","))
         items = [i for i in items if i["id"] in want or i["ad_id"] in want]
     reqs = load_requests()
     modes = args.modes.split(",")
     dry = RES / "dryrun"
+    last_call = 0.0
     for item in items:
         ctx = build_context(item, reqs)
         for mode in modes:
@@ -380,7 +373,16 @@ def main() -> None:
                 print(f"cached {item['id']} {mode}")
                 continue
             parts = build_parts(ctx, mode)
-            parsed, usage, lat, raw = call(client, args.model, parts, args)
+            gap = 60.0 / args.rpm - (time.time() - last_call)
+            if gap > 0:
+                time.sleep(gap)
+            last_call = time.time()
+            try:
+                parsed, usage, lat, raw = call(client, args.model, parts, args)
+            except DailyQuota as e:
+                print(f"Daily quota exhausted: {e}\nAll finished calls are cached. Resume later with the same command:\n  "
+                      + " ".join([sys.executable] + sys.argv))
+                sys.exit(3)
             rec = {"item": item["id"], "ad_id": ctx["ad_id"], "mode": mode, "model": args.model,
                    "prompt_hash": ph, "thinking_level": args.thinking_level, "latency_s": round(lat, 2),
                    "usage": usage, "n_frames": len(frame_times(ctx)) if base_mode(mode) == "B" else None,
@@ -389,7 +391,7 @@ def main() -> None:
             with open(RES / "runs.jsonl", "a") as fh:
                 fh.write(json.dumps(rec) + "\n")
             print(f"done {item['id']:16s} {mode} {lat:5.1f}s tokens in={usage['prompt']} out={usage['output']} "
-                  f"think={usage['thoughts']} verdicts={[c.get('verdict') for c in parsed.get('compliance', [])]}")
+                  f"think={usage['thoughts']} cues={[(c.get('cue_id'), c.get('status'), c.get('first_visible_s')) for c in parsed.get('cues', [])]}", flush=True)
 
 
 if __name__ == "__main__":

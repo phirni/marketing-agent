@@ -1,0 +1,50 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The on-screen text reads 'Cut the bull$pend.' and does not mention a sandbox exercise or walkthrough."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The phrase 'views-without-conversions' is not present in the visible text or imagery."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The image shows a man relaxing in a chair with a laptop, not a visual representation of views without conversions."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 1,
+    "subject_facing": "three_quarter",
+    "framing": "wide"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.02,
+  "input_tokens": 1043,
+  "output_tokens": 237,
+  "thinking_tokens": 0,
+  "total_tokens": 1280,
+  "attempts": 1,
+  "media": "ad_131:image:frames",
+  "key": "65b1711cf8e3b06e9a1c168c",
+  "ts": "2026-12-13T02:05:49Z"
+ }
+}

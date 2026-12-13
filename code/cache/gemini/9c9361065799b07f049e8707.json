@@ -1,0 +1,87 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      7.2,
+      11.6
+     ]
+    ],
+    "evidence": "The ad copy text 'Check which of your household\u2019s unlocked phones qualify' explicitly presents the same phones proposition."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      7.7,
+      11.5
+     ]
+    ],
+    "evidence": "The visual shows multiple hands holding various consumer smartphones, illustrating a bring-your-own-phone scenario."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      8.2,
+      11.6
+     ]
+    ],
+    "evidence": "The on-screen text 'for 4 lines' is clearly legible below the pricing information."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      7.7,
+      11.6
+     ]
+    ],
+    "evidence": "The on-screen text displays the price '$25 mo per line'."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      7.7,
+      11.6
+     ]
+    ],
+    "evidence": "The on-screen text explicitly states 'starting at $25'."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 7.2,
+    "end_s": 11.6,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 5.45,
+  "input_tokens": 6798,
+  "output_tokens": 496,
+  "thinking_tokens": 0,
+  "total_tokens": 7294,
+  "attempts": 1,
+  "media": "ad_197:video:frames",
+  "key": "9c9361065799b07f049e8707",
+  "ts": "2026-12-13T02:12:21Z"
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      2.5,
+      3.8
+     ]
+    ],
+    "evidence": "The on-screen text 'Order ahead in the app' is clearly visible in the frames from 2.50 s to 3.80 s."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No pickup-time selector or scheduling interface is visible in the video frames."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 2.5,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 2.5,
+    "end_s": 3.9,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.1,
+  "input_tokens": 10381,
+  "output_tokens": 292,
+  "thinking_tokens": 0,
+  "total_tokens": 10673,
+  "attempts": 1,
+  "media": "ad_192:video:frames",
+  "key": "5a3f2f286cf15c23da8ad6bf",
+  "ts": "2026-12-13T02:05:55Z"
+ }
+}

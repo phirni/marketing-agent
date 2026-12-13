@@ -1,0 +1,72 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "train_rider_holding_bar",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      3.0
+     ]
+    ],
+    "evidence": "A woman on a train is visibly holding the Hershey's bar in her hand from 0.00s to 1.00s, eating it from 1.25s to 2.50s, and holding it again at 3.00s."
+   },
+   {
+    "id": "not_isolated_pack_shot",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The Hershey's bar is shown being held and eaten by a person throughout the video, never as an isolated pack shot."
+   },
+   {
+    "id": "theme_commuter_story",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      3.0
+     ]
+    ],
+    "evidence": "The visual of a person on a subway train combined with the ad copy 'Check which featured HERSHEY\u2019S Creme Bars are available at a participating retailer' establishes a commuter context."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 1.25,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 1.25,
+    "end_s": 2.5,
+    "subject_facing": "side_profile",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 2.5,
+    "end_s": 3.0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.35,
+  "input_tokens": 6647,
+  "output_tokens": 488,
+  "thinking_tokens": 0,
+  "total_tokens": 7135,
+  "attempts": 1,
+  "media": "ad_208:video:frames",
+  "key": "dca860597ad54bddce9e7101",
+  "ts": "2026-12-13T02:20:46Z"
+ }
+}

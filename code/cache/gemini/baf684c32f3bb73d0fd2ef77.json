@@ -1,0 +1,62 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The dresser in the background is standing upright and level on the floor; there is no visual demonstration of a tilt."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The image contains a photograph of a person, a child, and a physical dresser, rather than being a text-only graphic."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy text explicitly states 'Check your dresser model'."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The white dresser visible in the background is upright and all drawers appear to be closed."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The on-screen text reads 'Anchoring furniture keeps homes safer', which is a safety-related headline."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "toward_camera",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.62,
+  "input_tokens": 1195,
+  "output_tokens": 386,
+  "thinking_tokens": 0,
+  "total_tokens": 1581,
+  "attempts": 1,
+  "media": "ad_213:image:frames",
+  "key": "baf684c32f3bb73d0fd2ef77",
+  "ts": "2026-12-13T02:17:10Z"
+ }
+}

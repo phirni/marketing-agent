@@ -1,0 +1,50 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image displays a white Nike shoe with a dark contrasting Swoosh logo on the side."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The shoe shown is primarily white with dark blue accents, not all-black."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The main subject is a white Nike Air Monarch IV shoe."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.73,
+  "input_tokens": 1252,
+  "output_tokens": 256,
+  "thinking_tokens": 0,
+  "total_tokens": 1508,
+  "attempts": 1,
+  "media": "ad_219:image:frames",
+  "key": "d917b6b826e3b47cb028296c",
+  "ts": "2026-12-13T02:13:25Z"
+ }
+}

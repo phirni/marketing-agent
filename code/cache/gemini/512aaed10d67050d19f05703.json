@@ -1,0 +1,43 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy mentions 'Panchvati, Nashik', but the on-screen address text reads 'MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136'."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "Neither the ad copy nor the on-screen text mentions 'Parbhani'."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image displays a storefront with a blue 'Amul' sign, glass windows, and an 'Ice-cream Parlour' badge."
+   }
+  ],
+  "shots": [],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.43,
+  "input_tokens": 1230,
+  "output_tokens": 264,
+  "thinking_tokens": 0,
+  "total_tokens": 1494,
+  "attempts": 1,
+  "media": "ad_71:image:frames",
+  "key": "512aaed10d67050d19f05703",
+  "ts": "2026-12-13T02:20:28Z"
+ }
+}

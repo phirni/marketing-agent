@@ -1,0 +1,50 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The creative displays a smartphone with a dark, black finish on both the front and back panels."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The device shown is black; there is no light silver device visible in the image."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "While the image shows a front-and-back render, the device is black rather than silver."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 2.25,
+  "input_tokens": 1192,
+  "output_tokens": 263,
+  "thinking_tokens": 0,
+  "total_tokens": 1455,
+  "attempts": 1,
+  "media": "ad_214:image:frames",
+  "key": "0bd761995fbed37d8661aff9",
+  "ts": "2026-12-13T02:04:37Z"
+ }
+}

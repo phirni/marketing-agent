@@ -1,0 +1,30 @@
+{
+ "response": {
+  "ads": [
+   {
+    "ad_id": "ad_67",
+    "observed": "yes",
+    "evidence": "Copy explicitly says 'Getting together over the holidays?' and frames show festive visuals like reindeer antlers, string lights, and a sleigh with cans."
+   },
+   {
+    "ad_id": "ad_68",
+    "observed": "no",
+    "evidence": "Copy says 'Picking up drinks for the weekend?' which lacks any holiday or festive get-together context, despite similar visuals."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "theme_compare",
+  "latency_s": 1.5,
+  "input_tokens": 3196,
+  "output_tokens": 108,
+  "thinking_tokens": 0,
+  "total_tokens": 3304,
+  "attempts": 1,
+  "media": "case_581:2 ads",
+  "key": "4ac6cde8c789e0caedc143bd",
+  "ts": "2026-12-13T02:18:35Z"
+ }
+}

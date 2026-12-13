@@ -1,0 +1,130 @@
+{
+ "case_id": "case_523",
+ "request": {
+  "case_id": "case_523",
+  "campaign_id": "campaign_19",
+  "question": "The client has $120 left. How many dollars can go into next week\u2019s budget to support first paid delivered eligible app orders, and how would you test the second variant later? The shared cap covers ad_85 and ad_86 together. The shared cap published and effective on 2026-11-10 was $128. The shared cap published and effective on 2026-11-16 is $105. The draft creative question is \u2018would stating PIN-code eligibility reduce mismatched clicks?\u2019 The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-17",
+  "decision_deadline": "2026-11-20",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy+shared",
+ "value_terms": {},
+ "shared_caps": [
+  {
+   "ads": [
+    "ad_85",
+    "ad_86"
+   ],
+   "cap": 105.0,
+   "effective_on": "2026-11-16",
+   "history": [
+    [
+     "2026-11-10",
+     128.0
+    ],
+    [
+     "2026-11-16",
+     105.0
+    ]
+   ]
+  }
+ ],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": {
+  "greedy_value": 44.38620223199189,
+  "milp_value": 44.38620223199189
+ },
+ "candidates": [
+  {
+   "ad_id": "ad_85",
+   "scope_id": "scope_1439",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": "ad-limit_602",
+   "pair_cap": 70.0,
+   "deliveries": [
+    "delivery_2447"
+   ],
+   "spend": 591.4,
+   "outcome_reports": [
+    "outcome-report_5130"
+   ],
+   "outcomes": 270,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2458"
+   ],
+   "sec": [
+    140,
+    1757
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.45654379438620224,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_86",
+   "scope_id": "scope_1440",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": "ad-limit_603",
+   "pair_cap": 50.0,
+   "deliveries": [
+    "delivery_2448"
+   ],
+   "spend": 591.4,
+   "outcome_reports": [
+    "outcome-report_5132"
+   ],
+   "outcomes": 210,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2459"
+   ],
+   "sec": [
+    60,
+    770
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.35508961785593507,
+   "notes": []
+  }
+ ],
+ "excluded": [],
+ "allocations": [
+  {
+   "ad_id": "ad_85",
+   "scope_id": "scope_1439",
+   "usd": 70.0,
+   "reason": "stopped by ad limit ad-limit_602",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_86",
+   "scope_id": "scope_1440",
+   "usd": 35.0,
+   "reason": "stopped by shared cap ad_85+ad_86",
+   "projected": null
+  }
+ ],
+ "unallocated": 15.0,
+ "blockers": [
+  "ad_85@scope_1439: $70 stopped by ad limit ad-limit_602",
+  "ad_86@scope_1440: $35 stopped by shared cap ad_85+ad_86"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null
+}

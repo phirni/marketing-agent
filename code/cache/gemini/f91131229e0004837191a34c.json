@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The visual shows an Apple Watch and the text reads 'Apple Watch Series 12', not AirPods Max."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image features a large, prominent close-up of an Apple Watch Series 12 with a heart rate display."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.1,
+  "input_tokens": 1146,
+  "output_tokens": 215,
+  "thinking_tokens": 0,
+  "total_tokens": 1361,
+  "attempts": 1,
+  "media": "ad_09:image:frames",
+  "key": "f91131229e0004837191a34c",
+  "ts": "2026-12-13T02:26:11Z"
+ }
+}

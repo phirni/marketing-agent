@@ -1,0 +1,50 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The text 'Samsung presents' is not visible in any of the provided frames; the on-screen text consists of 'Quick Share' and legal disclaimers."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 7.8,
+    "end_s": 9.05,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 9.05,
+    "end_s": 11.8,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 11.8,
+    "end_s": 12.0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.52,
+  "input_tokens": 8114,
+  "output_tokens": 271,
+  "thinking_tokens": 0,
+  "total_tokens": 8385,
+  "attempts": 1,
+  "media": "ad_194:video:frames",
+  "key": "6a87c4a4a5bef72bea64ce28",
+  "ts": "2026-12-13T02:19:25Z"
+ }
+}

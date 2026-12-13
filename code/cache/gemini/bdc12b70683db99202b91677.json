@@ -1,0 +1,55 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "c2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image shows a photo of an Amul Ice-cream Parlour storefront with glass windows and seating."
+   },
+   {
+    "id": "c3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The storefront photo appears complete with its bottom edge visible above the blue text section, not cropped."
+   },
+   {
+    "id": "c4",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The full storefront image is visible, including the bottom edge of the glass windows and the floor."
+   },
+   {
+    "id": "c5",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The on-screen text lists the address 'PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136', which is Sambhajinagar, not Nashik."
+   },
+   {
+    "id": "c6",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The supplied caption text 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' does not appear on the screen."
+   }
+  ],
+  "shots": [],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_C",
+  "latency_s": 1.53,
+  "input_tokens": 1322,
+  "output_tokens": 406,
+  "thinking_tokens": 0,
+  "total_tokens": 1728,
+  "attempts": 1,
+  "media": "ad_167:image:C",
+  "key": "bdc12b70683db99202b91677",
+  "ts": "2026-12-13T02:20:40Z"
+ }
+}

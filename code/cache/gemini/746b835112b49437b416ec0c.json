@@ -1,0 +1,38 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The artwork shows tabs for 'Overview', 'Briefing', 'API keys', and 'People', but does not display a breakdown by team, project, or key-level ownership."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 10,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 0.8,
+  "input_tokens": 1168,
+  "output_tokens": 117,
+  "thinking_tokens": 0,
+  "total_tokens": 1285,
+  "attempts": 1,
+  "media": "ad_55:image:frames",
+  "key": "746b835112b49437b416ec0c",
+  "ts": "2026-12-13T02:20:24Z"
+ }
+}

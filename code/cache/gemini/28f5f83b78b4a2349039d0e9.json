@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The text 'RENAULT KANGOO E-TECH ELECTRIC' is clearly visible in the top left corner of the image."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy contains the phrase 'with a participating Renault dealer'."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "three_quarter",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.12,
+  "input_tokens": 1129,
+  "output_tokens": 213,
+  "thinking_tokens": 0,
+  "total_tokens": 1342,
+  "attempts": 1,
+  "media": "ad_76:image:frames",
+  "key": "28f5f83b78b4a2349039d0e9",
+  "ts": "2026-12-13T02:20:32Z"
+ }
+}

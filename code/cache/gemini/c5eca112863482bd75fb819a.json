@@ -1,0 +1,30 @@
+{
+ "response": {
+  "ads": [
+   {
+    "ad_id": "ad_67",
+    "observed": "no",
+    "evidence": "Copy references 'holidays' not 'weekend', and frames show holiday-themed reindeer and Christmas decorations."
+   },
+   {
+    "ad_id": "ad_68",
+    "observed": "yes",
+    "evidence": "Copy explicitly states 'Picking up drinks for the weekend?' and 'Check whether the featured Red Bull multipack is available from your retailer.'"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "theme_compare",
+  "latency_s": 1.02,
+  "input_tokens": 3195,
+  "output_tokens": 101,
+  "thinking_tokens": 0,
+  "total_tokens": 3296,
+  "attempts": 1,
+  "media": "case_171:2 ads",
+  "key": "c5eca112863482bd75fb819a",
+  "ts": "2026-12-13T02:28:40Z"
+ }
+}

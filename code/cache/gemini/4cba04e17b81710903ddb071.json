@@ -1,0 +1,89 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no text reading 'Highlights section' on screen; the visible text includes 'GITHUB COPILOT APP', 'Put repetitive work on auto-repeat.', and UI labels like 'Set up automations'."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      3.2,
+      6.1
+     ]
+    ],
+    "evidence": "A dialog box titled 'New automation' is clearly visible on screen, containing fields for setting up the workflow."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video only shows the setup process for the automation; no generated draft output is displayed."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video ends while the user is still configuring the automation setup dialog; no generated notes are shown."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      3.2,
+      6.1
+     ]
+    ],
+    "evidence": "A modal window titled 'New automation' appears in the center of the screen."
+   },
+   {
+    "id": "t6",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      3.2,
+      6.1
+     ]
+    ],
+    "evidence": "The setup dialog contains fields explicitly labeled 'Trigger', 'Time of day', and 'Day of week'."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 2.7,
+    "end_s": 3.2,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 3.2,
+    "end_s": 6.2,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.35,
+  "input_tokens": 5899,
+  "output_tokens": 587,
+  "thinking_tokens": 0,
+  "total_tokens": 6486,
+  "attempts": 1,
+  "media": "ad_202:video:frames",
+  "key": "4cba04e17b81710903ddb071",
+  "ts": "2026-12-13T02:06:36Z"
+ }
+}

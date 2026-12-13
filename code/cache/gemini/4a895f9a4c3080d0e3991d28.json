@@ -1,0 +1,111 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video features a postal worker standing behind a counter, but there is no live performer or entertainer present."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.5,
+      4.75
+     ]
+    ],
+    "evidence": "A male postal worker is visible behind the counter from 0.50s to 4.75s."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video consists of live-action footage of a person and a physical set, with no animated-only cards."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      6.06
+     ]
+    ],
+    "evidence": "The text 'Cadbury Secret Santa' is clearly visible on the top sign and the window blind throughout the entire video."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.0,
+      4.75
+     ]
+    ],
+    "evidence": "The presenter holds up a purple board with the text 'Send a free gift secretly' starting at 1.00s."
+   },
+   {
+    "id": "t6",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      6.06
+     ]
+    ],
+    "evidence": "The physical sign reading 'Cadbury Secret Santa Postal Service' is visible above the window for the entire duration."
+   },
+   {
+    "id": "t7",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.0,
+      4.75
+     ]
+    ],
+    "evidence": "The presenter holds a purple board with white text from 1.00s to 4.75s."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 0.5,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 0.5,
+    "end_s": 4.75,
+    "subject_facing": "toward_camera",
+    "framing": "medium"
+   },
+   {
+    "start_s": 4.75,
+    "end_s": 6.06,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 7.42,
+  "input_tokens": 14180,
+  "output_tokens": 749,
+  "thinking_tokens": 0,
+  "total_tokens": 14929,
+  "attempts": 1,
+  "media": "ad_21:video:frames",
+  "key": "4a895f9a4c3080d0e3991d28",
+  "ts": "2026-12-13T02:03:00Z"
+ }
+}

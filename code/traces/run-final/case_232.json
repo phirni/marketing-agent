@@ -1,0 +1,139 @@
+{
+ "case_id": "case_232",
+ "request": {
+  "case_id": "case_232",
+  "campaign_id": "campaign_22",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for fulfilled paid featured-drink orders. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_102 only if the current cohort has a settled count of zero. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-22",
+  "decision_deadline": "2026-07-24",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_101",
+   "scope_id": "scope_440",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": "ad-limit_93",
+   "pair_cap": 67.0,
+   "deliveries": [
+    "delivery_984"
+   ],
+   "spend": 480.52,
+   "outcome_reports": [
+    "outcome-report_2017"
+   ],
+   "outcomes": 48,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1053"
+   ],
+   "sec": [
+    12,
+    202
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.09989178390077416,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_102",
+   "scope_id": "scope_440",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_983"
+   ],
+   "spend": 404.64,
+   "outcome_reports": [
+    "outcome-report_2018"
+   ],
+   "outcomes": null,
+   "outcome_status": "pending",
+   "secondary_reports": [
+    "secondary-report_1052"
+   ],
+   "sec": [
+    11,
+    198
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_102",
+   "scope_id": "scope_441",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_985"
+   ],
+   "spend": 202.32,
+   "outcome_reports": [
+    "outcome-report_2021"
+   ],
+   "outcomes": 8,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1054"
+   ],
+   "sec": [
+    10,
+    230
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.039541320680110716,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_102",
+   "scope_id": "scope_440",
+   "why": "primary outcome pending at cutoff"
+  },
+  {
+   "ad_id": "ad_102",
+   "scope_id": "scope_441",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_101",
+   "scope_id": "scope_440",
+   "usd": 67.0,
+   "reason": "stopped by ad limit ad-limit_93",
+   "projected": null
+  }
+ ],
+ "unallocated": 68.0,
+ "blockers": [
+  "ad_101@scope_440: $67 stopped by ad limit ad-limit_93"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null
+}

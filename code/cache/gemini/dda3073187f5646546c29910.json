@@ -1,0 +1,72 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.7,
+      3.7
+     ]
+    ],
+    "evidence": "The on-screen text 'Same phones. New plan.' is clearly visible in white and dark blue text against a blue background."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      4.2,
+      5.3
+     ]
+    ],
+    "evidence": "A hand is shown holding multiple consumer smartphones, which is characteristic of a bring-your-own-phone proposition rather than a bundled device offer."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no on-screen text mentioning 'four lines' or any similar line qualifier."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no on-screen text displaying a starting monthly price."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 1.7,
+    "end_s": 4.2,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 4.2,
+    "end_s": 5.4,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.96,
+  "input_tokens": 6285,
+  "output_tokens": 427,
+  "thinking_tokens": 0,
+  "total_tokens": 6712,
+  "attempts": 1,
+  "media": "ad_196:video:frames",
+  "key": "dda3073187f5646546c29910",
+  "ts": "2026-12-13T02:04:22Z"
+ }
+}

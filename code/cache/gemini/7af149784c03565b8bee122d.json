@@ -1,0 +1,50 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The device shown has a light silver metallic finish on its back panel and frame."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The device hero is light silver/white, not dark."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image displays both the front screen and the back camera panel of the silver device side-by-side."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.05,
+  "input_tokens": 1276,
+  "output_tokens": 257,
+  "thinking_tokens": 0,
+  "total_tokens": 1533,
+  "attempts": 1,
+  "media": "ad_215:image:frames",
+  "key": "7af149784c03565b8bee122d",
+  "ts": "2026-12-13T02:17:12Z"
+ }
+}

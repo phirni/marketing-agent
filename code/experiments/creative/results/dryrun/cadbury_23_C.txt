@@ -1,21 +1,13 @@
 Ad ad_23 (Cadbury, campaign ad)
-Copy: What if you could send a free gift, in secret, to someone special? Look out for a poster near you…
+Copy (caption shown beside the media): What if you could send a free gift, in secret, to someone special? Look out for a poster near you…
 CTA button: Learn More
 Media: video, 10.01 s long.
-Visual input provided to you: the full video file with its audio track.
-Played window in case_237's placement (delivery delivery_2101): 0.00-10.01 s of the video. Segment metrics:
-  video-segment_455: 0.00-1.20 s, playbacks 9186->7936, CTA clicks 118
-  video-segment_456: 1.20-4.00 s, playbacks 7936->7103, CTA clicks 78
-  video-segment_477: 4.00-10.01 s, playbacks 7103->4271, CTA clicks 304
-Played window in case_614's placement (delivery delivery_2364): 0.00-10.01 s of the video. Segment metrics:
-  video-segment_466: 0.00-1.20 s, playbacks 12248->10404, CTA clicks 128
-  video-segment_467: 1.20-4.00 s, playbacks 10404->8477, CTA clicks 152
-  video-segment_501: 4.00-10.01 s, playbacks 8477->5341, CTA clicks 288
-Signed placement rules to check (one verdict per case):
-- case_237 [ad-limit_674]: Use the silent graphic cut. During the first second, show the gift promise and the Cadbury Secret Santa search line. A live performer opening is outside this booking.
-  Client goal for case_237: cost_per_outcome on confirmed_eligible_gift_claim; secondary limit rejected_eligible_area_claim_rate <= 8%.
-- case_614 [ad-limit_683]: Cross-check this unit against the same placement sign-off. Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut. The animated-only card is not in this booking.
-  Client goal for case_614: cost_per_outcome on confirmed_eligible_gift_claim; secondary limit rejected_eligible_area_claim_rate <= 8%.
-Client question (context): We need a London Cadbury Secret Santa placement that works without sound. Check the signed production note against what is actually visible in the first seconds. Which version is bookable, and which on-screen wording must be retained? A claim counts after an eligible participant receives confirmation that their bar will be sent.
+Inputs given to you: the full video file including its audio track.
+Report these cues (use exactly these cue_id values):
+- live_person: A live (real, filmed) human presenter or performer is on screen
+- postal_service_sign: A physical sign reading 'Postal Service' (booth signage) is visible
+- purple_gift_board: A presenter holds a purple board with a gift message
+- gift_promise_text: On-screen text promising a free gift sent secretly (e.g. 'Send a free gift secretly')
+- search_line: On-screen line telling viewers to search 'Cadbury Secret Santa'
 
 [full media attached: media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4]

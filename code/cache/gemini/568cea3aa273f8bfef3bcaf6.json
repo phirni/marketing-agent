@@ -1,0 +1,104 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "Card 1 shows a fanned-out arrangement of multiple phone cases in different colors (blue, red, beige, black) at the start of the gallery."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "Card 1 displays a cover composition featuring multiple colorways of the case."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "Card 3 features a dark-red case being held by a person later in the gallery sequence."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "Card 3 clearly shows a real hand holding the dark-red case."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "Card 4 shows a close-up of the case with a clearly visible camera cutout and raised bezel."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 1,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 1,
+    "end_s": 2,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 2,
+    "end_s": 3,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 3,
+    "end_s": 4,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 4,
+    "end_s": 5,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 5,
+    "end_s": 6,
+    "subject_facing": "side_profile",
+    "framing": "medium"
+   },
+   {
+    "start_s": 6,
+    "end_s": 7,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 7,
+    "end_s": 8,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 2.66,
+  "input_tokens": 3347,
+  "output_tokens": 703,
+  "thinking_tokens": 0,
+  "total_tokens": 4050,
+  "attempts": 1,
+  "media": "ad_33:image:frames",
+  "key": "568cea3aa273f8bfef3bcaf6",
+  "ts": "2026-12-13T02:17:28Z"
+ }
+}

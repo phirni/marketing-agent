@@ -1,0 +1,77 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      6.06
+     ]
+    ],
+    "evidence": "The text 'Cadbury Secret Santa' is clearly visible on the top sign and the window blind throughout the video."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.0,
+      4.5
+     ]
+    ],
+    "evidence": "The man holds a purple sign with the text 'Send a free gift secretly'."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.5,
+      4.5
+     ]
+    ],
+    "evidence": "A man is visible standing behind the counter, raising the blind and holding a sign."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 0.5,
+    "subject_facing": "no_person",
+    "framing": "medium"
+   },
+   {
+    "start_s": 0.5,
+    "end_s": 5.0,
+    "subject_facing": "toward_camera",
+    "framing": "medium"
+   },
+   {
+    "start_s": 5.0,
+    "end_s": 6.06,
+    "subject_facing": "no_person",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 8.78,
+  "input_tokens": 14173,
+  "output_tokens": 435,
+  "thinking_tokens": 0,
+  "total_tokens": 14608,
+  "attempts": 1,
+  "media": "ad_21:video:frames",
+  "key": "3757e00cc9de22f3bc9d4428",
+  "ts": "2026-12-13T02:19:55Z"
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "chk_1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No pickup-time selector is shown between 0.00 s and 3.90 s; it only appears later in the full video starting around 4.50 s."
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "yes"
+  }
+ },
+ "usage": {
+  "model": "gemini-3.8-flash",
+  "purpose": "observe_video_C4",
+  "latency_s": 14.03,
+  "input_tokens": 3147,
+  "output_tokens": 116,
+  "thinking_tokens": 259,
+  "total_tokens": 3522,
+  "input_by_modality": {
+   "TEXT": 257,
+   "VIDEO": 2890
+  },
+  "media": "ad_192:video:C4",
+  "key": "6798a4ef4648ddffc5582233",
+  "ts": "2026-12-13T01:26:38Z"
+ }
+}

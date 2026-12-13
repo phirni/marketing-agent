@@ -1,0 +1,56 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The text 'Financial Services' is visible in orange on the cover of the guide on the right side of the image."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The edition name 'Platform Engineering for Financial Services' is clearly visible on the guide cover."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The text 'for Financial Services' appears on the guide cover, part of the title 'Platform Engineering for Financial Services'."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The visible cover is titled 'Platform Engineering for Financial Services', which is a specific industry edition, not a general engineering edition."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 1,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.26,
+  "input_tokens": 1213,
+  "output_tokens": 250,
+  "thinking_tokens": 0,
+  "total_tokens": 1463,
+  "attempts": 1,
+  "media": "ad_210:image:frames",
+  "key": "27f82c2ff3eb1305e3384198",
+  "ts": "2026-12-13T02:07:06Z"
+ }
+}

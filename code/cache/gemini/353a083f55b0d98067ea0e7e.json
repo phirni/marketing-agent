@@ -1,0 +1,41 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "c1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No app interface or pickup-time selector is visible in any frame; the video only shows a person holding a physical cup and a person holding a phone from the back."
+   },
+   {
+    "id": "c2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      2.5,
+      3.9
+     ]
+    ],
+    "evidence": "The text 'Order ahead in the app' is clearly displayed on screen from t=2.50 s to the end of the video."
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.79,
+  "input_tokens": 10094,
+  "output_tokens": 201,
+  "thinking_tokens": 0,
+  "total_tokens": 10295,
+  "attempts": 1,
+  "media": "ad_192:video:frames",
+  "key": "353a083f55b0d98067ea0e7e",
+  "ts": "2026-12-13T01:59:42Z"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "response": {
+  "slots": [],
+  "result_needed_by": null,
+  "min_media_per_arm_usd": 32
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "test_terms",
+  "latency_s": 0.43,
+  "input_tokens": 549,
+  "output_tokens": 24,
+  "thinking_tokens": 0,
+  "total_tokens": 573,
+  "attempts": 1,
+  "media": "",
+  "key": "c451a6cf1a46b60e537d66bd",
+  "ts": "2026-12-13T02:09:16Z"
+ }
+}

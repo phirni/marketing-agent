@@ -1,0 +1,49 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The guide cover text reads 'Platform Engineering for Financial Services', but the exact phrase 'for Financial Services' as a standalone label is not present."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The edition name 'Platform Engineering for Financial Services: From API Sprawl to Governed by Default' is visible on the guide cover."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The guide cover explicitly states 'Platform Engineering for Financial Services' and includes a bank icon, indicating the financial-services edition."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The visual and text specifically target 'Platform Engineering for Financial Services', not a general engineering edition."
+   }
+  ],
+  "shots": [],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.32,
+  "input_tokens": 1331,
+  "output_tokens": 299,
+  "thinking_tokens": 0,
+  "total_tokens": 1630,
+  "attempts": 1,
+  "media": "ad_210:image:frames",
+  "key": "6256a2a0fc58a3f1e6f51084",
+  "ts": "2026-12-13T02:17:05Z"
+ }
+}

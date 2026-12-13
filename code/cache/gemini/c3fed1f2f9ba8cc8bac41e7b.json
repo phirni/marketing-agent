@@ -1,0 +1,50 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The shoe in the image is entirely black, including the upper and the Swoosh, rather than having a light upper."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image displays a single shoe that is completely black in color."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The shoe shown is black, not white."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.21,
+  "input_tokens": 1252,
+  "output_tokens": 256,
+  "thinking_tokens": 0,
+  "total_tokens": 1508,
+  "attempts": 1,
+  "media": "ad_218:image:frames",
+  "key": "c3fed1f2f9ba8cc8bac41e7b",
+  "ts": "2026-12-13T02:13:24Z"
+ }
+}

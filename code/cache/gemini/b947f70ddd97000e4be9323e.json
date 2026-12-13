@@ -1,0 +1,55 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "c1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The drink labeled 'tearamisu Matcha Latte with Cap' (number 2) is served in a cup with a dark brown lid/cap on top."
+   },
+   {
+    "id": "c2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There are two distinct cups of drinks shown side-by-side in the center of the image."
+   },
+   {
+    "id": "c3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The cup on the right has a dark brown powder topping, and the cup on the left has green topping, consistent with a tiramisu theme."
+   },
+   {
+    "id": "c4",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "Two separate cups of beverages are clearly visible in the main product image."
+   },
+   {
+    "id": "c5",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The drinks are prominently displayed as the main focus and are labeled as 'Matcha Latte'."
+   }
+  ],
+  "shots": [],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_C",
+  "latency_s": 1.64,
+  "input_tokens": 1287,
+  "output_tokens": 355,
+  "thinking_tokens": 0,
+  "total_tokens": 1642,
+  "attempts": 1,
+  "media": "ad_101:image:C",
+  "key": "b947f70ddd97000e4be9323e",
+  "ts": "2026-12-13T02:20:55Z"
+ }
+}

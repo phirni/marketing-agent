@@ -1,0 +1,30 @@
+{
+ "response": {
+  "ads": [
+   {
+    "ad_id": "ad_131",
+    "observed": "yes",
+    "evidence": "The copy explicitly mentions 'Use the sandbox exercise to take your first campaign from draft to published,' which matches the required first sandbox publish walkthrough message."
+   },
+   {
+    "ad_id": "ad_132",
+    "observed": "no",
+    "evidence": "The copy focuses on '3M+ views and no conversions' and 'bullspend,' which is about wasted ad spend rather than a first sandbox publish walkthrough."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "theme_compare",
+  "latency_s": 1.12,
+  "input_tokens": 756,
+  "output_tokens": 103,
+  "thinking_tokens": 0,
+  "total_tokens": 859,
+  "attempts": 1,
+  "media": "case_572:2 ads",
+  "key": "55737cee4329c0c685d5590a",
+  "ts": "2026-12-13T02:18:32Z"
+ }
+}

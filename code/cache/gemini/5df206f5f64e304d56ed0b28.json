@@ -1,0 +1,71 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy text 'Check which of your household\u2019s unlocked phones qualify before transferring four lines.' contains the phrase 'unlocked phones'."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      8.2,
+      11.5
+     ]
+    ],
+    "evidence": "The on-screen text 'for 4 lines' appears below the price."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      7.7,
+      11.5
+     ]
+    ],
+    "evidence": "The visual text '$25 mo per line' is displayed prominently on the screen."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      7.7,
+      11.5
+     ]
+    ],
+    "evidence": "The on-screen text '$25 mo per line' is visible."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 7.2,
+    "end_s": 11.6,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.74,
+  "input_tokens": 6786,
+  "output_tokens": 397,
+  "thinking_tokens": 0,
+  "total_tokens": 7183,
+  "attempts": 1,
+  "media": "ad_197:video:frames",
+  "key": "5df206f5f64e304d56ed0b28",
+  "ts": "2026-12-13T02:22:35Z"
+ }
+}

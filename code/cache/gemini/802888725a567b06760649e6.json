@@ -1,0 +1,194 @@
+{
+ "response": {
+  "rules": [
+   {
+    "index": 0,
+    "checks": [
+     {
+      "id": "r0_c1",
+      "kind": "visual_present",
+      "target": "Fold8 screen explicitly labeled Quick Share",
+      "window": "played"
+     },
+     {
+      "id": "r0_c2",
+      "kind": "media_type",
+      "target": "video",
+      "window": "played",
+      "value": "video"
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "checks": [
+     {
+      "id": "r1_c1",
+      "kind": "visual_present",
+      "target": "visible working pickup-time selector",
+      "window": "played"
+     },
+     {
+      "id": "r1_c2",
+      "kind": "media_type",
+      "target": "full-length presentation",
+      "window": "played",
+      "value": "video"
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "checks": [
+     {
+      "id": "r2_c1",
+      "kind": "visual_present",
+      "target": "bring-your-own-phone creative",
+      "window": "played"
+     },
+     {
+      "id": "r2_c2",
+      "kind": "onscreen_text_present",
+      "target": "Same phones",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "checks": [
+     {
+      "id": "r3_c1",
+      "kind": "visual_present",
+      "target": "train rider visibly holding the bar",
+      "window": "played"
+     },
+     {
+      "id": "r3_c2",
+      "kind": "visual_absent",
+      "target": "isolated pack shot",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "checks": [
+     {
+      "id": "r4_c1",
+      "kind": "onscreen_text_present",
+      "target": "starting monthly price",
+      "window": "played"
+     },
+     {
+      "id": "r4_c2",
+      "kind": "onscreen_text_present",
+      "target": "four-line qualifier",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 5,
+    "checks": [
+     {
+      "id": "r5_c1",
+      "kind": "visual_present",
+      "target": "dark device hero",
+      "window": "played"
+     },
+     {
+      "id": "r5_c2",
+      "kind": "visual_absent",
+      "target": "silver-device front-and-back render",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 6,
+    "checks": [
+     {
+      "id": "r6_c1",
+      "kind": "visual_present",
+      "target": "side-on (profile) camera angle of the wearer",
+      "window": "played"
+     },
+     {
+      "id": "r6_c2",
+      "kind": "visual_present",
+      "target": "blue open-ear clip visible on the ear",
+      "window": "played"
+     },
+     {
+      "id": "r6_c3",
+      "kind": "visual_present",
+      "target": "wearer is moving",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 7,
+    "checks": [
+     {
+      "id": "r7_c1",
+      "kind": "onscreen_text_present",
+      "target": "Salted Caramel Creme wrapper",
+      "window": "opening",
+      "opening_seconds": 1
+     },
+     {
+      "id": "r7_c2",
+      "kind": "visual_absent",
+      "target": "lifestyle shot with an uncertain flavor label",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 8,
+    "checks": [
+     {
+      "id": "r8_c1",
+      "kind": "max_played_seconds",
+      "target": "maximum 4-second video slot",
+      "window": "played",
+      "value": "4"
+     },
+     {
+      "id": "r8_c2",
+      "kind": "text_anywhere",
+      "target": "order-ahead message",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 9,
+    "checks": [
+     {
+      "id": "r9_c1",
+      "kind": "visual_present",
+      "target": "light silver device hero",
+      "window": "played"
+     }
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse_batch",
+  "latency_s": 1.38,
+  "input_tokens": 1588,
+  "output_tokens": 594,
+  "thinking_tokens": 0,
+  "total_tokens": 2182,
+  "attempts": 1,
+  "media": "",
+  "key": "802888725a567b06760649e6",
+  "ts": "2026-12-13T02:24:27Z"
+ }
+}

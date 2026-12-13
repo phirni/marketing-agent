@@ -1,0 +1,88 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video does not show a fit-only side profile; the framing is consistently a medium shot showing the wearer's head, torso, and arms."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The camera angle is primarily front-facing or three-quarter relative to the wearer, rather than a strict side-on profile view."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "The footage shows the wearer running forward along a residential street outdoors."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "A blue open-ear clip is clearly visible attached to the wearer's ear throughout the clip."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "The on-screen text reads 'Signed up for a 5K with my runner sister... accidentally joined training camp', which references training."
+   },
+   {
+    "id": "t6",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "The wearer is visibly in motion, running down the street while holding a phone and sunglasses."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.4,
+    "end_s": 4.4,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 3.22,
+  "input_tokens": 10586,
+  "output_tokens": 549,
+  "thinking_tokens": 0,
+  "total_tokens": 11135,
+  "attempts": 1,
+  "media": "ad_200:video:frames",
+  "key": "7363d1be17a3d6fe5b24991a",
+  "ts": "2026-12-13T02:25:10Z"
+ }
+}

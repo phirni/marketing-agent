@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "chk_dark_device_hero",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image features a dark-colored smartphone as the central visual element."
+   },
+   {
+    "id": "chk_no_silver_device",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The device shown in the image is black, not silver."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_C",
+  "latency_s": 1.15,
+  "input_tokens": 1275,
+  "output_tokens": 200,
+  "thinking_tokens": 0,
+  "total_tokens": 1475,
+  "attempts": 1,
+  "media": "ad_214:image:C",
+  "key": "15681ceca0232d076d3a685d",
+  "ts": "2026-12-13T02:20:51Z"
+ }
+}

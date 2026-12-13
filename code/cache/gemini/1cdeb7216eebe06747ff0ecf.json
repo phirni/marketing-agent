@@ -1,0 +1,44 @@
+{
+ "response": {
+  "checks": [
+   {
+    "id": "chk_1",
+    "kind": "visual_present",
+    "target": "side-on view of the wearer",
+    "window": "played",
+    "opening_seconds": null,
+    "value": null
+   },
+   {
+    "id": "chk_2",
+    "kind": "visual_present",
+    "target": "blue open-ear clip visible on the wearer",
+    "window": "played",
+    "opening_seconds": null,
+    "value": null
+   },
+   {
+    "id": "chk_3",
+    "kind": "visual_present",
+    "target": "wearer in motion",
+    "window": "played",
+    "opening_seconds": null,
+    "value": null
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse",
+  "latency_s": 0.66,
+  "input_tokens": 594,
+  "output_tokens": 105,
+  "thinking_tokens": 0,
+  "total_tokens": 699,
+  "attempts": 1,
+  "media": "",
+  "key": "1cdeb7216eebe06747ff0ecf",
+  "ts": "2026-12-13T02:00:42Z"
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy text reads 'In Panchvati, Nashik? Visit the Amul Scooping Parlour...'"
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The storefront shown has an address for Sambhajinagar, not Panchvati, Nashik."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no mention of Parbhani in the ad copy or on the screen."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The storefront shown is located in Sambhajinagar, not Parbhani."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The text at the bottom of the image displays the address 'PLOT NO.-29, GUTTA NO-170, MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136'."
+   },
+   {
+    "id": "t6",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The storefront photo is not cropped to the top 76% of its height; it appears to be a complete rectangular image."
+   },
+   {
+    "id": "t7",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy contains the supplied caption 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.'"
+   }
+  ],
+  "shots": [],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.62,
+  "input_tokens": 1347,
+  "output_tokens": 409,
+  "thinking_tokens": 0,
+  "total_tokens": 1756,
+  "attempts": 1,
+  "media": "ad_71:image:frames",
+  "key": "0b2eb0cb8926265e2d2daee2",
+  "ts": "2026-12-13T02:18:05Z"
+ }
+}

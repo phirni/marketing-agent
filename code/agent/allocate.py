@@ -101,11 +101,11 @@ def project_outcomes(p: PairMetrics, price: float) -> int:
     return math.floor(price * p.outcomes / p.spend + 1e-9)
 
 
-def choose_blocks(pairs: list[PairMetrics], budget: float, objective: str, max_blocks: int = 1) -> Plan:
+def choose_blocks(pairs: list[PairMetrics], budget: float, objective: str, max_blocks: int = 1, extra_excl=None) -> Plan:
     """Exact search over indivisible blocks priced by the active ad limit."""
     excluded, cands = [], []
     for p in pairs:
-        why = exclusion_reason(p)
+        why = exclusion_reason(p) or (extra_excl(p) if extra_excl else None)
         if why is None and p.pair_cap is None:
             why = "no signed block quote"
         if why:

@@ -1,0 +1,30 @@
+{
+ "response": {
+  "ads": [
+   {
+    "ad_id": "ad_97",
+    "observed": "no",
+    "evidence": "Copy mentions 'first order' but not 'first app order', and the image shows models in a lifestyle setting with no phone or app interface visible."
+   },
+   {
+    "ad_id": "ad_98",
+    "observed": "yes",
+    "evidence": "Copy explicitly says 'place your first app order' and the image shows a person actively using a smartphone, matching the app browsing context."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "theme_compare",
+  "latency_s": 0.82,
+  "input_tokens": 737,
+  "output_tokens": 108,
+  "thinking_tokens": 0,
+  "total_tokens": 845,
+  "attempts": 1,
+  "media": "case_157:2 ads",
+  "key": "a4a86bf38458690970022a3f",
+  "ts": "2026-12-13T02:28:38Z"
+ }
+}

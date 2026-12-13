@@ -1,0 +1,56 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There are no visual indicators of an early-access drop, such as countdown timers, exclusive badges, or 'coming soon' graphics."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy and on-screen text do not contain words like 'early-access', 'drop', or 'exclusive'."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image shows a woman holding a smartphone and looking at the screen, which depicts browsing on a phone."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy explicitly states 'browse what's available and place your first app order'."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.15,
+  "input_tokens": 1140,
+  "output_tokens": 247,
+  "thinking_tokens": 0,
+  "total_tokens": 1387,
+  "attempts": 1,
+  "media": "ad_98:image:frames",
+  "key": "e353ed36a9448ab5b0210956",
+  "ts": "2026-12-13T02:14:27Z"
+ }
+}

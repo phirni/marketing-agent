@@ -1,0 +1,101 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The outdoor footage shows people walking or jogging away from the camera or in profile, but no forward-facing running footage is visible."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no training caption visible on screen, nor is the word 'training' present in the ad copy."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      33.45,
+      34.7
+     ]
+    ],
+    "evidence": "A blue open-ear clip device is clearly visible attached to the wearer's ear in the close-up profile shots."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      32.7,
+      34.7
+     ]
+    ],
+    "evidence": "The camera captures the wearer from a direct side-on profile angle while she is moving."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      31.7,
+      35.7
+     ]
+    ],
+    "evidence": "The subjects are visibly in motion, walking or jogging along the street throughout the entire clip."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 31.7,
+    "end_s": 31.95,
+    "subject_facing": "toward_camera",
+    "framing": "medium"
+   },
+   {
+    "start_s": 31.95,
+    "end_s": 32.7,
+    "subject_facing": "away_from_camera",
+    "framing": "wide"
+   },
+   {
+    "start_s": 32.7,
+    "end_s": 33.45,
+    "subject_facing": "side_profile",
+    "framing": "medium"
+   },
+   {
+    "start_s": 33.45,
+    "end_s": 34.7,
+    "subject_facing": "side_profile",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 34.7,
+    "end_s": 35.7,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.62,
+  "input_tokens": 10574,
+  "output_tokens": 679,
+  "thinking_tokens": 0,
+  "total_tokens": 11253,
+  "attempts": 1,
+  "media": "ad_201:video:frames",
+  "key": "2c631e88682ee31fe3613e8d",
+  "ts": "2026-12-13T02:22:48Z"
+ }
+}

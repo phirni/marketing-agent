@@ -1,0 +1,30 @@
+{
+ "response": {
+  "ads": [
+   {
+    "ad_id": "ad_131",
+    "observed": "no",
+    "evidence": "The copy 'New to LinkedIn Campaign Manager? Use the sandbox exercise...' and image text 'Cut the bull$pend.' focus on onboarding and general waste, not the specific 'views-without-conversions' scenario."
+   },
+   {
+    "ad_id": "ad_132",
+    "observed": "yes",
+    "evidence": "The copy explicitly states '3M+ views and no conversions?', which directly matches the required 'views-without-conversions' message."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "theme_compare",
+  "latency_s": 1.13,
+  "input_tokens": 759,
+  "output_tokens": 112,
+  "thinking_tokens": 0,
+  "total_tokens": 871,
+  "attempts": 1,
+  "media": "case_64:2 ads",
+  "key": "38cf2071d2cd98c94934f294",
+  "ts": "2026-12-13T02:28:55Z"
+ }
+}

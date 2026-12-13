@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The creative is a static ad featuring a leaderboard and text about winning $50,000, with no visual elements resembling a Battle Royale game or explainer."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The image displays a sports betting interface and promotional text, but does not show a visual explainer of a first app session."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.28,
+  "input_tokens": 1022,
+  "output_tokens": 201,
+  "thinking_tokens": 0,
+  "total_tokens": 1223,
+  "attempts": 1,
+  "media": "ad_64:image:frames",
+  "key": "40ee4686be1a3ddd0736f83a",
+  "ts": "2026-12-13T02:08:54Z"
+ }
+}

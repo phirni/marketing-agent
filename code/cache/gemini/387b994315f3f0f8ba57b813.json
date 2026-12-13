@@ -1,0 +1,30 @@
+{
+ "response": {
+  "ads": [
+   {
+    "ad_id": "ad_123",
+    "observed": "yes",
+    "evidence": "Copy explicitly mentions 'Bose Sport Open Earbuds in the Coastal Collection' and the image shows the open-ear earbuds with on-screen text 'Sport Open Earbuds'."
+   },
+   {
+    "ad_id": "ad_124",
+    "observed": "no",
+    "evidence": "Copy and on-screen text identify 'QuietComfort Headphones (2nd Gen)', which are over-ear headphones, not open-ear earbuds."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "theme_compare",
+  "latency_s": 1.03,
+  "input_tokens": 1821,
+  "output_tokens": 123,
+  "thinking_tokens": 0,
+  "total_tokens": 1944,
+  "attempts": 1,
+  "media": "case_610:2 ads",
+  "key": "387b994315f3f0f8ba57b813",
+  "ts": "2026-12-13T02:28:54Z"
+ }
+}

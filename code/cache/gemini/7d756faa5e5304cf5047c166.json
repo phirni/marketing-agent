@@ -1,0 +1,61 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video shows a completed scheduling interface with assigned shifts and check-ins, but does not show the introduction or building of a workflow."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No group chat interface or conversation is visible in any of the frames; only a scheduling dashboard is shown."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      6.3,
+      11.4
+     ]
+    ],
+    "evidence": "A weekly shift schedule populated with employee names and shift times (e.g., 'Maya Chen 3-10p') is clearly visible throughout the entire clip."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The screen continuously displays a populated schedule with specific shift times and employee names, rather than an empty prompt-only screen."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 6.3,
+    "end_s": 11.4,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.89,
+  "input_tokens": 9211,
+  "output_tokens": 381,
+  "thinking_tokens": 0,
+  "total_tokens": 9592,
+  "attempts": 1,
+  "media": "ad_198:video:frames",
+  "key": "7d756faa5e5304cf5047c166",
+  "ts": "2026-12-13T02:22:38Z"
+ }
+}

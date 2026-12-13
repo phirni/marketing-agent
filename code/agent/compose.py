@@ -51,6 +51,13 @@ def decision_metrics(cp: CasePlan) -> list[dict]:
         if p.sec_den is not None and p.sec_status == "confirmed":
             row["secondary"]["numerator"] = p.sec_num
             row["secondary"]["denominator"] = p.sec_den
+        c = cp.creative.get((p.ad_id, p.scope_id))
+        if c is not None and c.checks:
+            row["creative_rule_check"] = {
+                "status": c.status, "meets_rule": {"verified_pass": True, "verified_fail": False}.get(c.status),
+                "played_window_s": [round(c.window[0], 2), round(c.window[1], 2)] if c.window else None,
+                "checks": [{"source_id": x.rule_source, "kind": x.check["kind"], "target": x.check["target"], "result": x.result,
+                            "evidence": x.evidence, "method": x.method} for x in c.checks]}
         a = alts.get((p.ad_id, p.scope_id))
         if a:
             row["projection"] = {"block_price_usd": a["price"], "projected_outcomes": a["projected_outcomes"],
@@ -168,12 +175,43 @@ def rationale(cp: CasePlan) -> str:
         txt += " Pending: " + ", ".join(f"{p.ad_id} in {p.scope_id}" for p in pending[:3]) + "; not funded until it settles."
     if cp.plan.unallocated > 0:
         txt += f" {money(cp.plan.unallocated)} stays unallocated because the caps and eligible evidence support no more spend."
+    cfail = [(k, c) for k, c in cp.creative.items() if c.status == "verified_fail"]
+    cunk = [(k, c) for k, c in cp.creative.items() if c.status == "unknown"]
+    for (ad, sid), c in cfail[:2]:
+        bad = next(x for x in c.checks if x.result == "fail")
+        txt += f" {ad} in {sid} is not booked: the placement rule needs {bad.check['target']} but {bad.evidence}."
+    for (ad, sid), c in cunk[:2]:
+        txt += f" {ad} in {sid} is held because its creative rule could not be verified ({c.summary()[:120]})."
+    if cp.ambiguity:
+        txt += f" If the unverified creative check passed, the plan would change to {cp.ambiguity['if_unknown_passed']}."
     txt += " Historical efficiency is an estimate of what the next dollar buys."
     return txt
 
 
+def creative_recs(cp: CasePlan) -> tuple[list[dict], list[dict]]:
+    """Keep/avoid notes straight from verified creative checks (no extra model calls)."""
+    recs, refs = [], []
+    funded = {(a.ad_id, a.scope_id) for a in cp.plan.allocations}
+    for (ad, sid), c in cp.creative.items():
+        for x in c.checks:
+            if x.result == "unknown":
+                continue
+            if (ad, sid) in funded and x.result == "pass":
+                recs.append({"ad_variant_id": ad, "element": x.check["target"], "proposed_change": f"Keep {x.check['target']} in the served cut; the {sid} placement rule requires it.",
+                             "reference": x.evidence[:160], "source_id": x.rule_source})
+            elif x.result == "fail" and (ad, sid) not in funded:
+                recs.append({"ad_variant_id": ad, "element": x.check["target"], "proposed_change": f"Do not book this cut in {sid}; recut it to satisfy: {x.check['target']}.",
+                             "reference": x.evidence[:160], "source_id": x.rule_source})
+        for src in sorted({x.rule_source for x in c.checks}):
+            refs.append({"source_id": src, "detail": f"creative rule for {ad} in {sid}: {c.status}"})
+    return recs[:6], refs
+
+
 def compose_row(ds: Dataset, cp: CasePlan, extras: dict | None = None) -> dict:
-    extras = extras or {}
+    extras = dict(extras or {})
+    recs, crefs = creative_recs(cp)
+    extras["creative_recommendations"] = recs + extras.get("creative_recommendations", [])
+    extras["evidence_refs"] = crefs + extras.get("evidence_refs", [])
     comps, ab_refs = ab_findings(ds, cp)
     comps += extras.get("comparisons", [])
     refs = evidence_refs(ds, cp) + ab_refs + extras.get("evidence_refs", [])

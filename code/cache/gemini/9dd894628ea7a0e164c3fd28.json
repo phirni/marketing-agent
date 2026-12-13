@@ -1,0 +1,78 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The wrapper text 'HERSHEY'S' is visible, but the flavor text below it is illegible and does not explicitly read 'Salted Caramel'."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video features a lifestyle shot of a person on a train, not an isolated pack shot."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      3.1
+     ]
+    ],
+    "evidence": "The entire video is a lifestyle shot on a train where the specific flavor text on the wrapper is not clearly legible."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      3.1
+     ]
+    ],
+    "evidence": "The main subject is visibly holding the Hershey's bar in her hand throughout the video."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 1.25,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 1.25,
+    "end_s": 2.5,
+    "subject_facing": "side_profile",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 2.5,
+    "end_s": 3.1,
+    "subject_facing": "toward_camera",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 3.1,
+  "input_tokens": 6562,
+  "output_tokens": 491,
+  "thinking_tokens": 0,
+  "total_tokens": 7053,
+  "attempts": 1,
+  "media": "ad_208:video:frames",
+  "key": "9dd894628ea7a0e164c3fd28",
+  "ts": "2026-12-13T02:04:35Z"
+ }
+}

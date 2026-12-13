@@ -1,0 +1,61 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The image only displays a Da Hong Pao tea drink and a swatch of tea liquid; there is no matcha presentation visible."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The cup shown has a brown cocoa-topped cap, not a green-topped cup."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The featured drink is explicitly labeled as 'tea'ramisu Da Hong Pao Milk tea', with no matcha hero present."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "A single plastic cup with a dark brown cocoa-dusted cap is shown, labeled 'Da Hong Pao Milk tea with Cap'."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "A smaller polaroid-style image showing the orange-brown tea liquid is present and labeled 'Da Hong Pao tea'."
+   },
+   {
+    "id": "t6",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "Only one served drink cup is visible in the image."
+   }
+  ],
+  "shots": [],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 2.71,
+  "input_tokens": 1287,
+  "output_tokens": 412,
+  "thinking_tokens": 0,
+  "total_tokens": 1699,
+  "attempts": 1,
+  "media": "ad_102:image:frames",
+  "key": "fd325bd59fdd1c13f80cda55",
+  "ts": "2026-12-13T02:22:14Z"
+ }
+}

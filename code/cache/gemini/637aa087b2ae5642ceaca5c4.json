@@ -1,0 +1,62 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The image shows a single dark-red case held by a person, with no card displaying several case colors."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no cover or graphic showing multiple colorways visible in the image."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image features a dark-red phone case being held."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "A real hand is clearly visible holding the dark-red case."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The camera cutout is clearly visible on the top left corner of the case, showing the phone's camera lenses."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.82,
+  "input_tokens": 1260,
+  "output_tokens": 369,
+  "thinking_tokens": 0,
+  "total_tokens": 1629,
+  "attempts": 1,
+  "media": "ad_34:image:frames",
+  "key": "637aa087b2ae5642ceaca5c4",
+  "ts": "2026-12-13T02:17:30Z"
+ }
+}

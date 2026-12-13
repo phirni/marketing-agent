@@ -1,0 +1,78 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      7.8,
+      11.3
+     ]
+    ],
+    "evidence": "A foldable smartphone with an illuminated screen is visible and being interacted with from 7.80 s to 11.30 s."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      9.05,
+      11.3
+     ]
+    ],
+    "evidence": "The text 'Quick Share' appears in the top left corner of the screen starting at 9.05 s."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no 'Samsung presents' introduction text visible in any of the provided frames."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video segment begins with a close-up of a person holding a phone, rather than an opening shot introducing a cast."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 7.8,
+    "end_s": 9.05,
+    "subject_facing": "three_quarter",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 9.05,
+    "end_s": 11.3,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 11.3,
+    "end_s": 12.0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.16,
+  "input_tokens": 8085,
+  "output_tokens": 500,
+  "thinking_tokens": 0,
+  "total_tokens": 8585,
+  "attempts": 1,
+  "media": "ad_194:video:frames",
+  "key": "d4e012c7b0274b43cb7147b7",
+  "ts": "2026-12-13T02:06:02Z"
+ }
+}

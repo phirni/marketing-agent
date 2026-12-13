@@ -1,0 +1,150 @@
+{
+ "response": {
+  "rules": [
+   {
+    "index": 0,
+    "checks": [
+     {
+      "id": "r0_max_duration",
+      "kind": "max_played_seconds",
+      "target": "maximum 4-second video slot",
+      "window": "played",
+      "value": "4"
+     },
+     {
+      "id": "r0_media_type",
+      "kind": "media_type",
+      "target": "video slot",
+      "window": "played",
+      "value": "video"
+     },
+     {
+      "id": "r0_order_ahead",
+      "kind": "theme_match",
+      "target": "order-ahead message",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "checks": [
+     {
+      "id": "r1_purple_title_card",
+      "kind": "visual_present",
+      "target": "purple Payment Links title card, readable",
+      "window": "played"
+     },
+     {
+      "id": "r1_no_checkout_capture",
+      "kind": "visual_absent",
+      "target": "checkout capture",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "checks": [
+     {
+      "id": "r2_theme",
+      "kind": "theme_match",
+      "target": "AI factory build and infrastructure guide message",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "checks": [
+     {
+      "id": "r3_theme",
+      "kind": "theme_match",
+      "target": "AirPods Max 2 creative",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "checks": [
+     {
+      "id": "r4_theme",
+      "kind": "theme_match",
+      "target": "Apple Watch close-up creative",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 5,
+    "checks": [
+     {
+      "id": "r5_theme",
+      "kind": "theme_match",
+      "target": "Battle Royale first-session explainer",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 6,
+    "checks": [
+     {
+      "id": "r6_theme",
+      "kind": "theme_match",
+      "target": "Coastal Collection open-ear earbuds still",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 7,
+    "checks": [
+     {
+      "id": "r7_theme",
+      "kind": "theme_match",
+      "target": "Country Home play-focused creative",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 8,
+    "checks": [
+     {
+      "id": "r8_theme",
+      "kind": "theme_match",
+      "target": "Cozy Cottage unboxing or gift-focused copy",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 9,
+    "checks": [
+     {
+      "id": "r9_theme",
+      "kind": "theme_match",
+      "target": "Panchvati, Nashik parlour wording and storefront creative",
+      "window": "played"
+     }
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse_batch",
+  "latency_s": 1.48,
+  "input_tokens": 1180,
+  "output_tokens": 420,
+  "thinking_tokens": 0,
+  "total_tokens": 1600,
+  "attempts": 1,
+  "media": "",
+  "key": "df68ad4a99ba3966f8bb9132",
+  "ts": "2026-12-13T02:26:05Z"
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "case_id": "case_434",
+ "request": {
+  "case_id": "case_434",
+  "campaign_id": "campaign_14",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for eligible attributed first app opens? Explain which breakdown matters. Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-18",
+  "decision_deadline": "2026-09-20",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "5"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_63",
+   "scope_id": "scope_915",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1716"
+   ],
+   "spend": 1107.47,
+   "outcome_reports": [
+    "outcome-report_3607"
+   ],
+   "outcomes": 221,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1785"
+   ],
+   "sec": [
+    28,
+    1050
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1995539382556638,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_63",
+   "scope_id": "scope_916",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1717"
+   ],
+   "spend": 1107.47,
+   "outcome_reports": [
+    "outcome-report_3609"
+   ],
+   "outcomes": 117,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1786"
+   ],
+   "sec": [
+    13,
+    546
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.10564620260593967,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_64",
+   "scope_id": "scope_917",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1718"
+   ],
+   "spend": 1107.47,
+   "outcome_reports": [
+    "outcome-report_3611"
+   ],
+   "outcomes": 156,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1787"
+   ],
+   "sec": [
+    25,
+    815
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1408616034745862,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_64",
+   "scope_id": "scope_918",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1719"
+   ],
+   "spend": 1107.47,
+   "outcome_reports": [
+    "outcome-report_3613"
+   ],
+   "outcomes": 195,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1788"
+   ],
+   "sec": [
+    13,
+    494
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.17607700434323276,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_63",
+   "scope_id": "scope_915",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_64",
+   "scope_id": "scope_917",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_64",
+   "scope_id": "scope_918",
+   "usd": 140.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_64@scope_918: $140 stopped by budget",
+  "ad_63@scope_916: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null
+}

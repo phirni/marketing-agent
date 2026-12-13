@@ -1,0 +1,67 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.7,
+      5.4
+     ]
+    ],
+    "evidence": "The text 'Same phones.' is visible on screen throughout the entire video."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The text 'four lines' does not appear anywhere in the on-screen pixels."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no visual representation of pricing information, such as dollar amounts or price tags."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no text indicating a starting monthly price."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 1.7,
+    "end_s": 4.2,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 4.2,
+    "end_s": 5.4,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.45,
+  "input_tokens": 6369,
+  "output_tokens": 382,
+  "thinking_tokens": 0,
+  "total_tokens": 6751,
+  "attempts": 1,
+  "media": "ad_196:video:frames",
+  "key": "60b5906357697e4902939df8",
+  "ts": "2026-12-13T02:22:32Z"
+ }
+}

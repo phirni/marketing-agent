@@ -1,0 +1,77 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      5.2
+     ]
+    ],
+    "evidence": "The video starts by showing a group chat problem ('Still sorting shifts in the group chat?') before transitioning to the prompt interface to build a workflow."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.0,
+      5.2
+     ]
+    ],
+    "evidence": "From 1.00 s to 5.20 s, the visual shows only the text prompt being typed into the 'Ask Lovable...' input box, without any populated schedule."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    "evidence": "From 0.00 s to 1.00 s, a group chat interface is visible with messages like 'Anyone take my Thu close?' and 'Off Fri-Mon?'."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No populated weekly shift schedule is visible in any of the frames; only the group chat and the prompt input box are shown."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 1.0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   },
+   {
+    "start_s": 1.0,
+    "end_s": 5.2,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.15,
+  "input_tokens": 9225,
+  "output_tokens": 501,
+  "thinking_tokens": 0,
+  "total_tokens": 9726,
+  "attempts": 1,
+  "media": "ad_199:video:frames",
+  "key": "3451b74008cfeda5168f8504",
+  "ts": "2026-12-13T02:26:59Z"
+ }
+}

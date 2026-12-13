@@ -1,0 +1,130 @@
+{
+ "case_id": "case_221",
+ "request": {
+  "case_id": "case_221",
+  "campaign_id": "campaign_30",
+  "question": "The client has $130 left. How many dollars can go into next week\u2019s budget to support first verified assigned workflows after install, and how would you test the second variant later? The shared cap covers ad_139 and ad_140 together. The shared cap published and effective on 2026-11-04 was $138. The shared cap published and effective on 2026-11-10 is $115. The draft creative question is \u2018can a result verification cue improve completed practice runs?\u2019 The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+  "as_of": "2026-11-11",
+  "decision_deadline": "2026-11-14",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "mode": "greedy+shared",
+ "value_terms": {},
+ "shared_caps": [
+  {
+   "ads": [
+    "ad_139",
+    "ad_140"
+   ],
+   "cap": 115.0,
+   "effective_on": "2026-11-10",
+   "history": [
+    [
+     "2026-11-04",
+     138.0
+    ],
+    [
+     "2026-11-10",
+     115.0
+    ]
+   ]
+  }
+ ],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": {
+  "greedy_value": 17.573221757322173,
+  "milp_value": 17.573221757322173
+ },
+ "candidates": [
+  {
+   "ad_id": "ad_139",
+   "scope_id": "scope_1396",
+   "eligible": true,
+   "scope_cap": 90.0,
+   "limit_id": "ad-limit_518",
+   "pair_cap": 75.0,
+   "deliveries": [
+    "delivery_2395"
+   ],
+   "spend": 717.0,
+   "outcome_reports": [
+    "outcome-report_5026"
+   ],
+   "outcomes": 120,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2406"
+   ],
+   "sec": [
+    70,
+    765
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.16736401673640167,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_140",
+   "scope_id": "scope_1397",
+   "eligible": true,
+   "scope_cap": 75.0,
+   "limit_id": "ad-limit_519",
+   "pair_cap": 55.0,
+   "deliveries": [
+    "delivery_2396"
+   ],
+   "spend": 717.0,
+   "outcome_reports": [
+    "outcome-report_5028"
+   ],
+   "outcomes": 90,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2407"
+   ],
+   "sec": [
+    25,
+    280
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12552301255230125,
+   "notes": []
+  }
+ ],
+ "excluded": [],
+ "allocations": [
+  {
+   "ad_id": "ad_139",
+   "scope_id": "scope_1396",
+   "usd": 75.0,
+   "reason": "stopped by ad limit ad-limit_518",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_140",
+   "scope_id": "scope_1397",
+   "usd": 40.0,
+   "reason": "stopped by shared cap ad_139+ad_140",
+   "projected": null
+  }
+ ],
+ "unallocated": 15.0,
+ "blockers": [
+  "ad_139@scope_1396: $75 stopped by ad limit ad-limit_518",
+  "ad_140@scope_1397: $40 stopped by shared cap ad_139+ad_140"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null
+}

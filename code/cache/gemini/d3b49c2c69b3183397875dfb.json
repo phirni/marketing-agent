@@ -1,0 +1,73 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The wrapper visible from 0.75s to 1.00s reads 'HERSHEY'S' and 'Milk Chocolate' with an image of a milk chocolate bar, not 'Salted Caramel'."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The product is only shown being held by a person in a lifestyle setting on a train; there is no isolated pack shot."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The lifestyle shot clearly displays a 'Milk Chocolate' label on the wrapper, so the flavor label is not uncertain."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      3.1
+     ]
+    ],
+    "evidence": "A woman is visibly holding the Hershey's bar in her hand throughout the entire video on the train."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 1.25,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 1.25,
+    "end_s": 2.5,
+    "subject_facing": "side_profile",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 2.5,
+    "end_s": 3.1,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.31,
+  "input_tokens": 6647,
+  "output_tokens": 492,
+  "thinking_tokens": 0,
+  "total_tokens": 7139,
+  "attempts": 1,
+  "media": "ad_208:video:frames",
+  "key": "d3b49c2c69b3183397875dfb",
+  "ts": "2026-12-13T02:24:48Z"
+ }
+}

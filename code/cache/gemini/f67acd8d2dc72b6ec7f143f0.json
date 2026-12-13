@@ -1,0 +1,249 @@
+{
+ "response": {
+  "rules": [
+   {
+    "index": 0,
+    "checks": [
+     {
+      "id": "r0_pickup_selector",
+      "kind": "visual_present",
+      "target": "a visible working pickup-time selector",
+      "window": "played",
+      "opening_seconds": null,
+      "value": null
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "checks": [
+     {
+      "id": "r1_postal_sign",
+      "kind": "visual_present",
+      "target": "the physical Postal Service sign",
+      "window": "played",
+      "opening_seconds": null,
+      "value": null
+     },
+     {
+      "id": "r1_purple_board",
+      "kind": "visual_present",
+      "target": "the presenter's purple gift message board",
+      "window": "played",
+      "opening_seconds": null,
+      "value": null
+     },
+     {
+      "id": "r1_no_animated_card",
+      "kind": "visual_absent",
+      "target": "the animated-only card",
+      "window": "played",
+      "opening_seconds": null,
+      "value": null
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "checks": [
+     {
+      "id": "r2_rider_holding_bar",
+      "kind": "visual_present",
+      "target": "a train rider visibly holding the bar",
+      "window": "opening",
+      "opening_seconds": null,
+      "value": null
+     },
+     {
+      "id": "r2_no_isolated_pack_shot",
+      "kind": "visual_absent",
+      "target": "an isolated pack shot",
+      "window": "played",
+      "opening_seconds": null,
+      "value": null
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "checks": [
+     {
+      "id": "r3_side_on_view",
+      "kind": "visual_present",
+      "target": "a side-on (profile) camera angle of the wearer",
+      "window": "played",
+      "opening_seconds": null,
+      "value": null
+     },
+     {
+      "id": "r3_blue_clip_visible",
+      "kind": "visual_present",
+      "target": "the blue open-ear clip visible on the ear",
+      "window": "played",
+      "opening_seconds": null,
+      "value": null
+     },
+     {
+      "id": "r3_wearer_moving",
+      "kind": "visual_present",
+      "target": "the wearer in motion",
+      "window": "played",
+      "opening_seconds": null,
+      "value": null
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "checks": [
+     {
+      "id": "r4_salted_caramel_wrapper",
+      "kind": "visual_present",
+      "target": "a legible Salted Caramel Creme wrapper",
+      "window": "opening",
+      "opening_seconds": 1,
+      "value": null
+     },
+     {
+      "id": "r4_no_uncertain_flavor_label",
+      "kind": "visual_absent",
+      "target": "a lifestyle shot with an uncertain flavor label",
+      "window": "played",
+      "opening_seconds": null,
+      "value": null
+     }
+    ]
+   },
+   {
+    "index": 5,
+    "checks": [
+     {
+      "id": "r5_max_duration",
+      "kind": "max_played_seconds",
+      "target": "maximum played footage duration",
+      "window": "played",
+      "opening_seconds": null,
+      "value": "4"
+     },
+     {
+      "id": "r5_order_ahead_message",
+      "kind": "text_anywhere",
+      "target": "the order-ahead message",
+      "window": "played",
+      "opening_seconds": null,
+      "value": null
+     }
+    ]
+   },
+   {
+    "index": 6,
+    "checks": [
+     {
+      "id": "r6_forward_facing_running",
+      "kind": "visual_present",
+      "target": "forward-facing outdoor running footage",
+      "window": "played",
+      "opening_seconds": null,
+      "value": null
+     },
+     {
+      "id": "r6_training_caption",
+      "kind": "text_anywhere",
+      "target": "the training caption",
+      "window": "played",
+      "opening_seconds": null,
+      "value": null
+     },
+     {
+      "id": "r6_no_fit_only_side_profile",
+      "kind": "visual_absent",
+      "target": "a fit-only side profile",
+      "window": "played",
+      "opening_seconds": null,
+      "value": null
+     }
+    ]
+   },
+   {
+    "index": 7,
+    "checks": [
+     {
+      "id": "r7_cta",
+      "kind": "cta_equals",
+      "target": "button label",
+      "window": "played",
+      "opening_seconds": null,
+      "value": "Book Now"
+     },
+     {
+      "id": "r7_etech_trim_in_artwork",
+      "kind": "onscreen_text_present",
+      "target": "the exact E-Tech Electric trim label in the artwork itself",
+      "window": "played",
+      "opening_seconds": null,
+      "value": null
+     },
+     {
+      "id": "r7_participating_dealer",
+      "kind": "text_anywhere",
+      "target": "the participating-dealer invitation",
+      "window": "played",
+      "opening_seconds": null,
+      "value": null
+     }
+    ]
+   },
+   {
+    "index": 8,
+    "checks": [
+     {
+      "id": "r8_silent_cut",
+      "kind": "audio_silent",
+      "target": "the entire cut",
+      "window": "played",
+      "opening_seconds": null,
+      "value": null
+     },
+     {
+      "id": "r8_gift_promise",
+      "kind": "onscreen_text_present",
+      "target": "the gift promise",
+      "window": "opening",
+      "opening_seconds": 1,
+      "value": null
+     },
+     {
+      "id": "r8_secret_santa_search_line",
+      "kind": "onscreen_text_present",
+      "target": "the Cadbury Secret Santa search line",
+      "window": "opening",
+      "opening_seconds": 1,
+      "value": null
+     },
+     {
+      "id": "r8_no_live_performer",
+      "kind": "visual_absent",
+      "target": "a live performer",
+      "window": "opening",
+      "opening_seconds": 1,
+      "value": null
+     }
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse_batch",
+  "latency_s": 2.13,
+  "input_tokens": 1279,
+  "output_tokens": 904,
+  "thinking_tokens": 0,
+  "total_tokens": 2183,
+  "attempts": 1,
+  "media": "",
+  "key": "f67acd8d2dc72b6ec7f143f0",
+  "ts": "2026-12-13T02:25:03Z"
+ }
+}

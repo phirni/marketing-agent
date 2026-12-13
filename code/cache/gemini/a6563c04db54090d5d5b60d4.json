@@ -1,0 +1,124 @@
+{
+ "response": {
+  "rules": [
+   {
+    "index": 0,
+    "checks": [
+     {
+      "id": "r0_forward_facing",
+      "kind": "visual_present",
+      "target": "forward-facing outdoor running footage",
+      "window": "played"
+     },
+     {
+      "id": "r0_not_side_profile",
+      "kind": "visual_absent",
+      "target": "fit-only side profile",
+      "window": "played"
+     },
+     {
+      "id": "r0_training_caption",
+      "kind": "text_anywhere",
+      "target": "training caption",
+      "window": "played"
+     },
+     {
+      "id": "r0_delivered_asset",
+      "kind": "media_type",
+      "target": "delivered ad asset",
+      "window": "played",
+      "value": null
+     },
+     {
+      "id": "r0_delivered_caption",
+      "kind": "text_anywhere",
+      "target": "delivered caption",
+      "window": "played"
+     },
+     {
+      "id": "r0_delivered_cta",
+      "kind": "cta_equals",
+      "target": "delivered CTA",
+      "window": "played",
+      "value": null
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "checks": [
+     {
+      "id": "r1_book_now_cta",
+      "kind": "cta_equals",
+      "target": "Book Now",
+      "window": "played",
+      "value": "Book Now"
+     },
+     {
+      "id": "r1_e_tech_trim_in_artwork",
+      "kind": "onscreen_text_present",
+      "target": "exact E-Tech Electric trim label legible in the artwork itself",
+      "window": "played"
+     },
+     {
+      "id": "r1_participating_dealer",
+      "kind": "text_anywhere",
+      "target": "participating-dealer invitation",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "checks": [
+     {
+      "id": "r2_cast_led_opening",
+      "kind": "theme_match",
+      "target": "cast-led opening in the teaser slot",
+      "window": "played"
+     },
+     {
+      "id": "r2_samsung_presents_visible",
+      "kind": "onscreen_text_present",
+      "target": "\"Samsung presents\" introduction visible in the served window",
+      "window": "played"
+     },
+     {
+      "id": "r2_delivered_asset",
+      "kind": "media_type",
+      "target": "delivered ad asset",
+      "window": "played",
+      "value": null
+     },
+     {
+      "id": "r2_delivered_caption",
+      "kind": "text_anywhere",
+      "target": "delivered caption",
+      "window": "played"
+     },
+     {
+      "id": "r2_delivered_cta",
+      "kind": "cta_equals",
+      "target": "delivered CTA",
+      "window": "played",
+      "value": null
+     }
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse_batch",
+  "latency_s": 1.23,
+  "input_tokens": 1129,
+  "output_tokens": 419,
+  "thinking_tokens": 0,
+  "total_tokens": 1548,
+  "attempts": 1,
+  "media": "",
+  "key": "a6563c04db54090d5d5b60d4",
+  "ts": "2026-12-13T02:24:28Z"
+ }
+}

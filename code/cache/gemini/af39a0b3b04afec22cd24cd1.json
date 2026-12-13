@@ -1,0 +1,71 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The phrase 'Same phones' does not appear in the ad copy or in the on-screen text."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      8.2,
+      11.5
+     ]
+    ],
+    "evidence": "The text 'for 4 lines' is clearly visible below the price."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      7.7,
+      11.5
+     ]
+    ],
+    "evidence": "The text '$25 mo per line' is clearly visible on screen."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      7.2,
+      11.5
+     ]
+    ],
+    "evidence": "The ad copy mentions 'unlocked phones' and the visuals show people holding various existing phones, with no new devices or device prices shown."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 7.2,
+    "end_s": 11.5,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 3.04,
+  "input_tokens": 6814,
+  "output_tokens": 401,
+  "thinking_tokens": 0,
+  "total_tokens": 7215,
+  "attempts": 1,
+  "media": "ad_197:video:frames",
+  "key": "af39a0b3b04afec22cd24cd1",
+  "ts": "2026-12-13T02:25:41Z"
+ }
+}

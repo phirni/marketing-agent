@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The image displays a pair of over-ear headphones with the text 'AirPods Max 2' above them, and the ad copy explicitly mentions 'Shop AirPods Max 2'."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The visual shows only a pair of AirPods Max 2 headphones; there is no Apple Watch visible in the creative."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.02,
+  "input_tokens": 1146,
+  "output_tokens": 230,
+  "thinking_tokens": 0,
+  "total_tokens": 1376,
+  "attempts": 1,
+  "media": "ad_11:image:frames",
+  "key": "88615953086e86ba9f18791b",
+  "ts": "2026-12-13T02:15:20Z"
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      1.25
+     ]
+    ],
+    "evidence": "The wrapper text 'Salted Caramel Creme' is clearly legible on the bar held in the hand."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "All flavor labels shown on the wrappers, including 'Affogato', are clearly legible."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "While the background suggests a train interior and people are visible at 3.00s, no person is visibly holding the bar in those shots."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The product is shown being held by a hand in all frames where it appears."
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.1,
+  "input_tokens": 6361,
+  "output_tokens": 305,
+  "thinking_tokens": 0,
+  "total_tokens": 6666,
+  "attempts": 1,
+  "media": "ad_209:video:frames",
+  "key": "87a10b6befb60e898f3b9e0c",
+  "ts": "2026-12-13T02:02:01Z"
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      1.25
+     ]
+    ],
+    "evidence": "The text 'Salted Caramel Creme' is clearly visible on the front of the Hershey's bar wrapper."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      1.25
+     ]
+    ],
+    "evidence": "The wrapper for the Salted Caramel Creme flavor is shown being held in a hand."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The candy bar is being held by a person's hand in all frames where it appears, so it is not an isolated pack shot."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "While the background suggests a train interior, the person holding the bar is only visible from the hand and forearm, with no visible person or face."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 1.25,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 1.5,
+    "end_s": 2.5,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 3.0,
+    "end_s": 3.0,
+    "subject_facing": "toward_camera",
+    "framing": "wide"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.01,
+  "input_tokens": 6650,
+  "output_tokens": 495,
+  "thinking_tokens": 0,
+  "total_tokens": 7145,
+  "attempts": 1,
+  "media": "ad_209:video:frames",
+  "key": "386467519fdc9a83d2a70db5",
+  "ts": "2026-12-13T02:23:06Z"
+ }
+}

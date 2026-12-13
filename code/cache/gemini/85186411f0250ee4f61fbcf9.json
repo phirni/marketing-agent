@@ -1,0 +1,73 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The text 'Salted Caramel Creme' is not legible on the wrapper in any frame; only 'HERSHEY'S' and 'Creme' can be partially read."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The product is only shown being held by a person on a train; there is no isolated pack shot."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "While the wrapper is visible, the specific flavor text 'Salted Caramel Creme' is not legible on the packaging."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      3.0
+     ]
+    ],
+    "evidence": "The woman on the train is visibly holding the Hershey's bar in her hand throughout the video."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 1.25,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 1.25,
+    "end_s": 2.5,
+    "subject_facing": "side_profile",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 2.5,
+    "end_s": 3.1,
+    "subject_facing": "toward_camera",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.89,
+  "input_tokens": 6625,
+  "output_tokens": 478,
+  "thinking_tokens": 0,
+  "total_tokens": 7103,
+  "attempts": 1,
+  "media": "ad_208:video:frames",
+  "key": "85186411f0250ee4f61fbcf9",
+  "ts": "2026-12-13T02:13:05Z"
+ }
+}

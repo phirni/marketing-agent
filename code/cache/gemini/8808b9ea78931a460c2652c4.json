@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy and on-screen text focus on cutting wasted ad spend ('bullspend') rather than providing a walkthrough for publishing in a sandbox environment."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy explicitly asks '3M+ views and no conversions?' and the visual shows a woman looking at a smoking flask, connecting the concept of views to the 'bullspend' message."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.38,
+  "input_tokens": 1107,
+  "output_tokens": 240,
+  "thinking_tokens": 0,
+  "total_tokens": 1347,
+  "attempts": 1,
+  "media": "ad_132:image:frames",
+  "key": "8808b9ea78931a460c2652c4",
+  "ts": "2026-12-13T02:11:56Z"
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy and on-screen text focus on 'Cut the bull$pend' and campaign management, with no mention of a sandbox exercise or walkthrough."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The creative focuses on reducing ad spend ('Cut the bull$pend') rather than illustrating a scenario of getting views without conversions."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "three_quarter",
+    "framing": "wide"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.64,
+  "input_tokens": 1105,
+  "output_tokens": 225,
+  "thinking_tokens": 0,
+  "total_tokens": 1330,
+  "attempts": 1,
+  "media": "ad_131:image:frames",
+  "key": "f9feb5408e853be70c611d4d",
+  "ts": "2026-12-13T02:11:55Z"
+ }
+}

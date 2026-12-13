@@ -1,0 +1,53 @@
+{
+ "response": {
+  "checks": [
+   {
+    "id": "check_1",
+    "kind": "audio_silent",
+    "target": "entire creative audio",
+    "window": "played",
+    "opening_seconds": null,
+    "value": null
+   },
+   {
+    "id": "check_2",
+    "kind": "onscreen_text_present",
+    "target": "gift promise",
+    "window": "opening",
+    "opening_seconds": 1,
+    "value": null
+   },
+   {
+    "id": "check_3",
+    "kind": "onscreen_text_present",
+    "target": "Cadbury Secret Santa search line",
+    "window": "opening",
+    "opening_seconds": 1,
+    "value": null
+   },
+   {
+    "id": "check_4",
+    "kind": "visual_absent",
+    "target": "live performer",
+    "window": "opening",
+    "opening_seconds": 1,
+    "value": null
+   }
+  ]
+ },
+ "usage": {
+  "model": "gemini-3.8-flash",
+  "purpose": "rule_parse",
+  "latency_s": 25.69,
+  "input_tokens": 354,
+  "output_tokens": 139,
+  "thinking_tokens": 0,
+  "total_tokens": 493,
+  "input_by_modality": {
+   "TEXT": 354
+  },
+  "media": "",
+  "key": "40dc884c23c6cc3937bdb716",
+  "ts": "2026-12-13T01:25:24Z"
+ }
+}

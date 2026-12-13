@@ -1,0 +1,73 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The text on the wrapper visible in the frames reads 'HERSHEY'S' and 'Milk Chocolate with Creme', but the words 'Salted Caramel Creme' are not visible."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The wrapper shown is a standard HERSHEY'S Milk Chocolate Creme bar wrapper, not a Salted Caramel Creme wrapper."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The chocolate bar is only shown being held by a person on the train, not as an isolated pack shot."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.0,
+      3.0
+     ]
+    ],
+    "evidence": "A person is visibly holding the Hershey's bar in their hand while riding the train throughout the video."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.0,
+    "end_s": 1.25,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   },
+   {
+    "start_s": 1.25,
+    "end_s": 2.5,
+    "subject_facing": "side_profile",
+    "framing": "close_up"
+   },
+   {
+    "start_s": 2.5,
+    "end_s": 3.1,
+    "subject_facing": "toward_camera",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.17,
+  "input_tokens": 6650,
+  "output_tokens": 480,
+  "thinking_tokens": 0,
+  "total_tokens": 7130,
+  "attempts": 1,
+  "media": "ad_208:video:frames",
+  "key": "34d5a7bd85cefcd3f9be7561",
+  "ts": "2026-12-13T02:23:03Z"
+ }
+}

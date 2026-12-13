@@ -1,0 +1,52 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "c2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      1.0,
+      4.5
+     ]
+    ],
+    "evidence": "The man holds up a purple sign with the on-screen text 'Send a free gift secretly'."
+   },
+   {
+    "id": "c3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The text 'Look out for a poster near you\u2026' is not visible on screen at any point in the sampled frames."
+   },
+   {
+    "id": "c4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.5,
+      4.5
+     ]
+    ],
+    "evidence": "A live person is visible standing behind the counter of the postal service window."
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.31,
+  "input_tokens": 13775,
+  "output_tokens": 260,
+  "thinking_tokens": 0,
+  "total_tokens": 14035,
+  "attempts": 1,
+  "media": "ad_21:video:frames",
+  "key": "907a56020370e5b35ad1821c",
+  "ts": "2026-12-13T02:00:11Z"
+ }
+}

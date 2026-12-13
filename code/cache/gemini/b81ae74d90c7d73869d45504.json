@@ -1,0 +1,30 @@
+{
+ "response": {
+  "ads": [
+   {
+    "ad_id": "ad_09",
+    "observed": "no",
+    "evidence": "Copy and image feature Apple Watch Series 12, not AirPods Max 2."
+   },
+   {
+    "ad_id": "ad_11",
+    "observed": "yes",
+    "evidence": "Copy explicitly says 'Shop AirPods Max 2' and the image shows AirPods Max 2 headphones with the product name on screen."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "theme_compare",
+  "latency_s": 1.08,
+  "input_tokens": 780,
+  "output_tokens": 82,
+  "thinking_tokens": 0,
+  "total_tokens": 862,
+  "attempts": 1,
+  "media": "case_516:2 ads",
+  "key": "b81ae74d90c7d73869d45504",
+  "ts": "2026-12-13T02:18:31Z"
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "response": {
+  "ads": [
+   {
+    "ad_id": "ad_58",
+    "observed": "yes",
+    "evidence": "Copy 'Open on the calendar' directly references the calendar as the primary interface, matching the calendar-first text proof requirement."
+   },
+   {
+    "ad_id": "ad_61",
+    "observed": "no",
+    "evidence": "Copy references 'scheduled post preview' and 'Scheduling checklist' but never mentions a calendar, so it does not carry the calendar-first message."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "theme_compare",
+  "latency_s": 0.66,
+  "input_tokens": 300,
+  "output_tokens": 104,
+  "thinking_tokens": 0,
+  "total_tokens": 404,
+  "attempts": 1,
+  "media": "case_599:2 ads",
+  "key": "5d18589859fce35824a53836",
+  "ts": "2026-12-13T02:28:51Z"
+ }
+}

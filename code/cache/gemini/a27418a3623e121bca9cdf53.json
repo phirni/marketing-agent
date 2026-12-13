@@ -1,0 +1,56 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The image shows a woman holding a phone in a studio setting, but there are no visual elements indicating an early-access drop."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no on-screen text visible in the image other than the PUMA logo on the clothing and phone."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The visual shows a woman looking at and interacting with a smartphone, which aligns with the concept of browsing on a phone."
+   },
+   {
+    "id": "t4",
+    "observed": "yes",
+    "intervals_s": [],
+    "evidence": "The ad copy explicitly contains the phrase 'browse what\u2019s available and place your first app order'."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 10,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.42,
+  "input_tokens": 1066,
+  "output_tokens": 341,
+  "thinking_tokens": 0,
+  "total_tokens": 1407,
+  "attempts": 1,
+  "media": "ad_98:image:frames",
+  "key": "a27418a3623e121bca9cdf53",
+  "ts": "2026-12-13T02:09:10Z"
+ }
+}

@@ -1,0 +1,263 @@
+{
+ "response": {
+  "rules": [
+   {
+    "index": 0,
+    "checks": [
+     {
+      "id": "r0_pickup_time_selector",
+      "kind": "visual_present",
+      "target": "a visible working pickup-time selector",
+      "window": "played"
+     },
+     {
+      "id": "r0_full_length",
+      "kind": "theme_match",
+      "target": "the full-length presentation version",
+      "window": "played"
+     },
+     {
+      "id": "r0_delivered_package",
+      "kind": "theme_match",
+      "target": "the delivered ad with its associated asset, caption, and CTA",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "checks": [
+     {
+      "id": "r01_postal_sign",
+      "kind": "visual_present",
+      "target": "the physical Postal Service sign",
+      "window": "played"
+     },
+     {
+      "id": "r01_purple_board",
+      "kind": "visual_present",
+      "target": "the presenter's purple gift message board",
+      "window": "played"
+     },
+     {
+      "id": "r01_no_animated_only",
+      "kind": "visual_absent",
+      "target": "the animated-only card",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "checks": [
+     {
+      "id": "r02_rider_holding_bar",
+      "kind": "visual_present",
+      "target": "a train rider visibly holding the bar",
+      "window": "opening"
+     },
+     {
+      "id": "r02_no_isolated_pack",
+      "kind": "visual_absent",
+      "target": "an isolated pack shot",
+      "window": "played"
+     },
+     {
+      "id": "r02_delivered_package",
+      "kind": "theme_match",
+      "target": "the delivered ad with its associated asset, caption, and CTA",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "checks": [
+     {
+      "id": "r03_side_on_angle",
+      "kind": "visual_present",
+      "target": "side-on (profile) camera angle of the wearer",
+      "window": "played"
+     },
+     {
+      "id": "r03_blue_clip_visible",
+      "kind": "visual_present",
+      "target": "the blue open-ear clip visible on the ear",
+      "window": "played"
+     },
+     {
+      "id": "r03_wearer_moving",
+      "kind": "visual_present",
+      "target": "the wearer in motion",
+      "window": "played"
+     },
+     {
+      "id": "r03_delivered_package",
+      "kind": "theme_match",
+      "target": "the delivered ad with its associated asset, caption, and CTA",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "checks": [
+     {
+      "id": "r04_flavor_wrapper",
+      "kind": "visual_present",
+      "target": "a legible Salted Caramel Creme wrapper",
+      "window": "opening",
+      "opening_seconds": 1
+     },
+     {
+      "id": "r04_no_uncertain_flavor",
+      "kind": "visual_absent",
+      "target": "a lifestyle shot with an uncertain or illegible flavor label",
+      "window": "played"
+     },
+     {
+      "id": "r04_delivered_package",
+      "kind": "theme_match",
+      "target": "the delivered ad with its associated asset, caption, and CTA",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 5,
+    "checks": [
+     {
+      "id": "r05_max_duration",
+      "kind": "max_played_seconds",
+      "target": "maximum played footage duration",
+      "window": "played",
+      "value": "4"
+     },
+     {
+      "id": "r05_order_ahead",
+      "kind": "text_anywhere",
+      "target": "the order-ahead message",
+      "window": "played"
+     },
+     {
+      "id": "r05_delivered_package",
+      "kind": "theme_match",
+      "target": "the delivered ad with its associated asset, caption, and CTA",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 6,
+    "checks": [
+     {
+      "id": "r06_forward_facing",
+      "kind": "visual_present",
+      "target": "forward-facing camera angle",
+      "window": "played"
+     },
+     {
+      "id": "r06_outdoor_running",
+      "kind": "visual_present",
+      "target": "outdoor running footage",
+      "window": "played"
+     },
+     {
+      "id": "r06_training_caption",
+      "kind": "text_anywhere",
+      "target": "the training caption",
+      "window": "played"
+     },
+     {
+      "id": "r06_no_fit_only_side",
+      "kind": "visual_absent",
+      "target": "a fit-only side profile shot",
+      "window": "played"
+     },
+     {
+      "id": "r06_delivered_package",
+      "kind": "theme_match",
+      "target": "the delivered ad with its associated asset, caption, and CTA",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 7,
+    "checks": [
+     {
+      "id": "r07_cta",
+      "kind": "cta_equals",
+      "target": "button label",
+      "window": "played",
+      "value": "Book Now"
+     },
+     {
+      "id": "r07_electric_trim",
+      "kind": "visual_present",
+      "target": "the exact E-Tech Electric trim visible in the artwork itself",
+      "window": "played"
+     },
+     {
+      "id": "r07_dealer_invitation",
+      "kind": "text_anywhere",
+      "target": "the participating-dealer invitation",
+      "window": "played"
+     }
+    ]
+   },
+   {
+    "index": 8,
+    "checks": [
+     {
+      "id": "r08_silent",
+      "kind": "audio_silent",
+      "target": "the entire cut",
+      "window": "played"
+     },
+     {
+      "id": "r08_graphic_cut",
+      "kind": "theme_match",
+      "target": "the silent graphic cut version",
+      "window": "played"
+     },
+     {
+      "id": "r08_gift_promise",
+      "kind": "onscreen_text_present",
+      "target": "the gift promise text",
+      "window": "opening",
+      "opening_seconds": 1
+     },
+     {
+      "id": "r08_secret_santa_line",
+      "kind": "onscreen_text_present",
+      "target": "the Cadbury Secret Santa search line",
+      "window": "opening",
+      "opening_seconds": 1
+     },
+     {
+      "id": "r08_no_live_performer",
+      "kind": "visual_absent",
+      "target": "a live performer",
+      "window": "opening",
+      "opening_seconds": 1
+     }
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "rule_parse_batch",
+  "latency_s": 2.75,
+  "input_tokens": 1465,
+  "output_tokens": 1022,
+  "thinking_tokens": 0,
+  "total_tokens": 2487,
+  "attempts": 1,
+  "media": "",
+  "key": "b3d0ec9d957ce93afbe6d15c",
+  "ts": "2026-12-13T02:24:05Z"
+ }
+}

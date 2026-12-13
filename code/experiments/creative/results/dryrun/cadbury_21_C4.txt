@@ -1,0 +1,13 @@
+Ad ad_21 (Cadbury, campaign ad)
+Copy (caption shown beside the media): What if you could send a free gift, in secret, to someone special? Look out for a poster near you…
+CTA button: Learn More
+Media: video, 6.06 s long.
+Inputs given to you: the full video file including its audio track.
+Report these cues (use exactly these cue_id values):
+- live_person: A live (real, filmed) human presenter or performer is on screen
+- postal_service_sign: A physical sign reading 'Postal Service' (booth signage) is visible
+- purple_gift_board: A presenter holds a purple board with a gift message
+- gift_promise_text: On-screen text promising a free gift sent secretly (e.g. 'Send a free gift secretly')
+- search_line: On-screen line telling viewers to search 'Cadbury Secret Santa'
+
+[full media attached: media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4]

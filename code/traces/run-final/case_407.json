@@ -1,0 +1,186 @@
+{
+ "case_id": "case_407",
+ "request": {
+  "case_id": "case_407",
+  "campaign_id": "campaign_11",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would a delivery promise callout help late gift shoppers? Placement approval requires the shipped creative to use Country Home play-focused creative. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": "125",
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": "26.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {
+  "*": 26.0
+ },
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_50",
+   "scope_id": "scope_1279",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2235"
+   ],
+   "spend": 686.49,
+   "outcome_reports": [
+    "outcome-report_4697"
+   ],
+   "outcomes": 77,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2263"
+   ],
+   "sec": [
+    21,
+    364
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 1.9162842867339656,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_51",
+   "scope_id": "scope_1279",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2236"
+   ],
+   "spend": 686.49,
+   "outcome_reports": [
+    "outcome-report_4699"
+   ],
+   "outcomes": 77,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2264"
+   ],
+   "sec": [
+    21,
+    427
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 1.9162842867339656,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_53",
+   "scope_id": "scope_1280",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2237"
+   ],
+   "spend": 758.31,
+   "outcome_reports": [
+    "outcome-report_4701"
+   ],
+   "outcomes": 119,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2265"
+   ],
+   "sec": [
+    49,
+    805
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 3.0801255423243794,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_51",
+   "scope_id": "scope_1279",
+   "why": "creative rule fails: theme_match 'Country Home play-focused creative' -> fail (Copy mentions 'Country Home playset' but the visuals are holiday/winter-themed (snow, Christmas tree, piano) and focus on product display rather than play. (side-by-side comparison))"
+  },
+  {
+   "ad_id": "ad_53",
+   "scope_id": "scope_1280",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_50",
+   "scope_id": "scope_1279",
+   "usd": 125.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_50@scope_1279: $125 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {
+  "ad_50@scope_1279": {
+   "status": "verified_pass",
+   "window": [
+    0.0,
+    15.02
+   ],
+   "checks": [
+    {
+     "source": "case_407",
+     "rule": "The shipped creative must use Country Home play-focused creative.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "Country Home play-focused creative",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "Copy names the 'Cozy Cottage playset' and frames show a child actively playing with the house and figures, fitting a Country Home play-focused creative. (side-by-side comparison)",
+     "method": "gemini:C4"
+    }
+   ]
+  },
+  "ad_51@scope_1279": {
+   "status": "verified_fail",
+   "window": [
+    0.0,
+    30.02
+   ],
+   "checks": [
+    {
+     "source": "case_407",
+     "rule": "The shipped creative must use Country Home play-focused creative.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "Country Home play-focused creative",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "Copy mentions 'Country Home playset' but the visuals are holiday/winter-themed (snow, Christmas tree, piano) and focus on product display rather than play. (side-by-side comparison)",
+     "method": "gemini:C4"
+    }
+   ]
+  }
+ },
+ "ambiguity": null
+}

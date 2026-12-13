@@ -1,0 +1,44 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no on-screen text in the image displaying the ad copy about planning an AI factory or reading the NVIDIA DGX guide."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "There is no on-screen text in the image displaying a message about cost and capacity sizing."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0,
+    "end_s": 0,
+    "subject_facing": "side_profile",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_image_frames",
+  "latency_s": 1.43,
+  "input_tokens": 1103,
+  "output_tokens": 213,
+  "thinking_tokens": 0,
+  "total_tokens": 1316,
+  "attempts": 1,
+  "media": "ad_46:image:frames",
+  "key": "96656f761679733bbc029831",
+  "ts": "2026-12-13T02:08:29Z"
+ }
+}

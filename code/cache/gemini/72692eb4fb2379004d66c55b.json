@@ -1,0 +1,72 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      20.7,
+      24.5
+     ]
+    ],
+    "evidence": "The on-screen text reads 'Start selling in minutes with payment links'."
+   },
+   {
+    "id": "t2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video only shows a solid purple background with text; there is no visual of an example checkout."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video only shows a solid purple background with text; there is no visual of a payment-method list."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video only shows a solid purple background with text; there is no visual of a checkout capture."
+   },
+   {
+    "id": "t5",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      20.7,
+      24.5
+     ]
+    ],
+    "evidence": "The entire clip consists of a solid purple title card with text about payment links."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 20.7,
+    "end_s": 24.5,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 1.97,
+  "input_tokens": 10555,
+  "output_tokens": 434,
+  "thinking_tokens": 0,
+  "total_tokens": 10989,
+  "attempts": 1,
+  "media": "ad_204:video:frames",
+  "key": "72692eb4fb2379004d66c55b",
+  "ts": "2026-12-13T02:22:57Z"
+ }
+}

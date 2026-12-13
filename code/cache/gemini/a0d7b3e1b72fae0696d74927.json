@@ -1,0 +1,77 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "chk-1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      7.2,
+      11.6
+     ]
+    ],
+    "evidence": "The ad copy 'Check which of your household\u2019s unlocked phones qualify' combined with visuals of hands holding various personal phones indicates a bring-your-own-phone offer rather than a priced device bundle."
+   },
+   {
+    "id": "chk-2",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The exact phrase 'Same phones' does not appear anywhere in the on-screen text."
+   },
+   {
+    "id": "chk-3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      7.2,
+      11.6
+     ]
+    ],
+    "evidence": "The ad copy text 'Check which of your household\u2019s unlocked phones qualify before transferring four lines.' is provided."
+   },
+   {
+    "id": "chk-4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy text does not contain any device price, monthly price, or dollar amount."
+   },
+   {
+    "id": "chk-5",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      7.7,
+      11.6
+     ]
+    ],
+    "evidence": "The text '$25 mo per line' is clearly visible on screen starting at 7.70 s."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 7.2,
+    "end_s": 11.6,
+    "subject_facing": "no_person",
+    "framing": "close_up"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.66,
+  "input_tokens": 6873,
+  "output_tokens": 485,
+  "thinking_tokens": 0,
+  "total_tokens": 7358,
+  "attempts": 1,
+  "media": "ad_197:video:frames",
+  "key": "a0d7b3e1b72fae0696d74927",
+  "ts": "2026-12-13T02:21:14Z"
+ }
+}

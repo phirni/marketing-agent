@@ -1,0 +1,83 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "A woman in pink workout attire and a hydration vest is seen jogging down a residential street throughout the clip."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "A blue open-ear clip style earbud is clearly visible clipped onto her left ear in all frames."
+   },
+   {
+    "id": "t3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The camera angle is primarily front-facing or three-quarter, not a dedicated side profile shot focused only on the fit."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The runner is moving towards the camera or sideways relative to the camera, not running away from the camera in a forward-facing direction."
+   },
+   {
+    "id": "t5",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The subject is facing mostly towards the camera or at a three-quarter angle, never in a strict 90-degree side-on profile view."
+   },
+   {
+    "id": "t6",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "On-screen text reads 'Signed up for a 5K with my runner sister... accidentally joined training camp'."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 0.4,
+    "end_s": 4.4,
+    "subject_facing": "three_quarter",
+    "framing": "medium"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.29,
+  "input_tokens": 10587,
+  "output_tokens": 407,
+  "thinking_tokens": 0,
+  "total_tokens": 10994,
+  "attempts": 1,
+  "media": "ad_200:video:frames",
+  "key": "8e1e11a6ef82e247a6610a61",
+  "ts": "2026-12-13T02:27:03Z"
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "chk_1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.3
+     ]
+    ],
+    "evidence": "The runner is consistently facing forward toward the camera in all frames."
+   },
+   {
+    "id": "chk_2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.3
+     ]
+    ],
+    "evidence": "The background shows an outdoor residential street with houses, trees, and a clear blue sky."
+   },
+   {
+    "id": "chk_3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The runner is framed facing the camera for the majority of the video, not exclusively in side-profile."
+   },
+   {
+    "id": "chk_4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The ad copy text mentions an 'everyday workout' but does not contain the word 'training'."
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.94,
+  "input_tokens": 10131,
+  "output_tokens": 315,
+  "thinking_tokens": 0,
+  "total_tokens": 10446,
+  "attempts": 1,
+  "media": "ad_200:video:frames",
+  "key": "dbce57952a05c5ffedcf17b0",
+  "ts": "2026-12-13T02:00:41Z"
+ }
+}

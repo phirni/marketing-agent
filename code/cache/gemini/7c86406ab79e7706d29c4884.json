@@ -1,0 +1,59 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "check_2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.834,
+      4.805
+     ]
+    ],
+    "evidence": "The sign held by the performer displays the text 'Send a free gift secretly'."
+   },
+   {
+    "id": "check_3",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No search bar or search line text for 'Cadbury Secret Santa' appears on screen."
+   },
+   {
+    "id": "check_4",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.367,
+      4.872
+     ]
+    ],
+    "evidence": "A live-action performer in postal service uniform appears behind the booth window."
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [
+    [
+     1.001,
+     3.871
+    ]
+   ],
+   "music": "yes"
+  }
+ },
+ "usage": {
+  "model": "gemini-3.8-flash",
+  "purpose": "observe_video_C4",
+  "latency_s": 3.22,
+  "input_tokens": 2074,
+  "output_tokens": 259,
+  "thinking_tokens": 0,
+  "total_tokens": 2333,
+  "input_by_modality": {
+   "VIDEO": 1734,
+   "TEXT": 340
+  },
+  "media": "ad_21:video:C4",
+  "key": "7c86406ab79e7706d29c4884",
+  "ts": "2026-12-13T01:26:59Z"
+ }
+}

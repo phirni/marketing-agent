@@ -1,0 +1,72 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "t1",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The video shows the main automation execution view with a sidebar and run button, but no setup dialog or modal is present."
+   },
+   {
+    "id": "t2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      10.2,
+      11.5
+     ]
+    ],
+    "evidence": "The text 'Release notes draft \u2014 August 17\u201321, 2026' and 'Highlights' becomes visible as the document scrolls into view."
+   },
+   {
+    "id": "t3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      8.7,
+      11.5
+     ]
+    ],
+    "evidence": "The generated release notes text is displayed directly in the main content area without any overlaying setup dialog."
+   },
+   {
+    "id": "t4",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "The screen displays the generated notes as the result, not a setup modal."
+   },
+   {
+    "id": "t5",
+    "observed": "no",
+    "intervals_s": [],
+    "evidence": "No setup dialog is visible, so there are no trigger fields shown."
+   }
+  ],
+  "shots": [
+   {
+    "start_s": 8.7,
+    "end_s": 11.6,
+    "subject_facing": "no_person",
+    "framing": "product_only"
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "no"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.08,
+  "input_tokens": 5574,
+  "output_tokens": 446,
+  "thinking_tokens": 0,
+  "total_tokens": 6020,
+  "attempts": 1,
+  "media": "ad_203:video:frames",
+  "key": "c290cc601ef2b8ce10892530",
+  "ts": "2026-12-13T02:22:54Z"
+ }
+}

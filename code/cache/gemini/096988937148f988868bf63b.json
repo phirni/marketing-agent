@@ -1,0 +1,57 @@
+{
+ "response": {
+  "observations": [
+   {
+    "id": "chk_1",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "The camera captures the wearer from a side-on profile angle throughout the entire clip."
+   },
+   {
+    "id": "chk_2",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "A blue open-ear clip device is clearly visible attached to the wearer's ear in all frames."
+   },
+   {
+    "id": "chk_3",
+    "observed": "yes",
+    "intervals_s": [
+     [
+      0.4,
+      4.4
+     ]
+    ],
+    "evidence": "The wearer is shown jogging down a residential street, indicating continuous physical motion."
+   }
+  ],
+  "audio": {
+   "speech_intervals_s": [],
+   "music": "unclear"
+  }
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "observe_video_frames",
+  "latency_s": 2.37,
+  "input_tokens": 10114,
+  "output_tokens": 276,
+  "thinking_tokens": 0,
+  "total_tokens": 10390,
+  "attempts": 1,
+  "media": "ad_200:video:frames",
+  "key": "096988937148f988868bf63b",
+  "ts": "2026-12-13T02:00:45Z"
+ }
+}
