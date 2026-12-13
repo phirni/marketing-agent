@@ -126,3 +126,21 @@ tool=Lor (Mirendil), web app interface
 model=anthropic/claude-opus-5-5
 Kept separate: ab-test_161 assignment wording rule (Python calls it unrandomized only because the word "random" is absent).
 Note: summarized; no credentials appear in this log. The session export is taken before this turn's final reply.
+
+## [2026-12-13T09:25:00Z] Candidate v4: general fixes for test cost, unsupported-treatment fallback, conflicting recommendations
+
+User Prompt:
+Please fix the underlying logic. Use case_182, case_612, and case_459 as regression fixtures only. No case-ID branches, hardcoded dollar amounts or copy, or manual edits to output.csv. Add a check with different fee values to prove the cost fix generalizes, including an all-in quote where the fee must not be added again. Regenerate the full output through the normal pipeline. If the creative fallback can't produce a specific, supported treatment, make that limitation clear in the answer.
+
+Agent Response Summary:
+Cost rule moved into tests_design.slot_cost: a quoted slot total is all-in; otherwise 2 x per-arm + one-time fee counted once, with the fee taken from slot terms, else the request/signed note ("no setup charge" = 0); cost_basis shown in output. tests/test_test_costs.py checks 10 synthetic fee/quote cases. Rejected treatment designs are now published as "Treatment: not specified" with limitation and next_step. Recommendations that call a test-fixed element "the one to isolate" are dropped. Feasibility sentence is appended only when the prose lacks a blocker statement. Internal generated_by field removed. Full regeneration run-final-v4 (8 new Qwen calls): allocations and decision metrics identical to baseline A in 500/500; test costs changed in 4 cases (case_121 54->60, case_153 48->60, case_182 48->60, case_414 54->60; fits_budget unchanged); one treatment marked unspecified (case_153); samples 37/37; evaluator PASS 486 / WARN 14 / FAIL 0; cache-only rerun byte-identical under two hash seeds.
+
+Actions:
+- Changed: agent/tests_design.py, agent/treatment.py, agent/compose.py, main.py, README
+- New: code/tests/test_test_costs.py
+- Tag: candidate-v4
+
+Context:
+tool=Lor (Mirendil), web app interface
+model=anthropic/claude-opus-5-5
+Note: summarized; no credentials appear in this log. The session export is taken before this turn's final reply.

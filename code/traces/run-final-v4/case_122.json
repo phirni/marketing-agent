@@ -1,0 +1,145 @@
+{
+ "case_id": "case_122",
+ "request": {
+  "case_id": "case_122",
+  "campaign_id": "campaign_22",
+  "question": "CHAGEE wants to know whether a larger product crop helps people place and collect an oolong tiramisu drink order. Design a test for the next pickup flight. Use the mature evidence to fund the approved rollout placements in Los Angeles and Orange County up to their applicable caps. Assess a separate test slot in Los Angeles using the balance after those rollout allocations. A useful comparison requires at least $27 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-22",
+  "decision_deadline": "2026-07-24",
+  "budget_usd": "176",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_101",
+   "scope_id": "scope_325",
+   "eligible": true,
+   "scope_cap": 86.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_809"
+   ],
+   "spend": 106.0,
+   "outcome_reports": [
+    "outcome-report_1617"
+   ],
+   "outcomes": 28,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_878"
+   ],
+   "sec": [
+    6,
+    56
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": false,
+   "efficiency": 0.2641509433962264,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_102",
+   "scope_id": "scope_325",
+   "eligible": true,
+   "scope_cap": 86.0,
+   "limit_id": "ad-limit_67",
+   "pair_cap": 68.0,
+   "deliveries": [
+    "delivery_807"
+   ],
+   "spend": 106.0,
+   "outcome_reports": [
+    "outcome-report_1613"
+   ],
+   "outcomes": 21,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_876"
+   ],
+   "sec": [
+    2,
+    48
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.19811320754716982,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_101",
+   "scope_id": "scope_326",
+   "eligible": true,
+   "scope_cap": 71.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_808"
+   ],
+   "spend": 106.0,
+   "outcome_reports": [
+    "outcome-report_1615"
+   ],
+   "outcomes": 15,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_877"
+   ],
+   "sec": [
+    3,
+    45
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.14150943396226415,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_101",
+   "scope_id": "scope_325",
+   "why": "secondary metric misses the limit"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_102",
+   "scope_id": "scope_325",
+   "usd": 68.0,
+   "reason": "stopped by ad limit ad-limit_67",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_101",
+   "scope_id": "scope_326",
+   "usd": 71.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  }
+ ],
+ "unallocated": 37.0,
+ "blockers": [
+  "ad_102@scope_325: $68 stopped by ad limit ad-limit_67",
+  "ad_101@scope_326: $71 stopped by placement cap"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_102\", \"B: ad_102 with a\"], \"varied\": [\"a\"], \"held_fixed\": [\"audience (Los Angeles adults in participating shops\\u2019 pickup areas)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per fulfilled paid featured tiramisu drink order falls and paid pickup cancellation rate stays <= 8%; otherwise keep A.\", \"affects_todays_allocation\": false, \"slot\": \"Separate test slot \\u2014 Los Angeles\", \"estimated_cost_usd\": 54.0, \"cost_basis\": \"2 x $27 per arm + $0 one-time (no fee stated)\", \"available_for_test_usd\": 37.0, \"fits_budget\": false, \"shortfall_usd\": 17.0, \"blockers\": [\"costs $54 vs $37 available (short $17)\"]}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Fund the approved rollout placements (ad_102 in scope_325 at $68, ad_101 in scope_326 at $71) up to their caps; the $37 unallocated balance falls $17 short of the $54 needed for a two-arm test in Los Angeles at the $27-per-arm minimum. The larger-product-crop test cannot run today \\u2014 revisit when the unallocated balance reaches $54 or a new budget cycle opens.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The only evidence is that ad_102 outperforms ad_101 on cost per outcome in scope_325 ($5.05 vs $3.79) and ad_101 is excluded in scope_325 for a cancellation rate above 8%. Nothing yet speaks to whether a larger product crop improves fulfilled paid featured tiramisu drink orders.\", \"control\": \"ad_102 as it runs today: copy \\\"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\\\" with the current media image at its existing crop/framing.\", \"treatment\": \"Same ad_102 copy and CTA, but the media image is re-cropped to a larger product crop \\u2014 the tiramisu drink fills approximately 70\\u201380% of the frame (vs. the current framing), with the cup centered and no additional scene changes.\", \"changed_element\": \"the crop/framing of the product\", \"held_fixed\": [\"copy text\", \"CTA label\", \"brand identity and visual style\", \"offer terms (eligibility, price, quantity)\", \"placement geography (Los Angeles test slot)\"], \"success_rule\": \"Cost per fulfilled paid featured tiramisu drink order in the treatment arm is at least 15% lower than in the control arm, with each order ID counted once.\", \"guardrail\": \"Paid pickup cancellation rate in the treatment arm must remain at or below 8%.\", \"citations\": [{\"source_id\": \"ad_102 in scope_325\", \"supports\": \"Eligible control candidate with $5.05 cost per outcome and 4.17% cancellation rate; selected as the base ad for the test.\"}, {\"source_id\": \"ad_101 in scope_325\", \"supports\": \"Excluded due to 10.71% cancellation rate exceeding the 8% guardrail; not used as control.\"}, {\"source_id\": \"ad_101 in scope_326\", \"supports\": \"Eligible rollout placement funded at $71; separate from the test slot.\"}, {\"source_id\": \"ad_105\", \"supports\": \"Peer format reference only (Gong cha Vietnam); no benchmark borrowed.\"}]}, \"violations\": [\"The treatment states a number ('80%') that is not in the client's copy or the observed creative.\"]}, {\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Fund the approved rollout placements: ad_102 in scope_325 up to $68 and ad_101 in scope_326 up to $71, leaving $37 unallocated. The larger-product-crop test in Los Angeles is not runnable today because the separate test slot requires $54 ($27 per arm) but only $37 remains after rollout allocations \\u2014 a $17 shortfall. Revisit once additional budget frees up or the review date arrives.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The test would compare a larger product crop against the current ad_102 creative to determine whether a tighter visual focus on the tiramisu drink improves fulfilled paid order cost.\", \"control\": \"ad_102 as it runs today: copy 'Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.' with the current media image at its existing crop/framing.\", \"treatment\": \"ad_102 with one change: the product crop/framing is tightened so the tiramisu drink fills a larger portion of the image frame, making the drink the dominant visual element. All copy and CTA remain identical to control.\", \"changed_element\": \"the crop/framing of the product\", \"held_fixed\": [\"copy text\", \"CTA\", \"branding\", \"offer terms\", \"placement type\"], \"success_rule\": \"cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order is lower for the treatment arm than for the control arm at statistical significance.\", \"guardrail\": \"paid_pickup_cancellation_rate must remain at or below 8% in the treatment arm.\", \"citations\": [{\"source_id\": \"ad_102 in scope_325\", \"supports\": \"Eligible candidate with $5.05 cost per outcome and 4.17% cancellation rate; selected as control basis.\"}, {\"source_id\": \"ad_101 in scope_326\", \"supports\": \"Eligible candidate funded in rollout at $7.07 cost per outcome.\"}, {\"source_id\": \"FEASIBILITY\", \"supports\": \"Test slot in Los Angeles costs $54 vs $37 available; short $17.\"}]}, \"violations\": []}], \"flags\": [\"dropped citations not in the brief\"], \"trust\": {}, \"feasibility\": \"Not runnable today: Separate test slot \\u2014 Los Angeles costs $54 vs $37 available (short $17).\"}}"
+ ]
+}

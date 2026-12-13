@@ -1,0 +1,318 @@
+{
+ "case_id": "case_394",
+ "request": {
+  "case_id": "case_394",
+  "campaign_id": "campaign_03",
+  "question": "Seattle is reopening its pickup placement. Which of the delivered Starbucks cuts should run next, and what did the comparison actually establish? Check what played in the placement and the current creative handoff. Credit one first paid app order after an attributed new install, once a participating store fulfills it. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-06-05",
+  "decision_deadline": "2026-06-07",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_12",
+   "scope_id": "scope_895",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1688"
+   ],
+   "spend": 312.12,
+   "outcome_reports": [
+    "outcome-report_3548"
+   ],
+   "outcomes": 44,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1757"
+   ],
+   "sec": [
+    21,
+    321
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.14097142124823786,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_13",
+   "scope_id": "scope_895",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1687"
+   ],
+   "spend": 312.12,
+   "outcome_reports": [
+    "outcome-report_3546"
+   ],
+   "outcomes": 76,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1756"
+   ],
+   "sec": [
+    8,
+    156
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2434960912469563,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_192",
+   "scope_id": "scope_896",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": "ad-limit_777",
+   "pair_cap": 130.0,
+   "deliveries": [
+    "delivery_1689"
+   ],
+   "spend": 593.44,
+   "outcome_reports": [
+    "outcome-report_5220"
+   ],
+   "outcomes": 28,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1758"
+   ],
+   "sec": [
+    16,
+    312
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.04718252898355351,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_193",
+   "scope_id": "scope_896",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": "ad-limit_778",
+   "pair_cap": 130.0,
+   "deliveries": [
+    "delivery_1690"
+   ],
+   "spend": 593.44,
+   "outcome_reports": [
+    "outcome-report_5221"
+   ],
+   "outcomes": 38,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1759"
+   ],
+   "sec": [
+    35,
+    535
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.06403343219196549,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_12",
+   "scope_id": "scope_897",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1692"
+   ],
+   "spend": 589.56,
+   "outcome_reports": [
+    "outcome-report_3556"
+   ],
+   "outcomes": 124,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1761"
+   ],
+   "sec": [
+    12,
+    200
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.21032634507090034,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_13",
+   "scope_id": "scope_897",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1691"
+   ],
+   "spend": 832.32,
+   "outcome_reports": [
+    "outcome-report_3554"
+   ],
+   "outcomes": 88,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1760"
+   ],
+   "sec": [
+    28,
+    380
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.10572856593617838,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_12",
+   "scope_id": "scope_895",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_13",
+   "scope_id": "scope_895",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_192",
+   "scope_id": "scope_896",
+   "why": "creative rule fails: visual_present 'working pickup-time selector visible' -> fail (While a person is holding a phone in the second shot, the screen is not visible to the camera, so no working pickup-time selector can be seen. (frames checked 0.00-3.90s))"
+  },
+  {
+   "ad_id": "ad_12",
+   "scope_id": "scope_897",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_13",
+   "scope_id": "scope_897",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_193",
+   "scope_id": "scope_896",
+   "usd": 130.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_193@scope_896: $130 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_394"
+ ],
+ "creative": {
+  "ad_192@scope_896": {
+   "status": "verified_fail",
+   "window": [
+    0.0,
+    3.9
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_777",
+     "rule": "Publisher clearance now requires a visible working pickup-time selector. The full-length presentation is approved for this slot.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "working pickup-time selector visible",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "While a person is holding a phone in the second shot, the screen is not visible to the camera, so no working pickup-time selector can be seen. (frames checked 0.00-3.90s)",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_777",
+     "rule": "Publisher clearance now requires a visible working pickup-time selector. The full-length presentation is approved for this slot.",
+     "check": {
+      "id": "c2",
+      "kind": "media_type",
+      "target": "full-length presentation approved",
+      "window": "played",
+      "value": "video"
+     },
+     "result": "pass",
+     "evidence": "rule names no media format (check not applicable)",
+     "method": "python"
+    }
+   ]
+  },
+  "ad_193@scope_896": {
+   "status": "verified_pass",
+   "window": [
+    0.0,
+    10.005
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_778",
+     "rule": "Publisher clearance now requires a visible working pickup-time selector. The full-length presentation is approved for this slot.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "working pickup-time selector visible",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "A UI element labeled 'Pickup time' with a selector showing '3-6 mins or schedule' and a dropdown list of times is visible. at 5.00-7.50s",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_778",
+     "rule": "Publisher clearance now requires a visible working pickup-time selector. The full-length presentation is approved for this slot.",
+     "check": {
+      "id": "c2",
+      "kind": "media_type",
+      "target": "full-length presentation approved",
+      "window": "played",
+      "value": "video"
+     },
+     "result": "pass",
+     "evidence": "rule names no media format (check not applicable)",
+     "method": "python"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_193\", \"B: ad_193 with one follow-up\"], \"varied\": [\"one follow-up\"], \"held_fixed\": [\"audience (Seattle iPhone users who viewed the pickup menu near work)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per first fulfilled attributed app order falls and seven day uninstall rate stays <= 10%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Run ad_193 in the Seattle pickup placement today at $130; it is the only eligible creative and delivered $15.62 per outcome with a 6.54% uninstall rate. The completed comparison is a full-version result (CTA and presentation both differ), so it supports ad_193 as the better overall package but does not isolate which element drove the gain; the proposed test below isolates one element on the rollout-ready creative.\", \"what_comparison_supports\": \"The completed comparison (ab-test_394) is a full-version comparison: ad_193 and ad_192 differ in both CTA label ('Install Now' vs. 'Learn More') and video presentation (10.01 s vs. 3.90 s played window, different scene order). It establishes that the ad_193 package as a whole delivered a lower cost per outcome ($15.62 vs. $21.19) and more outcomes (38 vs. 28) at equal spend, with both arms meeting the uninstall guardrail. It does not isolate whether the CTA change, the scene order, or the longer presentation drove the difference. Additionally, ad_192 fails the creative rule (no working pickup-time selector visible in its 0.00\\u20133.90 s window), making it ineligible regardless of performance.\", \"control\": \"ad_193 as it runs today: video 0.00\\u201310.01 s; scene order video-segment_513 (0.00\\u20133.20 s, 10 505\\u21928 298 plays, 46 CTA clicks) \\u2192 video-segment_514 (3.20\\u20137.10 s, 8 298\\u21926 513 plays, 78 CTA clicks, pickup-time selector UI visible at 5.00\\u20137.50 s) \\u2192 video-segment_515 (7.10\\u201310.01 s, 6 513\\u21925 777 plays, 62 CTA clicks); copy 'Order in the Starbucks app and choose a pickup time at a participating store.'; CTA 'Install Now'.\", \"treatment\": \"Same ad_193 video with one change: reorder the three segments so the pickup-time-selector scene leads. New scene order: video-segment_514 (3.20\\u20137.10 s, pickup-time selector UI) plays first (0.00\\u20133.90 s), followed by video-segment_513 (0.00\\u20133.20 s) second (3.90\\u20137.10 s), followed by video-segment_515 (7.10\\u201310.01 s) third (7.10\\u201310.01 s). Copy, CTA label, offer, destination, audience, and placement are identical to the control.\", \"changed_element\": \"Scene order inside the played window: move the pickup-time-selector segment (video-segment_514) from second position to first position.\", \"held_fixed\": [\"CTA label 'Install Now'\", \"Caption copy 'Order in the Starbucks app and choose a pickup time at a participating store.'\", \"Offer (first paid app order at a participating store)\", \"Destination (Starbucks app)\", \"Audience (eligible randomized audience in scope_896)\", \"Placement (Seattle pickup placement)\", \"Total video duration 10.01 s\", \"All three video segments and their content\"], \"success_rule\": \"cost_per_outcome on first_fulfilled_attributed_app_order is lower in the treatment arm than in the control arm at statistical significance (p < 0.05).\", \"guardrail\": \"seven_day_uninstall_rate \\u2264 10% in the treatment arm.\", \"citations\": [{\"source_id\": \"ab-test_394\", \"supports\": \"Full-version comparison result: ad_193 $15.62/outcome vs. ad_192 $21.19/outcome; both arms meet uninstall guardrail; scope is full_version so no single-element credit.\"}, {\"source_id\": \"ad_193\", \"supports\": \"Eligible creative; CTA 'Install Now'; copy line; 38 outcomes at $15.62 each; uninstall rate 6.54%.\"}, {\"source_id\": \"ad_192\", \"supports\": \"Excluded: creative rule fails (no working pickup-time selector visible in 0.00\\u20133.90 s window); CTA 'Learn More'; 28 outcomes at $21.19 each.\"}, {\"source_id\": \"video-segment_514\", \"supports\": \"Segment 3.20\\u20137.10 s contains the pickup-time selector UI (visible 5.00\\u20137.50 s per ad-limit_778 pass) and earned the most CTA clicks (78); proposed as the lead scene in the treatment.\"}, {\"source_id\": \"video-segment_513\", \"supports\": \"Segment 0.00\\u20133.20 s currently leads; earns 46 CTA clicks; proposed to move to second position in the treatment.\"}, {\"source_id\": \"video-segment_515\", \"supports\": \"Segment 7.10\\u201310.01 s currently closes; earns 62 CTA clicks; held in final position in the treatment.\"}, {\"source_id\": \"ad-limit_778\", \"supports\": \"Verified pass: pickup-time selector visible at 5.00\\u20137.50 s in ad_193, confirming the segment to be moved first contains the required visual.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {\"ab-test_394\": {\"assignment_clean\": true, \"scope\": \"full_version\"}}, \"feasibility\": null}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_193\", \"element\": \"CTA\", \"proposed_change\": \"Keep CTA 'Install Now' \\u2014 it is the winning arm and the only eligible creative.\", \"reference\": \"ad_193 CTA 'Install Now' delivered $15.62/outcome vs ad_192 'Learn More' at $21.19/outcome; ad_193 is the only verified_pass creative.\", \"source_id\": \"ab-test_394\", \"support\": \"hypothesis\", \"support_note\": \"Completed comparison ab-test_394 shows ad_193 (CTA 'Install Now') at $15.62/outcome vs ad_192 (CTA 'Learn More') at $21.19/outcome on identical spend ($593.44). Both arms met the uninstall limit. However, the trust check flags that the arms differ in both presentation and CTA, so the CTA effect is confounded with the presentation difference. The whole-version result is established; the isolated CTA effect is not. (Python: the comparison changed the whole version, so no single element is established.)\"}, {\"ad_variant_id\": \"ad_193\", \"element\": \"Video presentation / pickup-time selector visibility\", \"proposed_change\": \"Keep the 10.01s presentation that shows the 'Pickup time' UI selector with '3-6 mins or schedule' dropdown at 5.00\\u20137.50s.\", \"reference\": \"ad-limit_778 visual_present pass: 'A UI element labeled Pickup time with a selector showing 3-6 mins or schedule and a dropdown list of times is visible. at 5.00-7.50s'\", \"source_id\": \"ab-test_394\", \"support\": \"hypothesis\", \"support_note\": \"ad_193 passed the creative rule (ad-limit_778) by showing a working pickup-time selector at 5.00\\u20137.50s; ad_192 failed (ad-limit_777) because the phone screen was not visible to camera (0.00\\u20133.90s). The full-version comparison (ab-test_394) confirms ad_193's presentation delivered 26% lower cost_per_outcome ($15.62 vs $21.19) while meeting the uninstall limit. (Python: the comparison changed the whole version, so no single element is established.)\"}, {\"ad_variant_id\": \"ad_192\", \"element\": \"Entire creative\", \"proposed_change\": \"Retire ad_192. It fails the creative rule and is more expensive per outcome.\", \"reference\": \"ad-limit_777 verified_fail: 'the screen is not visible to the camera, so no working pickup-time selector can be seen' (0.00\\u20133.90s); $21.19/outcome vs $15.62.\", \"source_id\": \"ab-test_394\", \"support\": \"hypothesis\", \"support_note\": \"ad_192 fails the creative rule (visual_present 'working pickup-time selector visible') and cost $21.19/outcome vs ad_193's $15.62 in the completed comparison. No reason to run it. (Python: the comparison changed the whole version, so no single element is established.)\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_193\", \"element\": \"working pickup-time selector visible\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"A UI element labeled 'Pickup time' with a selector showing '3-6 mins or schedule' and a dropdown list of times is visibl\", \"source_id\": \"ad-limit_778\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [], \"answer_note\": \"The completed comparison (ab-test_394) established that the full ad_193 version \\u2014 10.01s presentation showing a working pickup-time selector UI at 5.00\\u20137.50s with CTA 'Install Now' \\u2014 outperformed ad_192 on cost_per_outcome ($15.62 vs $21.19, a 26% improvement) while both arms met the secondary limit (uninstall rates 6.54% and 5.13%, both <=10%). Because the trust check flags that the arms differ in both presentation and CTA, the comparison credits the whole version, not any single element. ad_193 is the only eligible creative and should continue running at the fixed $130/day allocation. ad_192 should be retired (creative rule fail + higher CPA). The proposed follow-up A/B test isolates the CTA element on the winning presentation to determine whether 'Install Now' is independently driving the advantage or whether the longer, selector-visible presentation is the primary driver.\"}}",
+  "{\"recs_dropped_conflict_with_test\": [{\"element\": \"CTA\", \"proposed_change\": \"Keep CTA 'Install Now' \\u2014 it is the winning arm and the only eligible creative.\"}]}"
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements (ad_54 in scope_307 at $60, ad_55 in scope_308 at $73) and launch the Northeast test slot at $60 ($30 per arm, covering the $24 minimum plus $12 setup) using the remaining $63. No completed comparison exists for the concrete cost-ownership example, so this test is needed to generate that evidence.",
+  "what_comparison_supports": "Nothing yet \u2014 no completed comparison in the brief addresses whether a concrete cost-ownership example improves clarity or demo attendance for finance teams.",
+  "control": "ad_54 (image): copy \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\"; CTA \"Learn More\"; media image.",
+  "treatment": "ad_54 (image) with the first sentence of the copy replaced by a concrete cost-ownership example: \"Your marketing team spent $12,400 on AI tokens last quarter \u2014 do you know which campaigns drove it? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\"; CTA \"Learn More\"; media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "second sentence of copy",
+   "offer terms",
+   "ad_54 in scope_307 rollout allocation ($60)",
+   "ad_55 in scope_308 rollout allocation ($73)"
+  ],
+  "success_rule": "Switch to the treatment if cost_per_outcome on attended_qualified_token_spend_demo is lower than the control arm's cost_per_outcome in the Northeast test slot.",
+  "guardrail": "qualified_demo_no_show_rate must remain at or below 20% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_54 in scope_307",
+    "supports": "Eligible control with $4.08 cost per outcome and 17.31% no-show rate, establishing the baseline for the test."
+   },
+   {
+    "source_id": "ad_55 in scope_308",
+    "supports": "Eligible rollout placement funded at $73 with $5.10 cost per outcome and 18.00% no-show rate."
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Northeast test slot costs $60 of $63 available, confirming the test is runnable today."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.19,
+  "input_tokens": 1404,
+  "output_tokens": 555,
+  "thinking_tokens": 0,
+  "total_tokens": 1959,
+  "attempts": 1,
+  "media": "",
+  "key": "f357fd476a1fa8003dab99b5",
+  "ts": "2026-12-13T09:15:45Z"
+ }
+}

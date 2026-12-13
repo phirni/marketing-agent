@@ -51,6 +51,26 @@ def trace_of(cp) -> dict:
     }
 
 
+def reconcile_recs(recs, comps):
+    """Drop recommendations that contradict the published test design (e.g. calling an element the one to test or
+    isolate while the proposed comparison holds that element fixed)."""
+    import re
+    fixed = " ".join(h.lower() for c in comps if c.get("status") == "proposed" for h in c.get("held_fixed", []))
+    if not fixed:
+        return recs, []
+    keep, dropped = [], []
+    for r in recs:
+        text = (r.get("proposed_change") or "") + " " + (r.get("support_note") or "")
+        el = re.findall(r"[a-z]{3,}", (r.get("element") or "").lower().replace("_", " "))
+        el = [w for w in el if w not in {"the", "and", "copy", "line", "text", "onscreen"}]
+        if re.search(r"isolat|follow-up test|should be tested|can be tested|test (it|this) next|element to test", text, re.I) \
+                and el and any(w in fixed for w in el):
+            dropped.append({"element": r.get("element"), "proposed_change": r.get("proposed_change")})
+            continue
+        keep.append(r)
+    return keep, dropped
+
+
 def fill_creative_answers(gem, ds, cp, comps, recs):
     """Answer genuine omissions only: the request asks for creative recommendations / a test and none was produced."""
     from agent.compose import ab_findings
@@ -173,6 +193,9 @@ def main(argv=None) -> int:
                 recs = recs + ca["recs"]
                 comps = comps + ca.get("comps", [])
                 cp.notes.append(json.dumps({"creative_answer": {k: v for k, v in ca.items() if k != "comps"}}, default=str))
+            recs, dropped = reconcile_recs(recs, comps)
+            if dropped:
+                cp.notes.append(json.dumps({"recs_dropped_conflict_with_test": dropped}))
         except Exception as e:  # noqa: BLE001
             from agent.gemini import QuotaExhausted
             if isinstance(e, QuotaExhausted):

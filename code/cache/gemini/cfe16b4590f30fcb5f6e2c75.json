@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The test is not runnable today: the Northeast Test Slot requires $60 ($24/arm + $12 setup) but only $43 is available after rollout allocations, leaving a $17 shortfall. Ramp should fund the approved rollout placements (ad_54 in scope_309 at $80; ad_55 in scope_310 at $73) and revisit the test once additional budget is available.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The trust check confirms no prior test of a concrete cost-ownership example has been run, so the question of whether it improves demo attendance is entirely unsettled.",
+  "control": "ad_54 (image): copy \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\" CTA \"Learn More\"; media image.",
+  "treatment": "ad_54 (image) with the first sentence of the copy replaced by a concrete cost-ownership example: \"When a marketing team's AI usage adds $4,200 to your monthly bill, who owns that cost? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\" CTA \"Learn More\"; media image unchanged.",
+  "changed_element": "First sentence of the copy \u2014 replaced with a concrete cost-ownership example to test whether specificity clarifies the offer.",
+  "held_fixed": [
+   "CTA label (\"Learn More\")",
+   "Media image",
+   "Second sentence of copy",
+   "Offer terms",
+   "Placement (Northeast test slot)"
+  ],
+  "success_rule": "Cost per attended qualified Token Spend Management demo is lower in the treatment arm than in the control arm.",
+  "guardrail": "Qualified demo no-show rate must remain at or below 20% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_54 in scope_309",
+    "supports": "Control baseline: $4.08 per outcome, 17.31% no-show rate (eligible)."
+   },
+   {
+    "source_id": "ad_55 in scope_309",
+    "supports": "Excluded due to 23.33% no-show rate exceeding the 20% guardrail."
+   },
+   {
+    "source_id": "ad_55 in scope_310",
+    "supports": "Eligible at $5.10 per outcome, 18.00% no-show rate."
+   },
+   {
+    "source_id": "TRUST CHECK",
+    "supports": "No completed comparison exists; the concrete cost-ownership test is entirely new."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.49,
+  "input_tokens": 1473,
+  "output_tokens": 565,
+  "thinking_tokens": 0,
+  "total_tokens": 2038,
+  "attempts": 1,
+  "media": "",
+  "key": "cfe16b4590f30fcb5f6e2c75",
+  "ts": "2026-12-13T09:15:41Z"
+ }
+}

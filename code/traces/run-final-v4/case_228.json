@@ -1,0 +1,217 @@
+{
+ "case_id": "case_228",
+ "request": {
+  "case_id": "case_228",
+  "campaign_id": "campaign_24",
+  "question": "The Northeast Lovable account must reserve one workspace creative. The edits came from the same master, so check the portion that actually ran and the current handoff. Explain what the readout supports and give a follow-up test for the eligible edit. Credit the first qualifying project publication after the assigned starter workflow works and the published URL is verified. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-02-06",
+  "decision_deadline": "2026-02-09",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_198",
+   "scope_id": "scope_1174",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": "ad-limit_814",
+   "pair_cap": 145.0,
+   "deliveries": [
+    "delivery_2091"
+   ],
+   "spend": 801.9,
+   "outcome_reports": [
+    "outcome-report_5233"
+   ],
+   "outcomes": 39,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2141"
+   ],
+   "sec": [
+    45,
+    612
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.048634493078937524,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_199",
+   "scope_id": "scope_1174",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": "ad-limit_813",
+   "pair_cap": 145.0,
+   "deliveries": [
+    "delivery_2090"
+   ],
+   "spend": 801.9,
+   "outcome_reports": [
+    "outcome-report_5232"
+   ],
+   "outcomes": 53,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2140"
+   ],
+   "sec": [
+    36,
+    558
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.06609302905599201,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_116",
+   "scope_id": "scope_1175",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2092"
+   ],
+   "spend": 541.75,
+   "outcome_reports": [
+    "outcome-report_4395"
+   ],
+   "outcomes": 85,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2142"
+   ],
+   "sec": [
+    50,
+    690
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.15689893862482696,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_199",
+   "scope_id": "scope_1174",
+   "why": "creative rule fails: visual_present 'populated weekly shift schedule visible to viewers' -> fail (No populated weekly shift schedule is visible in any of the frames; only the group chat and the prompt input box are shown. (frames checked 0.00-5.20s)); visual_absent 'only the prompt shown without the populated schedule' "
+  },
+  {
+   "ad_id": "ad_116",
+   "scope_id": "scope_1175",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_198",
+   "scope_id": "scope_1174",
+   "usd": 145.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_198@scope_1174: $145 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_228"
+ ],
+ "creative": {
+  "ad_198@scope_1174": {
+   "status": "verified_pass",
+   "window": [
+    6.3,
+    11.5
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_814",
+     "rule": "For the workflow-results slot, viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "populated weekly shift schedule visible to viewers",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "A weekly shift schedule titled 'This week' is clearly visible, showing staff members like Maya Chen and Leo Ramos with assigned shifts across days. at 6.30-11.40s",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_814",
+     "rule": "For the workflow-results slot, viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_absent",
+      "target": "only the prompt shown without the populated schedule",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "No prompt is shown in isolation; the video displays a fully populated weekly shift schedule with assigned staff and times. (frames checked 6.30-11.50s)",
+     "method": "gemini:C4"
+    }
+   ]
+  },
+  "ad_199@scope_1174": {
+   "status": "verified_fail",
+   "window": [
+    0.0,
+    5.2
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_813",
+     "rule": "For the workflow-results slot, viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "populated weekly shift schedule visible to viewers",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "No populated weekly shift schedule is visible in any of the frames; only the group chat and the prompt input box are shown. (frames checked 0.00-5.20s)",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_813",
+     "rule": "For the workflow-results slot, viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_absent",
+      "target": "only the prompt shown without the populated schedule",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "From 1.00 s to 5.20 s, the visual shows only the text prompt being typed into the 'Ask Lovable...' input box, without any populated schedule. at 1.00-5.20s",
+     "method": "gemini:C4"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_198\", \"B: ad_198 with one follow-up\"], \"varied\": [\"one follow-up\"], \"held_fixed\": [\"audience (Northeast First-time Lovable users checking whether their st)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per verified first published working project falls and post publish verification failure rate stays <= 10%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"ad_198 is the only eligible creative and can go live today at $20.56/outcome; its played window (6.30\\u201311.50s) passes the populated-schedule visual rule, showing staff members Maya Chen and Leo Ramos with assigned shifts. The completed comparison is a full-version readout \\u2014 ad_199's $15.13/outcome cannot be credited to any single element because the arms show entirely different presentations and played windows, and ad_199 fails the creative rule (no populated schedule visible in 0.00\\u20135.20s). The follow-up test below isolates scene timing within ad_198 to see if earlier schedule exposure improves cost_per_outcome.\", \"what_comparison_supports\": \"The full-version comparison (ab-test_228) supports that ad_199's presentation \\u2014 showing only the group chat and prompt input box without a populated schedule \\u2014 delivered a lower cost_per_outcome ($15.13 vs $20.56) and a lower post_publish_verification_failure_rate (6.45% vs 7.35%), but because the scope is full_version (different presentations and played windows), no single element can be credited. ad_199 is excluded from eligibility due to the creative rule failure on the populated weekly shift schedule visual.\", \"control\": \"ad_198 as it runs today: video showing the populated weekly shift schedule (titled 'This week', with staff Maya Chen and Leo Ramos and assigned shifts) in the 6.30\\u201311.50s played window, caption 'Build the assigned starter workflow, check that it works, and verify the URL after you publish.', CTA None.\", \"treatment\": \"ad_198 with one change: reorder the scene sequence so the populated weekly shift schedule (currently appearing at 6.30s) is moved to the opening of the video (0.00s), preceding the group-chat and prompt-input scenes. The schedule scene retains the same visual content \\u2014 'This week' title, Maya Chen and Leo Ramos with assigned shifts \\u2014 but now leads the video rather than appearing mid-playback. All other scenes, copy, CTA, and duration remain identical.\", \"changed_element\": \"The order/timing of the populated weekly shift schedule scene inside the played window (moved from 6.30s to 0.00s).\", \"held_fixed\": [\"CTA label (None)\", \"Caption copy ('Build the assigned starter workflow, check that it works, and verify the URL after you publish.')\", \"Audience (eligible randomized audience)\", \"Placement (scope_1174)\", \"Offer and destination\", \"Video duration and total scene count\", \"Visual content of each scene (same schedule, same group chat, same prompt input)\"], \"success_rule\": \"cost_per_outcome on verified_first_published_working_project drops below $20.56 (ad_198's current rate) with statistical confidence.\", \"guardrail\": \"post_publish_verification_failure_rate must remain at or below 10%.\", \"citations\": [{\"source_id\": \"ad_198\", \"supports\": \"Eligible creative; $20.56/outcome; passes populated-schedule visual rule at 6.30\\u201311.50s showing 'This week' schedule with Maya Chen and Leo Ramos.\"}, {\"source_id\": \"ad_199\", \"supports\": \"Excluded for creative rule failure \\u2014 no populated weekly shift schedule visible in 0.00\\u20135.20s; only group chat and prompt input box shown.\"}, {\"source_id\": \"ab-test_228\", \"supports\": \"Full-version comparison: ad_199 arm $15.13/outcome vs ad_198 arm $20.56/outcome; both arms meet the 10% failure-rate guardrail; scope is full_version so no single element can be credited.\"}, {\"source_id\": \"video-segment_549\", \"supports\": \"ad_198 segment 6.30\\u20137.96s: 17,299 plays, 13,666 completions, 67 CTA clicks \\u2014 early schedule exposure segment.\"}, {\"source_id\": \"video-segment_550\", \"supports\": \"ad_198 segment 7.96\\u20139.99s: 13,666 plays, 10,725 completions, 112 CTA clicks \\u2014 mid-video segment with highest CTA click count.\"}, {\"source_id\": \"video-segment_551\", \"supports\": \"ad_198 segment 9.99\\u201311.50s: 10,725 plays, 9,514 completions, 90 CTA clicks \\u2014 late-video segment.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {\"ab-test_228\": {\"assignment_clean\": true, \"scope\": \"full_version\"}}, \"feasibility\": null}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_198\", \"element\": \"visual_present: populated weekly shift schedule\", \"proposed_change\": \"Keep as-is. The weekly shift schedule titled 'This week' with staff Maya Chen and Leo Ramos is clearly visible at 6.30\\u201311.40s, satisfying the creative rule. This is the only eligible creative and must be reserved for the workspace slot.\", \"reference\": \"ad-limit_814: visual_present 'populated weekly shift schedule visible to viewers' -> pass at 6.30-11.40s\", \"source_id\": \"ad_198\", \"support\": \"hypothesis\", \"support_note\": \"ab-test_228 completed: ad_198 achieved $20.56/outcome with 7.35% failure rate (meets \\u226410%). ad_199 was cheaper ($15.13) but is excluded by creative rule failure. ad_198 is the only rollout-ready creative. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_199\", \"element\": \"visual_present: populated weekly shift schedule\", \"proposed_change\": \"Edit the 0.00\\u20135.20s segment to include the populated weekly shift schedule before the prompt-only frames. Currently only the group chat and 'Ask Lovable...' input box are shown (1.00\\u20135.20s), failing the visual_present rule. If the schedule were visible, ad_199's $15.13 cost_per_outcome (26% lower than ad_198) could make it the superior creative.\", \"reference\": \"ad-limit_813: visual_present fail \\u2014 'No populated weekly shift schedule is visible in any of the frames; only the group chat and the prompt input box are shown. (frames checked 0.00-5.20s)'\", \"source_id\": \"ad_199\", \"support\": \"hypothesis\", \"support_note\": \"ad_199 outperformed ad_198 on cost_per_outcome ($15.13 vs $20.56) but cannot be credited because the comparison is a full_version trust check and ad_199 fails the creative rule. A test with the schedule visible in the early segment would establish whether the cost advantage holds when the creative rule is satisfied.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_198\", \"element\": \"populated weekly shift schedule visible to viewers\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"A weekly shift schedule titled 'This week' is clearly visible, showing staff members like Maya Chen and Leo Ramos with a\", \"source_id\": \"ad-limit_814\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [], \"answer_note\": \"COMPLETED COMPARISONS (ab-test_228): Two arms from the same master video, different played windows. Arm 1 (ad_198, delivery_2091): played 6.30\\u201311.50s showing the populated weekly shift schedule titled 'This week' with staff Maya Chen and Leo Ramos \\u2014 39 outcomes, $20.56/outcome, 7.35% failure rate. Arm 2 (ad_199, delivery_2090): played 0.00\\u20135.20s showing only the group chat and 'Ask Lovable...' prompt input box \\u2014 53 outcomes, $15.13/outcome, 6.45% failure rate. What changed: the presentation (played window and visible content). Ad copy, CTA, audience, placement, offer, and destination were held fixed. RESULT: ad_199 was cheaper per outcome but is excluded because it fails the creative rule (no populated weekly shift schedule visible). Ad_198 is the only eligible creative and is reserved for the workspace slot today at $145/day. The follow-up test proposes editing ad_199's early segment to include the schedule visual, which could unlock its 26% cost advantage if the creative rule is then satisfied.\"}}",
+  "{\"recs_dropped_conflict_with_test\": [{\"element\": \"visual_present: populated weekly shift schedule\", \"proposed_change\": \"Keep as-is. The weekly shift schedule titled 'This week' with staff Maya Chen and Leo Ramos is clearly visible at 6.30\\u201311.40s, satisfying the creative rule. This is the only eligible creative and must be reserved for the workspace slot.\"}]}"
+ ]
+}

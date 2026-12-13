@@ -1,6 +1,6 @@
 # Token usage and cost report
 
-Run: `run-final-v3` (the run that wrote the submitted `output.csv`). Requests in the run: **500**.
+Run: `run-final-v4` (the run that wrote the submitted `output.csv`). Requests in the run: **500**.
 
 Allocation, metrics, limits, budgets and the evaluator are deterministic Python and use no model.
 The model is used only for (1) parsing placement-rule text into typed checks, (2) observing creatives
@@ -18,15 +18,15 @@ recommendations / missing test designs for requests that ask for them (validated
 | Modal (shared endpoint) | `Qwen/Qwen4-35B-A3B` | rule_parse_batch | 7 (0 / 7) | 8,585 | 4,050 | 0.0020 |
 | Modal (shared endpoint) | `Qwen/Qwen4-35B-A3B` | test_terms | 33 (0 / 33) | 18,488 | 4,818 | 0.0028 |
 | Modal (shared endpoint) | `Qwen/Qwen4-35B-A3B` | theme_compare | 20 (0 / 20) | 25,777 | 2,197 | 0.0023 |
-| Modal (shared endpoint) | `Qwen/Qwen4-35B-A3B` | treatment_design | 198 (0 / 198) | 327,194 | 126,691 | 0.0652 |
-| **Modal (shared endpoint)** | **`Qwen/Qwen4-35B-A3B` total** | | **430** | **888,626** | **282,371** | **0.1550** |
+| Modal (shared endpoint) | `Qwen/Qwen4-35B-A3B` | treatment_design | 198 (0 / 198) | 327,141 | 126,449 | 0.0652 |
+| **Modal (shared endpoint)** | **`Qwen/Qwen4-35B-A3B` total** | | **430** | **888,573** | **282,129** | **0.1549** |
 
 ## Overall
 
 - Model requests: **430**
-- Input tokens: **888,626** · Output tokens: **282,371** · Total tokens: **1,170,997**
-- Average tokens per request in the run (500 requests): **2,342.0**
-- Estimated total cost: **$0.1550** · per request: **$0.000310**
+- Input tokens: **888,573** · Output tokens: **282,129** · Total tokens: **1,170,702**
+- Average tokens per request in the run (500 requests): **2,341.4**
+- Estimated total cost: **$0.1549** · per request: **$0.000310**
 
 Most of the 500 requests need no model call: only cases whose placement carries a creative rule, or that
 price a test, trigger one. Calls are batched (all rule texts in a few requests; one observation per creative

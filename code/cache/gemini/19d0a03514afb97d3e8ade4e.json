@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements (ad_54 in scope_307 at $60, ad_55 in scope_308 at $73) from mature evidence, then use the remaining $63 to run a Northeast test slot comparing ad_54 against a treatment that adds a concrete cost-ownership example to the first sentence. The test is feasible at $60 of $63 available.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test will determine whether adding a concrete cost-ownership example to ad_54's copy lowers cost per attended qualified demo without pushing the no-show rate above 20%.",
+  "control": "ad_54 (image): copy \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\"; CTA \"Learn More\"; media image.",
+  "treatment": "ad_54 (image) with the first sentence of the copy changed to: \"Need to know which teams own your AI spend? See how Ramp Token Spend Management traces a $12,000 monthly AI bill to the specific teams and projects that generated it.\" CTA \"Learn More\" and media image held fixed.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "ad_54 copy beyond the first sentence",
+   "offer terms",
+   "placement (Northeast test slot)"
+  ],
+  "success_rule": "Treatment achieves a lower cost per attended qualified Token Spend Management demo than the control's $4.08 benchmark.",
+  "guardrail": "Treatment qualified_demo_no_show_rate must remain at or below 20%.",
+  "citations": [
+   {
+    "source_id": "ad_54 in scope_307",
+    "supports": "Control benchmark: $4.08 per outcome, 17.31% no-show rate, eligible"
+   },
+   {
+    "source_id": "ad_55 in scope_307",
+    "supports": "Excluded due to 23.33% no-show rate exceeding 20% guardrail"
+   },
+   {
+    "source_id": "ad_55 in scope_308",
+    "supports": "Eligible at $5.10 per outcome, 18.00% no-show rate"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.59,
+  "input_tokens": 1447,
+  "output_tokens": 478,
+  "thinking_tokens": 0,
+  "total_tokens": 1925,
+  "attempts": 1,
+  "media": "",
+  "key": "19d0a03514afb97d3e8ade4e",
+  "ts": "2026-12-13T09:15:48Z"
+ }
+}

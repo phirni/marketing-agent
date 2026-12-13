@@ -234,7 +234,7 @@ def compose_row(ds: Dataset, cp: CasePlan, extras: dict | None = None) -> dict:
     extras["creative_recommendations"] = recs + extras.get("creative_recommendations", [])
     extras["evidence_refs"] = crefs + extras.get("evidence_refs", [])
     comps, ab_refs = ab_findings(ds, cp)
-    comps += [{k: v for k, v in c.items() if not k.startswith("_")} for c in extras.get("comparisons", [])]
+    comps += [{k: v for k, v in c.items() if not k.startswith("_") and k != "generated_by"} for c in extras.get("comparisons", [])]
     refs = evidence_refs(ds, cp) + ab_refs + extras.get("evidence_refs", [])
     # de-duplicate source ids, keep first detail
     seen, uniq = set(), []

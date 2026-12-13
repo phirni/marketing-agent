@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements (ad_54 in scope_307 at $60, ad_55 in scope_308 at $73) from the $196 total, leaving $63 unallocated. The Northeast test slot at $60 fits within that balance and is feasible today. No completed comparison exists in the brief, so the concrete cost-ownership test is new and ready to brief.",
+  "what_comparison_supports": "Nothing yet \u2014 no completed comparison exists in the brief. The test must be run to determine whether a concrete cost-ownership example improves cost per attended qualified demo versus the current abstract framing.",
+  "control": "ad_54 (image): copy \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\"; CTA \"Learn More\"; media image.",
+  "treatment": "ad_54 (image) with the first sentence of the copy replaced by a concrete cost-ownership example: \"When a marketing project's AI tokens cost more than the project budget, who owns the overspend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\" CTA \"Learn More\" and media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "second sentence of copy (\"See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\")",
+   "offer terms",
+   "placement (Northeast test slot)"
+  ],
+  "success_rule": "Cost per attended qualified Token Spend Management demo is lower in the treatment arm than in the control arm.",
+  "guardrail": "Qualified demo no-show rate in the treatment arm must remain at or below 20%.",
+  "citations": [
+   {
+    "source_id": "ad_54 in scope_307",
+    "supports": "Mature evidence: $4.08 per outcome, 17.31% no-show rate, eligible \u2014 serves as control baseline."
+   },
+   {
+    "source_id": "ad_55 in scope_308",
+    "supports": "Mature evidence: $5.10 per outcome, 18.00% no-show rate, eligible \u2014 funds rollout placement."
+   },
+   {
+    "source_id": "ad_55 in scope_307",
+    "supports": "Excluded: 23.33% no-show rate exceeds 20% guardrail."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.51,
+  "input_tokens": 1468,
+  "output_tokens": 507,
+  "thinking_tokens": 0,
+  "total_tokens": 1975,
+  "attempts": 1,
+  "media": "",
+  "key": "94d8ffdaccd5206dadf6e6ce",
+  "ts": "2026-12-13T09:15:51Z"
+ }
+}

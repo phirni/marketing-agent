@@ -1,0 +1,43 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The Northeast test slot requires $60 ($24 per arm + $12 setup) but only $43 remains after rollout allocations, leaving a $17 shortfall. Ramp should fund the approved rollout placements now and revisit the test once additional budget is available or the stated review date arrives.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The only evidence is ad_54's mature performance at $4.08 per outcome with a 17.31% no-show rate; no variant with a concrete cost-ownership example has been tested.",
+  "control": "ad_54 (image): copy \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\"; CTA \"Learn More\"; media image.",
+  "treatment": "ad_54 with the first sentence of the copy replaced by: \"See how one finance team traced $12,000 in AI spend to the project that owned it with Ramp Token Spend Management.\" The remaining copy, CTA \"Learn More\", and media image stay identical.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "second sentence of copy",
+   "offer terms",
+   "placement (Northeast test slot)"
+  ],
+  "success_rule": "Cost per attended qualified Token Spend Management demo drops below $4.08 (ad_54's current mature rate) in the treatment arm.",
+  "guardrail": "Qualified demo no-show rate in the treatment arm must stay at or below 20%.",
+  "citations": [
+   {
+    "source_id": "ad_54 in scope_309",
+    "supports": "Mature benchmark: $4.08 per outcome, 17.31% no-show rate, eligible"
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Northeast test slot costs $60 vs $43 available; short $17"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.83,
+  "input_tokens": 1452,
+  "output_tokens": 406,
+  "thinking_tokens": 0,
+  "total_tokens": 1858,
+  "attempts": 1,
+  "media": "",
+  "key": "f3b25bec821a1b7abc61c6dc",
+  "ts": "2026-12-13T09:15:39Z"
+ }
+}

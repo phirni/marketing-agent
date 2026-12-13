@@ -79,6 +79,57 @@ def test_notes(ds: Dataset, cp: CasePlan) -> list[dict]:
     return uniq
 
 
+_N = r"\$\s?(\d[\d,]*(?:\.\d+)?)"
+
+
+def _num(x: str) -> float:
+    return float(x.replace(",", ""))
+
+
+def stated_prices(text: str) -> dict:
+    """Prices stated in plain text (request or signed note): media per arm, one-time fee, 'no setup charge'."""
+    t = text or ""
+    per_arm = None
+    for pat in (r"at least " + _N + r" of media per arm", _N + r" of media (?:per|for each) arm", r"media floor is " + _N + r" for each arm",
+                r"[Mm]edia is " + _N + r" per arm", _N + r"[ -]per[ -]arm(?! minimum)?", _N + r"[ -]per[ -]arm"):
+        m = re.search(pat, t)
+        if m:
+            per_arm = _num(m.group(1)); break
+    fee = None
+    for pat in (r"one-time " + _N + r"(?:\s+[\w-]+)?\s+(?:fee|setup|charge)", r"one-time (?:setup |readout |production )?(?:fee|charge) of " + _N,
+                r"(?:readout |experiment |production )?setup (?:fee )?(?:is|of) " + _N + r"(?: once)?", _N + r" (?:one-time )?(?:setup|readout) fee",
+                r"plus (?:a )?" + _N + r" (?:one-time )?(?:setup|fee)"):
+        m = re.search(pat, t, re.I)
+        if m:
+            fee = _num(m.group(1)); break
+    no_fee = bool(re.search(r"no (?:setup|one-time) (?:charge|fee)", t, re.I))
+    return {"per_arm": per_arm, "fee": fee, "no_fee": no_fee}
+
+
+def slot_cost(slot: dict, stated: dict, min_per_arm: float | None = None) -> tuple[float | None, str]:
+    """Total cost of running both arms in one slot, and how it was computed.
+
+    - A quoted total for the slot is all-in: no fee is added on top of it.
+    - Otherwise: 2 x media per arm (slot quote, else the stated minimum) + the one-time fee. The fee comes from the
+      slot's own terms when present, else from the stated text; 'no setup charge' means zero. A fee mentioned in both
+      places is counted once.
+    """
+    if slot.get("total_media_usd") is not None:
+        return float(slot["total_media_usd"]), "quoted total (all-in)"
+    per_arm = slot.get("media_per_arm_usd") or stated.get("per_arm") or min_per_arm
+    if per_arm is None:
+        return None, "no price stated"
+    if slot.get("one_time_fee_usd") not in (None, 0):
+        fee, src = float(slot["one_time_fee_usd"]), "slot terms"
+    elif stated.get("no_fee"):
+        fee, src = 0.0, "no setup charge"
+    elif stated.get("fee") is not None:
+        fee, src = float(stated["fee"]), "stated one-time fee"
+    else:
+        fee, src = float(slot.get("one_time_fee_usd") or 0), "no fee stated"
+    return 2 * per_arm + fee, f"2 x ${per_arm:g} per arm + ${fee:g} one-time ({src})"
+
+
 def feasibility(gem, ds: Dataset, cp: CasePlan) -> tuple[dict | None, list[dict]]:
     req = cp.req
     notes = test_notes(ds, cp)
@@ -91,22 +142,17 @@ def feasibility(gem, ds: Dataset, cp: CasePlan) -> tuple[dict | None, list[dict]
         key = gem.key_for("terms-v1", gem.model, TERMS_SYSTEM, TERMS_SCHEMA, text)
         terms = gem.generate_json(key=key, payload={"text": text}, system=TERMS_SYSTEM,
                                   schema=TERMS_SCHEMA, purpose="test_terms", thinking="low")
+    prices = stated_prices(req["question"] + " " + " ".join(l["reason"] for l in notes))
     if terms is not None and not any((x.get("media_per_arm_usd") or x.get("total_media_usd")) for x in terms.get("slots", [])) \
             and not terms.get("min_media_per_arm_usd"):
-        terms = None  # extraction found no price; use the request's own stated minimum below
-    if terms is None:  # regex fallback for the plain per-arm template
-        m = (re.search(r"at least \$(\d+(?:\.\d+)?) of media per arm", req["question"])
-             or re.search(r"\$(\d+(?:\.\d+)?)[ -]per[ -]arm", req["question"])
-             or re.search(r"\$(\d+(?:\.\d+)?) of media for each arm", req["question"]))
-        f = re.search(r"one-time \$(\d+(?:\.\d+)?)", req["question"])
-        if not m:
+        terms = None  # extraction found no price; use the prices stated in the text below
+    if terms is None:
+        if prices["per_arm"] is None:
             return {"status": "terms_unavailable"}, refs
-        terms = {"slots": [{"name": "test slot", "media_per_arm_usd": float(m.group(1)), "one_time_fee_usd": float(f.group(1)) if f else 0}],
-                 "result_needed_by": None, "min_media_per_arm_usd": float(m.group(1))}
+        terms = {"slots": [{"name": "test slot"}], "result_needed_by": None}
     terms["slots"] = [x for x in terms.get("slots", []) if not re.search(r"rollout", x.get("name") or "", re.I)]  # rollout placements are not test slots
-    if not terms.get("slots") and terms.get("min_media_per_arm_usd"):
-        f = re.search(r"one-time \$(\d+(?:\.\d+)?)", req["question"])
-        terms["slots"] = [{"name": "test slot", "media_per_arm_usd": terms["min_media_per_arm_usd"], "one_time_fee_usd": float(f.group(1)) if f else 0}]
+    if not terms.get("slots") and (terms.get("min_media_per_arm_usd") or prices["per_arm"]):
+        terms["slots"] = [{"name": "test slot"}]
     avail = cp.plan.unallocated
     note_text = " ".join(l["reason"] for l in notes) + " " + req["question"]
     yr = int(req["as_of"][:4])
@@ -121,11 +167,8 @@ def feasibility(gem, ds: Dataset, cp: CasePlan) -> tuple[dict | None, list[dict]
         stated = max(stated, date.fromisoformat(m2.group(1))) if stated else date.fromisoformat(m2.group(1))
     out_slots = []
     for s in terms.get("slots", []):
-        per_arm = s.get("media_per_arm_usd") or terms.get("min_media_per_arm_usd")
-        cost = s.get("total_media_usd") if s.get("total_media_usd") is not None else (2 * per_arm if per_arm is not None else None)
-        if cost is not None:
-            cost += s.get("one_time_fee_usd") or 0
-        row = {"slot": s.get("name"), "estimated_cost_usd": None if cost is None else round(cost, 2),
+        cost, basis = slot_cost(s, prices, terms.get("min_media_per_arm_usd"))
+        row = {"slot": s.get("name"), "estimated_cost_usd": None if cost is None else round(cost, 2), "cost_basis": basis,
                "available_for_test_usd": round(avail, 2), "fits_budget": None if cost is None else cost <= avail + 1e-9}
         if cost is not None and cost > avail + 1e-9:
             row["shortfall_usd"] = round(cost - avail, 2)
@@ -158,7 +201,7 @@ def feasibility(gem, ds: Dataset, cp: CasePlan) -> tuple[dict | None, list[dict]
     # choose the feasible slot (largest sample if several fit); otherwise report the cheapest option
     chosen = max(feas_rows, key=lambda r: (r.get("sample_per_arm", {}).get("required") or 0)) if feas_rows else \
         (min(out_slots, key=lambda r: r["estimated_cost_usd"] if r["estimated_cost_usd"] is not None else 1e9) if out_slots else None)
-    keys = ("slot", "estimated_cost_usd", "available_for_test_usd", "fits_budget", "shortfall_usd", "fits_deadline",
+    keys = ("slot", "estimated_cost_usd", "cost_basis", "available_for_test_usd", "fits_budget", "shortfall_usd", "fits_deadline",
             "sample_per_arm", "timing", "earliest_start", "expected_readout")
     for r in out_slots:
         b = []

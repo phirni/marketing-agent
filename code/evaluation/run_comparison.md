@@ -1,6 +1,6 @@
 # Run comparison
 
-Old: `../checkpoints/baseline-v0` · New: `traces/run-final-v3`
+Old: `../checkpoints/baseline-v0` · New: `traces/run-final-v4`
 
 Cases with changed allocations: **38** of 500
 

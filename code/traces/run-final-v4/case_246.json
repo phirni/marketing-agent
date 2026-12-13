@@ -1,0 +1,238 @@
+{
+ "case_id": "case_246",
+ "request": {
+  "case_id": "case_246",
+  "campaign_id": "campaign_29",
+  "question": "The Northeast Cursor account is choosing which starter exercise promo can be booked. Check the portion viewers saw and the current production clearance. Interpret the existing experiment and propose one change the client could actually test. Count one first submitted review of the assigned agent change after it passes the starter tests. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-10-08",
+  "decision_deadline": "2026-10-11",
+  "budget_usd": "125",
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_206",
+   "scope_id": "scope_1190",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": "ad-limit_855",
+   "pair_cap": 125.0,
+   "deliveries": [
+    "delivery_2113"
+   ],
+   "spend": 473.16,
+   "outcome_reports": [
+    "outcome-report_5246"
+   ],
+   "outcomes": 31,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2161"
+   ],
+   "sec": [
+    36,
+    402
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.0655169498689661,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_207",
+   "scope_id": "scope_1190",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": "ad-limit_856",
+   "pair_cap": 125.0,
+   "deliveries": [
+    "delivery_2114"
+   ],
+   "spend": 473.16,
+   "outcome_reports": [
+    "outcome-report_5247"
+   ],
+   "outcomes": 42,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2162"
+   ],
+   "sec": [
+    36,
+    414
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.0887648998224702,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_137",
+   "scope_id": "scope_1191",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2115"
+   ],
+   "spend": 561.84,
+   "outcome_reports": [
+    "outcome-report_4443"
+   ],
+   "outcomes": 102,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2163"
+   ],
+   "sec": [
+    60,
+    582
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.18154634771465183,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_206",
+   "scope_id": "scope_1190",
+   "why": "creative rule fails: theme_match 'interview excerpt / dialogue teaser' -> fail (The ad copy describes a technical task ('run the tests, then submit your first review'), which does not match an interview excerpt or dialogue teaser. (frames checked 0.00-2.90s))"
+  },
+  {
+   "ad_id": "ad_207",
+   "scope_id": "scope_1190",
+   "why": "creative rule fails: visual_present 'green-sweater discussion shot' -> fail (The presenter is wearing a dark navy or black sweater, not a green sweater. (frames checked 0.00-3.00s)); visual_absent 'laptop in frame' -> fail (An open laptop with an Apple logo is clearly visible on the desk in front of the presenter in all"
+  },
+  {
+   "ad_id": "ad_137",
+   "scope_id": "scope_1191",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [],
+ "unallocated": 125.0,
+ "blockers": [],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_246"
+ ],
+ "creative": {
+  "ad_206@scope_1190": {
+   "status": "verified_fail",
+   "window": [
+    0.0,
+    2.9
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_855",
+     "rule": "The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame. The account cleared the interview excerpt for this slot.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "green-sweater discussion shot",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "A man wearing a green sweater is visible in the frame throughout the entire video. at 0.00-2.90s",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_855",
+     "rule": "The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame. The account cleared the interview excerpt for this slot.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_absent",
+      "target": "laptop in frame",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The frame shows a wooden table in the foreground, but no laptop is visible on it or anywhere else in the scene. (frames checked 0.00-2.90s)",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_855",
+     "rule": "The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame. The account cleared the interview excerpt for this slot.",
+     "check": {
+      "id": "c3",
+      "kind": "theme_match",
+      "target": "interview excerpt / dialogue teaser",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The ad copy describes a technical task ('run the tests, then submit your first review'), which does not match an interview excerpt or dialogue teaser. (frames checked 0.00-2.90s)",
+     "method": "gemini:C4"
+    }
+   ]
+  },
+  "ad_207@scope_1190": {
+   "status": "verified_fail",
+   "window": [
+    0.0,
+    3.0
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_856",
+     "rule": "The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame. The account cleared the interview excerpt for this slot.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "green-sweater discussion shot",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The presenter is wearing a dark navy or black sweater, not a green sweater. (frames checked 0.00-3.00s)",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_856",
+     "rule": "The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame. The account cleared the interview excerpt for this slot.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_absent",
+      "target": "laptop in frame",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "An open laptop with an Apple logo is clearly visible on the desk in front of the presenter in all frames. at 0.00-2.90s",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_856",
+     "rule": "The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame. The account cleared the interview excerpt for this slot.",
+     "check": {
+      "id": "c3",
+      "kind": "theme_match",
+      "target": "interview excerpt / dialogue teaser",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The ad copy and visuals present a direct instructional message ('Open the assigned starter repository...') rather than an interview excerpt or dialogue teaser. (frames checked 0.00-3.00s)",
+     "method": "gemini:C4"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_206\", \"B: ad_206 with one change the client could actually\"], \"varied\": [\"one change the client could actually\"], \"held_fixed\": [\"audience\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per first submitted review of passing agent change falls and first exercise test failure rate stays <= 12%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"The completed comparison (ab-test_246) supports a whole-version advantage for ad_207 ($11.27/outcome vs $15.26), but the scope is full_version \\u2014 CTA, media asset, and presentation all differ simultaneously, so no single element can be credited. Neither ad passes creative rules today (ad_206 fails theme_match; ad_207 fails green-sweater and laptop-absent), so neither is rollout-ready. The $125 unallocated budget cannot fund a cost or timing claim today; the buyer should commission a corrected creative that satisfies all three creative rules before any new test is run.\", \"what_comparison_supports\": \"The full-version comparison between ad_207 and ad_206 shows ad_207 delivered 35% lower cost per outcome ($11.27 vs $15.26) with a comparable failure rate (8.70% vs 8.96%). Because the arms differ in CTA label, media asset, and presentation window simultaneously, this result supports only a whole-version difference \\u2014 no single element (CTA, copy, or visual) can be isolated as the driver.\", \"control\": \"ad_206: video showing a man in a green sweater at a wooden table with no laptop visible (0.00\\u20132.90s). Copy: \\\"Open the assigned starter repository, run the tests, then submit your first review.\\\" CTA: \\\"Open the starter exercise\\\".\", \"treatment\": \"Same video asset as ad_206 (green-sweater presenter, no laptop, 0.00\\u20132.90s). Change the first sentence of the caption from \\\"Open the assigned starter repository, run the tests, then submit your first review.\\\" to \\\"Watch a quick walkthrough of the starter exercise, then run the tests and submit your first review.\\\" CTA remains \\\"Open the starter exercise\\\".\", \"changed_element\": \"First sentence of the caption (on-screen text line)\", \"held_fixed\": [\"CTA label 'Open the starter exercise'\", \"Video asset (green-sweater presenter, wooden table, no laptop)\", \"Audience (eligible randomized cohort)\", \"Placement\", \"Offer and destination\", \"Delivery dates\"], \"success_rule\": \"cost_per_outcome on first_submitted_review_of_passing_agent_change is at or below $15.26 (the control arm's rate) with a statistically meaningful improvement\", \"guardrail\": \"first_exercise_test_failure_rate <= 12%\", \"citations\": [{\"source_id\": \"ab-test_246\", \"supports\": \"Whole-version comparison: ad_207 $11.27/outcome vs ad_206 $15.26/outcome; both arms meet the 12% failure-rate guardrail (8.70% and 8.96%)\"}, {\"source_id\": \"ad_206\", \"supports\": \"Control creative details: green-sweater presenter, no laptop, copy and CTA as described; theme_match rule failure on interview-excerpt/dialogue-teaser\"}, {\"source_id\": \"ad_207\", \"supports\": \"Alternative arm details: dark navy/black sweater, laptop with Apple logo visible, same copy but CTA 'Sign Up'; fails green-sweater and laptop-absent rules\"}, {\"source_id\": \"video-segment_594\", \"supports\": \"ad_206 segment 0.00\\u20130.93s: 7363 plays, 5816 remaining, 21 CTA clicks\"}, {\"source_id\": \"video-segment_595\", \"supports\": \"ad_206 segment 0.93\\u20132.07s: 5816 plays, 4565 remaining, 35 CTA clicks\"}, {\"source_id\": \"video-segment_596\", \"supports\": \"ad_206 segment 2.07\\u20132.90s: 4565 plays, 4049 remaining, 28 CTA clicks\"}]}, \"violations\": [\"No supplied ad clears the placement (ad_206 fails it). Describe the control as a cleared version that must exist before the test runs.\"]}, {\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"The completed comparison supports a whole-version difference: ad_207 ($11.27/outcome) outperformed ad_206 ($15.26/outcome), but because the arms differ in CTA, media asset, and presentation, no single element can be credited. Neither ad clears the placement today\\u2014ad_206 fails theme_match and ad_207 fails visual_present and visual_absent\\u2014so a new creative must be produced and pass all creative rules before any test runs. The buyer should brief a cleared version of the ad_207-style creative (dark-sweater presenter, laptop visible, instructional copy) with CTA 'Open the starter exercise' and then test one element within that cleared baseline.\", \"what_comparison_supports\": \"The full-version comparison (ab-test_246) shows ad_207 delivered 35% lower cost per outcome ($11.27 vs $15.26) with a comparable failure rate (8.70% vs 8.96%). Because the arms differ in CTA label, media asset, and played window, this supports only a whole-version difference, not attribution to any single element.\", \"control\": \"A new creative that must be produced and pass all creative rules before the test runs. It uses the ad_207-style video presentation (presenter at desk, instructional copy 'Open the assigned starter repository, run the tests, then submit your first review.') with CTA label 'Open the starter exercise'. This creative must clear theme_match, visual_present, and visual_absent rules before launch.\", \"treatment\": \"The same cleared control creative with one change: replace the first sentence of the caption from 'Open the assigned starter repository, run the tests, then submit your first review.' to 'Run the tests, then submit your first review on the assigned starter repository.' This reorders the instructional sequence to lead with the action (running tests) rather than the location (opening the repository).\", \"changed_element\": \"The first sentence of the caption (reordered to lead with the action verb 'Run the tests' instead of the location cue 'Open the assigned starter repository').\", \"held_fixed\": [\"CTA label 'Open the starter exercise'\", \"audience (eligible randomized cohort)\", \"placement\", \"offer (starter exercise promo)\", \"destination\", \"video media asset and presentation\", \"played window\"], \"success_rule\": \"cost_per_outcome on first_submitted_review_of_passing_agent_change is at least 15% lower in the treatment arm than in the control arm, with statistical significance at p < 0.05.\", \"guardrail\": \"first_exercise_test_failure_rate <= 12% in both arms.\", \"citations\": [{\"source_id\": \"ab-test_246\", \"supports\": \"Whole-version comparison: ad_207 $11.27/outcome vs ad_206 $15.26/outcome; failure rates 8.70% and 8.96% both under 12%.\"}, {\"source_id\": \"ad_206\", \"supports\": \"ad_206 fails theme_match creative rule; copy describes technical task not interview excerpt.\"}, {\"source_id\": \"ad_207\", \"supports\": \"ad_207 fails visual_present (no green sweater) and visual_absent (laptop visible); copy is instructional.\"}, {\"source_id\": \"scope_1190\", \"supports\": \"Both ads delivered in same scope with equal spend $473.16; segment-level play and click data available.\"}]}, \"violations\": [\"No supplied ad clears the placement (ad_207 fails it). Describe the control as a cleared version that must exist before the test runs.\"]}, {\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Neither ad_206 nor ad_207 clears the placement's creative rules as delivered, so nothing can go live today. A cleared version of ad_206's creative must first pass all three rules (green-sweater shot, no laptop, interview-excerpt theme match) before the proposed test can run. The completed comparison supports a whole-version cost advantage for ad_207's presentation ($11.27 vs $15.26 per outcome), but because the arms differ in CTA, media, and played window, no single element can be credited.\", \"what_comparison_supports\": \"The full-version comparison (ab-test_246) shows ad_207's presentation delivered 42 outcomes at $11.27 each versus ad_206's 31 outcomes at $15.26 each, with both arms meeting the \\u226412% failure-rate guardrail (8.70% and 8.96%). Because the arms differ in CTA label, media asset, and played window, this supports only a whole-version difference, not any single element's contribution.\", \"control\": \"A cleared version of ad_206's creative that passes all three creative rules (green-sweater discussion shot present, no laptop in frame, interview-excerpt / dialogue-teaser theme match) while retaining the copy 'Open the assigned starter repository, run the tests, then submit your first review.', CTA 'Open the starter exercise', video media, same audience, placement, offer, destination, and delivery window. This cleared version must exist and pass creative review before the test runs.\", \"treatment\": \"The same cleared ad_206 creative with one change: replace the first sentence of the caption from 'Open the assigned starter repository, run the tests, then submit your first review.' to 'Watch a peer walk through the starter exercise, then run the tests and submit your first review.' This reframes the opening line toward an interview-excerpt / dialogue-teaser theme while preserving the instructional CTA and offer.\", \"changed_element\": \"The first sentence of the caption\", \"held_fixed\": [\"CTA label 'Open the starter exercise'\", \"audience\", \"placement\", \"offer\", \"destination\", \"video media asset\", \"green-sweater discussion shot (visual_present)\", \"no laptop in frame (visual_absent)\", \"delivery window\", \"eligible randomized cohort\"], \"success_rule\": \"cost_per_outcome on first_submitted_review_of_passing_agent_change is at least 15% lower for the treatment arm than the control arm, with statistical confidence at 95%.\", \"guardrail\": \"first_exercise_test_failure_rate \\u2264 12% in both arms.\", \"citations\": [{\"source_id\": \"ab-test_246\", \"supports\": \"Whole-version comparison: ad_207 arm $11.27/outcome (42 outcomes) vs ad_206 arm $15.26/outcome (31 outcomes); both arms meet \\u226412% failure rate; scope is full_version so no single element credited.\"}, {\"source_id\": \"ad_206\", \"supports\": \"Control creative fails theme_match rule (copy describes technical task, not interview excerpt); passes green-sweater and no-laptop rules; CTA 'Open the starter exercise'; copy line 'Open the assigned starter repository, run the tests, then submit your first review.'\"}, {\"source_id\": \"ad_207\", \"supports\": \"Fails all three creative rules (dark sweater not green, laptop visible, theme mismatch); CTA 'Sign Up'; same copy as ad_206.\"}, {\"source_id\": \"ad-limit_855\", \"supports\": \"ad_206 creative rules: green-sweater pass, no-laptop pass, theme_match fail.\"}, {\"source_id\": \"ad-limit_856\", \"supports\": \"ad_207 creative rules: green-sweater fail, laptop-absent fail, theme_match fail.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {\"ab-test_246\": {\"assignment_clean\": true, \"scope\": \"full_version\"}}, \"feasibility\": null}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_207\", \"element\": \"presenter wardrobe\", \"proposed_change\": \"Swap the dark navy/black sweater for a green sweater to satisfy the 'green-sweater discussion shot' visual rule and unblock production clearance.\", \"reference\": \"ad-limit_856: 'The presenter is wearing a dark navy or black sweater, not a green sweater. (frames checked 0.00-3.00s)'\", \"source_id\": \"ad-limit_856\", \"support\": \"hypothesis\", \"support_note\": \"No completed comparison isolates wardrobe color. Test: produce a variant of ad_207 with a green sweater, run against current ad_207 on cost_per_outcome with failure rate <= 12%.\"}, {\"ad_variant_id\": \"ad_207\", \"element\": \"laptop in frame\", \"proposed_change\": \"Remove the Apple-logo laptop from the desk or angle the camera to exclude it, satisfying the 'laptop in frame' visual-absent rule.\", \"reference\": \"ad-limit_856: 'An open laptop with an Apple logo is clearly visible on the desk in front of the presenter in all frames. at 0.00-2.90s'\", \"source_id\": \"ad-limit_856\", \"support\": \"hypothesis\", \"support_note\": \"No completed comparison isolates laptop presence. Test: reshoot or crop ad_207 without the laptop, compare cost_per_outcome against current ad_207 with failure rate <= 12%.\"}, {\"ad_variant_id\": \"ad_207\", \"element\": \"ad copy / theme\", \"proposed_change\": \"Rewrite the copy from the technical instruction 'Open the assigned starter repository, run the tests, then submit your first review.' to an interview-excerpt or dialogue-teaser format to satisfy the theme_match rule.\", \"reference\": \"ad-limit_856: 'The ad copy and visuals present a direct instructional message rather than an interview excerpt or dialogue teaser.'\", \"source_id\": \"ad-limit_856\", \"support\": \"hypothesis\", \"support_note\": \"No completed comparison isolates copy theme. Test: produce a dialogue-teaser variant of ad_207 copy, compare cost_per_outcome with failure rate <= 12%.\"}], \"test\": null, \"source\": \"model\", \"template\": [], \"notes\": [\"dropped: credits a single element of a full-version comparison: Keep CTA 'Sign Up' \\u2014 it is the winning arm's CTA and drove the lower cost per ou\"], \"answer_note\": \"COMPLETED ARMS: ad_207 (arm_01) \\u2014 dark navy/black sweater, laptop with Apple logo visible, CTA 'Sign Up', instructional copy; $11.27/outcome, failure rate 8.70%. ad_206 (arm_02) \\u2014 green sweater present, no laptop, CTA 'Open the starter exercise', same instructional copy; $15.26/outcome, failure rate 8.96%. Both arms meet the secondary limit (<= 12%). PRODUCTION CLEARANCE: Neither ad can go live today. ad_207 fails three rules (green-sweater visual, laptop-absent visual, theme_match). ad_206 fails one rule (theme_match). VIEWER PORTION: ad_206 played 0.00\\u20132.90s; ad_207 played 0.00\\u20133.00s. ad_207 is the clear performance winner at $11.27/outcome (26% cheaper). The single proposed test changes wardrobe and laptop presence on the winning creative to unblock clearance while holding CTA, copy, audience, placement, offer, and destination fixed. ad_206 is the faster path to clearance (only one rule to fix \\u2014 theme_match) but costs more per outcome; if copy-only rewrite is preferred, that is a simpler test but on the weaker-performing arm.\"}}",
+  "{\"recs_dropped_conflict_with_test\": [{\"element\": \"laptop in frame\", \"proposed_change\": \"Remove the Apple-logo laptop from the desk or angle the camera to exclude it, satisfying the 'laptop in frame' visual-absent rule.\"}]}"
+ ]
+}

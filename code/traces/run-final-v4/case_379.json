@@ -1,0 +1,219 @@
+{
+ "case_id": "case_379",
+ "request": {
+  "case_id": "case_379",
+  "campaign_id": "campaign_29",
+  "question": "The Northeast Cursor account is choosing which starter exercise promo can be booked. Check the portion viewers saw and the current production clearance. Interpret the existing experiment and propose one change the client could actually test. Count one first submitted review of the assigned agent change after it passes the starter tests. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-10-08",
+  "decision_deadline": "2026-10-11",
+  "budget_usd": "125",
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_206",
+   "scope_id": "scope_1268",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": "ad-limit_861",
+   "pair_cap": 125.0,
+   "deliveries": [
+    "delivery_2219"
+   ],
+   "spend": 473.16,
+   "outcome_reports": [
+    "outcome-report_5248"
+   ],
+   "outcomes": 31,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2248"
+   ],
+   "sec": [
+    36,
+    402
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.0655169498689661,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_207",
+   "scope_id": "scope_1268",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": "ad-limit_862",
+   "pair_cap": 125.0,
+   "deliveries": [
+    "delivery_2220"
+   ],
+   "spend": 473.16,
+   "outcome_reports": [
+    "outcome-report_5249"
+   ],
+   "outcomes": 42,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2249"
+   ],
+   "sec": [
+    36,
+    414
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.0887648998224702,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_137",
+   "scope_id": "scope_1269",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2221"
+   ],
+   "spend": 360.92,
+   "outcome_reports": [
+    "outcome-report_4668"
+   ],
+   "outcomes": 68,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2250"
+   ],
+   "sec": [
+    40,
+    388
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.18840740330267094,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_206",
+   "scope_id": "scope_1268",
+   "why": "creative rule fails: visual_present 'presenter visibly at an open laptop' -> fail (The presenter is sitting at a table with his hands out of frame, but there is no open laptop visible in front of him. (frames checked 0.00-2.90s))"
+  },
+  {
+   "ad_id": "ad_137",
+   "scope_id": "scope_1269",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_207",
+   "scope_id": "scope_1268",
+   "usd": 125.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_207@scope_1268: $125 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_379"
+ ],
+ "creative": {
+  "ad_206@scope_1268": {
+   "status": "verified_fail",
+   "window": [
+    0.0,
+    2.9
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_861",
+     "rule": "The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "presenter visibly at an open laptop",
+      "window": "opening",
+      "opening_seconds": 5
+     },
+     "result": "fail",
+     "evidence": "The presenter is sitting at a table with his hands out of frame, but there is no open laptop visible in front of him. (frames checked 0.00-2.90s)",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_861",
+     "rule": "The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_absent",
+      "target": "discussion-only framing",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The visual shows a single person sitting at a table in an interview-style shot, with no visual indicators of a discussion or meeting. (frames checked 0.00-2.90s)",
+     "method": "gemini:C4"
+    }
+   ]
+  },
+  "ad_207@scope_1268": {
+   "status": "verified_pass",
+   "window": [
+    0.0,
+    3.0
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_862",
+     "rule": "The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "presenter visibly at an open laptop",
+      "window": "opening",
+      "opening_seconds": 5
+     },
+     "result": "pass",
+     "evidence": "The presenter is seated at a desk with the open laptop positioned directly in front of him, looking towards it and the camera. at 0.00-2.90s",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_862",
+     "rule": "The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_absent",
+      "target": "discussion-only framing",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The visual shows a single presenter speaking directly to the camera in a solo shot, rather than a framing depicting a discussion or conversation. (frames checked 0.00-3.00s)",
+     "method": "gemini:C4"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_207\", \"B: ad_207 with one change the client could actually\"], \"varied\": [\"one change the client could actually\"], \"held_fixed\": [\"audience (Northeast Developers reviewing their first passing change in)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per first submitted review of passing agent change falls and first exercise test failure rate stays <= 12%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"ad_207 is the only eligible creative (ad_206 fails the visual_present 'presenter visibly at an open laptop' rule) and is already allocated $125 in scope_1268; it can go live today. The completed comparison supports a whole-version advantage for ad_207 ($11.27 vs $15.26 per outcome) but cannot isolate which element drives it; a follow-up test on the single changeable element is needed to confirm the CTA label's contribution.\", \"what_comparison_supports\": \"The full-version comparison (ab-test_379) supports that ad_207 as a whole creative outperforms ad_206 on cost_per_outcome ($11.27 vs $15.26) with both arms meeting the failure-rate guardrail (8.70% and 8.96%, both \\u226412%). Because the arms differ in CTA label, media asset, and played window simultaneously, no single element can be credited.\", \"control\": \"ad_207 as currently running: video with copy 'Open the assigned starter repository, run the tests, then submit your first review.', CTA 'Sign Up', presenter seated at desk with open laptop visible (0.00\\u20133.00s), segments video-segment_600 through video-segment_602.\", \"treatment\": \"ad_207 with one change: replace the CTA label 'Sign Up' with 'Open the starter exercise' (the CTA used in ad_206). All other elements\\u2014video asset, copy, placement, audience, offer, destination\\u2014remain identical to ad_207.\", \"changed_element\": \"CTA label: 'Sign Up' \\u2192 'Open the starter exercise'\", \"held_fixed\": [\"video media asset (ad_207 creative)\", \"caption copy ('Open the assigned starter repository, run the tests, then submit your first review.')\", \"audience (eligible randomized cohort in scope_1268)\", \"placement\", \"offer\", \"destination\", \"CTA position and styling (only label text changes)\"], \"success_rule\": \"cost_per_outcome on first_submitted_review_of_passing_agent_change is lower for the treatment arm than the control arm at statistical significance (p < 0.05).\", \"guardrail\": \"first_exercise_test_failure_rate \\u2264 12% in the treatment arm.\", \"citations\": [{\"source_id\": \"ab-test_379\", \"supports\": \"Whole-version comparison showing ad_207 outperforms ad_206 on cost_per_outcome ($11.27 vs $15.26); both arms meet the \\u226412% failure-rate guardrail.\"}, {\"source_id\": \"ad_207\", \"supports\": \"Eligible creative with verified_pass on visual_present 'presenter visibly at an open laptop'; current CTA is 'Sign Up'; $11.27 per outcome.\"}, {\"source_id\": \"ad_206\", \"supports\": \"Excluded for creative rule fail (no open laptop visible); CTA 'Open the starter exercise' provides the alternative label to test in isolation.\"}, {\"source_id\": \"video-segment_601\", \"supports\": \"Highest CTA click segment in ad_207 (48 clicks on 0.96\\u20132.13s window), confirming mid-video engagement is strong and worth preserving.\"}]}, \"violations\": [\"The request keeps the CTA fixed (currently Sign Up); change a different single element.\"]}, {\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"ad_207 is the rollout-ready creative and can go live today at $11.27 per outcome with an 8.70% failure rate, well under the 12% guardrail. The completed comparison is a full-version difference (CTA, media, and played window all differ), so it supports choosing ad_207 as the better overall package but does not isolate which element drove the win; a single-element follow-up test on ad_207 is needed to confirm the lever.\", \"what_comparison_supports\": \"ab-test_379 is a full-version comparison: the arms differ in CTA label, media asset, and played window simultaneously. It supports a whole-version conclusion that ad_207 outperforms ad_206 on cost_per_outcome ($11.27 vs $15.26) and passes the failure-rate guardrail (8.70% vs 8.96%), but no single element (CTA, copy, or visual) can be credited with the difference.\", \"control\": \"ad_207 as it runs today: video showing a presenter seated at a desk with an open laptop (0.00\\u20133.00s), copy \\\"Open the assigned starter repository, run the tests, then submit your first review.\\\", CTA \\\"Sign Up\\\".\", \"treatment\": \"ad_207 with one change: replace the first sentence of the caption from \\\"Open the assigned starter repository, run the tests, then submit your first review.\\\" to \\\"Run the tests in the assigned starter repository, then submit your first review.\\\" \\u2014 leading with the action (run tests) rather than the navigation step (open the repository). All other elements remain identical: same video asset, same CTA \\\"Sign Up\\\", same placement, audience, offer, and destination.\", \"changed_element\": \"First sentence of the caption copy\", \"held_fixed\": [\"CTA label (Sign Up)\", \"Video creative and played window (0.00\\u20133.00s)\", \"Audience (eligible randomized cohort)\", \"Placement\", \"Offer terms\", \"Destination\", \"Second sentence of caption (\\\"then submit your first review.\\\")\"], \"success_rule\": \"cost_per_outcome on first_submitted_review_of_passing_agent_change is at least 10% lower than the ad_207 baseline of $11.27 (i.e., \\u2264 $10.14) with statistical confidence.\", \"guardrail\": \"first_exercise_test_failure_rate \\u2264 12% (current baseline 8.70%).\", \"citations\": [{\"source_id\": \"ad_207\", \"supports\": \"Rollout-ready creative: $11.27/outcome, 8.70% failure rate, verified_pass on both creative rules (laptop visible, solo framing).\"}, {\"source_id\": \"ad_206\", \"supports\": \"Excluded arm: failed creative rule ad-limit_861 (no open laptop visible); $15.26/outcome.\"}, {\"source_id\": \"ab-test_379\", \"supports\": \"Full-version comparison showing ad_207 outperforms ad_206 on cost_per_outcome; scope is full_version so no single element can be credited.\"}, {\"source_id\": \"ad-limit_862\", \"supports\": \"ad_207 passes visual_present 'presenter visibly at an open laptop' at 0.00\\u20132.90s and visual_absent 'discussion-only framing' at 0.00\\u20133.00s.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {\"ab-test_379\": {\"assignment_clean\": true, \"scope\": \"full_version\"}}, \"feasibility\": null}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_207\", \"element\": \"CTA\", \"proposed_change\": \"Keep CTA 'Sign Up' as-is; it is the winning arm's CTA and should not be altered in the next test.\", \"reference\": \"ad_207 CTA 'Sign Up' delivered $11.27/outcome vs ad_206 CTA 'Open the starter exercise' at $15.26/outcome.\", \"source_id\": \"ab-test_379\", \"support\": \"hypothesis\", \"support_note\": \"The completed comparison changed both presentation and CTA simultaneously (trust check: 'the arms also differ in CTA'), so the CTA effect cannot be isolated. A single-element CTA test would be needed to establish this.\"}, {\"ad_variant_id\": \"ad_207\", \"element\": \"CTA copy\", \"proposed_change\": \"Test replacing CTA 'Sign Up' with a task-specific CTA such as 'Start the exercise' to see if action-oriented language further reduces cost_per_outcome.\", \"reference\": null, \"source_id\": \"ab-test_379\", \"support\": \"hypothesis\", \"support_note\": \"No completed comparison isolated CTA copy. The existing test confounded CTA with presentation. A new two-arm test varying only CTA copy on ad_207's video would establish this.\"}, {\"ad_variant_id\": \"ad_206\", \"element\": \"video visual (laptop)\", \"proposed_change\": \"Do not book ad_206. It fails creative rule ad-limit_861: 'no open laptop visible in front of him' across frames 0.00\\u20132.90s. Re-shoot with a visible open laptop before reconsidering.\", \"reference\": \"ad-limit_861 visual_present 'presenter visibly at an open laptop' -> fail (frames checked 0.00-2.90s)\", \"source_id\": \"ad_206\", \"support\": \"hypothesis\", \"support_note\": \"Creative rule verification is a hard gate, not a performance metric. ad_206 is excluded regardless of its cost_per_outcome. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_207\", \"element\": \"presenter visibly at an open laptop\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"The presenter is seated at a desk with the open laptop positioned directly in front of him, looking towards it and the c\", \"source_id\": \"ad-limit_862\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [\"unverified quote in reference -> removed: ad_207 CTA 'Sign Up' is generic; ad_206's task-specific CTA \"], \"answer_note\": \"COMPLETED ARMS: ab-test_379 compared ad_206 (delivery_2219) vs ad_207 (delivery_2220). What changed: the presentation (video asset) and CTA text differed between arms; offer, destination, audience, placement, and delivery dates were held fixed. ad_206 achieved $15.26/outcome (31 outcomes, $473.16 spend) with 8.96% failure rate; ad_207 achieved $11.27/outcome (42 outcomes, $473.16 spend) with 8.70% failure rate. Both met the <=12% secondary limit. PORTION VIEWED: ad_206 played 0.00\\u20132.90s; ad_207 played 0.00\\u20133.00s. PRODUCTION CLEARANCE: ad_206 failed ad-limit_861 (no open laptop visible, frames 0.00\\u20132.90s); ad_207 passed ad-limit_862 (open laptop visible at desk, 0.00\\u20132.90s). GO-LIVE TODAY: Only ad_207 is eligible and already allocated $125 in scope_1268. ad_206 is excluded by creative rule failure. The trust check flags that the comparison changed multiple elements (presentation + CTA), so credit is given to the whole version, not any single element. The proposed follow-up test isolates CTA copy on the rollout-ready ad_207 creative.\"}}",
+  "{\"recs_dropped_conflict_with_test\": [{\"element\": \"CTA\", \"proposed_change\": \"Keep CTA 'Sign Up' as-is; it is the winning arm's CTA and should not be altered in the next test.\"}, {\"element\": \"CTA copy\", \"proposed_change\": \"Test replacing CTA 'Sign Up' with a task-specific CTA such as 'Start the exercise' to see if action-oriented language further reduces cost_per_outcome.\"}, {\"element\": \"video visual (laptop)\", \"proposed_change\": \"Do not book ad_206. It fails creative rule ad-limit_861: 'no open laptop visible in front of him' across frames 0.00\\u20132.90s. Re-shoot with a visible open laptop before reconsidering.\"}]}"
+ ]
+}

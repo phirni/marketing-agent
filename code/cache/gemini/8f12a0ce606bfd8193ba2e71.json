@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The test is not runnable today: the Northeast test slot requires $60 ($24 per arm + $12 setup) but only $43 remains after rollout allocations, leaving a $17 shortfall. Ramp should fund the approved rollout placements in Northeast and West Coast and revisit the test once additional budget is available or the review date approaches.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The request asks whether a concrete cost-ownership example makes the offer clearer, but no prior test has been run on that change. The existing evidence only supports whole-version differences between ad_54 and ad_55, not the specific copy change requested.",
+  "control": "ad_54 (image): copy \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\"; CTA \"Learn More\"; media image.",
+  "treatment": "ad_54 with the first sentence of the copy replaced by a concrete cost-ownership example, e.g.: \"When a data team's GPT-4 calls cost $12,000 last month, finance needs to see that line item. See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\"; CTA \"Learn More\"; media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "second sentence of copy",
+   "offer terms",
+   "ad_54 identity"
+  ],
+  "success_rule": "Cost per attended qualified Token Spend Management demo in the treatment arm is lower than the control arm's $4.08 benchmark.",
+  "guardrail": "Qualified demo no-show rate in the treatment arm must remain at or below 20%.",
+  "citations": [
+   {
+    "source_id": "ad_54 in scope_309",
+    "supports": "Baseline cost per outcome ($4.08) and no-show rate (17.31%) for the control ad."
+   },
+   {
+    "source_id": "ad_55 in scope_310",
+    "supports": "Eligible alternative ad in scope_310 with $5.10 cost per outcome and 18.00% no-show rate, confirming scope_310 is active."
+   },
+   {
+    "source_id": "ad_55 in scope_309",
+    "supports": "Excluded due to 23.33% no-show rate exceeding the 20% guardrail, reinforcing the guardrail threshold."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.68,
+  "input_tokens": 1409,
+  "output_tokens": 553,
+  "thinking_tokens": 0,
+  "total_tokens": 1962,
+  "attempts": 1,
+  "media": "",
+  "key": "8f12a0ce606bfd8193ba2e71",
+  "ts": "2026-12-13T09:15:36Z"
+ }
+}

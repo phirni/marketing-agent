@@ -1,0 +1,245 @@
+{
+ "case_id": "case_127",
+ "request": {
+  "case_id": "case_127",
+  "campaign_id": "campaign_06",
+  "question": "AT&T needs a Dallas\u2013Fort Worth four-line placement after the inventory handoff. Compare what the two delivered cuts actually show, reconcile the account terms, and decide what to reserve. Explain the historical result and design a useful next test. Credit one household after four eligible lines are active and the required transfers finish within seven days of the ad click. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-03-13",
+  "decision_deadline": "2026-03-17",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_196",
+   "scope_id": "scope_1122",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": "ad-limit_795",
+   "pair_cap": 145.0,
+   "deliveries": [
+    "delivery_2018"
+   ],
+   "spend": 599.76,
+   "outcome_reports": [
+    "outcome-report_5226"
+   ],
+   "outcomes": 19,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2080"
+   ],
+   "sec": [
+    25,
+    340
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.031679338402027475,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_197",
+   "scope_id": "scope_1122",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": "ad-limit_796",
+   "pair_cap": 145.0,
+   "deliveries": [
+    "delivery_2019"
+   ],
+   "spend": 599.76,
+   "outcome_reports": [
+    "outcome-report_5227"
+   ],
+   "outcomes": 26,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2081"
+   ],
+   "sec": [
+    24,
+    372
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.04335067360277444,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_151",
+   "scope_id": "scope_1123",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2020"
+   ],
+   "spend": 633.06,
+   "outcome_reports": [
+    "outcome-report_4244"
+   ],
+   "outcomes": 90,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2082"
+   ],
+   "sec": [
+    42,
+    574
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1421666192777936,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_197",
+   "scope_id": "scope_1122",
+   "why": "creative rule fails: text_anywhere 'Same phones proposition visible' -> fail (The ad copy mentions 'unlocked phones' but the on-screen text only says 'AT&T unlimited starting at $25 mo per line for 4 lines' without mentioning unlocked phones. (frames checked 7.20-11.60s))"
+  },
+  {
+   "ad_id": "ad_151",
+   "scope_id": "scope_1123",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_196",
+   "scope_id": "scope_1122",
+   "usd": 145.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_196@scope_1122: $145 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_127"
+ ],
+ "creative": {
+  "ad_196@scope_1122": {
+   "status": "verified_pass",
+   "window": [
+    1.7,
+    5.4
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_795",
+     "rule": "Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the \u201cSame phones\u201d proposition visible.",
+     "check": {
+      "id": "c1",
+      "kind": "media_type",
+      "target": "bring-your-own-phone creative",
+      "window": "played",
+      "value": "image"
+     },
+     "result": "pass",
+     "evidence": "rule names no media format (check not applicable)",
+     "method": "python"
+    },
+    {
+     "source": "ad-limit_795",
+     "rule": "Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the \u201cSame phones\u201d proposition visible.",
+     "check": {
+      "id": "c2",
+      "kind": "text_anywhere",
+      "target": "Same phones proposition visible",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The text 'Same phones.' is clearly visible on screen throughout the entire video. at 1.70-5.40s",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_795",
+     "rule": "Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the \u201cSame phones\u201d proposition visible.",
+     "check": {
+      "id": "c3",
+      "kind": "copy_must_not_mention",
+      "target": "pricing or rate-card information",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The ad copy text does not contain any pricing or rate-card information. (frames checked 1.70-5.40s)",
+     "method": "gemini:C4"
+    }
+   ]
+  },
+  "ad_197@scope_1122": {
+   "status": "verified_fail",
+   "window": [
+    7.2,
+    11.6
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_796",
+     "rule": "Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the \u201cSame phones\u201d proposition visible.",
+     "check": {
+      "id": "c1",
+      "kind": "media_type",
+      "target": "bring-your-own-phone creative",
+      "window": "played",
+      "value": "image"
+     },
+     "result": "pass",
+     "evidence": "rule names no media format (check not applicable)",
+     "method": "python"
+    },
+    {
+     "source": "ad-limit_796",
+     "rule": "Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the \u201cSame phones\u201d proposition visible.",
+     "check": {
+      "id": "c2",
+      "kind": "text_anywhere",
+      "target": "Same phones proposition visible",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The ad copy mentions 'unlocked phones' but the on-screen text only says 'AT&T unlimited starting at $25 mo per line for 4 lines' without mentioning unlocked phones. (frames checked 7.20-11.60s)",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_796",
+     "rule": "Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the \u201cSame phones\u201d proposition visible.",
+     "check": {
+      "id": "c3",
+      "kind": "copy_must_not_mention",
+      "target": "pricing or rate-card information",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The ad copy text 'Check which of your household\u2019s unlocked phones qualify before transferring four lines.' does not contain any pricing or rate-card information. (frames checked 7.20-11.60s)",
+     "method": "gemini:C4"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_196\", \"B: ad_196 with useful next\"], \"varied\": [\"useful next\"], \"held_fixed\": [\"audience (Dallas\\u2013Fort Worth Households pricing a switch while keeping their fo)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per four distinct lines active and ports complete falls and number transfer failure rate stays <= 10%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Reserve the full $145 on ad_196 in scope_1122 \\u2014 it is the only compliance-eligible creative (ad_197 fails the 'Same phones proposition visible' rule at 7.20\\u201311.60s). The completed comparison shows ad_197 at $23.07/outcome vs ad_196 at $31.57/outcome, but this is a full-version difference (CTA, presentation, and played window all differ), so no single element can be credited; the $8.50 gap is suggestive but not attributable. Launch the follow-up test below to isolate one element on the rollout-ready ad_196 creative.\", \"what_comparison_supports\": \"The full-version comparison (ab-test_127) shows ad_197 delivered 26 outcomes at $23.07 each vs ad_196's 19 outcomes at $31.57 each, with both arms meeting the \\u226410% transfer-failure guardrail (6.45% vs 7.35%). Because the arms differ in CTA label, on-screen presentation, and played window simultaneously, this result supports only a whole-version difference \\u2014 no single element (CTA, scene order, or copy) can be credited. Additionally, ad_197 is compliance-excluded, so it cannot go live regardless of performance.\", \"control\": \"ad_196 as currently running: video with on-screen text 'Same phones.' visible throughout 1.70\\u20135.40s, caption 'Check which of your household's unlocked phones qualify before transferring four lines.', CTA 'Learn More'.\", \"treatment\": \"ad_196 with one change: replace the first sentence of the caption with 'Four lines. Same phones. Check which qualify before you transfer.' \\u2014 keeping the video, on-screen text, CTA 'Learn More', audience, placement, offer, and destination identical.\", \"changed_element\": \"First sentence of the caption (replaced with a shorter, benefit-forward opener that leads with the four-line and same-phones proposition before the action cue).\", \"held_fixed\": [\"CTA label 'Learn More'\", \"video creative and on-screen text 'Same phones.'\", \"audience (eligible randomized cohort)\", \"placement (Dallas\\u2013Fort Worth four-line)\", \"offer terms (four eligible lines active, ports complete within seven days of ad click)\", \"destination\", \"spend level ($145)\"], \"success_rule\": \"cost_per_outcome on four_distinct_lines_active_and_ports_complete drops below $31.57 (the ad_196 baseline) with statistical significance at the account's standard threshold.\", \"guardrail\": \"number_transfer_failure_rate must remain \\u2264 10%.\", \"citations\": [{\"source_id\": \"ad_196\", \"supports\": \"Baseline cost_per_outcome $31.57, transfer_failure_rate 7.35%, verified_pass on all creative rules including 'Same phones proposition visible' at 1.70\\u20135.40s.\"}, {\"source_id\": \"ad_197\", \"supports\": \"Higher outcome count (26) and lower cost_per_outcome ($23.07) but excluded for failing 'Same phones proposition visible' rule \\u2014 on-screen text at 7.20\\u201311.60s shows only pricing copy without the unlocked-phones proposition.\"}, {\"source_id\": \"ab-test_127\", \"supports\": \"Full-version comparison result: ad_197 outperforms ad_196 on cost_per_outcome ($23.07 vs $31.57) but scope is full_version \\u2014 CTA, presentation, and played window all differ, so no single element is credited.\"}, {\"source_id\": \"video-segment_532\", \"supports\": \"ad_196 mid-segment (2.88\\u20134.33s) drives the highest CTA clicks (59) relative to plays, suggesting the 'Same phones.' on-screen text lands during this window.\"}, {\"source_id\": \"video-segment_535\", \"supports\": \"ad_197 mid-segment (8.61\\u201310.32s) drives the highest CTA clicks (66) in that creative, indicating strong engagement in the later window despite compliance failure.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {\"ab-test_127\": {\"assignment_clean\": true, \"scope\": \"full_version\"}}, \"feasibility\": null}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_196\", \"element\": \"on-screen text ('Same phones.')\", \"proposed_change\": \"Keep as-is. The 'Same phones.' text is clearly visible on screen throughout the entire video (1.70\\u20135.40s), satisfying the BYOD creative rule and making ad_196 the only rollout-eligible cut.\", \"reference\": \"ad-limit_795 text_anywhere check: 'The text \\\"Same phones.\\\" is clearly visible on screen throughout the entire video. at 1.70-5.40s'\", \"source_id\": null, \"support\": \"hypothesis\", \"support_note\": \"Completed comparison ab-test_127 confirms ad_196 passes all creative rules and delivers 19 outcomes at $31.57 each with transfer failure rate 7.35% (\\u226410%). It is the only eligible candidate. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_196\", \"element\": \"CTA\", \"proposed_change\": \"Keep 'Learn More' for now. The completed comparison cannot attribute ad_197's lower cost_per_outcome to its 'Shop Now' CTA because the arms also differ in presentation and played window. Test CTA separately before changing.\", \"reference\": null, \"source_id\": \"ab-test_127\", \"support\": \"hypothesis\", \"support_note\": \"ad_197's 'Shop Now' CTA coincided with 37% lower cost_per_outcome, but the confound (different presentation, different played window) prevents establishing causation. A controlled CTA test on the same video presentation is needed.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_196\", \"element\": \"bring-your-own-phone creative\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"rule names no media format (check not applicable)\", \"source_id\": \"ad-limit_795\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [\"source ad_196 in scope_1122 [verified_pass] not in brief -> removed\", \"source ad_197 in scope_1122 [verified_fail] not in brief -> removed\", \"dropped: credits a single element of a full-version comparison: Edit: replace the on-screen text 'AT&T unlimited starting at $25 mo per line for\", \"unverified quote in reference -> removed: ab-test_127 trust check: 'the arms also differ in CTA; the a\"], \"answer_note\": \"Only ad_196 is rollout-ready today; ad_197 is excluded by creative rule ad-limit_796 (on-screen text fails 'Same phones proposition visible' at frames 7.20\\u201311.60s). The completed comparison ab-test_127 shows ad_197 achieved $23.07/outcome vs ad_196's $31.57/outcome (37% lower) with both arms meeting the \\u226410% transfer-failure limit, but the trust check flags that the arms differ in CTA, presentation, and played window, so no single element can be credited. Today's fixed allocation ($145 to ad_196 in scope_1122) should remain unchanged. The proposed follow-up A/B test isolates the CTA variable on the rollout-eligible ad_196 creative to determine whether 'Shop Now' can replicate ad_197's cost advantage without the compliance issue.\"}}",
+  "{\"recs_dropped_conflict_with_test\": [{\"element\": \"on-screen text ('Same phones.')\", \"proposed_change\": \"Keep as-is. The 'Same phones.' text is clearly visible on screen throughout the entire video (1.70\\u20135.40s), satisfying the BYOD creative rule and making ad_196 the only rollout-eligible cut.\"}]}"
+ ]
+}

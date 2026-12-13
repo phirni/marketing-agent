@@ -117,7 +117,14 @@ model request (tokens, latency).
    is the ad as it runs, one change only, approved cues/CTA/offer kept unless the request names them as the test variable,
    every promise (returns, discounts, guarantees, availability, numbers) grounded in the client's approved copy, brief or
    signed terms, the named reference extract used for peer ideas, and prose consistent with feasibility. Violations are sent
-   back for up to two retries; a design that still breaks a hard rule is not published (the baseline proposal is kept).
+   back for up to two retries. A design that still breaks a hard rule is not published: the proposal says
+   "Treatment: not specified", with `treatment_status: unspecified`, a `limitation` (why no supported treatment could be
+   written) and a `next_step`. Recommendations that contradict the proposed test (calling an element "the one to isolate"
+   while the test holds it fixed) are dropped.
+   **Test cost rule** (`tests_design.slot_cost`, `cost_basis` in the output): a quoted slot total is all-in and no fee is
+   added; otherwise cost = 2 x per-arm price (slot quote, else stated, else the minimum) + the one-time fee, counted once.
+   The fee comes from the slot terms, else the request or signed note ("no setup charge" means 0). Checked by
+   `python tests/test_test_costs.py` (synthetic fees, all-in quotes, thousands separators).
    The experiment that chose this design is in `experiments/test_proposals/` (answer key, development set, locked
    regression set, fresh review, before/after example).
 8. **Creative answers** (`agent/creative_answers.py`). When a request genuinely asks about the creative

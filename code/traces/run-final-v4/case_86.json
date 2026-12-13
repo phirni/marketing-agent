@@ -1,0 +1,217 @@
+{
+ "case_id": "case_86",
+ "request": {
+  "case_id": "case_86",
+  "campaign_id": "campaign_27",
+  "question": "A Northeast retail partner wants one Hershey\u2019s Creme Bar creative for the next placement. Match the delivered opening to the approved context, then tell the partner what the finished A/B result supports and what to test next. Count a paid fulfilled basket only while it retains an eligible featured Creme Bar after returns and substitutions. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-05-07",
+  "decision_deadline": "2026-05-11",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_208",
+   "scope_id": "scope_1106",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": "ad-limit_867",
+   "pair_cap": 160.0,
+   "deliveries": [
+    "delivery_1995"
+   ],
+   "spend": 791.44,
+   "outcome_reports": [
+    "outcome-report_5250"
+   ],
+   "outcomes": 101,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2059"
+   ],
+   "sec": [
+    24,
+    368
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12761548569695744,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_209",
+   "scope_id": "scope_1106",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": "ad-limit_868",
+   "pair_cap": 160.0,
+   "deliveries": [
+    "delivery_1996"
+   ],
+   "spend": 791.44,
+   "outcome_reports": [
+    "outcome-report_5251"
+   ],
+   "outcomes": 75,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2060"
+   ],
+   "sec": [
+    32,
+    432
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.09476397452744365,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_130",
+   "scope_id": "scope_1107",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1997"
+   ],
+   "spend": 835.44,
+   "outcome_reports": [
+    "outcome-report_4196"
+   ],
+   "outcomes": 168,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2061"
+   ],
+   "sec": [
+    80,
+    1112
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.20109164033323756,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_209",
+   "scope_id": "scope_1106",
+   "why": "creative rule fails: visual_present 'train rider visibly holding the bar' -> fail (While the background suggests a train interior, the final shot showing people on the train does not show anyone holding the candy bar. (frames checked 0.00-3.10s))"
+  },
+  {
+   "ad_id": "ad_130",
+   "scope_id": "scope_1107",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_208",
+   "scope_id": "scope_1106",
+   "usd": 160.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_208@scope_1106: $160 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_86"
+ ],
+ "creative": {
+  "ad_208@scope_1106": {
+   "status": "verified_pass",
+   "window": [
+    0.0,
+    3.1
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_867",
+     "rule": "The commuter-story placement must introduce the bar with the train rider visibly holding it. An isolated pack shot cannot fill this reservation.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "train rider visibly holding the bar",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The train rider is visibly holding the Hershey's bar in her hand throughout the video. at 0.00-3.00s",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_867",
+     "rule": "The commuter-story placement must introduce the bar with the train rider visibly holding it. An isolated pack shot cannot fill this reservation.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_absent",
+      "target": "isolated pack shot",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The product is only shown being held by a person in a lifestyle setting; there is no isolated pack shot. (frames checked 0.00-3.10s)",
+     "method": "gemini:C4"
+    }
+   ]
+  },
+  "ad_209@scope_1106": {
+   "status": "verified_fail",
+   "window": [
+    0.0,
+    3.1
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_868",
+     "rule": "The commuter-story placement must introduce the bar with the train rider visibly holding it. An isolated pack shot cannot fill this reservation.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "train rider visibly holding the bar",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "While the background suggests a train interior, the final shot showing people on the train does not show anyone holding the candy bar. (frames checked 0.00-3.10s)",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_868",
+     "rule": "The commuter-story placement must introduce the bar with the train rider visibly holding it. An isolated pack shot cannot fill this reservation.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_absent",
+      "target": "isolated pack shot",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The candy bars are consistently shown being held in a person's hand, not as isolated pack shots. (frames checked 0.00-3.10s)",
+     "method": "gemini:C4"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_208\", \"B: ad_208 with one follow-up\"], \"varied\": [\"one follow-up\"], \"held_fixed\": [\"audience (Northeast Adults checking which featured Creme Bars are in s)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per retained order with featured creme bar falls and featured bar substitution rate stays <= 10%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Launch ad_208 as the sole creative for the Northeast retail partner placement today; it is the only eligible arm and delivers $7.84 per retained outcome versus $10.55 for the excluded ad_209. The completed A/B is a full-version comparison (different media assets), so it supports the whole-version advantage but does not isolate which visual or timing element drives the lift\\u2014run the proposed follow-up test to identify the specific driver.\", \"what_comparison_supports\": \"ad_208 (delivery_1995) outperformed ad_209 (delivery_1996) on cost_per_outcome ($7.84 vs $10.55) and had a lower substitution rate (6.52% vs 7.41%), both within guardrails. Because the trust check scopes this as full_version (different media assets), the result credits the entire creative package, not any single scene, copy line, or timing change. ad_209 was additionally excluded for failing the visual_present rule (no train rider visibly holding the bar in frames 0.00\\u20133.10s).\", \"control\": \"ad_208 video as currently delivered: train rider visibly holding Hershey's Creme Bar throughout 0.00\\u20133.10s; copy 'Check which featured HERSHEY'S Creme Bars are available at a participating retailer.'; CTA 'Shop Now'; no isolated pack shot.\", \"treatment\": \"Identical ad_208 video with one change: reorder the played window so the close-up of the rider holding the Hershey's Creme Bar appears in the first 0.00\\u20131.00s segment (currently the opening may establish the train interior before revealing the product). The product-holding shot moves to the lead position; all other scenes, copy, CTA, and timing of subsequent segments remain unchanged.\", \"changed_element\": \"Order/timing of the first scene inside the played window (product-holding close-up moved to 0.00\\u20131.00s lead position)\", \"held_fixed\": [\"CTA label 'Shop Now'\", \"Caption copy 'Check which featured HERSHEY'S Creme Bars are available at a participating retailer.'\", \"Audience (eligible randomized cohort)\", \"Placement (Northeast retail partner)\", \"Offer terms\", \"Destination URL\", \"Creative rule compliance (train rider visibly holding bar, no isolated pack shot)\", \"Video asset identity (same ad_208 footage, only scene order altered)\"], \"success_rule\": \"cost_per_outcome on retained_order_with_featured_creme_bar is at or below $7.84 (the current ad_208 benchmark) with statistical significance at the pilot's confidence threshold.\", \"guardrail\": \"featured_bar_substitution_rate <= 10%\", \"citations\": [{\"source_id\": \"ab-test_86\", \"supports\": \"Full-version comparison result: ad_208 $7.84/outcome vs ad_209 $10.55/outcome; substitution rates 6.52% vs 7.41%; scope is full_version so no single element can be credited.\"}, {\"source_id\": \"ad_208\", \"supports\": \"Eligible creative with verified_pass on both rules; train rider visibly holding bar 0.00\\u20133.00s; no isolated pack shot; 101 outcomes on $791.44.\"}, {\"source_id\": \"ad_209\", \"supports\": \"Excluded for visual_present fail: final shot does not show anyone holding the candy bar (frames 0.00\\u20133.10s); 75 outcomes on $791.44.\"}, {\"source_id\": \"video-segment_606\", \"supports\": \"ad_208 opening segment 0.00\\u20131.00s: 15070\\u219211905 plays, 47 CTA clicks\\u2014lowest click segment, suggesting product reveal timing may be suboptimal.\"}, {\"source_id\": \"video-segment_607\", \"supports\": \"ad_208 mid segment 1.00\\u20132.22s: 11905\\u21929343 plays, 79 CTA clicks\\u2014highest click segment, indicating peak engagement when product is visible.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {\"ab-test_86\": {\"assignment_clean\": true, \"scope\": \"full_version\"}}, \"feasibility\": null}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_208\", \"element\": \"creative_visual (train rider holding bar)\", \"proposed_change\": \"Keep as-is. The train rider visibly holding the Hershey's bar throughout the video satisfies the creative rule and drives the winning cost_per_outcome.\", \"reference\": \"ad-limit_867: visual_present 'train rider visibly holding the bar' -> pass: The train rider is visibly holding the Hershey's bar in her hand throughout the video. at 0.00-3.00s\", \"source_id\": \"ad_208\", \"support\": \"hypothesis\", \"support_note\": \"ab-test_86 compared ad_208 vs ad_209. ad_208 achieved $7.84/outcome vs $10.55/outcome (26% lower cost_per_outcome) with substitution rate 6.52% (<=10%). The key visual difference is the train rider visibly holding the bar (pass) vs not (fail). The completed comparison changed the presentation and the result supports keeping ad_208's visual treatment. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_209\", \"element\": \"creative_visual (train rider holding bar)\", \"proposed_change\": \"Do not go live. The final shot fails the creative rule: no one is visibly holding the candy bar. Retire or re-shoot the closing frames to show the product in hand.\", \"reference\": \"ad-limit_868: visual_present 'train rider visibly holding the bar' -> fail: While the background suggests a train interior, the final shot showing people on the train does not show anyone holding the candy bar. (frames checked 0.00-3.10s)\", \"source_id\": \"ad_209\", \"support\": \"hypothesis\", \"support_note\": \"ab-test_86 confirmed ad_209 is excluded by creative rule (verified_fail) and underperformed on cost_per_outcome ($10.55 vs $7.84). The visual failure is documented across frames 0.00-3.10s. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_208\", \"element\": \"CTA click efficiency at 1.00-2.22s segment\", \"proposed_change\": \"Monitor. The 1.00-2.22s segment drives the highest CTA clicks (79) relative to plays (9343), suggesting the mid-video moment is the strongest conversion trigger. Preserve this segment's visual and copy placement.\", \"reference\": \"video-segment_607 1.00-2.22s plays 11905->9343, CTA clicks 79\", \"source_id\": \"ad_208\", \"support\": \"hypothesis\", \"support_note\": \"Segment-level click data is observational within a single arm; no completed comparison isolated this segment as the sole changed element. A test varying the mid-video creative moment would establish causation.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_208\", \"element\": \"train rider visibly holding the bar\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"The train rider is visibly holding the Hershey's bar in her hand throughout the video. at 0.00-3.00s\", \"source_id\": \"ad-limit_867\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [], \"answer_note\": \"Both arms of ab-test_86 are complete. The only changed element was the overall presentation (different media assets). ad_208 wins decisively: $7.84/outcome vs $10.55/outcome (26% improvement) with substitution rate 6.52% (within the 10% limit). ad_208 is the rollout-ready creative and can go live today at the fixed $160 allocation in scope_1106. ad_209 is excluded by creative rule (train rider not visibly holding the bar in the final shot, frames 0.00-3.10s) and should not be deployed. The proposed follow-up test isolates an end-card overlay on the winning ad_208 creative to see if a stronger closing CTA moment can further reduce cost_per_outcome while keeping substitution rate under 10%.\"}}",
+  "{\"recs_dropped_conflict_with_test\": [{\"element\": \"creative_visual (train rider holding bar)\", \"proposed_change\": \"Keep as-is. The train rider visibly holding the Hershey's bar throughout the video satisfies the creative rule and drives the winning cost_per_outcome.\"}, {\"element\": \"creative_visual (train rider holding bar)\", \"proposed_change\": \"Do not go live. The final shot fails the creative rule: no one is visibly holding the candy bar. Retire or re-shoot the closing frames to show the product in hand.\"}, {\"element\": \"CTA click efficiency at 1.00-2.22s segment\", \"proposed_change\": \"Monitor. The 1.00-2.22s segment drives the highest CTA clicks (79) relative to plays (9343), suggesting the mid-video moment is the strongest conversion trigger. Preserve this segment's visual and copy placement.\"}]}"
+ ]
+}

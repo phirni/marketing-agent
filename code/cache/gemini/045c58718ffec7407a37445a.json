@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements in California and New York up to their applicable caps using the mature evidence: ad_92 in scope_321 ($73) and ad_93 in scope_322 ($70), leaving $41 unallocated. The California test slot is not runnable today \u2014 it requires $60 ($27 per arm plus a $6 setup fee) but only $41 is available, a shortfall of $19; the test can proceed once additional budget is secured.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test would compare whether surfacing a size cue earlier in the ad copy reduces cost per retained eligible Air Monarch IV order relative to the current ad_92 copy, while keeping the return rate at or below 10%.",
+  "control": "ad_92 as it runs today: copy \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_92 with the first sentence of the copy changed to lead with a size cue: \"Available now in your size \u2014 the Nike Air Monarch IV. A trainer for days on and off the field.\"; CTA \"Shop Now\"; media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media image",
+   "second sentence of copy",
+   "offer terms (eligibility, price, quantity)",
+   "placement and audience targeting"
+  ],
+  "success_rule": "Cost per retained eligible Air Monarch IV order in the treatment arm is lower than in the control arm, with the difference attributable to the earlier size cue.",
+  "guardrail": "Eligible Air Monarch IV return rate in the treatment arm must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_92 in scope_321",
+    "supports": "Control ad with eligible return rate (7.55%) and cost per outcome ($3.54); funded in rollout."
+   },
+   {
+    "source_id": "ad_93 in scope_322",
+    "supports": "Eligible alternative with higher cost per outcome ($4.84) and return rate (8.16%); funded in rollout."
+   },
+   {
+    "source_id": "ad_93 in scope_321",
+    "supports": "Excluded from rollout due to return rate (13.11%) exceeding the 10% guardrail."
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "California test slot requires $60 but only $41 is available after rollout allocations; shortfall of $19."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 5.36,
+  "input_tokens": 1474,
+  "output_tokens": 665,
+  "thinking_tokens": 0,
+  "total_tokens": 2139,
+  "attempts": 1,
+  "media": "",
+  "key": "045c58718ffec7407a37445a",
+  "ts": "2026-12-13T09:15:57Z"
+ }
+}

@@ -1,0 +1,219 @@
+{
+ "case_id": "case_397",
+ "request": {
+  "case_id": "case_397",
+  "campaign_id": "campaign_27",
+  "question": "A Northeast retail partner wants one Hershey\u2019s Creme Bar creative for the next placement. Match the delivered opening to the approved context, then tell the partner what the finished A/B result supports and what to test next. Count a paid fulfilled basket only while it retains an eligible featured Creme Bar after returns and substitutions. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-05-07",
+  "decision_deadline": "2026-05-11",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_208",
+   "scope_id": "scope_1277",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": "ad-limit_873",
+   "pair_cap": 160.0,
+   "deliveries": [
+    "delivery_2232"
+   ],
+   "spend": 791.44,
+   "outcome_reports": [
+    "outcome-report_5252"
+   ],
+   "outcomes": 101,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2260"
+   ],
+   "sec": [
+    24,
+    368
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12761548569695744,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_209",
+   "scope_id": "scope_1277",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": "ad-limit_874",
+   "pair_cap": 160.0,
+   "deliveries": [
+    "delivery_2233"
+   ],
+   "spend": 791.44,
+   "outcome_reports": [
+    "outcome-report_5253"
+   ],
+   "outcomes": 75,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2261"
+   ],
+   "sec": [
+    32,
+    432
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.09476397452744365,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_130",
+   "scope_id": "scope_1278",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2234"
+   ],
+   "spend": 677.04,
+   "outcome_reports": [
+    "outcome-report_4695"
+   ],
+   "outcomes": 147,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2262"
+   ],
+   "sec": [
+    70,
+    973
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.21712158808933005,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_208",
+   "scope_id": "scope_1277",
+   "why": "creative rule fails: onscreen_text_present 'legible 'Salted Caramel Creme' flavor label on the wrapper' -> fail (While the 'HERSHEY'S' logo is visible from 0.50s to 1.00s, the specific flavor text 'Salted Caramel Creme' is not legible on the wrapper. (frames checked 0.00-1.00s)); visual_absent 'a lifestyle shot with an "
+  },
+  {
+   "ad_id": "ad_130",
+   "scope_id": "scope_1278",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_209",
+   "scope_id": "scope_1277",
+   "usd": 160.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_209@scope_1277: $160 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_397"
+ ],
+ "creative": {
+  "ad_208@scope_1277": {
+   "status": "verified_fail",
+   "window": [
+    0.0,
+    3.1
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_873",
+     "rule": "The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. A lifestyle shot with an uncertain flavor label is insufficient.",
+     "check": {
+      "id": "c1",
+      "kind": "onscreen_text_present",
+      "target": "legible 'Salted Caramel Creme' flavor label on the wrapper",
+      "window": "opening",
+      "opening_seconds": 1
+     },
+     "result": "fail",
+     "evidence": "While the 'HERSHEY'S' logo is visible from 0.50s to 1.00s, the specific flavor text 'Salted Caramel Creme' is not legible on the wrapper. (frames checked 0.00-1.00s)",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_873",
+     "rule": "The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. A lifestyle shot with an uncertain flavor label is insufficient.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_absent",
+      "target": "a lifestyle shot with an uncertain or illegible flavor label",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "At 0.00s and 0.25s, the woman is pulling the bar from her bag in a lifestyle setting, and the flavor label on the wrapper is illegible due to motion blur and the angle. at 0.00-0.25s",
+     "method": "gemini:C4"
+    }
+   ]
+  },
+  "ad_209@scope_1277": {
+   "status": "verified_pass",
+   "window": [
+    0.0,
+    3.1
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_874",
+     "rule": "The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. A lifestyle shot with an uncertain flavor label is insufficient.",
+     "check": {
+      "id": "c1",
+      "kind": "onscreen_text_present",
+      "target": "legible 'Salted Caramel Creme' flavor label on the wrapper",
+      "window": "opening",
+      "opening_seconds": 1
+     },
+     "result": "pass",
+     "evidence": "The text 'Salted Caramel Creme' is clearly visible on the front of the wrapper. at 0.00-1.25s",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_874",
+     "rule": "The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. A lifestyle shot with an uncertain flavor label is insufficient.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_absent",
+      "target": "a lifestyle shot with an uncertain or illegible flavor label",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The flavor labels on the wrappers are clearly legible throughout the video, showing 'Salted Caramel Creme' and 'Affogato'. (frames checked 0.00-3.10s)",
+     "method": "gemini:C4"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_209\", \"B: ad_209 with one follow-up\"], \"varied\": [\"one follow-up\"], \"held_fixed\": [\"audience (Northeast Adults checking which featured Creme Bars are in s)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per retained order with featured creme bar falls and featured bar substitution rate stays <= 10%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"ad_209 is the only eligible creative and is the sole allocation in scope_1277 ($160); it can go live today. The completed A/B (ab-test_397) shows ad_209 outperforms ad_208 on cost per retained outcome ($10.55 vs. $7.84), but ad_208 is disqualified on creative rules (illegible flavor label at 0.00\\u20131.00s), so the cost advantage is not actionable. The substitution-rate guardrail is met by both arms (6.52% and 7.41%, both \\u226410%). A follow-up test on ad_209's scene order is warranted to improve its cost-per-outcome.\", \"what_comparison_supports\": \"The full-version comparison (ab-test_397) supports that ad_209 delivers a higher cost per retained outcome ($10.55 vs. $7.84) than ad_208, but ad_208 fails creative rules (flavor label illegible at 0.00\\u20131.00s per ad-limit_873), making it ineligible for rollout. Both arms meet the substitution-rate guardrail. The comparison credits only the whole version difference, not any single element, because the arms use different media assets (scope: full_version).\", \"control\": \"ad_209 as currently running: video with scene order video-segment_612 (0.00\\u20131.00s, 15,685 plays, 61 CTA clicks) \\u2192 video-segment_613 (1.00\\u20132.22s, 12,391 plays, 102 CTA clicks) \\u2192 video-segment_614 (2.22\\u20133.10s, 9,724 plays, 82 CTA clicks). Copy: \\\"Check which featured HERSHEY'S Creme Bars are available at a participating retailer.\\\" CTA: \\\"Shop Now.\\\" Flavor labels 'Salted Caramel Creme' and 'Affogato' clearly legible throughout (ad-limit_874 pass).\", \"treatment\": \"ad_209 with the scene order changed: move video-segment_613 (the segment with the highest CTA click density at 102 clicks in 1.22s) to the opening position (0.00\\u20131.22s), followed by video-segment_612 (1.22\\u20132.22s), then video-segment_614 (2.22\\u20133.10s). All other elements\\u2014copy, CTA, offer, destination, audience, placement, and creative compliance\\u2014are identical to the control.\", \"changed_element\": \"The order of scenes inside the played window: video-segment_613 moves from position 2 (1.00\\u20132.22s) to position 1 (0.00\\u20131.22s), and video-segment_612 moves from position 1 (0.00\\u20131.00s) to position 2 (1.22\\u20132.22s).\", \"held_fixed\": [\"CTA label 'Shop Now'\", \"Caption copy: \\\"Check which featured HERSHEY'S Creme Bars are available at a participating retailer.\\\"\", \"Offer terms\", \"Destination\", \"Audience (eligible randomized cohort)\", \"Placement (Northeast retail partner)\", \"Creative compliance (legible flavor labels per ad-limit_874)\", \"Total video duration (3.10s)\", \"Spend allocation ($160 in scope_1277)\"], \"success_rule\": \"Cost per retained order with featured Creme Bar drops below $10.55 (the control's current rate) with statistical significance at the same spend level.\", \"guardrail\": \"featured_bar_substitution_rate must remain \\u2264 10% (control baseline: 7.41%).\", \"citations\": [{\"source_id\": \"ab-test_397\", \"supports\": \"Full-version comparison result: ad_209 $10.55/outcome vs. ad_208 $7.84/outcome; both arms meet substitution guardrail.\"}, {\"source_id\": \"ad_208\", \"supports\": \"ad_208 disqualified: creative rule fails on illegible flavor label (ad-limit_873) at 0.00\\u20131.00s.\"}, {\"source_id\": \"ad_209\", \"supports\": \"ad_209 eligible and passes creative rules; segment-level CTA data shows video-segment_613 has highest click density (102 clicks in 1.22s).\"}, {\"source_id\": \"ad-limit_874\", \"supports\": \"ad_209 passes: flavor labels 'Salted Caramel Creme' and 'Affogato' clearly legible throughout 0.00\\u20133.10s.\"}, {\"source_id\": \"video-segment_613\", \"supports\": \"Highest CTA click density in control: 102 clicks across 12,391\\u21929,724 plays (1.00\\u20132.22s), motivating its move to the opening position.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {\"ab-test_397\": {\"assignment_clean\": true, \"scope\": \"full_version\"}}, \"feasibility\": null}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_209\", \"element\": \"wrapper_flavor_label_legibility\", \"proposed_change\": \"Keep as-is. The 'Salted Caramel Creme' flavor label is clearly visible on the front of the wrapper from 0.00\\u20131.25s, satisfying the creative rule and earning verified_pass. This legibility is the differentiator from ad_208.\", \"reference\": \"ad-limit_874: 'The text Salted Caramel Creme is clearly visible on the front of the wrapper. at 0.00-1.25s'\", \"source_id\": \"ad-limit_874\", \"support\": \"hypothesis\", \"support_note\": \"Completed A/B test ab-test_397 changed the presentation (different media assets). ad_209 (verified_pass) delivered 75 outcomes at $10.55 each with 7.41% substitution rate (\\u226410%). ad_208 (verified_fail) delivered 101 outcomes at $7.84 each but failed the creative rule because the flavor label was illegible. The comparison is a whole-version trust check, so the result credits the full creative package, not a single element. ad_209 is the only eligible creative and is the sole rollout-ready option. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_208\", \"element\": \"wrapper_flavor_label_legibility\", \"proposed_change\": \"Do not go live. The 'Salted Caramel Creme' flavor text is not legible on the wrapper (frames 0.00\\u20131.00s show only the HERSHEY'S logo; motion blur and angle at 0.00\\u20130.25s obscure the label). Despite a lower cost_per_outcome ($7.84 vs $10.55), the creative fails the mandatory rule and cannot be approved.\", \"reference\": \"ad-limit_873: 'the specific flavor text Salted Caramel Creme is not legible on the wrapper. (frames checked 0.00-1.00s)' and 'the flavor label on the wrapper is illegible due to motion blur and the angle. at 0.00-0.25s'\", \"source_id\": \"ad-limit_873\", \"support\": \"hypothesis\", \"support_note\": \"The completed A/B test ab-test_397 confirmed ad_208 fails the creative rule (verified_fail). Its lower cost_per_outcome ($7.84) and lower substitution rate (6.52%) are noted but irrelevant: the creative is ineligible for placement regardless of performance. The trust check credits the whole version, so no single element from ad_208 can be extracted for reuse. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_209\", \"element\": \"CTA_click_efficiency_by_segment\", \"proposed_change\": \"Keep the current CTA 'Shop Now' and segment structure. Segment 1.00\\u20132.22s (video-segment_613) drives the highest CTA clicks (102) relative to plays (2,667), suggesting the mid-video moment is the strongest conversion trigger. No change needed today, but this segment timing is the anchor for the proposed follow-up test.\", \"reference\": \"video-segment_613 1.00-2.22s plays 12391->9724, CTA clicks 102\", \"source_id\": \"ad_209\", \"support\": \"hypothesis\", \"support_note\": \"No completed comparison varied CTA copy or CTA timing within ad_209. The segment-level click data is observational, not experimental. A test would need to vary one element (e.g., CTA copy or overlay timing) to establish causation on cost_per_outcome while holding substitution rate \\u226410%.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_209\", \"element\": \"legible 'Salted Caramel Creme' flavor label on the wrapper\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"The text 'Salted Caramel Creme' is clearly visible on the front of the wrapper. at 0.00-1.25s\", \"source_id\": \"ad-limit_874\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [], \"answer_note\": \"Both completed arms in ab-test_397 are reported. Arm 1 (ad_208, delivery_2232): $791.44 spend, 101 outcomes, $7.84/outcome, 6.52% substitution rate \\u2014 but verified_fail on creative rule (illegible flavor label at 0.00\\u20130.25s and 0.00\\u20131.00s). Arm 2 (ad_209, delivery_2233): $791.44 spend, 75 outcomes, $10.55/outcome, 7.41% substitution rate \\u2014 verified_pass (flavor label legible 0.00\\u20131.25s). The A/B result establishes that the compliant creative (ad_209) is the only rollout-ready option; ad_208 cannot go live despite its lower cost_per_outcome because it fails the mandatory creative rule. The trust check credits the whole version, so no single element from ad_208 can be isolated. Today's allocation ($160 to scope_1277) should run ad_209. The proposed follow-up test varies CTA copy on the rollout-ready ad_209 creative to explore whether a more product-specific CTA can close the cost_per_outcome gap while keeping substitution rate \\u226410%.\"}}",
+  "{\"recs_dropped_conflict_with_test\": [{\"element\": \"wrapper_flavor_label_legibility\", \"proposed_change\": \"Keep as-is. The 'Salted Caramel Creme' flavor label is clearly visible on the front of the wrapper from 0.00\\u20131.25s, satisfying the creative rule and earning verified_pass. This legibility is the differentiator from ad_208.\"}, {\"element\": \"wrapper_flavor_label_legibility\", \"proposed_change\": \"Do not go live. The 'Salted Caramel Creme' flavor text is not legible on the wrapper (frames 0.00\\u20131.00s show only the HERSHEY'S logo; motion blur and angle at 0.00\\u20130.25s obscure the label). Despite a lower cost_per_outcome ($7.84 vs $10.55), the creative fails the mandatory rule and cannot be approved.\"}, {\"element\": \"CTA_click_efficiency_by_segment\", \"proposed_change\": \"Keep the current CTA 'Shop Now' and segment structure. Segment 1.00\\u20132.22s (video-segment_613) drives the highest CTA clicks (102) relative to plays (2,667), suggesting the mid-video moment is the strongest conversion trigger. No change needed today, but this segment timing is the anchor for the proposed follow-up test.\"}]}"
+ ]
+}

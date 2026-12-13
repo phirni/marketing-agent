@@ -276,6 +276,32 @@ def violations(res: dict, req: dict, ds: Dataset, cp: CasePlan, facts: dict, fea
     return v
 
 
+def limitation_reason(hard: list[str]) -> str:
+    kinds = []
+    if any(re.search(r"promises something|states a number|saving or discount|claim or offer", h) for h in hard):
+        kinds.append("each candidate copy introduced a figure, offer or claim with no source in the client's approved copy, brief or signed terms")
+    if any("copy changes versus" in h for h in hard):
+        kinds.append("the candidates changed more than one element")
+    if any(re.search(r"removes or replaces|keeps the CTA fixed|changes the CTA|swaps in a different ad", h) for h in hard):
+        kinds.append("the candidates changed an element the request or placement keeps fixed")
+    return "; ".join(kinds) or "no candidate passed the evidence checks"
+
+
+def mark_unspecified(comp: dict, cp: CasePlan, reason: str, res: dict | None) -> None:
+    """State plainly that the treatment is not specified, instead of publishing a vague or unsupported one."""
+    funded = [a.ad_id for a in cp.plan.allocations]
+    base = funded[0] if funded else "the rollout-ready ad"
+    what = (comp.get("varied") or ["the element the request names"])[0]
+    what = re.sub(r"^(an? |the )?(comparison|test|experiment)( that| which)? (tests|checks)( whether)?\s*", "", what, flags=re.I)
+    what = re.sub(r"^whether\s+", "", what, flags=re.I) or "the element the request names"
+    comp["arms"] = [f"Control: {base} as it currently runs",
+                    f"Treatment: not specified — {base} with one change to: {what}"]
+    comp["treatment_status"] = "unspecified"
+    comp["limitation"] = f"No specific treatment is proposed because {reason}."
+    comp["next_step"] = ("Write the treatment from client-approved material (an approved example, figure or line) and keep every other "
+                         "element of the control unchanged; then run the comparison as framed here.")
+
+
 def refine(gem, ds: Dataset, cp: CasePlan, comps: list[dict]) -> tuple[list[dict], dict]:
     """Replace vague template proposals with a structured Qwen design; returns (comps, trace)."""
     from evaluation.requirements_audit import needs_test
@@ -320,6 +346,8 @@ def refine(gem, ds: Dataset, cp: CasePlan, comps: list[dict]) -> tuple[list[dict
     text += "\n\nDesign the follow-up test (or explain why none is needed)."
     if gem is None:
         for c in proposed:
+            if is_vague(c):
+                mark_unspecified(c, cp, "no model was available to design it from the evidence", None)
             c["generated_by"] = "template (model unavailable)"
         trace["path"] = "template-fallback"
         return keep + proposed, trace
@@ -336,6 +364,8 @@ def refine(gem, ds: Dataset, cp: CasePlan, comps: list[dict]) -> tuple[list[dict
             break
     if res is None:
         for c in proposed:
+            if is_vague(c):
+                mark_unspecified(c, cp, "the model returned no usable design", None)
             c["generated_by"] = "template (model unavailable)"
         trace["path"] = "template-fallback"
         return keep + proposed, trace
@@ -345,8 +375,10 @@ def refine(gem, ds: Dataset, cp: CasePlan, comps: list[dict]) -> tuple[list[dict
         flags.append("dropped citations not in the brief")
     trace.update({"path": "qwen-structured", "attempts": attempts, "flags": flags, "trust": info, "feasibility": fsum})
     hard = [f for f in flags if re.search(r"promises something|states a number|saving or discount|claim or offer|copy changes versus|removes or replaces|swaps in a different ad|keeps the CTA fixed|changes the CTA", f)]
-    if hard:  # still breaks a hard rule after retries: do not publish it; keep the baseline proposal instead
+    if hard:  # still breaks a hard rule after retries: publish the design frame, not an unsupported treatment
+        reason = limitation_reason(hard)
         for c in proposed:
+            mark_unspecified(c, cp, reason, res)
             c["generated_by"] = "template (qwen design rejected by validator)"
         trace["path"] = "template-after-rejection"
         trace["rejected"] = hard
@@ -356,7 +388,7 @@ def refine(gem, ds: Dataset, cp: CasePlan, comps: list[dict]) -> tuple[list[dict
         return keep + concrete, trace
     alloc = "; ".join(f"{a.ad_id} in {a.scope_id} ${a.usd:g}" for a in cp.plan.allocations) or "nothing funded"
     decision = f"Today's allocation (fixed): {alloc}; ${cp.plan.unallocated:g} unallocated. " + res["decision_today"]
-    if feas_ok is False and fsum and fsum not in decision:
+    if feas_ok is False and fsum and not re.search(r"cannot|can't|not runnable|short|does not fit|doesn't fit|insufficient|not enough|misses|blocked|too late", res["decision_today"], re.I):
         decision = decision.rstrip(".") + ". " + fsum  # Python's feasibility result is authoritative
     comp = {"status": "proposed", "comparison_id": None,
             "arms": [f"Control: {res['control']}", f"Treatment: {res['treatment']}"],

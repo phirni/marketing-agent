@@ -1,0 +1,145 @@
+{
+ "case_id": "case_138",
+ "request": {
+  "case_id": "case_138",
+  "campaign_id": "campaign_04",
+  "question": "Cadbury\u2019s Secret Santa team wants to try an earlier prompt to find a participating poster. Fund the supported London and West Midlands rollout first. Price the London video experiment from the signed production note and say whether both arms can settle by December 13. Count a gift claim once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-09",
+  "decision_deadline": "2026-12-11",
+  "budget_usd": "181",
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_21",
+   "scope_id": "scope_295",
+   "eligible": true,
+   "scope_cap": 76.0,
+   "limit_id": "ad-limit_22",
+   "pair_cap": 58.0,
+   "deliveries": [
+    "delivery_762"
+   ],
+   "spend": 112.0,
+   "outcome_reports": [
+    "outcome-report_1523"
+   ],
+   "outcomes": 24,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_831"
+   ],
+   "sec": [
+    3,
+    51
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.21428571428571427,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_23",
+   "scope_id": "scope_295",
+   "eligible": true,
+   "scope_cap": 76.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_764"
+   ],
+   "spend": 112.0,
+   "outcome_reports": [
+    "outcome-report_1527"
+   ],
+   "outcomes": 31,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_833"
+   ],
+   "sec": [
+    6,
+    59
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": false,
+   "efficiency": 0.2767857142857143,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_23",
+   "scope_id": "scope_296",
+   "eligible": true,
+   "scope_cap": 77.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_763"
+   ],
+   "spend": 112.0,
+   "outcome_reports": [
+    "outcome-report_1525"
+   ],
+   "outcomes": 18,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_832"
+   ],
+   "sec": [
+    3,
+    48
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.16071428571428573,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_23",
+   "scope_id": "scope_295",
+   "why": "secondary metric misses the limit"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_21",
+   "scope_id": "scope_295",
+   "usd": 58.0,
+   "reason": "stopped by ad limit ad-limit_22",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_23",
+   "scope_id": "scope_296",
+   "usd": 77.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  }
+ ],
+ "unallocated": 46.0,
+ "blockers": [
+  "ad_21@scope_295: $58 stopped by ad limit ad-limit_22",
+  "ad_23@scope_296: $77 stopped by placement cap"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_21\", \"B: ad_21 with one creative element (the single change named in the request)\"], \"varied\": [\"one creative element (the single change named in the request)\"], \"held_fixed\": [\"audience (Greater London eligible Secret Santa participants)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per confirmed eligible gift claim falls and rejected eligible area claim rate stays <= 8%; otherwise keep A.\", \"affects_todays_allocation\": false, \"slot\": \"ad-limit_22\", \"estimated_cost_usd\": 46.0, \"cost_basis\": \"2 x $23 per arm + $0 one-time (no setup charge)\", \"available_for_test_usd\": 46.0, \"fits_budget\": true, \"fits_deadline\": true, \"sample_per_arm\": {\"required\": 19, \"available\": 24, \"enough\": true}, \"timing\": {\"start\": \"2026-12-10\", \"delivery_days\": 1, \"review_days\": 2, \"result_date\": \"2026-12-13\"}, \"earliest_start\": \"2026-12-10\", \"expected_readout\": \"2026-12-13\", \"blockers\": []}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Fund the $58 (ad_21, scope_295) and $77 (ad_23, scope_296) London/West Midlands rollout now; ad_23 in scope_295 is excluded for breaching the 8% guardrail. The $46 unallocated funds the London video experiment (ad_21 treatment), which starts Dec 10 and reads out Dec 13 \\u2014 both arms settle by the deadline.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The only evidence is historical: ad_21 in scope_295 delivered $4.67/outcome at 5.88% rejection rate; ad_23 in scope_296 delivered $6.22/outcome at 6.25% rejection rate. No test of an earlier prompt has been run.\", \"control\": \"ad_21 (video) as it runs now: copy \\\"What if you could send a free gift, in secret, to someone special? Look out for a poster near you\\u2026\\\"; CTA \\\"Learn More\\\"; video with the poster-reveal scene in its current position in the played window.\", \"treatment\": \"ad_21 (video) with one change: move the poster-reveal scene to the first 2 seconds of the played window (earlier prompt), so the viewer sees the physical poster immediately before the copy overlay. All other scenes, copy, CTA, and duration remain identical.\", \"changed_element\": \"the order or timing of a scene inside the played window\", \"held_fixed\": [\"copy text\", \"CTA label\", \"media type (video)\", \"total video duration\", \"target audience (London)\", \"offer terms (free gift, eligibility, quantity)\"], \"success_rule\": \"cost_per_outcome on confirmed_eligible_gift_claim in the treatment arm is lower than the control arm's historical $4.67, with statistical confidence at the 95% level by Dec 13 readout.\", \"guardrail\": \"rejected_eligible_area_claim_rate in the treatment arm must remain at or below 8%.\", \"citations\": [{\"source_id\": \"ad_21 in scope_295\", \"supports\": \"Baseline cost_per_outcome of $4.67 and guardrail rate of 5.88% for the control ad in London.\"}, {\"source_id\": \"ad_23 in scope_295\", \"supports\": \"Excluded from rollout: rejected_eligible_area_claim_rate 10.17% exceeds the 8% limit.\"}, {\"source_id\": \"ad_23 in scope_296\", \"supports\": \"Eligible for West Midlands rollout at $6.22/outcome and 6.25% rejection rate.\"}, {\"source_id\": \"ad_20\", \"supports\": \"Peer framing idea (direct gift prompt) \\u2014 format inspiration only, not a benchmark.\"}, {\"source_id\": \"FEASIBILITY\", \"supports\": \"Test is runnable: $46 available, starts 2026-12-10, reads out 2026-12-13.\"}]}, \"violations\": []}], \"flags\": [\"dropped citations not in the brief\"], \"trust\": {}, \"feasibility\": \"Feasible: ad-limit_22 costs $46 of $46 available, starts 2026-12-10, reads out 2026-12-13.\"}}"
+ ]
+}
