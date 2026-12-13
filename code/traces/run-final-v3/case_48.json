@@ -1,0 +1,141 @@
+{
+ "case_id": "case_48",
+ "request": {
+  "case_id": "case_48",
+  "campaign_id": "campaign_12",
+  "question": "The account team credits a single creative edit for the improvement in attended qualified demos. What can we claim and where could we repeat it? Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-16",
+  "decision_deadline": "2026-01-20",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "20"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_160",
+   "scope_id": "scope_173",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_594"
+   ],
+   "spend": 342.36,
+   "outcome_reports": [
+    "outcome-report_1244"
+   ],
+   "outcomes": 100,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_686"
+   ],
+   "sec": [
+    24,
+    125
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2920901974529735,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_54",
+   "scope_id": "scope_173",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_593"
+   ],
+   "spend": 342.36,
+   "outcome_reports": [
+    "outcome-report_1242"
+   ],
+   "outcomes": 44,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_685"
+   ],
+   "sec": [
+    33,
+    176
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12851968687930831,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_55",
+   "scope_id": "scope_174",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_595"
+   ],
+   "spend": 291.0,
+   "outcome_reports": [
+    "outcome-report_1246"
+   ],
+   "outcomes": 120,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_687"
+   ],
+   "sec": [
+    34,
+    174
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.41237113402061853,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_55",
+   "scope_id": "scope_174",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_160",
+   "scope_id": "scope_173",
+   "usd": 130.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_160@scope_173: $130 stopped by budget",
+  "ad_54@scope_173: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_48"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_160\", \"element\": \"Opening hook line\", \"proposed_change\": \"Keep the opening line \\\"See which team owns a charge before your next AI-spend review.\\\" \\u2014 it is the sole varied element in ab-test_48 and drove a 56% cost-per-outcome reduction ($7.88 \\u2192 $3.42) while no-show rate stayed under 20%.\", \"reference\": \"ab-test_48: ad_160 $3.42/outcome vs ad_54 $7.78/outcome; no-show 19.20% vs 18.75%\", \"source_id\": \"ab-test_48\", \"support\": \"established\", \"support_note\": \"Completed A/B test changed exactly one element (added opening line). ad_160 won on primary metric (cost_per_outcome) and met secondary limit (no-show \\u2264 20%).\"}, {\"ad_variant_id\": \"ad_54\", \"element\": \"Opening hook line\", \"proposed_change\": \"Add an opening hook line (e.g., \\\"See which team owns a charge before your next AI-spend review.\\\") before the existing body copy to replicate ad_160's performance.\", \"reference\": \"ab-test_48: ad_54 without hook cost $7.78/outcome vs ad_160 with hook at $3.42/outcome\", \"source_id\": \"ab-test_48\", \"support\": \"established\", \"support_note\": \"The test directly compared ad_54 (no hook) vs ad_160 (hook added). The hook is the only difference; adding it to ad_54 should replicate the improvement.\"}, {\"ad_variant_id\": null, \"element\": \"Opening hook line (replication to new scopes)\", \"proposed_change\": \"When creating new Token Spend Management ads in other scopes or audiences, lead with a situational hook (\\\"See which team owns a charge before your next AI-spend review.\\\") before the body copy.\", \"reference\": \"ab-test_48 demonstrated hook lifts outcomes 2.3\\u00d7 at same spend; test was run only in Northeast on LinkedIn feed.\", \"source_id\": \"ab-test_48\", \"support\": \"hypothesis\", \"support_note\": \"Test was conducted in one geography (Northeast) on one platform (LinkedIn feed). Replication in other scopes/platforms would need a new test to confirm the hook effect holds outside the tested conditions.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_160\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"See which team owns a charge before your next AI-spend review.\", \"source_id\": \"ad_160\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"The account team can claim that adding the opening hook line (\\\"See which team owns a charge before your next AI-spend review.\\\") reduced cost per attended qualified Token Spend Management demo from $7.78 to $3.42 (56% improvement) in the Northeast LinkedIn test (ab-test_48). The no-show rate remained compliant at 19.20%. This is established for the tested scope (scope_173, Northeast, LinkedIn feed). To repeat the result elsewhere, a new two-arm test in the target scope is recommended since the original test covered only one geography and platform.\"}}"
+ ]
+}

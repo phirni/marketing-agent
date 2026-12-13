@@ -1,0 +1,49 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Maintain the current allocation ($52 ad_67 / $83 ad_68 / $10 unallocated) because the creative comparison is awaiting approval and no completed comparison exists in the brief to inform today's spend. Once approved, run the test below to determine whether leading with retailer availability improves cost per fulfilled featured multipack order.",
+  "what_comparison_supports": "No completed comparison exists; the proposed test would provide evidence on whether scene ordering (retailer availability before festive montage) reduces cost_per_outcome on fulfilled featured multipack orders relative to the current ad_67 sequence.",
+  "control": "ad_67 (video): copy 'Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.'; CTA 'Learn more'; media video with festive montage scene preceding the retailer-availability scene.",
+  "treatment": "ad_67 variant (video): same copy 'Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.'; same CTA 'Learn more'; same media video but the retailer-availability scene is moved to appear before the festive montage scene inside the played window.",
+  "changed_element": "the order or timing of a scene inside the played window",
+  "held_fixed": [
+   "copy text",
+   "CTA label",
+   "media type",
+   "video content (same scenes, same assets)",
+   "ad_67 targeting in scope_1425",
+   "offer terms",
+   "CTA destination"
+  ],
+  "success_rule": "cost_per_outcome on fulfilled featured multipack orders in the treatment arm is lower than in the control arm at statistical significance (p < 0.05).",
+  "guardrail": "stock_related_cancellation_rate <= 8% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_67",
+    "supports": "Control ad with current scene order; eligible with 5.33% stock_related_cancellation_rate and $7.02 cost per outcome."
+   },
+   {
+    "source_id": "ad_68",
+    "supports": "Second eligible ad at $10.54 cost per outcome; confirms scope_1426 is a separate market with its own creative."
+   },
+   {
+    "source_id": "ad_70",
+    "supports": "Excluded due to 13.04% stock_related_cancellation_rate exceeding the 8% guardrail; not a candidate for allocation."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.72,
+  "input_tokens": 1426,
+  "output_tokens": 482,
+  "thinking_tokens": 0,
+  "total_tokens": 1908,
+  "attempts": 1,
+  "media": "",
+  "key": "aba0c18bb1338ed6e5ddebb9",
+  "ts": "2026-12-13T08:34:25Z"
+ }
+}

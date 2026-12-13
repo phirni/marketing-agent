@@ -1,0 +1,142 @@
+{
+ "case_id": "case_172",
+ "request": {
+  "case_id": "case_172",
+  "campaign_id": "campaign_17",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for attended eligible Kangoo E-Tech test drives. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_75 only if the current cohort has a settled count of zero. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+  "as_of": "2026-04-22",
+  "decision_deadline": "2026-04-26",
+  "budget_usd": "155",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "18"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_75",
+   "scope_id": "scope_406",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_932"
+   ],
+   "spend": 448.88,
+   "outcome_reports": [
+    "outcome-report_1903"
+   ],
+   "outcomes": 0,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1001"
+   ],
+   "sec": [
+    38,
+    244
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_76",
+   "scope_id": "scope_406",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": "ad-limit_88",
+   "pair_cap": 77.0,
+   "deliveries": [
+    "delivery_933"
+   ],
+   "spend": 533.04,
+   "outcome_reports": [
+    "outcome-report_1901"
+   ],
+   "outcomes": 44,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1002"
+   ],
+   "sec": [
+    72,
+    452
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.0825453999699835,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_75",
+   "scope_id": "scope_407",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_934"
+   ],
+   "spend": 224.44,
+   "outcome_reports": [
+    "outcome-report_1905"
+   ],
+   "outcomes": 8,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1003"
+   ],
+   "sec": [
+    28,
+    175
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.03564427018356799,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_75",
+   "scope_id": "scope_406",
+   "why": "no confirmed qualifying outcomes"
+  },
+  {
+   "ad_id": "ad_75",
+   "scope_id": "scope_407",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_76",
+   "scope_id": "scope_406",
+   "usd": 77.0,
+   "reason": "stopped by ad limit ad-limit_88",
+   "projected": null
+  }
+ ],
+ "unallocated": 78.0,
+ "blockers": [
+  "ad_76@scope_406: $77 stopped by ad limit ad-limit_88"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_75\", \"B: ad_75 with follow-up creative\"], \"varied\": [\"follow-up creative\"], \"held_fixed\": [\"audience\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per attended eligible kangoo e tech test drive falls and dealer no show rate stays <= 18%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"no\", \"decision_today\": \"ad_75 has zero confirmed qualifying outcomes on $448.88 spent, but the account note conditions a follow-up creative test on a settled count of zero; the brief contains no completed comparison confirming that count is settled, so no test can be committed today. Continue running ad_76 at $77 in scope_406 and hold the $78 unallocated until ad_75's outcome count is confirmed settled at zero.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. ad_75 shows 0 outcomes on $448.88 and ad_76 shows 44 outcomes at $12.11 each, but this is a cross-ad observation, not a controlled comparison of a single changed element. The account note's precondition (settled count of zero for ad_75) has not been verified.\", \"control\": \"\", \"treatment\": \"\", \"changed_element\": \"\", \"held_fixed\": [\"ad_76 remains the control ad in scope_406\", \"ad_75 is the only ad eligible for a follow-up creative test per the account note\", \"dealer_no_show_rate guardrail at 18%\", \"offer terms unchanged\"], \"success_rule\": \"cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive for the treatment variant must be lower than ad_76's current $12.11 per outcome\", \"guardrail\": \"dealer_no_show_rate must remain at or below 18%\", \"citations\": [{\"source_id\": \"ad_75\", \"supports\": \"0 outcomes on $448.88; dealer_no_show_rate 15.57%; excluded for no confirmed qualifying outcomes\"}, {\"source_id\": \"ad_76\", \"supports\": \"44 outcomes at $12.11 each; dealer_no_show_rate 15.93%; eligible as control\"}, {\"source_id\": \"case_172\", \"supports\": \"Account note conditions follow-up test on settled count of zero for ad_75; objective is cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive with dealer_no_show_rate <= 18% guardrail\"}]}, \"violations\": [\"The request asks for a test or comparison; test_needed cannot be 'no'. Design it (and say if it cannot run today).\"]}, {\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"ad_75 has produced zero attended eligible Kangoo E-Tech test drives on $448.88 spent, confirming it is not delivering outcomes; however, the account note conditions a follow-up creative test on a settled count of zero, and no completed comparison exists in the brief to confirm the cohort is fully settled. The test below is designed but cannot run today until the zero-outcome cohort for ad_75 is confirmed as settled.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. ad_75 shows 0 outcomes on $448.88 and ad_76 shows 44 outcomes at $12.11 each, but this is a cross-ad observation, not a controlled comparison of a single creative change.\", \"control\": \"ad_76 as it runs now: copy \\\"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\\\"; CTA \\\"Book Now\\\"; media image.\", \"treatment\": \"ad_76 with the first sentence of the copy changed to: \\\"Take the road less paved. Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\\\" CTA \\\"Book Now\\\" and media image remain identical.\", \"changed_element\": \"First sentence of the copy\", \"held_fixed\": [\"CTA label (Book Now)\", \"Media image\", \"Offer terms (eligible business, test drive at participating dealer)\", \"Second sentence of copy (\\\"Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\\\")\", \"Scope (scope_406)\"], \"success_rule\": \"cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive is equal to or lower than $12.11 (the current ad_76 rate) with a statistically meaningful outcome count.\", \"guardrail\": \"dealer_no_show_rate <= 18%\", \"citations\": [{\"source_id\": \"ad_75\", \"supports\": \"0 outcomes on $448.88; dealer_no_show_rate 15.57%; no confirmed qualifying outcomes\"}, {\"source_id\": \"ad_76\", \"supports\": \"44 outcomes at $12.11 each; dealer_no_show_rate 15.93%; eligible\"}, {\"source_id\": \"ad_77\", \"supports\": \"Peer framing idea: experiential opening line (\\\"Take the road less paved\\\") borrowed as framing only, not offer or claim\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

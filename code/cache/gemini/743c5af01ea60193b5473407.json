@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep the current allocation ($72 ad_135, $38 ad_136, $15 unallocated) and submit the creative test for approval. The draft creative question about showing a passing test result before the demo preview is a valid single-element test on ad_135; once approved, run it as a follow-up A/B.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The visible evidence shows ad_135 outperforms ad_136 on cost per outcome ($5.09 vs $8.15) and has a lower first_exercise_test_failure_rate (9.09% vs 10.47%), but this is a cross-ad comparison, not a test of the creative question about scene order. The draft creative question remains unsettled.",
+  "control": "ad_135 video as it runs now: copy 'Run one prompt across multiple models. Pick the best output, then ship. Review your agent's work, faster. Review demos, not diffs.'; CTA 'Open the starter exercise'; video with demo preview scene before any passing test result scene.",
+  "treatment": "ad_135 video with one change: reorder the scene sequence so the passing test result scene plays before the demo preview scene. All other elements (copy, CTA, media type, duration) remain identical to the control.",
+  "changed_element": "the order or timing of a scene inside the played window",
+  "held_fixed": [
+   "copy text",
+   "CTA label",
+   "media type (video)",
+   "overall video duration",
+   "targeting scope_1381",
+   "offer terms"
+  ],
+  "success_rule": "cost_per_outcome on first_submitted_review_of_passing_agent_change is lower for the treatment than the control at statistical significance (p < 0.05).",
+  "guardrail": "first_exercise_test_failure_rate <= 12% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_135",
+    "supports": "Control ad copy, CTA, and media type; current cost_per_outcome $5.09 and failure rate 9.09%."
+   },
+   {
+    "source_id": "ad_136",
+    "supports": "Peer ad with different copy approach; cost_per_outcome $8.15 and failure rate 10.47%."
+   },
+   {
+    "source_id": "case_82",
+    "supports": "Request names 'passing result before' as the element to test; shared cap context and allocation."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.67,
+  "input_tokens": 1419,
+  "output_tokens": 552,
+  "thinking_tokens": 0,
+  "total_tokens": 1971,
+  "attempts": 1,
+  "media": "",
+  "key": "743c5af01ea60193b5473407",
+  "ts": "2026-12-13T08:42:43Z"
+ }
+}

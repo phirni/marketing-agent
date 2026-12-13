@@ -1,0 +1,141 @@
+{
+ "case_id": "case_347",
+ "request": {
+  "case_id": "case_347",
+  "campaign_id": "campaign_08",
+  "question": "The account team credits a single creative edit for the improvement in first completed eligible trade-in estimates. What can we claim and where could we repeat it? Count the first completed trade-in estimate for a supported device and condition.",
+  "as_of": "2026-11-07",
+  "decision_deadline": "2026-11-11",
+  "budget_usd": "155",
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_eligible_trade_in_estimate",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "invalid_estimate_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_155",
+   "scope_id": "scope_158",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_571"
+   ],
+   "spend": 475.92,
+   "outcome_reports": [
+    "outcome-report_1198"
+   ],
+   "outcomes": 150,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_662"
+   ],
+   "sec": [
+    35,
+    515
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.31517902168431666,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_37",
+   "scope_id": "scope_158",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_570"
+   ],
+   "spend": 475.92,
+   "outcome_reports": [
+    "outcome-report_1196"
+   ],
+   "outcomes": 66,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_661"
+   ],
+   "sec": [
+    28,
+    399
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.13867876954109934,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_38",
+   "scope_id": "scope_159",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_572"
+   ],
+   "spend": 404.52,
+   "outcome_reports": [
+    "outcome-report_1200"
+   ],
+   "outcomes": 180,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_663"
+   ],
+   "sec": [
+    36,
+    522
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.4449718184514981,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_38",
+   "scope_id": "scope_159",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_155",
+   "scope_id": "scope_158",
+   "usd": 155.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_155@scope_158: $155 stopped by budget",
+  "ad_37@scope_158: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_347"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_155\", \"element\": \"Opening copy line\", \"proposed_change\": \"Keep the opening line 'Check whether your Android model qualifies before starting an estimate.' as-is in ad_155.\", \"reference\": \"ab-test_347: ad_155 added this line vs ad_37 which lacked it; cost_per_outcome dropped from $7.21 to $3.17 (\\u221256%).\", \"source_id\": \"ab-test_347\", \"support\": \"hypothesis\", \"support_note\": \"Completed A/B test ab-test_347 changed the opening line (and CTA) as a whole version. Primary metric cost_per_outcome improved 56%; secondary invalid_estimate_rate 6.80% \\u2264 8%. However, the test bundled two elements, so the isolated contribution of the opening line alone is not yet established\\u2014see proposed test. (Python: the comparison changed the whole version, so no single element is established.)\"}, {\"ad_variant_id\": \"ad_155\", \"element\": \"CTA\", \"proposed_change\": \"Keep CTA 'Learn More' as-is in ad_155.\", \"reference\": \"ab-test_347: CTA changed from 'Check trade-in value' (ad_37) to 'Learn More' (ad_155) alongside the copy edit.\", \"source_id\": \"ab-test_347\", \"support\": \"hypothesis\", \"support_note\": \"CTA change was part of the winning whole-version bundle. Its isolated effect is unconfirmed; the proposed test below isolates it. (Python: the comparison changed the whole version, so no single element is established.)\"}, {\"ad_variant_id\": null, \"element\": \"Opening copy line + CTA bundle\", \"proposed_change\": \"Replicate the ad_155 bundle (opening line 'Check whether your Android model qualifies before starting an estimate.' + CTA 'Learn More') in other geographies or audiences currently running ad_37-style creative.\", \"reference\": \"ab-test_347 ran only in California on Google Display, 2026-10-20. No evidence yet for other markets.\", \"source_id\": \"ab-test_347\", \"support\": \"hypothesis\", \"support_note\": \"Test was run in a single geography (California) on a single platform (Google Display). A replication test in a second geography or audience segment would establish transferability.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_155\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Check whether your Android model qualifies before starting an estimate.\", \"source_id\": \"ad_155\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"The account team credits a single creative edit, but ab-test_347 changed two elements simultaneously (opening copy line + CTA) as a whole version. The bundle is established: $3.17 vs $7.21 per outcome (\\u221256%), invalid_estimate_rate 6.80% \\u2264 8%. We cannot yet attribute the gain to either element alone. The proposed test isolates the CTA to determine whether the opening line or the CTA drives the improvement. Replication in a second geography would confirm transferability beyond California.\"}}"
+ ]
+}

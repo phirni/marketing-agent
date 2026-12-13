@@ -1,0 +1,76 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_76",
+    "element": "CTA",
+    "proposed_change": "Keep CTA as 'Book Now' \u2014 it is the only CTA that passes the creative rule and ad_76 is the eligible unit.",
+    "reference": "ad_76 served CTA is 'Book Now' -> pass",
+    "source_id": "ad-limit_692",
+    "support": "established",
+    "support_note": "Completed comparison: ad_75 with 'Learn More' failed the CTA rule; ad_76 with 'Book Now' passed. ad_76 is the only eligible unit."
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "element": "Artwork / visual",
+    "proposed_change": "Keep artwork showing 'RENAULT KANGOO E-TECH ELECTRIC' text above the vehicle \u2014 this satisfies the exact E-Tech Electric trim visibility rule.",
+    "reference": "ad_76 visual_present pass: text 'RENAULT KANGOO E-TECH ELECTRIC' displayed on image above vehicle",
+    "source_id": "ad-limit_692",
+    "support": "established",
+    "support_note": "Completed comparison: ad_75 artwork showed a combustion model (visible exhaust pipe) and failed; ad_76 artwork passed. This is the cue that belongs in future dealer-calendar artwork."
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "element": "Copy \u2014 participating-dealer invitation",
+    "proposed_change": "Keep copy referencing 'participating Renault dealer' \u2014 it satisfies the participating-dealer invitation rule.",
+    "reference": "ad_76 text_anywhere pass: copy explicitly mentions booking with a 'participating Renault dealer'",
+    "source_id": "ad-limit_692",
+    "support": "established",
+    "support_note": "Completed comparison: ad_75 lacked any participating-dealer mention and failed; ad_76 included it and passed."
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "element": "CTA",
+    "proposed_change": "Change CTA from 'Learn More' to 'Book Now' to meet the creative rule.",
+    "reference": "ad_75 served CTA is 'Learn More' -> fail",
+    "source_id": "ad-limit_695",
+    "support": "established",
+    "support_note": "Direct comparison: ad_76 with 'Book Now' passed the same rule. Changing CTA alone would fix this failure."
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "element": "Artwork / visual",
+    "proposed_change": "Replace artwork with an image of the E-Tech Electric trim (no exhaust pipe visible); add 'RENAULT KANGOO E-TECH ELECTRIC' text overlay as in ad_76.",
+    "reference": "ad_75 visual_present fail: van has visible exhaust pipe indicating combustion model",
+    "source_id": "ad-limit_695",
+    "support": "established",
+    "support_note": "Direct comparison: ad_76 artwork with E-Tech Electric text passed; ad_75 artwork with exhaust pipe failed."
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "element": "Copy \u2014 participating-dealer invitation",
+    "proposed_change": "Add a participating-dealer invitation phrase (e.g., 'with a participating Renault dealer') to the ad copy.",
+    "reference": "ad_75 text_anywhere fail: no mention of participating dealers or dealer invitation",
+    "source_id": "ad-limit_695",
+    "support": "established",
+    "support_note": "Direct comparison: ad_76 copy included 'participating Renault dealer' and passed; ad_75 omitted it and failed."
+   }
+  ],
+  "proposed_test": null,
+  "answer_note": "Only ad_76 can be reserved for the Renault dealer-calendar placement in Greater London. It passes all three creative rules (CTA = 'Book Now', E-Tech Electric trim visible in artwork, participating-dealer invitation in copy). ad_75 fails all three. The exact cue that belongs in future dealer-calendar artwork is: display 'RENAULT KANGOO E-TECH ELECTRIC' text above the vehicle image so the exact E-Tech Electric trim is unambiguously visible (source: ad-limit_692 visual_present pass on ad_76). ad_76's dealer_no_show_rate is 14.29%, within the 18% secondary limit. Cost per outcome is $6.27. Counting one attended test drive in the featured electric trim per eligible business: ad_76 is the sole eligible unit, yielding 1 attended eligible test drive. No test is needed \u2014 the comparison between ad_75 and ad_76 already establishes which creative elements work."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.73,
+  "input_tokens": 1373,
+  "output_tokens": 1029,
+  "thinking_tokens": 0,
+  "total_tokens": 2402,
+  "attempts": 1,
+  "media": "",
+  "key": "740641cd900e0ffcdc9d605f",
+  "ts": "2026-12-13T08:40:48Z"
+ }
+}

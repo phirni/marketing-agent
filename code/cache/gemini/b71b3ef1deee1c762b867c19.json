@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The delivery_2308 benchmark is not usable because its outcomes (landing_engaged_session, landing_page_session) do not match the client's primary metric (verified_first_sandbox_campaign_published). ad_131 is the stronger performer at $7.54/outcome vs. $9.70 for ad_132, but no completed comparison isolates which single element drives that gap. Run a one-element test on ad_131's first sentence to see whether the educational framing can be sharpened without sacrificing the lower cost-per-outcome.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract (delivery_2308) reports landing_engaged_session and landing_page_session, which are not the client's primary metric (verified_first_sandbox_campaign_published), so it provides no usable benchmark. The only evidence is the aggregate cost-per-outcome difference between ad_131 ($7.54) and ad_132 ($9.70), which is a full-version comparison and cannot isolate a single element.",
+  "control": "ad_131 as it runs now: copy \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\"; CTA \"Learn More\"; media image.",
+  "treatment": "ad_131 with the first sentence of the copy changed to: \"Your first LinkedIn campaign is still in draft?\" The remainder stays: \"Use the sandbox exercise to take your first campaign from draft to published.\" CTA \"Learn More\"; media image unchanged.",
+  "changed_element": "First sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "Media image",
+   "Second sentence of copy (Use the sandbox exercise to take your first campaign from draft to published.)",
+   "Offer terms",
+   "Audience (scope_1331)"
+  ],
+  "success_rule": "cost_per_outcome on verified_first_sandbox_campaign_published is at or below $7.54 (the current ad_131 rate), justifying the switch.",
+  "guardrail": "first_sandbox_publish_failure_rate must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "delivery_2308",
+    "supports": "Reference extract confirms ad_131 copy and CTA; outcome-report_4848/4849 show landing_engaged_session and landing_page_session metrics, not verified_first_sandbox_campaign_published, so the benchmark is not usable."
+   },
+   {
+    "source_id": "ad_131",
+    "supports": "Current control: $7.54 cost_per_outcome, 8.33% first_sandbox_publish_failure_rate, eligible."
+   },
+   {
+    "source_id": "ad_132",
+    "supports": "Comparison ad at $9.70 cost_per_outcome; full-version difference only, no single-element isolation possible."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.84,
+  "input_tokens": 1449,
+  "output_tokens": 593,
+  "thinking_tokens": 0,
+  "total_tokens": 2042,
+  "attempts": 1,
+  "media": "",
+  "key": "b71b3ef1deee1c762b867c19",
+  "ts": "2026-12-13T08:38:10Z"
+ }
+}

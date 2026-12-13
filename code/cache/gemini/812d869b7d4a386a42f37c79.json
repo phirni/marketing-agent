@@ -1,0 +1,49 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Allocate the $160 per the current rollout: $60 to ad_41 in scope_1442 and $90 to ad_42 in scope_1443, leaving $10 unallocated. The creative comparison is awaiting approval and no completed comparison exists in the brief, so it should not affect today's spend; once approved, the test below can inform future budget shifts.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test would establish whether moving the exact workflow scene earlier in ad_41's video reduces cost_per_outcome on retained_eligible_fold8_switcher_order without pushing eligible_fold8_return_rate above 10%.",
+  "control": "ad_41 as currently running: video with copy 'Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.' CTA 'Learn More'. Workflow scene appears in its current position within the video.",
+  "treatment": "ad_41 with one change: reorder the video so the exact workflow scene (showing the step-by-step switch process) plays first, before the group-chat hook. Copy, CTA, and all other scenes remain identical; only the scene order inside the played window changes.",
+  "changed_element": "the order or timing of a scene inside the played window",
+  "held_fixed": [
+   "copy text",
+   "CTA label",
+   "media type (video)",
+   "offer terms",
+   "target audience",
+   "ad_42 in scope_1443 allocation",
+   "CTA 'Learn More'"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_fold8_switcher_order is lower for the treatment than for the control at statistical significance (p < 0.05).",
+  "guardrail": "eligible_fold8_return_rate for the treatment must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_41",
+    "supports": "Control ad with $4.63 cost_per_outcome and 5.56% return rate; eligible on both metrics."
+   },
+   {
+    "source_id": "ad_42",
+    "supports": "Second eligible ad at $6.79 cost_per_outcome and 6.67% return rate; receives $90 of today's allocation."
+   },
+   {
+    "source_id": "ad_45",
+    "supports": "Excluded due to 15.00% return rate exceeding the 10% guardrail; not eligible for allocation."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.92,
+  "input_tokens": 1508,
+  "output_tokens": 545,
+  "thinking_tokens": 0,
+  "total_tokens": 2053,
+  "attempts": 1,
+  "media": "",
+  "key": "812d869b7d4a386a42f37c79",
+  "ts": "2026-12-13T08:38:08Z"
+ }
+}

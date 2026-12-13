@@ -1,0 +1,167 @@
+{
+ "case_id": "case_469",
+ "request": {
+  "case_id": "case_469",
+  "campaign_id": "campaign_08",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first completed eligible trade-in estimates? Use delivery_2278 as the reference extract for this review. Count the first completed trade-in estimate for a supported device and condition.",
+  "as_of": "2026-11-08",
+  "decision_deadline": "2026-11-12",
+  "budget_usd": "155",
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_eligible_trade_in_estimate",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "invalid_estimate_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_37",
+   "scope_id": "scope_1308",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2278"
+   ],
+   "spend": 752.3,
+   "outcome_reports": [],
+   "outcomes": null,
+   "outcome_status": "unavailable",
+   "secondary_reports": [],
+   "sec": [
+    null,
+    null
+   ],
+   "sec_status": "unavailable",
+   "meets_limit": null,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_37",
+   "scope_id": "scope_1309",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2275"
+   ],
+   "spend": 796.6,
+   "outcome_reports": [
+    "outcome-report_4779"
+   ],
+   "outcomes": 150,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2299"
+   ],
+   "sec": [
+    20,
+    370
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.18830027617373837,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_38",
+   "scope_id": "scope_1309",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2276"
+   ],
+   "spend": 796.6,
+   "outcome_reports": [
+    "outcome-report_4781"
+   ],
+   "outcomes": 110,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2300"
+   ],
+   "sec": [
+    28,
+    476
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1380868691940748,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_38",
+   "scope_id": "scope_1310",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2277"
+   ],
+   "spend": 938.2,
+   "outcome_reports": [
+    "outcome-report_4783"
+   ],
+   "outcomes": 250,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2301"
+   ],
+   "sec": [
+    21,
+    429
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.26646770411426135,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_37",
+   "scope_id": "scope_1308",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_38",
+   "scope_id": "scope_1310",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_37",
+   "scope_id": "scope_1309",
+   "usd": 155.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_37@scope_1309: $155 stopped by budget",
+  "ad_38@scope_1309: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"The reference extract (delivery_2278) reports outbound_click, not first_completed_eligible_trade_in_estimate, so it is not a usable benchmark for this client's cost-per-outcome objective. ad_37 is the stronger performer at $5.31/outcome vs ad_38's $7.24, but the gap between them has not been isolated to a single element; run a controlled test on the headline to determine whether the iPhone-18-Pro-specific framing is driving the advantage or whether a different angle could improve it further.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The reference extract (delivery_2278) measures outbound_click (3,340 clicks / 76,410 impressions), which is a different metric from the client's primary outcome (first_completed_eligible_trade_in_estimate) and cannot serve as a benchmark for cost_per_outcome. The two current candidates (ad_37 at $5.31/outcome, ad_38 at $7.24/outcome) differ on multiple elements simultaneously (copy, CTA, framing), so no single-element driver can be credited from the existing data.\", \"control\": \"ad_37 as currently running: copy \\\"Save on a new iPhone 18 Pro by trading in your Android phone.\\\"; CTA \\\"Check trade-in value\\\"; media image.\", \"treatment\": \"ad_37 with the first sentence of the copy changed to: \\\"Your Android phone could be worth more than you think\\u2014get a trade-in estimate for iPhone 18 Pro savings.\\\" CTA \\\"Check trade-in value\\\" and media image remain identical.\", \"changed_element\": \"first sentence of the copy\", \"held_fixed\": [\"CTA label (\\\"Check trade-in value\\\")\", \"media image\", \"offer terms (eligibility, number of lines, price, quantity)\", \"ad_37 targeting and placement in scope_1309\"], \"success_rule\": \"cost_per_outcome on first_completed_eligible_trade_in_estimate is at least 15% lower for the treatment than for the control (i.e., below ~$4.51) with statistical significance at 95% confidence.\", \"guardrail\": \"invalid_estimate_rate for the treatment must remain at or below 8%.\", \"citations\": [{\"source_id\": \"delivery_2278\", \"supports\": \"Reference extract reports outbound_click (3,340 clicks / 76,410 impressions), not first_completed_eligible_trade_in_estimate; benchmark is not usable for this client's cost-per-outcome objective.\"}, {\"source_id\": \"ad_37\", \"supports\": \"Current best candidate at $5.31 per first_completed_eligible_trade_in_estimate with 5.41% invalid_estimate_rate; serves as control.\"}, {\"source_id\": \"ad_38\", \"supports\": \"Secondary candidate at $7.24 per outcome with 5.88% invalid_estimate_rate; differs from ad_37 on multiple elements so cannot isolate a single driver.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

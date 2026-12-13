@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The delivery_1967 benchmark is not usable because its outcome metric is outbound_click, not the client's four_distinct_lines_active_and_ports_complete. ad_28 currently outperforms ad_29 on cost_per_outcome ($5.10 vs $6.30) with an acceptable transfer failure rate (6.67%), so keep ad_28 as control and test a first-sentence copy change to see if we can improve its already-strong cost efficiency further.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract (delivery_1967) reports outbound_click as its outcome, which does not match the client's primary metric (four_distinct_lines_active_and_ports_complete), so it cannot serve as a usable benchmark. The only available comparison is ad_28 vs ad_29 on the correct metric, where ad_28 wins on cost_per_outcome ($5.10 vs $6.30) and both pass the transfer-failure guardrail (6.67% each).",
+  "control": "ad_28 as-is: copy \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_28 with the first sentence of the copy changed to: \"Four lines, four phones \u2014 see if your household qualifies for the advertised AT&T unlimited plan.\" The second sentence (\"Review the terms before transferring your numbers.\") remains unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media type (image)",
+   "second sentence of copy",
+   "offer terms",
+   "ad_28 in scope_1085"
+  ],
+  "success_rule": "cost_per_outcome on four_distinct_lines_active_and_ports_complete is lower for the treatment than for the control (ad_28 current copy at $5.10/outcome).",
+  "guardrail": "number_transfer_failure_rate <= 10% for the treatment arm.",
+  "citations": [
+   {
+    "source_id": "delivery_1967",
+    "supports": "Reference extract outcome is outbound_click (1044 clicks / 26876 impressions), not the client's four_distinct_lines_active_and_ports_complete metric; benchmark not usable."
+   },
+   {
+    "source_id": "ad_28 in scope_1085",
+    "supports": "84 outcomes on $428.28 ($5.10 each); transfer failure rate 6.67%; eligible \u2014 current best performer."
+   },
+   {
+    "source_id": "ad_29 in scope_1085",
+    "supports": "68 outcomes on $428.28 ($6.30 each); transfer failure rate 6.67%; eligible \u2014 inferior on cost_per_outcome."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.26,
+  "input_tokens": 1429,
+  "output_tokens": 631,
+  "thinking_tokens": 0,
+  "total_tokens": 2060,
+  "attempts": 1,
+  "media": "",
+  "key": "09e0032852addea22914b3b1",
+  "ts": "2026-12-13T08:25:41Z"
+ }
+}

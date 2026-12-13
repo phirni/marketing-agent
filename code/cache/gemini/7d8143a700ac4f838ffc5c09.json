@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep ad_13 (video) as the control and run one creative test that adds a concrete bundle-value line inspired by Dunkin's deal-specific copy in delivery_2348. No completed comparison exists in the brief, so the test is needed to establish whether a specificity lift improves cost per first fulfilled order.",
+  "what_comparison_supports": "No completed comparison exists in the brief. ad_13 shows a lower cost per outcome ($4.58 vs $5.72) and lower uninstall rate (6.52% vs 7.69%) than ad_12, but both share identical copy and differ only in media format (video vs text-only), so this is a whole-format comparison, not a single-element test.",
+  "control": "ad_13: video ad with copy \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\" CTA \"Install Now\".",
+  "treatment": "ad_13 with one on-screen text line changed to: \"On a tight break? Grab a breakfast sandwich and coffee from the Starbucks app and choose a pickup time at a participating store.\" CTA \"Install Now\" remains unchanged.",
+  "changed_element": "One on-screen text line in the video (the first sentence of the caption is replaced with a bundle-specific version).",
+  "held_fixed": [
+   "CTA label (Install Now)",
+   "Video media and scene sequence",
+   "Second sentence of copy (\"choose a pickup time at a participating store\")",
+   "Offer terms (participating store, app order)",
+   "Campaign objective (cost_per_outcome on first_fulfilled_attributed_app_order)"
+  ],
+  "success_rule": "Cost per first fulfilled attributed app order drops below $4.58 (ad_13's current rate) with statistical confidence.",
+  "guardrail": "Seven-day uninstall rate stays at or below 10%.",
+  "citations": [
+   {
+    "source_id": "delivery_2348",
+    "supports": "Dunkin' peer ad ad_17 uses a concrete bundle deal (\"bacon, egg & cheese, medium coffee, and six hash browns for $6\") to drive 70 first fulfilled orders from 1,134 clicks; this specificity framing inspired adding a named bundle to the Starbucks caption."
+   },
+   {
+    "source_id": "ad_13",
+    "supports": "Current control: $4.58 per outcome, 6.52% seven-day uninstall rate, eligible."
+   },
+   {
+    "source_id": "ad_12",
+    "supports": "Comparison baseline: $5.72 per outcome, 7.69% seven-day uninstall rate, eligible."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.66,
+  "input_tokens": 1592,
+  "output_tokens": 540,
+  "thinking_tokens": 0,
+  "total_tokens": 2132,
+  "attempts": 1,
+  "media": "",
+  "key": "7d8143a700ac4f838ffc5c09",
+  "ts": "2026-12-13T08:40:16Z"
+ }
+}

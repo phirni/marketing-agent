@@ -1,0 +1,66 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_176",
+    "element": "full_version (opening line + CTA 'Learn More')",
+    "proposed_change": "Keep as-is; this is the current in-scope creative and the winning arm.",
+    "reference": "ad_176 achieved $3.74/outcome vs ad_102's $7.77/outcome (52% lower cost_per_outcome) with cancellation rate 7.50% \u2264 8%.",
+    "source_id": "ab-test_123",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_123 changed the full version (added opening line + CTA) and the result on the primary metric (cost_per_outcome) favors ad_176 while the secondary limit (cancellation \u2264 8%) is met. Trust check confirms credit goes to the whole version, not any single element."
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "element": "full_version (no opening line, no CTA)",
+    "proposed_change": "Retire or replace with ad_176's version; this creative is dominated on cost_per_outcome.",
+    "reference": "ad_102 cost_per_outcome $7.77 vs ad_176 $3.74 in the same test.",
+    "source_id": "ab-test_123",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_123 directly shows ad_102 is 2.08\u00d7 more expensive per outcome than ad_176 with both arms meeting the cancellation limit."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "opening_line + CTA combination (replication to other markets)",
+    "proposed_change": "Replicate ad_176's full version (opening line 'Picking up one tiramisu tea? Check which drinks your shop has available.' + CTA 'Learn More') in other geographic scopes or audiences beyond Los Angeles.",
+    "reference": "Test was run only in Los Angeles on 2026-07-12; no evidence yet for other markets.",
+    "source_id": "ab-test_123",
+    "support": "hypothesis",
+    "support_note": "The test was limited to one market (Los Angeles) on one date. To establish replication, run the same A/B (ad_102 vs ad_176) in at least one additional market with equal spend and confirm cost_per_outcome improvement and cancellation \u2264 8%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_102 version (no opening line, no CTA) in a new market (e.g., New York)",
+    "Arm B: ad_176 version (opening line 'Picking up one tiramisu tea? Check which drinks your shop has available.' + CTA 'Learn More') in the same new market"
+   ],
+   "varied": [
+    "full_version: opening line added + CTA 'Learn More' vs no opening line + no CTA"
+   ],
+   "held_fixed": [
+    "audience eligibility (customers near participating shops browsing tiramisu tea)",
+    "platform and placement (Instagram feed)",
+    "media asset (same image)",
+    "offer (tiramisu tea menu)",
+    "total arm spend (equal split)",
+    "delivery dates (same window)"
+   ],
+   "decision_rule": "Adopt ad_176 version in the new market if cost_per_outcome is at least 20% lower than ad_102 AND paid_pickup_cancellation_rate \u2264 8% in both arms. If cost_per_outcome improvement is < 20% or cancellation exceeds 8%, retain ad_102 version and investigate market-specific friction."
+  },
+  "answer_note": "The account team can claim that the full creative version change (adding the opening line 'Picking up one tiramisu tea? Check which drinks your shop has available.' and the CTA 'Learn More') reduced cost_per_outcome from $7.77 to $3.74 (52% improvement) in Los Angeles, with cancellation rate within the 8% limit. The trust check explicitly states credit belongs to the whole version, not any single element, so the opening line and CTA cannot be individually credited. Replication to other markets is a hypothesis requiring a new A/B test in at least one additional geography before claiming generalizability."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.23,
+  "input_tokens": 1364,
+  "output_tokens": 1058,
+  "thinking_tokens": 0,
+  "total_tokens": 2422,
+  "attempts": 1,
+  "media": "",
+  "key": "523393882c34a99fc7087a63",
+  "ts": "2026-12-13T08:26:59Z"
+ }
+}

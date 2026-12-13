@@ -1,0 +1,52 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Best Buy's delivery_2024 cannot set an engagement target because its outcome metric (fulfilled_garmin_unit) and brand context do not match the client's net_fulfilled_featured_apple_unit \u2014 the benchmark is explicitly marked unusable. ad_09 is the stronger eligible candidate at $4.08/outcome vs ad_11's $5.10, but a creative test borrowing the peer's gift-framing approach could improve outcomes further; run it before scaling spend.",
+  "what_comparison_supports": "No completed comparison exists in the brief. ad_09 vs ad_11 is a whole-version comparison (different copy, product, and framing), so no single element can be credited for the cost-per-outcome difference. The Best Buy peer ad provides a framing idea only, not a benchmark.",
+  "control": "ad_09: copy \"Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_09 with the first sentence of copy changed to: \"When you give an Apple Watch, they get new ways to stay connected and active. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\"; CTA \"Shop Now\"; media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media image",
+   "product (Apple Watch Series 12)",
+   "offer terms (save 5% with Target Circle Card)",
+   "restrictions and details line",
+   "availability line"
+  ],
+  "success_rule": "Treatment achieves a lower cost per net_fulfilled_featured_apple_unit than the $4.08/outcome benchmark set by ad_09's current performance (200 outcomes on $815.2).",
+  "guardrail": "late_gift_fulfillment_rate must remain at or below 6% (ad_09 currently at 2.70%).",
+  "citations": [
+   {
+    "source_id": "ad_10",
+    "supports": "Peer creative framing: gift-giver perspective ('When you give a Garmin, they get new ways to track their health and wellness') inspired the gift-framing rewrite for the Apple Watch treatment."
+   },
+   {
+    "source_id": "delivery_2024",
+    "supports": "Reference extract confirming Best Buy peer ad details; benchmark marked unusable because outcome metric (fulfilled_garmin_unit) does not match client's net_fulfilled_featured_apple_unit."
+   },
+   {
+    "source_id": "ad_09",
+    "supports": "Control ad copy and current performance: 200 outcomes at $4.08 each, late_gift_fulfillment_rate 2.70%."
+   },
+   {
+    "source_id": "ad_11",
+    "supports": "Comparison candidate: 160 outcomes at $5.10 each, late_gift_fulfillment_rate 4.00%; whole-version difference only."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.97,
+  "input_tokens": 1588,
+  "output_tokens": 670,
+  "thinking_tokens": 0,
+  "total_tokens": 2258,
+  "attempts": 1,
+  "media": "",
+  "key": "d4edbbe55d84d2f173599f8d",
+  "ts": "2026-12-13T08:27:22Z"
+ }
+}

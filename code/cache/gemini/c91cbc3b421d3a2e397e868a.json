@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_139 is the only eligible ad (19 outcomes at $4.21 each, 5.00% verification failure rate within the 6% limit); ad_142 is excluded for exceeding the secondary limit at 8.33%. The two-arm verification-message test is not runnable today: it requires $50 ($25 per arm) but only $30 is available, leaving a $20 shortfall. Finance must approve additional budget before the test can launch.",
+  "what_comparison_supports": "No completed comparison exists in the brief. ad_139 is the sole eligible candidate based on mature workflow results; ad_142 is excluded because its workflow_verification_failure_rate (8.33%) exceeds the 6% guardrail.",
+  "control": "ad_139 video with current first caption sentence: \"Try the release-notes workflow in the GitHub Copilot app.\"",
+  "treatment": "ad_139 video with revised first caption sentence: \"Run the release-notes workflow and verify the output in your practice organization.\"",
+  "changed_element": "the first sentence of the caption",
+  "held_fixed": [
+   "CTA label (Download)",
+   "media type (video)",
+   "video scenes and their order",
+   "remaining caption text after the first sentence",
+   "offer terms"
+  ],
+  "success_rule": "cost_per_outcome on first_verified_assigned_workflow_after_install is lower in the treatment arm than in the control arm",
+  "guardrail": "workflow_verification_failure_rate <= 6% in both arms",
+  "citations": [
+   {
+    "source_id": "ad_139",
+    "supports": "Eligible candidate with 19 outcomes at $4.21 each and 5.00% verification failure rate; serves as control ad and baseline for the test"
+   },
+   {
+    "source_id": "ad_142",
+    "supports": "Excluded candidate with 8.33% verification failure rate exceeding the 6% guardrail; confirms ad_139 is the only viable control"
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test requires $50 ($25 per arm minimum) but only $30 is available, creating a $20 shortfall that blocks execution today"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 5.31,
+  "input_tokens": 1309,
+  "output_tokens": 482,
+  "thinking_tokens": 0,
+  "total_tokens": 1791,
+  "attempts": 1,
+  "media": "",
+  "key": "c91cbc3b421d3a2e397e868a",
+  "ts": "2026-12-13T08:45:38Z"
+ }
+}

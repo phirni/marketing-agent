@@ -1,0 +1,73 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_73",
+    "element": "copy",
+    "proposed_change": "Keep as-is. Copy 'Milky Goodness. Creamy Treats. Have it all at Amul Parlour near you. Visit us to add a wide range of Amul Products to your cart.' is city-agnostic and can travel to scope_114. Best cost_per_outcome ($3.11) with rejection rate 5.26% well under 12% limit.",
+    "reference": "ad_73 in scope_114: 18 outcomes on $56 ($3.11 each); parlour_code_rejection_rate 1/19 = 5.26%; eligible",
+    "source_id": "ad_73",
+    "support": "established",
+    "support_note": "Completed comparison: ad_73 in scope_114 is eligible, meets secondary limit (5.26% <= 12%), and delivers the lowest cost_per_outcome ($3.11) among eligible ads in scope_114."
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "element": "copy",
+    "proposed_change": "Keep in scope_63 only. Copy 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' is city-specific to Nashik and cannot travel to scope_114. In scope_63 it is eligible at $3.40/outcome with 4.76% rejection rate.",
+    "reference": "ad_71 in scope_63: 20 outcomes on $68 ($3.40 each); parlour_code_rejection_rate 1/21 = 4.76%; eligible",
+    "source_id": "ad_71",
+    "support": "established",
+    "support_note": "Completed comparison: ad_71 in scope_63 is eligible, meets secondary limit (4.76% <= 12%), and delivers $3.40/outcome. City-specific copy is a hard stop for cross-market travel."
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "element": "copy",
+    "proposed_change": "Do not scale. Copy 'Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.' is city-specific to Parbhani and rejection rate exceeds 12% limit in both scopes (17.86% in scope_63, 18.52% in scope_114). Hard stop on secondary metric.",
+    "reference": "ad_72 in scope_63: parlour_code_rejection_rate 5/28 = 17.86%; ad_72 in scope_114: parlour_code_rejection_rate 5/27 = 18.52%",
+    "source_id": "ad_72",
+    "support": "established",
+    "support_note": "Completed comparison: ad_72 fails the secondary limit (parlour_code_rejection_rate <= 12%) in both scopes. Cannot be recommended regardless of cost_per_outcome."
+   },
+   {
+    "ad_variant_id": "ad_74",
+    "element": "copy",
+    "proposed_change": "Hold. Copy 'A feast for all ice cream lovers at Panchvati, Nashik Scoop up your joys. Amul Scooping Parlour makes it's way to your next door.' is city-specific to Nashik. In scope_63 rejection rate is pending at cutoff; in scope_114 ad limit allows $0. Cannot be recommended until secondary metric resolves.",
+    "reference": "ad_74 in scope_63: parlour_code_rejection_rate pending; ad_74 in scope_114: ad limit ad-limit_03 allows $0",
+    "source_id": "ad_74",
+    "support": "hypothesis",
+    "support_note": "Secondary metric (parlour_code_rejection_rate) is pending at cutoff for scope_63. A completed approval record is needed to determine eligibility. Test: wait for rejection rate data to resolve and re-evaluate against 12% limit."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_73 copy (city-agnostic) 'Milky Goodness. Creamy Treats. Have it all at Amul Parlour near you. Visit us to add a wide range of Amul Products to your cart.' in scope_63",
+    "Arm B: ad_71 copy (city-specific) 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' in scope_63 (current baseline)"
+   ],
+   "varied": [
+    "ad copy (city-agnostic vs city-specific)"
+   ],
+   "held_fixed": [
+    "CTA 'Learn more'",
+    "media image format",
+    "scope_63 placement",
+    "daily budget $59 (current ad_71 allocation)"
+   ],
+   "decision_rule": "Run for 14 days. If Arm A (ad_73 copy) achieves cost_per_outcome <= $3.40 (Arm B baseline) AND parlour_code_rejection_rate <= 12%, switch scope_63 to ad_73 copy. If cost_per_outcome is higher or rejection rate exceeds 12%, retain ad_71 copy in scope_63."
+  },
+  "answer_note": "Which message can travel: ad_73's city-agnostic copy ('Milky Goodness. Creamy Treats...') is the only creative that can travel across markets. Which placement has a hard stop: ad_72 is hard-stopped by the secondary limit (parlour_code_rejection_rate 17.86% and 18.52%, both > 12%). City bookings using receipt-verified purchases (one eligible paid parlour purchase per campaign code): scope_63 = 20 outcomes (ad_71, eligible, $3.40/outcome, 4.76% rejection); scope_114 = 18 outcomes (ad_73, eligible, $3.11/outcome, 5.26% rejection). Total verified eligible outcomes: 38. Today's fixed allocation ($69 ad_73/scope_114 + $59 ad_71/scope_63) aligns with the two eligible, best-performing ads."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 10.52,
+  "input_tokens": 1291,
+  "output_tokens": 1521,
+  "thinking_tokens": 0,
+  "total_tokens": 2812,
+  "attempts": 1,
+  "media": "",
+  "key": "a3310d7289f776e48d945fe5",
+  "ts": "2026-12-13T08:44:46Z"
+ }
+}

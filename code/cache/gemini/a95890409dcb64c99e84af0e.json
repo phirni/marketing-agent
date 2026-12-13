@@ -1,0 +1,66 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_50",
+    "element": "copy",
+    "proposed_change": "Keep copy as-is: \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\" It passes the placement rule (names Cozy Cottage, gift-focused framing) and delivers a 5.77% late_gift_delivery_rate, well under the 8% cap.",
+    "reference": "case_451: theme_match 'Cozy Cottage unboxing or gift-focused copy' -> pass",
+    "source_id": "ad_50",
+    "support": "established",
+    "support_note": "Verified pass on theme_match rule; late_gift_delivery_rate 5.77% is within the 8% secondary limit. No competing arm changed this element in isolation, but the creative is the only eligible option and meets both constraints."
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "element": "delivery_promise_callout",
+    "proposed_change": "Keep the existing delivery-promise language (\"check delivery before you order\") visible. It already functions as a delivery callout and the observed late_gift_delivery_rate is 5.77%, well under 8%. No change needed.",
+    "reference": "ad_50 copy: \"check delivery before you order\"; late_gift_delivery_rate 24/416 = 5.77%",
+    "source_id": "ad_50",
+    "support": "hypothesis",
+    "support_note": "No A/B test in the brief isolated the delivery-promise callout as the sole varied element. To establish: run a two-arm test (ad_50 with vs. without \"check delivery before you order\") and compare late_gift_delivery_rate; if the without-arm exceeds 8%, the callout is confirmed helpful."
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "element": "copy",
+    "proposed_change": "Do not fund. Copy references \"Country Home playset\" and uses a storytelling angle rather than Cozy Cottage unboxing or gift-focused copy, failing the placement approval rule.",
+    "reference": "case_451: theme_match -> fail: Copy references the 'Country Home playset' (not 'Cozy Cottage')",
+    "source_id": "ad_51",
+    "support": "established",
+    "support_note": "Verified fail on theme_match rule. Creative is ineligible for placement approval regardless of performance metrics."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_50_current: \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\"",
+    "ad_50_no_delivery: \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset.\""
+   ],
+   "varied": [
+    "delivery_promise_callout (\"check delivery before you order\" present vs. absent)"
+   ],
+   "held_fixed": [
+    "Cozy Cottage playset name",
+    "gift-focused framing (\"Shopping for a Calico Critters fan?\")",
+    "CTA (\"Shop now\")",
+    "media type (video)",
+    "placement scope_1294",
+    "budget $125"
+   ],
+   "decision_rule": "Fund the arm with higher net_value on retained_eligible_playset_order, provided its late_gift_delivery_rate stays <= 8%. If both arms meet the 8% cap, prefer the arm with higher net_value. If removing the callout keeps late_gift_delivery_rate <= 8% and net_value is equal or better, drop the callout; if late_gift_delivery_rate rises above 8% without it, retain the callout."
+  },
+  "answer_note": "Only ad_50 is eligible for the placement review\u2014it passes the Cozy Cottage unboxing/gift-focused copy rule (verified_pass, frames 0.00\u201315.02s). ad_51 is excluded (verified_fail: references Country Home, storytelling angle). Fund ad_50 at the fixed $125 allocation. Keep the full copy visible, including the delivery-promise callout (\"check delivery before you order\"), which already serves late gift shoppers and keeps late_gift_delivery_rate at 5.77% (under the 8% cap). A proposed test would isolate whether that callout is the driver of the low late-delivery rate or whether it can be removed without breaching the cap."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.4,
+  "input_tokens": 1208,
+  "output_tokens": 885,
+  "thinking_tokens": 0,
+  "total_tokens": 2093,
+  "attempts": 1,
+  "media": "",
+  "key": "a95890409dcb64c99e84af0e",
+  "ts": "2026-12-13T08:36:01Z"
+ }
+}

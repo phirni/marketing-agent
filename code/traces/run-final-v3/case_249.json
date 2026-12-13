@@ -1,0 +1,345 @@
+{
+ "case_id": "case_249",
+ "request": {
+  "case_id": "case_249",
+  "campaign_id": "campaign_03",
+  "question": "Seattle is reopening its pickup placement. Which of the delivered Starbucks cuts should run next, and what did the comparison actually establish? Check what played in the placement and the current creative handoff. Credit one first paid app order after an attributed new install, once a participating store fulfills it. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-06-05",
+  "decision_deadline": "2026-06-07",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_192",
+   "scope_id": "scope_792",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": "ad-limit_771",
+   "pair_cap": 130.0,
+   "deliveries": [
+    "delivery_1531"
+   ],
+   "spend": 593.44,
+   "outcome_reports": [
+    "outcome-report_5218"
+   ],
+   "outcomes": 28,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1600"
+   ],
+   "sec": [
+    16,
+    312
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.04718252898355351,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_193",
+   "scope_id": "scope_792",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": "ad-limit_772",
+   "pair_cap": 130.0,
+   "deliveries": [
+    "delivery_1532"
+   ],
+   "spend": 593.44,
+   "outcome_reports": [
+    "outcome-report_5219"
+   ],
+   "outcomes": 38,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1601"
+   ],
+   "sec": [
+    35,
+    535
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.06403343219196549,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_12",
+   "scope_id": "scope_793",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1534"
+   ],
+   "spend": 593.44,
+   "outcome_reports": [
+    "outcome-report_3226"
+   ],
+   "outcomes": 184,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1603"
+   ],
+   "sec": [
+    35,
+    462
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3100566190347802,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_13",
+   "scope_id": "scope_793",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1533"
+   ],
+   "spend": 593.44,
+   "outcome_reports": [
+    "outcome-report_3224"
+   ],
+   "outcomes": 80,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1602"
+   ],
+   "sec": [
+    84,
+    1043
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.13480722566729575,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_12",
+   "scope_id": "scope_794",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1536"
+   ],
+   "spend": 1121.04,
+   "outcome_reports": [
+    "outcome-report_3230"
+   ],
+   "outcomes": 248,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1605"
+   ],
+   "sec": [
+    24,
+    400
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.22122314993220582,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_13",
+   "scope_id": "scope_794",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1535"
+   ],
+   "spend": 1582.56,
+   "outcome_reports": [
+    "outcome-report_3228"
+   ],
+   "outcomes": 176,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1604"
+   ],
+   "sec": [
+    56,
+    760
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.11121221312304115,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_193",
+   "scope_id": "scope_792",
+   "why": "creative rule fails: max_played_seconds 'maximum 4-second video slot' -> fail (played 0.00-10.01 s = 10.01 s vs max 4 s)"
+  },
+  {
+   "ad_id": "ad_12",
+   "scope_id": "scope_793",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_13",
+   "scope_id": "scope_793",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_12",
+   "scope_id": "scope_794",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_13",
+   "scope_id": "scope_794",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_192",
+   "scope_id": "scope_792",
+   "usd": 130.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_192@scope_792: $130 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_249"
+ ],
+ "creative": {
+  "ad_192@scope_792": {
+   "status": "verified_pass",
+   "window": [
+    0.0,
+    3.9
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_771",
+     "rule": "The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message.",
+     "check": {
+      "id": "c1",
+      "kind": "max_played_seconds",
+      "target": "maximum 4-second video slot",
+      "window": "played",
+      "value": "4"
+     },
+     "result": "pass",
+     "evidence": "played 0.00-3.90 s = 3.90 s vs max 4 s",
+     "method": "python"
+    },
+    {
+     "source": "ad-limit_771",
+     "rule": "The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message.",
+     "check": {
+      "id": "c2",
+      "kind": "media_type",
+      "target": "video slot",
+      "window": "played",
+      "value": "video"
+     },
+     "result": "pass",
+     "evidence": "served media is video",
+     "method": "python"
+    },
+    {
+     "source": "ad-limit_771",
+     "rule": "The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message.",
+     "check": {
+      "id": "c3",
+      "kind": "theme_match",
+      "target": "order-ahead message",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The on-screen text 'Order ahead in the app' is visible from 2.50 s to 3.80 s, which together with the ad copy conveys the order-ahead message. at 2.50-3.90s",
+     "method": "gemini:C4"
+    }
+   ]
+  },
+  "ad_193@scope_792": {
+   "status": "verified_fail",
+   "window": [
+    0.0,
+    10.005
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_772",
+     "rule": "The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message.",
+     "check": {
+      "id": "c1",
+      "kind": "max_played_seconds",
+      "target": "maximum 4-second video slot",
+      "window": "played",
+      "value": "4"
+     },
+     "result": "fail",
+     "evidence": "played 0.00-10.01 s = 10.01 s vs max 4 s",
+     "method": "python"
+    },
+    {
+     "source": "ad-limit_772",
+     "rule": "The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message.",
+     "check": {
+      "id": "c2",
+      "kind": "media_type",
+      "target": "video slot",
+      "window": "played",
+      "value": "video"
+     },
+     "result": "pass",
+     "evidence": "served media is video",
+     "method": "python"
+    },
+    {
+     "source": "ad-limit_772",
+     "rule": "The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message.",
+     "check": {
+      "id": "c3",
+      "kind": "theme_match",
+      "target": "order-ahead message",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "On-screen text 'Order ahead in the app' and 'Pick the time that works for you' appears alongside the ad copy about ordering ahead. at 2.50-7.50s",
+     "method": "gemini:C4"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_192\", \"B: ad_192 with one follow-up\"], \"varied\": [\"one follow-up\"], \"held_fixed\": [\"audience (Seattle iPhone users who viewed the pickup menu near work)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per first fulfilled attributed app order falls and seven day uninstall rate stays <= 10%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Run ad_192 in the Seattle pickup placement today \\u2014 it is the only eligible creative (ad_193 fails the 4-second video slot rule at 10.01 s). The completed comparison shows ad_193's full version delivered a lower cost per outcome ($15.62 vs $21.19) but cannot be credited to any single element because the arms differ in both CTA and video length; the follow-up test below isolates one changeable element on the rollout-ready ad_192.\", \"what_comparison_supports\": \"The full-version comparison (ab-test_249) shows ad_193's 10-second video with 'Install Now' CTA achieved $15.62 per outcome vs ad_192's $21.19, with both uninstall rates under 10%. Because the arms differ in CTA label, video length, and played window simultaneously, no single element can be credited \\u2014 only the whole-version difference is supported. ad_193 is ineligible for the 4-second slot, so the practical question is whether a single change to ad_192 can close the cost gap.\", \"control\": \"ad_192 as it runs today: video 0.00\\u20133.90 s, on-screen text 'Order ahead in the app' visible 2.50\\u20133.80 s, caption 'Order in the Starbucks app and choose a pickup time at a participating store.', CTA 'Learn More'.\", \"treatment\": \"ad_192 with one change: replace the on-screen text at 2.50\\u20133.80 s from 'Order ahead in the app' to 'Order ahead \\u2014 skip the line'. All other scenes, timing, caption, CTA, and media remain identical.\", \"changed_element\": \"On-screen text line at 2.50\\u20133.80 s: 'Order ahead in the app' \\u2192 'Order ahead \\u2014 skip the line'\", \"held_fixed\": [\"CTA label 'Learn More'\", \"Caption copy 'Order in the Starbucks app and choose a pickup time at a participating store.'\", \"Video length and scene timing (0.00\\u20133.90 s)\", \"Audience (eligible randomized cohort)\", \"Placement (Seattle pickup)\", \"Offer (order ahead at participating store)\", \"Destination (Starbucks app)\", \"Media type (video)\"], \"success_rule\": \"Cost per first fulfilled attributed app order on the treatment arm is at least 10% lower than the control arm's $21.19 benchmark (i.e., \\u2264 $19.07) with statistical significance at p < 0.05.\", \"guardrail\": \"Seven-day uninstall rate on the treatment arm must remain \\u2264 10%.\", \"citations\": [{\"source_id\": \"ad_192\", \"supports\": \"Eligible creative; 28 outcomes at $21.19 each; uninstall 5.13%; on-screen text 'Order ahead in the app' at 2.50\\u20133.80 s; CTA 'Learn More'; video 3.90 s passes 4-s slot.\"}, {\"source_id\": \"ad_193\", \"supports\": \"Excluded: 10.01 s video fails 4-s max slot rule; 38 outcomes at $15.62 each; CTA 'Install Now' differs from control.\"}, {\"source_id\": \"ab-test_249\", \"supports\": \"Full-version comparison: ad_192 $21.19/outcome vs ad_193 $15.62/outcome; both uninstall rates under 10%; scope is full_version so no single element credited.\"}, {\"source_id\": \"video-segment_508\", \"supports\": \"Segment 1.25\\u20132.77 s had highest CTA clicks (57) in ad_192, suggesting mid-video engagement peak near the on-screen text transition.\"}, {\"source_id\": \"ad-limit_771\", \"supports\": \"ad_192 passes all creative rules: max 4 s, video type, theme match.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {\"ab-test_249\": {\"assignment_clean\": true, \"scope\": \"full_version\"}}, \"feasibility\": null}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_192\", \"element\": \"CTA\", \"proposed_change\": \"Change CTA from 'Learn More' to 'Install Now' (the only element ad_193 varied). Keep all other elements identical.\", \"reference\": \"ad_192 CTA 'Learn More' vs ad_193 CTA 'Install Now'; ad_193 achieved $15.62/outcome vs ad_192 $21.19/outcome (26% lower CPA).\", \"source_id\": \"ab-test_249\", \"support\": \"hypothesis\", \"support_note\": \"ab-test_249 changed the full presentation (CTA + video length + played window), not CTA alone. Trust check explicitly states 'credit only the whole version, not any single element.' A controlled A/B test isolating CTA on a compliant \\u22644 s cut is needed to establish this.\"}, {\"ad_variant_id\": \"ad_192\", \"element\": \"on-screen text timing\", \"proposed_change\": \"Keep the on-screen text 'Order ahead in the app' (visible 2.50\\u20133.80 s). It passed theme_match and sits within the compliant 3.90 s window.\", \"reference\": \"ad_192 observation: on-screen text 'Order ahead in the app' visible from 2.50 s to 3.80 s; theme_match pass.\", \"source_id\": \"ad_192\", \"support\": \"hypothesis\", \"support_note\": \"Creative observation verified_pass confirms theme_match at 2.50\\u20133.90 s. No comparison changed this element; it is confirmed working as-is. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_193\", \"element\": \"video length / cut duration\", \"proposed_change\": \"Do not run ad_193 as delivered. If its creative concept is reused, recut to \\u22644 s to pass the placement slot rule.\", \"reference\": \"ad_193 played 0.00\\u201310.01 s vs max 4 s slot; ad-limit_772 fail. ad_193 also had higher uninstall rate (6.54% vs 5.13%).\", \"source_id\": \"ab-test_249\", \"support\": \"hypothesis\", \"support_note\": \"ad_193 is excluded by creative rule (max_played_seconds fail). Its 10.01 s duration is non-compliant with the 4-second video slot. Cannot go live regardless of performance. (Python: the comparison changed the whole version, so no single element is established.)\"}, {\"ad_variant_id\": \"ad_192\", \"element\": \"ad copy\", \"proposed_change\": \"Keep copy 'Order in the Starbucks app and choose a pickup time at a participating store.' unchanged.\", \"reference\": \"Identical copy in both arms; no comparison varied copy independently.\", \"source_id\": \"ab-test_249\", \"support\": \"hypothesis\", \"support_note\": \"Copy was held fixed across both arms; no evidence to change or confirm superiority. Retain as baseline for future tests.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_192\", \"element\": \"maximum 4-second video slot\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"played 0.00-3.90 s = 3.90 s vs max 4 s\", \"source_id\": \"ad-limit_771\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [], \"answer_note\": \"COMPLETED COMPARISON (ab-test_249): Two arms delivered at equal spend ($593.44 each). Arm 1 (ad_192, CTA 'Learn More', 3.90 s video): 28 outcomes, $21.19/outcome, uninstall 5.13% \\u2014 eligible. Arm 2 (ad_193, CTA 'Install Now', 10.01 s video): 38 outcomes, $15.62/outcome, uninstall 6.54% \\u2014 excluded (video exceeds 4 s slot). The comparison changed the full presentation (CTA + video length), so per the trust check we credit only the whole version, not any single element. WHAT CAN GO LIVE TODAY: Only ad_192 is rollout-ready (verified_pass, 3.90 s \\u2264 4 s, theme_match confirmed). ad_193 cannot run as delivered. WHAT WAS ESTABLISHED: ad_192's full version works at $21.19/outcome with 5.13% uninstall; ad_193's full version produced lower CPA ($15.62) but is non-compliant. WHAT REMAINS UNKNOWN: Whether the CTA change alone ('Install Now') drives the CPA improvement, or whether the longer video / different segment structure is responsible. The proposed A/B test isolates CTA on a compliant \\u22644 s cut to answer this.\"}}"
+ ]
+}

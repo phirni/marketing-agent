@@ -1,0 +1,55 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The reference extract (delivery_2335) cannot serve as a benchmark because its outcome metric is landing_engaged_session / landing_page_session, not the client's first_confirmed_two_channel_cross_post. Spend the full $135 on ad_58 (current best cost-per-outcome at $3.77) and run a copy test on the first sentence to see if a clearer two-channel framing lowers cost further while keeping publication failure rate \u2264 12%.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract delivery_2335 reports a different outcome (landing_engaged_session) and is not usable as a benchmark for first_confirmed_two_channel_cross_post. The only evidence available is the within-scope cost-per-outcome difference between ad_58 ($3.77) and ad_61 ($5.14), which is a whole-version comparison (different copy and CTA structure) and cannot isolate a single element's effect.",
+  "control": "ad_58: copy \"Schedule a test post\\nOpen on the calendar\"; CTA \"Schedule a test post\"; media none (text only)",
+  "treatment": "ad_58 variant: copy \"Confirm your post on two channels\\nOpen on the calendar\"; CTA \"Schedule a test post\"; media none (text only)",
+  "changed_element": "the first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Schedule a test post)",
+   "second line of copy (Open on the calendar)",
+   "media (none / text only)",
+   "offer terms",
+   "audience / scope_1351"
+  ],
+  "success_rule": "cost_per_outcome on first_confirmed_two_channel_cross_post is lower for the treatment than for the control at statistical significance (p < 0.05)",
+  "guardrail": "two_channel_publication_failure_rate \u2264 12%",
+  "citations": [
+   {
+    "source_id": "delivery_2335",
+    "supports": "Reference extract outcome is landing_engaged_session / landing_page_session, not first_confirmed_two_channel_cross_post; benchmark not usable"
+   },
+   {
+    "source_id": "ad_58",
+    "supports": "Current best cost-per-outcome at $3.77; 90 outcomes on $338.94; publication failure rate 10.42%"
+   },
+   {
+    "source_id": "ad_61",
+    "supports": "Higher cost-per-outcome at $5.14; 66 outcomes on $338.94; publication failure rate 9.80%"
+   },
+   {
+    "source_id": "outcome-report_4903",
+    "supports": "Confirms reference extract metric is landing_engaged_session (156), not the client's target outcome"
+   },
+   {
+    "source_id": "outcome-report_4904",
+    "supports": "Confirms reference extract metric is landing_page_session (4464), not the client's target outcome"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.24,
+  "input_tokens": 1415,
+  "output_tokens": 640,
+  "thinking_tokens": 0,
+  "total_tokens": 2055,
+  "attempts": 1,
+  "media": "",
+  "key": "bbb4dcca3d674bd4978cff76",
+  "ts": "2026-12-13T08:39:16Z"
+ }
+}

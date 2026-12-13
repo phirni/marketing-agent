@@ -1,0 +1,141 @@
+{
+ "case_id": "case_112",
+ "request": {
+  "case_id": "case_112",
+  "campaign_id": "campaign_19",
+  "question": "The account team credits a single creative edit for the improvement in first paid delivered eligible app orders. What can we claim and where could we repeat it? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-20",
+  "decision_deadline": "2026-11-23",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_172",
+   "scope_id": "scope_204",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_641"
+   ],
+   "spend": 863.12,
+   "outcome_reports": [
+    "outcome-report_1338"
+   ],
+   "outcomes": 224,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_735"
+   ],
+   "sec": [
+    80,
+    904
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.25952358884048565,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_85",
+   "scope_id": "scope_204",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_640"
+   ],
+   "spend": 863.12,
+   "outcome_reports": [
+    "outcome-report_1336"
+   ],
+   "outcomes": 112,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_734"
+   ],
+   "sec": [
+    55,
+    605
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12976179442024283,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_86",
+   "scope_id": "scope_205",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_642"
+   ],
+   "spend": 733.6,
+   "outcome_reports": [
+    "outcome-report_1340"
+   ],
+   "outcomes": 264,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_736"
+   ],
+   "sec": [
+    72,
+    776
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.35986913849509267,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_86",
+   "scope_id": "scope_205",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_172",
+   "scope_id": "scope_204",
+   "usd": 120.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_172@scope_204: $120 stopped by budget",
+  "ad_85@scope_204: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_112"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_172\", \"element\": \"opening_line_copy\", \"proposed_change\": \"Keep the opening line \\\"Check delivery for your PIN code before browsing the first-order offer.\\\" as the lead sentence in all first-order acquisition creatives.\", \"reference\": \"ad_172 copy begins with PIN-code delivery check line; ad_85 omits it. Cost per outcome $3.85 vs $7.71 (50% reduction) at equal spend $863.12.\", \"source_id\": \"ab-test_112\", \"support\": \"hypothesis\", \"support_note\": \"The completed comparison changed two elements simultaneously (opening line added AND CTA changed from 'Shop Now' to 'Learn More'). The trust check explicitly states: 'credit only the whole version, not any single element.' The 50% cost-per-outcome improvement cannot be attributed solely to the copy edit. A single-element test is needed to isolate the copy effect.\"}, {\"ad_variant_id\": \"ad_172\", \"element\": \"cta\", \"proposed_change\": \"Keep CTA 'Learn More' rather than 'Shop Now' for first-order acquisition ads targeting new users.\", \"reference\": \"ad_172 uses 'Learn More'; ad_85 uses 'Shop Now'. Whole-version test showed $3.85 vs $7.71 per outcome.\", \"source_id\": \"ab-test_112\", \"support\": \"hypothesis\", \"support_note\": \"CTA change was bundled with the copy edit in ab-test_112. Cannot isolate CTA effect. A test holding copy constant and varying only CTA is needed to establish this independently.\"}, {\"ad_variant_id\": \"ad_85\", \"element\": \"opening_line_copy\", \"proposed_change\": \"Add the PIN-code delivery-check opening line from ad_172 to ad_85's copy to test whether the copy alone drives the improvement.\", \"reference\": \"ad_85 copy starts directly with 'New to Flipkart? Check the first-order offer\\u2026' without the PIN-code delivery-check lead-in present in ad_172.\", \"source_id\": \"ab-test_112\", \"support\": \"hypothesis\", \"support_note\": \"No completed test isolates the copy edit. The proposed test below would establish whether the opening line alone reduces cost_per_outcome.\"}, {\"ad_variant_id\": \"ad_85\", \"element\": \"cta\", \"proposed_change\": \"Test changing CTA from 'Shop Now' to 'Learn More' while holding copy constant, to isolate CTA effect on cost_per_outcome.\", \"reference\": \"ad_85 CTA 'Shop Now' vs ad_172 CTA 'Learn More'; bundled test showed whole-version improvement but cannot attribute to CTA alone.\", \"source_id\": \"ab-test_112\", \"support\": \"hypothesis\", \"support_note\": \"CTA was not tested in isolation. The proposed test below would establish this.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_172\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Check delivery for your PIN code before browsing the first-order offer.\", \"source_id\": \"ad_172\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"The account team credits a single creative edit, but ab-test_112 changed two elements simultaneously (added opening copy line AND changed CTA from 'Shop Now' to 'Learn More'). The trust check explicitly warns: 'credit only the whole version, not any single element.' The 50% cost-per-outcome improvement ($3.85 vs $7.71) is real and the delivery failure rate (8.85%) meets the 10% limit, but we cannot claim which edit caused it. The proposed test isolates the copy edit by holding CTA constant at 'Learn More' across both arms. If confirmed, the PIN-code delivery-check opening line can be repeated across all first-order acquisition creatives targeting new users.\"}}"
+ ]
+}

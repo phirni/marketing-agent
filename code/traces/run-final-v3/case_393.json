@@ -1,0 +1,141 @@
+{
+ "case_id": "case_393",
+ "request": {
+  "case_id": "case_393",
+  "campaign_id": "campaign_01",
+  "question": "The account team credits a single creative edit for the improvement in verified eligible kit requests. What can we claim and where could we repeat it? Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+  "as_of": "2026-01-30",
+  "decision_deadline": "2026-02-02",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_01",
+   "scope_id": "scope_129",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_526"
+   ],
+   "spend": 464.45,
+   "outcome_reports": [
+    "outcome-report_1108"
+   ],
+   "outcomes": 60,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_615"
+   ],
+   "sec": [
+    45,
+    420
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12918505759500484,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_144",
+   "scope_id": "scope_129",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_527"
+   ],
+   "spend": 464.45,
+   "outcome_reports": [
+    "outcome-report_1110"
+   ],
+   "outcomes": 130,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_616"
+   ],
+   "sec": [
+    55,
+    505
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2799009581225105,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_05",
+   "scope_id": "scope_130",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_528"
+   ],
+   "spend": 394.8,
+   "outcome_reports": [
+    "outcome-report_1112"
+   ],
+   "outcomes": 155,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_617"
+   ],
+   "sec": [
+    65,
+    600
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.39260385005065856,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_05",
+   "scope_id": "scope_130",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_144",
+   "scope_id": "scope_129",
+   "usd": 120.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_144@scope_129: $120 stopped by budget",
+  "ad_01@scope_129: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_393"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_144\", \"element\": \"opening_line_copy\", \"proposed_change\": \"Keep the opening line 'Check your dresser model before requesting the free anchoring kit.' as the lead sentence in ad_144.\", \"reference\": \"ab-test_393: ad_144 added this opening line vs ad_01 which lacked it; cost_per_outcome dropped from $7.74 to $3.57 (\\u221253.9%) with rejection rate 10.89% \\u2264 12%.\", \"source_id\": \"ab-test_393\", \"support\": \"hypothesis\", \"support_note\": \"Completed A/B test ab-test_393 changed the opening line (plus CTA) and the result on the primary metric (cost_per_outcome $3.57 vs $7.74) meets the secondary limit (10.89% \\u2264 12%). However, the test bundled two changes (opening line + CTA), so the credit is for the whole version, not the opening line alone. (Python: the comparison changed the whole version, so no single element is established.)\"}, {\"ad_variant_id\": \"ad_144\", \"element\": \"CTA_button_text\", \"proposed_change\": \"Keep CTA 'See Details' as paired with the new opening line; do not revert to 'Learn More'.\", \"reference\": \"ab-test_393: CTA changed from 'Learn More' (ad_01) to 'See Details' (ad_144) alongside the copy edit; combined version delivered $3.57/outcome.\", \"source_id\": \"ab-test_393\", \"support\": \"hypothesis\", \"support_note\": \"The completed comparison credits the whole version (opening line + CTA together). The CTA change is part of the winning package. Cannot isolate CTA effect alone from this test. (Python: the comparison changed the whole version, so no single element is established.)\"}, {\"ad_variant_id\": \"ad_01\", \"element\": \"opening_line_copy\", \"proposed_change\": \"Add the opening line 'Check your dresser model before requesting the free anchoring kit.' to ad_01's copy to replicate the improvement in other markets.\", \"reference\": \"ab-test_393 showed the version with this opening line outperformed; ad_01 currently lacks it.\", \"source_id\": \"ab-test_393\", \"support\": \"hypothesis\", \"support_note\": \"The test ran only in New York City on Instagram feed. Replication in other geos or placements is untested. A new test in a second market would establish whether the copy edit generalizes.\"}, {\"ad_variant_id\": \"ad_01\", \"element\": \"CTA_button_text\", \"proposed_change\": \"Change CTA from 'Learn More' to 'See Details' to match the winning version.\", \"reference\": \"ab-test_393: 'See Details' was part of the winning arm.\", \"source_id\": \"ab-test_393\", \"support\": \"hypothesis\", \"support_note\": \"CTA was bundled with the copy change; its isolated effect is unknown. A follow-up test varying only the CTA would establish whether 'See Details' independently improves cost_per_outcome.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_144\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Check your dresser model before requesting the free anchoring kit.\", \"source_id\": \"ad_144\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"The account team can claim that the creative edit (adding the opening line 'Check your dresser model before requesting the free anchoring kit.' and changing CTA to 'See Details') reduced cost_per_outcome from $7.74 to $3.57 (\\u221253.9%) in New York City on Instagram feed, while keeping rejection rate at 10.89% (within the 12% limit). The test bundled two elements, so credit belongs to the whole version. To repeat the win, the recommended next step is a CTA isolation test to understand whether 'See Details' independently drives the improvement or whether the opening line alone suffices. The copy edit could also be tested in additional geos or placements to confirm generalizability beyond NYC Instagram feed.\"}}"
+ ]
+}

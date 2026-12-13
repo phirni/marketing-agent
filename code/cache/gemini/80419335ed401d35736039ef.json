@@ -1,0 +1,43 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "No completed comparison exists in the brief, so no benchmark can be set from peer data today. Launch the delivery-message test on the $50 allocation to ad_85 in scope_124 to isolate whether surfacing free delivery improves cost_per_outcome on first paid delivered eligible app orders.",
+  "what_comparison_supports": "Nothing. No completed comparison exists in the brief. Peer ad ad_91 (Meesho) bundles free delivery with COD, easy returns, and up to 35% off \u2014 a multi-incentive stack on a different platform with a different offer structure, different audience intent, and no matching measurement goal, so its performance cannot serve as a fair benchmark for Flipkart's first-order ad.",
+  "control": "ad_85: copy \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_85 with first sentence of copy changed to: \"New to Flipkart? Enjoy free delivery on your first app order \u2014 check the offer and shop styles that can be delivered to your PIN code.\" CTA \"Shop Now\" and media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media image",
+   "offer terms (eligibility, price, quantity, number of lines)",
+   "ad_85 targeting in scope_124",
+   "$50 allocation"
+  ],
+  "success_rule": "cost_per_outcome on first_paid_delivered_eligible_app_order is lower for the treatment than the control's $4.00 per outcome at comparable spend.",
+  "guardrail": "first_order_delivery_failure_rate must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_85",
+    "supports": "Control ad with current copy, $4.00 cost_per_outcome, 4% delivery failure rate."
+   },
+   {
+    "source_id": "ad_91",
+    "supports": "Peer Meesho ad bundling free delivery with COD, easy returns, and 35% off \u2014 illustrates the bundled-incentive angle but is not a fair benchmark due to different platform, offer stack, and measurement."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 5.22,
+  "input_tokens": 1340,
+  "output_tokens": 491,
+  "thinking_tokens": 0,
+  "total_tokens": 1831,
+  "attempts": 1,
+  "media": "",
+  "key": "80419335ed401d35736039ef",
+  "ts": "2026-12-13T08:45:09Z"
+ }
+}

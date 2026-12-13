@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_194",
+    "element": "video_playback_window",
+    "proposed_change": "Keep the 7.80\u201312.00s playback window. This is the only verified-pass window; it shows the Fold8 screen with clock interface and photo gallery (7.80\u201311.30s) and the 'Quick Share' label (9.05\u201311.30s). The segment 9.15\u201310.79s drove the most CTA clicks (91), confirming the Quick Share demo is the engagement peak.",
+    "reference": "ad_194 verified_pass at 7.80-12.00s; video-segment_526 (9.15-10.79s) 91 CTA clicks; ad-limit_790 Quick Share label pass at 9.05-11.30s",
+    "source_id": "ab-test_456",
+    "support": "established",
+    "support_note": "ab-test_456 compared ad_194 (7.80-12.00s window) vs ad_195 (0.00-5.20s window). ad_194 met the secondary limit (7.46% \u2264 10%) and passed both creative rules. The playback window is the element that changed and it is the only compliant window."
+   },
+   {
+    "ad_variant_id": "ad_195",
+    "element": "video_playback_window",
+    "proposed_change": "Do not renew ad_195 as-is. Its 0.00\u20135.20s window fails both creative rules: the Fold8 screen is never visible to viewers and no 'Quick Share' label appears. Despite the lower $8.34 CPA, the creative is non-compliant and cannot go live today.",
+    "reference": "ad_195 verified_fail at 0.00-5.20s; ad-limit_789 visual_present fail and onscreen_text_present fail",
+    "source_id": "ab-test_456",
+    "support": "established",
+    "support_note": "ab-test_456 confirmed ad_195 fails creative rules. The 0.00-5.20s window shows a woman holding a phone with the screen facing away or obscured. No compliant version of this window exists in the brief."
+   },
+   {
+    "ad_variant_id": "ad_194",
+    "element": "cost_per_outcome",
+    "proposed_change": "Accept the $11.24 CPA as the usable lift from the compliant creative. The team can use this figure for renewal planning. The $8.34 CPA from ad_195 is not usable because that creative fails compliance rules.",
+    "reference": "ab-test_456 arm_01: $11.24 per outcome, return rate 7.46%; arm_02: $8.34 per outcome but creative rule fail",
+    "source_id": "ab-test_456",
+    "support": "established",
+    "support_note": "Only ad_194's result is usable. The comparison changed the presentation (playback window), and ad_194 met the secondary limit. The trust check credits the whole version, not a single element, so the $11.24 CPA is the floor for the compliant creative."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_194 with current 7.80\u201312.00s playback window (control)",
+    "arm_B: ad_194 with extended playback window 7.80\u201314.00s to test whether additional post-Quick-Share footage (12.00\u201314.00s) improves cost_per_outcome"
+   ],
+   "varied": [
+    "video_playback_window_end (12.00s vs 14.00s)"
+   ],
+   "held_fixed": [
+    "copy: 'Explore what you can do on the Galaxy Z Fold8.'",
+    "CTA: 'Learn More'",
+    "audience: eligible randomized switcher cohort",
+    "placement: scope_1303",
+    "offer and destination",
+    "creative rules compliance (Fold8 screen visible, Quick Share label present)",
+    "delivery dates and qualifying cohort"
+   ],
+   "decision_rule": "Adopt arm_B if cost_per_outcome on retained_eligible_fold8_switcher_order is \u2264 $11.24 (arm_A baseline) AND eligible_fold8_return_rate \u2264 10%. Otherwise keep arm_A (current 7.80\u201312.00s window). One paid, fulfilled Fold8 switcher order per eligible household after the returns window."
+  },
+  "answer_note": "Only ad_194 can go live today: it is the sole creative that passes both rules (Fold8 screen visible at 7.80\u201311.30s; 'Quick Share' label at 9.05\u201311.30s) and meets the \u226410% return-rate limit (7.46%). The team can use the $11.24 CPA from ab-test_456 arm_01 as the usable lift figure. ad_195's lower $8.34 CPA is not actionable because its 0.00\u20135.20s window fails both creative rules (screen never visible, no Quick Share label). The completed comparison (ab-test_456) changed the presentation/playback window as a whole version; per the trust check, credit goes to the whole version, not any single element. The follow-up test isolates whether extending the playback window beyond 12.00s improves cost_per_outcome while holding copy, CTA, audience, placement, offer, and destination fixed."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 10.52,
+  "input_tokens": 1954,
+  "output_tokens": 1378,
+  "thinking_tokens": 0,
+  "total_tokens": 3332,
+  "attempts": 1,
+  "media": "",
+  "key": "2d4bbae56086c0ca732caacc",
+  "ts": "2026-12-13T08:36:44Z"
+ }
+}

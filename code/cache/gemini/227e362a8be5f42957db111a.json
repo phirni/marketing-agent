@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements (ad_102 in scope_323 at $51, ad_101 in scope_324 at $71) and run a $54 Los Angeles test slot comparing a tighter product crop against the current ad_102 image. The test is feasible at $27 per arm.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test will determine whether a larger product crop lowers cost per fulfilled paid featured tiramisu drink order versus the current ad_102 creative.",
+  "control": "ad_102 as it runs today: copy \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\" with the current media image at its existing crop/framing.",
+  "treatment": "ad_102 with one change: the media image is re-cropped to a tighter, larger product crop that fills more of the frame with the featured tiramisu drink, making the drink the dominant visual element. Copy and CTA remain identical to control.",
+  "changed_element": "the crop/framing of the product",
+  "held_fixed": [
+   "copy text",
+   "CTA",
+   "placement (Los Angeles)",
+   "offer terms",
+   "ad_102 base creative"
+  ],
+  "success_rule": "cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order is lower in the treatment arm than in the control arm",
+  "guardrail": "paid_pickup_cancellation_rate <= 8% in the treatment arm",
+  "citations": [
+   {
+    "source_id": "ad_102 in scope_323",
+    "supports": "Eligible control candidate with 4.17% cancellation rate and $5.05 cost per outcome"
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Separate test slot in Los Angeles costs $54 of $54 available, meeting the $27-per-arm minimum"
+   },
+   {
+    "source_id": "ad_105",
+    "supports": "Peer format reference only; not used as a benchmark"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.57,
+  "input_tokens": 1532,
+  "output_tokens": 423,
+  "thinking_tokens": 0,
+  "total_tokens": 1955,
+  "attempts": 1,
+  "media": "",
+  "key": "227e362a8be5f42957db111a",
+  "ts": "2026-12-13T08:35:53Z"
+ }
+}

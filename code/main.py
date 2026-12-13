@@ -139,7 +139,7 @@ def main(argv=None) -> int:
                     help="verify creative placement rules with Gemini (on), only from cached observations (cache-only), or skip (off)")
     ap.add_argument("--backend", choices=["modal-api", "gemini", "modal"], default=__import__("os").environ.get("LLM_BACKEND", "modal-api"),
                     help="model backend: Modal shared endpoint (default), Gemini API, or self-hosted Qwen3-Omni on Modal")
-    ap.add_argument("--tests", choices=["v1", "v2"], default="v1", help="test proposals: v1 templates (baseline A) or v2 structured treatment (B)")
+    ap.add_argument("--tests", choices=["v1", "v2"], default="v2", help="test proposals: v1 templates (baseline A) or v2 structured treatment (B)")
     ap.add_argument("--model", default=None, help="Gemini model id (default: env GEMINI_MODEL or agent.gemini.DEFAULT_MODEL)")
     args = ap.parse_args(argv)
 

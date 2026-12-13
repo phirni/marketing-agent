@@ -108,7 +108,19 @@ model request (tokens, latency).
    the test, its terms are extracted (model) and Python computes the cost of both arms plus fees, the
    budget left after rollout, sample feasibility, and the result date against any requested date. Proposed
    tests never change today's allocation.
-7. **Creative answers** (`agent/creative_answers.py`). When a request genuinely asks about the creative
+7. **Structured test proposals** (`agent/treatment.py`, default `--tests v2`; `--tests v1` reproduces the template-only
+   baseline). Python first checks any completed comparison (clean assignment? isolated change or a full-version comparison
+   with a different CTA, played window, edition or destination?). Template proposals are kept only when they name a concrete,
+   evidence-derived change (a video segment); placeholders and copied peer lines go to Qwen, which returns control, treatment,
+   the one changed element, what stays fixed, success rule, guardrail, today's decision and citations as separate fields.
+   Python computes cost, balance, shortfall, earliest start, readout and the slot choice, and validates the answer: the control
+   is the ad as it runs, one change only, approved cues/CTA/offer kept unless the request names them as the test variable,
+   every promise (returns, discounts, guarantees, availability, numbers) grounded in the client's approved copy, brief or
+   signed terms, the named reference extract used for peer ideas, and prose consistent with feasibility. Violations are sent
+   back for up to two retries; a design that still breaks a hard rule is not published (the baseline proposal is kept).
+   The experiment that chose this design is in `experiments/test_proposals/` (answer key, development set, locked
+   regression set, fresh review, before/after example).
+8. **Creative answers** (`agent/creative_answers.py`). When a request genuinely asks about the creative
    (what to keep, an edit to apply, a brief, a cue, a peer idea) or for a test, and the deterministic steps
    produced nothing, Qwen writes recommendations from a case brief that holds only cutoff-visible evidence:
    the fixed plan and metrics, ad copy/CTA, peer ads of the campaign, saved creative observations with
@@ -119,7 +131,7 @@ model request (tokens, latency).
    otherwise it is a **hypothesis**. Completed comparisons with contaminated assignment are reported as
    not creditable. Which requests need these fields is decided by `evaluation/requirements_audit.py`
    (audit in `evaluation/omissions_audit.md`; examples in `evaluation/creative_answers_review.md`).
-8. **Output** (`agent/compose.py`): allocations, unallocated budget, decision metrics for every eligible pair
+9. **Output** (`agent/compose.py`): allocations, unallocated budget, decision metrics for every eligible pair
    (with creative check evidence), creative keep/avoid notes from verified checks, comparisons, evidence
    references and a templated rationale.
 

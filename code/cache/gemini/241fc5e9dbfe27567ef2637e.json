@@ -1,0 +1,52 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Allocate the remaining $125 per today's fixed split ($72 to ad_135, $53 to ad_136) and credit one review per eligible developer once their assigned change passes tests and they submit the review. The draft creative question about showing a passing test result before the demo preview is testable; once the current test is approved and resolved, run the comparison below.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The current test is awaiting approval, so no evidence yet on whether showing a passing test result before the demo preview improves cost_per_outcome on first_submitted_review_of_passing_agent_change.",
+  "control": "ad_135 video as it runs now: copy 'Run one prompt across multiple models. Pick the best output, then ship. Review your agent's work, faster. Review demos, not diffs.' CTA 'Open the starter exercise'; video media.",
+  "treatment": "Same ad_135 video with one change: reorder the scene sequence so that a passing test result (green checkmark / 'All tests passed' screen) appears before the demo preview scene. The on-screen text line in that scene reads 'All tests passed.' The remaining scenes, copy, CTA, and video duration stay identical.",
+  "changed_element": "the order or timing of a scene inside the played window",
+  "held_fixed": [
+   "copy text",
+   "CTA label",
+   "video media type",
+   "ad_135 targeting scope_1388",
+   "offer terms",
+   "ad_136 placement and budget"
+  ],
+  "success_rule": "cost_per_outcome on first_submitted_review_of_passing_agent_change is lower for the treatment than for the control at statistical significance.",
+  "guardrail": "first_exercise_test_failure_rate <= 12% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_135",
+    "supports": "Control ad copy, CTA, and media type; current cost_per_outcome $4.56 and failure rate 9.09%"
+   },
+   {
+    "source_id": "ad_136",
+    "supports": "Peer ad context; cost_per_outcome $7.30 and failure rate 10.47%"
+   },
+   {
+    "source_id": "TODAY'S ALLOCATION",
+    "supports": "Fixed allocation $72 ad_135 / $53 ad_136 with $0 unallocated"
+   },
+   {
+    "source_id": "TRUST CHECK",
+    "supports": "No completed comparison exists in the brief"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.05,
+  "input_tokens": 1419,
+  "output_tokens": 509,
+  "thinking_tokens": 0,
+  "total_tokens": 1928,
+  "attempts": 1,
+  "media": "",
+  "key": "241fc5e9dbfe27567ef2637e",
+  "ts": "2026-12-13T08:27:59Z"
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements in California ($73 to ad_92/scope_321) and New York ($70 to ad_93/scope_322) up to their caps; ad_93/scope_321 is excluded because its 13.11% return rate breaches the 10% guardrail. The California test slot is not runnable today \u2014 $41 remains after rollout allocations but $54 is needed ($27 \u00d7 2 arms + $6 setup), leaving a $13 shortfall; revisit once additional budget is available.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The only evidence is mature observational data: ad_92 achieves $3.54/outcome with a 7.55% return rate, while ad_93 achieves $2.79/outcome in scope_321 but fails the return-rate guardrail at 13.11%. Whether an earlier size cue on ad_92 can improve cost-per-retained-outcome without raising returns is unsettled.",
+  "control": "ad_92 as it runs today: copy \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_92 with the first sentence of the copy changed to: \"Find your Nike Air Monarch IV in sizes 7\u201315 before they sell out.\" The CTA \"Shop Now\" and media image remain identical to the control.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media image",
+   "second sentence of copy (See available sizes for the Nike Air Monarch IV.)",
+   "offer terms (price, eligibility, quantity)"
+  ],
+  "success_rule": "Treatment cost_per_outcome on retained_eligible_air_monarch_iv_order is at least 15% lower than control ($3.54) over the test period, justifying a switch to the size-cue-first copy.",
+  "guardrail": "Treatment eligible_air_monarch_iv_return_rate must remain at or below 10%; if it exceeds 10%, the test is inconclusive and the control copy is retained regardless of cost-per-outcome.",
+  "citations": [
+   {
+    "source_id": "ad_92 in scope_321",
+    "supports": "Control baseline: $3.54/outcome, 7.55% return rate (eligible)"
+   },
+   {
+    "source_id": "ad_93 in scope_321",
+    "supports": "Excluded from rollout: 13.11% return rate breaches the 10% guardrail"
+   },
+   {
+    "source_id": "ad_93 in scope_322",
+    "supports": "Funded in New York rollout: $4.84/outcome, 8.16% return rate (eligible)"
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test not runnable today: $54 needed vs $41 available (short $13)"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 4.11,
+  "input_tokens": 1474,
+  "output_tokens": 747,
+  "thinking_tokens": 0,
+  "total_tokens": 2221,
+  "attempts": 1,
+  "media": "",
+  "key": "12522d24345c055536668517",
+  "ts": "2026-12-13T08:35:03Z"
+ }
+}

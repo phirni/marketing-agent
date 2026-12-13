@@ -1,0 +1,141 @@
+{
+ "case_id": "case_318",
+ "request": {
+  "case_id": "case_318",
+  "campaign_id": "campaign_08",
+  "question": "The account team credits a single creative edit for the improvement in first completed eligible trade-in estimates. What can we claim and where could we repeat it? Count the first completed trade-in estimate for a supported device and condition.",
+  "as_of": "2026-11-07",
+  "decision_deadline": "2026-11-11",
+  "budget_usd": "155",
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_eligible_trade_in_estimate",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "invalid_estimate_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_154",
+   "scope_id": "scope_156",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_568"
+   ],
+   "spend": 574.98,
+   "outcome_reports": [
+    "outcome-report_1192"
+   ],
+   "outcomes": 150,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_659"
+   ],
+   "sec": [
+    48,
+    696
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.26087863925701765,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_37",
+   "scope_id": "scope_156",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_567"
+   ],
+   "spend": 574.98,
+   "outcome_reports": [
+    "outcome-report_1190"
+   ],
+   "outcomes": 66,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_658"
+   ],
+   "sec": [
+    32,
+    456
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.11478660127308776,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_38",
+   "scope_id": "scope_157",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_569"
+   ],
+   "spend": 488.7,
+   "outcome_reports": [
+    "outcome-report_1194"
+   ],
+   "outcomes": 180,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_660"
+   ],
+   "sec": [
+    36,
+    522
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3683241252302026,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_38",
+   "scope_id": "scope_157",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_154",
+   "scope_id": "scope_156",
+   "usd": 155.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_154@scope_156: $155 stopped by budget",
+  "ad_37@scope_156: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_318"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_154\", \"element\": \"Opening line in ad copy\", \"proposed_change\": \"Keep the opening line \\\"Check whether your Android model qualifies before starting an estimate.\\\" as-is; it is the sole varied element and drove a 56% cost-per-outcome reduction ($3.83 vs $8.71) with invalid_estimate_rate at 6.90% (\\u22648%).\", \"reference\": \"ab-test_318: arm_02 (ad_154) $3.83/outcome vs arm_01 (ad_37) $8.71/outcome; invalid_estimate_rate 6.90% vs 7.02%\", \"source_id\": \"ab-test_318\", \"support\": \"established\", \"support_note\": \"Completed A/B test ab-test_318 changed exactly one element (added opening line). Primary metric cost_per_outcome improved from $8.71 to $3.83. Secondary limit invalid_estimate_rate 6.90% \\u2264 8%. All other elements held fixed.\"}, {\"ad_variant_id\": \"ad_154\", \"element\": \"CTA label\", \"proposed_change\": \"Keep CTA \\\"Check trade-in value\\\" unchanged; it was held fixed across both arms and is not the driver of the improvement.\", \"reference\": \"ab-test_318 held_fixed list includes CTA label\", \"source_id\": \"ab-test_318\", \"support\": \"hypothesis\", \"support_note\": \"CTA was identical in both arms; no evidence it needs editing. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_154\", \"element\": \"Media image\", \"proposed_change\": \"Keep current media image; it was held fixed and the winning arm used the same asset.\", \"reference\": \"ab-test_318 held_fixed list includes media asset\", \"source_id\": \"ab-test_318\", \"support\": \"hypothesis\", \"support_note\": \"Media asset was identical in both arms; no evidence it needs editing. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_154\", \"element\": \"Opening line generalization to other geographies or audiences\", \"proposed_change\": \"Test whether the opening line \\\"Check whether your Android model qualifies before starting an estimate.\\\" replicates its cost-per-outcome advantage outside California or in other audience segments before assuming universal lift.\", \"reference\": \"ab-test_318 ran only in California on 2026-10-23 with one audience\", \"source_id\": \"ab-test_318\", \"support\": \"hypothesis\", \"support_note\": \"Test was conducted in a single geography (California) with a single audience (\\\"Phone owners checking an upgrade trade-in estimate\\\"). A replication test in another geography or audience would establish generalizability.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_154\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Check whether your Android model qualifies before starting an estimate.\", \"source_id\": \"ad_154\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"The account team's claim is supported: the single creative edit\\u2014adding the opening line \\\"Check whether your Android model qualifies before starting an estimate.\\\"\\u2014is established (ab-test_318) to reduce cost_per_outcome from $8.71 to $3.83 (\\u221256%) while keeping invalid_estimate_rate at 6.90% (\\u22648%). The test was run in one geography (California) with one audience, so generalization to other markets is a hypothesis. To repeat the win, run the same A/B in a new geography or audience using the decision rule above. Today's allocation ($155 to ad_154 in scope_156) is fixed and already favors the winning variant.\"}}"
+ ]
+}

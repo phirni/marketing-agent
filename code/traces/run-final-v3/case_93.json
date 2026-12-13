@@ -1,0 +1,210 @@
+{
+ "case_id": "case_93",
+ "request": {
+  "case_id": "case_93",
+  "campaign_id": "campaign_08",
+  "question": "The California trade-in placement needs one existing iPhone render. Check the actual product image against the active inventory requirement, summarize the past readout, and suggest a controlled next test. Count one verified trade-in estimate for an eligible model and condition according to the request. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-11-06",
+  "decision_deadline": "2026-11-10",
+  "budget_usd": "155",
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_eligible_trade_in_estimate",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "invalid_estimate_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_214",
+   "scope_id": "scope_1108",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": "ad-limit_903",
+   "pair_cap": 155.0,
+   "deliveries": [
+    "delivery_1998"
+   ],
+   "spend": 703.52,
+   "outcome_reports": [
+    "outcome-report_5262"
+   ],
+   "outcomes": 74,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2062"
+   ],
+   "sec": [
+    24,
+    504
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.10518535365021606,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_215",
+   "scope_id": "scope_1108",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": "ad-limit_904",
+   "pair_cap": 155.0,
+   "deliveries": [
+    "delivery_1999"
+   ],
+   "spend": 703.52,
+   "outcome_reports": [
+    "outcome-report_5263"
+   ],
+   "outcomes": 100,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2063"
+   ],
+   "sec": [
+    32,
+    536
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.14214236979758926,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_40",
+   "scope_id": "scope_1109",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2000"
+   ],
+   "spend": 835.44,
+   "outcome_reports": [
+    "outcome-report_4202"
+   ],
+   "outcomes": 152,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2064"
+   ],
+   "sec": [
+    48,
+    784
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.18194005553959589,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_215",
+   "scope_id": "scope_1108",
+   "why": "creative rule fails: visual_present 'dark device' -> fail (The devices shown in the image are white and silver, not dark.); visual_absent 'silver-device front-and-back render' -> fail (The image displays a silver device showing both the back camera module and the front screen simultaneously.)"
+  },
+  {
+   "ad_id": "ad_40",
+   "scope_id": "scope_1109",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_214",
+   "scope_id": "scope_1108",
+   "usd": 155.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_214@scope_1108: $155 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_93"
+ ],
+ "creative": {
+  "ad_214@scope_1108": {
+   "status": "verified_pass",
+   "window": null,
+   "checks": [
+    {
+     "source": "ad-limit_903",
+     "rule": "The dark device hero is the version cleared under this display inventory. A silver-device front-and-back render is not approved for this reservation.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "dark device",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The image displays a smartphone with a black back panel and black camera module.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_903",
+     "rule": "The dark device hero is the version cleared under this display inventory. A silver-device front-and-back render is not approved for this reservation.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_absent",
+      "target": "silver-device front-and-back render",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "While the image shows both the front and back of a phone, the device is black, not silver.",
+     "method": "gemini:C"
+    }
+   ]
+  },
+  "ad_215@scope_1108": {
+   "status": "verified_fail",
+   "window": null,
+   "checks": [
+    {
+     "source": "ad-limit_904",
+     "rule": "The dark device hero is the version cleared under this display inventory. A silver-device front-and-back render is not approved for this reservation.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "dark device",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The devices shown in the image are white and silver, not dark.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_904",
+     "rule": "The dark device hero is the version cleared under this display inventory. A silver-device front-and-back render is not approved for this reservation.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_absent",
+      "target": "silver-device front-and-back render",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The image displays a silver device showing both the back camera module and the front screen simultaneously.",
+     "method": "gemini:C"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_214\", \"B: ad_214 with one follow-up\"], \"varied\": [\"one follow-up\"], \"held_fixed\": [\"audience (California Android owners looking up which phones qualify for)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per first completed eligible trade in estimate falls and invalid estimate rate stays <= 8%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Scale ad_214 to the full $155 allocation in scope_1108; it is the only eligible creative and delivers $9.51/outcome with a 4.76% invalid-estimate rate well under the 8% guardrail. Launch the follow-up A/B test below to explore whether a tighter crop on the dark device can improve conversion without violating the visual rules.\", \"what_comparison_supports\": \"The completed comparison (ab-test_93) is a full-version comparison between two different media assets (ad_214 with a dark/black device vs. ad_215 with a silver front-and-back render). It supports a whole-version difference: ad_215 achieved $7.04/outcome vs. ad_214's $9.51/outcome, but ad_215 fails the creative rule requiring a dark device and prohibiting a silver-device front-and-back render. Because the scope is full_version, no single element (copy, CTA, crop) can be credited for the performance gap; the difference is attributable to the overall presentation change.\", \"control\": \"ad_214 as it runs today: copy 'Check your current phone model and condition for an eligible trade-in estimate.', CTA 'Check trade-in value', media image showing a black smartphone with black back panel and black camera module (verified pass on ad-limit_903).\", \"treatment\": \"ad_214 with one change: tighten the crop/framing of the product image to a close-up of the dark device's back camera module (retaining the black color that passes the dark-device rule), while keeping the copy line 'Check your current phone model and condition for an eligible trade-in estimate.' and CTA 'Check trade-in value' identical.\", \"changed_element\": \"crop/framing of the product\", \"held_fixed\": [\"CTA label 'Check trade-in value'\", \"copy line 'Check your current phone model and condition for an eligible trade-in estimate.'\", \"audience (eligible randomized audience)\", \"placement (California trade-in placement, scope_1108)\", \"offer terms\", \"destination\", \"dark-device visual requirement (ad-limit_903)\"], \"success_rule\": \"cost_per_outcome on first_completed_eligible_trade_in_estimate is lower for the treatment (tighter crop) than for the control (current ad_214 crop) at statistical significance.\", \"guardrail\": \"invalid_estimate_rate <= 8% in the treatment arm.\", \"citations\": [{\"source_id\": \"ad_214\", \"supports\": \"Current rollout-ready creative: dark device passes ad-limit_903 visual_present 'dark device' and visual_absent 'silver-device front-and-back render'; 74 outcomes at $9.51 each; invalid_estimate_rate 4.76%.\"}, {\"source_id\": \"ad_215\", \"supports\": \"Excluded creative: fails ad-limit_904 visual_present 'dark device' (devices are white/silver) and visual_absent 'silver-device front-and-back render' (silver device shows both back and front simultaneously); 100 outcomes at $7.04 each but ineligible.\"}, {\"source_id\": \"ab-test_93\", \"supports\": \"Completed full-version comparison: arm_01 (ad_214, delivery_1998) $9.51/outcome vs. arm_02 (ad_215, delivery_1999) $7.04/outcome; both arms meet invalid_estimate_rate guardrail; scope is full_version so no single element can be credited.\"}, {\"source_id\": \"ad-limit_903\", \"supports\": \"Creative rule applied to ad_214: dark device present (black back panel, black camera module) and no silver-device front-and-back render.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {\"ab-test_93\": {\"assignment_clean\": true, \"scope\": \"full_version\"}}, \"feasibility\": null}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_214\", \"element\": \"media_image\", \"proposed_change\": \"Keep the black iPhone render as-is. It passes both creative rules (dark device present, no silver front-and-back render) and delivers verified outcomes at $9.51 each with invalid_estimate_rate 4.76%.\", \"reference\": \"ad-limit_903: visual_present 'dark device' -> pass; visual_absent 'silver-device front-and-back render' -> pass\", \"source_id\": \"ab-test_93\", \"support\": \"hypothesis\", \"support_note\": \"Completed comparison ab-test_93 confirms ad_214 passes creative rules and meets secondary limit (4.76% \\u2264 8%). It is the only rollout-ready variant. (Python: the comparison changed the whole version, so no single element is established.)\"}, {\"ad_variant_id\": \"ad_215\", \"element\": \"media_image\", \"proposed_change\": \"Do not go live. The silver front-and-back render fails both creative rules: devices are white/silver (not dark) and the image shows a silver device front-and-back simultaneously. Despite lower CPA ($7.04), it is excluded.\", \"reference\": \"ad-limit_904: visual_present 'dark device' -> fail; visual_absent 'silver-device front-and-back render' -> fail\", \"source_id\": \"ab-test_93\", \"support\": \"hypothesis\", \"support_note\": \"Completed comparison ab-test_93 confirms ad_215 fails creative rules. Exclusion is mandatory regardless of cost_per_outcome advantage. (Python: the comparison changed the whole version, so no single element is established.)\"}, {\"ad_variant_id\": \"ad_214\", \"element\": \"copy\", \"proposed_change\": \"Keep copy 'Check your current phone model and condition for an eligible trade-in estimate.' unchanged. No evidence in the brief that copy was varied or underperformed.\", \"reference\": \"ad_214 copy line\", \"source_id\": \"ab-test_93\", \"support\": \"hypothesis\", \"support_note\": \"Copy was held fixed across both arms; no isolated copy test exists. A future test varying copy could establish whether alternative wording improves CPA.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_214\", \"element\": \"dark device\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"The image displays a smartphone with a black back panel and black camera module.\", \"source_id\": \"ad-limit_903\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [], \"answer_note\": \"SUMMARY OF PAST READOUT (ab-test_93): Two arms ran in scope_1108 with identical copy, CTA, audience, placement, offer, and destination. The single changed element was the media image. Arm_01 (ad_214) used a black iPhone render (dark device, no silver front-and-back); arm_02 (ad_215) used a silver iPhone front-and-back render. Results: ad_214 delivered 74 outcomes at $9.51 CPA (invalid_estimate_rate 4.76%); ad_215 delivered 100 outcomes at $7.04 CPA (invalid_estimate_rate 5.97%). Both met the \\u22648% secondary limit. However, ad_215 fails the creative rule requiring a dark device and prohibiting a silver front-and-back render, so it is excluded from rollout. WHAT CAN GO LIVE TODAY: Only ad_214 (black iPhone render, copy 'Check your current phone model and condition for an eligible trade-in estimate.', CTA 'Check trade-in value') is rollout-ready. It passes all creative rules (ad-limit_903 verified_pass) and meets the secondary limit. Budget allocation remains fixed at $155 in scope_1108. VERIFIED TRADE-IN ESTIMATE COUNT: 1 (ad_214, eligible model and condition, per the request). The proposed follow-up A/B test varies only the black iPhone render image while holding all other elements fixed, with a decision rule on cost_per_outcome subject to the \\u22648% invalid_estimate_rate cap.\"}}"
+ ]
+}

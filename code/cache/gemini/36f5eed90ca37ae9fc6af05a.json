@@ -1,0 +1,42 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "No completed comparison exists in the brief, so there is no prior evidence on the delivery-message angle. Launch the single-change test below on the $50 allocation to ad_85 in scope_124 to see whether adding a free-delivery line lowers cost per first paid delivered eligible app order.",
+  "what_comparison_supports": "No completed comparison exists. Peer ad_91 (Meesho) bundles free delivery with 35% off, COD, and easy returns, but its goal, offer terms, and measurement differ from Flipkart's first-order funnel, so its performance cannot set a fair benchmark for cost_per_outcome on first_paid_delivered_eligible_app_order.",
+  "control": "ad_85: copy \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_85 with the first sentence of the copy changed to: \"New to Flipkart? Enjoy free delivery on your first app order.\" The second sentence (\"Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\") is removed. CTA \"Shop Now\" and media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media image",
+   "offer terms (eligibility, price, quantity)",
+   "second sentence of copy"
+  ],
+  "success_rule": "cost_per_outcome on first_paid_delivered_eligible_app_order is lower for the treatment than the control's $4.00 per outcome.",
+  "guardrail": "first_order_delivery_failure_rate <= 10%",
+  "citations": [
+   {
+    "source_id": "ad_85",
+    "supports": "Control ad copy, CTA, and current performance ($4.00/outcome, 4% delivery failure rate)."
+   },
+   {
+    "source_id": "ad_91",
+    "supports": "Peer (Meesho) bundles free delivery with 35% off, COD, and easy returns; different offer terms and measurement prevent it from serving as a fair benchmark."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.16,
+  "input_tokens": 1398,
+  "output_tokens": 467,
+  "thinking_tokens": 0,
+  "total_tokens": 1865,
+  "attempts": 1,
+  "media": "",
+  "key": "36f5eed90ca37ae9fc6af05a",
+  "ts": "2026-12-13T08:45:12Z"
+ }
+}

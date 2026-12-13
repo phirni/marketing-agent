@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep ad_117 as the control at $150 in scope_1255. The Anker soundcore peer benchmark (delivery_2203) is not usable as a direct outcome target \u2014 it measures retained_aeroclip_order, not retained_eligible_soundgear_clips_order \u2014 but its engagement-to-outcome ratio (3036 interactions \u2192 88 retained orders \u2248 2.9%) can inform a directional engagement target. Launch a caption-first-sentence test inspired by ad_122's third-party-tested credibility framing to see if it lowers cost_per_outcome below ad_117's current $4.72.",
+  "what_comparison_supports": "No completed comparison exists in the brief. ad_117 currently outperforms ad_118 on cost_per_outcome ($4.72 vs $6.44) and both are within the return-rate guardrail (8.33% and 7.14% vs 10% cap). The peer Anker soundcore data (delivery_2203) supports a directional engagement-to-retained-order ratio but cannot be used as a benchmark for the client's own outcome metric.",
+  "control": "ad_117: copy \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\"; CTA \"Shop now\"; media video",
+  "treatment": "ad_117 variant: first sentence of caption changed to \"Tested for the clearest open-ear fit \u2014 see how JBL Soundgear Clips sit on your ear.\"; rest of copy, CTA \"Shop now\", and media video held identical to control",
+  "changed_element": "the first sentence of the caption",
+  "held_fixed": [
+   "CTA label (Shop now)",
+   "media type (video)",
+   "second sentence of caption (\"Take a closer look at the fit of JBL Soundgear Clips.\")",
+   "ad placement (scope_1255)",
+   "daily budget ($150)"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_soundgear_clips_order drops below $4.72 (ad_117's current rate) with statistical confidence at the same spend level",
+  "guardrail": "eligible_soundgear_clips_return_rate <= 10%",
+  "citations": [
+   {
+    "source_id": "delivery_2203",
+    "supports": "Peer Anker soundcore ad_122 uses third-party-tested credibility framing (\"Mrwhosetheboss Tested\") as the opening hook; engagement_interaction 3036 and retained_aeroclip_order 88 provide a directional engagement-to-outcome ratio (~2.9%) but are not a usable benchmark for the client's retained_eligible_soundgear_clips_order metric."
+   },
+   {
+    "source_id": "ad_117",
+    "supports": "Current control: $4.72 cost_per_outcome, 8.33% return rate, eligible."
+   },
+   {
+    "source_id": "ad_118",
+    "supports": "Comparison ad: $6.44 cost_per_outcome, 7.14% return rate, eligible \u2014 confirms ad_117 is the stronger control."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.17,
+  "input_tokens": 1660,
+  "output_tokens": 706,
+  "thinking_tokens": 0,
+  "total_tokens": 2366,
+  "attempts": 1,
+  "media": "",
+  "key": "158d79eea2bbec8cd54e129b",
+  "ts": "2026-12-13T08:32:18Z"
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "case_id": "case_109",
+ "request": {
+  "case_id": "case_109",
+  "campaign_id": "campaign_13",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for first verified two-channel cross-posts. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_58 only if the current cohort has a settled count of zero. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-07",
+  "decision_deadline": "2026-04-10",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_58",
+   "scope_id": "scope_366",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_871"
+   ],
+   "spend": 271.52,
+   "outcome_reports": [
+    "outcome-report_1762"
+   ],
+   "outcomes": 0,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_940"
+   ],
+   "sec": [
+    39,
+    378
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_61",
+   "scope_id": "scope_366",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": "ad-limit_79",
+   "pair_cap": 67.0,
+   "deliveries": [
+    "delivery_872"
+   ],
+   "spend": 322.44,
+   "outcome_reports": [
+    "outcome-report_1760"
+   ],
+   "outcomes": 44,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_941"
+   ],
+   "sec": [
+    36,
+    356
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1364594963404044,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_58",
+   "scope_id": "scope_367",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_873"
+   ],
+   "spend": 135.76,
+   "outcome_reports": [
+    "outcome-report_1764"
+   ],
+   "outcomes": 8,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_942"
+   ],
+   "sec": [
+    20,
+    228
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.05892751915144373,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_58",
+   "scope_id": "scope_366",
+   "why": "no confirmed qualifying outcomes"
+  },
+  {
+   "ad_id": "ad_58",
+   "scope_id": "scope_367",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_61",
+   "scope_id": "scope_366",
+   "usd": 67.0,
+   "reason": "stopped by ad limit ad-limit_79",
+   "projected": null
+  }
+ ],
+ "unallocated": 68.0,
+ "blockers": [
+  "ad_61@scope_366: $67 stopped by ad limit ad-limit_79"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_58\", \"B: ad_58 with follow-up creative\"], \"varied\": [\"follow-up creative\"], \"held_fixed\": [\"audience\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per first confirmed two channel cross post falls and two channel publication failure rate stays <= 12%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"optional\", \"decision_today\": \"Continue running ad_61 at $67 in scope_366 and hold the $68 unallocated. A follow-up creative test for ad_58 is conditional on the current cohort settling at zero confirmed two-channel cross-post outcomes; if that count remains zero, a one-element copy test can be briefed. No completed comparison exists in the brief, so no prior evidence settles the question today.\", \"what_comparison_supports\": \"Nothing. No completed comparison exists in the brief. The only observation is that ad_58 has 0 outcomes on $271.52 while ad_61 has 44 outcomes on $322.44, but this is a whole-version difference across two distinct ads, not a controlled single-element comparison. It does not isolate which element drives the gap.\", \"control\": \"ad_58 as currently running: copy \\\"Schedule a test post\\\\nOpen on the calendar\\\"; CTA \\\"Schedule a test post\\\"; media none (text only).\", \"treatment\": \"ad_58 with the first sentence of the copy changed to: \\\"Schedule a test post\\\\nOpen on the scheduled post preview\\\\nScheduling checklist\\\"; CTA \\\"Schedule a test post\\\"; media none (text only).\", \"changed_element\": \"the first sentence of the copy\", \"held_fixed\": [\"CTA label (\\\"Schedule a test post\\\")\", \"media (none, text only)\", \"ad_61 allocation ($67 in scope_366)\", \"unallocated budget ($68)\", \"offer terms\"], \"success_rule\": \"ad_58 treatment achieves a cost_per_outcome on first_confirmed_two_channel_cross_post at or below $7.33 (ad_61's current benchmark) with a settled count of at least one confirmed outcome.\", \"guardrail\": \"two_channel_publication_failure_rate <= 12% for the ad_58 treatment cohort.\", \"citations\": [{\"source_id\": \"ad_58\", \"supports\": \"0 outcomes on $271.52; two_channel_publication_failure_rate 10.32%; excluded for no confirmed qualifying outcomes\"}, {\"source_id\": \"ad_61\", \"supports\": \"44 outcomes on $322.44 ($7.33 each); two_channel_publication_failure_rate 10.11%; eligible; serves as cost benchmark\"}, {\"source_id\": \"TRUST CHECK\", \"supports\": \"No completed comparison exists in the brief; no prior evidence settles the question\"}]}, \"violations\": []}], \"flags\": [\"dropped citations not in the brief\"], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

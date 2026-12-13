@@ -1,0 +1,66 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_218",
+    "element": "media_image",
+    "proposed_change": "Keep the all-black shoe image as-is. It is the only compliant visual and the only live-eligible creative today.",
+    "reference": "Creative observation: \"The image displays a sneaker that is entirely black, including the upper, sole, and laces.\" \u2014 passes both visual_present 'all-black shoe' and visual_absent 'white SKU shoe'.",
+    "source_id": "ad_218 in scope_1353 [verified_pass]",
+    "support": "established",
+    "support_note": "ab-test_588 completed: ad_218 met the secondary limit (return rate 7.14% \u2264 10%) and is the sole creative passing the creative rule. It is the only option that can go live today."
+   },
+   {
+    "ad_variant_id": "ad_219",
+    "element": "media_image",
+    "proposed_change": "Replace the white-with-navy-accents shoe image with an all-black Air Monarch IV image to match the approved SKU presentation, then re-run the creative rule check before any spend.",
+    "reference": "Creative observation: \"The shoe shown is primarily white with navy blue accents, not all-black.\" \u2014 fails visual_present 'all-black shoe' and visual_absent 'white SKU shoe'.",
+    "source_id": "ad_219 in scope_1353 [verified_fail]",
+    "support": "hypothesis",
+    "support_note": "ad_219 achieved $5.57/outcome vs. ad_218's $7.51 (26% lower cost_per_outcome) with return rate 7.02% \u2264 10%, but the white SKU image violates the creative rule. A corrected all-black image must be tested to confirm the cost advantage holds without the compliance failure. Test: two arms (ad_218 image vs. ad_219 copy+CTA with corrected all-black image), one varied element (media image), all else fixed."
+   },
+   {
+    "ad_variant_id": "ad_218",
+    "element": "copy",
+    "proposed_change": "Test a benefit-led copy variant (e.g., adding a price anchor or urgency cue) while keeping the CTA 'Shop Now' and destination fixed, to attempt to lower cost_per_outcome below $7.51.",
+    "reference": "Current copy: \"See available sizes for the Nike Air Monarch IV before ordering.\" \u2014 informational but no incentive or urgency signal.",
+    "source_id": "ad_218",
+    "support": "hypothesis",
+    "support_note": "No completed comparison in the brief varied copy alone. The peer ad_95 uses a discount-led copy (\"Take up to 40% off select styles\") but is a different brand/goal and cannot serve as a benchmark. A dedicated A/B test on copy is needed to establish whether a benefit-led variant improves cost_per_outcome."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_218 as-is (all-black shoe image, current copy, CTA 'Shop Now')",
+    "arm_B: ad_219 copy and CTA paired with a corrected all-black Air Monarch IV image that passes the creative rule"
+   ],
+   "varied": [
+    "media_image (all-black shoe vs. corrected all-black shoe matching ad_219's composition/framing)"
+   ],
+   "held_fixed": [
+    "copy (\"See available sizes for the Nike Air Monarch IV before ordering.\")",
+    "CTA (\"Shop Now\")",
+    "audience (eligible randomized California cohort)",
+    "placement (retailer inventory reservation)",
+    "offer and destination",
+    "delivery dates and qualifying cohort"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on retained_eligible_air_monarch_iv_order. Arm B wins if cost_per_outcome is lower than arm_A AND eligible_air_monarch_iv_return_rate \u2264 10%. If arm_B's return rate exceeds 10%, retain arm_A regardless of cost. If cost_per_outcome is equal or higher, retain arm_A. Both arms must pass the creative rule (all-black shoe visual) before spend begins."
+  },
+  "answer_note": "Completed test ab-test_588 compared two full creative versions (not a single element). What changed: the media asset \u2014 ad_218 showed an all-black shoe (passing the creative rule), ad_219 showed a white-with-navy-accents shoe (failing the creative rule). Copy, CTA, audience, placement, offer, and destination were held fixed. Result: ad_219 delivered 93 outcomes at $5.57 each vs. ad_218's 69 outcomes at $7.51 each (26% lower cost_per_outcome), with both arms meeting the \u226410% return-rate limit (7.14% and 7.02% respectively). However, ad_219 is excluded from live use because its white SKU image violates the approved all-black shoe creative rule. Only ad_218 can go live today under the current allocation ($125 in scope_1353). The handoff mismatch is confirmed: the better-performing creative (ad_219) shows the wrong shoe colorway. The proposed follow-up test isolates the image element by pairing ad_219's composition with a compliant all-black image to determine whether the cost advantage is driven by the visual style rather than the non-compliant colorway."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 7.22,
+  "input_tokens": 1588,
+  "output_tokens": 1293,
+  "thinking_tokens": 0,
+  "total_tokens": 2881,
+  "attempts": 1,
+  "media": "",
+  "key": "c6285a656f5febedd508dd95",
+  "ts": "2026-12-13T08:39:32Z"
+ }
+}

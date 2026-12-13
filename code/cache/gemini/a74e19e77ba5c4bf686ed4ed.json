@@ -1,0 +1,57 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_202 is the only eligible creative and is live at $8.92/outcome; ad_203 is excluded for failing the automation-setup-dialog visual rule. The completed comparison is a full-version comparison (different presentations and played windows), so it supports a whole-version cost difference but cannot isolate which element drove it. Today, keep ad_202 serving and launch the proposed timing test to explore whether front-loading the setup-dialog scene can improve cost_per_outcome.",
+  "what_comparison_supports": "ab-test_268 compared two full creative versions (ad_203 vs ad_02) with different presentations and played windows. It supports a whole-version finding: ad_203 achieved $6.55/outcome vs ad_202 at $8.92/outcome, with both arms meeting the 12% failure-rate guardrail. Because the scope is full_version, no single element (scene order, timing, or copy) can be credited for the cost difference.",
+  "control": "ad_202 as currently served: video showing the 'New automation' modal dialog with trigger fields (3.20\u20136.10s), followed by generated notes (6.10\u20136.20s). Copy: \"Run the assigned GitHub Copilot release-notes workflow and verify the result in your practice organization.\" CTA: \"Download\".",
+  "treatment": "ad_202 with one change: swap the scene order so the generated-notes output appears first (0.0\u20131.5s), then the 'New automation' setup dialog with trigger fields appears (1.5\u20135.0s). The setup dialog remains on screen through the end of the clip. Copy, CTA, audience, placement, offer, and destination are unchanged.",
+  "changed_element": "the order or timing of a scene inside the played window",
+  "held_fixed": [
+   "CTA label 'Download'",
+   "caption copy",
+   "eligible randomized audience",
+   "placement",
+   "offer terms",
+   "destination",
+   "workflow_verification_failure_rate guardrail <= 12%"
+  ],
+  "success_rule": "cost_per_outcome on first_verified_assigned_workflow_after_install is at least 15% lower than the ad_202 control baseline of $8.92 (i.e., <= $7.58) with statistical significance at p < 0.05.",
+  "guardrail": "workflow_verification_failure_rate must remain <= 12% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_202",
+    "supports": "Eligible creative at $8.92/outcome; verified_pass on all three visual rules; setup dialog visible 3.20\u20136.10s with trigger fields."
+   },
+   {
+    "source_id": "ad_203",
+    "supports": "Excluded: fails visual_present 'actual automation setup dialog' and 'trigger fields within the automation setup dialog'; generated notes shown alone without setup dialog at 10.20\u201311.50s."
+   },
+   {
+    "source_id": "ab-test_268",
+    "supports": "Full-version comparison: ad_203 $6.55/outcome vs ad_202 $8.92/outcome; both arms meet 12% failure-rate guardrail; scope is full_version so no single element can be credited."
+   },
+   {
+    "source_id": "ad-limit_831",
+    "supports": "ad_202 passes all three visual rules: setup dialog present, trigger fields present, generated notes never shown alone."
+   },
+   {
+    "source_id": "ad-limit_832",
+    "supports": "ad_203 fails all three visual rules: no setup dialog, no trigger fields, generated notes shown alone."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.68,
+  "input_tokens": 2400,
+  "output_tokens": 810,
+  "thinking_tokens": 0,
+  "total_tokens": 3210,
+  "attempts": 1,
+  "media": "",
+  "key": "a74e19e77ba5c4bf686ed4ed",
+  "ts": "2026-12-13T08:30:25Z"
+ }
+}

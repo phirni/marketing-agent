@@ -1,0 +1,145 @@
+{
+ "case_id": "case_437",
+ "request": {
+  "case_id": "case_437",
+  "campaign_id": "campaign_27",
+  "question": "Review the A/B report for retained orders containing a featured Creme Bar. Can the team apply the proposed creative edit in Northeast before the next flight? Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+  "as_of": "2026-05-08",
+  "decision_deadline": "2026-05-12",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_127",
+   "scope_id": "scope_237",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_690"
+   ],
+   "spend": 652.88,
+   "outcome_reports": [
+    "outcome-report_1436"
+   ],
+   "outcomes": 112,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_787"
+   ],
+   "sec": [
+    64,
+    728
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.17154760446023773,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_183",
+   "scope_id": "scope_237",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_691"
+   ],
+   "spend": 652.88,
+   "outcome_reports": [
+    "outcome-report_1438"
+   ],
+   "outcomes": 184,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_788"
+   ],
+   "sec": [
+    null,
+    798
+   ],
+   "sec_status": "pending",
+   "meets_limit": null,
+   "efficiency": 0.2818282073275334,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_128",
+   "scope_id": "scope_238",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_692"
+   ],
+   "spend": 554.96,
+   "outcome_reports": [
+    "outcome-report_1440"
+   ],
+   "outcomes": 224,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_790"
+   ],
+   "sec": [
+    64,
+    680
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.40363269424823406,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_183",
+   "scope_id": "scope_237",
+   "why": "secondary metric pending at cutoff"
+  },
+  {
+   "ad_id": "ad_128",
+   "scope_id": "scope_238",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_127",
+   "scope_id": "scope_237",
+   "usd": 160.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_127@scope_237: $160 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_437"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_183\", \"element\": \"Opening line added to ad copy\", \"proposed_change\": \"Keep the added opening line 'Look for the Affogato Creme Bar in your retailer's current stock.' in ad_183 and apply it to Northeast before the next flight, pending secondary-metric confirmation. Apply only after its featured_bar_substitution_rate settles <= 10%.\", \"reference\": \"ab-test_437: ad_183 achieved $3.55/outcome vs ad_127 at $5.83/outcome (39% lower cost_per_outcome) with 184 vs 112 qualifying outcomes on identical $652.88 spend. The only varied element was the added opening line.\", \"source_id\": \"ab-test_437\", \"support\": \"hypothesis\", \"support_note\": \"Primary metric (cost_per_outcome) strongly favors ad_183, but the secondary limit (featured_bar_substitution_rate \\u2264 10%) is pending for ad_183. Cannot mark established until substitution rate is confirmed \\u2264 10%. Once confirmed, the edit is ready to apply.\"}, {\"ad_variant_id\": \"ad_127\", \"element\": \"Ad copy (control baseline)\", \"proposed_change\": \"No change to ad_127 copy at this time; retain as control reference. Its substitution rate of 8.79% is within the \\u2264 10% limit.\", \"reference\": \"ab-test_437: ad_127 featured_bar_substitution_rate 64/728 = 8.79%, meets \\u2264 10% secondary limit.\", \"source_id\": \"ab-test_437\", \"support\": \"hypothesis\", \"support_note\": \"Completed comparison confirms ad_127 meets the secondary limit. No edit needed on the control; the question is whether ad_183's edit also meets it. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_127\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Pick up an Affogato HERSHEY\\u2019S Creme Bar on your next grocery order.\", \"source_id\": \"ad_127\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"The team cannot yet apply the proposed creative edit (ad_183's added opening line) in Northeast before the next flight. The A/B test shows a strong primary-metric win for ad_183 ($3.55 vs $5.83 per outcome, 39% reduction), but the secondary limit\\u2014featured_bar_substitution_rate \\u2264 10%\\u2014is still pending for ad_183 at the cutoff. If the pending substitution rate resolves at or below 10%, the edit is established and ready to deploy. If it exceeds 10%, the added opening line may be driving shoppers to substitute a non-featured bar, and the edit should not be applied. No new test is needed; the existing ab-test_437 data will resolve this once the secondary metric completes.\"}}"
+ ]
+}

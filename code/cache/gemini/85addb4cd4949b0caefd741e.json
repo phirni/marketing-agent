@@ -1,0 +1,66 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_180",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Keep the opening line 'Run the required workflow before publishing your first project.' as the lead instruction in ad_180's copy.",
+    "reference": "ab-test_613: Arm B (ad_180) added this opening line; cost_per_outcome dropped from $10.17 to $4.48 (\u221256%) with failure rate 9.38% \u2264 10%.",
+    "source_id": "ab-test_613",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_613 changed exactly this element (added opening line) and the result on the primary metric (cost_per_outcome) improved by 56% while the secondary limit (post_publish_verification_failure_rate \u2264 10%) was met."
+   },
+   {
+    "ad_variant_id": "ad_180",
+    "element": "CTA label",
+    "proposed_change": "Keep the 'Learn More' CTA label on ad_180; do not revert to no CTA.",
+    "reference": "ab-test_613: CTA changed from None (ad_113) to 'Learn More' (ad_180) alongside the copy edit; outcome improvement observed.",
+    "source_id": "ab-test_613",
+    "support": "hypothesis",
+    "support_note": "The trust check explicitly states 'credit only the whole version, not any single element.' The CTA change was bundled with the copy edit in ab-test_613, so its independent contribution is unproven. To establish: run a test varying only the CTA (None vs. Learn More) on the current ad_180 copy, holding all else fixed, and compare cost_per_outcome with failure rate \u2264 10%."
+   },
+   {
+    "ad_variant_id": "ad_180",
+    "element": "Copy structure (workflow-first ordering)",
+    "proposed_change": "Replicate the workflow-first copy structure (instruction before invitation) in other scopes' video creatives targeting new builders.",
+    "reference": "ad_180 copy leads with 'Run the required workflow before publishing your first project.' before the existing 'Ready to share your first Lovable project?' body.",
+    "source_id": "ab-test_613",
+    "support": "hypothesis",
+    "support_note": "The improvement is established in scope_225 / Northeast only. Replication in other scopes or audiences is untested. To establish: run the same copy-structure edit in a second scope with matched audience and compare cost_per_outcome."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_180 copy with 'Learn More' CTA (current winner)",
+    "Arm B: ad_180 copy with CTA removed (None)"
+   ],
+   "varied": [
+    "CTA label (Learn More vs. None)"
+   ],
+   "held_fixed": [
+    "Ad copy (full ad_180 text including opening line)",
+    "Media asset (video)",
+    "Audience eligibility (new builders working from supplied Lovable brief)",
+    "Platform and placement (YouTube feed)",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "If Arm A (Learn More) achieves lower cost_per_outcome than Arm B (None) and both arms maintain post_publish_verification_failure_rate \u2264 10%, retain 'Learn More' as established. If Arm B matches or beats Arm A on cost_per_outcome with failure rate \u2264 10%, the CTA label is not a driver and can be simplified."
+  },
+  "answer_note": "The account team can claim that the creative edit\u2014adding the opening line 'Run the required workflow before publishing your first project.' to the ad copy\u2014drove cost_per_outcome from $10.17 to $4.48 (\u221256%) in scope_225 / Northeast, with post_publish_verification_failure_rate at 9.38% (within the \u226410% limit). This is established by ab-test_613. However, the test bundled the copy edit with a CTA change (None \u2192 Learn More), so the trust check limits credit to the whole version. The improvement can be repeated in other scopes by applying the same workflow-first copy structure, but a standalone test is needed to confirm transferability and to isolate the CTA's contribution."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.75,
+  "input_tokens": 1249,
+  "output_tokens": 1060,
+  "thinking_tokens": 0,
+  "total_tokens": 2309,
+  "attempts": 1,
+  "media": "",
+  "key": "85addb4cd4949b0caefd741e",
+  "ts": "2026-12-13T08:40:40Z"
+ }
+}

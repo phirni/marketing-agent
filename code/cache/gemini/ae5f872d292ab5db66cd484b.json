@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep ad_123 in scope_1213 at $155 \u2014 it delivers outcomes at $4.30 each vs. ad_124's $5.45, and its return rate (4.55%) is well under the 8% guardrail. The delivery_2147 benchmark is not usable for this client because its outcome metric is outbound_click, not retained_eligible_coastal_collection_order; run the test below to improve ad_123's first-sentence copy toward higher net contribution.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract (delivery_2147) reports outbound_click (3,360 clicks / 77,210 impressions), which is a different metric from the client's objective (retained_eligible_coastal_collection_order), so it cannot serve as a usable benchmark for this client's net-contribution goal.",
+  "control": "ad_123: image ad with copy \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\" CTA \"Shop Now\"",
+  "treatment": "ad_123 variant: image ad with first sentence changed to \"Bose Sport Open Earbuds in the Coastal Collection \u2014 check availability now.\" (rest of ad unchanged: CTA \"Shop Now\", image media, same targeting in scope_1213)",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media type (image)",
+   "product (Bose Sport Open Earbuds, Coastal Collection)",
+   "scope (scope_1213)",
+   "budget ($155)"
+  ],
+  "success_rule": "Treatment achieves a lower cost per retained_eligible_coastal_collection_order than the $4.30 benchmark set by ad_123's current performance, with statistical confidence at 95%.",
+  "guardrail": "Treatment's coastal_collection_return_rate must remain at or below 8%.",
+  "citations": [
+   {
+    "source_id": "delivery_2147",
+    "supports": "Reference extract confirms outcome metric is outbound_click (3,360 clicks / 77,210 impressions), not retained_eligible_coastal_collection_order \u2014 benchmark not usable for this client."
+   },
+   {
+    "source_id": "ad_123",
+    "supports": "Current copy, CTA, and media type used as control; $4.30 per outcome and 4.55% return rate establish the baseline."
+   },
+   {
+    "source_id": "ad_124",
+    "supports": "Alternative ad at $5.45 per outcome and 6.35% return rate confirms ad_123 is the more efficient current option."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.74,
+  "input_tokens": 1416,
+  "output_tokens": 577,
+  "thinking_tokens": 0,
+  "total_tokens": 1993,
+  "attempts": 1,
+  "media": "",
+  "key": "ae5f872d292ab5db66cd484b",
+  "ts": "2026-12-13T08:31:02Z"
+ }
+}

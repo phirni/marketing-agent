@@ -1,0 +1,53 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_207 is the only eligible creative (ad_206 fails the visual_present 'presenter visibly at an open laptop' rule) and is already allocated $125 in scope_1268; it can go live today. The completed comparison supports a whole-version advantage for ad_207 ($11.27 vs $15.26 per outcome) but cannot isolate which element drives it; a follow-up test on the single changeable element is needed to confirm the CTA label's contribution.",
+  "what_comparison_supports": "The full-version comparison (ab-test_379) supports that ad_207 as a whole creative outperforms ad_206 on cost_per_outcome ($11.27 vs $15.26) with both arms meeting the failure-rate guardrail (8.70% and 8.96%, both \u226412%). Because the arms differ in CTA label, media asset, and played window simultaneously, no single element can be credited.",
+  "control": "ad_207 as currently running: video with copy 'Open the assigned starter repository, run the tests, then submit your first review.', CTA 'Sign Up', presenter seated at desk with open laptop visible (0.00\u20133.00s), segments video-segment_600 through video-segment_602.",
+  "treatment": "ad_207 with one change: replace the CTA label 'Sign Up' with 'Open the starter exercise' (the CTA used in ad_206). All other elements\u2014video asset, copy, placement, audience, offer, destination\u2014remain identical to ad_207.",
+  "changed_element": "CTA label: 'Sign Up' \u2192 'Open the starter exercise'",
+  "held_fixed": [
+   "video media asset (ad_207 creative)",
+   "caption copy ('Open the assigned starter repository, run the tests, then submit your first review.')",
+   "audience (eligible randomized cohort in scope_1268)",
+   "placement",
+   "offer",
+   "destination",
+   "CTA position and styling (only label text changes)"
+  ],
+  "success_rule": "cost_per_outcome on first_submitted_review_of_passing_agent_change is lower for the treatment arm than the control arm at statistical significance (p < 0.05).",
+  "guardrail": "first_exercise_test_failure_rate \u2264 12% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ab-test_379",
+    "supports": "Whole-version comparison showing ad_207 outperforms ad_206 on cost_per_outcome ($11.27 vs $15.26); both arms meet the \u226412% failure-rate guardrail."
+   },
+   {
+    "source_id": "ad_207",
+    "supports": "Eligible creative with verified_pass on visual_present 'presenter visibly at an open laptop'; current CTA is 'Sign Up'; $11.27 per outcome."
+   },
+   {
+    "source_id": "ad_206",
+    "supports": "Excluded for creative rule fail (no open laptop visible); CTA 'Open the starter exercise' provides the alternative label to test in isolation."
+   },
+   {
+    "source_id": "video-segment_601",
+    "supports": "Highest CTA click segment in ad_207 (48 clicks on 0.96\u20132.13s window), confirming mid-video engagement is strong and worth preserving."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 4.07,
+  "input_tokens": 2350,
+  "output_tokens": 759,
+  "thinking_tokens": 0,
+  "total_tokens": 3109,
+  "attempts": 1,
+  "media": "",
+  "key": "9a9c7765598713f3d5489f77",
+  "ts": "2026-12-13T08:43:38Z"
+ }
+}

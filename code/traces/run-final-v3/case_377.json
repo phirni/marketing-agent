@@ -1,0 +1,138 @@
+{
+ "case_id": "case_377",
+ "request": {
+  "case_id": "case_377",
+  "campaign_id": "campaign_03",
+  "question": "Can we use Dunkin\u2019 to set an engagement target for the next creative test? Which client spend still makes sense for first fulfilled orders? Use delivery_2218 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+  "as_of": "2026-06-06",
+  "decision_deadline": "2026-06-08",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_12",
+   "scope_id": "scope_1266",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2216"
+   ],
+   "spend": 1414.72,
+   "outcome_reports": [
+    "outcome-report_4657"
+   ],
+   "outcomes": 256,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2246"
+   ],
+   "sec": [
+    60,
+    780
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.18095453517303778,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_13",
+   "scope_id": "scope_1266",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2215"
+   ],
+   "spend": 1414.72,
+   "outcome_reports": [
+    "outcome-report_4655"
+   ],
+   "outcomes": 320,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2245"
+   ],
+   "sec": [
+    39,
+    598
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2261931689662972,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_12",
+   "scope_id": "scope_1267",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2217"
+   ],
+   "spend": 1666.08,
+   "outcome_reports": [
+    "outcome-report_4659"
+   ],
+   "outcomes": 480,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2247"
+   ],
+   "sec": [
+    130,
+    1651
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.28810141169691733,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_12",
+   "scope_id": "scope_1267",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_13",
+   "scope_id": "scope_1266",
+   "usd": 130.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_13@scope_1266: $130 stopped by budget",
+  "ad_12@scope_1266: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_13\", \"B: ad_13 with a line borrowing the peer's angle: \\u201cEverything you want in one breakfast deal: a bacon, egg & cheese, medium coffee, and six hash browns for $6.\\u201d\"], \"varied\": [\"first line of the copy (peer-inspired)\"], \"held_fixed\": [\"audience\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Set the target from the client's own control arm, not the peer extract. Switch to B only if cost per first fulfilled attributed app order falls and seven day uninstall rate stays <= 10% after both arms settle.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"ad_13 is the stronger creative at $4.42 per first fulfilled order vs ad_12's $5.53, but no completed comparison exists in the brief, so the gap is unconfirmed. Run a single-element test on ad_13's video to see whether a concrete bundle framing (inspired by Dunkin's ad_17) can lower cost per outcome further while keeping uninstall rate under 10%.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The visible evidence shows ad_13 outperforming ad_12 on cost per outcome ($4.42 vs $5.53) and lower uninstall rate (6.52% vs 7.69%), but this is a full-version comparison (video vs text-only) and cannot isolate which element drives the difference. The Dunkin' peer ad_17 is not a benchmark (different brand, different goal measurement), so it can only inspire a creative idea, not set a target.\", \"control\": \"ad_13 as it runs today: video creative with copy \\\"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\\\" and CTA \\\"Install Now\\\".\", \"treatment\": \"Same video and CTA \\\"Install Now\\\", but change the first sentence of the caption from \\\"On a tight break?\\\" to \\\"Your breakfast, your lunch, your dinner \\u2014 all in one order.\\\" This mirrors Dunkin' ad_17's framing of bundling multiple meal occasions into a single convenient deal (\\\"Everything you want in one breakfast deal\\\").\", \"changed_element\": \"First sentence of the caption\", \"held_fixed\": [\"video media\", \"CTA label (Install Now)\", \"second sentence of caption (\\\"Order in the Starbucks app and choose a pickup time at a participating store.\\\")\", \"offer terms\", \"audience scope_1266\"], \"success_rule\": \"cost_per_outcome on first_fulfilled_attributed_app_order is lower than ad_13's current $4.42 benchmark\", \"guardrail\": \"seven_day_uninstall_rate <= 10%\", \"citations\": [{\"source_id\": \"ad_13\", \"supports\": \"Current best performer at $4.42 per outcome and 6.52% uninstall rate; serves as control.\"}, {\"source_id\": \"ad_12\", \"supports\": \"Text-only variant at $5.53 per outcome; confirms video format advantage but cannot isolate element.\"}, {\"source_id\": \"ad_17\", \"supports\": \"Dunkin' peer ad inspired the multi-meal-occasion framing (\\\"Everything you want in one breakfast deal\\\") adapted to Starbucks' all-day ordering value proposition.\"}, {\"source_id\": \"delivery_2218\", \"supports\": \"Reference extract confirming Dunkin' engagement context (808 clicks / 37016 impressions) but not usable as a benchmark for Starbucks.\"}, {\"source_id\": \"outcome-report_4662\", \"supports\": \"Dunkin' first fulfilled order metric (80 orders) confirms peer measurement exists but is not transferable as a target.\"}]}, \"violations\": [\"The treatment swaps in a different ad (ad_17); keep the control ad (ad_13) and change one element of it.\"]}, {\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Keep ad_13 as the control and test a single on-screen text change inspired by Dunkin's bundle-value framing. No completed comparison exists in the brief, so this is a fresh test; ad_13's current $4.42 cost-per-outcome is the baseline to beat.\", \"what_comparison_supports\": \"No completed comparison exists. The only evidence is ad_13's historical performance ($4.42/outcome, 6.52% uninstall rate) as a baseline. Dunkin' ad_17 is a peer brand and cannot serve as a benchmark.\", \"control\": \"ad_13 (video): copy \\\"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\\\"; CTA \\\"Install Now\\\"; media video; no on-screen text line.\", \"treatment\": \"ad_13 (video): copy \\\"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\\\"; CTA \\\"Install Now\\\"; media video; add one on-screen text line reading \\\"Your drink + a bite, ready when you are.\\\" displayed during the video.\", \"changed_element\": \"one on-screen text line added to the video\", \"held_fixed\": [\"copy (first sentence of caption)\", \"CTA label (Install Now)\", \"video media\", \"offer terms\", \"ad_13 as the base ad\"], \"success_rule\": \"cost_per_outcome on first_fulfilled_attributed_app_order is lower than $4.42 (ad_13's current rate) with statistical confidence.\", \"guardrail\": \"seven_day_uninstall_rate <= 10%\", \"citations\": [{\"source_id\": \"ad_17\", \"supports\": \"Dunkin' bundles specific items into a single value proposition (\\\"Everything you want in one breakfast deal\\\"), inspiring the on-screen text to frame a drink-plus-bite bundle idea rather than listing items or prices Starbucks does not offer.\"}, {\"source_id\": \"ad_13\", \"supports\": \"Baseline cost_per_outcome of $4.42 and seven_day_uninstall_rate of 6.52% for the control ad.\"}, {\"source_id\": \"delivery_2218\", \"supports\": \"Reference extract confirming ad_17 is a peer brand (Dunkin'), usable for creative inspiration only, not as a benchmark.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

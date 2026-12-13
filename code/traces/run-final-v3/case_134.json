@@ -1,0 +1,141 @@
+{
+ "case_id": "case_134",
+ "request": {
+  "case_id": "case_134",
+  "campaign_id": "campaign_04",
+  "question": "The account team credits a single creative edit for the improvement in confirmed free-gift claims. What can we claim and where could we repeat it? A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-12",
+  "decision_deadline": "2026-12-14",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_148",
+   "scope_id": "scope_142",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_547"
+   ],
+   "spend": 506.16,
+   "outcome_reports": [
+    "outcome-report_1150"
+   ],
+   "outcomes": 150,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_637"
+   ],
+   "sec": [
+    42,
+    642
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.29634898055950687,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_21",
+   "scope_id": "scope_142",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_546"
+   ],
+   "spend": 506.16,
+   "outcome_reports": [
+    "outcome-report_1148"
+   ],
+   "outcomes": 66,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_636"
+   ],
+   "sec": [
+    48,
+    660
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.13039355144618303,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_23",
+   "scope_id": "scope_143",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_548"
+   ],
+   "spend": 430.2,
+   "outcome_reports": [
+    "outcome-report_1152"
+   ],
+   "outcomes": 180,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_638"
+   ],
+   "sec": [
+    36,
+    498
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.4184100418410042,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_23",
+   "scope_id": "scope_143",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_148",
+   "scope_id": "scope_142",
+   "usd": 135.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_148@scope_142: $135 stopped by budget",
+  "ad_21@scope_142: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_134"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_148\", \"element\": \"Opening copy line\", \"proposed_change\": \"Keep the opening line 'Find a participating Secret Santa poster to start your gift claim.' as the permanent lead-in for this offer format.\", \"reference\": \"ad_148 copy: 'Find a participating Secret Santa poster to start your gift claim.'\", \"source_id\": \"ab-test_134\", \"support\": \"hypothesis\", \"support_note\": \"ab-test_134 compared ad_21 (no opening line) vs ad_148 (with opening line) in Greater London. ad_148 achieved $3.37/outcome vs $7.67 (56% lower cost_per_outcome) with rejected_eligible_area_claim_rate 6.54% \\u2264 8%. The test changed the whole version (opening line + CTA), so the result is established at the version level, not isolated to the copy line alone. (Python: the comparison changed the whole version, so no single element is established.)\"}, {\"ad_variant_id\": \"ad_148\", \"element\": \"CTA\", \"proposed_change\": \"Keep CTA 'See Details' as the standard for this offer format.\", \"reference\": \"ad_148 CTA 'See Details' vs ad_21 CTA 'Learn More'\", \"source_id\": \"ab-test_134\", \"support\": \"hypothesis\", \"support_note\": \"The trust check explicitly credits only the whole version, not any single element. The CTA change from 'Learn More' to 'See Details' was part of the winning version. Established at version level; isolated CTA effect untested. (Python: the comparison changed the whole version, so no single element is established.)\"}, {\"ad_variant_id\": \"ad_21\", \"element\": \"CTA\", \"proposed_change\": \"Change CTA from 'Learn More' to 'See Details' to match ad_148's winning version.\", \"reference\": \"ad_21 CTA 'Learn More' vs ad_148 CTA 'See Details'\", \"source_id\": \"ab-test_134\", \"support\": \"hypothesis\", \"support_note\": \"CTA change was part of the winning version in ab-test_134. Established at version level. Updating ad_21's CTA to 'See Details' aligns with the tested winner. (Python: the comparison changed the whole version, so no single element is established.)\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_148\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Find a participating Secret Santa poster to start your gift claim.\", \"source_id\": \"ad_148\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [\"dropped: credits a single element of a full-version comparison: Add the opening line 'Find a participating Secret Santa poster to start your gif\"], \"answer_note\": \"The account team can claim that the ad_148 version\\u2014adding the opening line 'Find a participating Secret Santa poster to start your gift claim.' and changing the CTA to 'See Details'\\u2014reduced cost_per_outcome by 56% ($3.37 vs $7.67) in Greater London while keeping rejected_eligible_area_claim_rate at 6.54% (well under the 8% limit). However, the trust check explicitly states credit belongs to the whole version, not any single element; the isolated contribution of the copy line or the CTA cannot be claimed without a follow-up test. The effect was observed only in Greater London; a proposed test in a second region would establish generalizability. Today's allocation ($135 to ad_148 in scope_142) is fixed and already favors the winning version.\"}}"
+ ]
+}

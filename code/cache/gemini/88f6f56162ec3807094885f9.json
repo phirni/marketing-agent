@@ -1,0 +1,52 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Maintain the current $55/$85 split across scope_1407 and scope_1408; ad_121 is excluded on return rate and no completed comparison exists for the proposed first-shot change. Once the creative test is approved, run it as a single-element edit to ad_117 before scaling spend further.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The proposed test would show whether leading with the ear-fit shot (while holding the use-case context fixed) lowers cost per retained eligible Soundgear Clips order relative to the current ad_117 opening.",
+  "control": "ad_117 video as currently running: opens with a use-case scene (e.g., someone walking/running outdoors) before cutting to the ear-fit close-up. Copy: \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\" CTA: \"Shop now\".",
+  "treatment": "ad_117 video with the first shot changed: the video opens immediately with a close-up of the clip on the ear (ear-fit shot), then cuts to the same use-case scene (walking/running outdoors) that currently appears first. Copy, CTA, and all subsequent scenes remain identical to the control.",
+  "changed_element": "the order or timing of a scene inside the played window",
+  "held_fixed": [
+   "caption copy",
+   "CTA label",
+   "use-case scene content",
+   "subsequent scene order after the first shot",
+   "targeting and placement",
+   "offer terms"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_soundgear_clips_order is lower for the treatment than the control at statistical significance (p < 0.05).",
+  "guardrail": "eligible_soundgear_clips_return_rate <= 10% for the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_117",
+    "supports": "Control ad with $3.18 cost per outcome and 6.45% return rate; eligible on both metrics."
+   },
+   {
+    "source_id": "ad_118",
+    "supports": "Second market ad with $4.66 cost per outcome and 6.67% return rate; eligible on both metrics."
+   },
+   {
+    "source_id": "ad_121",
+    "supports": "Excluded candidate: 14.94% return rate exceeds the 10% guardrail despite lower cost per outcome."
+   },
+   {
+    "source_id": "ad_122",
+    "supports": "Peer format reference: Anker soundcore uses a product-forward image with clarity claim; informs framing but not a benchmark."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.46,
+  "input_tokens": 1595,
+  "output_tokens": 578,
+  "thinking_tokens": 0,
+  "total_tokens": 2173,
+  "attempts": 1,
+  "media": "",
+  "key": "88f6f56162ec3807094885f9",
+  "ts": "2026-12-13T08:43:22Z"
+ }
+}

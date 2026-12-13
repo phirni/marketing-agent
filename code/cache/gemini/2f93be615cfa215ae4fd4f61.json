@@ -1,0 +1,58 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The completed comparison (ab-test_388) supports a whole-version advantage for ad_216 (English, $5.47/outcome) over ad_217 (Telugu, $7.38/outcome), but because the arms differ in language the result credits the full version, not any single element. Release the full $120 to ad_216 today; ad_217 is excluded by the copy-language rule (ad-limit_916) and cannot go live regardless of performance. The follow-up test below isolates one element within the approved English creative.",
+  "what_comparison_supports": "The full-version comparison (ab-test_388) shows ad_216 (English copy) delivered 93 outcomes at $5.47 each versus ad_217 (Telugu copy) at 69 outcomes and $7.38 each, with both arms meeting the delivery-failure guardrail (7.46% and 7.81%, both \u226410%). Because the arms differ in language, placement presentation, and played window, the result supports only the whole-version difference \u2014 no single element (language, copy length, or phrasing) can be credited independently.",
+  "control": "ad_216 as currently running: copy \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\"; CTA \"Shop Now\"; media image; placement and audience as delivered in scope_1273.",
+  "treatment": "ad_216 with the first sentence of the copy changed to: \"New to Flipkart? Grab your first-order offer now in the app.\" The second sentence (\"...shop styles that can be delivered to your PIN code.\") remains unchanged. CTA \"Shop Now\", media image, audience, placement, offer, and destination all held identical to the control.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label 'Shop Now'",
+   "media image",
+   "audience",
+   "placement",
+   "offer terms",
+   "destination",
+   "second sentence of copy ('shop styles that can be delivered to your PIN code.')",
+   "campaign scope_1273"
+  ],
+  "success_rule": "cost_per_outcome on first_paid_delivered_eligible_app_order is at least 10% lower for the treatment arm than the control arm at statistical significance (p < 0.05).",
+  "guardrail": "first_order_delivery_failure_rate \u2264 10% in both arms.",
+  "citations": [
+   {
+    "source_id": "ab-test_388",
+    "supports": "Completed comparison: ad_216 $5.47/outcome (93 outcomes) vs ad_217 $7.38/outcome (69 outcomes); full-version scope, both arms meet delivery-failure guardrail."
+   },
+   {
+    "source_id": "ad_216",
+    "supports": "Control creative copy, CTA, and media image as currently approved and running."
+   },
+   {
+    "source_id": "ad_217",
+    "supports": "Telugu variant excluded by copy_language rule (ad-limit_916); cannot go live."
+   },
+   {
+    "source_id": "ad-limit_915",
+    "supports": "ad_216 body copy passes the copy_language rule."
+   },
+   {
+    "source_id": "ad-limit_916",
+    "supports": "ad_217 body copy fails the copy_language rule."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 5.85,
+  "input_tokens": 2181,
+  "output_tokens": 756,
+  "thinking_tokens": 0,
+  "total_tokens": 2937,
+  "attempts": 1,
+  "media": "",
+  "key": "2f93be615cfa215ae4fd4f61",
+  "ts": "2026-12-13T08:33:28Z"
+ }
+}

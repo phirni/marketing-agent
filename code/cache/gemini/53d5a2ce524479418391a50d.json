@@ -1,0 +1,75 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_154",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Keep the opening line \"Check whether your Android model qualifies before starting an estimate.\" as-is; it is the sole varied element and drove a 56% cost-per-outcome reduction ($3.83 vs $8.71) with invalid_estimate_rate at 6.90% (\u22648%).",
+    "reference": "ab-test_318: arm_02 (ad_154) $3.83/outcome vs arm_01 (ad_37) $8.71/outcome; invalid_estimate_rate 6.90% vs 7.02%",
+    "source_id": "ab-test_318",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_318 changed exactly one element (added opening line). Primary metric cost_per_outcome improved from $8.71 to $3.83. Secondary limit invalid_estimate_rate 6.90% \u2264 8%. All other elements held fixed."
+   },
+   {
+    "ad_variant_id": "ad_154",
+    "element": "CTA label",
+    "proposed_change": "Keep CTA \"Check trade-in value\" unchanged; it was held fixed across both arms and is not the driver of the improvement.",
+    "reference": "ab-test_318 held_fixed list includes CTA label",
+    "source_id": "ab-test_318",
+    "support": "established",
+    "support_note": "CTA was identical in both arms; no evidence it needs editing."
+   },
+   {
+    "ad_variant_id": "ad_154",
+    "element": "Media image",
+    "proposed_change": "Keep current media image; it was held fixed and the winning arm used the same asset.",
+    "reference": "ab-test_318 held_fixed list includes media asset",
+    "source_id": "ab-test_318",
+    "support": "established",
+    "support_note": "Media asset was identical in both arms; no evidence it needs editing."
+   },
+   {
+    "ad_variant_id": "ad_154",
+    "element": "Opening line generalization to other geographies or audiences",
+    "proposed_change": "Test whether the opening line \"Check whether your Android model qualifies before starting an estimate.\" replicates its cost-per-outcome advantage outside California or in other audience segments before assuming universal lift.",
+    "reference": "ab-test_318 ran only in California on 2026-10-23 with one audience",
+    "source_id": "ab-test_318",
+    "support": "hypothesis",
+    "support_note": "Test was conducted in a single geography (California) with a single audience (\"Phone owners checking an upgrade trade-in estimate\"). A replication test in another geography or audience would establish generalizability."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_154 copy (with opening line \"Check whether your Android model qualifies before starting an estimate.\")",
+    "Arm B: ad_37 copy (without opening line)"
+   ],
+   "varied": [
+    "Opening line in ad copy (present vs absent)"
+   ],
+   "held_fixed": [
+    "CTA label (\"Check trade-in value\")",
+    "Media image",
+    "Offer (Save on a new iPhone 18 Pro by trading in your Android phone)",
+    "Audience eligibility",
+    "Platform and placement",
+    "Spend per arm"
+   ],
+   "decision_rule": "Replicate ab-test_318 in a new geography (e.g., a second state) or audience segment. If ad_154 achieves cost_per_outcome at least 20% lower than ad_37 AND invalid_estimate_rate \u2264 8%, declare the opening line a repeatable winner. If cost_per_outcome difference is <10% or invalid_estimate_rate exceeds 8%, do not generalize."
+  },
+  "answer_note": "The account team's claim is supported: the single creative edit\u2014adding the opening line \"Check whether your Android model qualifies before starting an estimate.\"\u2014is established (ab-test_318) to reduce cost_per_outcome from $8.71 to $3.83 (\u221256%) while keeping invalid_estimate_rate at 6.90% (\u22648%). The test was run in one geography (California) with one audience, so generalization to other markets is a hypothesis. To repeat the win, run the same A/B in a new geography or audience using the decision rule above. Today's allocation ($155 to ad_154 in scope_156) is fixed and already favors the winning variant."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.41,
+  "input_tokens": 1187,
+  "output_tokens": 1125,
+  "thinking_tokens": 0,
+  "total_tokens": 2312,
+  "attempts": 1,
+  "media": "",
+  "key": "53d5a2ce524479418391a50d",
+  "ts": "2026-12-13T08:31:41Z"
+ }
+}

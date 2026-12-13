@@ -1,0 +1,167 @@
+{
+ "case_id": "case_133",
+ "request": {
+  "case_id": "case_133",
+  "campaign_id": "campaign_12",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for attended qualified demos? Use delivery_2031 as the reference extract for this review. Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-17",
+  "decision_deadline": "2026-01-21",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "20"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_54",
+   "scope_id": "scope_1129",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2031"
+   ],
+   "spend": 260.88,
+   "outcome_reports": [],
+   "outcomes": null,
+   "outcome_status": "unavailable",
+   "secondary_reports": [],
+   "sec": [
+    null,
+    null
+   ],
+   "sec_status": "unavailable",
+   "meets_limit": null,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_54",
+   "scope_id": "scope_1130",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2028"
+   ],
+   "spend": 276.24,
+   "outcome_reports": [
+    "outcome-report_4261"
+   ],
+   "outcomes": 60,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2089"
+   ],
+   "sec": [
+    21,
+    114
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.21720243266724587,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_55",
+   "scope_id": "scope_1130",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2029"
+   ],
+   "spend": 276.24,
+   "outcome_reports": [
+    "outcome-report_4263"
+   ],
+   "outcomes": 48,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2090"
+   ],
+   "sec": [
+    16,
+    102
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1737619461337967,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_55",
+   "scope_id": "scope_1131",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2030"
+   ],
+   "spend": 325.35,
+   "outcome_reports": [
+    "outcome-report_4265"
+   ],
+   "outcomes": 90,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2091"
+   ],
+   "sec": [
+    34,
+    190
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.276625172890733,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_54",
+   "scope_id": "scope_1129",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_55",
+   "scope_id": "scope_1131",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_54",
+   "scope_id": "scope_1130",
+   "usd": 130.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_54@scope_1130: $130 stopped by budget",
+  "ad_55@scope_1130: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Keep ad_54 as the sole allocation; it leads on cost_per_outcome ($4.60 vs $5.75) and its no-show rate (18.42%) is within the 20% guardrail. The delivery_2031 benchmark is not usable because its outcome metric (landing_engaged_session) does not match the client's primary metric (attended_qualified_token_spend_demo). A test of the first-sentence copy change is warranted to try to close the efficiency gap further while holding the stronger CTA and no-show profile.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The reference extract (delivery_2031) reports landing_engaged_session and landing_page_session, not attended_qualified_token_spend_demo, so it cannot serve as a benchmark for this client's primary metric.\", \"control\": \"ad_54: copy \\\"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\\\"; CTA \\\"Learn More\\\"; media image.\", \"treatment\": \"ad_54 variant: first sentence changed to \\\"Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management.\\\"; second sentence and CTA \\\"Learn More\\\" and media image unchanged.\", \"changed_element\": \"first sentence of the copy\", \"held_fixed\": [\"second sentence of copy\", \"CTA label (Learn More)\", \"media image\", \"scope_1130 targeting\", \"ad_54 allocation ($130)\"], \"success_rule\": \"cost_per_outcome on attended_qualified_token_spend_demo drops below $4.60 (the current ad_54 rate) with at least 30 outcomes accumulated.\", \"guardrail\": \"qualified_demo_no_show_rate must remain at or below 20%.\", \"citations\": [{\"source_id\": \"ad_54\", \"supports\": \"Current best cost_per_outcome ($4.60) and no-show rate (18.42%) within guardrail; serves as control.\"}, {\"source_id\": \"ad_55\", \"supports\": \"First-sentence framing (\\\"Give Finance a clearer view of connected AI spend across supported providers\\\") and lower no-show rate (15.69%) suggest the copy angle may improve demo quality.\"}, {\"source_id\": \"delivery_2031\", \"supports\": \"Reference extract confirms outcome metric is landing_engaged_session, not attended_qualified_token_spend_demo; benchmark not usable.\"}, {\"source_id\": \"outcome-report_4267\", \"supports\": \"Confirms delivery_2031 outcome is landing_engaged_session (78), not the client's primary metric.\"}, {\"source_id\": \"outcome-report_4268\", \"supports\": \"Confirms delivery_2031 denominator is landing_page_session (1452), not demo outcomes.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

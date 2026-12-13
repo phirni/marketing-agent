@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_201",
+    "element": "camera_angle",
+    "proposed_change": "Keep the side-profile camera angle (33.45\u201335.20s) that satisfies ad-limit_825/826. This is the only framing that passes the creative rule and delivers the lower cost_per_outcome.",
+    "reference": "shot log: side_profile at 33.45-34.70s, 34.70-35.20s; $9.94/outcome vs $13.45",
+    "source_id": "ab-test_192",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_192: ad_201 (side_profile) achieved $9.94/outcome vs ad_200 (three_quarter) at $13.45/outcome on the primary metric, and return rate 6.35% meets the \u226410% secondary limit. ad_200 failed the creative rule on camera angle."
+   },
+   {
+    "ad_variant_id": "ad_200",
+    "element": "camera_angle",
+    "proposed_change": "Do not buy. The three_quarter angle (0.40\u20134.40s) fails ad-limit_825 visual_present rule for 'side-on (profile) camera angle of the wearer.' Even though cost_per_outcome was $13.45 and return rate 6.67% passed, the creative rule violation makes it ineligible.",
+    "reference": "ad-limit_825: visual_present 'side-on (profile) camera angle of the wearer' -> fail: shot log: three_quarter 0.40-4.40s",
+    "source_id": "ab-test_192",
+    "support": "established",
+    "support_note": "Creative rule check in ab-test_192 confirmed ad_200 is ineligible. The three_quarter framing never switches to side_profile, so it cannot be bought regardless of performance."
+   },
+   {
+    "ad_variant_id": "ad_201",
+    "element": "cta_click_density",
+    "proposed_change": "Test extending the mid-segment (video-segment_562, 33.01\u201334.61s) which has the highest CTA click density (78 clicks from 2,535 drop-offs \u2248 3.08%) to see if a longer hold on the side-profile product shot improves outcomes further.",
+    "reference": "video-segment_562 33.01-34.61s plays 11781->9246, CTA clicks 78",
+    "source_id": "ad_201",
+    "support": "hypothesis",
+    "support_note": "Segment-level CTA click density is highest in video-segment_562 but no completed comparison varied segment duration. A/B test needed to confirm that extending this segment reduces cost_per_outcome."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_201_current: side-profile angle at 33.45\u201335.20s, current segment pacing (31.70\u201335.80s window)",
+    "ad_201_extended_hold: same side-profile angle but extend the mid-segment (video-segment_562 equivalent, 33.01\u201334.61s) by ~1s to increase dwell time on the product-visible frame"
+   ],
+   "varied": [
+    "segment_duration: extend the highest-CTA-density segment (video-segment_562, 33.01\u201334.61s) by approximately 1 second"
+   ],
+   "held_fixed": [
+    "creative_rule_pass (side_profile camera angle)",
+    "copy: 'See how JBL Soundgear Clips sit on the ear during an everyday workout.'",
+    "CTA: 'Shop now'",
+    "audience: eligible randomized California open-ear cohort",
+    "placement: scope_1161",
+    "offer and destination",
+    "budget: $150/day"
+   ],
+   "decision_rule": "Primary: cost_per_outcome on retained_eligible_soundgear_clips_order \u2014 adopt the extended-hold arm if it achieves \u226510% lower cost_per_outcome than the current arm. Secondary: eligible_soundgear_clips_return_rate must remain \u226410% in both arms. If the extended arm does not beat the current arm on cost_per_outcome or violates the return-rate limit, keep the current ad_201 creative unchanged."
+  },
+  "answer_note": "Only ad_201 is buyable today. Completed trial ab-test_192 compared two arms: ad_201 (side_profile framing, 33.45\u201335.20s) at $9.94/outcome with 6.35% return rate, and ad_200 (three_quarter framing, 0.40\u20134.40s) at $13.45/outcome with 6.67% return rate. ad_200 failed the creative rule requiring a side-on profile camera angle and is ineligible. ad_201 passes all rules and meets the secondary return-rate limit. The trial established that the side-profile presentation is both compliant and 26% cheaper per outcome. Today's $150 allocation to ad_201 in scope_1161 is correct. The proposed follow-up test targets the highest-engagement segment (video-segment_562, 33.01\u201334.61s, 78 CTA clicks) to see if extending dwell time on the product-visible side-profile frame further reduces cost_per_outcome."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.46,
+  "input_tokens": 2120,
+  "output_tokens": 1359,
+  "thinking_tokens": 0,
+  "total_tokens": 3479,
+  "attempts": 1,
+  "media": "",
+  "key": "d1572889b90eb55d0bc66a63",
+  "ts": "2026-12-13T08:28:36Z"
+ }
+}

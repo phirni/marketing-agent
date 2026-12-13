@@ -1,0 +1,73 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_98",
+    "element": "copy \u2014 first app order wording",
+    "proposed_change": "Keep as-is. Copy 'Shopping PUMA on your phone? Open the app to browse what's available and place your first app order.' explicitly uses the required phrase 'first app order' and passes the placement creative rule.",
+    "reference": "Copy explicitly says 'place your first app order' and the image shows a person actively using a smartphone, matching the app browsing context.",
+    "source_id": "case_157",
+    "support": "established",
+    "support_note": "Side-by-side comparison verified ad_98 passes theme_match 'first app order browsing wording and visual'. It is the only eligible ad in scope_1141 and should remain funded."
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "element": "media image \u2014 smartphone/app browsing visual",
+    "proposed_change": "Keep as-is. The image shows a person actively using a smartphone, satisfying the visual half of the placement rule.",
+    "reference": "the image shows a person actively using a smartphone, matching the app browsing context",
+    "source_id": "case_157",
+    "support": "established",
+    "support_note": "Verified pass in side-by-side comparison. The visual element is required for placement approval and is confirmed present."
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "element": "copy \u2014 first app order wording",
+    "proposed_change": "Do not fund. Copy says 'first order' not 'first app order', failing the placement creative rule. If revisited, revise copy to include exact phrase 'first app order'.",
+    "reference": "Copy mentions 'first order' but not 'first app order'",
+    "source_id": "case_157",
+    "support": "established",
+    "support_note": "Verified fail on theme_match. Ad is excluded from placement review regardless of its $4.50 cost_per_outcome."
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "element": "media image \u2014 app browsing visual",
+    "proposed_change": "Do not fund. Image shows models in a lifestyle setting with no phone or app interface visible, failing the visual requirement. If revisited, replace with an image showing a person browsing the app on a smartphone.",
+    "reference": "the image shows models in a lifestyle setting with no phone or app interface visible",
+    "source_id": "case_157",
+    "support": "established",
+    "support_note": "Verified fail on theme_match. Both copy and image fail; ad_97 cannot be approved for placement."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_98 (control): current copy and image \u2014 'place your first app order' with smartphone browsing visual",
+    "ad_98_variant: same copy and image but with the first-order cue moved earlier in the copy (e.g., 'Place your first app order \u2014 browse PUMA on the app now.') to test whether front-loading the cue reduces low-intent installs"
+   ],
+   "varied": [
+    "copy structure \u2014 position of the 'first app order' cue (early vs. late in copy)"
+   ],
+   "held_fixed": [
+    "media image (smartphone browsing visual)",
+    "CTA ('Install Now')",
+    "placement (scope_1141)",
+    "daily budget allocation"
+   ],
+   "decision_rule": "Primary: cost_per_outcome on fulfilled_first_app_order_from_new_install must be \u2264 $4.50 (ad_98 current benchmark). Secondary: seven_day_uninstall_rate must remain \u2264 10%. If the early-cue variant meets both, adopt it; if it fails either, retain current ad_98 copy order."
+  },
+  "answer_note": "Fund ad_98 in scope_1141 \u2014 it is the only eligible ad, passing the placement rule with copy that explicitly says 'place your first app order' and an image showing a person using a smartphone. Keep both elements visible as-is. ad_97 fails on both copy ('first order' not 'first app order') and image (lifestyle models, no phone/app visible) and cannot be funded. The brief contains no completed comparison that isolates cue position, so the hypothesis that moving the first-order cue earlier reduces low-intent installs (and thus lowers cost_per_outcome while keeping uninstall rate \u226410%) is untested; the proposed test above would establish it."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.6,
+  "input_tokens": 1095,
+  "output_tokens": 1056,
+  "thinking_tokens": 0,
+  "total_tokens": 2151,
+  "attempts": 1,
+  "media": "",
+  "key": "46bcc3d79d6406f885f8d92d",
+  "ts": "2026-12-13T08:27:53Z"
+ }
+}

@@ -1,0 +1,216 @@
+{
+ "case_id": "case_581",
+ "request": {
+  "case_id": "case_581",
+  "campaign_id": "campaign_15",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should retailer availability appear before the festive montage? Placement approval requires the shipped creative to use festive get-together multipack video. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_67",
+   "scope_id": "scope_1344",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2325"
+   ],
+   "spend": 609.76,
+   "outcome_reports": [
+    "outcome-report_4883"
+   ],
+   "outcomes": 136,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2341"
+   ],
+   "sec": [
+    24,
+    480
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.22303857255313567,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_68",
+   "scope_id": "scope_1344",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2326"
+   ],
+   "spend": 609.76,
+   "outcome_reports": [
+    "outcome-report_4885"
+   ],
+   "outcomes": 136,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2342"
+   ],
+   "sec": [
+    24,
+    400
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.22303857255313567,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_70",
+   "scope_id": "scope_1345",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2327"
+   ],
+   "spend": 724.16,
+   "outcome_reports": [
+    "outcome-report_4887"
+   ],
+   "outcomes": 184,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2343"
+   ],
+   "sec": [
+    56,
+    968
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2540874944763588,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_68",
+   "scope_id": "scope_1344",
+   "why": "creative rule fails: theme_match 'festive get-together multipack video' -> fail (Copy references 'the weekend' rather than a holiday or festive get-together, despite sharing similar festive visuals. (side-by-side comparison) (frames checked 0.00-6.02s))"
+  },
+  {
+   "ad_id": "ad_70",
+   "scope_id": "scope_1345",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_67",
+   "scope_id": "scope_1344",
+   "usd": 145.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_67@scope_1344: $145 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {
+  "ad_67@scope_1344": {
+   "status": "verified_pass",
+   "window": [
+    0.0,
+    6.02
+   ],
+   "checks": [
+    {
+     "source": "case_581",
+     "rule": "The shipped creative must use festive get-together multipack video.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "festive get-together multipack video",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "Copy explicitly mentions 'Getting together over the holidays?' and frames show festive visuals like reindeer antlers, string lights, and a sleigh. (side-by-side comparison) (frames checked 0.00-6.02s)",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "case_581",
+     "rule": "The shipped creative must use festive get-together multipack video.",
+     "check": {
+      "id": "c2",
+      "kind": "media_type",
+      "target": "video",
+      "window": "played",
+      "value": "video"
+     },
+     "result": "pass",
+     "evidence": "served media is video",
+     "method": "python"
+    }
+   ]
+  },
+  "ad_68@scope_1344": {
+   "status": "verified_fail",
+   "window": [
+    0.0,
+    6.02
+   ],
+   "checks": [
+    {
+     "source": "case_581",
+     "rule": "The shipped creative must use festive get-together multipack video.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "festive get-together multipack video",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "Copy references 'the weekend' rather than a holiday or festive get-together, despite sharing similar festive visuals. (side-by-side comparison) (frames checked 0.00-6.02s)",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "case_581",
+     "rule": "The shipped creative must use festive get-together multipack video.",
+     "check": {
+      "id": "c2",
+      "kind": "media_type",
+      "target": "video",
+      "window": "played",
+      "value": "video"
+     },
+     "result": "pass",
+     "evidence": "served media is video",
+     "method": "python"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_67\", \"element\": \"copy \\u2014 festive get-together hook\", \"proposed_change\": \"Keep visible as-is: \\\"Getting together over the holidays?\\\" explicitly satisfies the festive get-together theme requirement.\", \"reference\": \"Copy explicitly mentions 'Getting together over the holidays?' and frames show festive visuals like reindeer antlers, string lights, and a sleigh.\", \"source_id\": \"case_581\", \"support\": \"hypothesis\", \"support_note\": \"Side-by-side comparison confirmed ad_67 passes theme_match while ad_68 fails on the same element; ad_67 is the only eligible creative. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_67\", \"element\": \"copy \\u2014 retailer availability line\", \"proposed_change\": \"Keep visible but consider moving after the festive montage. Current copy places retailer mention in the same sentence as the festive hook; the festive hook should lead to satisfy placement approval and anchor the theme before the retailer call-to-action.\", \"reference\": \"Copy: \\\"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\\\" \\u2014 festive hook and retailer line are in one breath.\", \"source_id\": \"case_581\", \"support\": \"hypothesis\", \"support_note\": \"No completed comparison in the brief tested ordering of festive hook vs. retailer line. To establish: run a two-arm test with retailer line moved after a 2s festive montage beat vs. current single-sentence layout, measuring cost_per_outcome on fulfilled_featured_multipack_order with stock_related_cancellation_rate \\u2264 8%.\"}, {\"ad_variant_id\": \"ad_67\", \"element\": \"media type\", \"proposed_change\": \"Keep as video. Video format passes the media_type rule and carries the festive visuals (reindeer antlers, string lights, sleigh) that support theme_match.\", \"reference\": \"media_type 'video' -> pass: served media is video; frames show festive visuals like reindeer antlers, string lights, and a sleigh.\", \"source_id\": \"case_581\", \"support\": \"hypothesis\", \"support_note\": \"Both ads pass media_type; video is required to carry the festive visuals that earn theme_match pass. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_68\", \"element\": \"copy \\u2014 festive hook\", \"proposed_change\": \"Do not fund. Replace \\\"Picking up drinks for the weekend?\\\" with a festive get-together phrase if this ad is to be revived. Current copy fails theme_match.\", \"reference\": \"Copy references 'the weekend' rather than a holiday or festive get-together, despite sharing similar festive visuals.\", \"source_id\": \"case_581\", \"support\": \"hypothesis\", \"support_note\": \"Verified fail on theme_match in side-by-side comparison at frames 0.00\\u20136.02s. Ad is excluded from placement review. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_67\", \"element\": \"festive get-together multipack video\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"Copy explicitly mentions 'Getting together over the holidays?' and frames show festive visuals like reindeer antlers, st\", \"source_id\": \"case_581\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [], \"answer_note\": \"Fund ad_67 \\u2014 it is the only eligible creative (verified_pass on theme_match and media_type). Keep all elements visible: the festive hook \\\"Getting together over the holidays?\\\", the retailer availability line, and the festive video visuals (reindeer antlers, string lights, sleigh). On the retailer-before-montage question: the brief does not contain a completed comparison testing that ordering, so the recommendation to keep the current layout is a hypothesis; the proposed test would establish whether reordering improves cost_per_outcome. ad_68 is excluded because its copy references \\\"the weekend\\\" instead of a festive get-together, failing the placement approval rule.\"}}"
+ ]
+}

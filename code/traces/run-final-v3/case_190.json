@@ -1,0 +1,167 @@
+{
+ "case_id": "case_190",
+ "request": {
+  "case_id": "case_190",
+  "campaign_id": "campaign_22",
+  "question": "Can we use Gong cha Vietnam to set an engagement target for the next creative test? Which client spend still makes sense for fulfilled paid featured-drink orders? Use delivery_2071 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-26",
+  "decision_deadline": "2026-07-28",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_102",
+   "scope_id": "scope_1158",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2071"
+   ],
+   "spend": 621.28,
+   "outcome_reports": [],
+   "outcomes": null,
+   "outcome_status": "unavailable",
+   "secondary_reports": [],
+   "sec": [
+    null,
+    null
+   ],
+   "sec_status": "unavailable",
+   "meets_limit": null,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_101",
+   "scope_id": "scope_1159",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2069"
+   ],
+   "spend": 657.76,
+   "outcome_reports": [
+    "outcome-report_4348"
+   ],
+   "outcomes": 120,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2123"
+   ],
+   "sec": [
+    24,
+    432
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.18243736317197762,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_102",
+   "scope_id": "scope_1159",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2068"
+   ],
+   "spend": 657.76,
+   "outcome_reports": [
+    "outcome-report_4346"
+   ],
+   "outcomes": 152,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2122"
+   ],
+   "sec": [
+    10,
+    230
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.231087326684505,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_101",
+   "scope_id": "scope_1160",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2070"
+   ],
+   "spend": 774.72,
+   "outcome_reports": [
+    "outcome-report_4350"
+   ],
+   "outcomes": 232,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2124"
+   ],
+   "sec": [
+    25,
+    495
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.29946303180503925,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_102",
+   "scope_id": "scope_1158",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_101",
+   "scope_id": "scope_1160",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_102",
+   "scope_id": "scope_1159",
+   "usd": 135.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_102@scope_1159: $135 stopped by budget",
+  "ad_101@scope_1159: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_102\", \"B: ad_102 with a line borrowing the peer's angle: \\u201cWhich tiramisu tea are you picking up?\\u201d\"], \"varied\": [\"first line of the copy (peer-inspired)\"], \"held_fixed\": [\"audience\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Set the target from the client's own control arm, not the peer extract. Switch to B only if cost per fulfilled paid featured tiramisu drink order falls and paid pickup cancellation rate stays <= 8% after both arms settle.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Keep ad_102 as the control at $135 in scope_1159. No completed comparison exists in the brief; the reference extract (delivery_2071) reports outbound clicks, not the client's fulfilled-order metric, so it cannot serve as a benchmark. Launch a creative test changing the first sentence of the copy to a magic/wonder hook inspired by the Gong cha Vietnam peer ad.\", \"what_comparison_supports\": \"No completed comparison exists. The reference extract delivery_2071 reports outbound_click (912 clicks / 35,968 impressions), which is not the client's primary metric (fulfilled_paid_featured_tiramisu_drink_order), so it supports nothing on the primary metric. The only evidence available is the historical candidate data: ad_102 achieved $4.33/outcome vs ad_101 at $5.48/outcome, but this is not a controlled A/B comparison.\", \"control\": \"ad_102: copy \\\"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\\\"; CTA None; media image.\", \"treatment\": \"ad_102 with first sentence changed to: \\\"\\ud83e\\ude84 A little magic in every sip \\u2014 choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\\\" CTA None; same media image.\", \"changed_element\": \"first sentence of the copy\", \"held_fixed\": [\"second sentence of copy (\\\"Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\\\")\", \"CTA (None)\", \"media image\", \"offer terms (eligibility, number of lines, price, quantity)\", \"ad_102 as the base creative\"], \"success_rule\": \"cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order for the treatment is at or below $4.33 (the control's historical rate) with a statistically meaningful sample.\", \"guardrail\": \"paid_pickup_cancellation_rate <= 8%\", \"citations\": [{\"source_id\": \"ad_105\", \"supports\": \"Peer creative uses a magic/wonder emoji hook (\\\"\\ud83e\\ude84TRIPLE MINT JOY \\u2744\\ufe0f Ph\\u00e9p m\\u00e0u ch\\u1eb3ng \\u1edf \\u0111\\u00e2u xa\\\") to create excitement around a product launch; this framing inspired the treatment's magic-in-every-sip hook.\"}, {\"source_id\": \"delivery_2071\", \"supports\": \"Reference extract for ad_102; reports outbound_click (912/35968), not the client's fulfilled-order metric, so benchmark is not usable.\"}, {\"source_id\": \"ad_102\", \"supports\": \"Control ad with historical cost_per_outcome of $4.33 and cancellation rate 4.35%.\"}, {\"source_id\": \"outcome-report_4352\", \"supports\": \"Confirms the reference extract outcome is outbound_click, not the client's primary metric.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_21 has a settled count of zero confirmed outcomes on $444.6, so the account note's condition is met and a follow-up creative test for ad_21 is warranted. No cost or timing claim can be made because no price, slot, or date is given; the test cannot be scheduled today without that information.",
+  "what_comparison_supports": "No completed comparison exists in the brief. ad_21's zero confirmed outcomes on $444.6 is its own standalone result, not a comparison against ad_23 or any variant. The whole-version difference between ad_21 and ad_23 cannot be attributed to a single element because both share identical copy, CTA, and media type.",
+  "control": "ad_21 as it runs now: copy \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you\u2026\"; CTA \"Learn More\"; media video.",
+  "treatment": "ad_21 with one change: replace the first sentence of the caption with \"Send a free gift, in secret, to someone special \u2014 look out for a poster near you.\" (shifting from a hypothetical question to a direct statement).",
+  "changed_element": "the first sentence of the caption",
+  "held_fixed": [
+   "copy (on-screen text)",
+   "CTA label (\"Learn More\")",
+   "media type (video)",
+   "scene order and timing",
+   "offer terms (free gift, eligibility, quantity)"
+  ],
+  "success_rule": "cost_per_outcome on confirmed_eligible_gift_claim for the treatment drops below $8.80 (the rate ad_23 currently achieves) within the test window.",
+  "guardrail": "rejected_eligible_area_claim_rate for the treatment stays at or below 8%.",
+  "citations": [
+   {
+    "source_id": "ad_21",
+    "supports": "0 confirmed outcomes on $444.6; rejected_eligible_area_claim_rate 5.97%; excluded for no confirmed qualifying outcomes \u2014 triggers the account note's condition for a follow-up test."
+   },
+   {
+    "source_id": "ad_23",
+    "supports": "60 outcomes on $528 ($8.80 each); rejected_eligible_area_claim_rate 6.06%; used as the cost-per-outcome benchmark for the success rule."
+   },
+   {
+    "source_id": "ad_20",
+    "supports": "Peer format reference only (Lindt); not used as a benchmark because goal and measurement do not match."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.11,
+  "input_tokens": 1402,
+  "output_tokens": 515,
+  "thinking_tokens": 0,
+  "total_tokens": 1917,
+  "attempts": 1,
+  "media": "",
+  "key": "77b1b33786345b886338ce56",
+  "ts": "2026-12-13T08:38:42Z"
+ }
+}

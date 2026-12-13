@@ -1,0 +1,61 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_155",
+    "element": "Opening copy line",
+    "proposed_change": "Keep the opening line 'Check whether your Android model qualifies before starting an estimate.' as-is in ad_155.",
+    "reference": "ab-test_347: ad_155 added this line vs ad_37 which lacked it; cost_per_outcome dropped from $7.21 to $3.17 (\u221256%).",
+    "source_id": "ab-test_347",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_347 changed the opening line (and CTA) as a whole version. Primary metric cost_per_outcome improved 56%; secondary invalid_estimate_rate 6.80% \u2264 8%. However, the test bundled two elements, so the isolated contribution of the opening line alone is not yet established\u2014see proposed test."
+   },
+   {
+    "ad_variant_id": "ad_155",
+    "element": "CTA",
+    "proposed_change": "Keep CTA 'Learn More' as-is in ad_155.",
+    "reference": "ab-test_347: CTA changed from 'Check trade-in value' (ad_37) to 'Learn More' (ad_155) alongside the copy edit.",
+    "source_id": "ab-test_347",
+    "support": "established",
+    "support_note": "CTA change was part of the winning whole-version bundle. Its isolated effect is unconfirmed; the proposed test below isolates it."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening copy line + CTA bundle",
+    "proposed_change": "Replicate the ad_155 bundle (opening line 'Check whether your Android model qualifies before starting an estimate.' + CTA 'Learn More') in other geographies or audiences currently running ad_37-style creative.",
+    "reference": "ab-test_347 ran only in California on Google Display, 2026-10-20. No evidence yet for other markets.",
+    "source_id": "ab-test_347",
+    "support": "hypothesis",
+    "support_note": "Test was run in a single geography (California) on a single platform (Google Display). A replication test in a second geography or audience segment would establish transferability."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_155 copy (with opening line 'Check whether your Android model qualifies before starting an estimate.') + CTA 'Learn More'",
+    "Arm B: ad_155 copy (with opening line) + CTA 'Check trade-in value'"
+   ],
+   "varied": [
+    "CTA text ('Learn More' vs 'Check trade-in value')"
+   ],
+   "held_fixed": [
+    "Opening copy line, body copy, media asset, audience, platform, placement, geography, delivery dates, offer, total arm spend"
+   ],
+   "decision_rule": "If Arm A cost_per_outcome is lower than Arm B and Arm A invalid_estimate_rate \u2264 8%, keep 'Learn More'. If Arm B cost_per_outcome is lower and invalid_estimate_rate \u2264 8%, switch CTA to 'Check trade-in value'. If neither meets the invalid_estimate_rate limit, retain current ad_155 configuration."
+  },
+  "answer_note": "The account team credits a single creative edit, but ab-test_347 changed two elements simultaneously (opening copy line + CTA) as a whole version. The bundle is established: $3.17 vs $7.21 per outcome (\u221256%), invalid_estimate_rate 6.80% \u2264 8%. We cannot yet attribute the gain to either element alone. The proposed test isolates the CTA to determine whether the opening line or the CTA drives the improvement. Replication in a second geography would confirm transferability beyond California."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.82,
+  "input_tokens": 1223,
+  "output_tokens": 927,
+  "thinking_tokens": 0,
+  "total_tokens": 2150,
+  "attempts": 1,
+  "media": "",
+  "key": "a87893759e27658187b2b024",
+  "ts": "2026-12-13T08:32:07Z"
+ }
+}

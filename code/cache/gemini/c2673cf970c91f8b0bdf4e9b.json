@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements (ad_54 in scope_307 at $60, ad_55 in scope_308 at $73) from mature evidence, then run the test slot in Northeast at $48 ($24/arm + $12 setup) from the $63 unallocated balance. No completed comparison exists for the cost-ownership framing, so the test is needed to generate that evidence before any switch.",
+  "what_comparison_supports": "Nothing yet \u2014 no completed comparison in the brief addresses whether a concrete cost-ownership example improves clarity or demo attendance. The existing evidence only shows ad_54 outperforms ad_55 on cost-per-outcome in scope_307 ($4.08 vs $3.19) but ad_55 is excluded there for no-show rate (23.33% > 20%); ad_55 in scope_308 is eligible at $5.10/outcome. None of these isolate the cost-ownership clarity variable the request targets.",
+  "control": "ad_54 (image): copy \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\" CTA \"Learn More\"; media image.",
+  "treatment": "ad_54 (image) with the first sentence of the copy replaced by a concrete cost-ownership example: \"Your marketing team spent $12,400 on AI tokens last quarter \u2014 can you prove it? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\" CTA \"Learn More\"; media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "second sentence of copy",
+   "offer terms",
+   "ad_54 identity in scope_307"
+  ],
+  "success_rule": "Switch to the treatment if cost_per_outcome on attended_qualified_token_spend_demo is at least 15% lower than the control's $4.08 benchmark (i.e., \u2264 $3.47) with statistical confidence.",
+  "guardrail": "qualified_demo_no_show_rate must remain \u2264 20% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_54 in scope_307",
+    "supports": "Control benchmark: $4.08/outcome, 17.31% no-show rate (eligible)"
+   },
+   {
+    "source_id": "ad_55 in scope_307",
+    "supports": "Excluded for no-show rate 23.33% > 20% guardrail"
+   },
+   {
+    "source_id": "ad_55 in scope_308",
+    "supports": "Eligible at $5.10/outcome, 18.00% no-show rate"
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Northeast Test Slot costs $48 of $63 available \u2014 feasible"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.53,
+  "input_tokens": 1404,
+  "output_tokens": 657,
+  "thinking_tokens": 0,
+  "total_tokens": 2061,
+  "attempts": 1,
+  "media": "",
+  "key": "c2673cf970c91f8b0bdf4e9b",
+  "ts": "2026-12-13T08:42:59Z"
+ }
+}

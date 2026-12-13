@@ -1,0 +1,55 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The reference extract (delivery_2191) reports landing_engaged_session and landing_page_session, not eligible_attributed_first_app_open, so it is not a usable benchmark for this client's primary metric. ad_63 is the stronger candidate at $4.34 per eligible attributed first app open vs. ad_64 at $5.49, with both well under the 5% rejection guardrail; keep ad_63 as control and test a copy variant to see if cost-per-outcome can improve further.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract (delivery_2191) measures landing_engaged_session and landing_page_session, which are different metrics from eligible_attributed_first_app_open; it cannot serve as a benchmark for this client's objective. The only direct comparison available is ad_63 vs. ad_64 on the primary metric, where ad_63 wins ($4.34 vs. $5.49 per outcome), but this is a full-version comparison and does not isolate which element drives the difference.",
+  "control": "ad_63: copy \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\"; CTA \"Install Now\"; media image.",
+  "treatment": "ad_63 variant: first sentence of copy changed to \"Battle Royale is live in the DraftKings fantasy app. Eligible adults can open the app and explore the format.\"; CTA \"Install Now\"; media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Install Now)",
+   "media image",
+   "second sentence of copy",
+   "offer terms",
+   "ad_63 creative format (image)"
+  ],
+  "success_rule": "cost_per_outcome on eligible_attributed_first_app_open is lower for the treatment than for ad_63 control ($4.34) at statistical significance (p < 0.05).",
+  "guardrail": "install_eligibility_rejection_rate <= 5% for the treatment.",
+  "citations": [
+   {
+    "source_id": "delivery_2191",
+    "supports": "Reference extract reports landing_engaged_session (450) and landing_page_session (8703), not eligible_attributed_first_app_open; benchmark not usable for this client's primary metric."
+   },
+   {
+    "source_id": "outcome-report_4603",
+    "supports": "Confirms the reference extract's outcome is landing_engaged_session, a different metric from the client's objective."
+   },
+   {
+    "source_id": "outcome-report_4604",
+    "supports": "Confirms the reference extract's denominator is landing_page_session, not installs or eligible attributed first app opens."
+   },
+   {
+    "source_id": "ad_63",
+    "supports": "Current control ad copy, CTA, and media; 171 outcomes at $4.34 each with 2.56% rejection rate."
+   },
+   {
+    "source_id": "ad_64",
+    "supports": "Alternative ad at $5.49 per outcome with 2.08% rejection rate; full-version comparison only, not element-level."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.02,
+  "input_tokens": 1455,
+  "output_tokens": 691,
+  "thinking_tokens": 0,
+  "total_tokens": 2146,
+  "attempts": 1,
+  "media": "",
+  "key": "3a1a4ace4edffbe2ce340c8e",
+  "ts": "2026-12-13T08:32:00Z"
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "case_id": "case_532",
+ "request": {
+  "case_id": "case_532",
+  "campaign_id": "campaign_02",
+  "question": "We can run one more $125 block for Target. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $18 per qualifying unit for ad_09 and $25 for ad_11. These amounts already reflect returns and offer credits. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": "125",
+  "objective": "net_value",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "6"
+ },
+ "mode": "greedy",
+ "value_terms": {
+  "ad_09": 18.0,
+  "ad_11": 25.0
+ },
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_09",
+   "scope_id": "scope_1441",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2449"
+   ],
+   "spend": 1261.56,
+   "outcome_reports": [
+    "outcome-report_5134"
+   ],
+   "outcomes": 240,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2460"
+   ],
+   "sec": [
+    33,
+    913
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 2.424331779701322,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_11",
+   "scope_id": "scope_1441",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2450"
+   ],
+   "spend": 1261.56,
+   "outcome_reports": [
+    "outcome-report_5136"
+   ],
+   "outcomes": 192,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2461"
+   ],
+   "sec": [
+    24,
+    624
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 2.8048130885570246,
+   "notes": []
+  }
+ ],
+ "excluded": [],
+ "allocations": [
+  {
+   "ad_id": "ad_11",
+   "scope_id": "scope_1441",
+   "usd": 125.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_11@scope_1441: $125 stopped by budget",
+  "ad_09@scope_1441: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}"
+ ]
+}

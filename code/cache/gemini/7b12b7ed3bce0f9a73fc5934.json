@@ -1,0 +1,53 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Reserve ad_196 in scope_1122 at $145; it is the only eligible cut (ad_197 fails the 'Same phones proposition visible' creative rule). The completed comparison shows a whole-version cost-per-outcome difference ($23.07 vs $31.57) but cannot isolate which element drove it because CTA, on-screen text, and played window all differ. The proposed follow-up test below isolates one changeable element on the approved creative.",
+  "what_comparison_supports": "The full-version comparison (ab-test_127) shows ad_197 delivered a lower whole-version cost per outcome ($23.07 vs $31.57) and a lower transfer-failure rate (6.45% vs 7.35%), but the arms differ in CTA label, on-screen text, and played video window simultaneously. Per the trust check, only the whole-version difference can be credited; no single element (CTA, scene timing, or on-screen copy) can be isolated from this result.",
+  "control": "ad_196 as currently approved: video with on-screen text 'Same phones.' visible throughout 1.70\u20135.40 s, caption 'Check which of your household's unlocked phones qualify before transferring four lines.', CTA 'Learn More'.",
+  "treatment": "ad_196 with the first sentence of the caption changed to: 'Four lines. Same phones. Check which of your household's unlocked devices qualify before you transfer.' CTA remains 'Learn More'; on-screen text 'Same phones.' remains visible; video, audience, placement, offer, and destination unchanged.",
+  "changed_element": "First sentence of the caption copy",
+  "held_fixed": [
+   "CTA label 'Learn More'",
+   "On-screen text 'Same phones.' visible throughout video",
+   "Video creative and played window 1.70\u20135.40 s",
+   "Audience (eligible randomized DFW cohort)",
+   "Placement scope_1122",
+   "Offer terms (four eligible lines active, ports complete within seven days of ad click)",
+   "Destination"
+  ],
+  "success_rule": "cost_per_outcome on four_distinct_lines_active_and_ports_complete is at least 10% lower than the $31.57 baseline for ad_196",
+  "guardrail": "number_transfer_failure_rate <= 10%",
+  "citations": [
+   {
+    "source_id": "ad_196",
+    "supports": "Eligible creative; on-screen text 'Same phones.' verified visible 1.70\u20135.40 s; 19 outcomes at $31.57 each; transfer-failure rate 7.35%"
+   },
+   {
+    "source_id": "ad_197",
+    "supports": "Excluded by creative rule: on-screen text lacks 'Same phones' proposition; 26 outcomes at $23.07 each; transfer-failure rate 6.45%"
+   },
+   {
+    "source_id": "ab-test_127",
+    "supports": "Full-version comparison; arms differ in CTA, on-screen text, and played window; only whole-version difference creditable"
+   },
+   {
+    "source_id": "ad-limit_795",
+    "supports": "Creative rule requiring 'Same phones proposition visible' on screen; ad_196 passes, ad_197 fails"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.43,
+  "input_tokens": 2484,
+  "output_tokens": 728,
+  "thinking_tokens": 0,
+  "total_tokens": 3212,
+  "attempts": 1,
+  "media": "",
+  "key": "7b12b7ed3bce0f9a73fc5934",
+  "ts": "2026-12-13T08:27:13Z"
+ }
+}

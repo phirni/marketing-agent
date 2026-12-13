@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The completed comparison (ab-test_457) shows ad_167 at $4.35/outcome vs ad_71 at $7.34/outcome, but the assignment audit is not clean, so the difference cannot be credited to the added opening line. No supplied ad clears the placement rules (both fail on cropped-storefront, wrong-address, and CTA checks), so a compliant creative must be produced before any test can run today; the $150 unallocated budget cannot be committed until that blocker is resolved.",
+  "what_comparison_supports": "The completed comparison supports only a whole-version difference between ad_167 and ad_71 (different copy, different delivery batches); because the assignment audit is not clean, nothing can be credited specifically to the added opening line 'Visit the Panchvati parlour in Nashik for this campaign.' The invalid_campaign_code_rate guardrail was met by both arms (8.41% and 9.17%, both <=10%).",
+  "control": "A new compliant ad using the supplied Nashik caption 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' with the supplied CTA unchanged, a full uncropped storefront image showing the correct Nashik address (not the Sambhajinagar address), and signed storefront artwork clearance. This ad does not yet exist and must be produced before the test runs.",
+  "treatment": "The same compliant control ad with one change: the opening line 'Visit the Panchvati parlour in Nashik for this campaign.' is prepended before the supplied caption, yielding copy: 'Visit the Panchvati parlour in Nashik for this campaign. In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' CTA, media, and all other elements remain identical to the control.",
+  "changed_element": "The first sentence of the copy \u2014 adding the opening line 'Visit the Panchvati parlour in Nashik for this campaign.' before the existing caption.",
+  "held_fixed": [
+   "CTA label (supplied CTA unchanged)",
+   "Media image (same full uncropped Nashik storefront artwork)",
+   "Supplied Nashik caption text (unchanged, just preceded by the new opening line)",
+   "Offer terms (eligibility, number of lines, price, quantity)",
+   "Market, channel, and campaign code structure",
+   "Invalid campaign code rate guardrail threshold (<=10%)"
+  ],
+  "success_rule": "Cost per verified eligible in-store purchase on the treatment arm is at least 15% lower than the control arm, with statistical significance at p < 0.05.",
+  "guardrail": "Invalid campaign code rate on the treatment arm must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ab-test_457",
+    "supports": "Completed comparison showing $4.35 vs $7.34 per outcome but assignment not clean, so no causal credit to the opening line."
+   },
+   {
+    "source_id": "ad_167",
+    "supports": "Fails creative rules: cropped storefront, wrong address (Sambhajinagar), supplied caption not found, CTA mismatch."
+   },
+   {
+    "source_id": "ad_71",
+    "supports": "Fails creative rules: cropped storefront, wrong address (Sambhajinagar), CTA mismatch; supplied caption passes."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 4.13,
+  "input_tokens": 2545,
+  "output_tokens": 736,
+  "thinking_tokens": 0,
+  "total_tokens": 3281,
+  "attempts": 1,
+  "media": "",
+  "key": "0396a93ff1a02d0e4af0ea8a",
+  "ts": "2026-12-13T08:36:50Z"
+ }
+}

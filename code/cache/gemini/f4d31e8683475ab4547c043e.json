@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The completed comparison (ab-test_541) shows ad_187 at $3.55/outcome vs ad_139 at $6.55/outcome, but the assignment is not clean\u2014replay accounts lack first-install eligibility checks and completion IDs cannot be joined to original subject keys\u2014so the difference cannot be credited to the added verification line. Run a clean re-test with proper first-install eligibility gating before reallocating spend; today's $130 stays on ad_139.",
+  "what_comparison_supports": "The comparison supports only a whole-version difference between ad_139 and ad_187 deliveries, not a causal credit to the added verification sentence, because the assignment is contaminated: replay accounts do not share the first-install eligibility check and workflow completion IDs cannot be joined back to original subject keys. The regular treatment block was recorded separately, preventing a clean read.",
+  "control": "ad_139: copy \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\"; CTA \"Download\"; media video.",
+  "treatment": "ad_139 with one change: prepend the verification cue to the caption so it reads \"Verify the assigned workflow result before finishing the exercise. Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\"; CTA \"Download\"; media video.",
+  "changed_element": "The first sentence of the caption\u2014prepend \"Verify the assigned workflow result before finishing the exercise.\" before the original opening line.",
+  "held_fixed": [
+   "CTA label (Download)",
+   "Media type (video)",
+   "Offer and eligibility terms",
+   "Market and channel",
+   "Body copy after the first sentence",
+   "Delivery settings"
+  ],
+  "success_rule": "cost_per_outcome on first_verified_assigned_workflow_after_install is at least 20% lower for the treatment than for the control, with a clean assignment (all accounts pass first-install eligibility check and completion IDs join to original subject keys).",
+  "guardrail": "workflow_verification_failure_rate <= 12% for the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ab-test_541",
+    "supports": "Prior comparison showed ad_187 at $3.55/outcome vs ad_139 at $6.55/outcome, but assignment is not clean due to replay accounts lacking first-install eligibility and unjoinable completion IDs."
+   },
+   {
+    "source_id": "ad_139",
+    "supports": "Current control ad with $6.55 cost_per_outcome and 10.87% workflow_verification_failure_rate (meets guardrail)."
+   },
+   {
+    "source_id": "ad_187",
+    "supports": "Prior treatment ad with added verification sentence; $8.52 cost_per_outcome in live delivery and 11.11% failure rate."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.93,
+  "input_tokens": 1654,
+  "output_tokens": 594,
+  "thinking_tokens": 0,
+  "total_tokens": 2248,
+  "attempts": 1,
+  "media": "",
+  "key": "f4d31e8683475ab4547c043e",
+  "ts": "2026-12-13T08:38:27Z"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "No spend is allocated today, so the immediate action is to brief the opening edit for a future test slot. The segment data shows the pickup-time selector (4.00\u20137.80s) drives 29 CTA clicks from only 248 drop-offs (11.7% CTR per drop-off) versus 7 clicks from 382 drop-offs (1.8%) at the opening (0.00\u20133.00s), suggesting the opening should preview the pickup-time selector rather than the tight-break framing. Evaluate the test on cost_per_outcome for first_fulfilled_attributed_app_order from new customers who installed after clicking the ad, once fulfilled orders and uninstalls settle.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The segment-level CTA click data within ad_13 shows a whole-video pattern: the pickup-time selector segment (4.00\u20137.80s) generates the highest CTA click volume (29 clicks) from the smallest remaining audience (248 drop-offs), while the opening (0.00\u20133.00s) generates only 7 clicks from 382 drop-offs. This supports a whole-video observation that the pickup-time selector is the strongest CTA driver, but does not constitute a controlled comparison of an opening edit.",
+  "control": "ad_13 as it runs now: video opening with on-screen text 'On a tight break?' at 0.00\u20133.00s, followed by 'Order in the Starbucks app' (3.00\u20134.00s), then the pickup-time selector scene (4.00\u20137.80s), and closing scene (7.80\u201310.01s). CTA label 'Install Now'.",
+  "treatment": "Same ad_13 video with one change: replace the opening on-screen text at 0.00\u20133.00s from 'On a tight break?' to 'Choose your pickup time.' The pickup-time selector scene remains at 4.00\u20137.80s; all other scenes, copy, CTA label, and media are unchanged.",
+  "changed_element": "the first sentence of the caption / on-screen text line at 0.00\u20133.00s",
+  "held_fixed": [
+   "CTA label 'Install Now'",
+   "pickup-time selector scene at 4.00\u20137.80s",
+   "closing scene at 7.80\u201310.01s",
+   "video media format",
+   "ad_13 copy beyond the opening line",
+   "offer terms"
+  ],
+  "success_rule": "Lower cost_per_outcome on first_fulfilled_attributed_app_order from new customers who installed after clicking the ad, compared to the control ad_13's $6.00 per outcome, once fulfilled orders settle.",
+  "guardrail": "seven_day_uninstall_rate must remain at or below 10% (control baseline 7.14%).",
+  "citations": [
+   {
+    "source_id": "ad_13",
+    "supports": "Control ad with $6.00 cost per outcome, 7.14% seven-day uninstall rate, and segment-level CTA click data showing the pickup-time selector (4.00\u20137.80s) as the highest-CTR segment (29 clicks from 248 drop-offs) versus the opening (0.00\u20133.00s, 7 clicks from 382 drop-offs)."
+   },
+   {
+    "source_id": "video-segment_443",
+    "supports": "Opening segment 0.00\u20133.00s has 382 drop-offs and only 7 CTA clicks, the weakest CTA density in the video."
+   },
+   {
+    "source_id": "video-segment_473",
+    "supports": "Pickup-time selector segment 4.00\u20137.80s has 248 drop-offs and 29 CTA clicks, the strongest CTA density in the video."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 13.64,
+  "input_tokens": 1410,
+  "output_tokens": 877,
+  "thinking_tokens": 0,
+  "total_tokens": 2287,
+  "attempts": 1,
+  "media": "",
+  "key": "18dee099170d11c3f239050f",
+  "ts": "2026-12-13T08:45:26Z"
+ }
+}

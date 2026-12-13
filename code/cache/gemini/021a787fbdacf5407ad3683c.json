@@ -1,0 +1,54 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep the current allocation (ad_113 $82, ad_114 $48, $15 unallocated) and submit the pending test for approval so it can launch next week. The $145 remaining is already reflected in today's fixed allocation; no reallocation is needed before the test begins.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The pending test will be the first evidence on whether moving the workflow-check scene earlier in the video reduces cost per verified first published working project.",
+  "control": "ad_113 (video) as currently running: copy 'Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.'; CTA 'None'; media video with the workflow-check scene in its current position.",
+  "treatment": "ad_113 (video) with one change: the workflow-check scene is moved to the first scene of the video (before the publish/URL-check scene), making the workflow verification the opening visual. All other scenes, copy, CTA, and duration remain identical to the control.",
+  "changed_element": "the order or timing of a scene inside the played window",
+  "held_fixed": [
+   "ad_113 copy text",
+   "ad_113 CTA label ('None')",
+   "ad_113 media type (video)",
+   "ad_113 total video duration",
+   "ad_114 allocation and creative",
+   "offer terms (eligibility, number of lines, price, quantity)",
+   "post_publish_verification_failure_rate guardrail threshold (<=10%)",
+   "scope_1415 targeting"
+  ],
+  "success_rule": "cost_per_outcome on verified_first_published_working_project in the treatment arm is at least 15% lower than the control arm's cost_per_outcome, with statistical significance at p < 0.05.",
+  "guardrail": "post_publish_verification_failure_rate in the treatment arm must remain <= 10%.",
+  "citations": [
+   {
+    "source_id": "ad_113",
+    "supports": "Control ad with 102 outcomes at $6.51 each and 7.69% verification failure rate; eligible for testing."
+   },
+   {
+    "source_id": "ad_114",
+    "supports": "Comparison ad at $10.06 per outcome; not the control but confirms ad_113 is the stronger performer to build the test on."
+   },
+   {
+    "source_id": "case_375",
+    "supports": "Request names 'when should the workflow check appear in the ad?' as the creative question to test."
+   },
+   {
+    "source_id": "TODAY'S ALLOCATION",
+    "supports": "Current fixed allocation: ad_113 $82, ad_114 $48, unallocated $15."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.24,
+  "input_tokens": 1395,
+  "output_tokens": 612,
+  "thinking_tokens": 0,
+  "total_tokens": 2007,
+  "attempts": 1,
+  "media": "",
+  "key": "021a787fbdacf5407ad3683c",
+  "ts": "2026-12-13T08:32:29Z"
+ }
+}

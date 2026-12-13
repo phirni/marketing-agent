@@ -1,0 +1,59 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_170",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Keep the opening line 'Check grocery delivery for your ZIP code before building a basket.' in ad_170. It reduced cost_per_outcome from $10.13 to $5.99 (\u221241%) at equal spend.",
+    "reference": "ab-test_200: arm_01 (ad_81) $10.13/outcome vs arm_02 (ad_170) $5.99/outcome on identical $790.32 spend.",
+    "source_id": "ab-test_200",
+    "support": "hypothesis",
+    "support_note": "Primary metric (cost_per_outcome) strongly favors ad_170, but substitution_rate for ad_170 is pending at cutoff and cannot be confirmed \u226410%. A completed comparison must show both metrics to qualify as established. Test: allow ad_170 to run to sufficient volume to compute substitution_rate; if \u226410%, the edit is established."
+   },
+   {
+    "ad_variant_id": "ad_81",
+    "element": "Ad copy (control \u2014 no opening line)",
+    "proposed_change": "Retire ad_81 as the primary creative in Atlanta. Its cost_per_outcome ($10.13) is 69% higher than ad_170 ($5.99). If substitution_rate for ad_170 clears the 10% cap, shift all Atlanta spend to ad_170.",
+    "reference": "ab-test_200: ad_81 $10.13/outcome vs ad_170 $5.99/outcome; ad_81 substitution_rate 8.85% (eligible).",
+    "source_id": "ab-test_200",
+    "support": "hypothesis",
+    "support_note": "Same caveat: ad_170 substitution_rate is pending. Cannot confirm the edit meets the secondary limit. Once confirmed, retiring ad_81 is supported."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_81 (control copy, no opening line)",
+    "Arm B: ad_170 (opening line 'Check grocery delivery for your ZIP code before building a basket.' prepended)"
+   ],
+   "varied": [
+    "Opening line in ad copy"
+   ],
+   "held_fixed": [
+    "Audience eligibility (New Amazon Grocery customers checking ZIP-code delivery)",
+    "Platform and placement (Instagram feed, Atlanta)",
+    "Media asset (video)",
+    "CTA label ('Shop Now')",
+    "Offer",
+    "Body copy (shared second sentence)",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Adopt ad_170 creative if cost_per_outcome is lower than ad_81 AND substitution_rate \u2264 10%. If substitution_rate > 10%, retain ad_81 and investigate whether the opening line drives ineligible/substitution orders."
+  },
+  "answer_note": "The team cannot yet apply the proposed creative edit (ad_170's opening line) in Atlanta before the next flight. The A/B test (ab-test_200) shows a strong primary-metric win \u2014 $5.99 vs $10.13 per outcome (\u221241%) \u2014 but ad_170's substitution_rate is pending at the 2026-07-04 cutoff and has not been confirmed \u2264 10%. Because the secondary limit is unmet, the edit does not qualify as established. Recommendation: hold ad_81 in Atlanta (current allocation unchanged at $160), wait for ad_170 substitution_rate data, and apply the edit only if both metrics clear. If the pending data arrives before the next flight and shows substitution_rate \u2264 10%, the team can proceed."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.66,
+  "input_tokens": 1164,
+  "output_tokens": 928,
+  "thinking_tokens": 0,
+  "total_tokens": 2092,
+  "attempts": 1,
+  "media": "",
+  "key": "c1d18d1937eca2090fc48a7a",
+  "ts": "2026-12-13T08:28:49Z"
+ }
+}

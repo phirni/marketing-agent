@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The delivery_2282 benchmark is not usable because its outcome metric is outbound_click, not fulfilled_featured_multipack_order. ad_67 is the stronger candidate at $5.55/outcome vs $7.14 for ad_68, but no completed comparison exists to confirm this difference is reliable, so run a controlled test on ad_67's caption to improve its cost_per_outcome while holding the current ad as control.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The candidate data shows ad_67 outperforming ad_68 on cost_per_outcome ($5.55 vs $7.14) and stock_related_cancellation_rate (4.44% vs 6.38%), but these are separate ads, not a controlled single-element test. The delivery_2282 reference extract reports outbound_click (2400 clicks / 76,560 impressions), which does not map to the client's primary metric of fulfilled_featured_multipack_order and therefore cannot serve as a usable benchmark.",
+  "control": "ad_67 as it runs today: video with copy \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\" and CTA \"Learn more\" in scope_1312.",
+  "treatment": "Same ad_67 video and CTA \"Learn more\", with the first sentence of the caption changed to: \"Holiday gatherings mean it's time to stock up on the featured Red Bull multipack.\"",
+  "changed_element": "the first sentence of the caption",
+  "held_fixed": [
+   "video media",
+   "CTA label (Learn more)",
+   "second sentence of caption (\"Look for the featured Red Bull multipack at a participating retailer.\")",
+   "scope (scope_1312)",
+   "offer terms",
+   "ad_67 creative and video content"
+  ],
+  "success_rule": "cost_per_outcome on fulfilled_featured_multipack_order is lower for the treatment than for the control ad_67 at the same spend level.",
+  "guardrail": "stock_related_cancellation_rate must remain at or below 8% for the treatment.",
+  "citations": [
+   {
+    "source_id": "delivery_2282",
+    "supports": "Reference extract confirms outcome is outbound_click (2400 clicks / 76,560 impressions), not fulfilled_featured_multipack_order; benchmark is not usable for the client's primary metric."
+   },
+   {
+    "source_id": "ad_67",
+    "supports": "Current best candidate at $5.55/outcome with 4.44% stock_related_cancellation_rate; serves as control baseline."
+   },
+   {
+    "source_id": "ad_68",
+    "supports": "Alternative candidate at $7.14/outcome with 6.38% stock_related_cancellation_rate; confirms ad_67 is the stronger performer but is a separate ad, not a controlled comparison."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.59,
+  "input_tokens": 1400,
+  "output_tokens": 596,
+  "thinking_tokens": 0,
+  "total_tokens": 1996,
+  "attempts": 1,
+  "media": "",
+  "key": "ba3bd2b796082cbb038c53b5",
+  "ts": "2026-12-13T08:37:19Z"
+ }
+}

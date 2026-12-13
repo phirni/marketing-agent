@@ -1,0 +1,65 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_163",
+    "element": "Opening copy line + CTA (combined version)",
+    "proposed_change": "Keep the full ad_163 version as-is: opening line \"Open the preview and check both publishing destinations.\" with CTA \"Learn More\". This combined version delivered $3.83/outcome vs $8.30 for ad_58 (54% lower cost_per_outcome) with failure rate 10.81% within the 12% limit.",
+    "reference": "ab-test_438 arm_02: 156 outcomes on $597.90 ($3.83 each); two_channel_publication_failure_rate 72/666 = 10.81%",
+    "source_id": "ab-test_438",
+    "support": "established",
+    "support_note": "Completed Fanout test ab-test_438 changed the whole version (added opening line + changed CTA). Result: cost_per_outcome dropped from $8.30 to $3.83 on the primary metric; secondary limit met (10.81% <= 12%). Credit is for the whole version, not any single element."
+   },
+   {
+    "ad_variant_id": "ad_163",
+    "element": "Opening copy line (isolated)",
+    "proposed_change": "Test adding \"Open the preview and check both publishing destinations.\" to ad_58's copy while keeping ad_58's original CTA \"Schedule a test post\" to isolate the copy-line contribution.",
+    "reference": "ad_163 added opening line vs ad_58 without it; ab-test_438 changed both elements simultaneously",
+    "source_id": "ab-test_438",
+    "support": "hypothesis",
+    "support_note": "ab-test_438 changed two elements at once (opening line + CTA). Cannot attribute the 54% cost reduction to the copy line alone. A new test is needed to isolate this element."
+   },
+   {
+    "ad_variant_id": "ad_163",
+    "element": "CTA text (isolated)",
+    "proposed_change": "Test changing CTA from \"Schedule a test post\" to \"Learn More\" on ad_58's copy while keeping the original body copy, to isolate the CTA contribution.",
+    "reference": "ad_163 CTA \"Learn More\" vs ad_58 CTA \"Schedule a test post\"; ab-test_438 changed both elements simultaneously",
+    "source_id": "ab-test_438",
+    "support": "hypothesis",
+    "support_note": "ab-test_438 changed two elements at once (opening line + CTA). Cannot attribute the 54% cost reduction to the CTA alone. A new test is needed to isolate this element."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_58 copy (\"Schedule a test post / Open on the calendar\") + CTA \"Schedule a test post\" (control)",
+    "Arm B: ad_58 copy (\"Schedule a test post / Open on the calendar\") + CTA \"Learn More\" (CTA-only change)"
+   ],
+   "varied": [
+    "CTA text: \"Schedule a test post\" vs \"Learn More\""
+   ],
+   "held_fixed": [
+    "Body copy (\"Schedule a test post / Open on the calendar\")",
+    "Media (none / text only)",
+    "Audience (Small marketing teams writing their first cross-post)",
+    "Platform, placement, delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "If Arm B achieves cost_per_outcome on first_confirmed_two_channel_cross_post at least 20% lower than Arm A AND two_channel_publication_failure_rate <= 12%, adopt \"Learn More\" CTA on ad_58's copy. Otherwise retain \"Schedule a test post\"."
+  },
+  "answer_note": "The account team can claim that the full creative version in ad_163 (opening line \"Open the preview and check both publishing destinations.\" + CTA \"Learn More\") is associated with a 54% reduction in cost_per_outcome ($3.83 vs $8.30) on first_confirmed_two_channel_cross_post, with the secondary failure-rate limit met (10.81% <= 12%). This is established by ab-test_438. However, because the test changed two elements simultaneously (opening copy line and CTA), we cannot attribute the improvement to either element alone. To repeat the win elsewhere, we can replicate the full ad_163 version verbatim. To understand which element drives the lift, the proposed test isolates the CTA change; a parallel test isolating the opening line would also be advisable."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.28,
+  "input_tokens": 1230,
+  "output_tokens": 1131,
+  "thinking_tokens": 0,
+  "total_tokens": 2361,
+  "attempts": 1,
+  "media": "",
+  "key": "d855393fdb92a649b6108462",
+  "ts": "2026-12-13T08:43:53Z"
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements (ad_54 in scope_307 at $60, ad_55 in scope_308 at $73) from today's allocation, leaving $63 unallocated. The remaining $63 covers the $48 Northeast test slot ($24/arm + $12 setup), so the test is feasible today.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The only evidence is whole-ad performance: ad_54 in scope_307 at $4.08/outcome (17.31% no-show) and ad_55 in scope_308 at $5.10/outcome (18.00% no-show). These are full-version comparisons and cannot isolate the effect of a concrete cost-ownership example.",
+  "control": "ad_54 as it runs today: copy \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\" CTA \"Learn More\" media image.",
+  "treatment": "Same ad as control with one change: replace the first sentence of the copy with a concrete cost-ownership example: \"When one team's AI usage costs $12,000 a month, who owns that line item? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\" CTA \"Learn More\" and media image unchanged.",
+  "changed_element": "First sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "Media image",
+   "Second sentence of copy",
+   "Offer terms",
+   "Ad format"
+  ],
+  "success_rule": "Treatment achieves a lower cost per attended qualified Token Spend Management demo than control in the Northeast test slot.",
+  "guardrail": "Treatment qualified_demo_no_show_rate must remain at or below 20%.",
+  "citations": [
+   {
+    "source_id": "ad_54 in scope_307",
+    "supports": "Control performance baseline: $4.08/outcome, 17.31% no-show rate, eligible"
+   },
+   {
+    "source_id": "ad_55 in scope_308",
+    "supports": "Peer performance: $5.10/outcome, 18.00% no-show rate, eligible"
+   },
+   {
+    "source_id": "ad_55 in scope_307",
+    "supports": "Excluded: 23.33% no-show rate exceeds 20% guardrail"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.72,
+  "input_tokens": 1465,
+  "output_tokens": 510,
+  "thinking_tokens": 0,
+  "total_tokens": 1975,
+  "attempts": 1,
+  "media": "",
+  "key": "2fabb4c09241073e44341896",
+  "ts": "2026-12-13T08:43:04Z"
+ }
+}

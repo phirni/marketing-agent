@@ -1,0 +1,74 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "visual_present \u2014 team/project/key-level ownership breakdown",
+    "proposed_change": "Keep. The on-screen text 'See spend by team, project or key where available.' satisfies the creative rule and must survive any refresh. This is the visual cue that must be preserved.",
+    "reference": "ad-limit_638: visual_present 'team, project or key-level ownership breakdown' -> pass: The text 'See spend by team, project or key where available.' is visible on screen.",
+    "source_id": "ad_54",
+    "support": "established",
+    "support_note": "Completed comparison: ad_54 passed this rule while ad_55 failed the same rule (no breakdown by team, project, or key-level ownership). ad_54 is the only eligible unit; its pass on this element is the differentiator."
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "element": "CTA button text",
+    "proposed_change": "Keep CTA as 'Learn More'. Changing to 'Request a demo' (as ad_55 did) would fail the creative rule and disqualify the unit.",
+    "reference": "ad-limit_638: cta_equals 'Learn More' -> pass: served CTA is 'Learn More'",
+    "source_id": "ad_54",
+    "support": "established",
+    "support_note": "Completed comparison: ad_55 served 'Request a demo' and failed the cta_equals rule; ad_54 served 'Learn More' and passed. The CTA text is a compliance gate, not a performance variable."
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "element": "visual_present \u2014 team/project/key-level ownership breakdown",
+    "proposed_change": "Edit. Replace the current tabs ('Briefing', 'API keys', 'People') with a visual that shows a breakdown by team, project, or key-level ownership, matching ad_54's approach.",
+    "reference": "ad-limit_641: visual_present 'team, project or key-level ownership breakdown' -> fail: The visual shows tabs for 'Briefing', 'API keys', and 'People', but no breakdown by team, project, or key-level ownership.",
+    "source_id": "ad_55",
+    "support": "hypothesis",
+    "support_note": "No completed test isolated this visual change and measured cost_per_outcome. A/B test needed: ad_55 with ownership-breakdown visual vs. ad_55 as-is, on cost_per_outcome with no-show rate \u2264 20%."
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "element": "CTA button text",
+    "proposed_change": "Edit. Change CTA from 'Request a demo' to 'Learn More' to satisfy the creative rule.",
+    "reference": "ad-limit_641: cta_equals 'Learn More' -> fail: served CTA is 'Request a demo'",
+    "source_id": "ad_55",
+    "support": "hypothesis",
+    "support_note": "No completed test isolated CTA text change and measured cost_per_outcome. A/B test needed: ad_55 with 'Learn More' CTA vs. ad_55 with 'Request a demo' CTA, on cost_per_outcome with no-show rate \u2264 20%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_55_current: existing creative (tabs for Briefing/API keys/People, CTA 'Request a demo')",
+    "ad_55_fixed: creative with team/project/key-level ownership breakdown visual and CTA changed to 'Learn More'"
+   ],
+   "varied": [
+    "visual_present (ownership breakdown)",
+    "cta_equals (button text)"
+   ],
+   "held_fixed": [
+    "ad copy text",
+    "audience targeting (scope_1102)",
+    "placement type (reserved)",
+    "budget per arm"
+   ],
+   "decision_rule": "Promote ad_55_fixed to reserved placement if cost_per_outcome on attended_qualified_token_spend_demo is \u2264 $12.58 (ad_54 benchmark) AND qualified_demo_no_show_rate \u2264 20%. If either threshold is missed, retain ad_54 as the sole paid unit."
+  },
+  "answer_note": "ad_54 is the only eligible unit for the reserved placement. It passes both creative rules: the visual shows 'See spend by team, project or key where available.' (ownership breakdown) and the CTA reads 'Learn More'. ad_55 is excluded on both rules. The visual cue that must survive any refresh is the team/project/key-level ownership breakdown text or equivalent visual. ad_54's $12.58 cost_per_outcome and 17.74% no-show rate (within the 20% limit) confirm eligibility. No budget reallocation is proposed; ad_54 stays at $130 in scope_1102."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.78,
+  "input_tokens": 1144,
+  "output_tokens": 1180,
+  "thinking_tokens": 0,
+  "total_tokens": 2324,
+  "attempts": 1,
+  "media": "",
+  "key": "b400380d07a5c64d596f83f8",
+  "ts": "2026-12-13T08:26:03Z"
+ }
+}

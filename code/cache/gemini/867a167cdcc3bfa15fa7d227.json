@@ -1,0 +1,94 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_167",
+    "element": "Opening line (new caption)",
+    "proposed_change": "Keep the added opening line 'Visit the Panchvati parlour in Nashik for this campaign.' as the lead sentence, pending a clean test.",
+    "reference": "ab-test_52 result: arm_02 $4.35/outcome vs arm_01 $7.34/outcome; invalid_campaign_code_rate 8.41% vs 9.17%",
+    "source_id": "ab-test_52",
+    "support": "hypothesis",
+    "support_note": "The comparison is not clean: arm_02 ran across delivery_622+delivery_623 (refill delivery under the treatment label) while arm_01 ran delivery_621 only. The spend was equalized at $352.23 but outcome counts (81 vs 48) cannot be attributed to the caption change alone. A clean single-delivery A/B test is needed to establish causation."
+   },
+   {
+    "ad_variant_id": "ad_167",
+    "element": "Storefront image address",
+    "proposed_change": "Replace the Sambhajinagar address ('PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA-431136') with the correct Nashik/Panchvati address before any booking.",
+    "reference": "ad-limit_704 visual_absent 'a store address other than the Nashik address' -> fail",
+    "source_id": "ad_167",
+    "support": "established",
+    "support_note": "Creative observation directly confirms the image displays a Sambhajinagar address, not the Nashik address. This is a factual mismatch that must be corrected regardless of test outcome."
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "element": "Storefront image address",
+    "proposed_change": "Replace the Sambhajinagar address with the correct Nashik/Panchvati address before any booking.",
+    "reference": "ad-limit_703 visual_absent 'a store address other than the Nashik address' -> fail",
+    "source_id": "ad_71",
+    "support": "established",
+    "support_note": "Creative observation directly confirms the image displays a Sambhajinagar address, not the Nashik address. Same defect as ad_167."
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "element": "CTA",
+    "proposed_change": "Change CTA from 'Learn more' to the supplied CTA text to pass the cta_equals rule.",
+    "reference": "ad-limit_703 cta_equals 'supplied CTA unchanged' -> fail: served CTA is 'Learn more'",
+    "source_id": "ad_71",
+    "support": "established",
+    "support_note": "Creative observation confirms the served CTA does not match the supplied CTA. Both ads share this defect."
+   },
+   {
+    "ad_variant_id": "ad_167",
+    "element": "CTA",
+    "proposed_change": "Change CTA from 'Learn more' to the supplied CTA text to pass the cta_equals rule.",
+    "reference": "ad-limit_704 cta_equals 'supplied CTA unchanged' -> fail: served CTA is 'Learn more'",
+    "source_id": "ad_167",
+    "support": "established",
+    "support_note": "Creative observation confirms the served CTA does not match the supplied CTA."
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "element": "Supplied Nashik caption",
+    "proposed_change": "Keep the supplied caption 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' as-is; it passes the text_anywhere rule.",
+    "reference": "ad-limit_703 text_anywhere 'supplied Nashik caption unchanged' -> pass",
+    "source_id": "ad_71",
+    "support": "established",
+    "support_note": "Creative observation confirms the supplied caption is present and unchanged in ad_71's copy."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_71 (control \u2014 original caption only)",
+    "arm_B: ad_167 (treatment \u2014 added opening line 'Visit the Panchvati parlour in Nashik for this campaign.')"
+   ],
+   "varied": [
+    "Opening line / caption text (presence of the added Nashik-specific first sentence)"
+   ],
+   "held_fixed": [
+    "Media image (same storefront graphic, corrected to Nashik address)",
+    "CTA (same supplied CTA on both arms)",
+    "Market (Nashik)",
+    "Channel",
+    "Delivery dates (same window, single delivery per arm)",
+    "Campaign code batch (same eligible code set, no cross-list contamination)",
+    "Offer and body copy"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on verified_eligible_in_store_purchase. Fund the arm with the lower cost_per_outcome provided its invalid_campaign_code_rate <= 10%. If both arms meet the secondary limit, select the lower cost_per_outcome. If neither meets the secondary limit, fund neither. Each arm must run in a single delivery with a clean assignment audit (no refill deliveries) to ensure the comparison is attributable to the caption change."
+  },
+  "answer_note": "RECONCILIATION: The ab-test_52 comparison shows arm_02 (ad_167, treatment with added opening line) at $4.35/outcome vs arm_01 (ad_71, control) at $7.34/outcome, with both arms meeting the invalid_campaign_code_rate limit (8.41% and 9.17% respectively). However, the assignment audit flags the comparison as NOT clean: arm_02 ran across delivery_622+delivery_623 (a refill delivery under the treatment label) while arm_01 ran only delivery_621. The supplemental store-code batch was invited from the open countertop QR list and contains repeat shoppers; no cross-list receipt or shopper key has been signed off. Therefore the $2.99/outcome difference cannot be credited to the new opening line alone. PAID RECEIPTS & REJECTED CODES: ad_167 had 27 invalid codes out of 321 (8.41%); ad_71 had 30 invalid codes out of 327 (9.17%). Both are within the 10% limit. ARTWORK CLEARANCE: Both ads display a Sambhajinagar address on the storefront image, not the Nashik address. This must be corrected before any booking. If either supplied caption is funded, the storefront image must display the correct Nashik/Panchvati store address (not the Sambhajinagar address currently shown). The supplied CTA must also be used (not 'Learn more'). A clean A/B test is designed above to establish whether the added opening line causally improves cost_per_outcome."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.82,
+  "input_tokens": 1991,
+  "output_tokens": 1433,
+  "thinking_tokens": 0,
+  "total_tokens": 3424,
+  "attempts": 1,
+  "media": "",
+  "key": "867a167cdcc3bfa15fa7d227",
+  "ts": "2026-12-13T08:25:36Z"
+ }
+}

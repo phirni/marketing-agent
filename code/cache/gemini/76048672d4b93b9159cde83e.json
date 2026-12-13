@@ -1,0 +1,57 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_207 is the only eligible creative and should go live today at $125 in scope_1268; ad_206 is excluded for a verified creative-rule failure (no open laptop visible, ad-limit_861). The completed comparison is full-version scope, so the $11.27 vs $15.26 cost-per-outcome gap cannot be attributed to the CTA label alone. A follow-up test on ad_207's caption is proposed to isolate a single lever.",
+  "what_comparison_supports": "The full-version comparison (ab-test_379) shows ad_207 outperformed ad_206 on cost_per_outcome ($11.27 vs $15.26) and had a slightly lower first_exercise_test_failure_rate (8.70% vs 8.96%), but because the arms differ in CTA label, media asset, and played window, no single element can be credited. The result supports choosing ad_207 as the rollout-ready creative; it does not tell us which specific change drove the lift.",
+  "control": "ad_207 as it runs today: video with presenter seated at desk with open laptop (ad-limit_862 pass), caption 'Open the assigned starter repository, run the tests, then submit your first review.', CTA 'Sign Up', played window 0.00\u20133.00s.",
+  "treatment": "ad_207 with one change: replace the first sentence of the caption with 'Run the tests in the assigned starter repository, then submit your first review.' \u2014 leading with the action verb instead of the location. CTA remains 'Sign Up', video and all other elements unchanged.",
+  "changed_element": "first sentence of the caption",
+  "held_fixed": [
+   "CTA label 'Sign Up'",
+   "video creative (ad_207 media asset)",
+   "eligible randomized audience",
+   "placement",
+   "offer and destination",
+   "ad-limit_862 creative rules",
+   "played window 0.00\u20133.00s"
+  ],
+  "success_rule": "cost_per_outcome on first_submitted_review_of_passing_agent_change is at or below $11.27 (the current ad_207 benchmark) with statistical confidence.",
+  "guardrail": "first_exercise_test_failure_rate must remain at or below 12%.",
+  "citations": [
+   {
+    "source_id": "ad_207",
+    "supports": "Rollout-ready creative: verified_pass on ad-limit_862, $11.27 cost_per_outcome, 8.70% failure rate, CTA 'Sign Up', caption copy."
+   },
+   {
+    "source_id": "ad_206",
+    "supports": "Excluded: verified_fail on ad-limit_861 (no open laptop visible in frames 0.00\u20132.90s), $15.26 cost_per_outcome."
+   },
+   {
+    "source_id": "ab-test_379",
+    "supports": "Full-version comparison; arms differ in CTA, media, and played window \u2014 no single-element attribution possible."
+   },
+   {
+    "source_id": "ad-limit_862",
+    "supports": "Creative rule pass for ad_207: presenter visibly at an open laptop, solo framing confirmed."
+   },
+   {
+    "source_id": "ad-limit_861",
+    "supports": "Creative rule fail for ad_206: no open laptop visible in front of presenter."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.94,
+  "input_tokens": 2361,
+  "output_tokens": 758,
+  "thinking_tokens": 0,
+  "total_tokens": 3119,
+  "attempts": 1,
+  "media": "",
+  "key": "76048672d4b93b9159cde83e",
+  "ts": "2026-12-13T08:32:56Z"
+ }
+}

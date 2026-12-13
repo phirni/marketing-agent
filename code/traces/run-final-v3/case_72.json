@@ -1,0 +1,138 @@
+{
+ "case_id": "case_72",
+ "request": {
+  "case_id": "case_72",
+  "campaign_id": "campaign_19",
+  "question": "Can we use Meesho to set an engagement target for the next creative test? Which client spend still makes sense for first paid delivered eligible app orders? Use delivery_1984 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-21",
+  "decision_deadline": "2026-11-24",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_85",
+   "scope_id": "scope_1097",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1981"
+   ],
+   "spend": 768.74,
+   "outcome_reports": [
+    "outcome-report_4163"
+   ],
+   "outcomes": 147,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2047"
+   ],
+   "sec": [
+    14,
+    224
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1912219996357676,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_86",
+   "scope_id": "scope_1097",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1982"
+   ],
+   "spend": 768.74,
+   "outcome_reports": [
+    "outcome-report_4165"
+   ],
+   "outcomes": 119,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2048"
+   ],
+   "sec": [
+    28,
+    406
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.15479876160990713,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_86",
+   "scope_id": "scope_1098",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1983"
+   ],
+   "spend": 905.38,
+   "outcome_reports": [
+    "outcome-report_4167"
+   ],
+   "outcomes": 217,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2049"
+   ],
+   "sec": [
+    63,
+    819
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.23967836709447968,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_86",
+   "scope_id": "scope_1098",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_85",
+   "scope_id": "scope_1097",
+   "usd": 120.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_85@scope_1097: $120 stopped by budget",
+  "ad_86@scope_1097: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_85\", \"B: ad_85 with a line borrowing the peer's angle: \\u201cAnother reason to try Meesho?\\u201d\"], \"varied\": [\"first line of the copy (peer-inspired)\"], \"held_fixed\": [\"audience\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Set the target from the client's own control arm, not the peer extract. Switch to B only if cost per first paid delivered eligible app order falls and first order delivery failure rate stays <= 10% after both arms settle.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"ad_85 is the stronger performer at $5.23 per first paid delivered eligible app order vs ad_86's $6.46, and its delivery failure rate (6.25%) is well within the 10% guardrail. Run a creative test on ad_85's first sentence, borrowing the emoji-led benefit-listing format from peer ad_91 (delivery_1984) to see if a more engaging opening lifts engagement and lowers cost per outcome.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The only evidence is that ad_85 outperforms ad_86 on cost per outcome ($5.23 vs $6.46) and both clear the delivery-failure guardrail. The peer Meesho data (delivery_1984) is not a benchmark \\u2014 it is a different brand with different goals and measurement.\", \"control\": \"ad_85: copy \\\"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\\\"; CTA \\\"Shop Now\\\"; media image.\", \"treatment\": \"ad_85 with the first sentence replaced: \\\"\\ud83d\\udecd\\ufe0f New to Flipkart? Get exclusive first-order deals! \\u2705 Easy shopping \\u2705 Fast delivery to your PIN code.\\\"; CTA \\\"Shop Now\\\"; media image unchanged.\", \"changed_element\": \"first sentence of the copy\", \"held_fixed\": [\"CTA label (Shop Now)\", \"media image\", \"second sentence of copy (\\\"Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\\\")\", \"offer terms\", \"ad_85 in scope_1097 placement\"], \"success_rule\": \"Cost per first paid delivered eligible app order drops below $5.23 (ad_85's current rate) with statistical confidence.\", \"guardrail\": \"First-order delivery failure rate must remain at or below 10%.\", \"citations\": [{\"source_id\": \"ad_85\", \"supports\": \"Current control copy and $5.23 cost per outcome baseline\"}, {\"source_id\": \"ad_86\", \"supports\": \"Comparison ad at $6.46 cost per outcome; ad_85 is the stronger performer\"}, {\"source_id\": \"ad_91\", \"supports\": \"Peer creative format inspiration: emoji-led opening question, benefit list with checkmarks and icons (\\ud83d\\ude9a Free Delivery, \\ud83d\\udcb8 Cash-on-delivery, \\u21a9\\ufe0f Easy returns)\"}, {\"source_id\": \"delivery_1984\", \"supports\": \"Reference extract confirming ad_91's engagement metrics (7868 interactions, 154 outcomes) \\u2014 peer data only, not a benchmark\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

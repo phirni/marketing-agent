@@ -1,0 +1,49 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_181",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Keep the added opening line 'See how the clip sits around your ear before choosing a pair.' in California. This edit reduced cost_per_outcome from $10.28 to $5.87 (\u221243%) while return rate improved from 9.32% to 8.74%, both within limits.",
+    "reference": "ab-test_479: ad_181 achieved $5.87/outcome vs ad_117 $10.28/outcome; return rates 8.74% vs 9.32%, both \u226410%.",
+    "source_id": "ab-test_479",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly the opening line. Primary metric (cost_per_outcome) improved 43% and secondary limit (return_rate \u226410%) met in both arms. Result directly supports applying this edit."
+   },
+   {
+    "ad_variant_id": "ad_117",
+    "element": "Opening line (absent)",
+    "proposed_change": "Add the opening line 'See how the clip sits around your ear before choosing a pair.' to ad_117's copy to match ad_181's winning variant before the next flight.",
+    "reference": "ad_117 copy currently starts with 'Curious what open-ear clips look like on?' without the preview hook.",
+    "source_id": "ab-test_479",
+    "support": "established",
+    "support_note": "The A/B test isolated this single element change and showed a 43% cost reduction with return rate within limits. Applying the same edit to ad_117 is directly supported by the completed comparison."
+   },
+   {
+    "ad_variant_id": "ad_181",
+    "element": "CTA label",
+    "proposed_change": "No change needed. 'Shop now' CTA was held fixed across both arms and did not confound the result.",
+    "reference": "Both arms used 'Shop now'; held fixed per ab-test_479.",
+    "source_id": "ab-test_479",
+    "support": "established",
+    "support_note": "CTA was not varied, so no evidence supports changing it. Retain as-is."
+   }
+  ],
+  "proposed_test": null,
+  "answer_note": "Yes, the team can apply the proposed creative edit in California before the next flight. The completed A/B test (ab-test_479) isolated the addition of the opening line 'See how the clip sits around your ear before choosing a pair.' and showed a 43% reduction in cost_per_outcome ($10.28 \u2192 $5.87) with the return rate at 8.74%, well within the \u226410% secondary limit. The edit is established and ready to deploy. Today's allocation ($150 to ad_181 in scope_227) remains unchanged."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.59,
+  "input_tokens": 1395,
+  "output_tokens": 726,
+  "thinking_tokens": 0,
+  "total_tokens": 2121,
+  "attempts": 1,
+  "media": "",
+  "key": "a953e0ec9226329c18348c8c",
+  "ts": "2026-12-13T08:37:12Z"
+ }
+}

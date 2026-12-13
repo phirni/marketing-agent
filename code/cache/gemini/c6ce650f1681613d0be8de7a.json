@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The delivery_2207 benchmark is not usable because its outcome metrics (landing_engaged_session, landing_page_session) do not match the client's objective (retained_eligible_coastal_collection_order). ad_123 is the only ad in scope and is already allocated at $155; no reallocation is possible today. A test of the first sentence of ad_123's copy is the next step to improve net_value on retained eligible Coastal Collection orders.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract (delivery_2207) reports landing-page engagement metrics, not retained eligible Coastal Collection orders, so it cannot serve as a benchmark for the client's objective. ad_124 is not in scope and cannot be compared as a full-version alternative.",
+  "control": "ad_123: copy \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_123 with the first sentence of the copy changed to: \"Coastal Collection just dropped \u2014 Bose Sport Open Earbuds are here.\" The remaining copy (\"Check availability for Bose Sport Open Earbuds in the Coastal Collection.\"), CTA (\"Shop Now\"), and media (image) stay identical.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media type (image)",
+   "product (Bose Sport Open Earbuds)",
+   "Coastal Collection framing",
+   "ad placement (scope_1258)"
+  ],
+  "success_rule": "Higher net_value on retained_eligible_coastal_collection_order (paid, fulfilled orders after returns) for the treatment vs. control.",
+  "guardrail": "coastal_collection_return_rate <= 8% for the treatment.",
+  "citations": [
+   {
+    "source_id": "delivery_2207",
+    "supports": "Reference extract confirms ad_123 copy, CTA, and impression/click data but reports only landing_engaged_session and landing_page_session outcomes, not retained eligible Coastal Collection orders."
+   },
+   {
+    "source_id": "outcome-report_4637",
+    "supports": "Confirms the reference extract's outcome is landing_engaged_session (728), not the client's objective metric."
+   },
+   {
+    "source_id": "outcome-report_4638",
+    "supports": "Confirms the reference extract's denominator is landing_page_session (13566), not retained eligible orders."
+   },
+   {
+    "source_id": "ad_123",
+    "supports": "Current ad copy, CTA, and media type used as the control baseline."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.44,
+  "input_tokens": 1459,
+  "output_tokens": 589,
+  "thinking_tokens": 0,
+  "total_tokens": 2048,
+  "attempts": 1,
+  "media": "",
+  "key": "c6ce650f1681613d0be8de7a",
+  "ts": "2026-12-13T08:32:24Z"
+ }
+}

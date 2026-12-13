@@ -1,0 +1,73 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_132",
+    "element": "copy",
+    "proposed_change": "Keep copy exactly as-is: '3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads'. This is the only copy that passes the views-without-conversions theme_match rule.",
+    "reference": "Creative observation: theme_match 'views-without-conversions creative and copy' -> pass: The copy explicitly states '3M+ views and no conversions?', which directly matches the required 'views-without-conversions' message.",
+    "source_id": "case_64",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_132 copy passes the creative rule while ad_131 copy fails. ad_132 is the only eligible ad and meets the secondary limit (6.35% <= 10%)."
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "element": "CTA",
+    "proposed_change": "Keep CTA 'Try the campaign exercise' visible. It is action-oriented and consistent with the sandbox-exercise theme of the copy.",
+    "reference": "ad_132 CTA listed as 'Try the campaign exercise'",
+    "source_id": "case_64",
+    "support": "hypothesis",
+    "support_note": "No completed comparison varied the CTA independently. A test swapping CTA text (e.g., 'Learn More' vs. 'Try the campaign exercise') on ad_132 would establish whether the current CTA drives lower cost_per_outcome."
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "element": "media_image",
+    "proposed_change": "Keep the media image visible. It passed the side-by-side theme_match check alongside the copy.",
+    "reference": "Creative observation: ad_132 verified_pass on theme_match",
+    "source_id": "case_64",
+    "support": "established",
+    "support_note": "The full creative (copy + image) for ad_132 passed the views-without-conversions theme_match rule in the side-by-side comparison."
+   },
+   {
+    "ad_variant_id": "ad_131",
+    "element": "copy",
+    "proposed_change": "Do not fund. Copy 'New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.' fails the views-without-conversions creative rule. If repurposed, rewrite to lead with the views-without-conversions scenario before any draft-to-publish language.",
+    "reference": "Creative observation: theme_match fail \u2014 copy focuses on onboarding and general waste, not the specific 'views-without-conversions' scenario.",
+    "source_id": "case_64",
+    "support": "established",
+    "support_note": "Side-by-side comparison explicitly failed ad_131 on the creative rule. It is ineligible for placement approval regardless of performance."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_132_current: copy '3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads' + CTA 'Try the campaign exercise'",
+    "ad_132_cta_swap: same copy + CTA 'Learn More'"
+   ],
+   "varied": [
+    "CTA text"
+   ],
+   "held_fixed": [
+    "copy text",
+    "media image",
+    "scope_1089 placement",
+    "budget per ad"
+   ],
+   "decision_rule": "Fund the arm with lower cost_per_outcome on verified_first_sandbox_campaign_published, provided first_sandbox_publish_failure_rate stays <= 10%. If both arms meet the secondary limit, prefer the arm with lower cost_per_outcome; if difference is within 5%, retain current CTA for simplicity."
+  },
+  "answer_note": "Fund ad_132 only \u2014 it is the sole eligible ad passing the views-without-conversions creative rule (verified_pass) and its first_sandbox_publish_failure_rate of 6.35% is within the 10% secondary limit. Keep all three visible elements: the copy ('3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads'), the CTA ('Try the campaign exercise'), and the media image. The draft-to-publish step should NOT appear before the high-level benefit: ad_131's copy leads with onboarding/draft-to-publish language and fails the creative rule, while ad_132's copy leads with the specific views-without-conversions pain point and passes. Leading with the benefit (the problem) before any process language is the pattern that satisfies the placement approval requirement. No budget reallocation is proposed; today's $120 allocation to ad_132 in scope_1089 stands."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.36,
+  "input_tokens": 1125,
+  "output_tokens": 1127,
+  "thinking_tokens": 0,
+  "total_tokens": 2252,
+  "attempts": 1,
+  "media": "",
+  "key": "bb579ff151ca346fcaa99706",
+  "ts": "2026-12-13T08:25:47Z"
+ }
+}

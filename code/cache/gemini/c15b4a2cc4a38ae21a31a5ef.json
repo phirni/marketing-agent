@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_200",
+    "element": "creative_version",
+    "proposed_change": "Keep ad_200 as the only buyable version. It passes all creative rules (ad-limit_819) and is the sole eligible candidate in scope_1094. ad_201 is excluded on two rule failures.",
+    "reference": "ad_200 verified_pass on ad-limit_819: forward-facing footage pass, training caption pass, no fit-only side profile pass. ad_201 verified_fail on ad-limit_820: training caption fail, fit-only side profile fail.",
+    "source_id": "ab-test_71",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_71 confirms ad_200 is eligible and ad_201 is excluded. ad_200 is the only version that can go live today."
+   },
+   {
+    "ad_variant_id": "ad_200",
+    "element": "on-screen_text",
+    "proposed_change": "Edit the on-screen caption from 'Signed up for a 5K with my runner sister... accidentally joined training camp' to a non-training framing (e.g., 'Signed up for a 5K with my runner sister... accidentally joined a workout challenge') to reduce training-caption risk while preserving the narrative hook.",
+    "reference": "ad_200 observation at 0.40-4.40s: on-screen text reads 'Signed up for a 5K with my runner sister... accidentally joined training camp'. ad-limit_819 passed this, but ad_201 failed the same rule when no training caption was present, suggesting the rule is sensitive to training-related text. A non-training variant could broaden compliance.",
+    "source_id": "ad_200",
+    "support": "hypothesis",
+    "support_note": "No completed test varied only the on-screen caption text. A/B test needed: two arms of ad_200, one with current caption, one with non-training caption, all else fixed, measured on cost_per_outcome with return_rate <=10%."
+   },
+   {
+    "ad_variant_id": "ad_200",
+    "element": "video_segment_556",
+    "proposed_change": "Extend or re-edit the 1.68-3.24s segment (video-segment_556) which drives the highest CTA clicks (82) relative to its play window. Consider adding a product close-up or fit shot here to capitalize on peak engagement.",
+    "reference": "video-segment_556 (1.68-3.24s): plays 10708->8404, CTA clicks 82 \u2014 highest click count of any segment in ad_200.",
+    "source_id": "ad_200",
+    "support": "hypothesis",
+    "support_note": "No completed comparison tested a different creative in this segment window. A/B test needed: current ad_200 vs. variant with enhanced mid-roll visual, same audience/placement/offer/CTA, measured on cost_per_outcome with return_rate <=10%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_200 as-is (current on-screen caption 'Signed up for a 5K with my runner sister... accidentally joined training camp')",
+    "Arm B: ad_200 with edited on-screen caption replacing 'training camp' with 'workout challenge' \u2014 all other visual, audio, copy, CTA, offer, destination unchanged"
+   ],
+   "varied": [
+    "on-screen caption text (training-related wording vs. non-training wording)"
+   ],
+   "held_fixed": [
+    "audience (same eligible randomized California open-ear cohort)",
+    "placement (scope_1094)",
+    "offer and destination",
+    "CTA ('Shop now')",
+    "ad copy ('See how JBL Soundgear Clips sit on the ear during an everyday workout.')",
+    "video footage and audio",
+    "delivery dates",
+    "budget allocation ($150 to ad_200)"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on retained_eligible_soundgear_clips_order. Arm B wins if cost_per_outcome is lower than Arm A AND eligible_soundgear_clips_return_rate <=10%. If Arm B fails either threshold, keep Arm A unchanged. If Arm B passes, roll out Arm B creative."
+  },
+  "answer_note": "Only ad_200 can go live today \u2014 it is the sole eligible candidate in scope_1094 (verified_pass on ad-limit_819). ad_201 is excluded despite a lower cost_per_outcome ($9.94 vs $13.45) because it fails two creative rules: no training caption detected in its played window (31.70-35.80s) and a fit-only side profile appears at 33.45-35.20s. The completed trial (ab-test_71) compared the full presentation of each version across the same audience, placement, and offer; it established that ad_200 is buyable and ad_201 is not, but it did not isolate a single creative element as the driver of the cost difference (trust check flagged full_version comparison). The proposed A/B test varies only the on-screen caption wording on the rollout-ready ad_200 to test whether removing training-related language from the caption improves or degrades cost_per_outcome while keeping return rate under 10%."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.61,
+  "input_tokens": 2136,
+  "output_tokens": 1190,
+  "thinking_tokens": 0,
+  "total_tokens": 3326,
+  "attempts": 1,
+  "media": "",
+  "key": "c15b4a2cc4a38ae21a31a5ef",
+  "ts": "2026-12-13T08:25:56Z"
+ }
+}

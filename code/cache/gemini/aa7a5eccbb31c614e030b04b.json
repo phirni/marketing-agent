@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Best Buy's delivery_2290 cannot set an engagement target because its outcome metrics (engagement_interaction, fulfilled_garmin_unit) are not comparable to the client's net_fulfilled_featured_apple_unit (benchmark usable: no). The peer's gift-giving framing is a useful creative direction to test against ad_09's current product-first copy.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The Best Buy peer data (delivery_2290) is not a benchmark for the client's net_fulfilled_featured_apple_unit metric. ad_09 currently outperforms ad_11 on cost-per-outcome ($3.74 vs $4.67) and late_gift_fulfillment_rate (2.70% vs 4.00%), but this is an internal comparison, not a test of the peer-inspired change.",
+  "control": "ad_09: copy \"Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_09 with first sentence of copy changed to: \"When you give an Apple Watch, they get new ways to stay connected and healthy. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\"; CTA \"Shop Now\"; media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA (Shop Now)",
+   "media image",
+   "offer terms (save 5% with Target Circle Card)",
+   "restrictions and details line",
+   "availability line"
+  ],
+  "success_rule": "Treatment achieves a lower cost per net_fulfilled_featured_apple_unit than $3.74 (ad_09's current rate) with statistical confidence.",
+  "guardrail": "late_gift_fulfillment_rate must remain at or below 6%.",
+  "citations": [
+   {
+    "source_id": "delivery_2290",
+    "supports": "Peer ad_10 (Best Buy) uses gift-giving framing: 'When you give a Garmin, they get new ways to track their health and wellness.' This framing inspired the treatment's gift-oriented first sentence."
+   },
+   {
+    "source_id": "ad_09",
+    "supports": "Current control copy and performance baseline: $3.74/outcome, 2.70% late_gift_fulfillment_rate."
+   },
+   {
+    "source_id": "outcome-report_4809",
+    "supports": "Best Buy engagement_interaction metric (3072) is not comparable to client's net_fulfilled_featured_apple_unit; benchmark unusable."
+   },
+   {
+    "source_id": "outcome-report_4810",
+    "supports": "Best Buy fulfilled_garmin_unit metric (108) is not comparable to client's net_fulfilled_featured_apple_unit; benchmark unusable."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.65,
+  "input_tokens": 1587,
+  "output_tokens": 640,
+  "thinking_tokens": 0,
+  "total_tokens": 2227,
+  "attempts": 1,
+  "media": "",
+  "key": "aa7a5eccbb31c614e030b04b",
+  "ts": "2026-12-13T08:37:31Z"
+ }
+}

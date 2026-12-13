@@ -1,0 +1,57 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The Nashik pilot's $4.35 vs $7.34 cost-per-outcome gap cannot be credited to the new opening line because the assignment is not clean (refill delivery under the treatment label, no cross-list receipt or shopper key signed off). Reserve the next slot for a clean A/B test of the opening line; do not fund either supplied caption until signed storefront artwork clearance is obtained \u2014 the current artwork displays a Sambhajinagar address, not the Nashik address, and the CTA reads 'Learn more' instead of the supplied CTA, so both captions would fail creative rules as-is.",
+  "what_comparison_supports": "The completed comparison (ab-test_52) shows ad_167 at $4.35/outcome vs ad_71 at $7.34/outcome with both arms meeting the invalid_campaign_code_rate guardrail (8.41% and 9.17% respectively). However, the assignment is not clean \u2014 a refill delivery ran under the treatment label with separate scope, and no cross-list receipt or shopper key has been signed off \u2014 so the difference cannot be attributed to the added opening line. The comparison supports only that a whole-version difference exists between the two deliveries, not that the copy change caused it.",
+  "control": "ad_71: copy 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.'; CTA 'Learn more'; same media image.",
+  "treatment": "ad_167: copy 'Visit the Panchvati parlour in Nashik for this campaign.\\nIn Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.'; CTA 'Learn more'; same media image. One added opening line before the existing copy.",
+  "changed_element": "First sentence of the copy \u2014 adds 'Visit the Panchvati parlour in Nashik for this campaign.' before the original first sentence.",
+  "held_fixed": [
+   "Media image (same storefront graphic)",
+   "CTA label ('Learn more')",
+   "Original body copy (second sentence unchanged)",
+   "Offer terms (eligibility, number of lines, price, quantity)",
+   "Market (Nashik)",
+   "Channel",
+   "Delivery dates"
+  ],
+  "success_rule": "cost_per_outcome on verified_eligible_in_store_purchase is lower for the treatment (ad_167) than for the control (ad_71) at statistical significance, with assignment confirmed clean.",
+  "guardrail": "invalid_campaign_code_rate <= 10% for both arms.",
+  "citations": [
+   {
+    "source_id": "ab-test_52",
+    "supports": "Completed comparison showing $4.35 vs $7.34 per outcome but assignment not clean (refill delivery under treatment label, no cross-list receipt key)."
+   },
+   {
+    "source_id": "ad_167",
+    "supports": "Treatment ad copy with added opening line; creative observations show Sambhajinagar address on artwork and CTA mismatch."
+   },
+   {
+    "source_id": "ad_71",
+    "supports": "Control ad copy; creative observations show Sambhajinagar address on artwork and CTA mismatch."
+   },
+   {
+    "source_id": "ad-limit_704",
+    "supports": "Creative rule failures for ad_167: wrong address (Sambhajinagar not Nashik), supplied caption not found on image, CTA mismatch."
+   },
+   {
+    "source_id": "ad-limit_703",
+    "supports": "Creative rule failures for ad_71: wrong address (Sambhajinagar not Nashik), CTA mismatch; supplied caption text passes."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.83,
+  "input_tokens": 2431,
+  "output_tokens": 783,
+  "thinking_tokens": 0,
+  "total_tokens": 3214,
+  "attempts": 1,
+  "media": "",
+  "key": "af4df9fffb0515e50725adef",
+  "ts": "2026-12-13T08:25:30Z"
+ }
+}

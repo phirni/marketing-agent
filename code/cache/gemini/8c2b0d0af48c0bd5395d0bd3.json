@@ -1,0 +1,57 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_200 is the only rollout-ready version (ad_201 fails two creative rules: no training caption and a side-profile shot at 33.45\u201335.20s). The completed trial shows ad_201's full version achieved $9.94/outcome vs ad_200's $13.45, but because the arms differ across the entire presentation and played window, only the whole-version difference is credited. Launch a follow-up A/B test on ad_200's caption copy to test whether a style-and-look framing (inspired by peer ad_119) can improve cost_per_outcome while keeping the required training caption intact.",
+  "what_comparison_supports": "The full-version comparison (ab-test_71) supports that ad_201's complete presentation (different video window 31.70\u201335.80s, different scene composition) delivered a lower cost_per_outcome ($9.94 vs $13.45) with a compliant return rate (6.35% vs 6.67%). Because the arms show entirely different presentations and played windows, no single element (scene order, text, or caption) can be credited in isolation.",
+  "control": "ad_200 as it runs today: video 0.40\u20134.40s, caption 'See how JBL Soundgear Clips sit on the ear during an everyday workout.', CTA 'Shop now', on-screen text 'Signed up for a 5K with my runner sister... accidentally joined training camp', three_quarter/toward_camera footage throughout.",
+  "treatment": "ad_200 with one change: replace the first sentence of the caption from 'See how JBL Soundgear Clips sit on the ear during an everyday workout.' to 'Open-ear and on-trend. See how JBL Soundgear Clips sit on the ear during an everyday workout.' All video footage, on-screen text, CTA, placement, audience, offer, and destination remain identical.",
+  "changed_element": "The first sentence of the caption copy",
+  "held_fixed": [
+   "CTA label 'Shop now'",
+   "Video footage and scene order (0.40\u20134.40s three_quarter/toward_camera)",
+   "On-screen text 'Signed up for a 5K with my runner sister... accidentally joined training camp'",
+   "Audience (eligible randomized California open-ear)",
+   "Placement (California open-ear)",
+   "Offer and destination",
+   "Creative rules ad-limit_819 (forward-facing footage, training caption present, no fit-only side profile)"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_soundgear_clips_order is at least 20% lower than the $13.45 baseline with statistical significance",
+  "guardrail": "eligible_soundgear_clips_return_rate <= 10%",
+  "citations": [
+   {
+    "source_id": "ad_200",
+    "supports": "Control creative: verified_pass on all three creative rules; $13.45/outcome baseline; on-screen training caption at 0.40\u20134.40s; three_quarter footage throughout"
+   },
+   {
+    "source_id": "ad_201",
+    "supports": "Excluded version: fails onscreen_text_present 'training caption' and visual_absent 'fit-only side profile' (side_profile at 33.45\u201334.70s, 34.70\u201335.20s); cannot go live"
+   },
+   {
+    "source_id": "ab-test_71",
+    "supports": "Completed full-version comparison: ad_201 $9.94/outcome vs ad_200 $13.45/outcome; both arms meet return-rate guardrail; scope is full_version so no single element credited"
+   },
+   {
+    "source_id": "ad_119",
+    "supports": "Peer framing idea: 'Open-ear and on-trend' style-and-look angle borrowed as framing inspiration (not offer or claim)"
+   },
+   {
+    "source_id": "ad-limit_819",
+    "supports": "Creative rules that must remain satisfied: forward-facing footage, training caption present, no fit-only side profile"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.57,
+  "input_tokens": 2618,
+  "output_tokens": 909,
+  "thinking_tokens": 0,
+  "total_tokens": 3527,
+  "attempts": 1,
+  "media": "",
+  "key": "8c2b0d0af48c0bd5395d0bd3",
+  "ts": "2026-12-13T08:25:53Z"
+ }
+}

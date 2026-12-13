@@ -1,0 +1,106 @@
+{
+ "case_id": "case_81",
+ "request": {
+  "case_id": "case_81",
+  "campaign_id": "campaign_26",
+  "question": "Can we commit the last $155 today? The client needs net contribution from retained Coastal Collection orders and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-17",
+  "decision_deadline": "2026-06-20",
+  "budget_usd": "155",
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": "42.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {
+  "*": 42.0
+ },
+ "shared_caps": [],
+ "min_outcomes": 10,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_123",
+   "scope_id": "scope_355",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_853"
+   ],
+   "spend": 96.14,
+   "outcome_reports": [
+    "outcome-report_1720"
+   ],
+   "outcomes": 21,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_922"
+   ],
+   "sec": [
+    4,
+    72
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 8.174121073434575,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_124",
+   "scope_id": "scope_355",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": "ad-limit_75",
+   "pair_cap": 77.0,
+   "deliveries": [
+    "delivery_854"
+   ],
+   "spend": 96.14,
+   "outcome_reports": [
+    "outcome-report_1718"
+   ],
+   "outcomes": 12,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_923"
+   ],
+   "sec": [
+    6,
+    103
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 4.242354899105472,
+   "notes": []
+  }
+ ],
+ "excluded": [],
+ "allocations": [
+  {
+   "ad_id": "ad_123",
+   "scope_id": "scope_355",
+   "usd": 155.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_123@scope_355: $155 stopped by budget",
+  "ad_124@scope_355: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}"
+ ]
+}

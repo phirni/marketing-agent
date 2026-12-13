@@ -1,0 +1,44 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep the current allocation (ad_46 $70, ad_47 $35, $15 unallocated) and submit the pending test for approval. The $120 remaining budget is already reflected in today's fixed allocation; no additional budget decision is needed today.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The draft creative question about whether the sizing guide should show its audience more explicitly is untested; a controlled A/B test is needed to determine whether adding an explicit audience cue to ad_47's copy improves cost per unique confirmed AI factory guide download.",
+  "control": "ad_47 as currently running: copy 'Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.' CTA 'Download' media image.",
+  "treatment": "ad_47 with first sentence changed to: 'Infrastructure teams sizing their next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.' CTA 'Download' media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label ('Download')",
+   "media image",
+   "second sentence of copy",
+   "ad_46 copy and creative",
+   "shared cap amount",
+   "objective (cost_per_outcome on unique_confirmed_ai_factory_guide_download)"
+  ],
+  "success_rule": "Switch to the treatment if cost_per_outcome on unique_confirmed_ai_factory_guide_download is lower for the treatment than the control at statistical significance (p < 0.05).",
+  "guardrail": "failed_guide_delivery_rate must remain at or below 8% for the treatment variant.",
+  "citations": [
+   {
+    "source_id": "ad_47",
+    "supports": "Current copy targets 'infrastructure team' only in the second sentence; the first sentence ('Sizing your next AI deployment?') does not name an audience explicitly, which is the draft creative question."
+   },
+   {
+    "source_id": "ad_46",
+    "supports": "ad_46 achieves lower cost_per_outcome ($4.83 vs $6.45) and lower failed_guide_delivery_rate (3.03% vs 5.26%), serving as the control baseline for the test."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.57,
+  "input_tokens": 1388,
+  "output_tokens": 488,
+  "thinking_tokens": 0,
+  "total_tokens": 1876,
+  "attempts": 1,
+  "media": "",
+  "key": "800db09e9d8e5c8e8f3b14d7",
+  "ts": "2026-12-13T08:43:34Z"
+ }
+}

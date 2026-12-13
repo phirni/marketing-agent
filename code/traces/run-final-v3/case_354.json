@@ -1,0 +1,167 @@
+{
+ "case_id": "case_354",
+ "request": {
+  "case_id": "case_354",
+  "campaign_id": "campaign_12",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for attended qualified demos? Use delivery_2199 as the reference extract for this review. Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-17",
+  "decision_deadline": "2026-01-21",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "20"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_54",
+   "scope_id": "scope_1251",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2199"
+   ],
+   "spend": 372.48,
+   "outcome_reports": [],
+   "outcomes": null,
+   "outcome_status": "unavailable",
+   "secondary_reports": [],
+   "sec": [
+    null,
+    null
+   ],
+   "sec_status": "unavailable",
+   "meets_limit": null,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_54",
+   "scope_id": "scope_1252",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2196"
+   ],
+   "spend": 394.4,
+   "outcome_reports": [
+    "outcome-report_4614"
+   ],
+   "outcomes": 80,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2230"
+   ],
+   "sec": [
+    28,
+    152
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.20283975659229211,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_55",
+   "scope_id": "scope_1252",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2197"
+   ],
+   "spend": 394.4,
+   "outcome_reports": [
+    "outcome-report_4616"
+   ],
+   "outcomes": 64,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2231"
+   ],
+   "sec": [
+    32,
+    204
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.16227180527383367,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_55",
+   "scope_id": "scope_1253",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2198"
+   ],
+   "spend": 464.52,
+   "outcome_reports": [
+    "outcome-report_4618"
+   ],
+   "outcomes": 120,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2232"
+   ],
+   "sec": [
+    34,
+    190
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.25833118057349524,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_54",
+   "scope_id": "scope_1251",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_55",
+   "scope_id": "scope_1253",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_54",
+   "scope_id": "scope_1252",
+   "usd": 130.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_54@scope_1252: $130 stopped by budget",
+  "ad_55@scope_1252: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Keep ad_54 running in scope_1252 at $130 \\u2014 it is the lower-cost-per-outcome ad ($4.93 vs $6.16) with a no-show rate (18.42%) inside the 20% guardrail. The delivery_2199 benchmark is not usable because its outcome is outbound_click, not attended_qualified_token_spend_demo; launch a test on the first sentence of ad_54's copy to see whether a stronger opening can close the cost gap with ad_55 while holding the no-show rate.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The reference extract delivery_2199 reports outbound_click (536 clicks), which is a different metric from the client's primary outcome (attended_qualified_token_spend_demo), so it cannot serve as a benchmark for cost_per_outcome. The only usable comparison is the within-scope_1252 contrast between ad_54 and ad_55, which supports a whole-version difference: ad_54 achieves a lower cost per outcome ($4.93 vs $6.16) but a higher no-show rate (18.42% vs 15.69%). No single element can be credited from that full-version comparison.\", \"control\": \"ad_54 (image): copy \\\"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\\\"; CTA \\\"Learn More\\\"; media image.\", \"treatment\": \"ad_54 (image): copy with first sentence changed to \\\"Finance teams need visibility into every AI dollar. See how Ramp Token Spend Management helps trace costs to the people and projects behind them.\\\"; CTA \\\"Learn More\\\"; media image.\", \"changed_element\": \"first sentence of the copy\", \"held_fixed\": [\"CTA label (Learn More)\", \"media image\", \"second sentence of copy (\\\"See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\\\")\", \"scope (scope_1252)\", \"offer terms\"], \"success_rule\": \"Treatment achieves cost_per_outcome on attended_qualified_token_spend_demo at or below $4.93 (ad_54's current rate), justifying a switch.\", \"guardrail\": \"qualified_demo_no_show_rate must remain at or below 20%.\", \"citations\": [{\"source_id\": \"ad_54\", \"supports\": \"Current copy, CTA, and performance: 80 outcomes at $4.93 each, 18.42% no-show rate\"}, {\"source_id\": \"ad_55\", \"supports\": \"Comparison ad: 64 outcomes at $6.16 each, 15.69% no-show rate; whole-version difference only\"}, {\"source_id\": \"delivery_2199\", \"supports\": \"Reference extract outcome is outbound_click (536), not attended_qualified_token_spend_demo \\u2014 benchmark not usable\"}, {\"source_id\": \"outcome-report_4620\", \"supports\": \"Confirms delivery_2199 outcome metric is outbound_click, not the client's primary outcome\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

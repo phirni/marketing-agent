@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_143",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Keep the opening line 'Check your dresser model before requesting the free anchoring kit.' as the lead sentence. This single edit reduced cost_per_outcome from $7.95 to $3.67 (\u221253.8%) while keeping kit_eligibility_rejection_rate at 11.02% (within \u226412% limit).",
+    "reference": "ab-test_539: Arm B (ad_143) added an opening line to the existing ad copy; all other elements held fixed. Result: $3.67/outcome vs $7.95/outcome.",
+    "source_id": "ab-test_539",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly one element (added opening line). Primary metric cost_per_outcome improved from $7.95 to $3.67. Secondary limit kit_eligibility_rejection_rate 11.02% \u2264 12% met."
+   },
+   {
+    "ad_variant_id": "ad_143",
+    "element": "Replication to other geographies",
+    "proposed_change": "Replicate ad_143's opening-line copy in other city/region scopes currently running ad_01 or similar control copy, to test whether the cost improvement generalizes beyond New York City.",
+    "reference": "ab-test_539 was run only in New York City on 2025-12-06. No evidence yet for other geos.",
+    "source_id": "ab-test_539",
+    "support": "hypothesis",
+    "support_note": "Test was geographically limited to NYC. To establish generalizability, run the same A/B (ad_01 vs ad_143) in at least one additional metro area with comparable audience size."
+   },
+   {
+    "ad_variant_id": "ad_01",
+    "element": "Ad copy (retire)",
+    "proposed_change": "Retire ad_01 from scope_127. Its cost_per_outcome ($7.95) is 2.17\u00d7 higher than ad_143 ($3.67) with no offsetting advantage on the secondary metric.",
+    "reference": "ab-test_539 head-to-head: ad_01 $7.95/outcome vs ad_143 $3.67/outcome at equal spend.",
+    "source_id": "ab-test_539",
+    "support": "established",
+    "support_note": "Completed comparison directly shows ad_01 is dominated by ad_143 on the primary metric with both arms meeting the secondary limit."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_01 copy (control) \u2014 'Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.'",
+    "Arm B: ad_143 copy (treatment) \u2014 'Check your dresser model before requesting the free anchoring kit.' + original body"
+   ],
+   "varied": [
+    "Opening line in ad copy (present vs absent)"
+   ],
+   "held_fixed": [
+    "Audience eligibility segment",
+    "Platform and placement (Instagram feed)",
+    "Media image asset",
+    "CTA label ('Learn More')",
+    "Offer (free anchoring kit)",
+    "Delivery dates",
+    "Total arm spend",
+    "Geography (new metro area, not NYC)"
+   ],
+   "decision_rule": "Adopt ad_143 copy in the new geography if cost_per_outcome is at least 20% lower than ad_01 AND kit_eligibility_rejection_rate \u2264 12%. If cost_per_outcome improvement is <20% or rejection rate exceeds 12%, retain ad_01 copy in that geography and investigate audience differences."
+  },
+  "answer_note": "The account team's claim is supported: adding the opening line 'Check your dresser model before requesting the free anchoring kit.' to the existing ad copy is the single creative edit credited for the improvement. The completed A/B test (ab-test_539) isolated this one change and showed a 53.8% reduction in cost_per_outcome ($7.95 \u2192 $3.67) with the secondary limit met (11.02% \u2264 12%). The claim can be repeated in other geographies, but a replication test is needed first since the original test was limited to New York City."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.76,
+  "input_tokens": 1238,
+  "output_tokens": 1082,
+  "thinking_tokens": 0,
+  "total_tokens": 2320,
+  "attempts": 1,
+  "media": "",
+  "key": "0d9c9258244d06d4f15b49e6",
+  "ts": "2026-12-13T08:38:24Z"
+ }
+}

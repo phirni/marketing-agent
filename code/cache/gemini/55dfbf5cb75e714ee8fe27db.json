@@ -1,0 +1,52 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep the current allocation (ad_135 $72, ad_136 $38, $15 unallocated) and submit the creative test for approval. The draft creative question about showing a passing test result before the demo preview is a valid single-element test on ad_135; once approved, run it as a controlled comparison.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test is awaiting approval. A future comparison would support a whole-version difference between showing a passing test result before the demo preview vs. the current ad_135 sequence, measured on cost_per_outcome for first_submitted_review_of_passing_agent_change.",
+  "control": "ad_135 as it runs now: video showing demo preview sequence with copy 'Run one prompt across multiple models. Pick the best output, then ship. Review your agent's work, faster. Review demos, not diffs.' and CTA 'Open the starter exercise'.",
+  "treatment": "Same ad_135 video but reorder the scene sequence so that a passing test result (green checkmark / 'All tests passed' screen) appears before the demo preview scene. Add one on-screen text line 'All tests passed' overlaid on the passing-result scene. All other copy, CTA, and scenes remain identical.",
+  "changed_element": "the order or timing of a scene inside the played window",
+  "held_fixed": [
+   "copy text",
+   "CTA label",
+   "media type (video)",
+   "ad_135 targeting scope_1381",
+   "offer terms",
+   "ad_136 unchanged"
+  ],
+  "success_rule": "cost_per_outcome on first_submitted_review_of_passing_agent_change is lower for the treatment than the control at statistical significance (p < 0.05).",
+  "guardrail": "first_exercise_test_failure_rate must remain at or below 12% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_135",
+    "supports": "Control ad copy, CTA, and media type; current cost_per_outcome $5.09 and failure rate 9.09%"
+   },
+   {
+    "source_id": "ad_136",
+    "supports": "Peer ad context; cost_per_outcome $8.15 and failure rate 10.47%"
+   },
+   {
+    "source_id": "TRUST CHECK",
+    "supports": "No completed comparison exists; test is awaiting approval"
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "No price, slot, or date given; no cost or timing claim made"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.64,
+  "input_tokens": 1419,
+  "output_tokens": 558,
+  "thinking_tokens": 0,
+  "total_tokens": 1977,
+  "attempts": 1,
+  "media": "",
+  "key": "55dfbf5cb75e714ee8fe27db",
+  "ts": "2026-12-13T08:26:19Z"
+ }
+}

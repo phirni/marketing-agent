@@ -1,0 +1,58 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_205 is the rollout-ready creative and can go live today at $7.87 per outcome with 0% misrouting. The completed comparison is full-version only (CTA, media asset, and played window all differ), so no single element can be credited; a controlled follow-up on the approved creative is needed to isolate one change.",
+  "what_comparison_supports": "The full-version comparison (ab-test_376) shows ad_205 outperformed ad_204 on cost_per_outcome ($7.87 vs $10.65) and both arms met the misrouting guardrail at 0%. Because the arms differ in CTA label, media asset, and played window simultaneously, the result supports only a whole-version difference; no single element (CTA, scene order, or copy) can be isolated as the driver.",
+  "control": "ad_205 as it runs today: video creative with CTA 'Sign Up', copy 'Use the assigned Stripe Payment Link to complete a test-mode checkout.', played window 21.00\u201325.80s showing a checkout form with placeholder text ('email@example.com', '1234 1234 1234 1234') and a payment-method list ('Card', 'AU BECS Direct Debit', 'WeChat', 'Alipay').",
+  "treatment": "ad_205 with one change: reorder the played window so the payment-method list (showing 'Card', 'AU BECS Direct Debit', 'WeChat', 'Alipay') appears first (21.00\u201323.00s) and the checkout form with placeholder text ('email@example.com', '1234 1234 1234 1234') appears second (23.00\u201325.80s). All other elements\u2014CTA 'Sign Up', copy line, visual content, placement, audience, offer, and destination\u2014remain identical to the control.",
+  "changed_element": "the order or timing of a scene inside the played window",
+  "held_fixed": [
+   "CTA label 'Sign Up'",
+   "copy 'Use the assigned Stripe Payment Link to complete a test-mode checkout.'",
+   "placement (US Eastern Payment Link)",
+   "audience (eligible randomized cohort)",
+   "offer and destination (assigned Stripe Payment Link, test-mode checkout)",
+   "readable example checkout visual (placeholder text 'email@example.com', '1234 1234 1234 1234')",
+   "visible payment-method list visual ('Card', 'AU BECS Direct Debit', 'WeChat', 'Alipay')",
+   "media type (video)"
+  ],
+  "success_rule": "cost_per_outcome on first_completed_assigned_test_mode_checkout is at least 10% lower than the control's $7.87 (i.e., \u2264 $7.08) with statistical significance at p < 0.05.",
+  "guardrail": "live_mode_misrouting_rate \u2264 2%.",
+  "citations": [
+   {
+    "source_id": "ab-test_376",
+    "supports": "Full-version comparison result: ad_205 $7.87/outcome vs ad_204 $10.65/outcome; both arms 0% misrouting; scope is full_version so no single element can be credited."
+   },
+   {
+    "source_id": "ad_205",
+    "supports": "Rollout-ready creative: 46 outcomes on $362.2 ($7.87 each); live_mode_misrouting_rate 0/220 = 0.00%; eligible."
+   },
+   {
+    "source_id": "ad_204",
+    "supports": "Excluded arm: creative rule fails on 'readable example checkout' and 'visible payment-method list'; 34 outcomes on $362.2 ($10.65 each)."
+   },
+   {
+    "source_id": "ad-limit_843",
+    "supports": "ad_205 passes both visual rules: checkout form with placeholder text at 21.00\u201325.80s and payment-method list ('Card', 'AU BECS Direct Debit', 'WeChat', 'Alipay') at 21.00\u201325.80s."
+   },
+   {
+    "source_id": "ad-limit_844",
+    "supports": "ad_204 fails both visual rules: no example checkout interface and no payment-method list visible in frames 20.70\u201324.50s."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.2,
+  "input_tokens": 2512,
+  "output_tokens": 1082,
+  "thinking_tokens": 0,
+  "total_tokens": 3594,
+  "attempts": 1,
+  "media": "",
+  "key": "d8b17f98dc67b3a448d9cbba",
+  "ts": "2026-12-13T08:32:34Z"
+ }
+}

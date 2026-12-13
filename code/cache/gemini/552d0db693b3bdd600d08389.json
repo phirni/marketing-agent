@@ -1,0 +1,76 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_165",
+    "element": "ad_copy_opening_line",
+    "proposed_change": "Keep the opening line \"Eligible adults can open the fantasy app to see the Battle Royale format.\" as the lead sentence in ad_165. This is the credited edit that drove cost_per_outcome from $6.75 to $3.25 (52% reduction) while rejection rate stayed under 5%.",
+    "reference": "ab-test_486: ad_165 (arm_02) added opening line + CTA change vs ad_63 control; $3.25 vs $6.75 per outcome; rejection 4.35% vs 3.66%.",
+    "source_id": "ab-test_486",
+    "support": "established",
+    "support_note": "Completed randomized test ab-test_486 changed two elements together (opening line added + CTA changed from 'Install Now' to 'Learn More'). The trust check explicitly states: 'credit only the whole version, not any single element.' The combined edit halved cost_per_outcome ($6.75 \u2192 $3.25) and kept rejection rate at 4.35% (\u22645%). The result is established for the full version; individual element attribution is not."
+   },
+   {
+    "ad_variant_id": "ad_165",
+    "element": "CTA_button",
+    "proposed_change": "Keep CTA 'Learn More' as part of the winning version. Do not revert to 'Install Now' without testing, since the trust check prohibits attributing the lift to either element alone.",
+    "reference": "ab-test_486 trust check: 'credit only the whole version, not any single element.'",
+    "source_id": "ab-test_486",
+    "support": "established",
+    "support_note": "Established as part of the full-version win. Cannot be isolated from the copy change."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "opening_line_copy",
+    "proposed_change": "Repeat the opening-line pattern (\"Eligible adults can open the fantasy app to see the Battle Royale format.\") in other DraftKings creatives within scope_183 or adjacent scopes targeting fantasy-sports audiences, to test whether the copy lift generalizes beyond the Battle Royale format angle.",
+    "reference": "ad_165 copy: 'Eligible adults can open the fantasy app to see the Battle Royale format.'",
+    "source_id": "ab-test_486",
+    "support": "hypothesis",
+    "support_note": "The winning edit was tested only on the 'Eligible adults exploring their first fantasy football app' audience in designated area A on Facebook feed. Generalization to other audiences, placements, or ad formats is untested. A new A/B test would be needed to establish it."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "CTA_style",
+    "proposed_change": "Test 'Learn More' vs 'Install Now' CTA in isolation (holding copy constant at ad_165's full copy) to determine whether the CTA change or the opening line drove the lift, enabling more precise replication.",
+    "reference": "ab-test_486 trust check: 'credit only the whole version, not any single element.'",
+    "source_id": "ab-test_486",
+    "support": "hypothesis",
+    "support_note": "The completed test confounded two changes. Isolating the CTA element would establish whether 'Learn More' alone contributes to the cost_per_outcome improvement or whether the opening line is the sole driver."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_165 full copy with CTA 'Learn More' (current winner)",
+    "Arm B: ad_165 full copy with CTA 'Install Now' (isolate CTA effect)"
+   ],
+   "varied": [
+    "CTA button text ('Learn More' vs 'Install Now')"
+   ],
+   "held_fixed": [
+    "ad copy (full ad_165 copy including opening line)",
+    "audience: 'Eligible adults exploring their first fantasy football app'",
+    "platform: Facebook feed",
+    "placement: designated area A",
+    "media image",
+    "offer",
+    "total arm spend"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on eligible_attributed_first_app_open. If Arm A (Learn More) achieves lower cost_per_outcome than Arm B (Install Now) at equal or lower spend, retain 'Learn More'. Secondary limit: install_eligibility_rejection_rate must remain \u22645% for the winning arm. If Arm B matches or beats Arm A on cost_per_outcome, the CTA is not the driver and the opening line alone is sufficient."
+  },
+  "answer_note": "The account team credits a single creative edit, but the completed test (ab-test_486) changed two elements simultaneously: (1) added the opening line 'Eligible adults can open the fantasy app to see the Battle Royale format.' and (2) changed CTA from 'Install Now' to 'Learn More'. The trust check explicitly states to credit only the whole version. What we CAN claim: the full ad_165 version (opening line + 'Learn More' CTA) reduced cost_per_outcome from $6.75 to $3.25 (52% improvement) with rejection rate 4.35% (within \u22645% limit). What we CANNOT claim: which of the two changes drove the lift. To repeat the win, keep the full ad_165 version intact. To isolate the driver for broader replication, run the proposed CTA-isolation test. The opening line's eligibility-priming language ('Eligible adults can open\u2026') is the most plausible mechanism given the audience already targets 'eligible adults,' but this remains a hypothesis until tested in isolation."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.95,
+  "input_tokens": 1272,
+  "output_tokens": 1256,
+  "thinking_tokens": 0,
+  "total_tokens": 2528,
+  "attempts": 1,
+  "media": "",
+  "key": "552d0db693b3bdd600d08389",
+  "ts": "2026-12-13T08:37:28Z"
+ }
+}

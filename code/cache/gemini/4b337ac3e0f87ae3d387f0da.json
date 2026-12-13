@@ -1,0 +1,58 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_153",
+    "element": "ad_copy",
+    "proposed_change": "Adopt ad_153's copy (adds opening line: \"Check your iPhone model before choosing a Stack Leatherette color.\") as the new creative for Mumbai before the next flight.",
+    "reference": "ab-test_89: ad_153 achieved $4.97/outcome vs ad_33's $8.17/outcome (39% lower cost_per_outcome) on identical spend ($686.16) and audience. However, eligible_case_return_rate is pending at cutoff, so the secondary limit (<=10%) is unconfirmed.",
+    "source_id": "ab-test_89",
+    "support": "hypothesis",
+    "support_note": "The completed A/B test changed exactly the ad copy (added opening line) and ad_153 won decisively on the primary metric (cost_per_outcome). But the secondary limit (eligible_case_return_rate <= 10%) is still pending for ad_153, so the recommendation cannot be marked established. A completed return-window measurement for ad_153 is needed to confirm the secondary limit before full rollout."
+   },
+   {
+    "ad_variant_id": "ad_33",
+    "element": "ad_copy",
+    "proposed_change": "Retain ad_33 copy as fallback until ad_153's return rate is confirmed. Current copy: \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\"",
+    "reference": "ab-test_89: ad_33 eligible_case_return_rate 54/618 = 8.74% (meets <=10%); $8.17/outcome.",
+    "source_id": "ab-test_89",
+    "support": "established",
+    "support_note": "ad_33 is the only variant with a confirmed secondary metric (8.74% <= 10%). It remains the safe default on today's fixed allocation ($150) until ad_153's return data clears."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_33 (control copy, no opening line) \u2014 current Mumbai creative",
+    "Arm B: ad_153 (added opening line \"Check your iPhone model before choosing a Stack Leatherette color.\") \u2014 proposed creative"
+   ],
+   "varied": [
+    "ad_copy: presence or absence of the opening line \"Check your iPhone model before choosing a Stack Leatherette color.\""
+   ],
+   "held_fixed": [
+    "audience eligibility (iPhone owners browsing Stack Leatherette colors)",
+    "platform and placement (Instagram feed, Mumbai)",
+    "media asset",
+    "offer",
+    "CTA label (None)",
+    "total arm spend",
+    "delivery dates"
+   ],
+   "decision_rule": "Adopt ad_153 copy if cost_per_outcome is at or below ad_33's AND eligible_case_return_rate for ad_153 is <= 10% after the return window closes. If ad_153 return rate exceeds 10%, retain ad_33 copy regardless of cost advantage."
+  },
+  "answer_note": "The A/B test (ab-test_89) shows ad_153's added opening line drove a 39% lower cost_per_outcome ($4.97 vs $8.17) on equal spend. However, ad_153's eligible_case_return_rate is still pending at the 2026-05-16 cutoff, so the secondary limit (<=10%) cannot be verified. The team cannot yet confirm the creative edit is safe to apply in Mumbai before the next flight. Recommendation: wait for ad_153's return-window data to close. If the return rate lands at or below 10%, adopt ad_153's copy. Until then, ad_33 remains the only variant with both metrics confirmed. Today's allocation ($150 on ad_33) is unchanged."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.5,
+  "input_tokens": 1167,
+  "output_tokens": 949,
+  "thinking_tokens": 0,
+  "total_tokens": 2116,
+  "attempts": 1,
+  "media": "",
+  "key": "4b337ac3e0f87ae3d387f0da",
+  "ts": "2026-12-13T08:26:28Z"
+ }
+}

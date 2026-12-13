@@ -1,0 +1,167 @@
+{
+ "case_id": "case_413",
+ "request": {
+  "case_id": "case_413",
+  "campaign_id": "campaign_27",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for retained orders containing a featured Creme Bar? Use delivery_2244 as the reference extract for this review. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+  "as_of": "2026-05-09",
+  "decision_deadline": "2026-05-13",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_127",
+   "scope_id": "scope_1283",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2244"
+   ],
+   "spend": 872.28,
+   "outcome_reports": [],
+   "outcomes": null,
+   "outcome_status": "unavailable",
+   "secondary_reports": [],
+   "sec": [
+    null,
+    null
+   ],
+   "sec_status": "unavailable",
+   "meets_limit": null,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_127",
+   "scope_id": "scope_1284",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2241"
+   ],
+   "spend": 923.49,
+   "outcome_reports": [
+    "outcome-report_4709"
+   ],
+   "outcomes": 198,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2269"
+   ],
+   "sec": [
+    27,
+    333
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.21440405418575187,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_128",
+   "scope_id": "scope_1284",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2242"
+   ],
+   "spend": 923.49,
+   "outcome_reports": [
+    "outcome-report_4711"
+   ],
+   "outcomes": 162,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2270"
+   ],
+   "sec": [
+    35,
+    448
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.17542149887925154,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_128",
+   "scope_id": "scope_1285",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2243"
+   ],
+   "spend": 1087.65,
+   "outcome_reports": [
+    "outcome-report_4713"
+   ],
+   "outcomes": 288,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2271"
+   ],
+   "sec": [
+    63,
+    819
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.26479106330161356,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_127",
+   "scope_id": "scope_1283",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_128",
+   "scope_id": "scope_1285",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_127",
+   "scope_id": "scope_1284",
+   "usd": 160.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_127@scope_1284: $160 stopped by budget",
+  "ad_128@scope_1284: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"optional\", \"decision_today\": \"The delivery_2244 benchmark is not usable because its outcome metrics (landing_engaged_session, landing_page_session) do not match the client's target metric (retained_order_with_featured_creme_bar). ad_127 is the stronger candidate at $4.66/outcome vs $5.70 for ad_128, and its substitution rate (8.11%) is within the 10% guardrail. Keep ad_127 in scope_1284 at $160; no test is needed today because the allocation is fixed and the reference extract cannot serve as a benchmark.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The reference extract (delivery_2244) reports landing_engaged_session and landing_page_session, not retained_order_with_featured_creme_bar, so it cannot benchmark the client's primary metric. The only comparison available is between ad_127 and ad_128 on the same scope, which shows ad_127 is cheaper per outcome ($4.66 vs $5.70) with both substitution rates under 10%.\", \"control\": \"ad_127: video with copy \\\"Pick up an Affogato HERSHEY'S Creme Bar on your next grocery order. Check availability at a participating retailer.\\\" CTA \\\"Shop Now\\\"\", \"treatment\": \"ad_127 with the first sentence of the caption changed to: \\\"Salted Caramel or Affogato \\u2014 pick up your HERSHEY'S Creme Bar on your next grocery order.\\\"\", \"changed_element\": \"first sentence of the caption\", \"held_fixed\": [\"CTA label (Shop Now)\", \"media type (video)\", \"second sentence of caption (Check availability at a participating retailer.)\", \"scope (scope_1284)\", \"allocation ($160)\"], \"success_rule\": \"cost_per_outcome on retained_order_with_featured_creme_bar is at or below $4.66 (the current ad_127 rate)\", \"guardrail\": \"featured_bar_substitution_rate <= 10%\", \"citations\": [{\"source_id\": \"delivery_2244\", \"supports\": \"Reference extract uses landing_engaged_session and landing_page_session, not retained_order_with_featured_creme_bar; benchmark not usable for this client's metric.\"}, {\"source_id\": \"outcome-report_4715\", \"supports\": \"Confirms delivery_2244 outcome is landing_engaged_session (225), not the client's target metric.\"}, {\"source_id\": \"outcome-report_4716\", \"supports\": \"Confirms delivery_2244 outcome is landing_page_session (6822), not the client's target metric.\"}, {\"source_id\": \"ad_127\", \"supports\": \"Current best candidate at $4.66/outcome with 8.11% substitution rate, eligible.\"}, {\"source_id\": \"ad_128\", \"supports\": \"Alternative candidate at $5.70/outcome with 7.81% substitution rate, eligible but more expensive per outcome.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

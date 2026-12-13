@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep ad_13 as the control and test a single on-screen text change inspired by Dunkin's bundle-value framing. No completed comparison exists in the brief, so this is a fresh test; ad_13's current $4.42 cost-per-outcome is the baseline to beat.",
+  "what_comparison_supports": "No completed comparison exists. The only evidence is ad_13's historical performance ($4.42/outcome, 6.52% uninstall rate) as a baseline. Dunkin' ad_17 is a peer brand and cannot serve as a benchmark.",
+  "control": "ad_13 (video): copy \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\"; CTA \"Install Now\"; media video; no on-screen text line.",
+  "treatment": "ad_13 (video): copy \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\"; CTA \"Install Now\"; media video; add one on-screen text line reading \"Your drink + a bite, ready when you are.\" displayed during the video.",
+  "changed_element": "one on-screen text line added to the video",
+  "held_fixed": [
+   "copy (first sentence of caption)",
+   "CTA label (Install Now)",
+   "video media",
+   "offer terms",
+   "ad_13 as the base ad"
+  ],
+  "success_rule": "cost_per_outcome on first_fulfilled_attributed_app_order is lower than $4.42 (ad_13's current rate) with statistical confidence.",
+  "guardrail": "seven_day_uninstall_rate <= 10%",
+  "citations": [
+   {
+    "source_id": "ad_17",
+    "supports": "Dunkin' bundles specific items into a single value proposition (\"Everything you want in one breakfast deal\"), inspiring the on-screen text to frame a drink-plus-bite bundle idea rather than listing items or prices Starbucks does not offer."
+   },
+   {
+    "source_id": "ad_13",
+    "supports": "Baseline cost_per_outcome of $4.42 and seven_day_uninstall_rate of 6.52% for the control ad."
+   },
+   {
+    "source_id": "delivery_2218",
+    "supports": "Reference extract confirming ad_17 is a peer brand (Dunkin'), usable for creative inspiration only, not as a benchmark."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.12,
+  "input_tokens": 1598,
+  "output_tokens": 517,
+  "thinking_tokens": 0,
+  "total_tokens": 2115,
+  "attempts": 1,
+  "media": "",
+  "key": "ae9138feb18a39d3ca838906",
+  "ts": "2026-12-13T08:32:46Z"
+ }
+}

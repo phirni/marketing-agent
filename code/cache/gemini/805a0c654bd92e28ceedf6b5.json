@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep ad_102 as the control at $135 in scope_1159. No completed comparison exists in the brief; the reference extract (delivery_2071) reports outbound clicks, not the client's fulfilled-order metric, so it cannot serve as a benchmark. Launch a creative test changing the first sentence of the copy to a magic/wonder hook inspired by the Gong cha Vietnam peer ad.",
+  "what_comparison_supports": "No completed comparison exists. The reference extract delivery_2071 reports outbound_click (912 clicks / 35,968 impressions), which is not the client's primary metric (fulfilled_paid_featured_tiramisu_drink_order), so it supports nothing on the primary metric. The only evidence available is the historical candidate data: ad_102 achieved $4.33/outcome vs ad_101 at $5.48/outcome, but this is not a controlled A/B comparison.",
+  "control": "ad_102: copy \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\"; CTA None; media image.",
+  "treatment": "ad_102 with first sentence changed to: \"\ud83e\ude84 A little magic in every sip \u2014 choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\" CTA None; same media image.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "second sentence of copy (\"Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\")",
+   "CTA (None)",
+   "media image",
+   "offer terms (eligibility, number of lines, price, quantity)",
+   "ad_102 as the base creative"
+  ],
+  "success_rule": "cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order for the treatment is at or below $4.33 (the control's historical rate) with a statistically meaningful sample.",
+  "guardrail": "paid_pickup_cancellation_rate <= 8%",
+  "citations": [
+   {
+    "source_id": "ad_105",
+    "supports": "Peer creative uses a magic/wonder emoji hook (\"\ud83e\ude84TRIPLE MINT JOY \u2744\ufe0f Ph\u00e9p m\u00e0u ch\u1eb3ng \u1edf \u0111\u00e2u xa\") to create excitement around a product launch; this framing inspired the treatment's magic-in-every-sip hook."
+   },
+   {
+    "source_id": "delivery_2071",
+    "supports": "Reference extract for ad_102; reports outbound_click (912/35968), not the client's fulfilled-order metric, so benchmark is not usable."
+   },
+   {
+    "source_id": "ad_102",
+    "supports": "Control ad with historical cost_per_outcome of $4.33 and cancellation rate 4.35%."
+   },
+   {
+    "source_id": "outcome-report_4352",
+    "supports": "Confirms the reference extract outcome is outbound_click, not the client's primary metric."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.58,
+  "input_tokens": 1525,
+  "output_tokens": 657,
+  "thinking_tokens": 0,
+  "total_tokens": 2182,
+  "attempts": 1,
+  "media": "",
+  "key": "805a0c654bd92e28ceedf6b5",
+  "ts": "2026-12-13T08:28:26Z"
+ }
+}

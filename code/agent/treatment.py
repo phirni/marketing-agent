@@ -170,7 +170,7 @@ def named_subject(template_comps: list[dict]) -> list[str]:
     for c in template_comps:
         if c.get("_origin") == "request-text" and c.get("varied"):
             words = re.findall(r"[a-z]{4,}", c["varied"][0].lower().replace("-", " "))
-            kw = [w for w in words if w not in STOP]
+            kw = [w for w in words if w not in STOP | {"client", "actually", "comparison", "tests", "whether", "show", "shows", "which"}]
             return kw[:3]
     return []
 
@@ -232,9 +232,9 @@ def violations(res: dict, req: dict, ds: Dataset, cp: CasePlan, facts: dict, fea
                     break
     client_copy = " ".join(ds.ads[a]["ad_copy"] or "" for a in facts["ads"]).lower()
     evidence = (client_copy + " " + " ".join(facts["texts"])).lower()
-    for m in re.finditer(r"\$\s?\d+(?:\.\d+)?|\d+(?:\.\d+)?\s?%", trt):
+    for m in re.finditer(r"\$\s?\d[\d,]*(?:\.\d+)?|\d[\d,]*(?:\.\d+)?\s?%", trt):
         num = re.sub(r"[^\d.]", "", m.group(0))
-        if num and num not in re.sub(r"[^\d. ]", " ", evidence).split():
+        if num and num not in re.sub(r"[^\d. ]", " ", evidence.replace(",", "")).split():
             v.append(f"The treatment states a number ('{m.group(0)}') that is not in the client's copy or the observed creative.")
         elif re.search(r"\bsave\b|\boff\b|discount", trt[max(0, m.start() - 20):m.end() + 20], re.I) and "save" not in client_copy and " off" not in client_copy:
             v.append(f"The treatment turns '{m.group(0)}' into a saving or discount claim the client does not make.")
@@ -256,8 +256,9 @@ def violations(res: dict, req: dict, ds: Dataset, cp: CasePlan, facts: dict, fea
                    if x.result == "pass" and x.check["kind"] in ("onscreen_text_present", "visual_present", "text_anywhere")]
     for cue in passed_cues:
         words = [w for w in re.findall(r"[a-z]{4,}", cue.lower()) if w not in STOP][:3]
-        if words and re.search(r"\b(remove|replace|drop|delete|swap out|without)\b", trt, re.I) and \
-                any(w in trt.lower() for w in words):
+        near = re.search(r"\b(remove|removes|removing|replace|replaces|drop|delete|swap out|without)\b(\W+\w+){0,4}\W+(" +
+                         "|".join(map(re.escape, words)) + r")", trt, re.I) if words else None
+        if near and not re.search(r"(first|second|opening|last) (sentence|line)", near.group(0), re.I):
             v.append(f"The treatment removes or replaces '{cue}', which the placement rule requires; keep approved cues and change something else.")
             break
     if res.get("test_needed") != "no" and quoted_copy(trt) and ctrl_copy:
@@ -343,6 +344,13 @@ def refine(gem, ds: Dataset, cp: CasePlan, comps: list[dict]) -> tuple[list[dict
     if len(cites) < len(res.get("citations", [])):
         flags.append("dropped citations not in the brief")
     trace.update({"path": "qwen-structured", "attempts": attempts, "flags": flags, "trust": info, "feasibility": fsum})
+    hard = [f for f in flags if re.search(r"promises something|states a number|saving or discount|claim or offer|copy changes versus|removes or replaces|swaps in a different ad|keeps the CTA fixed|changes the CTA", f)]
+    if hard:  # still breaks a hard rule after retries: do not publish it; keep the baseline proposal instead
+        for c in proposed:
+            c["generated_by"] = "template (qwen design rejected by validator)"
+        trace["path"] = "template-after-rejection"
+        trace["rejected"] = hard
+        return keep + proposed, trace
     if res["test_needed"] == "no" or not res.get("treatment"):
         trace["decision_today"] = res.get("decision_today")
         return keep + concrete, trace

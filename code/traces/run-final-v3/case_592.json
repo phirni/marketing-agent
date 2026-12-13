@@ -1,0 +1,145 @@
+{
+ "case_id": "case_592",
+ "request": {
+  "case_id": "case_592",
+  "campaign_id": "campaign_17",
+  "question": "Renault wants small-fleet buyers to arrive for the right electric van at a participating dealer. Recommend an A/B test of a clearer booking cue. Use the mature evidence to fund the approved rollout placements in Greater London and West Midlands up to their applicable caps. Assess a separate test slot in Greater London using the balance after those rollout allocations. A useful comparison requires at least $28 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+  "as_of": "2026-04-22",
+  "decision_deadline": "2026-04-26",
+  "budget_usd": "204",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "18"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_75",
+   "scope_id": "scope_315",
+   "eligible": true,
+   "scope_cap": 103.0,
+   "limit_id": "ad-limit_52",
+   "pair_cap": 69.0,
+   "deliveries": [
+    "delivery_792"
+   ],
+   "spend": 104.0,
+   "outcome_reports": [
+    "outcome-report_1583"
+   ],
+   "outcomes": 23,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_861"
+   ],
+   "sec": [
+    8,
+    50
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.22115384615384615,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_76",
+   "scope_id": "scope_315",
+   "eligible": true,
+   "scope_cap": 103.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_794"
+   ],
+   "spend": 104.0,
+   "outcome_reports": [
+    "outcome-report_1587"
+   ],
+   "outcomes": 30,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_863"
+   ],
+   "sec": [
+    12,
+    58
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": false,
+   "efficiency": 0.28846153846153844,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_76",
+   "scope_id": "scope_316",
+   "eligible": true,
+   "scope_cap": 78.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_793"
+   ],
+   "spend": 104.0,
+   "outcome_reports": [
+    "outcome-report_1585"
+   ],
+   "outcomes": 16,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_862"
+   ],
+   "sec": [
+    7,
+    46
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.15384615384615385,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_76",
+   "scope_id": "scope_315",
+   "why": "secondary metric misses the limit"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_75",
+   "scope_id": "scope_315",
+   "usd": 69.0,
+   "reason": "stopped by ad limit ad-limit_52",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_76",
+   "scope_id": "scope_316",
+   "usd": 78.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  }
+ ],
+ "unallocated": 57.0,
+ "blockers": [
+  "ad_75@scope_315: $69 stopped by ad limit ad-limit_52",
+  "ad_76@scope_316: $78 stopped by placement cap"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_75\", \"B: ad_75 with an\"], \"varied\": [\"an\"], \"held_fixed\": [\"audience (Greater London eligible owner-operators and small fleets)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per attended eligible kangoo e tech test drive falls and dealer no show rate stays <= 18%; otherwise keep A.\", \"affects_todays_allocation\": false, \"slot\": \"test slot\", \"estimated_cost_usd\": 56, \"available_for_test_usd\": 57.0, \"fits_budget\": true, \"blockers\": []}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Fund the approved rollout placements (ad_75 in scope_315 at $69, ad_76 in scope_316 at $78) and use the remaining $57 to run a Greater London test slot comparing ad_75's soft booking cue against a sharper first-sentence booking cue. No completed comparison exists in the brief, so this test is needed to determine whether a clearer booking cue can improve cost per attended test drive while keeping dealer no-show rate at or below 18%.\", \"what_comparison_supports\": \"No completed comparison exists. The brief contains only independent performance data for ad_75 and ad_76 across scopes; no head-to-head test of a booking-cue change has been run.\", \"control\": \"ad_75 (image): copy \\\"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\\\"; CTA \\\"Learn More\\\"; media image.\", \"treatment\": \"ad_75 (image) with the first sentence of the copy changed to: \\\"Book a Kangoo E-Tech electric test drive at a participating Renault dealer and see how it fits your workday.\\\" Second sentence and CTA \\\"Learn More\\\" remain unchanged; media image unchanged.\", \"changed_element\": \"first sentence of the copy\", \"held_fixed\": [\"CTA label (Learn More)\", \"media image\", \"second sentence of copy\", \"offer terms (one attended Kangoo E-Tech test drive in the featured trim per eligible business)\", \"placement (Greater London)\"], \"success_rule\": \"Switch to the treatment if cost per attended eligible Kangoo E-Tech test drive is at least 15% lower than the control's $4.52 benchmark (i.e., \\u2264 $3.84) with statistical confidence at the test's planned sample size.\", \"guardrail\": \"Dealer no-show rate must remain at or below 18% in the treatment arm.\", \"citations\": [{\"source_id\": \"ad_75 in scope_315\", \"supports\": \"Control benchmark: $4.52 cost per outcome, 16.00% no-show rate (eligible).\"}, {\"source_id\": \"ad_76 in scope_315\", \"supports\": \"Excluded due to 20.69% no-show rate exceeding the 18% guardrail; illustrates risk of a booking-heavy cue without guardrail compliance.\"}, {\"source_id\": \"ad_76 in scope_316\", \"supports\": \"Eligible at $6.50 cost per outcome and 15.22% no-show rate; shows booking-cue copy can meet the guardrail in a different scope.\"}, {\"source_id\": \"ad_77\", \"supports\": \"Peer framing idea: Ford Pro uses a direct booking invitation ('Experience the\\u2026') as a format reference for a clearer booking cue.\"}]}, \"violations\": []}], \"flags\": [\"dropped citations not in the brief\"], \"trust\": {}, \"feasibility\": \"Feasible: test slot costs $56 of $57 available.\"}}"
+ ]
+}

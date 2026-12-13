@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Maintain the current $90/$60 split across ad_117 (scope_1409) and ad_118 (scope_1410); both are eligible and no completed comparison exists to justify a shift. The creative question about leading with ear fit is worth testing but is awaiting approval and cannot affect today's spend.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The draft creative question (first shot showing ear fit) is untested and cannot inform today's allocation.",
+  "control": "ad_117 video as currently running: opens with a use-case scene (e.g., someone walking or commuting) before showing the ear fit of JBL Soundgear Clips. Copy: \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\" CTA: \"Shop now\".",
+  "treatment": "Same ad_117 video with one change: reorder the scene sequence so the first shot is a close-up of the ear fit (clip on ear), then cut to the existing use-case scene. All other scenes, copy, CTA, and duration remain identical.",
+  "changed_element": "the order or timing of a scene inside the played window",
+  "held_fixed": [
+   "use-case scene content and placement after the first shot",
+   "caption copy",
+   "CTA label",
+   "video duration",
+   "targeting and placement",
+   "offer terms"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_soundgear_clips_order is lower for the treatment than the control at statistical significance (p < 0.05).",
+  "guardrail": "eligible_soundgear_clips_return_rate <= 10% for the treatment variant.",
+  "citations": [
+   {
+    "source_id": "ad_117",
+    "supports": "Control ad with $3.80 cost per outcome and 6.45% return rate (eligible); copy references ear fit, making it the natural candidate for a first-shot reorder test."
+   },
+   {
+    "source_id": "ad_118",
+    "supports": "Second eligible ad at $5.57 cost per outcome and 6.67% return rate; confirms scope_1410 allocation is justified."
+   },
+   {
+    "source_id": "ad_121",
+    "supports": "Excluded due to 14.94% return rate exceeding the 10% guardrail; confirms only ad_117 and ad_118 are eligible for today's spend."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 9.52,
+  "input_tokens": 1595,
+  "output_tokens": 546,
+  "thinking_tokens": 0,
+  "total_tokens": 2141,
+  "attempts": 1,
+  "media": "",
+  "key": "9b1b9e835f4fb05416bff527",
+  "ts": "2026-12-13T08:43:32Z"
+ }
+}

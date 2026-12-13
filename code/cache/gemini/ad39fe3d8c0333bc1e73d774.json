@@ -1,0 +1,65 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_123",
+    "element": "copy",
+    "proposed_change": "Keep copy as-is: \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\" It passes the creative rule and already references the correct product.",
+    "reference": "Creative observation confirms copy explicitly mentions 'Bose Sport Open Earbuds in the Coastal Collection' and image shows open-ear earbuds with on-screen text 'Sport Open Earbuds'.",
+    "source_id": "ad_123",
+    "support": "established",
+    "support_note": "ad_123 is the only eligible candidate; it passed the creative rule and its return rate (5.00%) is well under the 8% limit. No competing arm exists to isolate copy, but the creative rule pass is verified."
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "element": "image",
+    "proposed_change": "Keep the current image showing open-ear earbuds with on-screen text 'Sport Open Earbuds' visible. This image detail is required to satisfy the Coastal Collection open-ear earbuds still rule.",
+    "reference": "Verified pass observation: image shows open-ear earbuds with on-screen text 'Sport Open Earbuds'.",
+    "source_id": "ad_123",
+    "support": "established",
+    "support_note": "The image detail is the visual evidence that satisfies the creative rule. Removing or replacing it risks failing the rule, as demonstrated by ad_124's failure when the visual identified the wrong product type."
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "element": "CTA",
+    "proposed_change": "Keep CTA 'Shop Now' as-is. No evidence in the brief that an alternative CTA outperforms it.",
+    "reference": "ad_123 CTA is 'Shop Now'; ad_124 CTA is 'Check availability' but ad_124 is excluded on creative rule, so no valid comparison exists.",
+    "source_id": "ad_123",
+    "support": "hypothesis",
+    "support_note": "No completed comparison isolates CTA text. A/B test of 'Shop Now' vs. 'Check availability' on ad_123 would be needed to establish which CTA drives higher net_value."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_123 as-is \u2014 copy \"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\" with CTA 'Shop Now' and current image.",
+    "Arm B (treatment): ad_123 with copy reordered to lead with SKU availability \u2014 e.g., \"Bose Sport Open Earbuds in the Coastal Collection \u2014 check availability now.\" with CTA 'Shop Now' and same image."
+   ],
+   "varied": [
+    "copy (message order: collection-first vs. availability-first)"
+   ],
+   "held_fixed": [
+    "image (open-ear earbuds still with on-screen text 'Sport Open Earbuds')",
+    "CTA ('Shop Now')",
+    "placement (scope_1369)",
+    "budget per outcome ($4.63)",
+    "creative rule compliance (Coastal Collection open-ear earbuds still)"
+   ],
+   "decision_rule": "Ship Arm B if net_value on retained_eligible_coastal_collection_order is equal or higher than Arm A AND coastal_collection_return_rate remains \u2264 8%. Otherwise keep Arm A."
+  },
+  "answer_note": "Fund ad_123 in scope_1369 \u2014 it is the only eligible candidate (ad_124 fails the creative rule because it shows QuietComfort over-ear headphones, not open-ear earbuds). Keep visible: the copy naming 'Bose Sport Open Earbuds in the Coastal Collection', the image showing open-ear earbuds with on-screen text 'Sport Open Earbuds', and CTA 'Shop Now'. Regarding putting actual SKU availability before the collection message: the brief contains no completed comparison that isolates message order, so this is a hypothesis. The proposed test above would establish whether an availability-first copy order improves net_value while keeping returns \u2264 8%. Today's $155 allocation to ad_123 in scope_1369 is unchanged."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.46,
+  "input_tokens": 1162,
+  "output_tokens": 1034,
+  "thinking_tokens": 0,
+  "total_tokens": 2196,
+  "attempts": 1,
+  "media": "",
+  "key": "ad39fe3d8c0333bc1e73d774",
+  "ts": "2026-12-13T08:40:35Z"
+ }
+}

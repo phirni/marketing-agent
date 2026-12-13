@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep the current allocation (ad_131 $70, ad_132 $35, $15 unallocated) and submit the draft-to-publish reorder test for approval. The $120 remaining budget can be added to next week's spend to support verified first sandbox campaigns published, but no cost-per-outcome or timing claim is made here.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The current data shows ad_131 outperforms ad_132 on cost_per_outcome ($5.82 vs $8.15), but this is a whole-version comparison between two different ads and does not isolate whether moving the draft-to-publish step before the high-level benefit improves performance.",
+  "control": "ad_131 as it runs today: copy \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\" with CTA \"Learn More\" and media image.",
+  "treatment": "ad_131 with the first sentence reordered so the draft-to-publish step leads: copy \"Take your first campaign from draft to published. New to LinkedIn Campaign Manager? Use the sandbox exercise to get started.\" with CTA \"Learn More\" and the same media image.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "offer terms (sandbox exercise, first campaign)",
+   "ad_132 copy and CTA",
+   "scope_1394 targeting"
+  ],
+  "success_rule": "cost_per_outcome on verified_first_sandbox_campaign_published in the treatment arm is lower than the control arm's $5.82 benchmark, justifying a switch to the reordered copy.",
+  "guardrail": "first_sandbox_publish_failure_rate in the treatment arm must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_131",
+    "supports": "Control ad copy, CTA, and current cost_per_outcome of $5.82"
+   },
+   {
+    "source_id": "ad_132",
+    "supports": "Comparison ad with higher cost_per_outcome ($8.15); not the test subject"
+   },
+   {
+    "source_id": "TRUST CHECK",
+    "supports": "No completed comparison exists; a new test is needed to answer the draft-to-publish ordering question"
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "No price, slot, or date is given; no cost or timing claim is made"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.6,
+  "input_tokens": 1397,
+  "output_tokens": 538,
+  "thinking_tokens": 0,
+  "total_tokens": 1935,
+  "attempts": 1,
+  "media": "",
+  "key": "b97084e3ccfb7d9deaaeeb9a",
+  "ts": "2026-12-13T08:28:55Z"
+ }
+}

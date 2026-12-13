@@ -1,0 +1,66 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_203",
+    "element": "Video presentation (generated-draft reveal)",
+    "proposed_change": "Keep ad_203's video presentation as-is. It shows the generated draft with heading 'Release notes draft \u2014 August 17\u201321, 2026' and a 'Highlights' section at 10.20\u201311.50s, passes both creative rules, and delivers $6.55/outcome vs $8.92 for ad_202.",
+    "reference": "ad-limit_838 pass at 10.20\u201311.50s; ab-test_627 arm_02 result",
+    "source_id": "ab-test_627",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_627 changed the presentation (played window). ad_203 won on primary metric ($6.55 vs $8.92 cost_per_outcome) and met secondary limit (8.16% \u2264 12%). Both arms had identical spend ($419.46)."
+   },
+   {
+    "ad_variant_id": "ad_202",
+    "element": "Video presentation (setup modal without result)",
+    "proposed_change": "Retire ad_202. Its video shows only the 'New automation' setup modal (3.20\u20136.10s) with no generated result, failing both creative rules. It costs 36% more per outcome ($8.92 vs $6.55) and produced 26% fewer outcomes (47 vs 64) at equal spend.",
+    "reference": "ad-limit_837 fail at 2.70\u20136.20s; ad-limit_837 fail at 3.20\u20136.10s",
+    "source_id": "ab-test_627",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_627 confirms ad_202 is dominated on primary metric and fails creative rules. No further investment warranted."
+   },
+   {
+    "ad_variant_id": "ad_203",
+    "element": "CTA copy",
+    "proposed_change": "Test replacing 'Download' with a workflow-action verb (e.g., 'Run Workflow') to better match the ad copy instruction 'Run the assigned GitHub Copilot release-notes workflow.'",
+    "reference": "ad_203 CTA 'Download' vs copy 'Run the assigned GitHub Copilot release-notes workflow'",
+    "source_id": "ad_203",
+    "support": "hypothesis",
+    "support_note": "No completed comparison varied CTA copy. A/B test proposed below would establish whether CTA alignment with the workflow verb reduces cost_per_outcome."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_203 with CTA 'Download' (control, current creative)",
+    "arm_B: ad_203 with CTA 'Run Workflow' (treatment, single change)"
+   ],
+   "varied": [
+    "CTA button copy: 'Download' \u2192 'Run Workflow'"
+   ],
+   "held_fixed": [
+    "Video presentation (8.70\u201311.60s window showing generated draft with Highlights section)",
+    "Ad copy: 'Run the assigned GitHub Copilot release-notes workflow and verify the result in your practice organization.'",
+    "Audience (eligible randomized GitHub Copilot developers, Northeast)",
+    "Placement (scope_1377)",
+    "Offer and destination",
+    "Budget allocation ($130/day)"
+   ],
+   "decision_rule": "Promote arm_B if cost_per_outcome on first_verified_assigned_workflow_after_install is \u2264 arm_A's rate AND workflow_verification_failure_rate \u2264 12%. If arm_B fails either threshold, retain arm_A. Run until 95% confidence or 30-day cap."
+  },
+  "answer_note": "Completed comparison (ab-test_627) changed the video presentation/played window between two arms. ad_203 (delivery_2370) showed the generated draft with 'Release notes draft \u2014 August 17\u201321, 2026' heading and 'Highlights' section at 10.20\u201311.50s, passing both creative rules and delivering $6.55/outcome (64 outcomes, 8.16% failure rate). ad_202 (delivery_2369) showed only the setup modal (3.20\u20136.10s), failing both rules, and delivered $8.92/outcome (47 outcomes, 8.20% failure rate). Both arms met the \u226412% secondary limit. ad_203 is rollout-ready today at the fixed $130 allocation. The proposed follow-up test isolates CTA copy as the single varied element on the winning creative."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 8.64,
+  "input_tokens": 1866,
+  "output_tokens": 1156,
+  "thinking_tokens": 0,
+  "total_tokens": 3022,
+  "attempts": 1,
+  "media": "",
+  "key": "4c2c6f89c228659cf38e7a9d",
+  "ts": "2026-12-13T08:41:04Z"
+ }
+}

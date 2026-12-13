@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_169",
+    "element": "Opening copy line + CTA (whole version)",
+    "proposed_change": "Keep ad_169 as the primary creative. The added opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' and CTA 'See Details' together drove cost_per_outcome from $10.20 to $4.71 (54% reduction) while dealer_no_show_rate stayed at 17.36% (\u226418%).",
+    "reference": "ab-test_184: arm_02 (ad_169) $4.71/outcome vs arm_01 (ad_75) $10.20/outcome; dealer_no_show_rate 17.36% vs 16.67%",
+    "source_id": "ab-test_184",
+    "support": "established",
+    "support_note": "Completed A/B test changed the whole version (opening line + CTA) and the result on the primary metric (cost_per_outcome) improved 54% while the secondary limit (dealer_no_show_rate \u226418%) was met. Trust check confirms credit goes to the whole version, not a single element."
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "element": "Opening copy line + CTA (whole version)",
+    "proposed_change": "Retire ad_75 or restructure to match ad_169's version. Its cost_per_outcome ($10.20) is 2.2\u00d7 higher than ad_169 ($4.71) with no offsetting advantage on the secondary metric.",
+    "reference": "ab-test_184: arm_01 (ad_75) $10.20/outcome, 72 outcomes on $734.34",
+    "source_id": "ab-test_184",
+    "support": "established",
+    "support_note": "Same completed A/B test; ad_75 is the control arm and underperformed on the primary metric. No scenario in the brief justifies keeping it at current spend."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening copy line + CTA (whole version) in other geographies",
+    "proposed_change": "Replicate the ad_169 version (opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' + CTA 'See Details') in other eligible geographies beyond Greater London to test generalisability.",
+    "reference": "ab-test_184 was run only in Greater London on 2025-07-19; no cross-geo evidence exists yet.",
+    "source_id": "ab-test_184",
+    "support": "hypothesis",
+    "support_note": "The test was confined to Greater London. A new test in a second geography (e.g., other regions) comparing ad_169 version vs ad_75 version would establish whether the 54% cost_per_outcome improvement generalises."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_169 version (opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' + CTA 'See Details')",
+    "Arm B: ad_75 version (no opening line + CTA 'Learn More')"
+   ],
+   "varied": [
+    "Whole creative version (opening copy line + CTA text)"
+   ],
+   "held_fixed": [
+    "Audience eligibility (Small fleet buyers planning a van replacement)",
+    "Platform and placement (Instagram feed)",
+    "Media asset (image)",
+    "Offer",
+    "Body copy (second paragraph)",
+    "Total arm spend",
+    "Geography (new region, not Greater London)"
+   ],
+   "decision_rule": "Primary: cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive. Adopt ad_169 version if its cost_per_outcome is \u226480% of ad_75 version's cost_per_outcome AND dealer_no_show_rate \u226418% in both arms. If the gap is <20% or either arm breaches 18% no-show, retain current allocation and investigate further."
+  },
+  "answer_note": "The account team's claim is supported: the completed A/B test (ab-test_184) shows the ad_169 whole version (added opening line + 'See Details' CTA) cut cost_per_outcome from $10.20 to $4.71 (54% improvement) with dealer_no_show_rate at 17.36% (within the \u226418% limit). Per the trust check, credit belongs to the whole version, not to the copy line or CTA in isolation. The test was run only in Greater London; a follow-up test in a second geography is needed before claiming the result generalises. Today's $155 allocation to ad_169 in scope_196 is already correct and should not change."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.87,
+  "input_tokens": 1392,
+  "output_tokens": 1077,
+  "thinking_tokens": 0,
+  "total_tokens": 2469,
+  "attempts": 1,
+  "media": "",
+  "key": "7cd8afa93c74c78329e39492",
+  "ts": "2026-12-13T08:28:24Z"
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_205",
+    "element": "CTA",
+    "proposed_change": "Keep CTA 'Sign Up' as-is; it is part of the winning arm. Test swapping to 'Learn More' in a follow-up to isolate CTA effect.",
+    "reference": "ad_205 CTA 'Sign Up' vs ad_204 CTA 'Learn More'; ad_205 $7.87/outcome vs ad_204 $10.65/outcome",
+    "source_id": "ab-test_376",
+    "support": "hypothesis",
+    "support_note": "The A/B result (ad_205 wins) bundles CTA + visual presentation + playback window. No single-element isolation exists. A controlled test varying only CTA on ad_205's creative would establish the CTA effect."
+   },
+   {
+    "ad_variant_id": "ad_205",
+    "element": "visual_presentation",
+    "proposed_change": "Keep the checkout-form visual with placeholder text ('email@example.com', '1234 1234 1234 1234') and payment-method list ('Card', 'AU BECS Direct Debit', 'WeChat', 'Alipay') visible at 21.00\u201325.80s.",
+    "reference": "ad_205 observations: checkout form and payment-method list both pass at 21.00-25.80s; ad_204 fails both checks at 20.70-24.50s",
+    "source_id": "ab-test_376",
+    "support": "hypothesis",
+    "support_note": "Visual presentation is correlated with ad_205's win but was not isolated from CTA or playback-window differences. A test holding CTA constant and varying only the visual (checkout form + payment list vs. none) would establish causation."
+   },
+   {
+    "ad_variant_id": "ad_204",
+    "element": "creative",
+    "proposed_change": "Do not roll out. Ad_204 fails two creative rules (no readable example checkout, no visible payment-method list) and costs $10.65/outcome vs. ad_205's $7.87.",
+    "reference": "ad-limit_844 fail on both visual_present checks; $10.65 vs $7.87 cost_per_outcome",
+    "source_id": "ab-test_376",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_376 shows ad_204 is ineligible (creative rule fails) and more expensive per outcome. Both criteria independently disqualify it."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_205 creative with CTA 'Sign Up' (current approved version)",
+    "Arm B: ad_205 creative with CTA changed to 'Learn More'"
+   ],
+   "varied": [
+    "CTA text only ('Sign Up' vs 'Learn More')"
+   ],
+   "held_fixed": [
+    "Video creative (checkout form with placeholder text + payment-method list visible 21.00-25.80s)",
+    "Copy: 'Use the assigned Stripe Payment Link to complete a test-mode checkout.'",
+    "Audience (US Eastern Payment Link placement, scope_1263)",
+    "Placement",
+    "Offer and destination",
+    "Delivery dates and qualifying cohort",
+    "Budget allocation ($140 to ad_205)"
+   ],
+   "decision_rule": "Primary: cost_per_outcome on first_completed_assigned_test_mode_checkout. Arm B wins if it achieves lower cost_per_outcome than Arm A. Secondary limit: live_mode_misrouting_rate must remain <=2% for the winning arm. If Arm B does not beat Arm A on primary metric, keep CTA 'Sign Up'."
+  },
+  "answer_note": "VIDEO VIEWERS vs CLEARANCE: ad_205 drew 6,520 plays in its first observed segment (21.00\u201322.55s) vs ad_204's 5,434 (20.70\u201321.91s), a ~20% higher opening reach. Both ads cleared the misrouting limit at 0.00%. A/B SEPARATION: ab-test_376 changed the full presentation (CTA 'Learn More'\u2192'Sign Up', visual checkout form added, playback window shifted 20.70\u201324.50s\u219221.00\u201325.80s). The Python trust check explicitly states: 'credit only the whole version, not any single element.' Therefore the $7.87 vs $10.65 result cannot be attributed to any one element. WHAT CAN GO LIVE TODAY: ad_205 only. It is the sole eligible creative (verified_pass on both ad-limit_843 checks at 21.00\u201325.80s, showing checkout form with 'email@example.com' placeholder and payment methods 'Card', 'AU BECS Direct Debit', 'WeChat', 'Alipay'). ad_204 is excluded (verified_fail on both ad-limit_844 checks). The $140 allocation to ad_205 in scope_1263 is correct and unchanged. The proposed follow-up test isolates CTA on ad_205's creative to determine whether 'Sign Up' or 'Learn More' drives the lower cost_per_outcome."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.65,
+  "input_tokens": 2015,
+  "output_tokens": 1304,
+  "thinking_tokens": 0,
+  "total_tokens": 3319,
+  "attempts": 1,
+  "media": "",
+  "key": "82ffdd676bdc53b26dae5962",
+  "ts": "2026-12-13T08:32:40Z"
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_146",
+    "element": "Opening caption line",
+    "proposed_change": "Keep the added opening line \"Choose a pickup time in the Starbucks app before you leave.\" in ad_146 for the next booking. The observed cost_per_outcome ($4.58 vs $8.46) and uninstall rate (8.89% \u2264 10%) are favorable, but cannot yet be credited to this element alone.",
+    "reference": "ab-test_412 result: arm_02 $4.58/outcome vs arm_01 $8.46/outcome; uninstall 8.89% meets \u226410% limit",
+    "source_id": "ab-test_412",
+    "support": "hypothesis",
+    "support_note": "The completed comparison ab-test_412 explicitly states the assignment was not clean, so the difference cannot be credited to the caption change. A clean re-test is needed to establish causality."
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "element": "Opening caption line",
+    "proposed_change": "Retain ad_13 copy as the control arm in the next test. No change to its copy.",
+    "reference": "ad_13 copy: \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\"",
+    "source_id": "ab-test_412",
+    "support": "hypothesis",
+    "support_note": "Serves as baseline control for the clean re-test."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_13 copy (control) \u2014 \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\"",
+    "arm_B: ad_146 copy (treatment) \u2014 \"Choose a pickup time in the Starbucks app before you leave. On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\""
+   ],
+   "varied": [
+    "Opening caption line (presence or absence of \"Choose a pickup time in the Starbucks app before you leave.\")"
+   ],
+   "held_fixed": [
+    "CTA (\"Install Now\")",
+    "Media type (video)",
+    "Market (Seattle)",
+    "Channel",
+    "Offer",
+    "Delivery dates",
+    "Mutually exclusive assignment roster with verified one-eligible-assignment-per-subject reconciliation"
+   ],
+   "decision_rule": "Promote ad_146 copy if arm_B achieves lower cost_per_outcome on first_fulfilled_attributed_app_order than arm_A AND arm_B seven_day_uninstall_rate \u2264 10%. If uninstall rate exceeds 10% in either arm, retain ad_13 copy regardless of cost metric."
+  },
+  "answer_note": "The reported caption lift cannot be credited to the new opening line. Although ad_146 shows a 46% lower cost_per_outcome ($4.58 vs $8.46) and both arms meet the \u226410% uninstall limit, the completed comparison ab-test_412 explicitly flags the assignment as not clean, invalidating causal attribution. The next test must re-run the same single-element comparison (opening caption line) on a verified clean roster before the change can be promoted. Today's $130 allocation to ad_146 in scope_135 is fixed and unchanged."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.31,
+  "input_tokens": 1309,
+  "output_tokens": 806,
+  "thinking_tokens": 0,
+  "total_tokens": 2115,
+  "attempts": 1,
+  "media": "",
+  "key": "36fb3422c6b709bde9286cb0",
+  "ts": "2026-12-13T08:34:54Z"
+ }
+}

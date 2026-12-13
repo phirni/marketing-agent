@@ -1,0 +1,43 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep the current allocation (ad_139 $75, ad_140 $40, $15 unallocated) within the $115 shared cap effective 2026-11-10. The draft creative test is awaiting approval; once approved, run the comparison below to answer whether a result verification cue improves completed practice runs.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test is needed to determine whether adding an explicit result-verification cue to ad_139's copy improves cost_per_outcome on first_verified_assigned_workflow_after_install relative to the current ad_139 copy.",
+  "control": "ad_139 (video) with copy: \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\"",
+  "treatment": "ad_139 (video) with copy: \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and verify the output matches the expected result in your practice organization.\"",
+  "changed_element": "the first sentence of the caption",
+  "held_fixed": [
+   "CTA label (Download)",
+   "media type (video)",
+   "video creative and scene order",
+   "offer terms",
+   "scope_1396 targeting"
+  ],
+  "success_rule": "cost_per_outcome on first_verified_assigned_workflow_after_install is lower for the treatment than for the control at statistical significance (p < 0.05).",
+  "guardrail": "workflow_verification_failure_rate for the treatment must remain <= 12%.",
+  "citations": [
+   {
+    "source_id": "ad_139",
+    "supports": "Control ad copy and current performance: $5.97/outcome, 9.15% verification failure rate."
+   },
+   {
+    "source_id": "ad_140",
+    "supports": "Peer ad uses 'verify its output' framing; $7.97/outcome, 8.93% verification failure rate\u2014provides format reference but not a completed comparison."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.35,
+  "input_tokens": 1391,
+  "output_tokens": 446,
+  "thinking_tokens": 0,
+  "total_tokens": 1837,
+  "attempts": 1,
+  "media": "",
+  "key": "e5e0d14a0fbd4ed5d4aba0ed",
+  "ts": "2026-12-13T08:29:00Z"
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_153",
+    "element": "ad_copy_opening_line",
+    "proposed_change": "Keep the added opening line 'Check your iPhone model before choosing a Stack Leatherette color.' in ad_153. The completed A/B test shows ad_153 (with the added line) achieved $5.33/outcome vs ad_33 (without it) at $8.76/outcome \u2014 a 39% cost reduction \u2014 while return rate stayed under the 10% limit at 9.20%.",
+    "reference": "ab-test_471: arm_02 (ad_153) $5.33/outcome, return rate 9.20%; arm_01 (ad_33) $8.76/outcome, return rate 8.74%",
+    "source_id": "ab-test_471",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_471 changed exactly the opening line. ad_153 won on the primary metric (cost_per_outcome $5.33 vs $8.76) and met the secondary limit (eligible_case_return_rate 9.20% \u2264 10%). Both arms shared spend ($981.60), audience, platform, placement, dates, media, offer, and CTA."
+   },
+   {
+    "ad_variant_id": "ad_33",
+    "element": "ad_copy_opening_line",
+    "proposed_change": "Add the opening line 'Check your iPhone model before choosing a Stack Leatherette color.' to ad_33 to match ad_153's winning copy, or retire ad_33 in favor of ad_153.",
+    "reference": "ab-test_471: ad_33 lacks the opening line and underperformed on cost_per_outcome ($8.76 vs $5.33)",
+    "source_id": "ab-test_471",
+    "support": "established",
+    "support_note": "The same completed comparison shows ad_33 without the opening line is inferior on the primary metric. The evidence directly supports either editing ad_33 to match ad_153 or consolidating spend into ad_153."
+   }
+  ],
+  "proposed_test": null,
+  "answer_note": "Yes, the team can apply the proposed creative edit in Mumbai before the next flight. The completed A/B test (ab-test_471) isolated the single change \u2014 adding the opening line 'Check your iPhone model before choosing a Stack Leatherette color.' \u2014 and ad_153 (with the line) delivered 184 retained eligible Stack Leatherette case orders at $5.33 each vs ad_33's 112 orders at $8.76 each, a 39% improvement on cost_per_outcome. The secondary limit (eligible_case_return_rate \u2264 10%) was met by both arms (9.20% and 8.74% respectively). The evidence is established; no further test is needed to justify the edit."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.15,
+  "input_tokens": 1198,
+  "output_tokens": 721,
+  "thinking_tokens": 0,
+  "total_tokens": 1919,
+  "attempts": 1,
+  "media": "",
+  "key": "04164e13b6b41082bbfc40dd",
+  "ts": "2026-12-13T08:37:07Z"
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_208",
+    "element": "creative_visual (train rider holding bar)",
+    "proposed_change": "Keep as-is. The train rider visibly holding the Hershey's bar throughout the video satisfies the creative rule and drives the winning cost_per_outcome.",
+    "reference": "ad-limit_867: visual_present 'train rider visibly holding the bar' -> pass: The train rider is visibly holding the Hershey's bar in her hand throughout the video. at 0.00-3.00s",
+    "source_id": "ad_208",
+    "support": "established",
+    "support_note": "ab-test_86 compared ad_208 vs ad_209. ad_208 achieved $7.84/outcome vs $10.55/outcome (26% lower cost_per_outcome) with substitution rate 6.52% (<=10%). The key visual difference is the train rider visibly holding the bar (pass) vs not (fail). The completed comparison changed the presentation and the result supports keeping ad_208's visual treatment."
+   },
+   {
+    "ad_variant_id": "ad_209",
+    "element": "creative_visual (train rider holding bar)",
+    "proposed_change": "Do not go live. The final shot fails the creative rule: no one is visibly holding the candy bar. Retire or re-shoot the closing frames to show the product in hand.",
+    "reference": "ad-limit_868: visual_present 'train rider visibly holding the bar' -> fail: While the background suggests a train interior, the final shot showing people on the train does not show anyone holding the candy bar. (frames checked 0.00-3.10s)",
+    "source_id": "ad_209",
+    "support": "established",
+    "support_note": "ab-test_86 confirmed ad_209 is excluded by creative rule (verified_fail) and underperformed on cost_per_outcome ($10.55 vs $7.84). The visual failure is documented across frames 0.00-3.10s."
+   },
+   {
+    "ad_variant_id": "ad_208",
+    "element": "CTA click efficiency at 1.00-2.22s segment",
+    "proposed_change": "Monitor. The 1.00-2.22s segment drives the highest CTA clicks (79) relative to plays (9343), suggesting the mid-video moment is the strongest conversion trigger. Preserve this segment's visual and copy placement.",
+    "reference": "video-segment_607 1.00-2.22s plays 11905->9343, CTA clicks 79",
+    "source_id": "ad_208",
+    "support": "hypothesis",
+    "support_note": "Segment-level click data is observational within a single arm; no completed comparison isolated this segment as the sole changed element. A test varying the mid-video creative moment would establish causation."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_208 (control: current creative, train rider holding bar, copy 'Check which featured HERSHEY'S Creme Bars are available at a participating retailer.', CTA 'Shop Now')",
+    "ad_208_v2 (variant: same creative but with a 0.5s end-card overlay showing the Hershey's Creme Bar pack shot and 'Shop Now' CTA button enlarged, added in the final 0.5s of the 3.10s video)"
+   ],
+   "varied": [
+    "end-card overlay with pack shot and enlarged CTA button in the final 0.5s"
+   ],
+   "held_fixed": [
+    "audience (eligible randomized Northeast retail cohort)",
+    "placement (scope_1106)",
+    "offer copy ('Check which featured HERSHEY'S Creme Bars are available at a participating retailer.')",
+    "CTA text ('Shop Now')",
+    "destination",
+    "delivery dates",
+    "base video creative (train rider holding bar, 0.00-2.60s)"
+   ],
+   "decision_rule": "Ship the variant only if cost_per_outcome on retained_order_with_featured_creme_bar is at or below $7.84 (the control's current rate) AND featured_bar_substitution_rate remains <=10%. If the variant exceeds $7.84/outcome or breaches 10% substitution, retain the control creative."
+  },
+  "answer_note": "Both arms of ab-test_86 are complete. The only changed element was the overall presentation (different media assets). ad_208 wins decisively: $7.84/outcome vs $10.55/outcome (26% improvement) with substitution rate 6.52% (within the 10% limit). ad_208 is the rollout-ready creative and can go live today at the fixed $160 allocation in scope_1106. ad_209 is excluded by creative rule (train rider not visibly holding the bar in the final shot, frames 0.00-3.10s) and should not be deployed. The proposed follow-up test isolates an end-card overlay on the winning ad_208 creative to see if a stronger closing CTA moment can further reduce cost_per_outcome while keeping substitution rate under 10%."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.53,
+  "input_tokens": 1856,
+  "output_tokens": 1265,
+  "thinking_tokens": 0,
+  "total_tokens": 3121,
+  "attempts": 1,
+  "media": "",
+  "key": "1e37a8f84c74fbe6dae913df",
+  "ts": "2026-12-13T08:26:25Z"
+ }
+}

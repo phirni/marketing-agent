@@ -1,0 +1,242 @@
+{
+ "case_id": "case_268",
+ "request": {
+  "case_id": "case_268",
+  "campaign_id": "campaign_30",
+  "question": "The Northeast GitHub Copilot exercise has an available creative slot. Reconcile the served cut with the live brief, summarize the completed comparison, and propose a clean next edit that keeps the required screen. Credit the first verified assigned workflow result after installation, once per eligible developer. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-11-13",
+  "decision_deadline": "2026-11-16",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_202",
+   "scope_id": "scope_1196",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": "ad-limit_831",
+   "pair_cap": 130.0,
+   "deliveries": [
+    "delivery_2122"
+   ],
+   "spend": 419.46,
+   "outcome_reports": [
+    "outcome-report_5238"
+   ],
+   "outcomes": 47,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2170"
+   ],
+   "sec": [
+    25,
+    305
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.11204882467934965,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_203",
+   "scope_id": "scope_1196",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": "ad-limit_832",
+   "pair_cap": 130.0,
+   "deliveries": [
+    "delivery_2123"
+   ],
+   "spend": 419.46,
+   "outcome_reports": [
+    "outcome-report_5239"
+   ],
+   "outcomes": 64,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2171"
+   ],
+   "sec": [
+    24,
+    294
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.15257712296762505,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_141",
+   "scope_id": "scope_1197",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2124"
+   ],
+   "spend": 485.94,
+   "outcome_reports": [
+    "outcome-report_4461"
+   ],
+   "outcomes": 102,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2172"
+   ],
+   "sec": [
+    55,
+    545
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.20990245709346833,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_203",
+   "scope_id": "scope_1196",
+   "why": "creative rule fails: visual_present 'actual automation setup dialog' -> fail (The video shows the main automation interface with a prompt and generated text, but no distinct setup dialog or modal window appears. (frames checked 8.70-11.60s)); visual_present 'trigger fields within the automation setup dialog' -> fail (No"
+  },
+  {
+   "ad_id": "ad_141",
+   "scope_id": "scope_1197",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_202",
+   "scope_id": "scope_1196",
+   "usd": 130.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_202@scope_1196: $130 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_268"
+ ],
+ "creative": {
+  "ad_202@scope_1196": {
+   "status": "verified_pass",
+   "window": [
+    2.7,
+    6.2
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_831",
+     "rule": "The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "actual automation setup dialog",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "A modal dialog titled 'New automation' is clearly visible on screen, containing fields for setting up the workflow. at 3.20-6.10s",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_831",
+     "rule": "The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_present",
+      "target": "trigger fields within the automation setup dialog",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The setup dialog explicitly shows fields labeled 'Trigger', 'Time of day', and 'Day of week'. at 3.20-6.10s",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_831",
+     "rule": "The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it.",
+     "check": {
+      "id": "c3",
+      "kind": "visual_absent",
+      "target": "generated notes shown alone without the setup dialog",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "Generated notes are never shown alone; the setup dialog remains on screen until the end of the clip. (frames checked 2.70-6.20s)",
+     "method": "gemini:C4"
+    }
+   ]
+  },
+  "ad_203@scope_1196": {
+   "status": "verified_fail",
+   "window": [
+    8.7,
+    11.6
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_832",
+     "rule": "The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "actual automation setup dialog",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The video shows the main automation interface with a prompt and generated text, but no distinct setup dialog or modal window appears. (frames checked 8.70-11.60s)",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_832",
+     "rule": "The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_present",
+      "target": "trigger fields within the automation setup dialog",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "No automation setup dialog with trigger fields is visible. (frames checked 8.70-11.60s)",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_832",
+     "rule": "The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it.",
+     "check": {
+      "id": "c3",
+      "kind": "visual_absent",
+      "target": "generated notes shown alone without the setup dialog",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The generated notes are shown in the main view without any setup dialog overlaying them. at 10.20-11.50s",
+     "method": "gemini:C4"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_202\", \"B: ad_202 with one follow-up\"], \"varied\": [\"one follow-up\"], \"held_fixed\": [\"audience (Northeast New Copilot app users checking their first workflo)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per first verified assigned workflow after install falls and workflow verification failure rate stays <= 12%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"ad_202 is the only eligible creative and is live at $8.92/outcome; ad_203 is excluded for failing the automation-setup-dialog visual rule. The completed comparison is a full-version comparison (different presentations and played windows), so it supports a whole-version cost difference but cannot isolate which element drove it. Today, keep ad_202 serving and launch the proposed timing test to explore whether front-loading the setup-dialog scene can improve cost_per_outcome.\", \"what_comparison_supports\": \"ab-test_268 compared two full creative versions (ad_203 vs ad_02) with different presentations and played windows. It supports a whole-version finding: ad_203 achieved $6.55/outcome vs ad_202 at $8.92/outcome, with both arms meeting the 12% failure-rate guardrail. Because the scope is full_version, no single element (scene order, timing, or copy) can be credited for the cost difference.\", \"control\": \"ad_202 as currently served: video showing the 'New automation' modal dialog with trigger fields (3.20\\u20136.10s), followed by generated notes (6.10\\u20136.20s). Copy: \\\"Run the assigned GitHub Copilot release-notes workflow and verify the result in your practice organization.\\\" CTA: \\\"Download\\\".\", \"treatment\": \"ad_202 with one change: swap the scene order so the generated-notes output appears first (0.0\\u20131.5s), then the 'New automation' setup dialog with trigger fields appears (1.5\\u20135.0s). The setup dialog remains on screen through the end of the clip. Copy, CTA, audience, placement, offer, and destination are unchanged.\", \"changed_element\": \"the order or timing of a scene inside the played window\", \"held_fixed\": [\"CTA label 'Download'\", \"caption copy\", \"eligible randomized audience\", \"placement\", \"offer terms\", \"destination\", \"workflow_verification_failure_rate guardrail <= 12%\"], \"success_rule\": \"cost_per_outcome on first_verified_assigned_workflow_after_install is at least 15% lower than the ad_202 control baseline of $8.92 (i.e., <= $7.58) with statistical significance at p < 0.05.\", \"guardrail\": \"workflow_verification_failure_rate must remain <= 12% in the treatment arm.\", \"citations\": [{\"source_id\": \"ad_202\", \"supports\": \"Eligible creative at $8.92/outcome; verified_pass on all three visual rules; setup dialog visible 3.20\\u20136.10s with trigger fields.\"}, {\"source_id\": \"ad_203\", \"supports\": \"Excluded: fails visual_present 'actual automation setup dialog' and 'trigger fields within the automation setup dialog'; generated notes shown alone without setup dialog at 10.20\\u201311.50s.\"}, {\"source_id\": \"ab-test_268\", \"supports\": \"Full-version comparison: ad_203 $6.55/outcome vs ad_202 $8.92/outcome; both arms meet 12% failure-rate guardrail; scope is full_version so no single element can be credited.\"}, {\"source_id\": \"ad-limit_831\", \"supports\": \"ad_202 passes all three visual rules: setup dialog present, trigger fields present, generated notes never shown alone.\"}, {\"source_id\": \"ad-limit_832\", \"supports\": \"ad_203 fails all three visual rules: no setup dialog, no trigger fields, generated notes shown alone.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {\"ab-test_268\": {\"assignment_clean\": true, \"scope\": \"full_version\"}}, \"feasibility\": null}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_202\", \"element\": \"Video presentation (setup-dialog-first format)\", \"proposed_change\": \"Keep ad_202's video presentation as the live creative. It passes all three creative rules (ad-limit_831) and its cost_per_outcome ($8.92) is within the secondary limit (8.20% failure rate \\u2264 12%). The setup-dialog-first format is the only verified compliant presentation.\", \"reference\": \"ad-limit_831: 'A modal dialog titled \\\"New automation\\\" is clearly visible on screen, containing fields for setting up the workflow. at 3.20-6.10s'; ab-test_268 arm_02: $8.92/outcome, 8.20% failure rate\", \"source_id\": \"ab-test_268\", \"support\": \"hypothesis\", \"support_note\": \"Completed comparison ab-test_268 changed the presentation (setup-dialog-first vs. main-interface). ad_202 passed all creative rules and met the secondary limit. The comparison is complete and the result supports keeping this format. (Python: the comparison changed the whole version, so no single element is established.)\"}, {\"ad_variant_id\": \"ad_203\", \"element\": \"Video presentation (main-interface format)\", \"proposed_change\": \"Do not go live with ad_203 despite its lower cost_per_outcome ($6.55). It fails all three creative rules (ad-limit_832): no setup dialog visible, no trigger fields, and generated notes shown alone without the dialog. The required screen is absent.\", \"reference\": \"ad-limit_832: 'The video shows the main automation interface with a prompt and generated text, but no distinct setup dialog or modal window appears. (frames checked 8.70-11.60s)'; 'The generated notes are shown in the main view without any setup dialog overlaying them. at 10.20-11.50s'\", \"source_id\": \"ab-test_268\", \"support\": \"hypothesis\", \"support_note\": \"Completed comparison ab-test_268 verified ad_203 fails creative rules. Despite $6.55/outcome and 8.16% failure rate, the creative is excluded for visual compliance failures. Cannot go live. (Python: the comparison changed the whole version, so no single element is established.)\"}, {\"ad_variant_id\": \"ad_202\", \"element\": \"CTA click efficiency in video segment 570 (2.70-3.82s)\", \"proposed_change\": \"Edit: extend or strengthen the setup-dialog visual in the 2.70-3.82s window. This segment has the lowest CTA click rate (26 clicks from 6659\\u21925260 plays, ~0.39%) compared to segment 571 (44 clicks from 5260\\u21924128, ~0.84%) and segment 572 (35 clicks from 4128\\u21923662, ~0.96%). The dialog is visible at 3.20-6.10s but the first ~0.5s of the segment may not yet show it.\", \"reference\": \"video-segment_570 2.70-3.82s plays 6659\\u21925260, CTA clicks 26; ad-limit_831 dialog visible at 3.20-6.10s\", \"source_id\": \"ad_202\", \"support\": \"hypothesis\", \"support_note\": \"No completed comparison tested a change to the early-segment visual. Test: A/B the first 1.12s of ad_202 with the setup dialog appearing immediately at 2.70s vs. current 3.20s onset. Primary metric: cost_per_outcome; secondary limit: workflow_verification_failure_rate \\u2264 12%.\"}, {\"ad_variant_id\": \"ad_202\", \"element\": \"Ad copy\", \"proposed_change\": \"Keep copy unchanged: 'Run the assigned GitHub Copilot release-notes workflow and verify the result in your practice organization.' Both arms used identical copy, so no copy-level comparison exists. The copy is not the differentiating variable.\", \"reference\": \"ad_202 and ad_203 share identical copy text\", \"source_id\": \"ab-test_268\", \"support\": \"hypothesis\", \"support_note\": \"No completed comparison varied copy. Any copy change would require a new test.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_202\", \"element\": \"actual automation setup dialog\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"A modal dialog titled 'New automation' is clearly visible on screen, containing fields for setting up the workflow. at 3\", \"source_id\": \"ad-limit_831\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [], \"answer_note\": \"Completed comparison ab-test_268 changed the video presentation between two arms. Arm_01 (ad_203, delivery_2123) showed the main automation interface without a setup dialog: 64 outcomes at $6.55 each, 8.16% failure rate \\u2014 but fails all three creative rules (ad-limit_832) and cannot go live. Arm_02 (ad_202, delivery_2122) showed a modal 'New automation' dialog with trigger fields at 3.20-6.10s: 47 outcomes at $8.92 each, 8.20% failure rate \\u2014 passes all creative rules (ad-limit_831) and is the only eligible creative. Today's $130 allocation to ad_202 in scope_1196 is confirmed as the correct live creative. The proposed A/B test targets the weakest-performing segment (video-segment_570, 2.70-3.82s, only 26 CTA clicks from 6659 plays) by testing whether earlier dialog onset improves early-segment engagement and overall cost_per_outcome.\"}}"
+ ]
+}

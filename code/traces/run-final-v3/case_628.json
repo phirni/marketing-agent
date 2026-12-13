@@ -1,0 +1,145 @@
+{
+ "case_id": "case_628",
+ "request": {
+  "case_id": "case_628",
+  "campaign_id": "campaign_18",
+  "question": "How should we split $160 across the two approved markets for fulfilled first grocery orders? Say whether the proposed creative comparison should affect today\u2019s spend. The draft creative question is \u2018should the ZIP availability check appear before the basket example?\u2019 The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-01",
+  "decision_deadline": "2026-07-05",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_81",
+   "scope_id": "scope_1449",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": "ad-limit_618",
+   "pair_cap": 60.0,
+   "deliveries": [
+    "delivery_2462"
+   ],
+   "spend": 898.9,
+   "outcome_reports": [
+    "outcome-report_5160"
+   ],
+   "outcomes": 230,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2473"
+   ],
+   "sec": [
+    35,
+    525
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.25586828345755924,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_84",
+   "scope_id": "scope_1449",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2464"
+   ],
+   "spend": 898.9,
+   "outcome_reports": [
+    "outcome-report_5164"
+   ],
+   "outcomes": 310,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2475"
+   ],
+   "sec": [
+    80,
+    535
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": false,
+   "efficiency": 0.3448659472688842,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_82",
+   "scope_id": "scope_1450",
+   "eligible": true,
+   "scope_cap": 100.0,
+   "limit_id": "ad-limit_619",
+   "pair_cap": 90.0,
+   "deliveries": [
+    "delivery_2463"
+   ],
+   "spend": 898.9,
+   "outcome_reports": [
+    "outcome-report_5162"
+   ],
+   "outcomes": 160,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2474"
+   ],
+   "sec": [
+    48,
+    608
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1779953276226499,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_84",
+   "scope_id": "scope_1449",
+   "why": "secondary metric misses the limit"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_81",
+   "scope_id": "scope_1449",
+   "usd": 60.0,
+   "reason": "stopped by ad limit ad-limit_618",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_82",
+   "scope_id": "scope_1450",
+   "usd": 90.0,
+   "reason": "stopped by ad limit ad-limit_619",
+   "projected": null
+  }
+ ],
+ "unallocated": 10.0,
+ "blockers": [
+  "ad_81@scope_1449: $60 stopped by ad limit ad-limit_618",
+  "ad_82@scope_1450: $90 stopped by ad limit ad-limit_619"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_81\", \"B: ad_81 with should the ZIP availability check appear before the basket example\"], \"varied\": [\"should the ZIP availability check appear before the basket example\"], \"held_fixed\": [\"audience (Atlanta New Amazon Grocery customers checking ZIP-code del)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per fulfilled eligible first grocery order falls and substitution rate stays <= 10%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Run the current $60 / $90 / $10-unallocated split; ad_84 is excluded on substitution rate (14.95% > 10%) and no completed creative comparison exists to justify a change. The ZIP-availability-check ordering test is awaiting approval and should not affect today's spend.\", \"what_comparison_supports\": \"Nothing yet \\u2014 no completed comparison of ZIP-check placement exists in the brief. The test is pending approval and cannot inform today's allocation.\", \"control\": \"ad_81 video as it currently runs: copy 'Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.'; CTA 'Shop Now'; video media.\", \"treatment\": \"Same ad_81 video with one change: reorder the scene sequence so the ZIP-code availability-check scene plays before the basket-building example scene. The on-screen text lines, CTA, and all other scenes remain identical; only the playback order of these two scenes is swapped.\", \"changed_element\": \"the order or timing of a scene inside the played window\", \"held_fixed\": [\"CTA label (Shop Now)\", \"on-screen text lines\", \"media type (video)\", \"offer terms\", \"ad_82 in scope_1450 allocation\"], \"success_rule\": \"Cost per fulfilled eligible first grocery order in scope_1449 drops below $3.91 (ad_81's current benchmark) with statistical significance.\", \"guardrail\": \"Substitution rate must remain at or below 10% (ad_81 currently at 6.67%).\", \"citations\": [{\"source_id\": \"ad_81\", \"supports\": \"Control ad copy, CTA, and media type; current cost_per_outcome $3.91 and substitution_rate 6.67% in scope_1449.\"}, {\"source_id\": \"ad_82\", \"supports\": \"Current allocation context in scope_1450; cost_per_outcome $5.62 and substitution_rate 7.89%.\"}, {\"source_id\": \"ad_84\", \"supports\": \"Excluded candidate \\u2014 substitution_rate 14.95% exceeds the 10% guardrail.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

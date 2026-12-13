@@ -1,0 +1,49 @@
+{
+ "response": {
+  "test_needed": "optional",
+  "decision_today": "No completed comparison exists for the isolated first-flavor shot, so the pending creative test should not affect today's $95/$65 split. Maintain the current allocation and launch the test as a separate experiment once approved.",
+  "what_comparison_supports": "Nothing yet. The trust check confirms no completed comparison exists for the isolated first-flavor shot question. The only visible evidence is ad_127 vs ad_128 across different scopes, which is a full-version comparison and cannot isolate the effect of a first-flavor shot.",
+  "control": "ad_127 (video): copy \"Pick up an Affogato HERSHEY'S Creme Bar on your next grocery order. Check availability at a participating retailer.\"; CTA \"Shop Now\"; media video.",
+  "treatment": "ad_127 with one change: reorder the video so the first scene in the played window is an isolated close-up shot of the Affogato Creme Bar (product alone, no hand, no packaging context) before cutting to the current pickup/retail scene. All other scenes, copy, CTA, and duration remain identical to ad_127.",
+  "changed_element": "the order or timing of a scene inside the played window",
+  "held_fixed": [
+   "copy text",
+   "CTA label",
+   "video duration",
+   "target audience",
+   "offer terms",
+   "retailer availability message",
+   "ad_128 allocation and creative"
+  ],
+  "success_rule": "cost_per_outcome on retained_order_with_featured_creme_bar is lower for the treatment than for the control at the same confidence level.",
+  "guardrail": "featured_bar_substitution_rate <= 10% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_127",
+    "supports": "Control ad with $4.73 cost per outcome and 7.98% substitution rate (eligible)."
+   },
+   {
+    "source_id": "ad_128",
+    "supports": "Second market ad at $7.27 cost per outcome and 7.62% substitution rate (eligible)."
+   },
+   {
+    "source_id": "ad_129",
+    "supports": "Excluded candidate: 15.38% substitution rate exceeds the 10% guardrail."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.56,
+  "input_tokens": 1443,
+  "output_tokens": 484,
+  "thinking_tokens": 0,
+  "total_tokens": 1927,
+  "attempts": 1,
+  "media": "",
+  "key": "6067ae551a11ef157dbe4cb3",
+  "ts": "2026-12-13T08:26:41Z"
+ }
+}

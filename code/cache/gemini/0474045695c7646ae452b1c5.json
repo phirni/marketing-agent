@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_185",
+    "element": "Opening copy line",
+    "proposed_change": "Keep the opening line \"Run the starter tests before submitting your first agent-change review.\" \u2014 it is the sole varied element in ab-test_427 and drove a 54% cost-per-outcome reduction ($5.90 \u2192 $2.72) while keeping first_exercise_test_failure_rate at 10.87% (\u226412%).",
+    "reference": "ab-test_427: arm_02 (ad_185) $2.72/outcome vs arm_01 (ad_135) $5.90/outcome; failure rate 10.87% meets \u226412% limit.",
+    "source_id": "ab-test_427",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_427 varied only the opening line. Ad_185 (with the line) delivered 78 outcomes at $2.72 vs 36 outcomes at $5.90 for ad_135 (without it). Primary metric improved; secondary limit met. All other elements held fixed."
+   },
+   {
+    "ad_variant_id": "ad_135",
+    "element": "Opening copy line",
+    "proposed_change": "Add the opening line \"Run the starter tests before submitting your first agent-change review.\" to match ad_185's copy, or retire ad_135 in favor of ad_185.",
+    "reference": "ab-test_427: ad_135 lacked the opening line and cost $5.90/outcome vs $2.72 for ad_185.",
+    "source_id": "ab-test_427",
+    "support": "established",
+    "support_note": "The only difference between arms was the opening line. Ad_135's lack of it is directly associated with 2.17\u00d7 higher cost per outcome. Adding the line (or replacing ad_135 with ad_185) is the evidence-backed action."
+   },
+   {
+    "ad_variant_id": "ad_185",
+    "element": "Opening copy line \u2014 generalization to other scopes",
+    "proposed_change": "Test the same opening line in other scopes/audiences to confirm the effect replicates beyond scope_244 / Northeast.",
+    "reference": "ab-test_427 was run only in scope_244, Northeast, on 2026-07-30. No cross-scope evidence exists.",
+    "source_id": "ab-test_427",
+    "support": "hypothesis",
+    "support_note": "The test was geographically and audience-bounded. To establish generalizability, run a new A/B in a different scope (e.g., a different region or developer segment) with the same single-element variation (opening line present vs absent) and confirm cost_per_outcome improvement while keeping first_exercise_test_failure_rate \u226412%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_135 copy (no opening line) \u2014 control",
+    "Arm B: ad_185 copy (with opening line \"Run the starter tests before submitting your first agent-change review.\") \u2014 treatment"
+   ],
+   "varied": [
+    "Opening copy line (present vs absent)"
+   ],
+   "held_fixed": [
+    "Audience eligibility criteria",
+    "Platform and placement",
+    "Delivery dates",
+    "Media asset (video)",
+    "CTA label (\"Open the starter exercise\")",
+    "Body copy (\"Run one prompt across multiple models. Pick the best output, then ship. Review your agent's work, faster. Review demos, not diffs.\")",
+    "Total arm spend (equal split)"
+   ],
+   "decision_rule": "Adopt the opening line in the new scope if cost_per_outcome on first_submitted_review_of_passing_agent_change is lower for the treatment arm AND first_exercise_test_failure_rate for the treatment arm remains \u226412%. If either condition fails, retain the control copy."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_427 isolated a single creative edit \u2014 adding the opening line \"Run the starter tests before submitting your first agent-change review.\" \u2014 and it reduced cost_per_outcome from $5.90 to $2.72 (54% improvement) while keeping first_exercise_test_failure_rate at 10.87% (within the \u226412% limit). This is an established finding within scope_244. The effect has not been tested outside that scope; the proposed test would establish whether the opening line generalizes to other audiences or regions. Today's allocation ($125 to ad_185 in scope_244) is already aligned with the winning variant and is unchanged."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 7.92,
+  "input_tokens": 1251,
+  "output_tokens": 1149,
+  "thinking_tokens": 0,
+  "total_tokens": 2400,
+  "attempts": 1,
+  "media": "",
+  "key": "0474045695c7646ae452b1c5",
+  "ts": "2026-12-13T08:35:25Z"
+ }
+}

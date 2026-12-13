@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_28 has zero confirmed qualifying outcomes on $470.70, so the account note's condition (settled count of zero) is met and a follow-up creative test for ad_28 is warranted. No cost or timing claims can be made because no price, slot, or date is given; the test cannot be scheduled today without that information.",
+  "what_comparison_supports": "No completed comparison exists in the brief. ad_28's zero-outcome result is a standalone observation, not a controlled comparison against ad_29 or any variant.",
+  "control": "ad_29 as it runs now: video, copy \"Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.\", CTA \"Learn More\".",
+  "treatment": "ad_29 with one change: replace the first sentence of the caption with \"Four lines? See if your household qualifies for the AT&T unlimited plan before you switch.\" The remaining caption text, video, and CTA \"Learn More\" stay identical.",
+  "changed_element": "the first sentence of the caption",
+  "held_fixed": [
+   "video media",
+   "CTA label (Learn More)",
+   "second sentence of caption (\"Check which of your household's unlocked phones work with the offer before you switch.\")",
+   "targeting (scope_404)",
+   "offer terms"
+  ],
+  "success_rule": "cost_per_outcome on four_distinct_lines_active_and_ports_complete is lower for the treatment than for the control at the same confidence level.",
+  "guardrail": "number_transfer_failure_rate <= 10% for the treatment.",
+  "citations": [
+   {
+    "source_id": "ad_28",
+    "supports": "Zero outcomes on $470.70 spend; transfer failure rate 7.87% (20/254); no confirmed qualifying outcomes \u2014 triggers the account note's follow-up test condition."
+   },
+   {
+    "source_id": "ad_29",
+    "supports": "60 outcomes at $9.32 each; transfer failure rate 7.55% (24/318); eligible \u2014 serves as the control baseline."
+   },
+   {
+    "source_id": "TRUST CHECK",
+    "supports": "No completed comparison exists in the brief; the test is a new comparison, not a repeat."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.92,
+  "input_tokens": 1336,
+  "output_tokens": 468,
+  "thinking_tokens": 0,
+  "total_tokens": 1804,
+  "attempts": 1,
+  "media": "",
+  "key": "15e82bc0e95056ef63f0538e",
+  "ts": "2026-12-13T08:28:06Z"
+ }
+}

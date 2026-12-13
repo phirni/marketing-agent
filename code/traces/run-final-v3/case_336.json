@@ -1,0 +1,167 @@
+{
+ "case_id": "case_336",
+ "request": {
+  "case_id": "case_336",
+  "campaign_id": "campaign_14",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for eligible attributed first app opens? Use delivery_2191 as the reference extract for this review. Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-19",
+  "decision_deadline": "2026-09-21",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "5"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_63",
+   "scope_id": "scope_1245",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2191"
+   ],
+   "spend": 700.38,
+   "outcome_reports": [],
+   "outcomes": null,
+   "outcome_status": "unavailable",
+   "secondary_reports": [],
+   "sec": [
+    null,
+    null
+   ],
+   "sec_status": "unavailable",
+   "meets_limit": null,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_63",
+   "scope_id": "scope_1246",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2188"
+   ],
+   "spend": 741.6,
+   "outcome_reports": [
+    "outcome-report_4597"
+   ],
+   "outcomes": 171,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2224"
+   ],
+   "sec": [
+    9,
+    351
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.23058252427184464,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_64",
+   "scope_id": "scope_1246",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2189"
+   ],
+   "spend": 741.6,
+   "outcome_reports": [
+    "outcome-report_4599"
+   ],
+   "outcomes": 135,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2225"
+   ],
+   "sec": [
+    9,
+    432
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1820388349514563,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_64",
+   "scope_id": "scope_1247",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2190"
+   ],
+   "spend": 873.45,
+   "outcome_reports": [
+    "outcome-report_4601"
+   ],
+   "outcomes": 261,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2226"
+   ],
+   "sec": [
+    36,
+    1251
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.29881504379185986,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_63",
+   "scope_id": "scope_1245",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_64",
+   "scope_id": "scope_1247",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_63",
+   "scope_id": "scope_1246",
+   "usd": 140.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_63@scope_1246: $140 stopped by budget",
+  "ad_64@scope_1246: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"The reference extract (delivery_2191) reports landing_engaged_session and landing_page_session, not eligible_attributed_first_app_open, so it is not a usable benchmark for this client's primary metric. ad_63 is the stronger candidate at $4.34 per eligible attributed first app open vs. ad_64 at $5.49, with both well under the 5% rejection guardrail; keep ad_63 as control and test a copy variant to see if cost-per-outcome can improve further.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The reference extract (delivery_2191) measures landing_engaged_session and landing_page_session, which are different metrics from eligible_attributed_first_app_open; it cannot serve as a benchmark for this client's objective. The only direct comparison available is ad_63 vs. ad_64 on the primary metric, where ad_63 wins ($4.34 vs. $5.49 per outcome), but this is a full-version comparison and does not isolate which element drives the difference.\", \"control\": \"ad_63: copy \\\"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\\\"; CTA \\\"Install Now\\\"; media image.\", \"treatment\": \"ad_63 variant: first sentence of copy changed to \\\"Battle Royale is live in the DraftKings fantasy app. Eligible adults can open the app and explore the format.\\\"; CTA \\\"Install Now\\\"; media image unchanged.\", \"changed_element\": \"first sentence of the copy\", \"held_fixed\": [\"CTA label (Install Now)\", \"media image\", \"second sentence of copy\", \"offer terms\", \"ad_63 creative format (image)\"], \"success_rule\": \"cost_per_outcome on eligible_attributed_first_app_open is lower for the treatment than for ad_63 control ($4.34) at statistical significance (p < 0.05).\", \"guardrail\": \"install_eligibility_rejection_rate <= 5% for the treatment.\", \"citations\": [{\"source_id\": \"delivery_2191\", \"supports\": \"Reference extract reports landing_engaged_session (450) and landing_page_session (8703), not eligible_attributed_first_app_open; benchmark not usable for this client's primary metric.\"}, {\"source_id\": \"outcome-report_4603\", \"supports\": \"Confirms the reference extract's outcome is landing_engaged_session, a different metric from the client's objective.\"}, {\"source_id\": \"outcome-report_4604\", \"supports\": \"Confirms the reference extract's denominator is landing_page_session, not installs or eligible attributed first app opens.\"}, {\"source_id\": \"ad_63\", \"supports\": \"Current control ad copy, CTA, and media; 171 outcomes at $4.34 each with 2.56% rejection rate.\"}, {\"source_id\": \"ad_64\", \"supports\": \"Alternative ad at $5.49 per outcome with 2.08% rejection rate; full-version comparison only, not element-level.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

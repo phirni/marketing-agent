@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Square's delivery_2057 cannot set an engagement target because its outcomes (outbound_click, verified_first_merchant_payment) are not the client's first_completed_assigned_test_mode_checkout; no benchmark transfer is valid. ad_107 is the stronger candidate at $4.75/outcome vs ad_108's $6.11, but no completed comparison exists in the brief, so a creative test is warranted to improve ad_107 further.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The peer Square data (delivery_2057) is not usable as a benchmark because its outcome metrics differ from the client's primary metric. The only evidence is the current cost-per-outcome gap between ad_107 ($4.75) and ad_108 ($6.11), which is a whole-version comparison and does not isolate any single element.",
+  "control": "ad_107 as it runs now: video with copy \"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\" CTA \"Sign Up\".",
+  "treatment": "ad_107 with the first sentence of the caption changed to: \"Square makes it easy to get your business set up and ready to take payments.\" (rest of caption unchanged: \"Share your link, open it as a customer, and complete your first test checkout.\") CTA \"Sign Up\", media video unchanged.",
+  "changed_element": "the first sentence of the caption",
+  "held_fixed": [
+   "CTA label (Sign Up)",
+   "media type (video)",
+   "second sentence of caption",
+   "offer terms",
+   "ad_107 video creative"
+  ],
+  "success_rule": "cost_per_outcome on first_completed_assigned_test_mode_checkout is lower for the treatment than for the control at the same or better statistical confidence.",
+  "guardrail": "live_mode_misrouting_rate <= 2% for the treatment arm.",
+  "citations": [
+   {
+    "source_id": "delivery_2057",
+    "supports": "Peer Square ad ad_110 copy \"Square makes it easy to get your business set up and ready to take payments\" \u2014 the framing of ease-of-setup as an opening hook inspired the treatment caption change."
+   },
+   {
+    "source_id": "ad_107",
+    "supports": "Current control ad with $4.75 cost per outcome and 0% misrouting rate; baseline for the test."
+   },
+   {
+    "source_id": "ad_108",
+    "supports": "Alternative candidate at $6.11 per outcome; confirms ad_107 is the stronger base for iteration."
+   },
+   {
+    "source_id": "outcome-report_4323",
+    "supports": "Square's verified_first_merchant_payment metric (90 outcomes) is not the client's first_completed_assigned_test_mode_checkout, so no benchmark transfer is valid."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.88,
+  "input_tokens": 1590,
+  "output_tokens": 627,
+  "thinking_tokens": 0,
+  "total_tokens": 2217,
+  "attempts": 1,
+  "media": "",
+  "key": "afacbdcd70d00079d10bab8a",
+  "ts": "2026-12-13T08:28:08Z"
+ }
+}

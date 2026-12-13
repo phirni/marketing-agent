@@ -1,0 +1,49 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The completed comparison shows ad_156 at $3.47/outcome vs ad_41 at $7.28/outcome with both return rates under 10%, but the assignment is not clean, so the difference cannot be credited to the caption change. Book ad_156 for the next California slot and run a clean rerun to confirm the whole-version advantage before attributing the gain to the added first sentence.",
+  "what_comparison_supports": "The comparison supports a whole-version difference between ad_156 and ad_41 (168 vs 80 outcomes at equal spend, both meeting the return-rate guardrail), but because the assignment is not clean, no single element\u2014including the added first sentence\u2014can be credited with the gain.",
+  "control": "ad_156 as it runs today: video with caption \"See what happens to your group chats when you switch to the Fold8. Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\" CTA \"Learn More\".",
+  "treatment": "ad_156 with the first sentence of the caption removed, reverting to the ad_41 caption: \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\" CTA \"Learn More\", same video.",
+  "changed_element": "The first sentence of the caption (removal of \"See what happens to your group chats when you switch to the Fold8.\")",
+  "held_fixed": [
+   "CTA (\"Learn More\")",
+   "Video media",
+   "Body copy (second and third sentences of caption)",
+   "Offer terms",
+   "Market (California)",
+   "Channel",
+   "Delivery dates"
+  ],
+  "success_rule": "If ad_156 (with first sentence) retains a cost_per_outcome on retained_eligible_fold8_switcher_order at least 30% lower than the treatment (without first sentence) under a clean assignment, the added first sentence is confirmed as a driver of the gain and ad_156 earns the next booking.",
+  "guardrail": "eligible_fold8_return_rate <= 10% for both arms",
+  "citations": [
+   {
+    "source_id": "ab-test_107",
+    "supports": "Completed comparison showing ad_156 at $3.47/outcome vs ad_41 at $7.28/outcome; assignment not clean so element-level attribution is blocked."
+   },
+   {
+    "source_id": "ad_156",
+    "supports": "Current control ad copy and CTA."
+   },
+   {
+    "source_id": "ad_41",
+    "supports": "Caption without the added first sentence, used as treatment baseline."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.74,
+  "input_tokens": 1763,
+  "output_tokens": 585,
+  "thinking_tokens": 0,
+  "total_tokens": 2348,
+  "attempts": 1,
+  "media": "",
+  "key": "7d2de95d95d230941acb6344",
+  "ts": "2026-12-13T08:26:45Z"
+ }
+}

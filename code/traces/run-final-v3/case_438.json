@@ -1,0 +1,141 @@
+{
+ "case_id": "case_438",
+ "request": {
+  "case_id": "case_438",
+  "campaign_id": "campaign_13",
+  "question": "The account team credits a single creative edit for the improvement in first verified two-channel cross-posts. What can we claim and where could we repeat it? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-10",
+  "decision_deadline": "2026-04-13",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_163",
+   "scope_id": "scope_179",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_603"
+   ],
+   "spend": 597.9,
+   "outcome_reports": [
+    "outcome-report_1262"
+   ],
+   "outcomes": 156,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_695"
+   ],
+   "sec": [
+    72,
+    666
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2609131961866533,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_58",
+   "scope_id": "scope_179",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_602"
+   ],
+   "spend": 597.9,
+   "outcome_reports": [
+    "outcome-report_1260"
+   ],
+   "outcomes": 72,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_694"
+   ],
+   "sec": [
+    60,
+    534
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12042147516307075,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_61",
+   "scope_id": "scope_180",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_604"
+   ],
+   "spend": 508.2,
+   "outcome_reports": [
+    "outcome-report_1264"
+   ],
+   "outcomes": 186,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_696"
+   ],
+   "sec": [
+    66,
+    594
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3659976387249115,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_61",
+   "scope_id": "scope_180",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_163",
+   "scope_id": "scope_179",
+   "usd": 135.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_163@scope_179: $135 stopped by budget",
+  "ad_58@scope_179: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_438"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_163\", \"element\": \"Opening copy line + CTA (combined version)\", \"proposed_change\": \"Keep the full ad_163 version as-is: opening line \\\"Open the preview and check both publishing destinations.\\\" with CTA \\\"Learn More\\\". This combined version delivered $3.83/outcome vs $8.30 for ad_58 (54% lower cost_per_outcome) with failure rate 10.81% within the 12% limit.\", \"reference\": \"ab-test_438 arm_02: 156 outcomes on $597.90 ($3.83 each); two_channel_publication_failure_rate 72/666 = 10.81%\", \"source_id\": \"ab-test_438\", \"support\": \"hypothesis\", \"support_note\": \"Completed Fanout test ab-test_438 changed the whole version (added opening line + changed CTA). Result: cost_per_outcome dropped from $8.30 to $3.83 on the primary metric; secondary limit met (10.81% <= 12%). Credit is for the whole version, not any single element. (Python: the comparison changed the whole version, so no single element is established.)\"}, {\"ad_variant_id\": \"ad_163\", \"element\": \"Opening copy line (isolated)\", \"proposed_change\": \"Test adding \\\"Open the preview and check both publishing destinations.\\\" to ad_58's copy while keeping ad_58's original CTA \\\"Schedule a test post\\\" to isolate the copy-line contribution.\", \"reference\": \"ad_163 added opening line vs ad_58 without it; ab-test_438 changed both elements simultaneously\", \"source_id\": \"ab-test_438\", \"support\": \"hypothesis\", \"support_note\": \"ab-test_438 changed two elements at once (opening line + CTA). Cannot attribute the 54% cost reduction to the copy line alone. A new test is needed to isolate this element.\"}, {\"ad_variant_id\": \"ad_163\", \"element\": \"CTA text (isolated)\", \"proposed_change\": \"Test changing CTA from \\\"Schedule a test post\\\" to \\\"Learn More\\\" on ad_58's copy while keeping the original body copy, to isolate the CTA contribution.\", \"reference\": \"ad_163 CTA \\\"Learn More\\\" vs ad_58 CTA \\\"Schedule a test post\\\"; ab-test_438 changed both elements simultaneously\", \"source_id\": \"ab-test_438\", \"support\": \"hypothesis\", \"support_note\": \"ab-test_438 changed two elements at once (opening line + CTA). Cannot attribute the 54% cost reduction to the CTA alone. A new test is needed to isolate this element.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_163\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Open the preview and check both publishing destinations.\", \"source_id\": \"ad_163\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"The account team can claim that the full creative version in ad_163 (opening line \\\"Open the preview and check both publishing destinations.\\\" + CTA \\\"Learn More\\\") is associated with a 54% reduction in cost_per_outcome ($3.83 vs $8.30) on first_confirmed_two_channel_cross_post, with the secondary failure-rate limit met (10.81% <= 12%). This is established by ab-test_438. However, because the test changed two elements simultaneously (opening copy line and CTA), we cannot attribute the improvement to either element alone. To repeat the win elsewhere, we can replicate the full ad_163 version verbatim. To understand which element drives the lift, the proposed test isolates the CTA change; a parallel test isolating the opening line would also be advisable.\"}}"
+ ]
+}

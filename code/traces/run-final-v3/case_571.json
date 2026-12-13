@@ -1,0 +1,142 @@
+{
+ "case_id": "case_571",
+ "request": {
+  "case_id": "case_571",
+  "campaign_id": "campaign_04",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for confirmed free-gift claims. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-09",
+  "decision_deadline": "2026-12-11",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_21",
+   "scope_id": "scope_628",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1272"
+   ],
+   "spend": 444.6,
+   "outcome_reports": [
+    "outcome-report_2674"
+   ],
+   "outcomes": 0,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1341"
+   ],
+   "sec": [
+    40,
+    670
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_23",
+   "scope_id": "scope_628",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": "ad-limit_123",
+   "pair_cap": 67.0,
+   "deliveries": [
+    "delivery_1273"
+   ],
+   "spend": 528.0,
+   "outcome_reports": [
+    "outcome-report_2672"
+   ],
+   "outcomes": 60,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1342"
+   ],
+   "sec": [
+    30,
+    495
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.11363636363636363,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_21",
+   "scope_id": "scope_629",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1274"
+   ],
+   "spend": 222.3,
+   "outcome_reports": [
+    "outcome-report_2676"
+   ],
+   "outcomes": 12,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1343"
+   ],
+   "sec": [
+    18,
+    366
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.053981106612685556,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_21",
+   "scope_id": "scope_628",
+   "why": "no confirmed qualifying outcomes"
+  },
+  {
+   "ad_id": "ad_21",
+   "scope_id": "scope_629",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_23",
+   "scope_id": "scope_628",
+   "usd": 67.0,
+   "reason": "stopped by ad limit ad-limit_123",
+   "projected": null
+  }
+ ],
+ "unallocated": 68.0,
+ "blockers": [
+  "ad_23@scope_628: $67 stopped by ad limit ad-limit_123"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_21\", \"B: ad_21 with follow-up creative\"], \"varied\": [\"follow-up creative\"], \"held_fixed\": [\"audience\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per confirmed eligible gift claim falls and rejected eligible area claim rate stays <= 8%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"no\", \"decision_today\": \"No follow-up creative test for ad_21 can be committed today. The account note requires a settled count of zero confirmed free-gift claims before recommending a test; ad_21 currently shows 0 outcomes on $444.6 spent, but the brief provides no evidence that this cohort has reached a settled state. Continue running ad_23 (60 confirmed outcomes at $8.80 each, guardrail at 6.06%) and revisit ad_21 only once the cohort's claim-confirmation window closes and the zero count is confirmed as final.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. Ad_21's zero confirmed outcomes on $444.6 is a single-ad observation, not a controlled comparison, and the account note conditions any test recommendation on that count being settled \\u2014 a status the brief does not confirm.\", \"control\": \"\", \"treatment\": \"\", \"changed_element\": \"\", \"held_fixed\": [], \"success_rule\": \"\", \"guardrail\": \"\", \"citations\": [{\"source_id\": \"ad_21\", \"supports\": \"0 confirmed outcomes on $444.6; rejected_eligible_area_claim_rate 5.97%; excluded from eligible pool due to no confirmed qualifying outcomes\"}, {\"source_id\": \"ad_23\", \"supports\": \"60 confirmed outcomes at $8.80 each; rejected_eligible_area_claim_rate 6.06%; currently eligible and performing within guardrail\"}, {\"source_id\": \"account_note\", \"supports\": \"Test for ad_21 recommended only if current cohort has a settled count of zero; gift claim counts once eligible participant receives confirmation that bar will be sent\"}]}, \"violations\": [\"The request asks for a test or comparison; test_needed cannot be 'no'. Design it (and say if it cannot run today).\"]}, {\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"ad_21 has a settled count of zero confirmed outcomes on $444.6, so the account note's condition is met and a follow-up creative test for ad_21 is warranted. No cost or timing claim can be made because no price, slot, or date is given; the test cannot be scheduled today without that information.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. ad_21's zero confirmed outcomes on $444.6 is its own standalone result, not a comparison against ad_23 or any variant. The whole-version difference between ad_21 and ad_23 cannot be attributed to a single element because both share identical copy, CTA, and media type.\", \"control\": \"ad_21 as it runs now: copy \\\"What if you could send a free gift, in secret, to someone special? Look out for a poster near you\\u2026\\\"; CTA \\\"Learn More\\\"; media video.\", \"treatment\": \"ad_21 with one change: replace the first sentence of the caption with \\\"Send a free gift, in secret, to someone special \\u2014 look out for a poster near you.\\\" (shifting from a hypothetical question to a direct statement).\", \"changed_element\": \"the first sentence of the caption\", \"held_fixed\": [\"copy (on-screen text)\", \"CTA label (\\\"Learn More\\\")\", \"media type (video)\", \"scene order and timing\", \"offer terms (free gift, eligibility, quantity)\"], \"success_rule\": \"cost_per_outcome on confirmed_eligible_gift_claim for the treatment drops below $8.80 (the rate ad_23 currently achieves) within the test window.\", \"guardrail\": \"rejected_eligible_area_claim_rate for the treatment stays at or below 8%.\", \"citations\": [{\"source_id\": \"ad_21\", \"supports\": \"0 confirmed outcomes on $444.6; rejected_eligible_area_claim_rate 5.97%; excluded for no confirmed qualifying outcomes \\u2014 triggers the account note's condition for a follow-up test.\"}, {\"source_id\": \"ad_23\", \"supports\": \"60 outcomes on $528 ($8.80 each); rejected_eligible_area_claim_rate 6.06%; used as the cost-per-outcome benchmark for the success rule.\"}, {\"source_id\": \"ad_20\", \"supports\": \"Peer format reference only (Lindt); not used as a benchmark because goal and measurement do not match.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_64",
+    "element": "copy",
+    "proposed_change": "Keep copy as-is: \"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\" This is the only eligible creative and passes the football-season first-app-session explainer theme match.",
+    "reference": "Creative observation: theme_match 'football-season first-app-session explainer' -> pass: Copy explicitly states 'see what the first session looks like,' which matches the required first-app-session explainer message.",
+    "source_id": "ad_64",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_64 passes the placement rule while ad_63 fails. ad_64 is the only fundable ad under the placement review. Cost per outcome $8.14, rejection rate 2.27% (well under 5% limit)."
+   },
+   {
+    "ad_variant_id": "ad_63",
+    "element": "copy",
+    "proposed_change": "Do not fund. Copy \"Want to see how Battle Royale works?\" focuses on a specific game mode rather than a general first-session explainer, failing the placement rule.",
+    "reference": "Creative observation: theme_match 'football-season first-app-session explainer' -> fail: Copy focuses on explaining a specific game mode ('Want to see how Battle Royale works?') rather than a general first session explainer.",
+    "source_id": "ad_63",
+    "support": "established",
+    "support_note": "Verified fail in side-by-side comparison. Cannot be funded under current placement approval requirements regardless of its $8.14 cost-per-outcome."
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "element": "copy_clarity",
+    "proposed_change": "Test a plainer first-session explanation (e.g., replace \"see what the first session looks like\" with a concrete step-by-step description of the first session) to see if clearer language improves verified opens.",
+    "reference": "ad_64 copy currently uses vague phrasing 'see what the first session looks like' \u2014 no completed comparison in the brief tested a plainer explanation.",
+    "source_id": "ad_64",
+    "support": "hypothesis",
+    "support_note": "No test in the brief varied copy clarity while holding theme match constant. Proposed test below would establish whether plainer language improves cost_per_outcome on eligible_attributed_first_app_open."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_64 as-is \u2014 copy \"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\"",
+    "Arm B (treatment): ad_64 with plainer first-session explainer \u2014 copy \"New to the DraftKings fantasy app? Eligible adults can download it and complete their first session in minutes. Here's what to expect.\""
+   ],
+   "varied": [
+    "copy (first-session explanation clarity)"
+   ],
+   "held_fixed": [
+    "CTA (Install Now)",
+    "media image",
+    "placement (scope_1087)",
+    "daily budget ($140)",
+    "theme_match requirement (football-season first-app-session explainer)"
+   ],
+   "decision_rule": "Run both arms until each reaches \u2265200 installs. Primary metric: cost_per_outcome on eligible_attributed_first_app_open. Secondary limit: install_eligibility_rejection_rate \u2264 5% per arm. Fund Arm B only if its cost_per_outcome is lower than Arm A's and its rejection rate stays \u2264 5%. Otherwise keep Arm A."
+  },
+  "answer_note": "Fund ad_64 only \u2014 it is the sole creative passing the football-season first-app-session explainer placement rule (verified_pass). Keep its copy visible as-is: \"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\" ad_63 is ineligible despite identical cost-per-outcome ($8.14) because its Battle Royale-specific copy fails the theme match. Whether a plainer first-session explanation would improve verified opens is untested; the proposed A/B test would establish this."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.53,
+  "input_tokens": 1079,
+  "output_tokens": 989,
+  "thinking_tokens": 0,
+  "total_tokens": 2068,
+  "attempts": 1,
+  "media": "",
+  "key": "11784574dabaa1ab13c08e7e",
+  "ts": "2026-12-13T08:25:44Z"
+ }
+}

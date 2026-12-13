@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements (ad_58 in scope_313 $83, ad_61 in scope_314 $64) from today's allocation. The A/B test is not runnable today: the US Eastern test slot requires $48 but only $27 remains after rollout allocations, a shortfall of $21. Revisit once additional budget frees up or the stated review date allows reallocation.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test would compare ad_58's first sentence against a variant to determine which better drives first-time workspaces to publish on both channels.",
+  "control": "ad_58 (text only): copy \"Schedule a test post\\nOpen on the calendar\"; CTA \"Schedule a test post\"",
+  "treatment": "ad_58 variant (text only): copy \"Publish to both channels\\nOpen on the calendar\"; CTA \"Schedule a test post\"",
+  "changed_element": "the first sentence of the copy",
+  "held_fixed": [
+   "CTA label (\"Schedule a test post\")",
+   "second sentence of copy (\"Open on the calendar\")",
+   "media (none, text only)",
+   "offer terms",
+   "placement (US Eastern test slot)"
+  ],
+  "success_rule": "cost_per_outcome on first_confirmed_two_channel_cross_post is lower for the treatment than for the control",
+  "guardrail": "two_channel_publication_failure_rate <= 12%",
+  "citations": [
+   {
+    "source_id": "ad_58 in scope_313",
+    "supports": "Mature evidence: $4.19 per outcome, failure rate 9.43% (eligible)"
+   },
+   {
+    "source_id": "ad_61 in scope_314",
+    "supports": "Mature evidence: $5.45 per outcome, failure rate 10.00% (eligible)"
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test slot US Eastern costs $48 vs $27 available; short $21"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.33,
+  "input_tokens": 1405,
+  "output_tokens": 417,
+  "thinking_tokens": 0,
+  "total_tokens": 1822,
+  "attempts": 1,
+  "media": "",
+  "key": "e0dd8de9979d8876057e06bb",
+  "ts": "2026-12-13T08:26:31Z"
+ }
+}

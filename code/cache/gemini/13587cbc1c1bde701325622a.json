@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep the current allocation ($85 ad_72 / $65 ad_71) within the $150 shared cap; ad_72 leads on cost per outcome ($5.11 vs $6.65) but no completed comparison of the parlour-name-first copy change exists yet. The draft creative test is awaiting approval\u2014once approved, run it as a single-element change to ad_72's copy to isolate the effect of showing the correct parlour name first.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The existing data supports only a whole-version difference between ad_72 and ad_71 (different copy, different scope, different city), not the isolated effect of showing the correct parlour name first. A dedicated single-element test is needed to answer the draft creative question.",
+  "control": "ad_72 as it runs now: copy 'Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.'; CTA 'Learn more'; media image.",
+  "treatment": "Same ad_72 with one change to the first sentence of the copy: replace 'Near a participating Amul parlour in Parbhani?' with 'In Parbhani? Visit the Amul Scooping Parlour and drop in to see the scoops and treats available in store.' The remainder of the copy, CTA ('Learn more'), and media image stay identical.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label ('Learn more')",
+   "media image",
+   "offer terms (eligibility, number of lines, price, quantity)",
+   "campaign code",
+   "scope_1437 targeting",
+   "secondary metric definition (invalid_campaign_code_rate)"
+  ],
+  "success_rule": "cost_per_outcome on verified_eligible_in_store_purchase for the treatment is at or below $5.11 (the control's current rate) on a statistically meaningful sample.",
+  "guardrail": "invalid_campaign_code_rate for the treatment must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_72",
+    "supports": "Control ad copy, CTA, and current cost_per_outcome ($5.11) and invalid_campaign_code_rate (8.00%)."
+   },
+   {
+    "source_id": "ad_71",
+    "supports": "Peer ad uses parlour-name-first framing ('Visit the Amul Scooping Parlour') in a different city; provides format inspiration but is not a valid isolated comparison."
+   },
+   {
+    "source_id": "case_515",
+    "supports": "Request names the test question (correct parlour name first), confirms test is awaiting approval, and sets the shared cap at $150."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.84,
+  "input_tokens": 1395,
+  "output_tokens": 594,
+  "thinking_tokens": 0,
+  "total_tokens": 1989,
+  "attempts": 1,
+  "media": "",
+  "key": "13587cbc1c1bde701325622a",
+  "ts": "2026-12-13T08:37:47Z"
+ }
+}

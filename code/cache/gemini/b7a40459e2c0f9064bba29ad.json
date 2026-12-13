@@ -1,0 +1,53 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Neither ad_218 nor ad_219 clears the placement's creative rules as-is; a compliant version of the ad_219 creative (white upper, contrasting Swoosh) must first be produced with a visible white SKU display added to the image before any test can run. The completed comparison supports a whole-version cost advantage for the ad_219 presentation ($5.57 vs $7.51 per outcome), but neither arm is currently eligible to serve.",
+  "what_comparison_supports": "The full-version comparison (ab-test_78) shows the ad_219 presentation (white upper, contrasting navy Swoosh) delivered 93 outcomes at $5.57 each versus 69 outcomes at $7.51 each for ad_218 (black upper, no contrasting Swoosh), with return rates well under 10% in both arms (7.02% and 7.14%). Because the trust check scopes this as a full-version difference with different media assets, the result credits the entire ad_219 creative package\u2014not any single element\u2014for the cost advantage. However, ad_219 still fails the 'white SKU display' creative rule, so it cannot go live today without a compliant edit.",
+  "control": "A cleared version of the ad_219 creative: the white-upper Air Monarch IV with contrasting navy Swoosh (which already passes 'light upper visible' and 'contrasting Swoosh visible' per ad-limit_927), plus a newly added white SKU display element (e.g., a visible white box label or hang tag showing the SKU) to satisfy the 'white SKU display' rule. Copy: \"See available sizes for the Nike Air Monarch IV before ordering.\" CTA: \"Shop Now.\" This version must pass all three creative rules before the test runs.",
+  "treatment": "The same cleared ad_219 creative with one change: the first sentence of the copy is replaced with \"Shop the Nike Air Monarch IV in white\u2014see available sizes now.\" The image, CTA label, offer, destination, audience, and placement remain identical to the control.",
+  "changed_element": "The first sentence of the copy",
+  "held_fixed": [
+   "CTA label 'Shop Now'",
+   "image/creative asset (cleared ad_219 version with white SKU display added)",
+   "audience",
+   "placement",
+   "offer",
+   "destination",
+   "eligible Air Monarch IV SKU presentation (white upper, contrasting Swoosh)"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_air_monarch_iv_order is lower in the treatment arm than in the control arm at statistical significance (p < 0.05)",
+  "guardrail": "eligible_air_monarch_iv_return_rate <= 10% in both arms",
+  "citations": [
+   {
+    "source_id": "ad_219",
+    "supports": "ad_219 passes 'light upper visible' and 'contrasting Swoosh visible' creative rules; only 'white SKU display' fails, which the cleared control version resolves"
+   },
+   {
+    "source_id": "ad_218",
+    "supports": "ad_218 fails all three creative rules (no white SKU display, no light upper, no contrasting Swoosh)"
+   },
+   {
+    "source_id": "ab-test_78",
+    "supports": "Full-version comparison: ad_219 arm achieved $5.57/outcome vs $7.51 for ad_218; return rates 7.02% and 7.14% both under 10%"
+   },
+   {
+    "source_id": "ad-limit_927",
+    "supports": "Confirms ad_219 image has white upper (pass) and contrasting navy Swoosh (pass) but no SKU display (fail)"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.29,
+  "input_tokens": 2190,
+  "output_tokens": 784,
+  "thinking_tokens": 0,
+  "total_tokens": 2974,
+  "attempts": 1,
+  "media": "",
+  "key": "b7a40459e2c0f9064bba29ad",
+  "ts": "2026-12-13T08:26:11Z"
+ }
+}

@@ -117,7 +117,7 @@ def ab_findings(ds: Dataset, cp: CasePlan) -> tuple[list[dict], list[dict]]:
                          + (f", {req['secondary_metric']} {a['num']}/{a['den']} = {rate:.2f}% ({'meets' if meets else 'misses'} {op}{lim:g}%)" if rate is not None else ", secondary pending"))
         held = sorted({x for a in arms.values() for x in [a["held"]]})
         clean, why = assignment_status(rows)
-        changed = sorted({r["changed_element"] for r in rows}, key=len)
+        changed = sorted({r["changed_element"] for r in rows}, key=lambda t: (len(t), t))
         comps.append({"status": "analyzed", "comparison_id": cid, "arms": sorted(arms),
                       "varied": [changed[-1][:300]], "held_fixed": held[:1],
                       "finding": "; ".join(parts) + "." + ("" if clean else f" The {why}, so the difference cannot be credited to the change."),

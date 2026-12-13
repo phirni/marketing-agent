@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_171",
+    "element": "Opening copy line",
+    "proposed_change": "Keep the opening line \"Check delivery for your PIN code before browsing the first-order offer.\" as the permanent copy structure for first-order acquisition ads.",
+    "reference": "ad_171 copy: \"Check delivery for your PIN code before browsing the first-order offer. New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\"",
+    "source_id": "ab-test_411",
+    "support": "established",
+    "support_note": "ab-test_411 isolated the opening-line addition as the sole change. ad_171 (with line) achieved $3.81/outcome vs ad_85 (without) at $7.63/outcome \u2014 a 50% cost reduction on the primary metric. Secondary limit met: both arms at 9.09% delivery failure rate (\u226410%). Completed randomized comparison supports this claim."
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "element": "Opening copy line",
+    "proposed_change": "Add the opening line \"Check delivery for your PIN code before browsing the first-order offer.\" to ad_85's copy to replicate the cost-per-outcome improvement.",
+    "reference": "ad_85 copy lacks the opening line; ad_171 adds it and halves cost per outcome.",
+    "source_id": "ab-test_411",
+    "support": "established",
+    "support_note": "The same ab-test_411 comparison that established the edit's value also shows ad_85's inferior performance ($7.63 vs $3.81). Adding the opening line to ad_85 would align it with the winning arm. The test already established the direction and magnitude of the effect."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening copy line \u2014 cross-market generalization",
+    "proposed_change": "Replicate the PIN-code-delivery opening line in other geographic markets and audiences before assuming the effect generalizes beyond Hyderabad.",
+    "reference": "ab-test_411 ran only in Hyderabad on Google Display, 2026-07-17, on audience \"New Flipkart app shoppers checking PIN-code delivery\".",
+    "source_id": "ab-test_411",
+    "support": "hypothesis",
+    "support_note": "The test was conducted in a single market (Hyderabad) with a single audience segment. To establish generalization, run the same A/B (ad_85 vs ad_171 copy) in at least one additional metro and on a broader new-user audience. Decision rule: opening-line arm must show \u226520% lower cost_per_outcome with delivery failure rate \u226410% to confirm."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_85 copy (no opening line) \u2014 \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\"",
+    "Arm B: ad_171 copy (with opening line) \u2014 \"Check delivery for your PIN code before browsing the first-order offer. New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\""
+   ],
+   "varied": [
+    "Opening copy line (presence vs absence of \"Check delivery for your PIN code before browsing the first-order offer.\")"
+   ],
+   "held_fixed": [
+    "Audience eligibility (new Flipkart app shoppers)",
+    "Platform and placement",
+    "Media image asset",
+    "CTA label (\"Shop Now\")",
+    "Offer",
+    "Body copy (second sentence)",
+    "Total arm spend",
+    "Delivery dates"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on first_paid_delivered_eligible_app_order. Arm B (opening line) must show \u226520% lower cost_per_outcome than Arm A. Secondary limit: first_order_delivery_failure_rate \u226410% for both arms. If primary threshold met and secondary limit holds, adopt opening line as standard. If secondary limit breached in either arm, investigate delivery quality before adopting."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_411 isolated a single creative edit \u2014 adding the opening line \"Check delivery for your PIN code before browsing the first-order offer.\" \u2014 and demonstrated a 50% reduction in cost_per_outcome ($3.81 vs $7.63) with the secondary delivery-failure limit met at 9.09% in both arms. This is an established finding for Hyderabad on Google Display. To repeat it, the opening line should be added to ad_85 and tested in additional markets/audiences before generalizing. Today's allocation ($120 to ad_171 in scope_202) is unchanged."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 8.91,
+  "input_tokens": 1366,
+  "output_tokens": 1149,
+  "thinking_tokens": 0,
+  "total_tokens": 2515,
+  "attempts": 1,
+  "media": "",
+  "key": "96d900e0ce677c2ef3783e3c",
+  "ts": "2026-12-13T08:34:43Z"
+ }
+}

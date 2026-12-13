@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep ad_54 running in scope_1252 at $130 \u2014 it is the lower-cost-per-outcome ad ($4.93 vs $6.16) with a no-show rate (18.42%) inside the 20% guardrail. The delivery_2199 benchmark is not usable because its outcome is outbound_click, not attended_qualified_token_spend_demo; launch a test on the first sentence of ad_54's copy to see whether a stronger opening can close the cost gap with ad_55 while holding the no-show rate.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract delivery_2199 reports outbound_click (536 clicks), which is a different metric from the client's primary outcome (attended_qualified_token_spend_demo), so it cannot serve as a benchmark for cost_per_outcome. The only usable comparison is the within-scope_1252 contrast between ad_54 and ad_55, which supports a whole-version difference: ad_54 achieves a lower cost per outcome ($4.93 vs $6.16) but a higher no-show rate (18.42% vs 15.69%). No single element can be credited from that full-version comparison.",
+  "control": "ad_54 (image): copy \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\"; CTA \"Learn More\"; media image.",
+  "treatment": "ad_54 (image): copy with first sentence changed to \"Finance teams need visibility into every AI dollar. See how Ramp Token Spend Management helps trace costs to the people and projects behind them.\"; CTA \"Learn More\"; media image.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "second sentence of copy (\"See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\")",
+   "scope (scope_1252)",
+   "offer terms"
+  ],
+  "success_rule": "Treatment achieves cost_per_outcome on attended_qualified_token_spend_demo at or below $4.93 (ad_54's current rate), justifying a switch.",
+  "guardrail": "qualified_demo_no_show_rate must remain at or below 20%.",
+  "citations": [
+   {
+    "source_id": "ad_54",
+    "supports": "Current copy, CTA, and performance: 80 outcomes at $4.93 each, 18.42% no-show rate"
+   },
+   {
+    "source_id": "ad_55",
+    "supports": "Comparison ad: 64 outcomes at $6.16 each, 15.69% no-show rate; whole-version difference only"
+   },
+   {
+    "source_id": "delivery_2199",
+    "supports": "Reference extract outcome is outbound_click (536), not attended_qualified_token_spend_demo \u2014 benchmark not usable"
+   },
+   {
+    "source_id": "outcome-report_4620",
+    "supports": "Confirms delivery_2199 outcome metric is outbound_click, not the client's primary outcome"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.88,
+  "input_tokens": 1417,
+  "output_tokens": 665,
+  "thinking_tokens": 0,
+  "total_tokens": 2082,
+  "attempts": 1,
+  "media": "",
+  "key": "cf59eaeabfd83ffb8d1cfa6a",
+  "ts": "2026-12-13T08:32:13Z"
+ }
+}

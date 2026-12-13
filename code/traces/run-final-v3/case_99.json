@@ -1,0 +1,167 @@
+{
+ "case_id": "case_99",
+ "request": {
+  "case_id": "case_99",
+  "campaign_id": "campaign_15",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled featured multipack orders? Use delivery_2004 as the reference extract for this review. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-20",
+  "decision_deadline": "2026-12-23",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_67",
+   "scope_id": "scope_1110",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2004"
+   ],
+   "spend": 1328.46,
+   "outcome_reports": [],
+   "outcomes": null,
+   "outcome_status": "unavailable",
+   "secondary_reports": [],
+   "sec": [
+    null,
+    null
+   ],
+   "sec_status": "unavailable",
+   "meets_limit": null,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_67",
+   "scope_id": "scope_1111",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2001"
+   ],
+   "spend": 1406.72,
+   "outcome_reports": [
+    "outcome-report_4204"
+   ],
+   "outcomes": 252,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2065"
+   ],
+   "sec": [
+    28,
+    630
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.17914012738853502,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_68",
+   "scope_id": "scope_1111",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2002"
+   ],
+   "spend": 1406.72,
+   "outcome_reports": [
+    "outcome-report_4206"
+   ],
+   "outcomes": 196,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2066"
+   ],
+   "sec": [
+    42,
+    658
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1393312101910828,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_68",
+   "scope_id": "scope_1112",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2003"
+   ],
+   "spend": 1656.62,
+   "outcome_reports": [
+    "outcome-report_4208"
+   ],
+   "outcomes": 392,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2067"
+   ],
+   "sec": [
+    60,
+    1116
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.23662638384179838,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_67",
+   "scope_id": "scope_1110",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_68",
+   "scope_id": "scope_1112",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_67",
+   "scope_id": "scope_1111",
+   "usd": 145.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_67@scope_1111: $145 stopped by budget",
+  "ad_68@scope_1111: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"optional\", \"decision_today\": \"Keep ad_67 in scope_1111 at $145 \\u2014 it delivers a lower cost per fulfilled featured multipack order ($5.58 vs $7.18) and a well-below-threshold stock-related cancellation rate (4.44% vs 6.38%). The delivery_2004 benchmark is not usable because its outcome metric (landing engaged sessions) differs from the client's primary metric (fulfilled featured multipack orders). If the buyer wants to explore further cost-per-order gains, an optional A/B test on the first caption sentence is available but not urgent given the current allocation's strong performance.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The delivery_2004 reference extract cannot serve as a benchmark because its outcome metric is landing_engaged_session / landing_page_session, not the client's fulfilled_featured_multipack_order. The only evidence available is the candidate-level comparison: ad_67 outperforms ad_68 on both cost per outcome ($5.58 vs $7.18) and stock-related cancellation rate (4.44% vs 6.38%), but this is a whole-version comparison and cannot isolate which element drives the difference.\", \"control\": \"ad_67 in scope_1111: video with copy \\\"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\\\"; CTA \\\"Learn more\\\".\", \"treatment\": \"ad_67 in scope_1111 with the first sentence of the caption changed to: \\\"Picking up drinks for the weekend? Look for the featured Red Bull multipack at a participating retailer.\\\" \\u2014 all other elements (second sentence, CTA, media, video) remain identical to the control.\", \"changed_element\": \"the first sentence of the caption\", \"held_fixed\": [\"second sentence of the caption\", \"CTA label (Learn more)\", \"media type (video)\", \"ad_67 video creative and scene order\", \"scope_1111 targeting\", \"allocation amount ($145)\"], \"success_rule\": \"Cost per fulfilled featured multipack order in the treatment arm is at least 10% lower than the control arm's cost per fulfilled featured multipack order, measured over a period sufficient to reach statistical significance on the primary metric.\", \"guardrail\": \"Stock-related cancellation rate in the treatment arm must remain at or below 8%.\", \"citations\": [{\"source_id\": \"ad_67\", \"supports\": \"Control ad copy, CTA, and media type; candidate performance data ($5.58/outcome, 4.44% cancellation rate).\"}, {\"source_id\": \"ad_68\", \"supports\": \"Comparison candidate showing higher cost per outcome ($7.18) and higher cancellation rate (6.38%); its first sentence provides the alternative framing tested in the treatment.\"}, {\"source_id\": \"delivery_2004\", \"supports\": \"Reference extract confirmed as non-usable benchmark \\u2014 outcome metric is landing_engaged_session, not fulfilled_featured_multipack_order.\"}, {\"source_id\": \"outcome-report_4210\", \"supports\": \"Confirms delivery_2004 outcome is landing_engaged_session (322), not the client's primary metric.\"}, {\"source_id\": \"outcome-report_4211\", \"supports\": \"Confirms delivery_2004 denominator is landing_page_session (9492), further establishing metric mismatch.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

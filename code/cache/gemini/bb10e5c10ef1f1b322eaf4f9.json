@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The delivery_2089 benchmark is not usable because its outcome metric is outbound_click, not verified_first_sandbox_campaign_published. Run a copy test on ad_131 to see whether a more action-oriented first sentence lowers cost per verified first sandbox campaign published while keeping the publish failure rate at or below 10%.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract (delivery_2089) reports outbound_click as its outcome, which does not match the client's primary metric of verified_first_sandbox_campaign_published, so it cannot serve as a usable benchmark.",
+  "control": "ad_131 as currently running: copy \"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\" CTA \"Learn More\" media image.",
+  "treatment": "ad_131 with the first sentence of the copy changed to: \"Your first LinkedIn campaign is stuck in draft? The sandbox exercise walks you from draft to published.\" Remainder of copy, CTA \"Learn More\", and media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "second sentence of copy",
+   "audience (scope_1172)",
+   "allocation ($120)"
+  ],
+  "success_rule": "Cost per verified_first_sandbox_campaign_published on the treatment is lower than the control's $7.18 benchmark with statistical confidence.",
+  "guardrail": "first_sandbox_publish_failure_rate on the treatment must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "delivery_2089",
+    "supports": "Reference extract outcome is outbound_click (1012 clicks), not verified_first_sandbox_campaign_published, so benchmark is not usable."
+   },
+   {
+    "source_id": "outcome-report_4389",
+    "supports": "Confirms reporting window and outbound_click metric for delivery_2089."
+   },
+   {
+    "source_id": "ad_131",
+    "supports": "Current control copy and CTA; 72 outcomes at $7.18 each with 8.33% publish failure rate."
+   },
+   {
+    "source_id": "ad_132",
+    "supports": "Alternative ad at $9.23 per outcome; not selected as control but confirms ad_131 is the stronger performer."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.96,
+  "input_tokens": 1414,
+  "output_tokens": 519,
+  "thinking_tokens": 0,
+  "total_tokens": 1933,
+  "attempts": 1,
+  "media": "",
+  "key": "bb10e5c10ef1f1b322eaf4f9",
+  "ts": "2026-12-13T08:28:58Z"
+ }
+}

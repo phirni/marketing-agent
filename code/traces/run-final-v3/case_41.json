@@ -1,0 +1,141 @@
+{
+ "case_id": "case_41",
+ "request": {
+  "case_id": "case_41",
+  "campaign_id": "campaign_04",
+  "question": "The account team credits a single creative edit for the improvement in confirmed free-gift claims. What can we claim and where could we repeat it? A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-12",
+  "decision_deadline": "2026-12-14",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_147",
+   "scope_id": "scope_140",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_544"
+   ],
+   "spend": 665.35,
+   "outcome_reports": [
+    "outcome-report_1144"
+   ],
+   "outcomes": 175,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_634"
+   ],
+   "sec": [
+    49,
+    714
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2630194634402946,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_21",
+   "scope_id": "scope_140",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_543"
+   ],
+   "spend": 665.35,
+   "outcome_reports": [
+    "outcome-report_1142"
+   ],
+   "outcomes": 77,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_633"
+   ],
+   "sec": [
+    56,
+    770
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.11572856391372961,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_23",
+   "scope_id": "scope_141",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_545"
+   ],
+   "spend": 565.53,
+   "outcome_reports": [
+    "outcome-report_1146"
+   ],
+   "outcomes": 210,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_635"
+   ],
+   "sec": [
+    42,
+    581
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.37133308577794283,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_23",
+   "scope_id": "scope_141",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_147",
+   "scope_id": "scope_140",
+   "usd": 135.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_147@scope_140: $135 stopped by budget",
+  "ad_21@scope_140: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_41"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_147\", \"element\": \"Opening copy line\", \"proposed_change\": \"Keep the opening line \\\"Find a participating Secret Santa poster to start your gift claim.\\\" as the permanent lead-in for this ad format.\", \"reference\": \"ab-test_41: ad_147 (arm_02) added this line vs ad_21 (arm_01) control; cost_per_outcome dropped from $8.64 to $3.80 (\\u221256%); rejected_eligible_area_claim_rate 6.86% (\\u22648%).\", \"source_id\": \"ab-test_41\", \"support\": \"established\", \"support_note\": \"Completed A/B test changed exactly this element (added opening line). Primary metric cost_per_outcome improved from $8.64 to $3.80. Secondary limit rejected_eligible_area_claim_rate 6.86% \\u2264 8%. Both conditions met.\"}, {\"ad_variant_id\": \"ad_147\", \"element\": \"CTA label\", \"proposed_change\": \"Test replacing \\\"Learn More\\\" with a more action-specific CTA such as \\\"Find a Poster\\\" or \\\"Start Your Gift Claim\\\" to reinforce the poster-discovery step.\", \"reference\": \"ad_147 copy already references poster discovery; CTA \\\"Learn More\\\" may under-signal the concrete next step.\", \"source_id\": \"ad_147\", \"support\": \"hypothesis\", \"support_note\": \"No completed comparison varied the CTA label. A two-arm test (\\\"Learn More\\\" vs \\\"Find a Poster\\\") on cost_per_outcome with rejected_eligible_area_claim_rate \\u2264 8% would establish this.\"}, {\"ad_variant_id\": \"ad_21\", \"element\": \"Opening copy line\", \"proposed_change\": \"If ad_21 is ever refreshed, add the same opening line \\\"Find a participating Secret Santa poster to start your gift claim.\\\" to match ad_147's winning variant.\", \"reference\": \"ab-test_41 showed the opening line reduced cost_per_outcome by 56%.\", \"source_id\": \"ab-test_41\", \"support\": \"established\", \"support_note\": \"The test directly compared ad_21 (without line) vs ad_147 (with line). The result supports adding the line to ad_21's format. However, ad_21 is not in today's allocation, so this is a future-refresh recommendation only.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_147\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Find a participating Secret Santa poster to start your gift claim.\", \"source_id\": \"ad_147\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"The account team's claim is supported: ab-test_41 isolated a single creative edit\\u2014adding the opening line \\\"Find a participating Secret Santa poster to start your gift claim.\\\"\\u2014and confirmed it reduced cost_per_outcome from $8.64 to $3.80 (\\u221256%) while keeping rejected_eligible_area_claim_rate at 6.86% (within the 8% limit). The edit can be repeated wherever the same video + poster-discovery format is used, provided the audience is eligible-area adults. The likely mechanism is that the added line gives an immediate, concrete action (find a poster) before the emotional hook, reducing wasted clicks from ineligible or uninterested users. No further tests are needed to confirm the opening-line effect; the CTA test above is exploratory for incremental gains.\"}}"
+ ]
+}

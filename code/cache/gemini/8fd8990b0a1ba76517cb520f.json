@@ -1,0 +1,55 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The completed test shows ad_219 (white upper, contrasting navy Swoosh) delivered a 25.8% lower cost per outcome ($5.57 vs $7.51) with both arms meeting the return-rate guardrail, but the full-version scope means we cannot isolate which visual element drove the lift. Today, nothing is funded ($125 unallocated); the buyer should commission a single-element follow-up test on the rollout-ready ad_219 creative to identify the specific visual change that drives the cost advantage before committing budget.",
+  "what_comparison_supports": "The completed A/B test (ab-test_78) supports a whole-version difference: ad_219 achieved $5.57/outcome vs ad_218 at $7.51/outcome (25.8% lower cost per outcome), with return rates of 7.02% and 7.14% respectively, both well under the 10% guardrail. Because the trust check flags full_version scope (different media assets, different presentations), this result credits the overall creative difference but does not isolate which specific element (SKU display, upper color, Swoosh contrast) caused the performance gap.",
+  "control": "ad_219 as currently served: copy 'See available sizes for the Nike Air Monarch IV before ordering.', CTA 'Shop Now', media image showing a predominantly white Air Monarch IV with a dark navy blue contrasting Swoosh (passes 'light upper visible' and 'contrasting Swoosh visible' rules; fails 'white SKU display' rule).",
+  "treatment": "ad_219 with one change: add a visible white SKU display element to the creative (e.g., a white box, tag, or on-screen label showing the Air Monarch IV SKU/model number) while keeping the white upper, navy Swoosh, copy, CTA, and placement identical to the control.",
+  "changed_element": "Addition of a visible white SKU display to the creative image",
+  "held_fixed": [
+   "CTA label 'Shop Now'",
+   "Copy: 'See available sizes for the Nike Air Monarch IV before ordering.'",
+   "White upper shoe presentation",
+   "Dark navy blue contrasting Swoosh",
+   "Placement (California retailer inventory reservation)",
+   "Audience",
+   "Offer",
+   "Destination",
+   "Objective metric (cost_per_outcome on retained_eligible_air_monarch_iv_order)"
+  ],
+  "success_rule": "Cost per outcome on retained eligible Air Monarch IV orders in the treatment arm is at least 10% lower than the control arm's $5.57 baseline, with statistical significance at the standard threshold.",
+  "guardrail": "Eligible Air Monarch IV return rate in the treatment arm must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ab-test_78",
+    "supports": "Completed comparison: ad_219 $5.57/outcome vs ad_218 $7.51/outcome; return rates 7.02% and 7.14% both under 10% guardrail; full_version scope means only whole-version credit is warranted."
+   },
+   {
+    "source_id": "ad_219 in scope_1104",
+    "supports": "ad_219 passes 'light upper visible' (predominantly white upper) and 'contrasting Swoosh visible' (dark navy blue Swoosh on white shoe) but fails 'white SKU display' (no SKU display visible in image)."
+   },
+   {
+    "source_id": "ad_218 in scope_1104",
+    "supports": "ad_218 fails all three visual rules: no white SKU display, black upper (no light upper), black Swoosh matching upper (no contrast)."
+   },
+   {
+    "source_id": "ad_219",
+    "supports": "Current rollout-ready creative: copy 'See available sizes for the Nike Air Monarch IV before ordering.', CTA 'Shop Now', media image."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.35,
+  "input_tokens": 2143,
+  "output_tokens": 859,
+  "thinking_tokens": 0,
+  "total_tokens": 3002,
+  "attempts": 1,
+  "media": "",
+  "key": "8fd8990b0a1ba76517cb520f",
+  "ts": "2026-12-13T08:26:09Z"
+ }
+}

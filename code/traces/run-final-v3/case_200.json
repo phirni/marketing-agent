@@ -1,0 +1,145 @@
+{
+ "case_id": "case_200",
+ "request": {
+  "case_id": "case_200",
+  "campaign_id": "campaign_18",
+  "question": "Review the A/B report for fulfilled first grocery orders. Can the team apply the proposed creative edit in Atlanta before the next flight? Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-04",
+  "decision_deadline": "2026-07-08",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_170",
+   "scope_id": "scope_200",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_635"
+   ],
+   "spend": 790.32,
+   "outcome_reports": [
+    "outcome-report_1326"
+   ],
+   "outcomes": 132,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_728"
+   ],
+   "sec": [
+    null,
+    528
+   ],
+   "sec_status": "pending",
+   "meets_limit": null,
+   "efficiency": 0.16702095353780747,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_81",
+   "scope_id": "scope_200",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_634"
+   ],
+   "spend": 790.32,
+   "outcome_reports": [
+    "outcome-report_1324"
+   ],
+   "outcomes": 78,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_727"
+   ],
+   "sec": [
+    60,
+    678
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.09869419981779531,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_82",
+   "scope_id": "scope_201",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_636"
+   ],
+   "spend": 671.82,
+   "outcome_reports": [
+    "outcome-report_1328"
+   ],
+   "outcomes": 162,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_730"
+   ],
+   "sec": [
+    66,
+    720
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.24113601857640438,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_170",
+   "scope_id": "scope_200",
+   "why": "secondary metric pending at cutoff"
+  },
+  {
+   "ad_id": "ad_82",
+   "scope_id": "scope_201",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_81",
+   "scope_id": "scope_200",
+   "usd": 160.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_81@scope_200: $160 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_200"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_170\", \"element\": \"Opening line added to ad copy\", \"proposed_change\": \"Keep the opening line 'Check grocery delivery for your ZIP code before building a basket.' in ad_170. It reduced cost_per_outcome from $10.13 to $5.99 (\\u221241%) at equal spend. Apply only after its substitution_rate settles <= 10%.\", \"reference\": \"ab-test_200: arm_01 (ad_81) $10.13/outcome vs arm_02 (ad_170) $5.99/outcome on identical $790.32 spend.\", \"source_id\": \"ab-test_200\", \"support\": \"hypothesis\", \"support_note\": \"Primary metric (cost_per_outcome) strongly favors ad_170, but substitution_rate for ad_170 is pending at cutoff and cannot be confirmed \\u226410%. A completed comparison must show both metrics to qualify as established. Test: allow ad_170 to run to sufficient volume to compute substitution_rate; if \\u226410%, the edit is established.\"}, {\"ad_variant_id\": \"ad_81\", \"element\": \"Ad copy (control \\u2014 no opening line)\", \"proposed_change\": \"Retire ad_81 as the primary creative in Atlanta. Its cost_per_outcome ($10.13) is 69% higher than ad_170 ($5.99). If substitution_rate for ad_170 clears the 10% cap, shift all Atlanta spend to ad_170.\", \"reference\": \"ab-test_200: ad_81 $10.13/outcome vs ad_170 $5.99/outcome; ad_81 substitution_rate 8.85% (eligible).\", \"source_id\": \"ab-test_200\", \"support\": \"hypothesis\", \"support_note\": \"Same caveat: ad_170 substitution_rate is pending. Cannot confirm the edit meets the secondary limit. Once confirmed, retiring ad_81 is supported.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_81\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Planning dinners for the week?\", \"source_id\": \"ad_81\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"The team cannot yet apply the proposed creative edit (ad_170's opening line) in Atlanta before the next flight. The A/B test (ab-test_200) shows a strong primary-metric win \\u2014 $5.99 vs $10.13 per outcome (\\u221241%) \\u2014 but ad_170's substitution_rate is pending at the 2026-07-04 cutoff and has not been confirmed \\u2264 10%. Because the secondary limit is unmet, the edit does not qualify as established. Recommendation: hold ad_81 in Atlanta (current allocation unchanged at $160), wait for ad_170 substitution_rate data, and apply the edit only if both metrics clear. If the pending data arrives before the next flight and shows substitution_rate \\u2264 10%, the team can proceed.\"}}"
+ ]
+}

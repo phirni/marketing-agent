@@ -1,0 +1,76 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_161",
+    "element": "opening_line",
+    "proposed_change": "Keep the opening line \"See which team owns a charge before your next AI-spend review.\" \u2014 it is the credited edit that drove cost_per_outcome from $8.82 to $3.88 (56% reduction) while no-show rate stayed under 20%.",
+    "reference": "ab-test_250: ad_161 $3.88/outcome vs ad_54 $8.82/outcome; no-show 19.09% vs 18.75%",
+    "source_id": "ab-test_250",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_250 changed the full version (opening line + CTA). ad_161 beat ad_54 on cost_per_outcome ($3.88 vs $8.82) and met the no-show limit (19.09% \u2264 20%). However, the test credit is for the whole version, not the opening line alone."
+   },
+   {
+    "ad_variant_id": "ad_161",
+    "element": "cta",
+    "proposed_change": "Keep CTA \"See Details\" \u2014 it was part of the winning version in ab-test_250. Cannot isolate its individual contribution from the opening line.",
+    "reference": "ab-test_250: CTA changed from \"Learn More\" to \"See Details\" as part of the full version change",
+    "source_id": "ab-test_250",
+    "support": "established",
+    "support_note": "CTA change was part of the winning full version. Trust check explicitly states credit only the whole version, not any single element. The CTA contributed to the result but cannot be claimed independently."
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "element": "opening_line",
+    "proposed_change": "Add the opening line \"See which team owns a charge before your next AI-spend review.\" to ad_54's copy to replicate the improvement seen in ad_161.",
+    "reference": "ad_161 copy begins with this line; ad_54 lacks it",
+    "source_id": "ab-test_250",
+    "support": "hypothesis",
+    "support_note": "The test changed two elements simultaneously (opening line + CTA). Adding only the opening line to ad_54 has not been tested in isolation. A test would need to vary only the opening line while holding CTA constant to establish this."
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "element": "cta",
+    "proposed_change": "Change CTA from \"Learn More\" to \"See Details\" to match the winning version in ab-test_250.",
+    "reference": "ad_161 uses \"See Details\"; ad_54 uses \"Learn More\"",
+    "source_id": "ab-test_250",
+    "support": "hypothesis",
+    "support_note": "CTA change was bundled with the opening-line change in ab-test_250. Its individual effect on cost_per_outcome is unestablished. A test varying only the CTA would be needed."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_54 copy (no opening line) + CTA \"See Details\"",
+    "Arm B: ad_54 copy (no opening line) + CTA \"Learn More\" (control)"
+   ],
+   "varied": [
+    "CTA text (\"See Details\" vs \"Learn More\")"
+   ],
+   "held_fixed": [
+    "Ad copy body (no opening line added)",
+    "Audience eligibility",
+    "Platform and placement",
+    "Delivery dates",
+    "Media asset",
+    "Offer",
+    "Total arm spend"
+   ],
+   "decision_rule": "If Arm A achieves cost_per_outcome at least 20% lower than Arm B and qualified_demo_no_show_rate \u2264 20%, adopt \"See Details\" CTA for ad_54. Otherwise retain \"Learn More\"."
+  },
+  "answer_note": "The account team can claim that the full creative version change (adding the opening line \"See which team owns a charge before your next AI-spend review.\" and switching CTA from \"Learn More\" to \"See Details\") improved attended qualified demos from $8.82 to $3.88 per outcome (56% reduction) with no-show rate within limits (19.09% \u2264 20%). Per the trust check, credit belongs to the whole version, not either element alone. To repeat the improvement, the safest path is to replicate the full ad_161 version (both changes together) in other scopes. If isolating the opening line's contribution is desired, a follow-up test varying only the opening line while holding CTA constant is needed."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.89,
+  "input_tokens": 1251,
+  "output_tokens": 1169,
+  "thinking_tokens": 0,
+  "total_tokens": 2420,
+  "attempts": 1,
+  "media": "",
+  "key": "4dc0229d5a6e52270ad65112",
+  "ts": "2026-12-13T08:30:05Z"
+ }
+}

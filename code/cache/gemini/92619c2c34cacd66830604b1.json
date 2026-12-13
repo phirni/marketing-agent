@@ -1,0 +1,40 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_166",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Keep the opening line \"Check participating retailers for the featured multipack before the holidays.\" as the lead sentence. This variant outperformed the control on cost_per_outcome ($4.24 vs $6.96) and had a lower stock_related_cancellation_rate (6.60% vs 7.29%).",
+    "reference": "ab-test_415: ad_166 (arm_02) delivered 138 outcomes at $4.24 each vs ad_67 (arm_01) at 84 outcomes / $6.96 each, with cancellation rates 6.60% and 7.29% respectively, both within the \u22648% limit.",
+    "source_id": "ab-test_415",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_415 changed exactly the opening line. ad_166 won on the primary metric (cost_per_outcome $4.24 vs $6.96, a 39% improvement) and met the secondary limit (6.60% \u2264 8%). The comparison isolated the copy change with all other elements held fixed."
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Add the opening line \"Check participating retailers for the featured multipack before the holidays.\" to match ad_166's copy structure, or retire ad_67 in favor of ad_166.",
+    "reference": "ab-test_415: ad_67 (arm_01) lacked the opening line and produced $6.96/outcome vs ad_166's $4.24/outcome.",
+    "source_id": "ab-test_415",
+    "support": "established",
+    "support_note": "The same completed comparison shows ad_67 underperforms on cost_per_outcome. Since today's allocation is fixed and ad_67 is not currently funded, no budget action is needed; if ad_67 is ever reactivated, the copy edit is supported."
+   }
+  ],
+  "proposed_test": null,
+  "answer_note": "Yes, the team can apply the proposed creative edit in Greater London before the next flight. The completed A/B test (ab-test_415) isolated the addition of the opening line \"Check participating retailers for the featured multipack before the holidays.\" and showed ad_166 achieving a 39% lower cost_per_outcome ($4.24 vs $6.96) while keeping stock_related_cancellation_rate at 6.60%, well within the \u22648% secondary limit. The test held audience, platform, placement, delivery dates, media asset, offer, body copy, CTA, and spend fixed, providing a clean causal read. Today's allocation already funds ad_166 at $145 in scope_185, so no budget reallocation is required."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.97,
+  "input_tokens": 1206,
+  "output_tokens": 721,
+  "thinking_tokens": 0,
+  "total_tokens": 1927,
+  "attempts": 1,
+  "media": "",
+  "key": "92619c2c34cacd66830604b1",
+  "ts": "2026-12-13T08:35:06Z"
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "new_still_01",
+    "element": "headline_copy",
+    "proposed_change": "Open with 'Run a small fleet?' \u2014 the direct audience call-out from ad_76 that outperformed ad_75 on cost per outcome ($6.32 vs $10.00) and met the no-show limit (13.64% vs 33.33%).",
+    "reference": "ad_76 copy: \"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\"",
+    "source_id": "ad_76",
+    "support": "established",
+    "support_note": "Completed comparison: ad_76 vs ad_75 in scope_257. ad_76 achieved $6.32/outcome (primary) and 13.64% no-show (secondary \u226418%). The headline call-out is the first differentiating element."
+   },
+   {
+    "ad_variant_id": "new_still_01",
+    "element": "cta",
+    "proposed_change": "Use 'Book Now' rather than 'Learn More'. The booking-intent CTA in ad_76 correlated with lower no-show rate (13.64%) vs ad_75's 'Learn More' (33.33%), suggesting CTA language pre-qualifies attendees.",
+    "reference": "ad_76 CTA 'Book Now'; ad_75 CTA 'Learn More'",
+    "source_id": "ad_76",
+    "support": "established",
+    "support_note": "Completed comparison: ad_76 (Book Now, 13.64% no-show) vs ad_75 (Learn More, 33.33% no-show). Both primary and secondary metrics favour Book Now."
+   },
+   {
+    "ad_variant_id": "new_still_01",
+    "element": "time_commitment_offer",
+    "proposed_change": "Add a specific extended trial period (e.g., 'Take it for a full week') to the copy, borrowing Ford Pro UK's 72-hour test-drive framing from ad_77 to raise perceived value and commitment.",
+    "reference": "ad_77 copy: \"Take the road less paved. Experience a 72-hour test drive in the Ranger Plug-In Hybrid.\"",
+    "source_id": "ad_77",
+    "support": "hypothesis",
+    "support_note": "ad_77 is a peer ad (Ford Pro UK, different vehicle/brand). No completed comparison in this brief tests time-commitment framing for Kangoo. Test needed: A/B ad_76 copy vs ad_76 copy + 'Take it for a full week' to measure effect on cost_per_outcome and no-show rate."
+   },
+   {
+    "ad_variant_id": "new_still_01",
+    "element": "image",
+    "proposed_change": "Show a Kangoo E-Tech electric loaded with cargo (boxes, tools) in a Greater London urban delivery scene (e.g., narrow street, multi-drop setting) so small-fleet owners see the van in their working context rather than a studio shot.",
+    "reference": "ad_76 copy references 'see how it fits your workday'; ad_75 generic 'get a closer look' image underperformed",
+    "source_id": "ad_76",
+    "support": "hypothesis",
+    "support_note": "No completed image comparison exists in the brief. ad_76's workday framing outperformed ad_75's generic framing, but the specific image content was not isolated. Test needed: same copy, two images (studio vs in-use London delivery) to measure cost_per_outcome."
+   },
+   {
+    "ad_variant_id": "new_still_01",
+    "element": "incentive_or_grant_mention",
+    "proposed_change": "Do NOT lead with a grant/subsidy mention. Ford Pro ad_78 uses a \u00a35,000 grant hook, but Renault's advantage is the direct booking CTA and fleet relevance; adding a grant could attract non-fleet bargain hunters and raise no-show rate.",
+    "reference": "ad_78 copy: \"Eligible for the \u00a35,000 Gov Plug-in Van Grant. Find out more today\" \u2014 paired with 'Learn More' CTA and no fleet targeting",
+    "source_id": "ad_78",
+    "support": "hypothesis",
+    "support_note": "ad_78 is a peer ad; no completed comparison in this brief tests grant-led vs fleet-led creative for Kangoo. If tested, monitor no-show rate to ensure it stays \u226418%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: new_still_01 with in-use London delivery image (Kangoo E-Tech loaded with cargo on urban street)",
+    "Arm B: new_still_01 with studio/white-background product image of Kangoo E-Tech"
+   ],
+   "varied": [
+    "image (in-use urban delivery scene vs studio product shot)"
+   ],
+   "held_fixed": [
+    "copy: 'Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.'",
+    "CTA: 'Book Now'",
+    "audience: small-fleet owners, Greater London",
+    "landing page: Kangoo E-Tech test-drive booking page",
+    "daily budget per arm: equal split of $130"
+   ],
+   "decision_rule": "After 14 days or 30 attended eligible test drives (whichever comes first), select the arm with lower cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive, provided dealer_no_show_rate \u2264 18%. If both arms meet the limit, pick the lower cost. If neither meets the limit, pause and revise targeting."
+  },
+  "answer_note": "SPEND RECOMMENDATION (current ads, separate from new creative): ad_76 is the only eligible ad ($6.32/outcome, 13.64% no-show \u226418%). ad_75 is excluded (33.33% no-show exceeds 18% limit) despite $10.00/outcome. Today's allocation ($130 to ad_76, $25 unallocated) is fixed and correct. The $25 unallocated should remain unallocated until the new still-image creative is tested; do not shift it to ad_75. The new ad should borrow ad_76's proven fleet call-out and Book Now CTA, add Ford Pro's extended-trial framing (ad_77) as a hypothesis-driven enhancement, and use an in-use London delivery image to contextualise the van for small-fleet buyers. The goal is to drive attended eligible Kangoo E-Tech test drives at \u2264$6.32 each with no-show \u226418%."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.11,
+  "input_tokens": 1031,
+  "output_tokens": 1624,
+  "thinking_tokens": 0,
+  "total_tokens": 2655,
+  "attempts": 1,
+  "media": "",
+  "key": "96bed1e29e6820c3d76e818a",
+  "ts": "2026-12-13T08:30:47Z"
+ }
+}

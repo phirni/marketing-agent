@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Maintain the current allocation ($57 ad_37 / $88 ad_38 / $10 unallocated) and do not shift spend based on the pending creative test. The draft question about explicit model checks is worth testing but has no completed comparison to act on yet.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The pending test would inform whether adding an explicit model-check line to ad_37's copy reduces the invalid_estimate_rate further below its current 6.25% without materially raising cost_per_outcome.",
+  "control": "ad_37 as it runs today: copy \"Save on a new iPhone 18 Pro by trading in your Android phone.\"; CTA \"Check trade-in value\"; media image.",
+  "treatment": "ad_37 with one change to the first sentence of the copy: \"Check whether your Android model qualifies before starting an estimate. Save on a new iPhone 18 Pro by trading in your Android phone.\"; CTA \"Check trade-in value\"; media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (\"Check trade-in value\")",
+   "media image",
+   "offer terms (trade-in for iPhone 18 Pro savings)",
+   "second sentence of copy",
+   "scope_1431 audience targeting"
+  ],
+  "success_rule": "cost_per_outcome on first_completed_eligible_trade_in_estimate is equal to or lower than ad_37's current $7.04",
+  "guardrail": "invalid_estimate_rate <= 8%",
+  "citations": [
+   {
+    "source_id": "ad_37",
+    "supports": "Control baseline: $7.04 cost_per_outcome, 6.25% invalid_estimate_rate in scope_1431"
+   },
+   {
+    "source_id": "ad_154",
+    "supports": "Demonstrates that an explicit model-check line alone (without other changes) yielded lower cost_per_outcome ($4.95) but failed the invalid_estimate_rate guardrail at 13.40%, motivating a controlled test on ad_37's copy"
+   },
+   {
+    "source_id": "ad_38",
+    "supports": "Context for scope_1432 allocation; eligible at $11.14 cost_per_outcome and 5.59% invalid_estimate_rate"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.96,
+  "input_tokens": 1421,
+  "output_tokens": 510,
+  "thinking_tokens": 0,
+  "total_tokens": 1931,
+  "attempts": 1,
+  "media": "",
+  "key": "b51a5765dfbe24b9715c85af",
+  "ts": "2026-12-13T08:37:01Z"
+ }
+}

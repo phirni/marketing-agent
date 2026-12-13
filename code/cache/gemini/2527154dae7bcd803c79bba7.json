@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_85 is the better performer at $5.30 per first paid delivered eligible app order vs ad_86's $6.54, and its delivery failure rate (6.25%) is well within the 10% guardrail. Run a creative test on ad_85's first sentence, borrowing the emoji-led, benefit-stack framing from peer ad_91 (delivery_2187) to see if a more visually engaging opening lifts conversion further.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The only evidence is that ad_85 outperformed ad_86 on cost per outcome ($5.30 vs $6.54) and both clear the delivery-failure guardrail. No test of the specific creative change proposed here has been run.",
+  "control": "ad_85: copy \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_85 with the first sentence of the copy changed to: \"\ud83d\udecd\ufe0f New to Flipkart? Up to 50% off your first order!\" \u2014 the remaining copy (\"Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\"), CTA (\"Shop Now\"), and media image stay identical.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media image",
+   "remaining copy after the first sentence",
+   "offer terms (first-order offer, PIN-code delivery check)",
+   "ad_85 placement in scope_1243"
+  ],
+  "success_rule": "cost_per_outcome on first_paid_delivered_eligible_app_order drops below $5.30 (ad_85's current rate) with statistical confidence.",
+  "guardrail": "first_order_delivery_failure_rate must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_85",
+    "supports": "Current control copy and $5.30 cost per outcome baseline."
+   },
+   {
+    "source_id": "ad_86",
+    "supports": "Comparison ad at $6.54 cost per outcome; confirms ad_85 is the stronger base."
+   },
+   {
+    "source_id": "ad_91",
+    "supports": "Peer Meesho ad using emoji-led opening (\ud83e\udd29) and stacked benefit callouts (discount %, free delivery, COD, easy returns) \u2014 the framing borrowed for the treatment's first sentence."
+   },
+   {
+    "source_id": "delivery_2187",
+    "supports": "Reference extract confirming ad_91's delivery data (2248 clicks / 84552 impressions); peer benchmark not usable for target-setting but format is borrowable."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.67,
+  "input_tokens": 1629,
+  "output_tokens": 617,
+  "thinking_tokens": 0,
+  "total_tokens": 2246,
+  "attempts": 1,
+  "media": "",
+  "key": "2527154dae7bcd803c79bba7",
+  "ts": "2026-12-13T08:31:53Z"
+ }
+}

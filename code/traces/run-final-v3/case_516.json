@@ -1,0 +1,182 @@
+{
+ "case_id": "case_516",
+ "request": {
+  "case_id": "case_516",
+  "campaign_id": "campaign_02",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should holiday pickup availability lead the ad? Placement approval requires the shipped creative to use AirPods Max 2 creative. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": "125",
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "6"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_09",
+   "scope_id": "scope_1325",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2298"
+   ],
+   "spend": 721.8,
+   "outcome_reports": [
+    "outcome-report_4827"
+   ],
+   "outcomes": 170,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2317"
+   ],
+   "sec": [
+    20,
+    480
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.23552230534774177,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_11",
+   "scope_id": "scope_1325",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2299"
+   ],
+   "spend": 721.8,
+   "outcome_reports": [
+    "outcome-report_4829"
+   ],
+   "outcomes": 170,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2318"
+   ],
+   "sec": [
+    15,
+    510
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.23552230534774177,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_145",
+   "scope_id": "scope_1326",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2300"
+   ],
+   "spend": 836.2,
+   "outcome_reports": [
+    "outcome-report_4831"
+   ],
+   "outcomes": 230,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2319"
+   ],
+   "sec": [
+    27,
+    729
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.27505381487682373,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_09",
+   "scope_id": "scope_1325",
+   "why": "creative rule fails: theme_match 'AirPods Max 2 creative' -> fail (Copy and image feature Apple Watch Series 12, not AirPods Max 2. (side-by-side comparison))"
+  },
+  {
+   "ad_id": "ad_145",
+   "scope_id": "scope_1326",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_11",
+   "scope_id": "scope_1325",
+   "usd": 125.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_11@scope_1325: $125 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {
+  "ad_09@scope_1325": {
+   "status": "verified_fail",
+   "window": null,
+   "checks": [
+    {
+     "source": "case_516",
+     "rule": "The shipped creative must use AirPods Max 2 creative.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "AirPods Max 2 creative",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "Copy and image feature Apple Watch Series 12, not AirPods Max 2. (side-by-side comparison)",
+     "method": "gemini:C"
+    }
+   ]
+  },
+  "ad_11@scope_1325": {
+   "status": "verified_pass",
+   "window": null,
+   "checks": [
+    {
+     "source": "case_516",
+     "rule": "The shipped creative must use AirPods Max 2 creative.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "AirPods Max 2 creative",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "Copy explicitly says 'Shop AirPods Max 2' and the image shows AirPods Max 2 headphones with the product name on screen. (side-by-side comparison)",
+     "method": "gemini:C"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_11\", \"element\": \"Product headline / lead copy\", \"proposed_change\": \"Keep 'Listening. Remastered.' as the opening hook. It is evocative but does not name the product or signal holiday/pickup availability. Consider testing a holiday-pickup-availability lead (e.g., 'Holiday pickup available. Shop AirPods Max 2\\u2026') to see if it lifts confirmed outcomes.\", \"reference\": \"ad_11 copy: \\\"Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card.\\\"\", \"source_id\": \"ad_11\", \"support\": \"hypothesis\", \"support_note\": \"No completed comparison in the brief tested a holiday-pickup-availability lead vs. the current 'Listening. Remastered.' lead. A test is needed to establish whether it improves max_confirmed_outcomes.\"}, {\"ad_variant_id\": \"ad_11\", \"element\": \"AirPods Max 2 product name in copy\", \"proposed_change\": \"Keep 'Shop AirPods Max 2' visible in the copy. This is the element that satisfies the placement creative rule (theme_match 'AirPods Max 2 creative' \\u2192 pass). Removing or obscuring it would disqualify the ad.\", \"reference\": \"Creative observation: \\\"Copy explicitly says 'Shop AirPods Max 2' and the image shows AirPods Max 2 headphones with the product name on screen.\\\"\", \"source_id\": \"ad_11\", \"support\": \"hypothesis\", \"support_note\": \"ad_09 failed the same theme_match rule because its copy featured Apple Watch Series 12 instead of AirPods Max 2. The side-by-side comparison confirms that naming AirPods Max 2 in copy is the pass/fail boundary. ad_11 passes; ad_09 fails. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_11\", \"element\": \"Media image (AirPods Max 2 product visual)\", \"proposed_change\": \"Keep the AirPods Max 2 headphones image with the product name visible on screen. The image is a required component of the creative rule pass.\", \"reference\": \"Creative observation: \\\"the image shows AirPods Max 2 headphones with the product name on screen.\\\"\", \"source_id\": \"ad_11\", \"support\": \"hypothesis\", \"support_note\": \"The verified_pass observation confirms both copy and image must feature AirPods Max 2. ad_09's image featured Apple Watch Series 12 and failed. Both copy and image elements are load-bearing for compliance. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_11\", \"element\": \"CTA button\", \"proposed_change\": \"Keep 'Shop Now' CTA. No evidence in the brief suggests an alternative CTA would outperform it.\", \"reference\": \"ad_11 CTA: \\\"Shop Now\\\"\", \"source_id\": \"ad_11\", \"support\": \"hypothesis\", \"support_note\": \"No CTA comparison exists in the brief. Keeping 'Shop Now' is the default; no reason to change without test data.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_11\", \"element\": \"AirPods Max 2 creative\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"Copy explicitly says 'Shop AirPods Max 2' and the image shows AirPods Max 2 headphones with the product name on screen. \", \"source_id\": \"case_516\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [], \"answer_note\": \"Only ad_11 can be funded under the placement review. It is the sole ad that passes the 'AirPods Max 2 creative' rule (verified_pass), delivering 170 outcomes at $4.25 each with a 2.94% late_gift_fulfillment_rate (well under the 6% limit). ad_09 is disqualified \\u2014 its copy and image feature Apple Watch Series 12, not AirPods Max 2 (verified_fail). What must stay visible in ad_11: (1) the phrase 'Shop AirPods Max 2' in copy, (2) the AirPods Max 2 headphones image with product name on screen, and (3) the 'Shop Now' CTA. Regarding holiday pickup availability as a lead: no test in the brief has evaluated this, so it remains a hypothesis. The proposed test above would establish whether swapping 'Listening. Remastered.' for a holiday-pickup-availability hook improves confirmed outcomes without breaching the late-fulfillment limit. Today's $125 allocation to ad_11 in scope_1325 is unchanged.\"}}"
+ ]
+}

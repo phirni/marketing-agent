@@ -1,0 +1,210 @@
+{
+ "case_id": "case_75",
+ "request": {
+  "case_id": "case_75",
+  "campaign_id": "campaign_12",
+  "question": "The Northeast Ramp account has room for another demo push. Which paid unit would you put into the reserved placement once you reconcile the signed placement note with the actual art and button? Say what visual cue must survive a refresh. Credit one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-15",
+  "decision_deadline": "2026-01-19",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "20"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_54",
+   "scope_id": "scope_1102",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": "ad-limit_638",
+   "pair_cap": 130.0,
+   "deliveries": [
+    "delivery_1989"
+   ],
+   "spend": 503.2,
+   "outcome_reports": [
+    "outcome-report_4180"
+   ],
+   "outcomes": 40,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2053"
+   ],
+   "sec": [
+    22,
+    124
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.0794912559618442,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_55",
+   "scope_id": "scope_1102",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": "ad-limit_641",
+   "pair_cap": 130.0,
+   "deliveries": [
+    "delivery_1990"
+   ],
+   "spend": 503.2,
+   "outcome_reports": [
+    "outcome-report_4182"
+   ],
+   "outcomes": 40,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2054"
+   ],
+   "sec": [
+    27,
+    159
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.0794912559618442,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_161",
+   "scope_id": "scope_1103",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1991"
+   ],
+   "spend": 543.25,
+   "outcome_reports": [
+    "outcome-report_4184"
+   ],
+   "outcomes": 70,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2055"
+   ],
+   "sec": [
+    34,
+    196
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12885411872986655,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_55",
+   "scope_id": "scope_1102",
+   "why": "creative rule fails: visual_present 'team, project or key-level ownership breakdown' -> fail (The visual shows tabs for 'Briefing', 'API keys', and 'People', but no breakdown by team, project, or key-level ownership.); cta_equals 'Learn More' -> fail (served CTA is 'Request a demo')"
+  },
+  {
+   "ad_id": "ad_161",
+   "scope_id": "scope_1103",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_54",
+   "scope_id": "scope_1102",
+   "usd": 130.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_54@scope_1102: $130 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {
+  "ad_54@scope_1102": {
+   "status": "verified_pass",
+   "window": null,
+   "checks": [
+    {
+     "source": "ad-limit_638",
+     "rule": "This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "team, project or key-level ownership breakdown",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The text 'See spend by team, project or key where available.' is visible on screen.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_638",
+     "rule": "This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action.",
+     "check": {
+      "id": "c2",
+      "kind": "cta_equals",
+      "target": "Learn More",
+      "window": "played",
+      "value": "Learn More"
+     },
+     "result": "pass",
+     "evidence": "served CTA is 'Learn More'",
+     "method": "python"
+    }
+   ]
+  },
+  "ad_55@scope_1102": {
+   "status": "verified_fail",
+   "window": null,
+   "checks": [
+    {
+     "source": "ad-limit_641",
+     "rule": "This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "team, project or key-level ownership breakdown",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The visual shows tabs for 'Briefing', 'API keys', and 'People', but no breakdown by team, project, or key-level ownership.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_641",
+     "rule": "This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action.",
+     "check": {
+      "id": "c2",
+      "kind": "cta_equals",
+      "target": "Learn More",
+      "window": "played",
+      "value": "Learn More"
+     },
+     "result": "fail",
+     "evidence": "served CTA is 'Request a demo'",
+     "method": "python"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_54\", \"element\": \"visual_present \\u2014 team/project/key-level ownership breakdown\", \"proposed_change\": \"Keep. The on-screen text 'See spend by team, project or key where available.' satisfies the creative rule and must survive any refresh. This is the visual cue that must be preserved.\", \"reference\": \"ad-limit_638: visual_present 'team, project or key-level ownership breakdown' -> pass: The text 'See spend by team, project or key where available.' is visible on screen.\", \"source_id\": \"ad_54\", \"support\": \"hypothesis\", \"support_note\": \"Completed comparison: ad_54 passed this rule while ad_55 failed the same rule (no breakdown by team, project, or key-level ownership). ad_54 is the only eligible unit; its pass on this element is the differentiator. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_54\", \"element\": \"CTA button text\", \"proposed_change\": \"Keep CTA as 'Learn More'. Changing to 'Request a demo' (as ad_55 did) would fail the creative rule and disqualify the unit.\", \"reference\": \"ad-limit_638: cta_equals 'Learn More' -> pass: served CTA is 'Learn More'\", \"source_id\": \"ad_54\", \"support\": \"hypothesis\", \"support_note\": \"Completed comparison: ad_55 served 'Request a demo' and failed the cta_equals rule; ad_54 served 'Learn More' and passed. The CTA text is a compliance gate, not a performance variable. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_55\", \"element\": \"visual_present \\u2014 team/project/key-level ownership breakdown\", \"proposed_change\": \"Edit. Replace the current tabs ('Briefing', 'API keys', 'People') with a visual that shows a breakdown by team, project, or key-level ownership, matching ad_54's approach.\", \"reference\": \"ad-limit_641: visual_present 'team, project or key-level ownership breakdown' -> fail: The visual shows tabs for 'Briefing', 'API keys', and 'People', but no breakdown by team, project, or key-level ownership.\", \"source_id\": \"ad_55\", \"support\": \"hypothesis\", \"support_note\": \"No completed test isolated this visual change and measured cost_per_outcome. A/B test needed: ad_55 with ownership-breakdown visual vs. ad_55 as-is, on cost_per_outcome with no-show rate \\u2264 20%.\"}, {\"ad_variant_id\": \"ad_55\", \"element\": \"CTA button text\", \"proposed_change\": \"Edit. Change CTA from 'Request a demo' to 'Learn More' to satisfy the creative rule.\", \"reference\": \"ad-limit_641: cta_equals 'Learn More' -> fail: served CTA is 'Request a demo'\", \"source_id\": \"ad_55\", \"support\": \"hypothesis\", \"support_note\": \"No completed test isolated CTA text change and measured cost_per_outcome. A/B test needed: ad_55 with 'Learn More' CTA vs. ad_55 with 'Request a demo' CTA, on cost_per_outcome with no-show rate \\u2264 20%.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_54\", \"element\": \"team, project or key-level ownership breakdown\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"The text 'See spend by team, project or key where available.' is visible on screen.\", \"source_id\": \"ad-limit_638\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [], \"answer_note\": \"ad_54 is the only eligible unit for the reserved placement. It passes both creative rules: the visual shows 'See spend by team, project or key where available.' (ownership breakdown) and the CTA reads 'Learn More'. ad_55 is excluded on both rules. The visual cue that must survive any refresh is the team/project/key-level ownership breakdown text or equivalent visual. ad_54's $12.58 cost_per_outcome and 17.74% no-show rate (within the 20% limit) confirm eligibility. No budget reallocation is proposed; ad_54 stays at $130 in scope_1102.\"}}"
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_147",
+    "element": "Opening copy line",
+    "proposed_change": "Keep the opening line \"Find a participating Secret Santa poster to start your gift claim.\" as the permanent lead-in for this ad format.",
+    "reference": "ab-test_41: ad_147 (arm_02) added this line vs ad_21 (arm_01) control; cost_per_outcome dropped from $8.64 to $3.80 (\u221256%); rejected_eligible_area_claim_rate 6.86% (\u22648%).",
+    "source_id": "ab-test_41",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly this element (added opening line). Primary metric cost_per_outcome improved from $8.64 to $3.80. Secondary limit rejected_eligible_area_claim_rate 6.86% \u2264 8%. Both conditions met."
+   },
+   {
+    "ad_variant_id": "ad_147",
+    "element": "CTA label",
+    "proposed_change": "Test replacing \"Learn More\" with a more action-specific CTA such as \"Find a Poster\" or \"Start Your Gift Claim\" to reinforce the poster-discovery step.",
+    "reference": "ad_147 copy already references poster discovery; CTA \"Learn More\" may under-signal the concrete next step.",
+    "source_id": "ad_147",
+    "support": "hypothesis",
+    "support_note": "No completed comparison varied the CTA label. A two-arm test (\"Learn More\" vs \"Find a Poster\") on cost_per_outcome with rejected_eligible_area_claim_rate \u2264 8% would establish this."
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "element": "Opening copy line",
+    "proposed_change": "If ad_21 is ever refreshed, add the same opening line \"Find a participating Secret Santa poster to start your gift claim.\" to match ad_147's winning variant.",
+    "reference": "ab-test_41 showed the opening line reduced cost_per_outcome by 56%.",
+    "source_id": "ab-test_41",
+    "support": "established",
+    "support_note": "The test directly compared ad_21 (without line) vs ad_147 (with line). The result supports adding the line to ad_21's format. However, ad_21 is not in today's allocation, so this is a future-refresh recommendation only."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_147 copy with CTA \"Learn More\" (current winner)",
+    "Arm B: ad_147 copy with CTA \"Find a Poster\""
+   ],
+   "varied": [
+    "CTA label only"
+   ],
+   "held_fixed": [
+    "Opening line \"Find a participating Secret Santa poster to start your gift claim.\"",
+    "Body copy",
+    "Media asset (video)",
+    "Audience eligibility (Adults near participating Secret Santa posters)",
+    "Platform and placement",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Select the CTA with lower cost_per_outcome on confirmed_eligible_gift_claim, provided rejected_eligible_area_claim_rate stays \u2264 8% in both arms. If difference is < 10% on cost_per_outcome, retain \"Learn More\" for brand consistency."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_41 isolated a single creative edit\u2014adding the opening line \"Find a participating Secret Santa poster to start your gift claim.\"\u2014and confirmed it reduced cost_per_outcome from $8.64 to $3.80 (\u221256%) while keeping rejected_eligible_area_claim_rate at 6.86% (within the 8% limit). The edit can be repeated wherever the same video + poster-discovery format is used, provided the audience is eligible-area adults. The likely mechanism is that the added line gives an immediate, concrete action (find a poster) before the emotional hook, reducing wasted clicks from ineligible or uninterested users. No further tests are needed to confirm the opening-line effect; the CTA test above is exploratory for incremental gains."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.77,
+  "input_tokens": 1304,
+  "output_tokens": 1013,
+  "thinking_tokens": 0,
+  "total_tokens": 2317,
+  "attempts": 1,
+  "media": "",
+  "key": "4cce87e66e45adbac3e73b8e",
+  "ts": "2026-12-13T08:25:18Z"
+ }
+}

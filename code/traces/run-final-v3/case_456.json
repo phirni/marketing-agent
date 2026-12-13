@@ -1,0 +1,216 @@
+{
+ "case_id": "case_456",
+ "request": {
+  "case_id": "case_456",
+  "campaign_id": "campaign_09",
+  "question": "The California Fold8 team wants to renew one of the two edits actually shown to switchers. Check the video playback window and check the current brief for the placement. How much of the observed lift can the team use, and what should a follow-up isolate? Count one paid, fulfilled Fold8 switcher order per eligible household after the returns window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-03-26",
+  "decision_deadline": "2026-03-29",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_194",
+   "scope_id": "scope_1303",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": "ad-limit_790",
+   "pair_cap": 160.0,
+   "deliveries": [
+    "delivery_2269"
+   ],
+   "spend": 775.44,
+   "outcome_reports": [
+    "outcome-report_5225"
+   ],
+   "outcomes": 69,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2294"
+   ],
+   "sec": [
+    40,
+    536
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.08898173939956669,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_195",
+   "scope_id": "scope_1303",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": "ad-limit_789",
+   "pair_cap": 160.0,
+   "deliveries": [
+    "delivery_2268"
+   ],
+   "spend": 775.44,
+   "outcome_reports": [
+    "outcome-report_5224"
+   ],
+   "outcomes": 93,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2293"
+   ],
+   "sec": [
+    28,
+    427
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.11993190962550293,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_45",
+   "scope_id": "scope_1304",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2270"
+   ],
+   "spend": 753.76,
+   "outcome_reports": [
+    "outcome-report_4769"
+   ],
+   "outcomes": 144,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2295"
+   ],
+   "sec": [
+    64,
+    824
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.191042241562301,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_195",
+   "scope_id": "scope_1303",
+   "why": "creative rule fails: visual_present 'Fold8 screen visible to viewers' -> fail (While a phone is held by the woman, the screen is never visible to the viewers; it is either facing away or obscured. (frames checked 0.00-5.20s)); onscreen_text_present 'Quick Share label on the Fold8 screen' -> fail (No 'Quick Share' label "
+  },
+  {
+   "ad_id": "ad_45",
+   "scope_id": "scope_1304",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_194",
+   "scope_id": "scope_1303",
+   "usd": 160.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_194@scope_1303: $160 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_456"
+ ],
+ "creative": {
+  "ad_194@scope_1303": {
+   "status": "verified_pass",
+   "window": [
+    7.8,
+    12.0
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_790",
+     "rule": "Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "Fold8 screen visible to viewers",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The screen of the Galaxy Z Fold8 is clearly visible, displaying a clock interface and then a photo gallery. at 7.80-11.30s",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_790",
+     "rule": "Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share.",
+     "check": {
+      "id": "c2",
+      "kind": "onscreen_text_present",
+      "target": "Quick Share label on the Fold8 screen",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The text 'Quick Share' appears in the top left corner of the screen while the feature is being demonstrated. at 9.05-11.30s",
+     "method": "gemini:C4"
+    }
+   ]
+  },
+  "ad_195@scope_1303": {
+   "status": "verified_fail",
+   "window": [
+    0.0,
+    5.2
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_789",
+     "rule": "Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "Fold8 screen visible to viewers",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "While a phone is held by the woman, the screen is never visible to the viewers; it is either facing away or obscured. (frames checked 0.00-5.20s)",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_789",
+     "rule": "Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share.",
+     "check": {
+      "id": "c2",
+      "kind": "onscreen_text_present",
+      "target": "Quick Share label on the Fold8 screen",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "No 'Quick Share' label or any other on-screen text is visible on a phone screen. (frames checked 0.00-5.20s)",
+     "method": "gemini:C4"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_194\", \"B: ad_194 with one follow-up\"], \"varied\": [\"one follow-up\"], \"held_fixed\": [\"audience (California Phone switchers comparing the Fold8 with their cur)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per retained eligible fold8 switcher order falls and eligible fold8 return rate stays <= 10%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"ad_194 is the only rollout-ready creative: it passes both creative rules (Fold8 screen visible at 7.80\\u201311.30s, 'Quick Share' label at 9.05\\u201311.30s) and its return rate (7.46%) clears the 10% guardrail. The completed comparison is a full-version comparison across different presentations and played windows, so the $2.90 cost-per-outcome gap ($11.24 vs $8.34) cannot be attributed to any single element; a follow-up test on ad_194's own creative is needed to isolate which change drives the lift.\", \"what_comparison_supports\": \"The full-version comparison (ab-test_456) supports that ad_195's presentation achieved a lower cost_per_outcome ($8.34 vs $11.24) and a lower return rate (6.56% vs 7.46%) than ad_194's presentation, but because the arms differ in both creative content and played window (7.80\\u201312.00s vs 0.00\\u20135.20s), no single element can be credited. ad_195 also fails both creative rules (screen not visible, no Quick Share label), making it ineligible for rollout regardless of performance.\", \"control\": \"ad_194 as it runs today: video played 7.80\\u201312.00s showing the Fold8 screen with clock interface then photo gallery, 'Quick Share' label visible at 9.05\\u201311.30s; caption 'Explore what you can do on the Galaxy Z Fold8.'; CTA 'Learn More'.\", \"treatment\": \"ad_194 with one change: reorder the scene sequence inside the played window so that the Quick Share feature demonstration (currently at 9.05\\u201311.30s) moves to the first scene (7.80\\u20139.15s), front-loading the feature proof before the photo gallery. The caption, CTA, offer, destination, audience, and placement remain identical.\", \"changed_element\": \"the order or timing of a scene inside the played window\", \"held_fixed\": [\"CTA label 'Learn More'\", \"caption copy 'Explore what you can do on the Galaxy Z Fold8.'\", \"audience (eligible randomized switcher households)\", \"placement (scope_1303)\", \"offer and destination\", \"creative rules (Fold8 screen visible, Quick Share label present)\", \"video media type\"], \"success_rule\": \"cost_per_outcome on retained_eligible_fold8_switcher_order is at or below $11.24 (ad_194's current rate) with a statistically significant improvement, confirming the scene reorder drives the lift.\", \"guardrail\": \"eligible_fold8_return_rate <= 10%\", \"citations\": [{\"source_id\": \"ad_194\", \"supports\": \"Control creative: passes both creative rules; Fold8 screen visible 7.80\\u201311.30s, Quick Share label 9.05\\u201311.30s; current cost_per_outcome $11.24; return rate 7.46%.\"}, {\"source_id\": \"ad_195\", \"supports\": \"Comparison arm: fails both creative rules (screen not visible, no Quick Share label); lower cost_per_outcome $8.34 but ineligible for rollout; different played window (0.00\\u20135.20s) prevents element-level attribution.\"}, {\"source_id\": \"ab-test_456\", \"supports\": \"Full-version comparison: assignment clean, scope full_version; supports whole-version difference only, not single-element credit.\"}, {\"source_id\": \"video-segment_526\", \"supports\": \"Highest CTA click segment (91 clicks) at 9.15\\u201310.79s, coinciding with Quick Share label visibility (9.05\\u201311.30s); supports front-loading this scene.\"}, {\"source_id\": \"video-segment_525\", \"supports\": \"Current first scene (7.80\\u20139.15s) has only 54 CTA clicks despite 14918 plays; the weakest engagement segment, supporting the reorder rationale.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {\"ab-test_456\": {\"assignment_clean\": true, \"scope\": \"full_version\"}}, \"feasibility\": null}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_195\", \"element\": \"video_playback_window\", \"proposed_change\": \"Do not renew ad_195 as-is. Its 0.00\\u20135.20s window fails both creative rules: the Fold8 screen is never visible to viewers and no 'Quick Share' label appears. Despite the lower $8.34 CPA, the creative is non-compliant and cannot go live today.\", \"reference\": \"ad_195 verified_fail at 0.00-5.20s; ad-limit_789 visual_present fail and onscreen_text_present fail\", \"source_id\": \"ab-test_456\", \"support\": \"hypothesis\", \"support_note\": \"ab-test_456 confirmed ad_195 fails creative rules. The 0.00-5.20s window shows a woman holding a phone with the screen facing away or obscured. No compliant version of this window exists in the brief. (Python: the comparison changed the whole version, so no single element is established.)\"}, {\"ad_variant_id\": \"ad_194\", \"element\": \"cost_per_outcome\", \"proposed_change\": \"Accept the $11.24 CPA as the usable lift from the compliant creative. The team can use this figure for renewal planning. The $8.34 CPA from ad_195 is not usable because that creative fails compliance rules.\", \"reference\": \"ab-test_456 arm_01: $11.24 per outcome, return rate 7.46%; arm_02: $8.34 per outcome but creative rule fail\", \"source_id\": \"ab-test_456\", \"support\": \"hypothesis\", \"support_note\": \"Only ad_194's result is usable. The comparison changed the presentation (playback window), and ad_194 met the secondary limit. The trust check credits the whole version, not a single element, so the $11.24 CPA is the floor for the compliant creative. (Python: the comparison changed the whole version, so no single element is established.)\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_194\", \"element\": \"Fold8 screen visible to viewers\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"The screen of the Galaxy Z Fold8 is clearly visible, displaying a clock interface and then a photo gallery. at 7.80-11.3\", \"source_id\": \"ad-limit_790\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [\"dropped: credits a single element of a full-version comparison: Keep the 7.80\\u201312.00s playback window. This is the only verified-pass window; it \"], \"answer_note\": \"Only ad_194 can go live today: it is the sole creative that passes both rules (Fold8 screen visible at 7.80\\u201311.30s; 'Quick Share' label at 9.05\\u201311.30s) and meets the \\u226410% return-rate limit (7.46%). The team can use the $11.24 CPA from ab-test_456 arm_01 as the usable lift figure. ad_195's lower $8.34 CPA is not actionable because its 0.00\\u20135.20s window fails both creative rules (screen never visible, no Quick Share label). The completed comparison (ab-test_456) changed the presentation/playback window as a whole version; per the trust check, credit goes to the whole version, not any single element. The follow-up test isolates whether extending the playback window beyond 12.00s improves cost_per_outcome while holding copy, CTA, audience, placement, offer, and destination fixed.\"}}"
+ ]
+}

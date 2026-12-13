@@ -1,0 +1,59 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_217",
+    "element": "body_copy_language",
+    "proposed_change": "Keep Telugu body copy as-is; it is the rollout-ready creative.",
+    "reference": "ad_217 copy: '\u0c2b\u0c4d\u0c32\u0c3f\u0c2a\u0c4d\u200c\u0c15\u0c3e\u0c30\u0c4d\u0c1f\u0c4d\u200c\u0c32\u0c4b \u0c15\u0c4a\u0c24\u0c4d\u0c24\u0c35\u0c3e\u0c30\u0c3e? \u0c2f\u0c3e\u0c2a\u0c4d\u200c\u0c32\u0c4b \u0c2e\u0c4a\u0c26\u0c1f\u0c3f \u0c06\u0c30\u0c4d\u0c21\u0c30\u0c4d \u0c06\u0c2b\u0c30\u0c4d \u0c1a\u0c42\u0c38\u0c3f, \u0c2e\u0c40 \u0c2a\u0c3f\u0c28\u0c4d\u200c\u0c15\u0c4b\u0c21\u0c4d\u200c\u0c15\u0c41 \u0c21\u0c46\u0c32\u0c3f\u0c35\u0c30\u0c40 \u0c05\u0c2f\u0c4d\u0c2f\u0c47 \u0c38\u0c4d\u0c1f\u0c48\u0c32\u0c4d\u0c38\u0c4d\u200c\u0c28\u0c41 \u0c0e\u0c02\u0c1a\u0c41\u0c15\u0c4b\u0c02\u0c21\u0c3f.' \u2014 verified_pass on ad-limit_922; $5.47 lower CPA than ad_216 despite compliance failure on that arm.",
+    "source_id": "ab-test_455",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_455 changed language (English vs Telugu) with audience, placement, offer, destination, and CTA held fixed. Telugu arm (ad_217) passed compliance (ad-limit_922) and delivered 69 outcomes at $7.38; English arm (ad_216) failed creative rule ad-limit_921 and delivered 93 outcomes at $5.47. Both arms met the delivery-failure secondary limit (7.46% and 7.81%, both \u226410%). The English arm's lower CPA is moot because it cannot go live \u2014 it fails the creative rule. Among compliant creatives, Telugu is the only option and is rollout-ready."
+   },
+   {
+    "ad_variant_id": "ad_216",
+    "element": "body_copy_language",
+    "proposed_change": "Retire or rewrite ad_216; it fails creative rule ad-limit_921 (copy_language 'body copy' \u2192 fail) and cannot go live regardless of its lower CPA.",
+    "reference": "ad_216 observation: 'copy_language body copy -> fail: body copy: New to Flipkart? Check the first-order offer in the app and shop styles that can'",
+    "source_id": "ab-test_455",
+    "support": "established",
+    "support_note": "The creative observation for ad_216 in scope_1301 is tagged [verified_fail] on ad-limit_921. No budget can be released to this asset until the copy-language rule is satisfied. Its 93 outcomes at $5.47 CPA are not actionable."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_217 (current Telugu copy, CTA 'Shop Now')",
+    "ad_217-v2 (same Telugu body copy, CTA changed to '\u0c07\u0c2a\u0c4d\u0c2a\u0c41\u0c21\u0c47 \u0c37\u0c3e\u0c2a\u0c4d \u0c1a\u0c47\u0c2f\u0c02\u0c21\u0c3f' \u2014 Telugu-language CTA matching the body copy language)"
+   ],
+   "varied": [
+    "CTA language (English 'Shop Now' \u2192 Telugu equivalent)"
+   ],
+   "held_fixed": [
+    "body copy (Telugu, unchanged)",
+    "audience (eligible randomized cohort, scope_1301)",
+    "placement",
+    "offer (first-order offer)",
+    "destination (app)",
+    "media image",
+    "delivery dates",
+    "budget allocation ($120 to scope_1301)"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on first_paid_delivered_eligible_app_order. Ship the Telugu-CTA variant if CPA is equal or lower than the current English-CTA variant. Secondary limit: first_order_delivery_failure_rate must remain \u226410% for the winning arm. If CPA difference is within 5%, prefer the Telugu-CTA variant for language consistency."
+  },
+  "answer_note": "COMPLETED COMPARISON (ab-test_455): Two arms were tested with identical audience, placement, offer, destination, and CTA ('Shop Now'). The single changed element was body-copy language \u2014 ad_216 used English, ad_217 used Telugu. Results: ad_216 (English) delivered 93 outcomes at $5.47 CPA with 7.46% delivery-failure rate but FAILED creative rule ad-limit_921 (copy_language body copy \u2192 fail). ad_217 (Telugu) delivered 69 outcomes at $7.38 CPA with 7.81% delivery-failure rate and PASSED all creative rules (ad-limit_922). Both arms met the \u226410% delivery-failure secondary limit. WHAT CAN GO LIVE TODAY: Only ad_217 (Telugu) is rollout-ready; it is the sole compliant creative. Today's fixed allocation of $120 to ad_217 in scope_1301 is correct. ad_216 cannot receive budget due to its creative-rule failure. The English arm's lower CPA ($5.47 vs $7.38) is noted but not actionable. The proposed follow-up test varies CTA language to match the Telugu body copy, keeping all other elements fixed, to see whether full-language consistency improves CPA further."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.87,
+  "input_tokens": 1780,
+  "output_tokens": 1084,
+  "thinking_tokens": 0,
+  "total_tokens": 2864,
+  "attempts": 1,
+  "media": "",
+  "key": "670678ed299bf8ffc560cc81",
+  "ts": "2026-12-13T08:36:28Z"
+ }
+}

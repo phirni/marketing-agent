@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Book the $50 controlled test of the verification sentence in ad_139 ($25 per arm). After the test, $10 remains above the $0 minimum, leaving $10 of the original $60 unallocated as buffer. No completed comparison exists in the brief, so this is the first controlled evidence on whether tightening the verification sentence lowers cost per first verified assigned workflow.",
+  "what_comparison_supports": "No completed comparison exists. ad_139 is the only eligible ad (5.00% verification failure rate, $4.21 per outcome); ad_142 is excluded for exceeding the 6% guardrail at 8.33%. The current verification sentence's effect on cost per outcome is untested.",
+  "control": "ad_139 as it runs today: video with copy \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\" CTA \"Download\".",
+  "treatment": "ad_139 with the first sentence of the caption changed to: \"Try the release-notes workflow in the GitHub Copilot app. Verify each assigned workflow's output in your practice organization before you mark it done.\" CTA \"Download\" and video unchanged.",
+  "changed_element": "First sentence of the caption (the sentence about verification)",
+  "held_fixed": [
+   "CTA label (Download)",
+   "Video creative",
+   "Second sentence of caption",
+   "Offer terms",
+   "Ad format (video)",
+   "Scope (scope_327)"
+  ],
+  "success_rule": "Cost per first verified assigned workflow after install is lower in the treatment arm than in the control arm at the $25-per-arm budget.",
+  "guardrail": "Workflow verification failure rate in the treatment arm must remain at or below 6%.",
+  "citations": [
+   {
+    "source_id": "ad_139",
+    "supports": "Eligible ad with 19 outcomes on $80 ($4.21 each) and 5.00% verification failure rate; serves as control baseline."
+   },
+   {
+    "source_id": "ad_142",
+    "supports": "Excluded: 8.33% verification failure rate exceeds the 6% guardrail; not usable as control or treatment."
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test costs $50 of $60 available unallocated; feasible to run."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 6.77,
+  "input_tokens": 1298,
+  "output_tokens": 485,
+  "thinking_tokens": 0,
+  "total_tokens": 1783,
+  "attempts": 1,
+  "media": "",
+  "key": "c7a16855a72d5009834242d1",
+  "ts": "2026-12-13T08:45:33Z"
+ }
+}

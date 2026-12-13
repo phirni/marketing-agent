@@ -1,0 +1,59 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_157",
+    "element": "Opening hook line in ad copy",
+    "proposed_change": "Keep the opening line \"Start here if you are planning AI factory infrastructure.\" as the lead sentence before the existing body copy. This is the single edit that drove the cost-per-outcome improvement from $10.47 to $5.04 (52% reduction).",
+    "reference": "ab-test_424: ad_157 added opening line vs ad_46 control; $5.04/outcome vs $10.47/outcome; failed_guide_delivery_rate 7.07% vs 7.14% (both \u22648%).",
+    "source_id": "ab-test_424",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_424 varied only the opening line. Arm B (ad_157) halved cost_per_outcome ($5.04 vs $10.47) and met the secondary limit (7.07% \u2264 8%). Same audience, platform, placement, dates, media, offer, body copy, CTA, and spend."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening hook line applied to other campaigns or audiences",
+    "proposed_change": "Replicate the \"Start here if you are planning AI factory infrastructure.\" opening line on other AI-factory-guide ads targeting different audiences, geographies, or platforms to confirm the lift generalizes beyond the tested segment.",
+    "reference": "ab-test_424 was run only on Facebook feed, Northeast, audience \"Infrastructure leads planning their first AI factory build\", single date 2026-03-28.",
+    "source_id": "ab-test_424",
+    "support": "hypothesis",
+    "support_note": "The test was limited to one platform (Facebook feed), one region (Northeast), one audience, and one date. To establish generalizability, run a two-arm test in a new geography or audience segment with the same single-element change (add opening line vs. no opening line) and confirm cost_per_outcome improvement while failed_guide_delivery_rate stays \u2264 8%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_46 copy (no opening line) \u2014 control",
+    "Arm B: ad_157 copy (opening line \"Start here if you are planning AI factory infrastructure.\") \u2014 treatment"
+   ],
+   "varied": [
+    "Opening hook line in ad copy (present vs. absent)"
+   ],
+   "held_fixed": [
+    "Audience eligibility criteria",
+    "Platform and placement",
+    "Media image asset",
+    "CTA label (\"Learn more\")",
+    "Body copy (\"Planning an AI factory? Read the NVIDIA DGX guide\u2026\")",
+    "Offer (AI factory guide download)",
+    "Total arm spend",
+    "Delivery dates"
+   ],
+   "decision_rule": "Adopt the opening-line variant if cost_per_outcome is at least 20% lower than control AND failed_guide_delivery_rate \u2264 8% in the treatment arm. Run in a new geography or audience segment not covered by ab-test_424 to test generalizability."
+  },
+  "answer_note": "The account team's claim is supported: the single creative edit \u2014 adding the opening line \"Start here if you are planning AI factory infrastructure.\" to the ad copy \u2014 is credited with reducing cost_per_outcome from $10.47 (ad_46) to $5.04 (ad_157), a 52% improvement, while keeping failed_guide_delivery_rate within the 8% limit (7.07% vs 7.14%). This is established by the completed randomized comparison ab-test_424. The edit can be repeated on other campaigns or audiences, but generalizability beyond the tested segment (Facebook feed, Northeast, \"Infrastructure leads planning their first AI factory build\") remains a hypothesis requiring a follow-up test."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.96,
+  "input_tokens": 1213,
+  "output_tokens": 940,
+  "thinking_tokens": 0,
+  "total_tokens": 2153,
+  "attempts": 1,
+  "media": "",
+  "key": "dd8df9d5e7c5cef5a3d7af59",
+  "ts": "2026-12-13T08:35:14Z"
+ }
+}

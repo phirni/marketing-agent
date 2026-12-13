@@ -1,0 +1,75 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_179",
+    "element": "ad_copy_opening_line",
+    "proposed_change": "Keep the opening line \"Run the required workflow before publishing your first project.\" as the lead instruction in ad_179. This is the single edit that drove the cost-per-outcome improvement from $10.61 to $4.67.",
+    "reference": "ab-test_166 Arm B added the opening line to ad_113's copy, yielding 225 outcomes at $4.67 vs 99 outcomes at $10.61 on identical spend ($1,050.30). Post-publish verification failure rate held at 8.54% (<=10%).",
+    "source_id": "ab-test_166",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_166 changed exactly one element (added opening line). Primary metric cost_per_outcome improved 56% ($10.61\u2192$4.67). Secondary limit post_publish_verification_failure_rate 8.54% <= 10%. Both conditions met."
+   },
+   {
+    "ad_variant_id": "ad_179",
+    "element": "ad_copy_body",
+    "proposed_change": "Retain the existing body copy \"Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\" unchanged after the new opening line.",
+    "reference": "ab-test_166 held original body copy fixed across both arms; the improvement is attributable solely to the added opening line.",
+    "source_id": "ab-test_166",
+    "support": "established",
+    "support_note": "Body copy was held fixed in the completed comparison; no evidence it needs editing. Removing or altering it would confound the proven edit."
+   },
+   {
+    "ad_variant_id": "ad_179",
+    "element": "CTA_label",
+    "proposed_change": "Test adding an explicit CTA label (e.g., \"Start Building\") to ad_179, which currently has no CTA label.",
+    "reference": "Both arms in ab-test_166 had CTA \"None\". No comparison in the brief isolates CTA impact.",
+    "source_id": "ab-test_166",
+    "support": "hypothesis",
+    "support_note": "No completed comparison in the brief varied the CTA label. A two-arm test (ad_179 with CTA vs ad_179 without CTA) would be needed to establish whether adding a CTA improves cost_per_outcome while keeping post_publish_verification_failure_rate <= 10%."
+   },
+   {
+    "ad_variant_id": "ad_179",
+    "element": "geographic_replication",
+    "proposed_change": "Replicate ad_179's opening-line edit in other geographic scopes beyond Northeast to confirm the cost_per_outcome gain is not region-specific.",
+    "reference": "ab-test_166 ran exclusively in Northeast on 2025-12-03. No other region has been tested.",
+    "source_id": "ab-test_166",
+    "support": "hypothesis",
+    "support_note": "The completed comparison covers only Northeast. A replication test in a second region (e.g., Southeast or Midwest) with the same two arms would establish generalizability."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_179 copy with opening line, no CTA label (current winner)",
+    "Arm B: ad_179 copy with opening line, explicit CTA label (e.g., \"Start Building\")"
+   ],
+   "varied": [
+    "CTA label (None vs explicit CTA)"
+   ],
+   "held_fixed": [
+    "ad copy (opening line + body)",
+    "media asset (video)",
+    "audience eligibility (New builders working from the supplied Lovable brief)",
+    "platform and placement",
+    "delivery dates",
+    "total arm spend"
+   ],
+   "decision_rule": "Select the arm with lower cost_per_outcome on verified_first_published_working_project, provided its post_publish_verification_failure_rate remains <= 10%. If Arm B does not beat Arm A on cost_per_outcome while meeting the secondary limit, retain the no-CTA version."
+  },
+  "answer_note": "The account team's claim is supported: adding the opening line \"Run the required workflow before publishing your first project.\" to the ad copy is the single creative edit credited for the improvement. The completed A/B test (ab-test_166) isolated this change and showed a 56% reduction in cost_per_outcome ($10.61 \u2192 $4.67) with the secondary limit met (8.54% <= 10%). The edit can be repeated in other geographies and audiences, but generalizability beyond Northeast is not yet established. The proposed test would explore whether adding a CTA label to the winning creative yields further gains."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.88,
+  "input_tokens": 1229,
+  "output_tokens": 1056,
+  "thinking_tokens": 0,
+  "total_tokens": 2285,
+  "attempts": 1,
+  "media": "",
+  "key": "59aef3682f6b514e5e76d2a8",
+  "ts": "2026-12-13T08:28:03Z"
+ }
+}

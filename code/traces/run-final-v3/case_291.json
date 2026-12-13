@@ -1,0 +1,190 @@
+{
+ "case_id": "case_291",
+ "request": {
+  "case_id": "case_291",
+  "campaign_id": "campaign_27",
+  "question": "A Hershey\u2019s Northeast retail partner has approved one Creme Bar placement. Use the signed basket contribution, offer credit and media cost to choose which version to reserve, while protecting the featured bar substitution rate. Count one paid and fulfilled order if it retains a featured Creme Bar after returns and substitutions. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-05-07",
+  "decision_deadline": "2026-05-11",
+  "budget_usd": "160",
+  "objective": "net_value",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "0.65",
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "blocks",
+ "value_terms": {
+  "ad_127": 5.2,
+  "ad_128": 7.55
+ },
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": {
+  "naive_per_dollar_block": {
+   "ad_id": "ad_128",
+   "scope_id": "scope_475",
+   "price": 160.0,
+   "projected_outcomes": 36,
+   "objective_value": 88.39999999999998,
+   "per_dollar_hist": 0.5759966777408637,
+   "fits_budget": true
+  },
+  "optimizer": [
+   {
+    "ad_id": "ad_127",
+    "scope_id": "scope_475",
+    "price": 160.0,
+    "projected_outcomes": 46,
+    "objective_value": 49.29999999999998,
+    "per_dollar_hist": 0.32267441860465107,
+    "fits_budget": true
+   },
+   {
+    "ad_id": "ad_128",
+    "scope_id": "scope_475",
+    "price": 160.0,
+    "projected_outcomes": 36,
+    "objective_value": 88.39999999999998,
+    "per_dollar_hist": 0.5759966777408637,
+    "fits_budget": true
+   }
+  ]
+ },
+ "candidates": [
+  {
+   "ad_id": "ad_127",
+   "scope_id": "scope_475",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": "ad-limit_761",
+   "pair_cap": 160.0,
+   "deliveries": [
+    "delivery_1037"
+   ],
+   "spend": 1059.52,
+   "outcome_reports": [
+    "outcome-report_2143"
+   ],
+   "outcomes": 308,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1106"
+   ],
+   "sec": [
+    75,
+    975
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.32267441860465107,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_128",
+   "scope_id": "scope_475",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": "ad-limit_763",
+   "pair_cap": 160.0,
+   "deliveries": [
+    "delivery_1038"
+   ],
+   "spend": 1059.52,
+   "outcome_reports": [
+    "outcome-report_2145"
+   ],
+   "outcomes": 242,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1107"
+   ],
+   "sec": [
+    55,
+    737
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.5759966777408637,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_127",
+   "scope_id": "scope_476",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1039"
+   ],
+   "spend": 1059.52,
+   "outcome_reports": [
+    "outcome-report_2148"
+   ],
+   "outcomes": 363,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1108"
+   ],
+   "sec": [
+    88,
+    1254
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.5588662790697674,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_127",
+   "scope_id": "scope_476",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_128",
+   "scope_id": "scope_475",
+   "usd": 160.0,
+   "reason": "signed indivisible block",
+   "projected": {
+    "outcomes": 36,
+    "value": 88.39999999999998
+   }
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [],
+ "alternatives": [
+  {
+   "ad_id": "ad_127",
+   "scope_id": "scope_475",
+   "price": 160.0,
+   "projected_outcomes": 46,
+   "objective_value": 49.29999999999998,
+   "per_dollar_hist": 0.32267441860465107,
+   "fits_budget": true
+  },
+  {
+   "ad_id": "ad_128",
+   "scope_id": "scope_475",
+   "price": 160.0,
+   "projected_outcomes": 36,
+   "objective_value": 88.39999999999998,
+   "per_dollar_hist": 0.5759966777408637,
+   "fits_budget": true
+  }
+ ],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}"
+ ]
+}

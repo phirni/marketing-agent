@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "no",
+  "decision_today": "ad_28 has zero confirmed qualifying outcomes on $470.70 spent; the account note conditions a follow-up creative test on a settled count of zero, and the brief provides no evidence that the cohort count is settled. Continue running ad_29 at $72 in scope_404 and hold the remaining $73 unallocated until the ad_28 cohort count is confirmed settled.",
+  "what_comparison_supports": "No completed comparison exists in the brief. ad_28's zero outcomes on $470.70 is a single-ad observation, not a controlled comparison, and does not isolate which element caused the shortfall.",
+  "control": "ad_29 (video): copy 'Moving four lines to AT&T? Check which of your household's unlocked phones work with the offer before you switch.'; CTA 'Learn More'; media video",
+  "treatment": "",
+  "changed_element": "",
+  "held_fixed": [
+   "ad_29 video media",
+   "ad_29 CTA label 'Learn More'",
+   "ad_29 copy",
+   "scope_404 audience",
+   "ad_29 allocation $72"
+  ],
+  "success_rule": "cost_per_outcome on four_distinct_lines_active_and_ports_complete is lower than ad_29's current $9.32 per outcome",
+  "guardrail": "number_transfer_failure_rate <= 10%",
+  "citations": [
+   {
+    "source_id": "ad_28",
+    "supports": "0 outcomes on $470.70; transfer failure rate 7.87%; no confirmed qualifying outcomes"
+   },
+   {
+    "source_id": "ad_29",
+    "supports": "60 outcomes on $558.95 ($9.32 each); transfer failure rate 7.55%; eligible"
+   },
+   {
+    "source_id": "account_note",
+    "supports": "Follow-up creative test for ad_28 only if current cohort has a settled count of zero"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.77,
+  "input_tokens": 1292,
+  "output_tokens": 390,
+  "thinking_tokens": 0,
+  "total_tokens": 1682,
+  "attempts": 1,
+  "media": "",
+  "key": "fcf33fd47225e0d6a7023ee5",
+  "ts": "2026-12-13T08:28:04Z"
+ }
+}

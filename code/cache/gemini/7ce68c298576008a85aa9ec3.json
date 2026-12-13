@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_160",
+    "element": "Opening hook line",
+    "proposed_change": "Keep the opening line \"See which team owns a charge before your next AI-spend review.\" \u2014 it is the sole varied element in ab-test_48 and drove a 56% cost-per-outcome reduction ($7.88 \u2192 $3.42) while no-show rate stayed under 20%.",
+    "reference": "ab-test_48: ad_160 $3.42/outcome vs ad_54 $7.78/outcome; no-show 19.20% vs 18.75%",
+    "source_id": "ab-test_48",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly one element (added opening line). ad_160 won on primary metric (cost_per_outcome) and met secondary limit (no-show \u2264 20%)."
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "element": "Opening hook line",
+    "proposed_change": "Add an opening hook line (e.g., \"See which team owns a charge before your next AI-spend review.\") before the existing body copy to replicate ad_160's performance.",
+    "reference": "ab-test_48: ad_54 without hook cost $7.78/outcome vs ad_160 with hook at $3.42/outcome",
+    "source_id": "ab-test_48",
+    "support": "established",
+    "support_note": "The test directly compared ad_54 (no hook) vs ad_160 (hook added). The hook is the only difference; adding it to ad_54 should replicate the improvement."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening hook line (replication to new scopes)",
+    "proposed_change": "When creating new Token Spend Management ads in other scopes or audiences, lead with a situational hook (\"See which team owns a charge before your next AI-spend review.\") before the body copy.",
+    "reference": "ab-test_48 demonstrated hook lifts outcomes 2.3\u00d7 at same spend; test was run only in Northeast on LinkedIn feed.",
+    "source_id": "ab-test_48",
+    "support": "hypothesis",
+    "support_note": "Test was conducted in one geography (Northeast) on one platform (LinkedIn feed). Replication in other scopes/platforms would need a new test to confirm the hook effect holds outside the tested conditions."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_54 copy (no opening hook) in a new scope (e.g., West or national)",
+    "Arm B: ad_160 copy (with opening hook \"See which team owns a charge before your next AI-spend review.\") in same new scope"
+   ],
+   "varied": [
+    "Opening hook line (present vs absent)"
+   ],
+   "held_fixed": [
+    "Audience eligibility (Finance leads trying to trace AI charges to teams)",
+    "Platform and placement",
+    "Delivery dates",
+    "Media asset",
+    "CTA label (Learn More)",
+    "Body copy",
+    "Total arm spend"
+   ],
+   "decision_rule": "Adopt the hook variant if cost_per_outcome is lower AND qualified_demo_no_show_rate \u2264 20%. If no-show exceeds 20% for either arm, retain the no-hook variant regardless of cost."
+  },
+  "answer_note": "The account team can claim that adding the opening hook line (\"See which team owns a charge before your next AI-spend review.\") reduced cost per attended qualified Token Spend Management demo from $7.78 to $3.42 (56% improvement) in the Northeast LinkedIn test (ab-test_48). The no-show rate remained compliant at 19.20%. This is established for the tested scope (scope_173, Northeast, LinkedIn feed). To repeat the result elsewhere, a new two-arm test in the target scope is recommended since the original test covered only one geography and platform."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.48,
+  "input_tokens": 1222,
+  "output_tokens": 979,
+  "thinking_tokens": 0,
+  "total_tokens": 2201,
+  "attempts": 1,
+  "media": "",
+  "key": "7ce68c298576008a85aa9ec3",
+  "ts": "2026-12-13T08:25:28Z"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_113 has zero confirmed qualifying outcomes on $383.05, so a follow-up creative test is warranted. No cost or timing claim can be made; the test cannot be confirmed as runnable today without a slot or date.",
+  "what_comparison_supports": "No completed comparison exists in the brief. ad_113's zero outcomes on $383.05 is a standalone observation, not a controlled comparison against ad_114 or any variant.",
+  "control": "ad_114 (video): copy \"Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.\" CTA \"None\"; media video.",
+  "treatment": "ad_114 (video) with the first sentence of the caption changed to: \"Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.\" All other elements (second caption sentence, CTA, media, video) remain identical to ad_114.",
+  "changed_element": "the first sentence of the caption",
+  "held_fixed": [
+   "second sentence of the caption",
+   "CTA label",
+   "media type (video)",
+   "video content and scene order",
+   "offer terms",
+   "scope_381 targeting"
+  ],
+  "success_rule": "cost_per_outcome on verified_first_published_working_project is at or below $9.10 (ad_114's current benchmark) with a statistically meaningful sample of confirmed qualifying outcomes.",
+  "guardrail": "post_publish_verification_failure_rate <= 10%",
+  "citations": [
+   {
+    "source_id": "ad_113",
+    "supports": "0 outcomes on $383.05; post_publish_verification_failure_rate 7.41%; excluded: no confirmed qualifying outcomes"
+   },
+   {
+    "source_id": "ad_114",
+    "supports": "50 outcomes on $454.85 ($9.10 each); post_publish_verification_failure_rate 7.48%; eligible"
+   },
+   {
+    "source_id": "TRUST CHECK",
+    "supports": "no completed comparison in the brief"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.08,
+  "input_tokens": 1328,
+  "output_tokens": 424,
+  "thinking_tokens": 0,
+  "total_tokens": 1752,
+  "attempts": 1,
+  "media": "",
+  "key": "a53a6072da865c163d24b7d0",
+  "ts": "2026-12-13T08:27:01Z"
+ }
+}

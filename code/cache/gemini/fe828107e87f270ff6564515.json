@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_102 has a settled count of zero fulfilled paid featured-tiramisu-drink orders on $454.72, meeting the account-note condition to recommend a follow-up creative test. However, no slot or date is available today, so the test cannot launch yet; it should be queued for the next available slot in scope_574.",
+  "what_comparison_supports": "No completed comparison exists in the brief. ad_101 shows 48 outcomes at $11.25 each with a 5.94% cancellation rate; ad_102 shows zero outcomes on $454.72 with a 5.56% cancellation rate. The zero-outcome result on ad_102 is a whole-version observation (same copy, different image), not attributable to any single element.",
+  "control": "ad_101 as it runs today: copy \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\" with its current media image, CTA \"None\".",
+  "treatment": "ad_101 with the first sentence of the copy changed to: \"Your tiramisu tea is waiting\u2014choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\" All other elements (media image, CTA, second sentence) remain identical to ad_101.",
+  "changed_element": "First sentence of the copy",
+  "held_fixed": [
+   "media image",
+   "CTA label (None)",
+   "second sentence of copy",
+   "offer terms (participating CHAGEE shop, two drink choices)",
+   "audience scope (scope_574)"
+  ],
+  "success_rule": "cost_per_outcome on fulfilled paid featured-tiramisu-drink orders is at or below $11.25 (ad_101's current benchmark) with a statistically meaningful count of qualifying orders.",
+  "guardrail": "paid_pickup_cancellation_rate must remain at or below 8%.",
+  "citations": [
+   {
+    "source_id": "ad_101",
+    "supports": "Baseline cost_per_outcome of $11.25 and cancellation rate of 5.94% used as the success benchmark and guardrail reference."
+   },
+   {
+    "source_id": "ad_102",
+    "supports": "Zero fulfilled paid featured-tiramisu-drink orders on $454.72, triggering the account-note condition for a follow-up test."
+   },
+   {
+    "source_id": "ad_105",
+    "supports": "Peer format idea (emoji-led opening line) informing the treatment's more direct, urgency-flavored first sentence; not used as a benchmark."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.75,
+  "input_tokens": 1422,
+  "output_tokens": 551,
+  "thinking_tokens": 0,
+  "total_tokens": 1973,
+  "attempts": 1,
+  "media": "",
+  "key": "fe828107e87f270ff6564515",
+  "ts": "2026-12-13T08:37:17Z"
+ }
+}

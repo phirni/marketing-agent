@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The delivery_1988 benchmark is not usable because its outcome is outbound_click, not first_submitted_review_of_passing_agent_change, so it cannot serve as a reference for this client's cost-per-outcome. ad_135 is the stronger candidate at $4.91/outcome vs $6.22 for ad_136, but the 16% gap is untested against the primary metric with a controlled change; run the test below to isolate whether the caption's review-framing drives the cost advantage.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The delivery_1988 reference extract reports outbound_click (888 clicks), which is a different outcome from the client's primary metric (first_submitted_review_of_passing_agent_change), so it provides no usable benchmark. The ad_135 vs ad_136 candidate data shows a whole-version cost-per-outcome difference ($4.91 vs $6.22) but cannot attribute that gap to any single element.",
+  "control": "ad_135 (video): copy \"Run one prompt across multiple models. Pick the best output, then ship. Review your agent's work, faster. Review demos, not diffs.\"; CTA \"Open the starter exercise\"; media video.",
+  "treatment": "ad_135 (video) with the first sentence of the caption changed to: \"Check that the assigned change passes the exercise tests before submitting your first review.\" The remaining caption lines (\"Review your agent's work, faster. Review demos, not diffs.\"), CTA (\"Open the starter exercise\"), and video media are unchanged.",
+  "changed_element": "first sentence of the caption",
+  "held_fixed": [
+   "CTA label (\"Open the starter exercise\")",
+   "video media",
+   "remaining caption lines (\"Review your agent's work, faster. Review demos, not diffs.\")",
+   "scope (scope_1100)",
+   "budget ($125)"
+  ],
+  "success_rule": "cost_per_outcome on first_submitted_review_of_passing_agent_change is at or below $4.91 (the current ad_135 rate) with a statistically meaningful sample, justifying switching the caption.",
+  "guardrail": "first_exercise_test_failure_rate must remain at or below 12% (current ad_135 rate is 10.00%).",
+  "citations": [
+   {
+    "source_id": "delivery_1988",
+    "supports": "Reference extract reports outbound_click (888 clicks / 31320 impressions), not the client's primary outcome; benchmark is not usable."
+   },
+   {
+    "source_id": "outcome-report_4178",
+    "supports": "Confirms the delivery_1988 outcome metric is outbound_click (paid outbound clicks, window 2026-09-02 to 2026-09-08), which does not match first_submitted_review_of_passing_agent_change."
+   },
+   {
+    "source_id": "ad_135",
+    "supports": "Current best candidate: 76 outcomes at $4.91 each; first_exercise_test_failure_rate 10.00%; eligible."
+   },
+   {
+    "source_id": "ad_136",
+    "supports": "Comparison candidate: 60 outcomes at $6.22 each; first_exercise_test_failure_rate 9.80%; eligible. Its caption contains review-submission language that motivates the treatment change."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.36,
+  "input_tokens": 1447,
+  "output_tokens": 832,
+  "thinking_tokens": 0,
+  "total_tokens": 2279,
+  "attempts": 1,
+  "media": "",
+  "key": "f2d6843556dae7193948784b",
+  "ts": "2026-12-13T08:26:01Z"
+ }
+}

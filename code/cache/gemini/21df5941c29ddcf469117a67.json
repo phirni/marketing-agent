@@ -1,0 +1,56 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_199 is the rollout-ready creative: it passes all creative rules, delivers $15.13 per outcome vs. ad_198's $20.56, and its post-publish verification failure rate (6.45%) is well under the 10% guardrail. Allocate the full $145 to ad_199 in scope_1120 today; the follow-up test below can launch once a new slot is available.",
+  "what_comparison_supports": "The completed comparison (ab-test_126) is a full-version comparison \u2014 the two arms show different presentations and played windows \u2014 so it supports a whole-version difference only, not credit to any single element. ad_199 (delivery_2015) outperformed ad_198 (delivery_2016) on cost_per_outcome ($15.13 vs. $20.56) and had a lower post_publish_verification_failure_rate (6.45% vs. 7.35%), both meeting the guardrail. Because the arms differ in presentation, the readout confirms ad_199 is the stronger version overall but cannot isolate which visual or timing element drove the lift.",
+  "control": "ad_199 as it runs today: video opening 0.00\u20131.00 s with a group-chat interface showing messages 'Anyone take my Thu close?' and 'Off Fri-Mon?', then transitioning to the prompt interface to build a workflow (0.00\u20135.20 s). Copy: 'Build the assigned starter workflow, check that it works, and verify the URL after you publish.' CTA: None.",
+  "treatment": "Same ad_199 video with one change: move the on-screen text line from 'Still sorting shifts in the group chat?' (shown at 0.00\u20131.00 s over the group-chat scene) to 'Your team's shift chaos \u2014 solved in one build.' The group-chat visual, scene order, timing, workflow-build transition, caption, CTA, audience, placement, offer, and destination all remain identical.",
+  "changed_element": "One on-screen text line: replace 'Still sorting shifts in the group chat?' with 'Your team's shift chaos \u2014 solved in one build.' at 0.00\u20131.00 s.",
+  "held_fixed": [
+   "CTA label (None)",
+   "Audience (eligible randomized cohort)",
+   "Placement (scope_1120)",
+   "Offer",
+   "Destination",
+   "Scene order and timing (0.00\u20135.20 s)",
+   "Group-chat visual at 0.00\u20131.00 s",
+   "Workflow-build transition",
+   "Caption copy",
+   "Video media format"
+  ],
+  "success_rule": "cost_per_outcome on verified_first_published_working_project in the treatment arm is at or below $15.13 (the control's current rate) with a statistically meaningful sample.",
+  "guardrail": "post_publish_verification_failure_rate <= 10% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_199",
+    "supports": "Eligible creative; $15.13 per outcome; post_publish_verification_failure_rate 6.45%; passes visual_present and theme_match rules with group-chat interface visible at 0.00\u20131.00 s."
+   },
+   {
+    "source_id": "ad_198",
+    "supports": "Excluded for creative rule failures (no group-chat interface visible; theme_match fail); $20.56 per outcome; post_publish_verification_failure_rate 7.35%."
+   },
+   {
+    "source_id": "ab-test_126",
+    "supports": "Full-version comparison; assignment clean; ad_199 outperforms ad_198 on primary metric but single-element credit is not supported."
+   },
+   {
+    "source_id": "video-segment_546",
+    "supports": "ad_199 opening segment 0.00\u20131.66 s: 13,099 plays, 39 CTA clicks \u2014 highest initial engagement segment."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.04,
+  "input_tokens": 2367,
+  "output_tokens": 891,
+  "thinking_tokens": 0,
+  "total_tokens": 3258,
+  "attempts": 1,
+  "media": "",
+  "key": "21df5941c29ddcf469117a67",
+  "ts": "2026-12-13T08:27:03Z"
+ }
+}

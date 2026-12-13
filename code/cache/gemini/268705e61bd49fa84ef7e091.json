@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep ad_173 live at $125 in scope_206; it is the current rollout-ready ad and the completed comparison cannot be credited to the size-message change because the assignment was not clean. Launch a follow-up test that isolates the size-check line with a clean single-roster assignment to establish whether the copy change truly drives the observed cost-per-outcome advantage.",
+  "what_comparison_supports": "The completed comparison shows ad_173 at $5.32/outcome vs ad_92 at $9.83/outcome with return rates of 9.17% and 9.35% respectively, both under the 10% guardrail. However, the assignment was not clean, so the difference cannot be credited to the added size-check line. The comparison supports only a whole-version difference between the two ads, not a causal effect of the copy change.",
+  "control": "ad_173: copy \"Check available Air Monarch IV sizes before ordering. A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"; CTA \"Shop Now\"; media image",
+  "treatment": "ad_173 with the first sentence removed: copy \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"; CTA \"Shop Now\"; media image",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media image",
+   "offer terms",
+   "market (California)",
+   "channel",
+   "spend allocation ($125)"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_air_monarch_iv_order is at least 15% lower for the treatment (size-check line present) than the control (size-check line absent)",
+  "guardrail": "eligible_air_monarch_iv_return_rate <= 10% for both arms",
+  "citations": [
+   {
+    "source_id": "ab-test_449",
+    "supports": "Completed comparison showing ad_173 vs ad_92 results and the assignment-not-clean finding that prevents crediting the copy change"
+   },
+   {
+    "source_id": "ad_173",
+    "supports": "Current rollout-ready ad copy, CTA, and media used as the control baseline"
+   },
+   {
+    "source_id": "ad_92",
+    "supports": "Comparison ad without the size-check line, showing the whole-version difference"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.09,
+  "input_tokens": 1771,
+  "output_tokens": 601,
+  "thinking_tokens": 0,
+  "total_tokens": 2372,
+  "attempts": 1,
+  "media": "",
+  "key": "268705e61bd49fa84ef7e091",
+  "ts": "2026-12-13T08:35:58Z"
+ }
+}

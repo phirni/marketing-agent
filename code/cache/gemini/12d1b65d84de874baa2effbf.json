@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The test is not runnable today: the Northeast test slot requires $48 ($24/arm + $12 setup) but only $43 remains after rollout allocations, leaving a $5 shortfall. Ramp should fund the approved rollout placements in Northeast and West Coast up to their caps and revisit the test once additional budget is available.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The only evidence is that ad_54 achieves $4.08/outcome with a 17.31% no-show rate (eligible) while ad_55 in scope_309 fails the 20% no-show guardrail at 23.33% despite a lower $3.19/outcome cost. No data yet on whether a concrete cost-ownership example improves clarity or outcomes.",
+  "control": "ad_54 as it runs today: copy \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\" CTA \"Learn More\" with media image.",
+  "treatment": "ad_54 with the first sentence of the copy replaced by a concrete cost-ownership example: \"Your marketing team spent $12,000 on AI tokens last month\u2014can you see that line item? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\" CTA \"Learn More\" and media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "second sentence of copy",
+   "offer terms",
+   "placement scopes"
+  ],
+  "success_rule": "cost_per_outcome on attended_qualified_token_spend_demo is lower for the treatment arm than the control arm at statistical significance (p < 0.05).",
+  "guardrail": "qualified_demo_no_show_rate <= 20% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_54 in scope_309",
+    "supports": "Baseline cost_per_outcome of $4.08 and no-show rate of 17.31% for the control ad."
+   },
+   {
+    "source_id": "ad_55 in scope_309",
+    "supports": "Demonstrates that a lower cost-per-outcome ($3.19) can still fail the guardrail (23.33% no-show rate), reinforcing the need for the secondary limit."
+   },
+   {
+    "source_id": "ad_55 in scope_310",
+    "supports": "Shows ad_55 is eligible in scope_310 at $5.10/outcome with 18.00% no-show rate, confirming scope_310 rollout is funded."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.82,
+  "input_tokens": 1467,
+  "output_tokens": 597,
+  "thinking_tokens": 0,
+  "total_tokens": 2064,
+  "attempts": 1,
+  "media": "",
+  "key": "12d1b65d84de874baa2effbf",
+  "ts": "2026-12-13T08:27:50Z"
+ }
+}

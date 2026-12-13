@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep the current allocation (ad_24 $80, ad_25 $45, $15 unallocated) and hold the finance-specific copy test until approval clears; the $15 unallocated can be added to the better-performing ad's weekly budget. The draft creative question about finance-specific examples is worth testing once approved, but no comparison data exists yet to act on.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The only evidence is that ad_24 (general platform-engineering copy) achieves $5.69 per confirmed download versus ad_25 (finance-specific copy) at $8.14 per confirmed download, but this is a cross-scope, cross-audience comparison\u2014not a controlled test of the copy element alone\u2014so it cannot isolate whether finance-specific examples cause the cost difference.",
+  "control": "ad_24 as currently running: copy \"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\" CTA \"Download\"; media image.",
+  "treatment": "Same ad_24 layout and image, with the first sentence of the copy changed to: \"Building APIs in financial services? Download Postman's platform engineering guide for ways to improve API ownership and governance.\" CTA \"Download\"; media image unchanged.",
+  "changed_element": "The first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Download)",
+   "media image",
+   "second sentence of copy (about API ownership and governance)",
+   "guide offered (platform engineering guide)",
+   "ad placement and scope"
+  ],
+  "success_rule": "cost_per_outcome on unique_confirmed_intended_guide_download is lower for the treatment than for the control at the same confidence level.",
+  "guardrail": "failed_guide_delivery_rate <= 8% for the treatment variant.",
+  "citations": [
+   {
+    "source_id": "ad_24",
+    "supports": "Control copy and current cost-per-outcome ($5.69) and delivery rate (4.60%)"
+   },
+   {
+    "source_id": "ad_25",
+    "supports": "Existing finance-specific copy variant showing $8.14 cost-per-outcome and 5.68% delivery rate, motivating the controlled test"
+   },
+   {
+    "source_id": "TRUST CHECK",
+    "supports": "No completed comparison exists, so a new test is needed"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 5.24,
+  "input_tokens": 1386,
+  "output_tokens": 509,
+  "thinking_tokens": 0,
+  "total_tokens": 1895,
+  "attempts": 1,
+  "media": "",
+  "key": "da1772c328fde9c820c0987d",
+  "ts": "2026-12-13T08:33:54Z"
+ }
+}

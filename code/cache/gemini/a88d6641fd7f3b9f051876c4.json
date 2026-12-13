@@ -1,0 +1,56 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_203 is rollout-ready at $6.55/outcome with an 8.16% verification failure rate; both arms pass the guardrail, but the full-version comparison only supports a whole-version difference, not credit to any single element. A follow-up A/B test on the first sentence of the caption is proposed to explore whether a more specific opening line can improve cost_per_outcome while keeping the required Highlights-section screen intact.",
+  "what_comparison_supports": "The completed comparison (ab-test_627) is a full-version comparison: ad_202 and ad_203 show different presentations and played windows, so the result supports only a whole-version difference \u2014 ad_203's version delivered 64 outcomes at $6.55 each vs. ad_202's 47 outcomes at $8.92 each, with both arms meeting the \u226412% verification-failure guardrail. No single element (copy, scene order, timing) can be credited from this comparison alone.",
+  "control": "ad_203 as it runs today: video showing the generated release-notes draft with its Highlights section visible (10.20\u201311.50s), caption first sentence: \"Run the assigned GitHub Copilot release-notes workflow and verify the result in your practice organization.\" CTA: \"Download\".",
+  "treatment": "ad_203 with one change: replace the first sentence of the caption with \"See your GitHub Copilot release-notes draft \u2014 Highlights included \u2014 in your practice organization.\" All video scenes, timing, CTA label, offer, destination, audience, and placement remain identical to the control.",
+  "changed_element": "The first sentence of the caption",
+  "held_fixed": [
+   "CTA label 'Download'",
+   "video creative and scene order",
+   "played window 8.70\u201311.60s",
+   "generated draft with Highlights section visible (ad-limit_838)",
+   "no setup modal without generated result (ad-limit_838)",
+   "eligible randomized audience",
+   "placement",
+   "offer terms",
+   "destination",
+   "delivery dates"
+  ],
+  "success_rule": "cost_per_outcome on first_verified_assigned_workflow_after_install is lower for the treatment arm than the control arm ($6.55 baseline from ad_203).",
+  "guardrail": "workflow_verification_failure_rate \u2264 12% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_203",
+    "supports": "Rollout-ready creative at $6.55/outcome, 8.16% failure rate, passes both creative rules (ad-limit_838)."
+   },
+   {
+    "source_id": "ad_202",
+    "supports": "Excluded for creative rule failures; its video only shows setup process without a generated draft or Highlights section."
+   },
+   {
+    "source_id": "ab-test_627",
+    "supports": "Full-version comparison result: ad_203 version outperforms ad_202 version on cost_per_outcome; both arms meet guardrail."
+   },
+   {
+    "source_id": "ad-limit_838",
+    "supports": "Placement rule requiring generated draft with Highlights section visible and no setup modal without result \u2014 must remain in any variant."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.79,
+  "input_tokens": 2353,
+  "output_tokens": 698,
+  "thinking_tokens": 0,
+  "total_tokens": 3051,
+  "attempts": 1,
+  "media": "",
+  "key": "a88d6641fd7f3b9f051876c4",
+  "ts": "2026-12-13T08:40:56Z"
+ }
+}

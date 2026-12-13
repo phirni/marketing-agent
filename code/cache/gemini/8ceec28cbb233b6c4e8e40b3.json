@@ -1,0 +1,54 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_205 is the only eligible creative (ad_204 fails two visual rules) and should go live today on the assigned US Eastern Payment Link placement at $140. The completed comparison supports a whole-version advantage for ad_205 but cannot isolate the CTA effect; a controlled follow-up on one element is needed before attributing the win.",
+  "what_comparison_supports": "The full-version comparison (ab-test_376) shows ad_205 delivered 46 outcomes at $7.87 each vs. ad_204's 34 outcomes at $10.65 each, with both arms at 0.00% live-mode misrouting. Because the arms differ in CTA label, media asset, and played window simultaneously, this result credits only the whole version \u2014 no single element (CTA, scene timing, or on-screen text) can be isolated from this comparison.",
+  "control": "ad_205 as it runs today: video with copy 'Use the assigned Stripe Payment Link to complete a test-mode checkout.', CTA 'Sign Up', checkout form showing placeholder text 'email@example.com' and '1234 1234 1234 1234' at 21.00\u201325.80s, payment-method list showing 'Card', 'AU BECS Direct Debit', 'WeChat', and 'Alipay' at 21.00\u201325.80s.",
+  "treatment": "ad_205 with one change: replace the first sentence of the caption from 'Use the assigned Stripe Payment Link to complete a test-mode checkout.' to 'Complete your first test-mode checkout on the assigned Stripe Payment Link.' All video frames, CTA label ('Sign Up'), checkout-form visuals, and payment-method list remain identical.",
+  "changed_element": "First sentence of the caption copy",
+  "held_fixed": [
+   "CTA label 'Sign Up'",
+   "video media asset and played window (21.00\u201325.80s)",
+   "on-screen checkout form with placeholder text 'email@example.com' and '1234 1234 1234 1234'",
+   "on-screen payment-method list showing 'Card', 'AU BECS Direct Debit', 'WeChat', 'Alipay'",
+   "audience (same eligible randomized cohort)",
+   "placement (US Eastern Payment Link)",
+   "offer and destination (assigned Stripe Payment Link, test-mode checkout)",
+   "delivery dates and qualifying cohort"
+  ],
+  "success_rule": "cost_per_outcome on first_completed_assigned_test_mode_checkout is at least 15% lower than the ad_205 baseline of $7.87 (i.e., \u2264 $6.69) with statistical significance at p < 0.05.",
+  "guardrail": "live_mode_misrouting_rate \u2264 2%",
+  "citations": [
+   {
+    "source_id": "ab-test_376",
+    "supports": "Whole-version result: ad_205 46 outcomes at $7.87 vs ad_204 34 outcomes at $10.65; both arms 0.00% misrouting; scope is full_version so no single element can be credited."
+   },
+   {
+    "source_id": "ad_205",
+    "supports": "Eligible creative with verified_pass on both visual rules; checkout form and payment-method list confirmed at 21.00\u201325.80s."
+   },
+   {
+    "source_id": "ad_204",
+    "supports": "Excluded due to two visual_present failures: no readable example checkout and no visible payment-method list in frames 20.70\u201324.50s."
+   },
+   {
+    "source_id": "ad-limit_843",
+    "supports": "ad_205 passes readable-example-checkout (placeholder text 'email@example.com', '1234 1234 1234 1234') and visible-payment-method-list ('Card', 'AU BECS Direct Debit', 'WeChat', 'Alipay') at 21.00\u201325.80s."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.47,
+  "input_tokens": 2470,
+  "output_tokens": 904,
+  "thinking_tokens": 0,
+  "total_tokens": 3374,
+  "attempts": 1,
+  "media": "",
+  "key": "8ceec28cbb233b6c4e8e40b3",
+  "ts": "2026-12-13T08:32:31Z"
+ }
+}

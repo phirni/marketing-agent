@@ -1,0 +1,40 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_182",
+    "element": "ad_copy_opening_line",
+    "proposed_change": "Keep the added opening line 'Check availability for the Coastal Collection open earbuds first.' \u2014 it is the sole varied element and drove a 41% lower cost per outcome ($3.65 vs $6.18) with return rate still under the 8% limit.",
+    "reference": "ab-test_474: ad_182 achieved $3.65/outcome vs ad_123 $6.18/outcome; return rate 7.53% \u2264 8%",
+    "source_id": "ab-test_474",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_474 varied only the opening line. ad_182 (Arm B) outperformed ad_123 (Arm A) on net_value per outcome by 41% at equal spend ($642.32 each). Return rate 7.53% meets the \u22648% secondary limit. All other elements held fixed."
+   },
+   {
+    "ad_variant_id": "ad_123",
+    "element": "ad_copy_opening_line",
+    "proposed_change": "Retire this variant. The control copy without the opening line produced 69% higher cost per outcome and should not be carried into the next flight.",
+    "reference": "ab-test_474: ad_123 $6.18/outcome vs ad_182 $3.65/outcome at identical spend",
+    "source_id": "ab-test_474",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_474 isolated the opening-line change. ad_123 is the inferior arm on the primary metric (net_value per outcome) while both arms meet the secondary limit."
+   }
+  ],
+  "proposed_test": null,
+  "answer_note": "Yes \u2014 the team can apply the proposed creative edit (the added opening line) in New York before the next flight. The completed A/B test ab-test_474 varied exactly one element (the opening line), held all other factors fixed, and showed ad_182 delivering 176 outcomes at $3.65 each vs ad_123's 104 outcomes at $6.18 each on identical $642.32 spend. The coastal_collection_return_rate for ad_182 is 7.53%, within the \u22648% secondary limit. The evidence is established and supports rolling ad_182's copy into the next New York flight."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.35,
+  "input_tokens": 1215,
+  "output_tokens": 624,
+  "thinking_tokens": 0,
+  "total_tokens": 1839,
+  "attempts": 1,
+  "media": "",
+  "key": "7e30f15edc8fc6bc5a089a26",
+  "ts": "2026-12-13T08:37:10Z"
+ }
+}

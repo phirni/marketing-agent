@@ -1,0 +1,133 @@
+{
+ "case_id": "case_401",
+ "request": {
+  "case_id": "case_401",
+  "campaign_id": "campaign_10",
+  "question": "The client has $120 left. How many dollars can go into next week\u2019s budget to support unique confirmed AI factory guide downloads, and how would you test the second variant later? The shared cap covers ad_46 and ad_47 together. The shared cap published and effective on 2026-08-12 was $128. The shared cap published and effective on 2026-08-18 is $120. The draft creative question is \u2018should the sizing guide show its audience more explicitly?\u2019 The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-19",
+  "decision_deadline": "2026-08-22",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy+shared",
+ "value_terms": {},
+ "shared_caps": [
+  {
+   "ads": [
+    "ad_46",
+    "ad_47"
+   ],
+   "cap": 120.0,
+   "effective_on": "2026-08-18",
+   "history": [
+    [
+     "2026-08-12",
+     128.0
+    ],
+    [
+     "2026-08-18",
+     120.0
+    ]
+   ]
+  }
+ ],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": {
+  "greedy_value": 23.776610450649706,
+  "milp_value": 23.776610450649706
+ },
+ "candidates": [
+  {
+   "ad_id": "ad_46",
+   "scope_id": "scope_1423",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": "ad-limit_570",
+   "pair_cap": 70.0,
+   "deliveries": [
+    "delivery_2428"
+   ],
+   "spend": 434.04,
+   "outcome_reports": [
+    "outcome-report_5092"
+   ],
+   "outcomes": 96,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2439"
+   ],
+   "sec": [
+    4,
+    132
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.22117777163395078,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_47",
+   "scope_id": "scope_1424",
+   "eligible": true,
+   "scope_cap": 85.0,
+   "limit_id": "ad-limit_571",
+   "pair_cap": 50.0,
+   "deliveries": [
+    "delivery_2429"
+   ],
+   "spend": 434.04,
+   "outcome_reports": [
+    "outcome-report_5094"
+   ],
+   "outcomes": 72,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2440"
+   ],
+   "sec": [
+    20,
+    380
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.16588332872546308,
+   "notes": []
+  }
+ ],
+ "excluded": [],
+ "allocations": [
+  {
+   "ad_id": "ad_46",
+   "scope_id": "scope_1423",
+   "usd": 70.0,
+   "reason": "stopped by ad limit ad-limit_570",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_47",
+   "scope_id": "scope_1424",
+   "usd": 50.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_46@scope_1423: $70 stopped by ad limit ad-limit_570",
+  "ad_47@scope_1424: $50 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_46\", \"B: ad_46 with should the sizing guide show its audience more explicitly\"], \"varied\": [\"should the sizing guide show its audience more explicitly\"], \"held_fixed\": [\"audience (Northeast Data center planners comparing power and rack requ)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per unique confirmed ai factory guide download falls and failed guide delivery rate stays <= 8%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Keep the current $70/$50 split running; ad_46 is the lower-cost performer at $4.52 per outcome vs $6.03 for ad_47, and both pass the 8% guardrail. The sizing-guide audience question is a draft creative idea awaiting approval\\u2014no completed comparison exists in the brief, so a new test is needed to answer it.\", \"what_comparison_supports\": \"Nothing yet. No completed comparison exists in the brief. The draft question about whether the sizing guide should show its audience more explicitly is untested; a new A/B test on ad_47's copy is required to generate evidence.\", \"control\": \"ad_47 as it runs now: copy \\\"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\\\"; CTA \\\"Download\\\"; media image.\", \"treatment\": \"ad_47 with the first sentence of the copy changed to: \\\"Building an AI factory? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\\\" All other elements (CTA, media, offer terms) remain identical to the control.\", \"changed_element\": \"First sentence of the copy\", \"held_fixed\": [\"CTA label (Download)\", \"Media (image)\", \"Offer terms (NVIDIA DGX guide, no price/discount/eligibility change)\", \"Second sentence of copy\", \"Scope and audience targeting\"], \"success_rule\": \"Cost per unique confirmed AI factory guide download on the treatment is at least 15% lower than the control's rolling cost-per-outcome ($6.03) over a statistically meaningful sample.\", \"guardrail\": \"Failed guide delivery rate on the treatment must remain at or below 8%.\", \"citations\": [{\"source_id\": \"ad_46\", \"supports\": \"Lower cost-per-outcome ($4.52) and low failed delivery rate (3.03%) justify keeping it in the current split.\"}, {\"source_id\": \"ad_47\", \"supports\": \"Higher cost-per-outcome ($6.03) and the draft question about audience framing make it the logical candidate for a copy-level test.\"}, {\"source_id\": \"case_401\", \"supports\": \"Shared cap of $120 effective 2026-08-18; allocation is fixed at $70/$50 with $0 unallocated.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

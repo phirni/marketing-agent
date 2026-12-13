@@ -1,0 +1,133 @@
+{
+ "case_id": "case_416",
+ "request": {
+  "case_id": "case_416",
+  "campaign_id": "campaign_23",
+  "question": "The client has $140 left. How many dollars can go into next week\u2019s budget to support first completed assigned test-mode checkouts, and how would you test the second variant later? The shared cap covers ad_107 and ad_108 together. The shared cap published and effective on 2026-10-14 was $148. The shared cap published and effective on 2026-10-20 is $125. The draft creative question is \u2018should test mode be shown before the first payment interaction?\u2019 The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit the merchant\u2019s first completed checkout on the assigned Payment Link in test mode.",
+  "as_of": "2026-10-21",
+  "decision_deadline": "2026-10-24",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_assigned_test_mode_checkout",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "live_mode_misrouting_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "2"
+ },
+ "mode": "greedy+shared",
+ "value_terms": {},
+ "shared_caps": [
+  {
+   "ads": [
+    "ad_107",
+    "ad_108"
+   ],
+   "cap": 125.0,
+   "effective_on": "2026-10-20",
+   "history": [
+    [
+     "2026-10-14",
+     148.0
+    ],
+    [
+     "2026-10-20",
+     125.0
+    ]
+   ]
+  }
+ ],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": {
+  "greedy_value": 31.571381178812338,
+  "milp_value": 31.571381178812338
+ },
+ "candidates": [
+  {
+   "ad_id": "ad_107",
+   "scope_id": "scope_1429",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": "ad-limit_582",
+   "pair_cap": 80.0,
+   "deliveries": [
+    "delivery_2436"
+   ],
+   "spend": 361.72,
+   "outcome_reports": [
+    "outcome-report_5108"
+   ],
+   "outcomes": 100,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2447"
+   ],
+   "sec": [
+    0,
+    497
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.27645692801061594,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_108",
+   "scope_id": "scope_1430",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": "ad-limit_583",
+   "pair_cap": 60.0,
+   "deliveries": [
+    "delivery_2437"
+   ],
+   "spend": 361.72,
+   "outcome_reports": [
+    "outcome-report_5110"
+   ],
+   "outcomes": 76,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2448"
+   ],
+   "sec": [
+    0,
+    416
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2101072652880681,
+   "notes": []
+  }
+ ],
+ "excluded": [],
+ "allocations": [
+  {
+   "ad_id": "ad_107",
+   "scope_id": "scope_1429",
+   "usd": 80.0,
+   "reason": "stopped by ad limit ad-limit_582",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_108",
+   "scope_id": "scope_1430",
+   "usd": 45.0,
+   "reason": "stopped by shared cap ad_107+ad_108",
+   "projected": null
+  }
+ ],
+ "unallocated": 15.0,
+ "blockers": [
+  "ad_107@scope_1429: $80 stopped by ad limit ad-limit_582",
+  "ad_108@scope_1430: $45 stopped by shared cap ad_107+ad_108"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_107\", \"B: ad_107 with should test mode be shown before the first payment interaction\"], \"varied\": [\"should test mode be shown before the first payment interaction\"], \"held_fixed\": [\"audience (US Eastern Merchant teams preparing a first checkout in test )\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per first completed assigned test mode checkout falls and live mode misrouting rate stays <= 2%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Allocate the $15 unallocated to ad_107 (scope_1429), which leads at $3.62 per outcome vs ad_108's $4.76, bringing ad_107's weekly budget to $95. The draft creative question about showing test mode before the first payment interaction is unsettled; the test below can resolve it once approved.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The current evidence is a whole-version difference between ad_107 and ad_108 on cost_per_outcome ($3.62 vs $4.76), but this does not isolate whether showing test mode earlier in the video causally improves first completed assigned test-mode checkouts.\", \"control\": \"ad_107 as it runs today: video copy \\\"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\\\" CTA \\\"Sign Up\\\".\", \"treatment\": \"ad_107 with one change: reorder the video so the test-mode scene (showing the Stripe test-mode toggle or badge) appears before the first payment-interaction scene, rather than after it. The caption first sentence is rewritten to: \\\"See the Payment Link workflow in test mode before you share your first link.\\\" CTA, remaining copy, and media type stay identical.\", \"changed_element\": \"the order or timing of a scene inside the played window (test-mode scene moved before the first payment-interaction scene)\", \"held_fixed\": [\"CTA label (\\\"Sign Up\\\")\", \"media type (video)\", \"offer terms (test-mode checkout, Payment Link workflow)\", \"ad_107 copy beyond the reordered scene and caption first sentence\", \"scope_1429 targeting\", \"ad_108 budget and creative\"], \"success_rule\": \"Switch to the treatment if cost_per_outcome on first_completed_assigned_test_mode_checkout is lower than ad_107's current $3.62 at statistical significance (p < 0.05).\", \"guardrail\": \"live_mode_misrouting_rate must remain \\u2264 2%; if it exceeds 2%, do not switch regardless of cost_per_outcome.\", \"citations\": [{\"source_id\": \"ad_107\", \"supports\": \"Control ad; current best cost_per_outcome at $3.62; 0% misrouting rate; copy and CTA used as baseline.\"}, {\"source_id\": \"ad_108\", \"supports\": \"Comparison ad at $4.76 cost_per_outcome; whole-version difference only, not isolating test-mode timing.\"}, {\"source_id\": \"case_416\", \"supports\": \"Request names the creative question (mode shown before first payment interaction), $140 remaining budget, and shared cap history.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

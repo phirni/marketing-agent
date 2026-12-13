@@ -1,0 +1,138 @@
+{
+ "case_id": "case_170",
+ "request": {
+  "case_id": "case_170",
+  "campaign_id": "campaign_23",
+  "question": "Can we use Square to set an engagement target for the next creative test? Which client spend still makes sense for first completed assigned test-mode checkouts? Use delivery_2057 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Credit the merchant\u2019s first completed checkout on the assigned Payment Link in test mode.",
+  "as_of": "2026-10-25",
+  "decision_deadline": "2026-10-28",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_assigned_test_mode_checkout",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "live_mode_misrouting_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "2"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_107",
+   "scope_id": "scope_1149",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2054"
+   ],
+   "spend": 427.85,
+   "outcome_reports": [
+    "outcome-report_4316"
+   ],
+   "outcomes": 90,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2110"
+   ],
+   "sec": [
+    0,
+    175
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.21035409606170385,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_108",
+   "scope_id": "scope_1149",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2055"
+   ],
+   "spend": 427.85,
+   "outcome_reports": [
+    "outcome-report_4318"
+   ],
+   "outcomes": 70,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2111"
+   ],
+   "sec": [
+    0,
+    230
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.16360874138132522,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_108",
+   "scope_id": "scope_1150",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2056"
+   ],
+   "spend": 503.95,
+   "outcome_reports": [
+    "outcome-report_4320"
+   ],
+   "outcomes": 140,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2112"
+   ],
+   "sec": [
+    0,
+    368
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.27780533783113404,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_108",
+   "scope_id": "scope_1150",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_107",
+   "scope_id": "scope_1149",
+   "usd": 140.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_107@scope_1149: $140 stopped by budget",
+  "ad_108@scope_1149: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_107\", \"B: ad_107 with a line borrowing the peer's angle: \\u201cSquare makes it easy to get your business set up and ready to take payments.\\u201d\"], \"varied\": [\"first line of the copy (peer-inspired)\"], \"held_fixed\": [\"audience\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Set the target from the client's own control arm, not the peer extract. Switch to B only if cost per first completed assigned test mode checkout falls and live mode misrouting rate stays <= 2% after both arms settle.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Square's delivery_2057 cannot set an engagement target because its outcomes (outbound_click, verified_first_merchant_payment) are not the client's first_completed_assigned_test_mode_checkout; no benchmark transfer is valid. ad_107 is the stronger candidate at $4.75/outcome vs ad_108's $6.11, but no completed comparison exists in the brief, so a creative test is warranted to improve ad_107 further.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The peer Square data (delivery_2057) is not usable as a benchmark because its outcome metrics differ from the client's primary metric. The only evidence is the current cost-per-outcome gap between ad_107 ($4.75) and ad_108 ($6.11), which is a whole-version comparison and does not isolate any single element.\", \"control\": \"ad_107 as it runs now: video with copy \\\"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\\\" CTA \\\"Sign Up\\\".\", \"treatment\": \"ad_107 with the first sentence of the caption changed to: \\\"Square makes it easy to get your business set up and ready to take payments.\\\" (rest of caption unchanged: \\\"Share your link, open it as a customer, and complete your first test checkout.\\\") CTA \\\"Sign Up\\\", media video unchanged.\", \"changed_element\": \"the first sentence of the caption\", \"held_fixed\": [\"CTA label (Sign Up)\", \"media type (video)\", \"second sentence of caption\", \"offer terms\", \"ad_107 video creative\"], \"success_rule\": \"cost_per_outcome on first_completed_assigned_test_mode_checkout is lower for the treatment than for the control at the same or better statistical confidence.\", \"guardrail\": \"live_mode_misrouting_rate <= 2% for the treatment arm.\", \"citations\": [{\"source_id\": \"delivery_2057\", \"supports\": \"Peer Square ad ad_110 copy \\\"Square makes it easy to get your business set up and ready to take payments\\\" \\u2014 the framing of ease-of-setup as an opening hook inspired the treatment caption change.\"}, {\"source_id\": \"ad_107\", \"supports\": \"Current control ad with $4.75 cost per outcome and 0% misrouting rate; baseline for the test.\"}, {\"source_id\": \"ad_108\", \"supports\": \"Alternative candidate at $6.11 per outcome; confirms ad_107 is the stronger base for iteration.\"}, {\"source_id\": \"outcome-report_4323\", \"supports\": \"Square's verified_first_merchant_payment metric (90 outcomes) is not the client's first_completed_assigned_test_mode_checkout, so no benchmark transfer is valid.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_207",
+    "element": "CTA",
+    "proposed_change": "Keep CTA 'Sign Up' as-is; it is the winning arm's CTA and should not be altered in the next test.",
+    "reference": "ad_207 CTA 'Sign Up' delivered $11.27/outcome vs ad_206 CTA 'Open the starter exercise' at $15.26/outcome.",
+    "source_id": "ab-test_379",
+    "support": "hypothesis",
+    "support_note": "The completed comparison changed both presentation and CTA simultaneously (trust check: 'the arms also differ in CTA'), so the CTA effect cannot be isolated. A single-element CTA test would be needed to establish this."
+   },
+   {
+    "ad_variant_id": "ad_207",
+    "element": "CTA copy",
+    "proposed_change": "Test replacing CTA 'Sign Up' with a task-specific CTA such as 'Start the exercise' to see if action-oriented language further reduces cost_per_outcome.",
+    "reference": "ad_207 CTA 'Sign Up' is generic; ad_206's task-specific CTA 'Open the starter exercise' may have resonated better with intent despite losing on other elements.",
+    "source_id": "ab-test_379",
+    "support": "hypothesis",
+    "support_note": "No completed comparison isolated CTA copy. The existing test confounded CTA with presentation. A new two-arm test varying only CTA copy on ad_207's video would establish this."
+   },
+   {
+    "ad_variant_id": "ad_206",
+    "element": "video visual (laptop)",
+    "proposed_change": "Do not book ad_206. It fails creative rule ad-limit_861: 'no open laptop visible in front of him' across frames 0.00\u20132.90s. Re-shoot with a visible open laptop before reconsidering.",
+    "reference": "ad-limit_861 visual_present 'presenter visibly at an open laptop' -> fail (frames checked 0.00-2.90s)",
+    "source_id": "ad_206",
+    "support": "established",
+    "support_note": "Creative rule verification is a hard gate, not a performance metric. ad_206 is excluded regardless of its cost_per_outcome."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_207 video + CTA 'Sign Up' (current control)",
+    "arm_B: ad_207 video + CTA 'Start the exercise' (task-specific)"
+   ],
+   "varied": [
+    "CTA copy only"
+   ],
+   "held_fixed": [
+    "video asset (ad_207 presentation with visible open laptop)",
+    "ad copy: 'Open the assigned starter repository, run the tests, then submit your first review.'",
+    "audience (eligible randomized cohort in scope_1268)",
+    "placement",
+    "offer and destination",
+    "delivery dates"
+   ],
+   "decision_rule": "Promote arm_B if cost_per_outcome on first_submitted_review_of_passing_agent_change is lower than arm_A AND first_exercise_test_failure_rate <= 12%. Otherwise retain arm_A (current ad_207)."
+  },
+  "answer_note": "COMPLETED ARMS: ab-test_379 compared ad_206 (delivery_2219) vs ad_207 (delivery_2220). What changed: the presentation (video asset) and CTA text differed between arms; offer, destination, audience, placement, and delivery dates were held fixed. ad_206 achieved $15.26/outcome (31 outcomes, $473.16 spend) with 8.96% failure rate; ad_207 achieved $11.27/outcome (42 outcomes, $473.16 spend) with 8.70% failure rate. Both met the <=12% secondary limit. PORTION VIEWED: ad_206 played 0.00\u20132.90s; ad_207 played 0.00\u20133.00s. PRODUCTION CLEARANCE: ad_206 failed ad-limit_861 (no open laptop visible, frames 0.00\u20132.90s); ad_207 passed ad-limit_862 (open laptop visible at desk, 0.00\u20132.90s). GO-LIVE TODAY: Only ad_207 is eligible and already allocated $125 in scope_1268. ad_206 is excluded by creative rule failure. The trust check flags that the comparison changed multiple elements (presentation + CTA), so credit is given to the whole version, not any single element. The proposed follow-up test isolates CTA copy on the rollout-ready ad_207 creative."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.3,
+  "input_tokens": 1895,
+  "output_tokens": 1180,
+  "thinking_tokens": 0,
+  "total_tokens": 3075,
+  "attempts": 1,
+  "media": "",
+  "key": "2258a839e1c64565c4afb587",
+  "ts": "2026-12-13T08:33:09Z"
+ }
+}

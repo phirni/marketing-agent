@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep the current $72 / $53 split across ad_135 and ad_136 within the $125 shared cap; ad_135 leads on cost per outcome ($4.56 vs $7.30) and both sit well under the 12% failure-rate guardrail. The creative question about showing a passing test result before the demo preview is a valid follow-up test to run once the current variant is approved and data is collected.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The visible evidence shows ad_135 outperforms ad_136 on cost per outcome ($4.56 vs $7.30), but this is a whole-version comparison between two different ads, not a test of the specific creative question about scene order. The draft creative question remains unsettled.",
+  "control": "ad_135 video as it runs now: copy 'Run one prompt across multiple models. Pick the best output, then ship. Review your agent's work, faster. Review demos, not diffs.' CTA 'Open the starter exercise'. Video plays demo preview scene before any test-result scene.",
+  "treatment": "ad_135 video with one change: reorder the video so the passing test result scene appears before the demo preview scene. All copy, CTA, and remaining scene content stay identical.",
+  "changed_element": "the order or timing of a scene inside the played window",
+  "held_fixed": [
+   "copy text",
+   "CTA label",
+   "media type (video)",
+   "all scenes other than the two being reordered",
+   "ad_135 targeting scope_1388",
+   "offer terms"
+  ],
+  "success_rule": "cost_per_outcome on first_submitted_review_of_passing_agent_change is lower for the treatment than the control at statistical significance (p < 0.05).",
+  "guardrail": "first_exercise_test_failure_rate <= 12% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_135",
+    "supports": "Control ad copy, CTA, and media type; current cost_per_outcome $4.56 and failure rate 9.09%"
+   },
+   {
+    "source_id": "ad_136",
+    "supports": "Comparison ad with different copy/CTA; cost_per_outcome $7.30 and failure rate 10.47%"
+   },
+   {
+    "source_id": "case_165",
+    "supports": "Draft creative question: 'should the ad show a passing test result before the demo preview?'"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.12,
+  "input_tokens": 1419,
+  "output_tokens": 557,
+  "thinking_tokens": 0,
+  "total_tokens": 1976,
+  "attempts": 1,
+  "media": "",
+  "key": "ec736410e14a8af8684c9013",
+  "ts": "2026-12-13T08:42:56Z"
+ }
+}

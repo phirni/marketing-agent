@@ -1,0 +1,46 @@
+{
+ "response": {
+  "test_needed": "no",
+  "decision_today": "ad_75 has zero confirmed qualifying outcomes on $448.88 spent, but the account note conditions a follow-up creative test on a settled count of zero; the brief contains no completed comparison confirming that count is settled, so no test can be committed today. Continue running ad_76 at $77 in scope_406 and hold the $78 unallocated until ad_75's outcome count is confirmed settled at zero.",
+  "what_comparison_supports": "No completed comparison exists in the brief. ad_75 shows 0 outcomes on $448.88 and ad_76 shows 44 outcomes at $12.11 each, but this is a cross-ad observation, not a controlled comparison of a single changed element. The account note's precondition (settled count of zero for ad_75) has not been verified.",
+  "control": "",
+  "treatment": "",
+  "changed_element": "",
+  "held_fixed": [
+   "ad_76 remains the control ad in scope_406",
+   "ad_75 is the only ad eligible for a follow-up creative test per the account note",
+   "dealer_no_show_rate guardrail at 18%",
+   "offer terms unchanged"
+  ],
+  "success_rule": "cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive for the treatment variant must be lower than ad_76's current $12.11 per outcome",
+  "guardrail": "dealer_no_show_rate must remain at or below 18%",
+  "citations": [
+   {
+    "source_id": "ad_75",
+    "supports": "0 outcomes on $448.88; dealer_no_show_rate 15.57%; excluded for no confirmed qualifying outcomes"
+   },
+   {
+    "source_id": "ad_76",
+    "supports": "44 outcomes at $12.11 each; dealer_no_show_rate 15.93%; eligible as control"
+   },
+   {
+    "source_id": "case_172",
+    "supports": "Account note conditions follow-up test on settled count of zero for ad_75; objective is cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive with dealer_no_show_rate <= 18% guardrail"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.8,
+  "input_tokens": 1419,
+  "output_tokens": 485,
+  "thinking_tokens": 0,
+  "total_tokens": 1904,
+  "attempts": 1,
+  "media": "",
+  "key": "603c004b7d50c02ae3d5e498",
+  "ts": "2026-12-13T08:28:14Z"
+ }
+}

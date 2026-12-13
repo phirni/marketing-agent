@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The delivery_2139 benchmark is not usable because its outcome metric is outbound_click, not first_verified_assigned_workflow_after_install. ad_139 is the current best performer at $4.51/outcome with a 10.53% failure rate; test a caption change that foregrounds the verification step to see if it can close the cost gap with ad_140 while keeping the failure rate under 12%.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract (delivery_2139) reports outbound_click as its outcome, which does not match the client's primary metric (first_verified_assigned_workflow_after_install), so it cannot serve as a usable benchmark. The only evidence available is the current allocation data showing ad_139 outperforming ad_140 on cost_per_outcome ($4.51 vs $6.01) with both within the failure-rate guardrail.",
+  "control": "ad_139 video with caption: \"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\"",
+  "treatment": "ad_139 video with caption first sentence changed to: \"Install the GitHub Copilot app and run the assigned release-notes workflow in your practice organization.\"",
+  "changed_element": "the first sentence of the caption",
+  "held_fixed": [
+   "video media",
+   "CTA label (Download)",
+   "second sentence of caption (\"Run the assigned steps and check the result in your practice organization.\")",
+   "scope_1207",
+   "ad_139 video creative"
+  ],
+  "success_rule": "cost_per_outcome on first_verified_assigned_workflow_after_install drops below $5.00 (closer to ad_140's $6.01 territory or better than current $4.51 with higher volume)",
+  "guardrail": "workflow_verification_failure_rate <= 12%",
+  "citations": [
+   {
+    "source_id": "delivery_2139",
+    "supports": "Reference extract outcome is outbound_click (1764 clicks / 38466 impressions), not first_verified_assigned_workflow_after_install; benchmark not usable for this client's primary metric."
+   },
+   {
+    "source_id": "outcome-report_4492",
+    "supports": "Confirms reporting window 2026-10-08 through 2026-10-14 and that the metric is paid outbound clicks, not the client's outcome definition."
+   },
+   {
+    "source_id": "ad_139",
+    "supports": "Current control: $4.51/outcome, 10.53% failure rate, caption copy and CTA as stated."
+   },
+   {
+    "source_id": "ad_140",
+    "supports": "Comparator: $6.01/outcome, 9.38% failure rate; its caption leads with install-and-verify framing, informing the treatment caption change."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.55,
+  "input_tokens": 1418,
+  "output_tokens": 642,
+  "thinking_tokens": 0,
+  "total_tokens": 2060,
+  "attempts": 1,
+  "media": "",
+  "key": "f4bec0a92f704e81a0ded310",
+  "ts": "2026-12-13T08:30:53Z"
+ }
+}

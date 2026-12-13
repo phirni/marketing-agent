@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_177",
+    "element": "Opening instruction line in ad copy",
+    "proposed_change": "Keep the opening line \"Open the assigned Payment Link in test mode before starting checkout.\" as-is. It is the sole varied element in ab-test_531 and drove a 50% cost-per-outcome reduction ($8.21 \u2192 $4.11) with misrouting well under the 2% limit.",
+    "reference": "ab-test_531: Arm B (ad_177) added this line; cost_per_outcome $4.11 vs $8.21; misrouting 1.18% \u2264 2%",
+    "source_id": "ab-test_531",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_531 varied only the opening instruction line. Arm B halved cost_per_outcome (primary) and met the misrouting secondary limit. All other elements held fixed."
+   },
+   {
+    "ad_variant_id": "ad_177",
+    "element": "Opening instruction line \u2014 repeat on other scopes",
+    "proposed_change": "Replicate the opening line \"Open the assigned Payment Link in test mode before starting checkout.\" on any new ad creative targeting a different scope or audience segment, keeping the rest of the copy identical to the control.",
+    "reference": "ab-test_531 result: 168 outcomes vs 84 at equal spend; misrouting 1.18% \u2264 2%",
+    "source_id": "ab-test_531",
+    "support": "hypothesis",
+    "support_note": "The test was run only in scope_219 on LinkedIn feed in US Eastern. To establish the edit works in a different scope or geography, run a two-arm test (control vs. opening-line-added) in the new scope with the same decision rule."
+   },
+   {
+    "ad_variant_id": "ad_177",
+    "element": "CTA label",
+    "proposed_change": "No change recommended. CTA \"Sign Up\" was held fixed in the test; its contribution is untested.",
+    "reference": "ab-test_531 held CTA fixed at \"Sign Up\" in both arms",
+    "source_id": "ab-test_531",
+    "support": "hypothesis",
+    "support_note": "CTA was not varied. A separate test (e.g., \"Sign Up\" vs. \"Try It Now\") would be needed to establish whether a different CTA label improves cost_per_outcome."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_177 copy as-is (opening line + body copy, CTA \"Sign Up\")",
+    "Arm B: ad_177 copy with CTA changed to \"Try It Now\" (all other elements identical)"
+   ],
+   "varied": [
+    "CTA label (\"Sign Up\" vs. \"Try It Now\")"
+   ],
+   "held_fixed": [
+    "Opening instruction line",
+    "Body copy",
+    "Media asset (video)",
+    "Audience eligibility",
+    "Platform and placement",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Adopt Arm B if cost_per_outcome on first_completed_assigned_test_mode_checkout is at or below Arm A's and live_mode_misrouting_rate \u2264 2%. Otherwise retain Arm A."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_531 is a completed, scope-isolated A/B test that varied exactly one element \u2014 the addition of the opening line \"Open the assigned Payment Link in test mode before starting checkout.\" to the ad copy. Arm B (ad_177) achieved $4.11 per qualifying outcome vs. $8.21 for Arm A (ad_107), a 50% reduction, at equal spend ($689.70 each), with live_mode_misrouting_rate at 1.18% (\u2264 2% limit). This is an established result for scope_219 on LinkedIn feed in US Eastern. The edit could be repeated in other scopes or geographies, but that would require a new test to confirm generalizability. The proposed test above would explore whether the CTA label offers further improvement on top of the already-established copy edit."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.93,
+  "input_tokens": 1335,
+  "output_tokens": 1027,
+  "thinking_tokens": 0,
+  "total_tokens": 2362,
+  "attempts": 1,
+  "media": "",
+  "key": "a111af64dbf474968736d973",
+  "ts": "2026-12-13T08:38:06Z"
+ }
+}

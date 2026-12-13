@@ -1,0 +1,138 @@
+{
+ "case_id": "case_131",
+ "request": {
+  "case_id": "case_131",
+  "campaign_id": "campaign_02",
+  "question": "Can we use Best Buy to set an engagement target for the next creative test? Which client spend still makes sense for net fulfilled featured Apple units? Use delivery_2024 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-20",
+  "decision_deadline": "2026-12-23",
+  "budget_usd": "125",
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "6"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_09",
+   "scope_id": "scope_1125",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2021"
+   ],
+   "spend": 815.2,
+   "outcome_reports": [
+    "outcome-report_4246"
+   ],
+   "outcomes": 200,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2083"
+   ],
+   "sec": [
+    10,
+    370
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2453385672227674,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_11",
+   "scope_id": "scope_1125",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2022"
+   ],
+   "spend": 815.2,
+   "outcome_reports": [
+    "outcome-report_4248"
+   ],
+   "outcomes": 160,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2084"
+   ],
+   "sec": [
+    20,
+    500
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.19627085377821393,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_11",
+   "scope_id": "scope_1126",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2023"
+   ],
+   "spend": 960.2,
+   "outcome_reports": [
+    "outcome-report_4250"
+   ],
+   "outcomes": 300,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2085"
+   ],
+   "sec": [
+    30,
+    900
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.31243490939387625,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_11",
+   "scope_id": "scope_1126",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_09",
+   "scope_id": "scope_1125",
+   "usd": 125.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_09@scope_1125: $125 stopped by budget",
+  "ad_11@scope_1125: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_09\", \"B: ad_09 with a line borrowing the peer's angle: \\u201cWhen you give a Garmin, they get new ways to track their health and wellness.\\u201d\"], \"varied\": [\"first line of the copy (peer-inspired)\"], \"held_fixed\": [\"audience\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Set the target from the client's own control arm, not the peer extract. Switch to B only if confirmed net fulfilled featured apple unit count rises and late gift fulfillment rate stays <= 6% after both arms settle.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Best Buy's delivery_2024 cannot set an engagement target because its outcome metric (fulfilled_garmin_unit) and brand context do not match the client's net_fulfilled_featured_apple_unit \\u2014 the benchmark is explicitly marked unusable. ad_09 is the stronger eligible candidate at $4.08/outcome vs ad_11's $5.10, but a creative test borrowing the peer's gift-framing approach could improve outcomes further; run it before scaling spend.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. ad_09 vs ad_11 is a whole-version comparison (different copy, product, and framing), so no single element can be credited for the cost-per-outcome difference. The Best Buy peer ad provides a framing idea only, not a benchmark.\", \"control\": \"ad_09: copy \\\"Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\\\"; CTA \\\"Shop Now\\\"; media image.\", \"treatment\": \"ad_09 with the first sentence of copy changed to: \\\"When you give an Apple Watch, they get new ways to stay connected and active. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\\\"; CTA \\\"Shop Now\\\"; media image unchanged.\", \"changed_element\": \"first sentence of the copy\", \"held_fixed\": [\"CTA label (Shop Now)\", \"media image\", \"product (Apple Watch Series 12)\", \"offer terms (save 5% with Target Circle Card)\", \"restrictions and details line\", \"availability line\"], \"success_rule\": \"Treatment achieves a lower cost per net_fulfilled_featured_apple_unit than the $4.08/outcome benchmark set by ad_09's current performance (200 outcomes on $815.2).\", \"guardrail\": \"late_gift_fulfillment_rate must remain at or below 6% (ad_09 currently at 2.70%).\", \"citations\": [{\"source_id\": \"ad_10\", \"supports\": \"Peer creative framing: gift-giver perspective ('When you give a Garmin, they get new ways to track their health and wellness') inspired the gift-framing rewrite for the Apple Watch treatment.\"}, {\"source_id\": \"delivery_2024\", \"supports\": \"Reference extract confirming Best Buy peer ad details; benchmark marked unusable because outcome metric (fulfilled_garmin_unit) does not match client's net_fulfilled_featured_apple_unit.\"}, {\"source_id\": \"ad_09\", \"supports\": \"Control ad copy and current performance: 200 outcomes at $4.08 each, late_gift_fulfillment_rate 2.70%.\"}, {\"source_id\": \"ad_11\", \"supports\": \"Comparison candidate: 160 outcomes at $5.10 each, late_gift_fulfillment_rate 4.00%; whole-version difference only.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

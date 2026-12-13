@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_210",
+    "element": "Guide cover image / edition artwork",
+    "proposed_change": "Keep the 'Platform Engineering for Financial Services' cover artwork as the live creative. It delivered 92 outcomes at $6.07 each vs. ad_211's 68 at $8.21, a 26% cost advantage, with failed_guide_delivery_rate 5.88% within the 8% limit.",
+    "reference": "ab-test_579 result: arm_02 (ad_210) $6.07/outcome, 5.88% failure rate; ad-limit_886 confirms edition name visible in pixels.",
+    "source_id": "ab-test_579",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_579 changed the presentation (different advertised PDF edition and destination). ad_210 won on the primary metric (cost_per_outcome $6.07 vs $8.21) while meeting the secondary limit (5.88% <= 8%). The single varied element was the guide edition/cover artwork and its destination."
+   },
+   {
+    "ad_variant_id": "ad_211",
+    "element": "Guide cover image / edition artwork",
+    "proposed_change": "Retire the 'API Platform Engineering' cover artwork. It cost $8.21 per outcome \u2014 35% more expensive than ad_210 \u2014 despite a slightly lower failure rate (5.56% vs 5.88%). The cover did not convert as efficiently.",
+    "reference": "ab-test_579 result: arm_01 (ad_211) $8.21/outcome; ad-limit_885 confirms 'API Platform Engineering' in orange text on cover.",
+    "source_id": "ab-test_579",
+    "support": "established",
+    "support_note": "Same completed comparison. ad_211 lost on the primary metric. The edition/cover was the changed element; its result does not support keeping it."
+   },
+   {
+    "ad_variant_id": "ad_210",
+    "element": "Ad copy",
+    "proposed_change": "Keep copy unchanged: \"Download the assigned Postman guide to managing API sprawl.\" Both arms used identical copy, so copy was not the varied element and cannot be credited or penalized. No evidence to change it.",
+    "reference": "ADS section: ad_210 and ad_211 share identical copy and CTA.",
+    "source_id": "ab-test_579",
+    "support": "hypothesis",
+    "support_note": "Copy was held fixed in the completed comparison, so no test isolates its effect. A future test varying copy while holding the winning cover fixed would establish whether copy drives incremental lift."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_210 cover artwork ('Platform Engineering for Financial Services' edition) + current copy \"Download the assigned Postman guide to managing API sprawl.\"",
+    "arm_B: ad_210 cover artwork ('Platform Engineering for Financial Services' edition) + revised copy \"Get the Postman guide to managing API sprawl \u2014 free download.\""
+   ],
+   "varied": [
+    "Ad copy headline text"
+   ],
+   "held_fixed": [
+    "Guide cover image / edition artwork (Platform Engineering for Financial Services)",
+    "CTA button text (Download)",
+    "Destination URL",
+    "Audience (US engineering, eligible randomized cohort)",
+    "Placement (scope_1342)",
+    "Offer (free guide download)",
+    "Delivery dates and qualifying cohort rules"
+   ],
+   "decision_rule": "Run until each arm reaches \u2265100 unique_confirmed_intended_guide_download outcomes. Declare a winner on cost_per_outcome (primary). If the difference is <10% or the losing arm's failed_guide_delivery_rate exceeds 8%, call the test inconclusive and keep current copy. Otherwise adopt the lower-cost arm."
+  },
+  "answer_note": "COMPLETED COMPARISON (ab-test_579): The two ads shared identical copy (\"Download the assigned Postman guide to managing API sprawl.\") and CTA (\"Download\") but differed in the guide edition shown on the cover image and its destination. ad_210 displayed 'Platform Engineering for Financial Services' (confirmed visible in pixels per ad-limit_886); ad_211 displayed 'API Platform Engineering' in orange text (ad-limit_885). The handoff confirms different advertised PDF editions and destinations (delivery_2322 vs delivery_2323). Result: ad_210 won decisively \u2014 92 outcomes at $6.07 each vs. 68 at $8.21 \u2014 a 26% cost-per-outcome advantage, with both arms meeting the \u22648% failed_guide_delivery_rate limit (5.88% and 5.56% respectively). CREDIT: ad_210 (delivery_2323) is credited with the first successful delivery of the exact guide advertised to each eligible person. WHAT CAN GO LIVE TODAY: ad_210's creative (Platform Engineering for Financial Services cover, current copy, Download CTA) is rollout-ready at the current $140 allocation in scope_1342. The proposed follow-up A/B test isolates ad copy as the single varied element on top of the winning cover to see if copy refinements can further reduce cost_per_outcome while keeping failed_guide_delivery_rate \u2264 8%."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 6.11,
+  "input_tokens": 1409,
+  "output_tokens": 1293,
+  "thinking_tokens": 0,
+  "total_tokens": 2702,
+  "attempts": 1,
+  "media": "",
+  "key": "0678870d47c3695da0f96d16",
+  "ts": "2026-12-13T08:39:07Z"
+ }
+}

@@ -1,0 +1,167 @@
+{
+ "case_id": "case_287",
+ "request": {
+  "case_id": "case_287",
+  "campaign_id": "campaign_16",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for receipt-verified eligible in-store purchases? Use delivery_2151 as the reference extract for this review. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-23",
+  "decision_deadline": "2026-05-25",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_1215",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2151"
+   ],
+   "spend": 312.76,
+   "outcome_reports": [],
+   "outcomes": null,
+   "outcome_status": "unavailable",
+   "secondary_reports": [],
+   "sec": [
+    null,
+    null
+   ],
+   "sec_status": "unavailable",
+   "meets_limit": null,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_1216",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2148"
+   ],
+   "spend": 331.12,
+   "outcome_reports": [
+    "outcome-report_4511"
+   ],
+   "outcomes": 60,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2191"
+   ],
+   "sec": [
+    12,
+    160
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1812031891761295,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_71",
+   "scope_id": "scope_1217",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2149"
+   ],
+   "spend": 331.12,
+   "outcome_reports": [
+    "outcome-report_4513"
+   ],
+   "outcomes": 44,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2192"
+   ],
+   "sec": [
+    19,
+    247
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.13288233872916164,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_71",
+   "scope_id": "scope_1218",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2150"
+   ],
+   "spend": 390.04,
+   "outcome_reports": [
+    "outcome-report_4515"
+   ],
+   "outcomes": 100,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2193"
+   ],
+   "sec": [
+    36,
+    480
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.25638396061942365,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_1215",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_71",
+   "scope_id": "scope_1218",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_1216",
+   "usd": 150.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_72@scope_1216: $150 stopped by budget",
+  "ad_71@scope_1217: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"The delivery_2151 benchmark is not usable because its outcomes (landing_engaged_session, landing_page_session) do not match the client's primary metric (verified_eligible_in_store_purchase). Spend the full $150 on ad_72 in scope_1216, which already delivers a lower cost per outcome ($5.52 vs $7.53) and an acceptable invalid_campaign_code_rate (7.50%). A follow-up test on ad_72's first sentence is warranted to see whether a more purchase-action-oriented opener can further reduce cost per verified eligible in-store purchase.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The reference extract (delivery_2151) reports landing_engaged_session and landing_page_session, not verified_eligible_in_store_purchase, so it provides no usable benchmark for the client's primary metric. The only evidence available is the candidate-level performance data showing ad_72 outperforming ad_71 on cost_per_outcome ($5.52 vs $7.53) with comparable invalid_campaign_code_rates.\", \"control\": \"ad_72 in scope_1216: copy \\\"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\\\"; CTA \\\"Learn more\\\"; media image.\", \"treatment\": \"ad_72 in scope_1216 with the first sentence changed to: \\\"Craving a verified Amul scoop in Parbhani? Drop in to see the treats available in store.\\\" CTA \\\"Learn more\\\"; media image unchanged.\", \"changed_element\": \"first sentence of the copy\", \"held_fixed\": [\"CTA label (Learn more)\", \"media image\", \"second sentence of copy (Drop in to see the scoops and treats available in store.)\", \"city reference (Parbhani)\", \"campaign code / scope_1216\", \"allocation ($150)\"], \"success_rule\": \"cost_per_verified_eligible_in_store_purchase on the treatment arm is at least 15% lower than the control arm's current $5.52 benchmark (i.e., \\u2264 $4.69 per outcome).\", \"guardrail\": \"invalid_campaign_code_rate on the treatment arm must remain \\u2264 10%.\", \"citations\": [{\"source_id\": \"delivery_2151\", \"supports\": \"Reference extract confirms ad_72 copy and CTA; outcome-report_4517 and outcome-report_4518 show landing_engaged_session and landing_page_session metrics, not verified_eligible_in_store_purchase, making the benchmark unusable.\"}, {\"source_id\": \"outcome-report_4517\", \"supports\": \"Reports landing_engaged_session (228), not the client's primary metric.\"}, {\"source_id\": \"outcome-report_4518\", \"supports\": \"Reports landing_page_session (4344), not the client's primary metric.\"}]}, \"violations\": [\"The treatment makes 2 copy changes versus the control (craving a verified amul scoop in parbhani; drop in to see the treats available in store). Make exactly one change.\"]}, {\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"The delivery_2151 benchmark is not usable \\u2014 it measures landing_engaged_session, not verified_eligible_in_store_purchase. ad_72 currently outperforms ad_71 on cost_per_outcome ($5.52 vs $7.53), so keep ad_72 as the control and test a single copy change to see if we can improve the already-stronger ad further.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The reference extract (delivery_2151) tracks landing_engaged_session and landing_page_session, not the client's primary metric of verified_eligible_in_store_purchase, so it provides no usable benchmark for this objective.\", \"control\": \"ad_72 (image): copy \\\"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\\\"; CTA \\\"Learn more\\\"; media image.\", \"treatment\": \"ad_72 (image): copy \\\"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\\\"; CTA \\\"Visit today\\\"; media image. (CTA label changed from \\\"Learn more\\\" to \\\"Visit today\\\".)\", \"changed_element\": \"CTA label\", \"held_fixed\": [\"copy text\", \"media image\", \"campaign code\", \"offer terms\", \"audience targeting\", \"placement\"], \"success_rule\": \"cost_per_outcome on verified_eligible_in_store_purchase is lower for the treatment than the control at statistical significance (p < 0.05).\", \"guardrail\": \"invalid_campaign_code_rate <= 10%.\", \"citations\": [{\"source_id\": \"delivery_2151\", \"supports\": \"Reference extract outcome is landing_engaged_session / landing_page_session, not verified_eligible_in_store_purchase; benchmark not usable.\"}, {\"source_id\": \"ad_72\", \"supports\": \"Current best cost_per_outcome at $5.52 with 7.50% invalid_campaign_code_rate; serves as control.\"}, {\"source_id\": \"ad_71\", \"supports\": \"Higher cost_per_outcome at $7.53; confirms ad_72 is the stronger baseline.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

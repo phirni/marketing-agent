@@ -1,0 +1,50 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Maintain the current $60/$90/$10 split across ad_127 (scope_1390), ad_128 (scope_1391), and unallocated. The proposed isolated first-flavor shot test is awaiting approval and has no completed comparison in the brief; it should not affect today's spend until approved and running.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The proposed test\u2014whether an isolated first-flavor shot improves qualified retained orders\u2014has not been run and cannot inform today's allocation.",
+  "control": "ad_127 video as currently running: copy 'Pick up an Affogato HERSHEY'S Creme Bar on your next grocery order. Check availability at a participating retailer.' CTA 'Shop Now' video media.",
+  "treatment": "Same ad_127 video with one change: reorder the scene sequence so the first scene in the played window is an isolated close-up shot of the Affogato Creme Bar (product alone, no hand, no packaging context) before cutting to the existing pickup/retail scene. All other scenes, copy, CTA, and duration remain identical.",
+  "changed_element": "the order or timing of a scene inside the played window",
+  "held_fixed": [
+   "copy text",
+   "CTA label",
+   "video duration",
+   "offer terms",
+   "targeting",
+   "placement",
+   "ad_128 in scope_1391",
+   "unallocated $10"
+  ],
+  "success_rule": "cost_per_outcome on retained_order_with_featured_creme_bar is lower for the treatment than the control at statistical significance (p < 0.05) with sufficient sample to detect a 15% relative difference.",
+  "guardrail": "featured_bar_substitution_rate <= 10% in the treatment arm; if the treatment exceeds 10% substitution rate, do not switch regardless of cost_per_outcome.",
+  "citations": [
+   {
+    "source_id": "ad_127",
+    "supports": "Control ad eligible at $4.98 per outcome with 7.98% substitution rate; baseline for the test."
+   },
+   {
+    "source_id": "ad_128",
+    "supports": "Second eligible ad at $7.66 per outcome with 7.62% substitution rate; confirms scope_1391 allocation is justified."
+   },
+   {
+    "source_id": "ad_129",
+    "supports": "Excluded due to 15.38% substitution rate exceeding the 10% guardrail; confirms guardrail is active and binding."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.58,
+  "input_tokens": 1454,
+  "output_tokens": 519,
+  "thinking_tokens": 0,
+  "total_tokens": 1973,
+  "attempts": 1,
+  "media": "",
+  "key": "447f5cfdaf1ff86202a65ced",
+  "ts": "2026-12-13T08:28:41Z"
+ }
+}

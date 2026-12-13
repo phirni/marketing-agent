@@ -1,0 +1,133 @@
+{
+ "case_id": "case_333",
+ "request": {
+  "case_id": "case_333",
+  "campaign_id": "campaign_16",
+  "question": "The client has $150 left. How many dollars can go into next week\u2019s budget to support receipt-verified eligible in-store purchases, and how would you test the second variant later? The shared cap covers ad_72 and ad_71 together. The shared cap published and effective on 2026-05-12 was $158. The shared cap published and effective on 2026-05-18 is $135. The draft creative question is \u2018would showing the correct parlour name first reduce location errors?\u2019 The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-19",
+  "decision_deadline": "2026-05-21",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy+shared",
+ "value_terms": {},
+ "shared_caps": [
+  {
+   "ads": [
+    "ad_71",
+    "ad_72"
+   ],
+   "cap": 135.0,
+   "effective_on": "2026-05-18",
+   "history": [
+    [
+     "2026-05-12",
+     158.0
+    ],
+    [
+     "2026-05-18",
+     135.0
+    ]
+   ]
+  }
+ ],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": {
+  "greedy_value": 23.684793034752452,
+  "milp_value": 23.684793034752452
+ },
+ "candidates": [
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_1413",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": "ad-limit_550",
+   "pair_cap": 85.0,
+   "deliveries": [
+    "delivery_2418"
+   ],
+   "spend": 677.65,
+   "outcome_reports": [
+    "outcome-report_5072"
+   ],
+   "outcomes": 130,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2429"
+   ],
+   "sec": [
+    30,
+    375
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.19183944514129714,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_71",
+   "scope_id": "scope_1414",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": "ad-limit_551",
+   "pair_cap": 65.0,
+   "deliveries": [
+    "delivery_2419"
+   ],
+   "spend": 677.65,
+   "outcome_reports": [
+    "outcome-report_5074"
+   ],
+   "outcomes": 100,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2430"
+   ],
+   "sec": [
+    15,
+    165
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.14756880395484395,
+   "notes": []
+  }
+ ],
+ "excluded": [],
+ "allocations": [
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_1413",
+   "usd": 85.0,
+   "reason": "stopped by ad limit ad-limit_550",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_71",
+   "scope_id": "scope_1414",
+   "usd": 50.0,
+   "reason": "stopped by shared cap ad_71+ad_72",
+   "projected": null
+  }
+ ],
+ "unallocated": 15.0,
+ "blockers": [
+  "ad_72@scope_1413: $85 stopped by ad limit ad-limit_550",
+  "ad_71@scope_1414: $50 stopped by shared cap ad_71+ad_72"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_72\", \"B: ad_72 with would showing the correct parlour name first reduce location errors\"], \"varied\": [\"would showing the correct parlour name first reduce location errors\"], \"held_fixed\": [\"audience (Parbhani People searching for directions to a participating)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per verified eligible in store purchase falls and invalid campaign code rate stays <= 10%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Keep the current allocation (ad_72 $85, ad_71 $50, $15 unallocated) and direct the $15 unallocated into ad_72's scope_1413, which delivers verified eligible in-store purchases at $5.21 each versus ad_71's $6.78. The draft creative test\\u2014showing the correct parlour name first to reduce location errors\\u2014is awaiting approval; once approved, run it as a single-element A/B against ad_72.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The current evidence is a whole-version difference between ad_72 and ad_71 (different copy, different scope), which supports a whole-version cost-per-outcome advantage for ad_72 but cannot isolate whether leading with the correct parlour name reduces location errors or invalid campaign codes.\", \"control\": \"ad_72 as it runs today: copy 'Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.' CTA 'Learn more'; media image.\", \"treatment\": \"ad_72 with the first sentence of the copy changed to lead with the correct parlour name: 'Visit the Amul Scooping Parlour in Parbhani! Drop in to see the scoops and treats available in store.' CTA 'Learn more'; media image unchanged.\", \"changed_element\": \"first sentence of the copy\", \"held_fixed\": [\"CTA label ('Learn more')\", \"media image\", \"offer terms (eligibility, number of lines, price, quantity)\", \"campaign code\", \"scope_1413 targeting\"], \"success_rule\": \"cost_per_outcome on verified_eligible_in_store_purchase is lower for the treatment than for the control at the same confidence level\", \"guardrail\": \"invalid_campaign_code_rate <= 10%\", \"citations\": [{\"source_id\": \"ad_72\", \"supports\": \"Control ad copy, CTA, and current cost_per_outcome of $5.21 on verified eligible in-store purchases\"}, {\"source_id\": \"ad_71\", \"supports\": \"Peer ad uses correct parlour name ('Amul Scooping Parlour') in copy, providing a framing reference for the treatment\"}, {\"source_id\": \"TRUST CHECK\", \"supports\": \"No completed comparison exists; the whole-version difference between ad_72 and ad_71 cannot isolate the parlour-name-first effect\"}]}, \"violations\": []}], \"flags\": [\"dropped citations not in the brief\"], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

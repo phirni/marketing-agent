@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The test is not runnable today: the Northeast test slot requires $48 ($24 per arm + $12 setup) but only $43 remains after funding the approved rollout placements, leaving a $5 shortfall. Ramp should either free up $5 from existing allocations or defer the test until additional budget is available; the rollout of ad_54 in scope_309 and ad_55 in scope_310 proceeds now at their allocated caps.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The only evidence is observational: ad_54 achieves $4.08/outcome with a 17.31% no-show rate (eligible), while ad_55 in scope_309 achieves $3.19/outcome but is excluded for a 23.33% no-show rate. Neither ad isolates the effect of a concrete cost-ownership example, so the brief cannot confirm or deny whether that framing improves clarity or demo qualification.",
+  "control": "ad_54 (image): copy \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\"; CTA \"Learn More\"; media image.",
+  "treatment": "ad_54 (image) with the first sentence of the copy replaced by a concrete cost-ownership example: \"Your marketing team spent $12,400 on AI tokens last month\u2014can you see it in your budget? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\"; CTA \"Learn More\"; media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "second sentence of copy",
+   "offer terms",
+   "placement (Northeast test slot)",
+   "ad_55 rollout allocations"
+  ],
+  "success_rule": "Treatment arm achieves a lower cost per attended qualified Token Spend Management demo than the control arm, with the difference large enough to justify switching the first sentence across all placements.",
+  "guardrail": "Qualified demo no-show rate for the treatment arm must remain at or below 20%.",
+  "citations": [
+   {
+    "source_id": "ad_54 in scope_309",
+    "supports": "Baseline cost per outcome ($4.08) and no-show rate (17.31%) for the control ad in the Northeast region."
+   },
+   {
+    "source_id": "ad_55 in scope_309",
+    "supports": "Shows a lower cost per outcome ($3.19) but disqualified by no-show rate (23.33%), reinforcing the 20% guardrail."
+   },
+   {
+    "source_id": "ad_55 in scope_310",
+    "supports": "Eligible evidence for ad_55 in West Coast ($5.10/outcome, 18.00% no-show), confirming rollout allocation is sound."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 5.92,
+  "input_tokens": 1408,
+  "output_tokens": 606,
+  "thinking_tokens": 0,
+  "total_tokens": 2014,
+  "attempts": 1,
+  "media": "",
+  "key": "17e5d33af021892767ba0e2d",
+  "ts": "2026-12-13T08:42:49Z"
+ }
+}

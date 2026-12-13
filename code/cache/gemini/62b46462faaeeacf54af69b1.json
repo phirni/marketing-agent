@@ -1,0 +1,40 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_181",
+    "element": "ad_copy_opening_line",
+    "proposed_change": "Adopt ad_181's opening line ('See how the clip sits around your ear before choosing a pair.') as the new creative for California before the next flight, pending return-rate confirmation.",
+    "reference": "ab-test_302: ad_181 achieved $6.10/outcome vs ad_117's $10.67/outcome (43% lower cost_per_outcome) with identical spend ($896.07) and 147 vs 84 outcomes.",
+    "source_id": "ab-test_302",
+    "support": "hypothesis",
+    "support_note": "Primary metric (cost_per_outcome) strongly favors ad_181, but the secondary limit (eligible_soundgear_clips_return_rate \u2264 10%) is pending for ad_181. Cannot mark established until return rate is confirmed \u2264 10%. Test: wait for return-window data on ad_181 cohort; if return rate \u2264 10%, the edit is established."
+   },
+   {
+    "ad_variant_id": "ad_117",
+    "element": "ad_copy_opening_line",
+    "proposed_change": "Add an opening line that frames the product visually before the existing copy, mirroring ad_181's structure.",
+    "reference": "ad_117 copy opens with 'Curious what open-ear clips look like on?' \u2014 ad_181 prepends 'See how the clip sits around your ear before choosing a pair.' which yielded 75% more outcomes at same spend.",
+    "source_id": "ab-test_302",
+    "support": "hypothesis",
+    "support_note": "Same caveat as above: return rate for ad_181 is pending. Once confirmed \u2264 10%, this edit is established on the primary metric."
+   }
+  ],
+  "proposed_test": null,
+  "answer_note": "The A/B test (ab-test_302) compared ad_117 (control) vs ad_181 (added opening line) in California. ad_181 delivered a 43% lower cost_per_outcome ($6.10 vs $10.67) with 147 vs 84 qualifying outcomes at identical spend. However, ad_181's eligible_soundgear_clips_return_rate is still pending at the 2026-07-17 cutoff, so the secondary limit (\u2264 10%) cannot be verified. The team cannot yet apply the edit with established confidence. Recommendation: hold the decision until ad_181's return-window data matures; if return rate \u2264 10%, adopt ad_181's copy structure for the next California flight. No new test is needed \u2014 the existing ab-test_302 will resolve once the return window closes."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.18,
+  "input_tokens": 1355,
+  "output_tokens": 684,
+  "thinking_tokens": 0,
+  "total_tokens": 2039,
+  "attempts": 1,
+  "media": "",
+  "key": "62b46462faaeeacf54af69b1",
+  "ts": "2026-12-13T08:31:16Z"
+ }
+}

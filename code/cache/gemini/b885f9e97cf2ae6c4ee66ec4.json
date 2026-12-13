@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "optional",
+  "decision_today": "Keep ad_63 in scope_1232 at $140; it is the lower-cost eligible variant at $4.86 per eligible attributed first app open vs ad_64 at $6.15, and its rejection rate (2.56%) is well within the 5% guardrail. The delivery_2172 report is not a usable benchmark because its outcome metric is outbound_click, not eligible_attributed_first_app_open; no cross-client or cross-metric comparison is valid.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The only reference extract (delivery_2172) reports outbound_click as its outcome, which does not match the client's primary metric (eligible_attributed_first_app_open), so it cannot serve as a benchmark. The two in-scope candidates (ad_63 vs ad_64) have visible cost-per-outcome data but no controlled A/B test result.",
+  "control": "ad_63 in scope_1232: copy \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\"; CTA \"Install Now\"; media image.",
+  "treatment": "ad_63 in scope_1232 with the first sentence of the copy changed to: \"New to the DraftKings fantasy app? Eligible adults can open the app and explore the format.\"; CTA \"Install Now\"; media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Install Now)",
+   "media image",
+   "offer terms (eligibility, format, app name)",
+   "scope_1232 placement",
+   "ad_63 identity as the base creative"
+  ],
+  "success_rule": "Treatment achieves cost_per_outcome on eligible_attributed_first_app_open at or below $4.86 (the current ad_63 rate) with statistical confidence.",
+  "guardrail": "install_eligibility_rejection_rate must remain at or below 5%.",
+  "citations": [
+   {
+    "source_id": "ad_63",
+    "supports": "Current best cost-per-outcome at $4.86; rejection rate 2.56% within guardrail; copy and CTA baseline for the test."
+   },
+   {
+    "source_id": "ad_64",
+    "supports": "Alternative copy variant at $6.15 per outcome; its first-sentence framing ('New to the DraftKings fantasy app?') is borrowed as a format/framing idea for the treatment, not its offer or claims."
+   },
+   {
+    "source_id": "delivery_2172",
+    "supports": "Reference extract confirms outcome metric is outbound_click, not eligible_attributed_first_app_open; benchmark is not usable for this client's primary metric."
+   },
+   {
+    "source_id": "outcome-report_4562",
+    "supports": "Confirms delivery_2172 reporting window and that the reported metric is outbound_click (4900 clicks), reinforcing that it cannot benchmark eligible attributed first app opens."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.67,
+  "input_tokens": 1422,
+  "output_tokens": 621,
+  "thinking_tokens": 0,
+  "total_tokens": 2043,
+  "attempts": 1,
+  "media": "",
+  "key": "b885f9e97cf2ae6c4ee66ec4",
+  "ts": "2026-12-13T08:31:31Z"
+ }
+}

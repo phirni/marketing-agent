@@ -1,0 +1,46 @@
+{
+ "response": {
+  "test_needed": "optional",
+  "decision_today": "The reference extract (delivery_2356) is not a usable benchmark because its outcome metric is landing_engaged_session, not first_completed_eligible_trade_in_estimate. ad_37 is the stronger performer at $5.47/outcome vs ad_38 at $7.46/outcome, both within the invalid_estimate_rate guardrail; keep ad_37 as control and consider testing a headline change to see if cost-per-outcome can be improved further.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract (delivery_2356) measures landing_engaged_session and landing_page_session, which do not map to the client's primary metric (first_completed_eligible_trade_in_estimate), so it provides no usable benchmark. The only evidence available is the within-scope comparison of ad_37 ($5.47/outcome) vs ad_38 ($7.46/outcome), which supports a whole-version difference favoring ad_37 but does not isolate which element drives the gap.",
+  "control": "ad_37: copy \"Save on a new iPhone 18 Pro by trading in your Android phone.\"; CTA \"Check trade-in value\"; media image.",
+  "treatment": "ad_37 with one headline changed to: \"Your Android is worth more than you think \u2014 get a trade-in estimate for iPhone 18 Pro.\" CTA \"Check trade-in value\" and media image held identical.",
+  "changed_element": "one headline (first sentence of the copy)",
+  "held_fixed": [
+   "CTA label (Check trade-in value)",
+   "media image",
+   "offer terms",
+   "audience (scope_1367)"
+  ],
+  "success_rule": "cost_per_outcome on first_completed_eligible_trade_in_estimate is lower for the treatment than for ad_37 at comparable spend.",
+  "guardrail": "invalid_estimate_rate <= 8% for the treatment arm.",
+  "citations": [
+   {
+    "source_id": "delivery_2356",
+    "supports": "Reference extract outcome is landing_engaged_session (308) and landing_page_session (11583), not first_completed_eligible_trade_in_estimate; benchmark unusable."
+   },
+   {
+    "source_id": "ad_37",
+    "supports": "165 outcomes on $903.21 ($5.47 each); invalid_estimate_rate 5.41%; eligible as control."
+   },
+   {
+    "source_id": "ad_38",
+    "supports": "121 outcomes on $903.21 ($7.46 each); invalid_estimate_rate 5.88%; eligible but higher cost-per-outcome."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.2,
+  "input_tokens": 1435,
+  "output_tokens": 581,
+  "thinking_tokens": 0,
+  "total_tokens": 2016,
+  "attempts": 1,
+  "media": "",
+  "key": "13a4d2e44a6ca79f8cf6d284",
+  "ts": "2026-12-13T08:40:28Z"
+ }
+}

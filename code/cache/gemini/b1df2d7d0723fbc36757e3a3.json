@@ -1,0 +1,40 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_183",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Keep the added opening line 'Look for the Affogato Creme Bar in your retailer's current stock.' in ad_183 and apply it to Northeast before the next flight, pending secondary-metric confirmation.",
+    "reference": "ab-test_437: ad_183 achieved $3.55/outcome vs ad_127 at $5.83/outcome (39% lower cost_per_outcome) with 184 vs 112 qualifying outcomes on identical $652.88 spend. The only varied element was the added opening line.",
+    "source_id": "ab-test_437",
+    "support": "hypothesis",
+    "support_note": "Primary metric (cost_per_outcome) strongly favors ad_183, but the secondary limit (featured_bar_substitution_rate \u2264 10%) is pending for ad_183. Cannot mark established until substitution rate is confirmed \u2264 10%. Once confirmed, the edit is ready to apply."
+   },
+   {
+    "ad_variant_id": "ad_127",
+    "element": "Ad copy (control baseline)",
+    "proposed_change": "No change to ad_127 copy at this time; retain as control reference. Its substitution rate of 8.79% is within the \u2264 10% limit.",
+    "reference": "ab-test_437: ad_127 featured_bar_substitution_rate 64/728 = 8.79%, meets \u2264 10% secondary limit.",
+    "source_id": "ab-test_437",
+    "support": "established",
+    "support_note": "Completed comparison confirms ad_127 meets the secondary limit. No edit needed on the control; the question is whether ad_183's edit also meets it."
+   }
+  ],
+  "proposed_test": null,
+  "answer_note": "The team cannot yet apply the proposed creative edit (ad_183's added opening line) in Northeast before the next flight. The A/B test shows a strong primary-metric win for ad_183 ($3.55 vs $5.83 per outcome, 39% reduction), but the secondary limit\u2014featured_bar_substitution_rate \u2264 10%\u2014is still pending for ad_183 at the cutoff. If the pending substitution rate resolves at or below 10%, the edit is established and ready to deploy. If it exceeds 10%, the added opening line may be driving shoppers to substitute a non-featured bar, and the edit should not be applied. No new test is needed; the existing ab-test_437 data will resolve this once the secondary metric completes."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.63,
+  "input_tokens": 1210,
+  "output_tokens": 651,
+  "thinking_tokens": 0,
+  "total_tokens": 1861,
+  "attempts": 1,
+  "media": "",
+  "key": "b1df2d7d0723fbc36757e3a3",
+  "ts": "2026-12-13T08:35:45Z"
+ }
+}

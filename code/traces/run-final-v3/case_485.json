@@ -1,0 +1,167 @@
+{
+ "case_id": "case_485",
+ "request": {
+  "case_id": "case_485",
+  "campaign_id": "campaign_10",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for unique confirmed AI factory guide downloads? Use delivery_2286 as the reference extract for this review. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-23",
+  "decision_deadline": "2026-08-26",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_46",
+   "scope_id": "scope_1314",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2286"
+   ],
+   "spend": 362.44,
+   "outcome_reports": [],
+   "outcomes": null,
+   "outcome_status": "unavailable",
+   "secondary_reports": [],
+   "sec": [
+    null,
+    null
+   ],
+   "sec_status": "unavailable",
+   "meets_limit": null,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_46",
+   "scope_id": "scope_1315",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2283"
+   ],
+   "spend": 383.76,
+   "outcome_reports": [
+    "outcome-report_4795"
+   ],
+   "outcomes": 80,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2305"
+   ],
+   "sec": [
+    6,
+    147
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.20846362309776945,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_47",
+   "scope_id": "scope_1315",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2284"
+   ],
+   "spend": 383.76,
+   "outcome_reports": [
+    "outcome-report_4797"
+   ],
+   "outcomes": 64,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2306"
+   ],
+   "sec": [
+    12,
+    196
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.16677089847821555,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_47",
+   "scope_id": "scope_1316",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2285"
+   ],
+   "spend": 452.0,
+   "outcome_reports": [
+    "outcome-report_4799"
+   ],
+   "outcomes": 120,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2307"
+   ],
+   "sec": [
+    14,
+    254
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.26548672566371684,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_46",
+   "scope_id": "scope_1314",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_47",
+   "scope_id": "scope_1316",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_46",
+   "scope_id": "scope_1315",
+   "usd": 120.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_46@scope_1315: $120 stopped by budget",
+  "ad_47@scope_1315: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"The delivery_2286 report tracks outbound_click, not unique_confirmed_ai_factory_guide_download, so it is not a usable benchmark for this client's primary metric. ad_46 is the stronger performer at $4.80/outcome vs ad_47's $6.00/outcome with a healthy 4.08% failed-guide-delivery rate; keep it in scope_1315 and test a copy refinement to push cost-per-outcome lower.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The reference extract (delivery_2286) reports outbound_click (776 clicks), which is a different metric from the client's unique_confirmed_ai_factory_guide_download and cannot serve as a benchmark. The only available signal is the within-scope cost-per-outcome difference between ad_46 ($4.80) and ad_47 ($6.00), which is a whole-version comparison and does not isolate which element drives the gap.\", \"control\": \"ad_46 in scope_1315: copy \\\"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you'll need to make.\\\"; CTA \\\"Learn more\\\"; media image.\", \"treatment\": \"ad_46 in scope_1315 with the first sentence of the copy changed to: \\\"Sizing your next AI deployment? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you'll need to make.\\\" CTA \\\"Learn more\\\" and media image unchanged.\", \"changed_element\": \"first sentence of the copy\", \"held_fixed\": [\"CTA label (\\\"Learn more\\\")\", \"media image\", \"second sentence of copy\", \"offer terms\", \"ad_46 in scope_1315\"], \"success_rule\": \"cost_per_outcome on unique_confirmed_ai_factory_guide_download drops below $4.80 (the current ad_46 benchmark) with statistical confidence.\", \"guardrail\": \"failed_guide_delivery_rate <= 8%\", \"citations\": [{\"source_id\": \"delivery_2286\", \"supports\": \"Reference extract reports outbound_click (776), not unique_confirmed_ai_factory_guide_download; benchmark not usable for the client's primary metric.\"}, {\"source_id\": \"outcome-report_4801\", \"supports\": \"Confirms the reference extract's outcome metric is outbound_click, not the client's target outcome.\"}, {\"source_id\": \"ad_46\", \"supports\": \"Current best performer at $4.80/outcome with 4.08% failed-guide-delivery rate; serves as control.\"}, {\"source_id\": \"ad_47\", \"supports\": \"Copy framing (\\\"Sizing your next AI deployment?\\\") and CTA (\\\"Download\\\") are the elements that differ; ad_47 costs $6.00/outcome, so its full version is not superior, but its opening framing is worth isolating.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

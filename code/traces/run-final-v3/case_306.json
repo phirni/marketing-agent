@@ -1,0 +1,167 @@
+{
+ "case_id": "case_306",
+ "request": {
+  "case_id": "case_306",
+  "campaign_id": "campaign_14",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for eligible attributed first app opens? Use delivery_2172 as the reference extract for this review. Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-19",
+  "decision_deadline": "2026-09-21",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "5"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_63",
+   "scope_id": "scope_1231",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2172"
+   ],
+   "spend": 1220.52,
+   "outcome_reports": [],
+   "outcomes": null,
+   "outcome_status": "unavailable",
+   "secondary_reports": [],
+   "sec": [
+    null,
+    null
+   ],
+   "sec_status": "unavailable",
+   "meets_limit": null,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_63",
+   "scope_id": "scope_1232",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2169"
+   ],
+   "spend": 1292.2,
+   "outcome_reports": [
+    "outcome-report_4556"
+   ],
+   "outcomes": 266,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2209"
+   ],
+   "sec": [
+    14,
+    546
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.20585048754062837,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_64",
+   "scope_id": "scope_1232",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2170"
+   ],
+   "spend": 1292.2,
+   "outcome_reports": [
+    "outcome-report_4558"
+   ],
+   "outcomes": 210,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2210"
+   ],
+   "sec": [
+    14,
+    672
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.16251354279523292,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_64",
+   "scope_id": "scope_1233",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2171"
+   ],
+   "spend": 1521.94,
+   "outcome_reports": [
+    "outcome-report_4560"
+   ],
+   "outcomes": 406,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2211"
+   ],
+   "sec": [
+    56,
+    1946
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.26676478704810963,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_63",
+   "scope_id": "scope_1231",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_64",
+   "scope_id": "scope_1233",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_63",
+   "scope_id": "scope_1232",
+   "usd": 140.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_63@scope_1232: $140 stopped by budget",
+  "ad_64@scope_1232: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"optional\", \"decision_today\": \"Keep ad_63 in scope_1232 at $140; it is the lower-cost eligible variant at $4.86 per eligible attributed first app open vs ad_64 at $6.15, and its rejection rate (2.56%) is well within the 5% guardrail. The delivery_2172 report is not a usable benchmark because its outcome metric is outbound_click, not eligible_attributed_first_app_open; no cross-client or cross-metric comparison is valid.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The only reference extract (delivery_2172) reports outbound_click as its outcome, which does not match the client's primary metric (eligible_attributed_first_app_open), so it cannot serve as a benchmark. The two in-scope candidates (ad_63 vs ad_64) have visible cost-per-outcome data but no controlled A/B test result.\", \"control\": \"ad_63 in scope_1232: copy \\\"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\\\"; CTA \\\"Install Now\\\"; media image.\", \"treatment\": \"ad_63 in scope_1232 with the first sentence of the copy changed to: \\\"New to the DraftKings fantasy app? Eligible adults can open the app and explore the format.\\\"; CTA \\\"Install Now\\\"; media image unchanged.\", \"changed_element\": \"first sentence of the copy\", \"held_fixed\": [\"CTA label (Install Now)\", \"media image\", \"offer terms (eligibility, format, app name)\", \"scope_1232 placement\", \"ad_63 identity as the base creative\"], \"success_rule\": \"Treatment achieves cost_per_outcome on eligible_attributed_first_app_open at or below $4.86 (the current ad_63 rate) with statistical confidence.\", \"guardrail\": \"install_eligibility_rejection_rate must remain at or below 5%.\", \"citations\": [{\"source_id\": \"ad_63\", \"supports\": \"Current best cost-per-outcome at $4.86; rejection rate 2.56% within guardrail; copy and CTA baseline for the test.\"}, {\"source_id\": \"ad_64\", \"supports\": \"Alternative copy variant at $6.15 per outcome; its first-sentence framing ('New to the DraftKings fantasy app?') is borrowed as a format/framing idea for the treatment, not its offer or claims.\"}, {\"source_id\": \"delivery_2172\", \"supports\": \"Reference extract confirms outcome metric is outbound_click, not eligible_attributed_first_app_open; benchmark is not usable for this client's primary metric.\"}, {\"source_id\": \"outcome-report_4562\", \"supports\": \"Confirms delivery_2172 reporting window and that the reported metric is outbound_click (4900 clicks), reinforcing that it cannot benchmark eligible attributed first app opens.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

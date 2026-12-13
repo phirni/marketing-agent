@@ -1,0 +1,54 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_207 is the only eligible creative and is already allocated $125 in scope_1268; it can go live today. The completed comparison (ab-test_379) supports a whole-version advantage for ad_207 at $11.27/outcome vs $15.26, but because the arms differ in CTA, media asset, and presentation simultaneously, no single element can be credited; a follow-up test isolating one element on the rollout-ready creative is needed.",
+  "what_comparison_supports": "ab-test_379 shows ad_207 (delivery_2220) achieved 42 outcomes at $11.27 each vs ad_206 (delivery_2219) at 31 outcomes / $15.26 each, with both arms meeting the \u226412% failure-rate guardrail (8.70% vs 8.96%). Because the trust check flags scope as full_version\u2014CTA, media asset, and presentation all differ\u2014this supports only a whole-version difference, not attribution to any single element.",
+  "control": "ad_207 as it runs today: video showing presenter seated at desk with open laptop (0.00\u20133.00s), copy \"Open the assigned starter repository, run the tests, then submit your first review.\", CTA \"Sign Up\".",
+  "treatment": "ad_207 with one change: replace the first sentence of the caption from \"Open the assigned starter repository, run the tests, then submit your first review.\" to \"Run the tests in the assigned starter repository, then submit your first review.\" All other elements (video, CTA \"Sign Up\", audience, placement, offer, destination) remain identical.",
+  "changed_element": "the first sentence of the caption",
+  "held_fixed": [
+   "CTA label 'Sign Up'",
+   "video creative (ad_207 media asset)",
+   "eligible randomized audience",
+   "placement",
+   "offer",
+   "destination",
+   "delivery dates",
+   "qualifying cohort"
+  ],
+  "success_rule": "cost_per_outcome on first_submitted_review_of_passing_agent_change is lower for the treatment arm than the control arm at statistical significance (p < 0.05).",
+  "guardrail": "first_exercise_test_failure_rate \u2264 12% in both arms.",
+  "citations": [
+   {
+    "source_id": "ab-test_379",
+    "supports": "Whole-version comparison: ad_207 $11.27/outcome vs ad_206 $15.26/outcome; both arms meet \u226412% failure-rate guardrail."
+   },
+   {
+    "source_id": "ad_207",
+    "supports": "Rollout-ready creative: verified_pass on visual_present 'presenter visibly at an open laptop' (0.00\u20132.90s); CTA 'Sign Up'; copy 'Open the assigned starter repository, run the tests, then submit your first review.'"
+   },
+   {
+    "source_id": "ad_206",
+    "supports": "Excluded: creative rule fails on visual_present 'presenter visibly at an open laptop' (0.00\u20132.90s); CTA 'Open the starter exercise'."
+   },
+   {
+    "source_id": "ad-limit_862",
+    "supports": "ad_207 passes visual_present and visual_absent checks confirming it is clearance-ready."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.35,
+  "input_tokens": 2395,
+  "output_tokens": 702,
+  "thinking_tokens": 0,
+  "total_tokens": 3097,
+  "attempts": 1,
+  "media": "",
+  "key": "9fffa2b0b0abf863a9d2ce47",
+  "ts": "2026-12-13T08:32:59Z"
+ }
+}

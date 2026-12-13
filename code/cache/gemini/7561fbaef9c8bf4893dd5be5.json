@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The delivery_2151 benchmark is not usable \u2014 it measures landing_engaged_session, not verified_eligible_in_store_purchase. ad_72 currently outperforms ad_71 on cost_per_outcome ($5.52 vs $7.53), so keep ad_72 as the control and test a single copy change to see if we can improve the already-stronger ad further.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract (delivery_2151) tracks landing_engaged_session and landing_page_session, not the client's primary metric of verified_eligible_in_store_purchase, so it provides no usable benchmark for this objective.",
+  "control": "ad_72 (image): copy \"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\"; CTA \"Learn more\"; media image.",
+  "treatment": "ad_72 (image): copy \"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\"; CTA \"Visit today\"; media image. (CTA label changed from \"Learn more\" to \"Visit today\".)",
+  "changed_element": "CTA label",
+  "held_fixed": [
+   "copy text",
+   "media image",
+   "campaign code",
+   "offer terms",
+   "audience targeting",
+   "placement"
+  ],
+  "success_rule": "cost_per_outcome on verified_eligible_in_store_purchase is lower for the treatment than the control at statistical significance (p < 0.05).",
+  "guardrail": "invalid_campaign_code_rate <= 10%.",
+  "citations": [
+   {
+    "source_id": "delivery_2151",
+    "supports": "Reference extract outcome is landing_engaged_session / landing_page_session, not verified_eligible_in_store_purchase; benchmark not usable."
+   },
+   {
+    "source_id": "ad_72",
+    "supports": "Current best cost_per_outcome at $5.52 with 7.50% invalid_campaign_code_rate; serves as control."
+   },
+   {
+    "source_id": "ad_71",
+    "supports": "Higher cost_per_outcome at $7.53; confirms ad_72 is the stronger baseline."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.97,
+  "input_tokens": 1511,
+  "output_tokens": 493,
+  "thinking_tokens": 0,
+  "total_tokens": 2004,
+  "attempts": 1,
+  "media": "",
+  "key": "7561fbaef9c8bf4893dd5be5",
+  "ts": "2026-12-13T08:31:06Z"
+ }
+}

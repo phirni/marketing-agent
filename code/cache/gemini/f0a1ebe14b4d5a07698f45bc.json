@@ -1,0 +1,66 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_215",
+    "element": "media_image",
+    "proposed_change": "Keep as-is. The light silver device finish is verified present and the creative is eligible. It delivers the lowest cost_per_outcome ($7.04) with invalid_estimate_rate 5.97% (within 8% limit).",
+    "reference": "ad-limit_910: 'The back of the phone on the left clearly displays a light silver metallic finish.'",
+    "source_id": "ad-limit_910",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_454 changed the presentation (different media assets). ad_215 arm outperformed ad_214 on primary metric ($7.04 vs $9.51 cost_per_outcome) and met secondary limit (5.97% <= 8%). ad_214 was excluded for creative rule failure (black device, no light silver finish)."
+   },
+   {
+    "ad_variant_id": "ad_214",
+    "element": "media_image",
+    "proposed_change": "Retire or replace the device render. The creative shows a black device where a light silver finish is required, causing a creative rule failure and exclusion.",
+    "reference": "ad-limit_909: 'The device shown is black; there is no light silver finish visible on the body or frame.'",
+    "source_id": "ad-limit_909",
+    "support": "established",
+    "support_note": "Creative rule ad-limit_909 verified fail. The device render does not meet the active inventory requirement for a light silver finish. Even though invalid_estimate_rate was lower (4.76%), the creative is excluded and cannot go live."
+   },
+   {
+    "ad_variant_id": "ad_215",
+    "element": "copy",
+    "proposed_change": "Keep copy unchanged: 'Check your current phone model and condition for an eligible trade-in estimate.' No evidence of copy-driven underperformance; the winning arm used this exact copy.",
+    "reference": "ad_215 copy line in ADS section",
+    "source_id": "ab-test_454",
+    "support": "established",
+    "support_note": "The completed comparison held copy fixed across both arms; ad_215's superior cost_per_outcome was achieved with this copy, providing no signal to change it."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_215 creative as-is (light silver device render, current copy, CTA 'Check trade-in value')",
+    "arm_B: ad_215 creative with a different iPhone render angle (e.g., front-facing screen view instead of back-left view) while keeping the light silver finish visible"
+   ],
+   "varied": [
+    "media_image (device render angle/orientation)"
+   ],
+   "held_fixed": [
+    "copy ('Check your current phone model and condition for an eligible trade-in estimate.')",
+    "CTA ('Check trade-in value')",
+    "audience (eligible randomized California trade-in cohort)",
+    "placement (scope_1299)",
+    "offer and destination",
+    "delivery dates"
+   ],
+   "decision_rule": "Run until each arm reaches >=100 qualifying outcomes or 14 days, whichever comes first. Promote the arm with lower cost_per_outcome on first_completed_eligible_trade_in_estimate provided its invalid_estimate_rate remains <=8%. If difference is <10% in cost_per_outcome, prefer the arm with lower invalid_estimate_rate."
+  },
+  "answer_note": "SUMMARY: ad_215 is the only eligible creative and can go live today. It shows a verified light silver metallic finish (ad-limit_910), achieved $7.04 cost_per_outcome on 100 outcomes, and its invalid_estimate_rate of 5.97% is within the 8% limit. ad_214 is excluded because its device render is black, failing the light-silver-finish creative rule (ad-limit_909). The completed A/B test (ab-test_454) changed the full presentation (different media assets) with audience, placement, offer, destination, and delivery held fixed; ad_215 won on the primary metric. The proposed follow-up test varies only the device render angle within ad_215's winning creative to see if a different visual angle can further reduce cost_per_outcome while maintaining the light silver finish requirement and invalid_estimate_rate <=8%."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.31,
+  "input_tokens": 1413,
+  "output_tokens": 1057,
+  "thinking_tokens": 0,
+  "total_tokens": 2470,
+  "attempts": 1,
+  "media": "",
+  "key": "f0a1ebe14b4d5a07698f45bc",
+  "ts": "2026-12-13T08:36:20Z"
+ }
+}

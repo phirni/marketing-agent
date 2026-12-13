@@ -1,0 +1,66 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_163",
+    "element": "full_version (opening line + CTA)",
+    "proposed_change": "Keep as-is. The full version (added opening line 'Open the preview and check both publishing destinations.' + CTA changed to 'Learn More') delivered 54% lower cost_per_outcome ($3.83 vs $8.30) with failure rate within limit (10.81% vs 11.24%).",
+    "reference": "ab-test_438: arm_02 (ad_163) $3.83/outcome, 156 outcomes; arm_01 (ad_58) $8.30/outcome, 72 outcomes. Both arms met \u226412% failure rate.",
+    "source_id": "ab-test_438",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_438 changed the full version (opening line + CTA) and the result on the primary metric (cost_per_outcome) favors ad_163 by 54% while the secondary limit (failure rate \u226412%) is met by both arms. Trust check confirms credit applies to the whole version, not any single element."
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "element": "full_version (opening line + CTA)",
+    "proposed_change": "Retire or replace. This version is dominated on cost_per_outcome ($8.30 vs $3.83) with no compensating advantage on the secondary metric.",
+    "reference": "ab-test_438: arm_01 (ad_58) $8.30/outcome vs arm_02 (ad_163) $3.83/outcome.",
+    "source_id": "ab-test_438",
+    "support": "established",
+    "support_note": "Completed comparison shows ad_58 is strictly dominated on the primary metric with no secondary-metric advantage."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "opening line + CTA combination",
+    "proposed_change": "Replicate the winning full version (opening line 'Open the preview and check both publishing destinations.' + CTA 'Learn More') in new scope/audience segments to test generalizability beyond 'Small marketing teams writing their first cross-post' in US Eastern.",
+    "reference": "ab-test_438 ran only in US Eastern on 2025-09-29 with audience 'Small marketing teams writing their first cross-post'.",
+    "source_id": "ab-test_438",
+    "support": "hypothesis",
+    "support_note": "The test was run in a single region with a single audience segment. To establish generalizability, run the winning full version vs. the control in at least one additional region or audience segment and confirm cost_per_outcome advantage holds with failure rate \u226412%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_163 full version (opening line 'Open the preview and check both publishing destinations.' + CTA 'Learn More')",
+    "Arm B: ad_58 control (no opening line + CTA 'Schedule a test post')"
+   ],
+   "varied": [
+    "full_version (opening line + CTA) \u2014 same two changes as ab-test_438 but in a new region or audience segment"
+   ],
+   "held_fixed": [
+    "audience eligibility criteria",
+    "platform and placement",
+    "delivery dates",
+    "media asset (none / text only)",
+    "offer",
+    "total arm spend"
+   ],
+   "decision_rule": "Adopt ad_163 full version in the new segment if cost_per_outcome is at least 20% lower than control AND two_channel_publication_failure_rate \u226412%. If cost_per_outcome advantage is <20% or failure rate exceeds 12%, retain control and investigate segment-specific friction."
+  },
+  "answer_note": "The account team can claim that the full creative version change (adding the opening line 'Open the preview and check both publishing destinations.' and switching CTA from 'Schedule a test post' to 'Learn More') drove a 54% reduction in cost_per_outcome ($3.83 vs $8.30) on first confirmed two-channel cross-posts, with the secondary failure-rate limit met (10.81% \u2264 12%). This is established by the completed ab-test_438 comparison. However, the trust check explicitly states credit belongs to the whole version, not to either element in isolation. The test was run in one region (US Eastern) with one audience segment; generalizability to other segments is a hypothesis requiring the proposed replication test."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.74,
+  "input_tokens": 1234,
+  "output_tokens": 1115,
+  "thinking_tokens": 0,
+  "total_tokens": 2349,
+  "attempts": 1,
+  "media": "",
+  "key": "ae0f0db273bedcde6f461c84",
+  "ts": "2026-12-13T08:35:49Z"
+ }
+}

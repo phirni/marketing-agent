@@ -1,0 +1,58 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_183",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Keep the opening line \"Look for the Affogato Creme Bar in your retailer's current stock.\" as the lead sentence in ad_183 for the next Northeast flight. This edit is already live in ad_183 and drove the improvement.",
+    "reference": "ab-test_251: ad_183 ($3.70/outcome) vs ad_127 ($6.09/outcome); substitution rates 8.77% vs 8.79%, both \u226410%",
+    "source_id": "ab-test_251",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_251 varied exactly this element (added opening line). ad_183 achieved 39% lower cost_per_outcome ($3.70 vs $6.09) with substitution rate within the \u226410% limit (8.77%). Primary metric improved; secondary limit met."
+   },
+   {
+    "ad_variant_id": "ad_127",
+    "element": "Ad copy \u2014 missing opening line",
+    "proposed_change": "Add the opening line \"Look for the Affogato Creme Bar in your retailer's current stock.\" to ad_127's copy to match ad_183, or retire ad_127 in favor of ad_183 in Northeast.",
+    "reference": "ad_127 copy currently starts with \"Pick up an Affogato HERSHEY'S Creme Bar\u2026\" without the stock-availability opener that ad_183 includes",
+    "source_id": "ab-test_251",
+    "support": "established",
+    "support_note": "The only difference between ad_127 and ad_183 was the added opening line. ad_183 outperformed on cost_per_outcome by 39% while meeting the substitution-rate limit. Adding the same line to ad_127 (or consolidating into ad_183) is directly supported."
+   },
+   {
+    "ad_variant_id": "ad_183",
+    "element": "CTA label",
+    "proposed_change": "No change needed. CTA \"Shop Now\" was held fixed across both arms and the winning variant retained it.",
+    "reference": "Both arms used \"Shop Now\"; ad_183 won with this CTA",
+    "source_id": "ab-test_251",
+    "support": "established",
+    "support_note": "CTA was not varied in the test, so no evidence supports changing it. Retain as-is."
+   },
+   {
+    "ad_variant_id": "ad_183",
+    "element": "Media asset (video)",
+    "proposed_change": "No change needed. Video asset was held fixed and the winning variant used the same asset.",
+    "reference": "Both arms shared the same media asset per ab-test_251 held-fixed list",
+    "source_id": "ab-test_251",
+    "support": "established",
+    "support_note": "Media asset was not varied; no evidence to change it."
+   }
+  ],
+  "proposed_test": null,
+  "answer_note": "Yes \u2014 the team can apply the proposed creative edit in Northeast before the next flight. The completed A/B test (ab-test_251) varied exactly one element: adding the opening line \"Look for the Affogato Creme Bar in your retailer's current stock.\" to the ad copy. ad_183 (with the added line) delivered $3.70 per retained order with a featured Creme Bar vs. $6.09 for ad_127 (without), a 39% improvement on the primary metric (cost_per_outcome). The secondary limit (featured_bar_substitution_rate \u2264 10%) was met by both arms (8.77% and 8.79%). The edit is established and ready to deploy. Today's allocation ($160 to ad_183 in scope_235) already reflects this winner and remains unchanged."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.61,
+  "input_tokens": 1234,
+  "output_tokens": 969,
+  "thinking_tokens": 0,
+  "total_tokens": 2203,
+  "attempts": 1,
+  "media": "",
+  "key": "eaf5d5a9bb52fa2ae55ea236",
+  "ts": "2026-12-13T08:30:08Z"
+ }
+}

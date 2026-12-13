@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Maintain the current $87 / $58 split across scope_1427 and scope_1428; the creative comparison is awaiting approval and cannot affect today's spend. Once approved, run the test below to settle whether retailer availability should appear before the festive montage.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test will provide the first evidence on whether leading with retailer availability (before the festive montage) lowers cost per fulfilled featured multipack order relative to the current ad_67 sequence.",
+  "control": "ad_67 as it runs today: video opens with the festive montage scene, then shows the retailer-availability on-screen text line 'Look for the featured Red Bull multipack at a participating retailer.' Caption: 'Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.' CTA: 'Learn more'.",
+  "treatment": "Same video as ad_67 but the retailer-availability on-screen text line is moved to appear before the festive montage scene. The line reads: 'Look for the featured Red Bull multipack at a participating retailer.' Caption first sentence changed to: 'Look for the featured Red Bull multipack at a participating retailer. Getting together over the holidays?' CTA: 'Learn more'.",
+  "changed_element": "The order/timing of the retailer-availability on-screen text line relative to the festive montage scene inside the played video window.",
+  "held_fixed": [
+   "CTA label ('Learn more')",
+   "Offer terms (featured Red Bull multipack, participating retailer)",
+   "Video footage and montage scene content",
+   "Brand tagline and overall video duration",
+   "Media type (video)",
+   "Caption text beyond the first sentence reorder"
+  ],
+  "success_rule": "Cost per fulfilled featured multipack order in the treatment arm is lower than the control arm's current $6.77 benchmark.",
+  "guardrail": "Stock-related cancellation rate in the treatment arm must remain at or below 8%.",
+  "citations": [
+   {
+    "source_id": "ad_67",
+    "supports": "Control ad copy, CTA, and current cost-per-outcome ($6.77) and cancellation rate (5.33%) baseline."
+   },
+   {
+    "source_id": "ad_68",
+    "supports": "Secondary eligible market benchmark ($10.16 per outcome, 4.88% cancellation rate) confirming scope_1428 allocation."
+   },
+   {
+    "source_id": "ad_70",
+    "supports": "Excluded candidate (13.04% cancellation rate) confirming it cannot be used as a control or treatment base."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.49,
+  "input_tokens": 1424,
+  "output_tokens": 559,
+  "thinking_tokens": 0,
+  "total_tokens": 1983,
+  "attempts": 1,
+  "media": "",
+  "key": "d054ecc6b314e28ceeaba124",
+  "ts": "2026-12-13T08:34:29Z"
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "case_id": "case_196",
+ "request": {
+  "case_id": "case_196",
+  "campaign_id": "campaign_18",
+  "question": "Review the A/B report for fulfilled first grocery orders. Can the team apply the proposed creative edit in Atlanta before the next flight? Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-04",
+  "decision_deadline": "2026-07-08",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_170",
+   "scope_id": "scope_198",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_632"
+   ],
+   "spend": 673.5,
+   "outcome_reports": [
+    "outcome-report_1320"
+   ],
+   "outcomes": 132,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_725"
+   ],
+   "sec": [
+    48,
+    528
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.19599109131403117,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_81",
+   "scope_id": "scope_198",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_631"
+   ],
+   "spend": 673.5,
+   "outcome_reports": [
+    "outcome-report_1318"
+   ],
+   "outcomes": 78,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_724"
+   ],
+   "sec": [
+    60,
+    678
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.11581291759465479,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_82",
+   "scope_id": "scope_199",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_633"
+   ],
+   "spend": 572.52,
+   "outcome_reports": [
+    "outcome-report_1322"
+   ],
+   "outcomes": 162,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_726"
+   ],
+   "sec": [
+    66,
+    720
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2829595472647244,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_82",
+   "scope_id": "scope_199",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_170",
+   "scope_id": "scope_198",
+   "usd": 160.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_170@scope_198: $160 stopped by budget",
+  "ad_81@scope_198: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_196"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_170\", \"element\": \"Opening line in ad copy\", \"proposed_change\": \"Keep the added opening line 'Check grocery delivery for your ZIP code before building a basket.' as the lead sentence. This variant outperformed the control on cost_per_outcome ($5.10 vs $8.63, \\u221240.9%) with substitution_rate 9.09% within the \\u226410% limit.\", \"reference\": \"ab-test_196: arm_02 (ad_170) $5.10/outcome vs arm_01 (ad_81) $8.63/outcome; both substitution rates \\u226410%\", \"source_id\": \"ab-test_196\", \"support\": \"established\", \"support_note\": \"Completed A/B test ab-test_196 varied exactly the opening line. Ad_170 (with added line) beat ad_81 (control) on the primary metric (cost_per_outcome) by 40.9% and met the secondary limit (substitution_rate 9.09% \\u2264 10%). Same market (Atlanta), same audience, same spend, same media, same CTA.\"}, {\"ad_variant_id\": \"ad_81\", \"element\": \"Opening line in ad copy\", \"proposed_change\": \"Add the opening line 'Check grocery delivery for your ZIP code before building a basket.' to match ad_170's copy, or retire ad_81 in favor of ad_170.\", \"reference\": \"ab-test_196: ad_81 lacked the opening line and produced $8.63/outcome vs ad_170's $5.10/outcome\", \"source_id\": \"ab-test_196\", \"support\": \"established\", \"support_note\": \"The test directly compared ad_81 (no opening line) against ad_170 (with opening line). The only copy difference was the added opening sentence, and ad_170 won on cost_per_outcome with substitution_rate within limits.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_170\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Check grocery delivery for your ZIP code before building a basket.\", \"source_id\": \"ad_170\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"Yes, the team can apply the proposed creative edit in Atlanta before the next flight. The completed A/B test (ab-test_196) in Atlanta isolated the addition of the opening line 'Check grocery delivery for your ZIP code before building a basket.' as the sole varied element. Ad_170 (with the line) delivered 132 outcomes at $5.10 each vs ad_81's 78 outcomes at $8.63 each\\u2014a 40.9% cost reduction per fulfilled first grocery order\\u2014with substitution_rate 9.09% comfortably within the \\u226410% secondary limit. The evidence is established and directly applicable to Atlanta. No further test is needed; the team should proceed with ad_170's copy in the next Atlanta flight.\"}}"
+ ]
+}

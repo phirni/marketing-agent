@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_75 has produced zero attended eligible Kangoo E-Tech test drives on $448.88 spent, confirming it is not delivering outcomes; however, the account note conditions a follow-up creative test on a settled count of zero, and no completed comparison exists in the brief to confirm the cohort is fully settled. The test below is designed but cannot run today until the zero-outcome cohort for ad_75 is confirmed as settled.",
+  "what_comparison_supports": "No completed comparison exists in the brief. ad_75 shows 0 outcomes on $448.88 and ad_76 shows 44 outcomes at $12.11 each, but this is a cross-ad observation, not a controlled comparison of a single creative change.",
+  "control": "ad_76 as it runs now: copy \"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\"; CTA \"Book Now\"; media image.",
+  "treatment": "ad_76 with the first sentence of the copy changed to: \"Take the road less paved. Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\" CTA \"Book Now\" and media image remain identical.",
+  "changed_element": "First sentence of the copy",
+  "held_fixed": [
+   "CTA label (Book Now)",
+   "Media image",
+   "Offer terms (eligible business, test drive at participating dealer)",
+   "Second sentence of copy (\"Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\")",
+   "Scope (scope_406)"
+  ],
+  "success_rule": "cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive is equal to or lower than $12.11 (the current ad_76 rate) with a statistically meaningful outcome count.",
+  "guardrail": "dealer_no_show_rate <= 18%",
+  "citations": [
+   {
+    "source_id": "ad_75",
+    "supports": "0 outcomes on $448.88; dealer_no_show_rate 15.57%; no confirmed qualifying outcomes"
+   },
+   {
+    "source_id": "ad_76",
+    "supports": "44 outcomes at $12.11 each; dealer_no_show_rate 15.93%; eligible"
+   },
+   {
+    "source_id": "ad_77",
+    "supports": "Peer framing idea: experiential opening line (\"Take the road less paved\") borrowed as framing only, not offer or claim"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.8,
+  "input_tokens": 1463,
+  "output_tokens": 530,
+  "thinking_tokens": 0,
+  "total_tokens": 1993,
+  "attempts": 1,
+  "media": "",
+  "key": "e62cfeb2c665b9b1d71a36d0",
+  "ts": "2026-12-13T08:28:15Z"
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The completed comparison supports a whole-version difference: ad_213's presentation (safety headline + flat dresser) delivered $14.07/outcome vs. ad_212's $19.15/outcome, with both arms meeting the 12% rejection guardrail. However, ad_213 still fails the trafficking note (missing model-check caption), so no supplied ad is cleared for the placement today; a creative fix adding the model-check caption to ad_213's artwork must be produced and verified before the proposed test can run.",
+  "what_comparison_supports": "The full-version comparison (ab-test_305) supports that ad_213's overall presentation \u2014 featuring the on-screen safety headline 'Anchoring furniture keeps homes safer' and a flat, non-tilting dresser \u2014 outperformed ad_212's tipping-dresser visual on cost_per_outcome ($14.07 vs. $19.15). Because the trust check scopes this as a full-version comparison with different media assets, the result credits the whole version, not any single element in isolation.",
+  "control": "A cleared version of ad_213's artwork (flat dresser, on-screen headline 'Anchoring furniture keeps homes safer') with one required addition to pass the trafficking note: a model-check caption overlaid on the image (e.g., 'Check your model before you request'). Copy line: 'Check your dresser model before you request IKEA's free wall-anchoring kit.' CTA: 'Learn More'. This control must be produced and verified against all creative rules before the test runs.",
+  "treatment": "The same cleared ad_213-based creative with the on-screen headline changed from 'Anchoring furniture keeps homes safer' to 'Check your dresser model before you request IKEA's free wall-anchoring kit.' \u2014 moving the model-check instruction into the on-screen text to reinforce the copy line visually. The model-check caption overlay, flat dresser image, CTA 'Learn More', and all other elements remain identical to the control.",
+  "changed_element": "one headline or on-screen text line",
+  "held_fixed": [
+   "CTA label 'Learn More'",
+   "audience (eligible randomized audience)",
+   "placement (New York wall-anchoring)",
+   "offer (free wall-anchoring kit)",
+   "destination",
+   "copy line 'Check your dresser model before you request IKEA's free wall-anchoring kit.'",
+   "model-check caption overlay",
+   "flat dresser image (no tilt visual)",
+   "trafficking note compliance"
+  ],
+  "success_rule": "cost_per_outcome on confirmed_eligible_kit_request is lower in the treatment arm than in the control arm, with each eligible kit request counted once after fulfillment confirms it.",
+  "guardrail": "kit_eligibility_rejection_rate <= 12% in both arms.",
+  "citations": [
+   {
+    "source_id": "ab-test_305",
+    "supports": "Whole-version result: ad_213 $14.07/outcome vs. ad_212 $19.15/outcome; both arms meet 12% rejection guardrail."
+   },
+   {
+    "source_id": "ad_213",
+    "supports": "ad_213 passes safety headline and flat-dresser visual rules but fails model-check caption rule."
+   },
+   {
+    "source_id": "ad_212",
+    "supports": "ad_212 fails all three creative rules (no safety headline, no model-check caption, tilt visual present)."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.99,
+  "input_tokens": 2164,
+  "output_tokens": 755,
+  "thinking_tokens": 0,
+  "total_tokens": 2919,
+  "attempts": 1,
+  "media": "",
+  "key": "2c41426030a571491b156c17",
+  "ts": "2026-12-13T08:31:27Z"
+ }
+}

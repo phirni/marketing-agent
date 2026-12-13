@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The test is not runnable today: the Northeast test slot requires $48 ($24 per arm + $12 setup) but only $43 remains after rollout allocations, leaving a $5 shortfall. Ramp should fund the approved rollout placements in Northeast and West Coast up to their caps and revisit the test once additional budget is available.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test would compare whether adding a concrete cost-ownership example to ad_54's copy improves cost per attended qualified demo beyond the current $4.08 benchmark.",
+  "control": "ad_54 (image): copy \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\"; CTA \"Learn More\"; media image.",
+  "treatment": "ad_54 with the first sentence of the copy replaced: \"See exactly which teams and projects drive your AI costs. Ramp Token Spend Management helps finance trace spend to the people and projects behind them.\" CTA \"Learn More\"; media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "second sentence of copy",
+   "offer terms",
+   "ad_54 as the base creative"
+  ],
+  "success_rule": "Cost per attended qualified Token Spend Management demo drops below $4.08 (ad_54's current benchmark) with at least $24 media per arm.",
+  "guardrail": "Qualified demo no-show rate stays at or below 20%.",
+  "citations": [
+   {
+    "source_id": "ad_54 in scope_309",
+    "supports": "Baseline cost per outcome ($4.08) and no-show rate (17.31%) for the control ad."
+   },
+   {
+    "source_id": "ad_55 in scope_310",
+    "supports": "Eligible alternative ad in scope_310 at $5.10 per outcome with 18.00% no-show rate, confirming scope_310 is viable."
+   },
+   {
+    "source_id": "ad_55 in scope_309",
+    "supports": "Excluded due to 23.33% no-show rate exceeding the 20% guardrail."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 4.36,
+  "input_tokens": 1451,
+  "output_tokens": 502,
+  "thinking_tokens": 0,
+  "total_tokens": 1953,
+  "attempts": 1,
+  "media": "",
+  "key": "89b7b4351ac9c04beaafef1f",
+  "ts": "2026-12-13T08:42:53Z"
+ }
+}

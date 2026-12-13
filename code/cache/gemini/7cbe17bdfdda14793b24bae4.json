@@ -1,0 +1,56 @@
+{
+ "response": {
+  "test_needed": "optional",
+  "decision_today": "Keep ad_67 in scope_1111 at $145 \u2014 it delivers a lower cost per fulfilled featured multipack order ($5.58 vs $7.18) and a well-below-threshold stock-related cancellation rate (4.44% vs 6.38%). The delivery_2004 benchmark is not usable because its outcome metric (landing engaged sessions) differs from the client's primary metric (fulfilled featured multipack orders). If the buyer wants to explore further cost-per-order gains, an optional A/B test on the first caption sentence is available but not urgent given the current allocation's strong performance.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The delivery_2004 reference extract cannot serve as a benchmark because its outcome metric is landing_engaged_session / landing_page_session, not the client's fulfilled_featured_multipack_order. The only evidence available is the candidate-level comparison: ad_67 outperforms ad_68 on both cost per outcome ($5.58 vs $7.18) and stock-related cancellation rate (4.44% vs 6.38%), but this is a whole-version comparison and cannot isolate which element drives the difference.",
+  "control": "ad_67 in scope_1111: video with copy \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\"; CTA \"Learn more\".",
+  "treatment": "ad_67 in scope_1111 with the first sentence of the caption changed to: \"Picking up drinks for the weekend? Look for the featured Red Bull multipack at a participating retailer.\" \u2014 all other elements (second sentence, CTA, media, video) remain identical to the control.",
+  "changed_element": "the first sentence of the caption",
+  "held_fixed": [
+   "second sentence of the caption",
+   "CTA label (Learn more)",
+   "media type (video)",
+   "ad_67 video creative and scene order",
+   "scope_1111 targeting",
+   "allocation amount ($145)"
+  ],
+  "success_rule": "Cost per fulfilled featured multipack order in the treatment arm is at least 10% lower than the control arm's cost per fulfilled featured multipack order, measured over a period sufficient to reach statistical significance on the primary metric.",
+  "guardrail": "Stock-related cancellation rate in the treatment arm must remain at or below 8%.",
+  "citations": [
+   {
+    "source_id": "ad_67",
+    "supports": "Control ad copy, CTA, and media type; candidate performance data ($5.58/outcome, 4.44% cancellation rate)."
+   },
+   {
+    "source_id": "ad_68",
+    "supports": "Comparison candidate showing higher cost per outcome ($7.18) and higher cancellation rate (6.38%); its first sentence provides the alternative framing tested in the treatment."
+   },
+   {
+    "source_id": "delivery_2004",
+    "supports": "Reference extract confirmed as non-usable benchmark \u2014 outcome metric is landing_engaged_session, not fulfilled_featured_multipack_order."
+   },
+   {
+    "source_id": "outcome-report_4210",
+    "supports": "Confirms delivery_2004 outcome is landing_engaged_session (322), not the client's primary metric."
+   },
+   {
+    "source_id": "outcome-report_4211",
+    "supports": "Confirms delivery_2004 denominator is landing_page_session (9492), further establishing metric mismatch."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.95,
+  "input_tokens": 1441,
+  "output_tokens": 757,
+  "thinking_tokens": 0,
+  "total_tokens": 2198,
+  "attempts": 1,
+  "media": "",
+  "key": "7cbe17bdfdda14793b24bae4",
+  "ts": "2026-12-13T08:26:39Z"
+ }
+}

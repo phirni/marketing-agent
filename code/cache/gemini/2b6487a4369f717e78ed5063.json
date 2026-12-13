@@ -1,0 +1,59 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_145",
+    "element": "Opening copy line",
+    "proposed_change": "Adopt ad_145's opening line 'Check holiday pickup availability for this Apple Watch before you order.' as the new creative for the Twin Cities flight. This edit produced 154 net fulfilled featured Apple units vs. 91 for the control (+69%) at identical spend ($814.87), reducing cost per outcome from $8.95 to $5.29.",
+    "reference": "ab-test_128: arm_02 (ad_145) delivered 154 qualifying outcomes at $5.29 each vs. arm_01 (ad_09) 91 outcomes at $8.95 each, same spend, same audience, same placement.",
+    "source_id": "ab-test_128",
+    "support": "hypothesis",
+    "support_note": "The primary metric (net fulfilled featured Apple units) strongly favors ad_145, but the secondary limit (late_gift_fulfillment_rate \u2264 6%) is pending for ad_145 at cutoff. A completed comparison must confirm the secondary metric before the edit can be applied with established support. Test: run ad_145 in Twin Cities for the next flight and measure late_gift_fulfillment_rate; if \u2264 6%, the edit is established."
+   },
+   {
+    "ad_variant_id": "ad_09",
+    "element": "Opening copy line",
+    "proposed_change": "Add the pickup-availability opening line from ad_145 ('Check holiday pickup availability for this Apple Watch before you order.') to the current ad_09 copy. The control copy opens directly with the product name and offer; the test showed that leading with a practical pickup-availability hook increases net fulfilled units.",
+    "reference": "ad_09 copy begins 'Apple Watch Series 12. Buy now & save 5%\u2026'; ad_145 prepends 'Check holiday pickup availability for this Apple Watch before you order.'",
+    "source_id": "ab-test_128",
+    "support": "hypothesis",
+    "support_note": "Same as above\u2014primary metric result is strong but secondary metric (late_gift_fulfillment_rate) is pending for the variant. Confirm secondary metric \u2264 6% before applying."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_09 (control copy, no pickup-availability line) in Twin Cities",
+    "Arm B: ad_145 (copy with 'Check holiday pickup availability for this Apple Watch before you order.' prepended) in Twin Cities"
+   ],
+   "varied": [
+    "Opening copy line (presence of pickup-availability hook)"
+   ],
+   "held_fixed": [
+    "Audience eligibility (Holiday shoppers browsing Apple gifts at Target)",
+    "Platform and placement (Facebook feed)",
+    "Delivery dates",
+    "Media asset / image",
+    "Offer (save 5% with Target Circle Card)",
+    "CTA label (Shop Now)",
+    "Total arm spend",
+    "Body copy (original text after opening line)"
+   ],
+   "decision_rule": "Adopt ad_145 copy if net fulfilled featured Apple units are higher than ad_09 AND late_gift_fulfillment_rate \u2264 6%. If late_gift_fulfillment_rate exceeds 6%, retain ad_09 copy regardless of volume gain."
+  },
+  "answer_note": "The team cannot yet apply the proposed creative edit in Twin Cities before the next flight. The A/B test (ab-test_128) shows ad_145 (with the pickup-availability opening line) delivered 69% more net fulfilled featured Apple units (154 vs. 91) at the same spend, but the secondary metric\u2014late_gift_fulfillment_rate \u2264 6%\u2014is still pending for ad_145 at the cutoff date. Until that secondary metric is confirmed, the edit cannot be approved under the stated decision criteria. Recommended action: wait for the late_gift_fulfillment_rate data to finalize; if it lands at or below 6%, apply the ad_145 copy immediately for the next flight."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.3,
+  "input_tokens": 1289,
+  "output_tokens": 973,
+  "thinking_tokens": 0,
+  "total_tokens": 2262,
+  "attempts": 1,
+  "media": "",
+  "key": "2b6487a4369f717e78ed5063",
+  "ts": "2026-12-13T08:27:20Z"
+ }
+}

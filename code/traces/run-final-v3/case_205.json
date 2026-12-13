@@ -1,0 +1,145 @@
+{
+ "case_id": "case_205",
+ "request": {
+  "case_id": "case_205",
+  "campaign_id": "campaign_14",
+  "question": "How should we split $140 across the two approved markets for eligible attributed first app opens? Say whether the proposed creative comparison should affect today\u2019s spend. The draft creative question is \u2018would explaining the first session more plainly improve verified opens?\u2019 The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-15",
+  "decision_deadline": "2026-09-17",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "5"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_164",
+   "scope_id": "scope_1392",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2392"
+   ],
+   "spend": 860.97,
+   "outcome_reports": [
+    "outcome-report_5020"
+   ],
+   "outcomes": 363,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2403"
+   ],
+   "sec": [
+    45,
+    470
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": false,
+   "efficiency": 0.42161747796090454,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_63",
+   "scope_id": "scope_1392",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": "ad-limit_510",
+   "pair_cap": 85.0,
+   "deliveries": [
+    "delivery_2390"
+   ],
+   "spend": 860.97,
+   "outcome_reports": [
+    "outcome-report_5016"
+   ],
+   "outcomes": 275,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2401"
+   ],
+   "sec": [
+    18,
+    642
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3194071802734125,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_64",
+   "scope_id": "scope_1393",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": "ad-limit_511",
+   "pair_cap": 80.0,
+   "deliveries": [
+    "delivery_2391"
+   ],
+   "spend": 860.97,
+   "outcome_reports": [
+    "outcome-report_5018"
+   ],
+   "outcomes": 198,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2402"
+   ],
+   "sec": [
+    15,
+    565
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.22997316979685703,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_164",
+   "scope_id": "scope_1392",
+   "why": "secondary metric misses the limit"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_63",
+   "scope_id": "scope_1392",
+   "usd": 85.0,
+   "reason": "stopped by ad limit ad-limit_510",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_64",
+   "scope_id": "scope_1393",
+   "usd": 55.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_63@scope_1392: $85 stopped by ad limit ad-limit_510",
+  "ad_64@scope_1393: $55 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_63\", \"B: ad_63 with would explaining the first session more plainly improve verified opens\"], \"varied\": [\"would explaining the first session more plainly improve verified opens\"], \"held_fixed\": [\"audience (designated area A Eligible adults viewing the lineup guide for a fir)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per eligible attributed first app open falls and install eligibility rejection rate stays <= 5%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Maintain the current $85/$55 split across ad_63 and ad_64; the creative comparison is awaiting approval and should not affect today's spend. Once approved, run the test below to determine whether a plainer first-session explanation lowers cost per eligible attributed first app open.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The test will provide the first evidence on whether rewriting the first sentence of ad_63's copy to explain the first session more plainly improves cost_per_outcome on eligible attributed first app opens relative to the current copy.\", \"control\": \"ad_63 as it runs today: copy \\\"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\\\"; CTA \\\"Install Now\\\"; media image.\", \"treatment\": \"ad_63 with the first sentence of the copy replaced. New copy: \\\"Your first session in the DraftKings fantasy app walks you through building a lineup step by step. Eligible adults can open the DraftKings fantasy app and explore the format.\\\" CTA \\\"Install Now\\\" and media image unchanged.\", \"changed_element\": \"First sentence of the copy\", \"held_fixed\": [\"CTA label (Install Now)\", \"Media image\", \"Second sentence of copy\", \"Offer terms\", \"Target market (scope_1392)\"], \"success_rule\": \"Treatment achieves a lower cost_per_outcome on eligible attributed first app open than the control over the test period.\", \"guardrail\": \"install_eligibility_rejection_rate for the treatment must remain at or below 5%.\", \"citations\": [{\"source_id\": \"ad_63\", \"supports\": \"Control ad copy, CTA, and current performance baseline ($3.13 per outcome, 2.80% rejection rate).\"}, {\"source_id\": \"ad_64\", \"supports\": \"Peer ad uses a plainer first-session framing (\\\"see what the first session looks like\\\") and is eligible, informing the treatment direction.\"}, {\"source_id\": \"ad_164\", \"supports\": \"Excluded candidate; its 9.57% rejection rate illustrates the guardrail risk if copy attracts ineligible installs.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "case_id": "case_625",
+ "request": {
+  "case_id": "case_625",
+  "campaign_id": "campaign_17",
+  "question": "We need to book the Renault dealer-calendar placement in Greater London today. Compare the copy and artwork of both apparently eligible units to the signed conditions. Which one can be reserved, and what exact cue belongs in future dealer-calendar artwork? Count one attended test drive in the featured electric trim per eligible business.",
+  "as_of": "2026-04-24",
+  "decision_deadline": "2026-04-28",
+  "budget_usd": "155",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "18"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_75",
+   "scope_id": "scope_1375",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": "ad-limit_695",
+   "pair_cap": 155.0,
+   "deliveries": [
+    "delivery_2366"
+   ],
+   "spend": 376.3,
+   "outcome_reports": [
+    "outcome-report_4968"
+   ],
+   "outcomes": 60,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2377"
+   ],
+   "sec": [
+    35,
+    250
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.15944724953494552,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_76",
+   "scope_id": "scope_1375",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": "ad-limit_692",
+   "pair_cap": 128.0,
+   "deliveries": [
+    "delivery_2367"
+   ],
+   "spend": 376.3,
+   "outcome_reports": [
+    "outcome-report_4970"
+   ],
+   "outcomes": 60,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2378"
+   ],
+   "sec": [
+    29,
+    203
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.15944724953494552,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_169",
+   "scope_id": "scope_1376",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2368"
+   ],
+   "spend": 425.55,
+   "outcome_reports": [
+    "outcome-report_4972"
+   ],
+   "outcomes": 90,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2379"
+   ],
+   "sec": [
+    85,
+    530
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.21149101163200562,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_75",
+   "scope_id": "scope_1375",
+   "why": "creative rule fails: cta_equals 'Book Now' -> fail (served CTA is 'Learn More'); visual_present 'exact E-Tech Electric trim visible in the artwork itself' -> fail (The van in the artwork has a visible exhaust pipe on the rear side, indicating it is a combustion model, not the E-Tech Electric trim.); text_anywhere 'parti"
+  },
+  {
+   "ad_id": "ad_169",
+   "scope_id": "scope_1376",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_76",
+   "scope_id": "scope_1375",
+   "usd": 128.0,
+   "reason": "stopped by ad limit ad-limit_692",
+   "projected": null
+  }
+ ],
+ "unallocated": 27.0,
+ "blockers": [
+  "ad_76@scope_1375: $128 stopped by ad limit ad-limit_692"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {
+  "ad_75@scope_1375": {
+   "status": "verified_fail",
+   "window": null,
+   "checks": [
+    {
+     "source": "ad-limit_695",
+     "rule": "This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.",
+     "check": {
+      "id": "c1",
+      "kind": "cta_equals",
+      "target": "Book Now",
+      "window": "played",
+      "value": "Book Now"
+     },
+     "result": "fail",
+     "evidence": "served CTA is 'Learn More'",
+     "method": "python"
+    },
+    {
+     "source": "ad-limit_695",
+     "rule": "This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_present",
+      "target": "exact E-Tech Electric trim visible in the artwork itself",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The van in the artwork has a visible exhaust pipe on the rear side, indicating it is a combustion model, not the E-Tech Electric trim.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_695",
+     "rule": "This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.",
+     "check": {
+      "id": "c3",
+      "kind": "text_anywhere",
+      "target": "participating-dealer invitation",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "Neither the ad copy nor the on-screen text mentions participating dealers or an invitation to a specific dealer location.",
+     "method": "gemini:C"
+    }
+   ]
+  },
+  "ad_76@scope_1375": {
+   "status": "verified_pass",
+   "window": null,
+   "checks": [
+    {
+     "source": "ad-limit_692",
+     "rule": "This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.",
+     "check": {
+      "id": "c1",
+      "kind": "cta_equals",
+      "target": "Book Now",
+      "window": "played",
+      "value": "Book Now"
+     },
+     "result": "pass",
+     "evidence": "served CTA is 'Book Now'",
+     "method": "python"
+    },
+    {
+     "source": "ad-limit_692",
+     "rule": "This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_present",
+      "target": "exact E-Tech Electric trim visible in the artwork itself",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The text 'RENAULT KANGOO E-TECH ELECTRIC' is displayed on the image above the vehicle.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_692",
+     "rule": "This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.",
+     "check": {
+      "id": "c3",
+      "kind": "text_anywhere",
+      "target": "participating-dealer invitation",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The ad copy explicitly mentions booking with a 'participating Renault dealer'.",
+     "method": "gemini:C"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_76\", \"element\": \"CTA\", \"proposed_change\": \"Keep CTA as 'Book Now' \\u2014 it is the only CTA that passes the creative rule and ad_76 is the eligible unit.\", \"reference\": \"ad_76 served CTA is 'Book Now' -> pass\", \"source_id\": \"ad-limit_692\", \"support\": \"hypothesis\", \"support_note\": \"Completed comparison: ad_75 with 'Learn More' failed the CTA rule; ad_76 with 'Book Now' passed. ad_76 is the only eligible unit. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_76\", \"element\": \"Artwork / visual\", \"proposed_change\": \"Keep artwork showing 'RENAULT KANGOO E-TECH ELECTRIC' text above the vehicle \\u2014 this satisfies the exact E-Tech Electric trim visibility rule.\", \"reference\": \"ad_76 visual_present pass: text 'RENAULT KANGOO E-TECH ELECTRIC' displayed on image above vehicle\", \"source_id\": \"ad-limit_692\", \"support\": \"hypothesis\", \"support_note\": \"Completed comparison: ad_75 artwork showed a combustion model (visible exhaust pipe) and failed; ad_76 artwork passed. This is the cue that belongs in future dealer-calendar artwork. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_76\", \"element\": \"Copy \\u2014 participating-dealer invitation\", \"proposed_change\": \"Keep copy referencing 'participating Renault dealer' \\u2014 it satisfies the participating-dealer invitation rule.\", \"reference\": \"ad_76 text_anywhere pass: copy explicitly mentions booking with a 'participating Renault dealer'\", \"source_id\": \"ad-limit_692\", \"support\": \"hypothesis\", \"support_note\": \"Completed comparison: ad_75 lacked any participating-dealer mention and failed; ad_76 included it and passed. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_75\", \"element\": \"CTA\", \"proposed_change\": \"Change CTA from 'Learn More' to 'Book Now' to meet the creative rule.\", \"reference\": \"ad_75 served CTA is 'Learn More' -> fail\", \"source_id\": \"ad-limit_695\", \"support\": \"hypothesis\", \"support_note\": \"Direct comparison: ad_76 with 'Book Now' passed the same rule. Changing CTA alone would fix this failure. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_76\", \"element\": \"Book Now\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"served CTA is 'Book Now'\", \"source_id\": \"ad-limit_692\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [], \"answer_note\": \"Only ad_76 can be reserved for the Renault dealer-calendar placement in Greater London. It passes all three creative rules (CTA = 'Book Now', E-Tech Electric trim visible in artwork, participating-dealer invitation in copy). ad_75 fails all three. The exact cue that belongs in future dealer-calendar artwork is: display 'RENAULT KANGOO E-TECH ELECTRIC' text above the vehicle image so the exact E-Tech Electric trim is unambiguously visible (source: ad-limit_692 visual_present pass on ad_76). ad_76's dealer_no_show_rate is 14.29%, within the 18% secondary limit. Cost per outcome is $6.27. Counting one attended test drive in the featured electric trim per eligible business: ad_76 is the sole eligible unit, yielding 1 attended eligible test drive. No test is needed \\u2014 the comparison between ad_75 and ad_76 already establishes which creative elements work.\"}}"
+ ]
+}

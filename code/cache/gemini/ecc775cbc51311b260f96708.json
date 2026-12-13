@@ -1,0 +1,55 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Scale ad_201 to the full $150 allocation today; it is the only eligible version and delivers $9.94 per outcome vs. $13.45 for ad_200. The completed trial establishes a whole-version difference (different creative presentations and played windows), not a single-element effect. A follow-up A/B test on one creative edit within ad_201 is proposed below.",
+  "what_comparison_supports": "The completed comparison (ab-test_192) is a full-version comparison: ad_201 and ad_200 show different presentations and played windows (31.70\u201335.80 s vs. 0.40\u20134.40 s). It supports a whole-version conclusion \u2014 ad_201 achieves $9.94/outcome vs. $13.45/outcome for ad_200 \u2014 but no single element (copy, scene order, CTA) can be credited. Both arms meet the return-rate guardrail (6.35% and 6.67%, both \u2264 10%). ad_200 also fails the creative rule requiring a side-on profile camera angle (shot log shows three_quarter throughout).",
+  "control": "ad_201 as it runs today: video with copy \"See how JBL Soundgear Clips sit on the ear during an everyday workout.\", CTA \"Shop now\", played window 31.70\u201335.80 s showing side-profile shots of a woman in a pink top running with a visible blue open-ear clip.",
+  "treatment": "ad_201 with one change: replace the first sentence of the caption with \"Open ears, full sound \u2014 see how JBL Soundgear Clips stay put on a run.\" All other elements (video, CTA \"Shop now\", placement, audience, offer, destination) remain identical.",
+  "changed_element": "The first sentence of the caption (copy line).",
+  "held_fixed": [
+   "CTA label 'Shop now'",
+   "Video creative and played window",
+   "Placement (California open-ear)",
+   "Audience",
+   "Offer terms",
+   "Destination URL",
+   "Blue open-ear clip visible on ear (ad-limit_826)",
+   "Side-on profile camera angle (ad-limit_826)",
+   "Person moving on screen (ad-limit_826)"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_soundgear_clips_order is at least 15% lower in the treatment arm than in the control arm (i.e., \u2264 $8.45 vs. $9.94 baseline).",
+  "guardrail": "eligible_soundgear_clips_return_rate \u2264 10% in both arms.",
+  "citations": [
+   {
+    "source_id": "ad_201",
+    "supports": "Eligible version; $9.94/outcome; return rate 6.35%; passes all creative rules including side-profile angle at 33.45\u201335.20 s."
+   },
+   {
+    "source_id": "ad_200",
+    "supports": "Fails creative rule (three_quarter angle, not side-on profile); $13.45/outcome; return rate 6.67%."
+   },
+   {
+    "source_id": "ab-test_192",
+    "supports": "Full-version comparison; assignment clean; supports whole-version difference only."
+   },
+   {
+    "source_id": "ad-limit_826",
+    "supports": "Requires side-on profile camera angle, blue open-ear clip visible, and a moving person \u2014 all must remain in any edit."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.12,
+  "input_tokens": 2610,
+  "output_tokens": 783,
+  "thinking_tokens": 0,
+  "total_tokens": 3393,
+  "attempts": 1,
+  "media": "",
+  "key": "ecc775cbc51311b260f96708",
+  "ts": "2026-12-13T08:28:32Z"
+ }
+}

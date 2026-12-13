@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "No completed comparison exists in the brief, so no prior result settles the question. Run the test below to see whether a peer-inspired framing of the first caption sentence lowers cost per retained eligible Soundgear Clips order versus the current ad_117 copy.",
+  "what_comparison_supports": "Nothing yet \u2014 no completed comparison is available in the brief. The peer delivery_2203 (Anker soundcore) provides engagement and order data but is not a benchmark for the client's retained_eligible_soundgear_clips_order metric.",
+  "control": "ad_117: copy \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\"; CTA \"Shop now\"; media video.",
+  "treatment": "ad_117 with one change to the first sentence of the caption: \"Open-ear and on-trend. Take a closer look at the fit of JBL Soundgear Clips.\"; CTA \"Shop now\"; media video unchanged.",
+  "changed_element": "First sentence of the caption changed from \"Curious what open-ear clips look like on?\" to \"Open-ear and on-trend.\"",
+  "held_fixed": [
+   "CTA (Shop now)",
+   "media type (video)",
+   "second sentence of caption (Take a closer look at the fit of JBL Soundgear Clips.)",
+   "product (JBL Soundgear Clips)",
+   "offer terms"
+  ],
+  "success_rule": "Cost per retained_eligible_soundgear_clips_order on the treatment is lower than the $4.72 baseline from ad_117.",
+  "guardrail": "eligible_soundgear_clips_return_rate on the treatment stays at or below 10%.",
+  "citations": [
+   {
+    "source_id": "delivery_2203",
+    "supports": "Peer ad ad_122 (Anker soundcore) uses a style/lifestyle framing ('Open-ear and on-trend' from ad_119) as inspiration for the treatment's first-sentence framing."
+   },
+   {
+    "source_id": "ad_117",
+    "supports": "Control ad copy and current cost-per-outcome baseline ($4.72)."
+   },
+   {
+    "source_id": "ad_119",
+    "supports": "Peer framing 'Open-ear and on-trend' borrowed as a style-first opening line for the treatment."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.15,
+  "input_tokens": 1813,
+  "output_tokens": 511,
+  "thinking_tokens": 0,
+  "total_tokens": 2324,
+  "attempts": 1,
+  "media": "",
+  "key": "edbca64f7221f3b0c6ec6b03",
+  "ts": "2026-12-13T08:32:20Z"
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_215 is the rollout-ready creative at $7.04 per outcome with a 5.97% invalid-estimate rate (well under the 8% guardrail) and passes the light-silver-finish visual rule; it should go live today. The completed comparison (ab-test_454) is a full-version comparison \u2014 it credits the whole ad_215 presentation over ad_214, not any single element \u2014 so a controlled single-element test is still warranted to isolate which copy or framing change drives further cost-per-outcome improvement.",
+  "what_comparison_supports": "ab-test_454 is a full-version comparison (different media assets, different played windows). It supports that the ad_215 presentation as a whole outperforms ad_214 on cost_per_outcome ($7.04 vs. $9.51) while both arms meet the invalid_estimate_rate guardrail (5.97% and 4.76%, both \u2264 8%). No single element within the creative can be credited from this comparison.",
+  "control": "ad_215 as it runs today: copy 'Check your current phone model and condition for an eligible trade-in estimate.'; CTA 'Check trade-in value'; media image showing a light silver iPhone on the left. No changes.",
+  "treatment": "ad_215 with one change: replace the first sentence of the copy with 'Get an instant trade-in estimate for your current iPhone.' CTA, media image (light silver iPhone render), audience, placement, offer, and destination all remain identical to ad_215.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label 'Check trade-in value'",
+   "media image (light silver iPhone render satisfying ad-limit_910)",
+   "audience (eligible randomized cohort)",
+   "placement (California trade-in)",
+   "offer terms",
+   "destination URL",
+   "delivery dates"
+  ],
+  "success_rule": "cost_per_outcome on first_completed_eligible_trade_in_estimate is at least 10% lower in the treatment arm than in the control arm",
+  "guardrail": "invalid_estimate_rate \u2264 8% in the treatment arm",
+  "citations": [
+   {
+    "source_id": "ad_215",
+    "supports": "Control creative: $7.04 per outcome, 5.97% invalid-estimate rate, passes ad-limit_910 visual rule"
+   },
+   {
+    "source_id": "ad_214",
+    "supports": "Comparison arm: $9.51 per outcome, 4.76% invalid-estimate rate, fails ad-limit_909 visual rule (black device, no light silver finish)"
+   },
+   {
+    "source_id": "ab-test_454",
+    "supports": "Full-version comparison result; assignment clean; scope full_version \u2014 credits whole presentation, not individual elements"
+   },
+   {
+    "source_id": "ad-limit_910",
+    "supports": "ad_215 passes the light-silver-finish visual requirement"
+   },
+   {
+    "source_id": "ad-limit_909",
+    "supports": "ad_214 fails the light-silver-finish visual requirement"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 6.09,
+  "input_tokens": 1906,
+  "output_tokens": 683,
+  "thinking_tokens": 0,
+  "total_tokens": 2589,
+  "attempts": 1,
+  "media": "",
+  "key": "4ea6435e8c8271b5b6c52e2b",
+  "ts": "2026-12-13T08:36:17Z"
+ }
+}

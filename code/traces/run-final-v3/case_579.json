@@ -1,0 +1,180 @@
+{
+ "case_id": "case_579",
+ "request": {
+  "case_id": "case_579",
+  "campaign_id": "campaign_05",
+  "question": "Postman needs one guide placement for its US engineering audience. The two thumbnails look almost the same at a glance. Inspect their covers and the active handoff, explain the completed comparison, and propose a clean audience-message test. Credit the first successful delivery of the exact guide advertised to each eligible person. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-02-20",
+  "decision_deadline": "2026-02-23",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_210",
+   "scope_id": "scope_1342",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": "ad-limit_886",
+   "pair_cap": 140.0,
+   "deliveries": [
+    "delivery_2323"
+   ],
+   "spend": 558.46,
+   "outcome_reports": [
+    "outcome-report_5257"
+   ],
+   "outcomes": 92,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2339"
+   ],
+   "sec": [
+    17,
+    289
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.16473874583676537,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_211",
+   "scope_id": "scope_1342",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": "ad-limit_885",
+   "pair_cap": 140.0,
+   "deliveries": [
+    "delivery_2322"
+   ],
+   "spend": 558.46,
+   "outcome_reports": [
+    "outcome-report_5256"
+   ],
+   "outcomes": 68,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2338"
+   ],
+   "sec": [
+    20,
+    360
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12176342083587006,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_26",
+   "scope_id": "scope_1343",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2324"
+   ],
+   "spend": 466.15,
+   "outcome_reports": [
+    "outcome-report_4881"
+   ],
+   "outcomes": 125,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2340"
+   ],
+   "sec": [
+    40,
+    665
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.26815402767349567,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_26",
+   "scope_id": "scope_1343",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_210",
+   "scope_id": "scope_1342",
+   "usd": 140.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_210@scope_1342: $140 stopped by budget",
+  "ad_211@scope_1342: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_579"
+ ],
+ "creative": {
+  "ad_210@scope_1342": {
+   "status": "verified_pass",
+   "window": null,
+   "checks": [
+    {
+     "source": "ad-limit_886",
+     "rule": "The sponsor has cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork.",
+     "check": {
+      "id": "c1",
+      "kind": "onscreen_text_present",
+      "target": "edition name visible in the delivered artwork",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The edition name 'Platform Engineering for Financial Services' is clearly visible in the pixels on the guide cover.",
+     "method": "gemini:C"
+    }
+   ]
+  },
+  "ad_211@scope_1342": {
+   "status": "verified_pass",
+   "window": null,
+   "checks": [
+    {
+     "source": "ad-limit_885",
+     "rule": "The sponsor has cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork.",
+     "check": {
+      "id": "c1",
+      "kind": "onscreen_text_present",
+      "target": "edition name visible in the delivered artwork",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The edition name 'API Platform Engineering' is clearly visible in orange text on the guide cover.",
+     "method": "gemini:C"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_210\", \"B: ad_210 with clean audience-message\"], \"varied\": [\"clean audience-message\"], \"held_fixed\": [\"audience (United States Engineering managers planning an API governance re)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per unique confirmed intended guide download falls and failed guide delivery rate stays <= 8%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"The completed comparison ab-test_579 supports ad_210 as the stronger whole version at $6.07 per outcome vs $8.21, with both arms meeting the \\u22648% delivery guardrail; however, because the arms differed in edition, destination, and media asset (full_version scope), no single element can be credited. Launch ad_210 as the rollout-ready creative today and run the proposed audience-message test to isolate which copy angle drives the cost advantage. No price, slot, or date constraints are given, so make no cost or timing claim.\", \"what_comparison_supports\": \"The full-version comparison (ab-test_579) shows ad_210 delivered 92 outcomes at $6.07 each vs ad_211's 68 outcomes at $8.21 each, with both arms passing the \\u22648% failed-guide-delivery guardrail (5.88% and 5.56% respectively). Because the arms differed in advertised edition ('Platform Engineering for Financial Services' vs 'API Platform Engineering'), destination, and media asset, the result supports only a whole-version difference \\u2014 no single element (copy, image, or CTA) can be credited.\", \"control\": \"ad_210 as it runs today: copy 'Download the assigned Postman guide to managing API sprawl.', CTA 'Download', media image showing the 'Platform Engineering for Financial Services' guide cover.\", \"treatment\": \"ad_210 with one change: replace the first sentence of the copy with 'Download the assigned Postman guide to taming API sprawl across your platform.' \\u2014 shifting the audience message from a neutral task framing ('managing') to a pain-point framing ('taming \\u2026 across your platform') aimed at engineering leaders feeling sprawl pressure. All other elements remain identical to the control.\", \"changed_element\": \"first sentence of the copy (audience message)\", \"held_fixed\": [\"CTA label 'Download'\", \"media image (Platform Engineering for Financial Services guide cover)\", \"eligible randomized audience\", \"placement in scope_1342\", \"offer (assigned guide download)\", \"destination (Platform Engineering for Financial Services PDF)\", \"delivery dates and qualifying cohort\"], \"success_rule\": \"cost_per_outcome on unique_confirmed_intended_guide_download is lower for the treatment than for the control at statistical significance (p < 0.05).\", \"guardrail\": \"failed_guide_delivery_rate \\u2264 8% for the treatment arm.\", \"citations\": [{\"source_id\": \"ab-test_579\", \"supports\": \"Whole-version result: ad_210 $6.07/outcome (92 outcomes) vs ad_211 $8.21/outcome (68 outcomes); both arms meet \\u22648% delivery guardrail.\"}, {\"source_id\": \"ad_210\", \"supports\": \"Control creative: copy 'Download the assigned Postman guide to managing API sprawl.', CTA 'Download', image with 'Platform Engineering for Financial Services' edition name visible.\"}, {\"source_id\": \"ad_211\", \"supports\": \"Comparison arm: copy 'Download the assigned Postman guide to managing API sprawl.', CTA 'Download', image with 'API Platform Engineering' edition name visible in orange text.\"}, {\"source_id\": \"ad-limit_886\", \"supports\": \"Verified that ad_210's delivered artwork shows edition name 'Platform Engineering for Financial Services'.\"}, {\"source_id\": \"ad-limit_885\", \"supports\": \"Verified that ad_211's delivered artwork shows edition name 'API Platform Engineering'.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {\"ab-test_579\": {\"assignment_clean\": true, \"scope\": \"full_version\"}}, \"feasibility\": null}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_210\", \"element\": \"Guide cover image / edition artwork\", \"proposed_change\": \"Keep the 'Platform Engineering for Financial Services' cover artwork as the live creative. It delivered 92 outcomes at $6.07 each vs. ad_211's 68 at $8.21, a 26% cost advantage, with failed_guide_delivery_rate 5.88% within the 8% limit.\", \"reference\": \"ab-test_579 result: arm_02 (ad_210) $6.07/outcome, 5.88% failure rate; ad-limit_886 confirms edition name visible in pixels.\", \"source_id\": \"ab-test_579\", \"support\": \"hypothesis\", \"support_note\": \"Completed comparison ab-test_579 changed the presentation (different advertised PDF edition and destination). ad_210 won on the primary metric (cost_per_outcome $6.07 vs $8.21) while meeting the secondary limit (5.88% <= 8%). The single varied element was the guide edition/cover artwork and its destination. (Python: the comparison changed the whole version, so no single element is established.)\"}, {\"ad_variant_id\": \"ad_211\", \"element\": \"Guide cover image / edition artwork\", \"proposed_change\": \"Retire the 'API Platform Engineering' cover artwork. It cost $8.21 per outcome \\u2014 35% more expensive than ad_210 \\u2014 despite a slightly lower failure rate (5.56% vs 5.88%). The cover did not convert as efficiently.\", \"reference\": \"ab-test_579 result: arm_01 (ad_211) $8.21/outcome; ad-limit_885 confirms 'API Platform Engineering' in orange text on cover.\", \"source_id\": \"ab-test_579\", \"support\": \"hypothesis\", \"support_note\": \"Same completed comparison. ad_211 lost on the primary metric. The edition/cover was the changed element; its result does not support keeping it. (Python: the comparison changed the whole version, so no single element is established.)\"}, {\"ad_variant_id\": \"ad_210\", \"element\": \"Ad copy\", \"proposed_change\": \"Keep copy unchanged: \\\"Download the assigned Postman guide to managing API sprawl.\\\" Both arms used identical copy, so copy was not the varied element and cannot be credited or penalized. No evidence to change it.\", \"reference\": \"ADS section: ad_210 and ad_211 share identical copy and CTA.\", \"source_id\": \"ab-test_579\", \"support\": \"hypothesis\", \"support_note\": \"Copy was held fixed in the completed comparison, so no test isolates its effect. A future test varying copy while holding the winning cover fixed would establish whether copy drives incremental lift.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_210\", \"element\": \"edition name visible in the delivered artwork\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"The edition name 'Platform Engineering for Financial Services' is clearly visible in the pixels on the guide cover.\", \"source_id\": \"ad-limit_886\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [], \"answer_note\": \"COMPLETED COMPARISON (ab-test_579): The two ads shared identical copy (\\\"Download the assigned Postman guide to managing API sprawl.\\\") and CTA (\\\"Download\\\") but differed in the guide edition shown on the cover image and its destination. ad_210 displayed 'Platform Engineering for Financial Services' (confirmed visible in pixels per ad-limit_886); ad_211 displayed 'API Platform Engineering' in orange text (ad-limit_885). The handoff confirms different advertised PDF editions and destinations (delivery_2322 vs delivery_2323). Result: ad_210 won decisively \\u2014 92 outcomes at $6.07 each vs. 68 at $8.21 \\u2014 a 26% cost-per-outcome advantage, with both arms meeting the \\u22648% failed_guide_delivery_rate limit (5.88% and 5.56% respectively). CREDIT: ad_210 (delivery_2323) is credited with the first successful delivery of the exact guide advertised to each eligible person. WHAT CAN GO LIVE TODAY: ad_210's creative (Platform Engineering for Financial Services cover, current copy, Download CTA) is rollout-ready at the current $140 allocation in scope_1342. The proposed follow-up A/B test isolates ad copy as the single varied element on top of the winning cover to see if copy refinements can further reduce cost_per_outcome while keeping failed_guide_delivery_rate \\u2264 8%.\"}}"
+ ]
+}

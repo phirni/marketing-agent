@@ -1,0 +1,57 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Reserve the full $145 on ad_196 in scope_1122 \u2014 it is the only compliance-eligible creative (ad_197 fails the 'Same phones proposition visible' rule at 7.20\u201311.60s). The completed comparison shows ad_197 at $23.07/outcome vs ad_196 at $31.57/outcome, but this is a full-version difference (CTA, presentation, and played window all differ), so no single element can be credited; the $8.50 gap is suggestive but not attributable. Launch the follow-up test below to isolate one element on the rollout-ready ad_196 creative.",
+  "what_comparison_supports": "The full-version comparison (ab-test_127) shows ad_197 delivered 26 outcomes at $23.07 each vs ad_196's 19 outcomes at $31.57 each, with both arms meeting the \u226410% transfer-failure guardrail (6.45% vs 7.35%). Because the arms differ in CTA label, on-screen presentation, and played window simultaneously, this result supports only a whole-version difference \u2014 no single element (CTA, scene order, or copy) can be credited. Additionally, ad_197 is compliance-excluded, so it cannot go live regardless of performance.",
+  "control": "ad_196 as currently running: video with on-screen text 'Same phones.' visible throughout 1.70\u20135.40s, caption 'Check which of your household's unlocked phones qualify before transferring four lines.', CTA 'Learn More'.",
+  "treatment": "ad_196 with one change: replace the first sentence of the caption with 'Four lines. Same phones. Check which qualify before you transfer.' \u2014 keeping the video, on-screen text, CTA 'Learn More', audience, placement, offer, and destination identical.",
+  "changed_element": "First sentence of the caption (replaced with a shorter, benefit-forward opener that leads with the four-line and same-phones proposition before the action cue).",
+  "held_fixed": [
+   "CTA label 'Learn More'",
+   "video creative and on-screen text 'Same phones.'",
+   "audience (eligible randomized cohort)",
+   "placement (Dallas\u2013Fort Worth four-line)",
+   "offer terms (four eligible lines active, ports complete within seven days of ad click)",
+   "destination",
+   "spend level ($145)"
+  ],
+  "success_rule": "cost_per_outcome on four_distinct_lines_active_and_ports_complete drops below $31.57 (the ad_196 baseline) with statistical significance at the account's standard threshold.",
+  "guardrail": "number_transfer_failure_rate must remain \u2264 10%.",
+  "citations": [
+   {
+    "source_id": "ad_196",
+    "supports": "Baseline cost_per_outcome $31.57, transfer_failure_rate 7.35%, verified_pass on all creative rules including 'Same phones proposition visible' at 1.70\u20135.40s."
+   },
+   {
+    "source_id": "ad_197",
+    "supports": "Higher outcome count (26) and lower cost_per_outcome ($23.07) but excluded for failing 'Same phones proposition visible' rule \u2014 on-screen text at 7.20\u201311.60s shows only pricing copy without the unlocked-phones proposition."
+   },
+   {
+    "source_id": "ab-test_127",
+    "supports": "Full-version comparison result: ad_197 outperforms ad_196 on cost_per_outcome ($23.07 vs $31.57) but scope is full_version \u2014 CTA, presentation, and played window all differ, so no single element is credited."
+   },
+   {
+    "source_id": "video-segment_532",
+    "supports": "ad_196 mid-segment (2.88\u20134.33s) drives the highest CTA clicks (59) relative to plays, suggesting the 'Same phones.' on-screen text lands during this window."
+   },
+   {
+    "source_id": "video-segment_535",
+    "supports": "ad_197 mid-segment (8.61\u201310.32s) drives the highest CTA clicks (66) in that creative, indicating strong engagement in the later window despite compliance failure."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.24,
+  "input_tokens": 2422,
+  "output_tokens": 960,
+  "thinking_tokens": 0,
+  "total_tokens": 3382,
+  "attempts": 1,
+  "media": "",
+  "key": "58f8e3f6e677b42ded7c9182",
+  "ts": "2026-12-13T08:27:08Z"
+ }
+}

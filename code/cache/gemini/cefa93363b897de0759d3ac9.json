@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The delivery_1963 benchmark is not usable because its outcome metric is outbound_click, not first_confirmed_two_channel_cross_post, so it cannot serve as a reference for this client's objective. Spend the $135 on ad_58 (current best at $4.14/outcome) and run a copy test on the first sentence to see if a stronger opening can lower cost per confirmed two-channel cross-post while keeping publication failure rate at or below 12%.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract (delivery_1963) reports outbound_click as its outcome, which does not match the client's primary metric of first_confirmed_two_channel_cross_post, so it provides no usable benchmark for this objective.",
+  "control": "ad_58 copy: \"Schedule a test post\\nOpen on the calendar\"; CTA \"Schedule a test post\"; text only.",
+  "treatment": "ad_58 copy: \"Get your first two-channel cross-post confirmed\\nOpen on the calendar\"; CTA \"Schedule a test post\"; text only.",
+  "changed_element": "the first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Schedule a test post)",
+   "second line of copy (Open on the calendar)",
+   "media (none, text only)",
+   "ad placement (scope_1082)",
+   "spend allocation ($135)"
+  ],
+  "success_rule": "cost_per_outcome on first_confirmed_two_channel_cross_post is lower for the treatment than for the control at statistical significance.",
+  "guardrail": "two_channel_publication_failure_rate <= 12% for the treatment arm.",
+  "citations": [
+   {
+    "source_id": "delivery_1963",
+    "supports": "Reference extract outcome is outbound_click (1415 clicks), not first_confirmed_two_channel_cross_post, so benchmark is not usable."
+   },
+   {
+    "source_id": "outcome-report_4126",
+    "supports": "Confirms reporting window 2026-03-04 through 2026-03-10 and that the metric is paid outbound clicks."
+   },
+   {
+    "source_id": "ad_58",
+    "supports": "Current best performer at $4.14 per outcome with 10.42% publication failure rate; serves as control."
+   },
+   {
+    "source_id": "ad_61",
+    "supports": "Secondary candidate at $5.64 per outcome; not selected as control because ad_58 is cheaper per outcome."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.54,
+  "input_tokens": 1378,
+  "output_tokens": 553,
+  "thinking_tokens": 0,
+  "total_tokens": 1931,
+  "attempts": 1,
+  "media": "",
+  "key": "cefa93363b897de0759d3ac9",
+  "ts": "2026-12-13T08:25:20Z"
+ }
+}

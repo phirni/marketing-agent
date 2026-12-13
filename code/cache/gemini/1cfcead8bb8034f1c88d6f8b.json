@@ -1,0 +1,65 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_63",
+    "element": "copy \u2014 Battle Royale naming",
+    "proposed_change": "Keep as-is. Copy 'Want to see how Battle Royale works?' explicitly names Battle Royale and passes the theme_match rule.",
+    "reference": "Creative observation: theme_match 'Battle Royale first-session explainer' -> pass",
+    "source_id": "case_257",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_63 passes the placement rule while ad_64 fails. The element (Battle Royale naming in copy) is the exact differentiator and the result supports keeping it."
+   },
+   {
+    "ad_variant_id": "ad_63",
+    "element": "media image \u2014 'INTRODUCING BATTLE ROYALE' visual",
+    "proposed_change": "Keep visible. The image detail 'INTRODUCING BATTLE ROYALE' reinforces the first-session explainer theme and contributes to placement approval.",
+    "reference": "Creative observation: 'The image displays INTRODUCING BATTLE ROYALE'",
+    "source_id": "case_257",
+    "support": "established",
+    "support_note": "The image element was directly observed and cited in the passing theme_match determination. Removing it would risk failing the placement rule."
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "element": "media image \u2014 '$50,000' prize contest / lineup screenshot",
+    "proposed_change": "Do not fund. Image promotes a '$50,000' prize contest with a lineup screenshot, failing the Battle Royale first-session explainer requirement.",
+    "reference": "Creative observation: theme_match -> fail",
+    "source_id": "case_257",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_64 fails the placement rule. No edit to this creative is recommended because the brief does not contain a completed test of a revised ad_64."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_63 as-is \u2014 copy 'Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.'",
+    "Arm B (plain-language): ad_63 with copy revised to 'Want to see how Battle Royale works? Your first session walks you through building a lineup step by step. Eligible adults can open the DraftKings fantasy app and explore the format.'"
+   ],
+   "varied": [
+    "ad copy body text \u2014 add a plain-language sentence explaining what happens in the first session (e.g., 'Your first session walks you through building a lineup step by step.')"
+   ],
+   "held_fixed": [
+    "CTA ('Install Now')",
+    "media image ('INTRODUCING BATTLE ROYALE')",
+    "placement (scope_1192)",
+    "Battle Royale naming in copy",
+    "audience targeting"
+   ],
+   "decision_rule": "Primary: Arm B must achieve cost_per_outcome on eligible_attributed_first_app_open at or below $7.75 (ad_63 current benchmark). Secondary: install_eligibility_rejection_rate must remain \u2264 5% in both arms. If Arm B meets the primary metric and secondary limit, adopt Arm B copy; otherwise retain Arm A."
+  },
+  "answer_note": "Fund ad_63 in scope_1192 \u2014 it is the only eligible creative. Keep visible: (1) the copy line 'Want to see how Battle Royale works?' and (2) the image detail 'INTRODUCING BATTLE ROYALE'. Both are cited in the passing theme_match observation (source_id: case_257). ad_64 is excluded because its '$50,000' prize-contest image and generic 'first session' copy fail the Battle Royale first-session explainer rule. Current cost_per_outcome is $7.75 with a 1.67% rejection rate (well under the 5% limit). Whether a plainer explanation of the first session would improve verified opens is untested; the proposed A/B test above would establish it by adding one plain-language sentence while holding all other elements fixed."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.5,
+  "input_tokens": 1108,
+  "output_tokens": 991,
+  "thinking_tokens": 0,
+  "total_tokens": 2099,
+  "attempts": 1,
+  "media": "",
+  "key": "1cfcead8bb8034f1c88d6f8b",
+  "ts": "2026-12-13T08:30:14Z"
+ }
+}

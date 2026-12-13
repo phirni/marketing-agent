@@ -1,0 +1,182 @@
+{
+ "case_id": "case_242",
+ "request": {
+  "case_id": "case_242",
+  "campaign_id": "campaign_21",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Does moving the first-order cue earlier reduce low-intent installs? Placement approval requires the shipped creative to use early-access drop wording and visual. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-16",
+  "decision_deadline": "2026-10-20",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_97",
+   "scope_id": "scope_1188",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2110"
+   ],
+   "spend": 567.63,
+   "outcome_reports": [
+    "outcome-report_4433"
+   ],
+   "outcomes": 133,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2158"
+   ],
+   "sec": [
+    28,
+    378
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.23430755950178814,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_98",
+   "scope_id": "scope_1188",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2111"
+   ],
+   "spend": 567.63,
+   "outcome_reports": [
+    "outcome-report_4435"
+   ],
+   "outcomes": 133,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2159"
+   ],
+   "sec": [
+    24,
+    342
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.23430755950178814,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_99",
+   "scope_id": "scope_1189",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2112"
+   ],
+   "spend": 691.32,
+   "outcome_reports": [
+    "outcome-report_4437"
+   ],
+   "outcomes": 175,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2160"
+   ],
+   "sec": [
+    45,
+    621
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2531389226407452,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_98",
+   "scope_id": "scope_1188",
+   "why": "creative rule fails: theme_match 'early-access drop wording and visual' -> fail (Copy mentions 'browse what\u2019s available' but lacks any reference to 'early-access' or 'drops'. (side-by-side comparison))"
+  },
+  {
+   "ad_id": "ad_99",
+   "scope_id": "scope_1189",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_97",
+   "scope_id": "scope_1188",
+   "usd": 130.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_97@scope_1188: $130 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {
+  "ad_97@scope_1188": {
+   "status": "verified_pass",
+   "window": null,
+   "checks": [
+    {
+     "source": "case_242",
+     "rule": "The shipped creative must use early-access drop wording and visual.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "early-access drop wording and visual",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "Copy explicitly states 'Looking for early-access drops?' which directly matches the required early-access drop wording. (side-by-side comparison)",
+     "method": "gemini:C"
+    }
+   ]
+  },
+  "ad_98@scope_1188": {
+   "status": "verified_fail",
+   "window": null,
+   "checks": [
+    {
+     "source": "case_242",
+     "rule": "The shipped creative must use early-access drop wording and visual.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "early-access drop wording and visual",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "Copy mentions 'browse what\u2019s available' but lacks any reference to 'early-access' or 'drops'. (side-by-side comparison)",
+     "method": "gemini:C"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_97\", \"element\": \"copy\", \"proposed_change\": \"Keep as-is. Copy 'Looking for early-access drops? Check what's available in the PUMA app before placing your first order.' passes the placement creative rule and delivers the best cost_per_outcome ($4.27) while staying under the 10% uninstall ceiling (7.41%).\", \"reference\": \"ad_97 copy; verified_pass observation; 133 outcomes on $567.63; seven_day_uninstall_rate 7.41%\", \"source_id\": \"ad_97\", \"support\": \"hypothesis\", \"support_note\": \"No completed comparison in the brief varied copy placement of the early-access cue within ad_97. The brief confirms ad_97 is the only eligible ad and meets both metrics, but does not isolate whether moving the cue earlier (vs. current position) reduces low-intent installs. A test is needed to establish this.\"}, {\"ad_variant_id\": \"ad_98\", \"element\": \"copy\", \"proposed_change\": \"Do not fund. Copy 'Shopping PUMA on your phone? Open the app to browse what's available and place your first app order.' fails the required early-access drop wording and visual rule. Cannot be placed regardless of performance.\", \"reference\": \"verified_fail observation: 'Copy mentions browse what's available but lacks any reference to early-access or drops.'\", \"source_id\": \"ad_98\", \"support\": \"hypothesis\", \"support_note\": \"Side-by-side comparison confirmed ad_98 fails the creative rule. Excluded from placement review regardless of cost_per_outcome parity with ad_97. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_97\", \"element\": \"early-access drop wording and visual\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"Copy explicitly states 'Looking for early-access drops?' which directly matches the required early-access drop wording. \", \"source_id\": \"case_242\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [], \"answer_note\": \"Fund ad_97 in scope_1188 \\u2014 it is the only eligible ad (passes early-access drop wording and visual rule; $4.27 cost_per_outcome; 7.41% seven_day_uninstall_rate under 10% ceiling). Keep visible: the exact copy 'Looking for early-access drops? Check what's available in the PUMA app before placing your first order.' and the CTA 'Install Now' with its media image. ad_98 is excluded because its copy lacks any reference to 'early-access' or 'drops' (verified_fail). Regarding whether moving the first-order cue earlier reduces low-intent installs: the brief contains no completed comparison that varied cue position, so this remains a hypothesis. The proposed test above would establish it.\"}}"
+ ]
+}

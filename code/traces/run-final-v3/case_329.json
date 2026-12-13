@@ -1,0 +1,138 @@
+{
+ "case_id": "case_329",
+ "request": {
+  "case_id": "case_329",
+  "campaign_id": "campaign_16",
+  "question": "The client asks why parlour directions taps and the final result disagree. Where should the next $150 go? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-21",
+  "decision_deadline": "2026-05-23",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_493",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1066"
+   ],
+   "spend": 335.76,
+   "outcome_reports": [
+    "outcome-report_2209"
+   ],
+   "outcomes": 120,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1135"
+   ],
+   "sec": [
+    26,
+    325
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.35739814152966404,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_71",
+   "scope_id": "scope_494",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1067"
+   ],
+   "spend": 335.76,
+   "outcome_reports": [
+    "outcome-report_2211"
+   ],
+   "outcomes": 84,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1136"
+   ],
+   "sec": [
+    30,
+    450
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.25017869907076484,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_495",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1068"
+   ],
+   "spend": 335.76,
+   "outcome_reports": [
+    "outcome-report_2214"
+   ],
+   "outcomes": 150,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1137"
+   ],
+   "sec": [
+    42,
+    594
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.44674767691208006,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_495",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_493",
+   "usd": 150.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_72@scope_493: $150 stopped by budget",
+  "ad_71@scope_494: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}"
+ ]
+}

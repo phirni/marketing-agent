@@ -1,0 +1,53 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Scale ad_214 to the full $155 allocation in scope_1108; it is the only eligible creative and delivers $9.51/outcome with a 4.76% invalid-estimate rate well under the 8% guardrail. Launch the follow-up A/B test below to explore whether a tighter crop on the dark device can improve conversion without violating the visual rules.",
+  "what_comparison_supports": "The completed comparison (ab-test_93) is a full-version comparison between two different media assets (ad_214 with a dark/black device vs. ad_215 with a silver front-and-back render). It supports a whole-version difference: ad_215 achieved $7.04/outcome vs. ad_214's $9.51/outcome, but ad_215 fails the creative rule requiring a dark device and prohibiting a silver-device front-and-back render. Because the scope is full_version, no single element (copy, CTA, crop) can be credited for the performance gap; the difference is attributable to the overall presentation change.",
+  "control": "ad_214 as it runs today: copy 'Check your current phone model and condition for an eligible trade-in estimate.', CTA 'Check trade-in value', media image showing a black smartphone with black back panel and black camera module (verified pass on ad-limit_903).",
+  "treatment": "ad_214 with one change: tighten the crop/framing of the product image to a close-up of the dark device's back camera module (retaining the black color that passes the dark-device rule), while keeping the copy line 'Check your current phone model and condition for an eligible trade-in estimate.' and CTA 'Check trade-in value' identical.",
+  "changed_element": "crop/framing of the product",
+  "held_fixed": [
+   "CTA label 'Check trade-in value'",
+   "copy line 'Check your current phone model and condition for an eligible trade-in estimate.'",
+   "audience (eligible randomized audience)",
+   "placement (California trade-in placement, scope_1108)",
+   "offer terms",
+   "destination",
+   "dark-device visual requirement (ad-limit_903)"
+  ],
+  "success_rule": "cost_per_outcome on first_completed_eligible_trade_in_estimate is lower for the treatment (tighter crop) than for the control (current ad_214 crop) at statistical significance.",
+  "guardrail": "invalid_estimate_rate <= 8% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_214",
+    "supports": "Current rollout-ready creative: dark device passes ad-limit_903 visual_present 'dark device' and visual_absent 'silver-device front-and-back render'; 74 outcomes at $9.51 each; invalid_estimate_rate 4.76%."
+   },
+   {
+    "source_id": "ad_215",
+    "supports": "Excluded creative: fails ad-limit_904 visual_present 'dark device' (devices are white/silver) and visual_absent 'silver-device front-and-back render' (silver device shows both back and front simultaneously); 100 outcomes at $7.04 each but ineligible."
+   },
+   {
+    "source_id": "ab-test_93",
+    "supports": "Completed full-version comparison: arm_01 (ad_214, delivery_1998) $9.51/outcome vs. arm_02 (ad_215, delivery_1999) $7.04/outcome; both arms meet invalid_estimate_rate guardrail; scope is full_version so no single element can be credited."
+   },
+   {
+    "source_id": "ad-limit_903",
+    "supports": "Creative rule applied to ad_214: dark device present (black back panel, black camera module) and no silver-device front-and-back render."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.41,
+  "input_tokens": 1945,
+  "output_tokens": 836,
+  "thinking_tokens": 0,
+  "total_tokens": 2781,
+  "attempts": 1,
+  "media": "",
+  "key": "3a165fb081f5eaf03a3239fa",
+  "ts": "2026-12-13T08:26:34Z"
+ }
+}

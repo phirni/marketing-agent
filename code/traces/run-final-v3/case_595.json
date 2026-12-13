@@ -1,0 +1,177 @@
+{
+ "case_id": "case_595",
+ "request": {
+  "case_id": "case_595",
+  "campaign_id": "campaign_16",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would showing the correct parlour name first reduce location errors? Placement approval requires the shipped creative to use Panchvati, Nashik parlour wording and storefront creative. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-21",
+  "decision_deadline": "2026-05-23",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_71",
+   "scope_id": "scope_1355",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2339"
+   ],
+   "spend": 249.36,
+   "outcome_reports": [
+    "outcome-report_4912"
+   ],
+   "outcomes": 48,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2353"
+   ],
+   "sec": [
+    12,
+    156
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.19249278152069296,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_1356",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2340"
+   ],
+   "spend": 249.36,
+   "outcome_reports": [
+    "outcome-report_4914"
+   ],
+   "outcomes": 48,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2354"
+   ],
+   "sec": [
+    12,
+    150
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.19249278152069296,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_73",
+   "scope_id": "scope_1357",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2341"
+   ],
+   "spend": 288.9,
+   "outcome_reports": [
+    "outcome-report_4916"
+   ],
+   "outcomes": 66,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2355"
+   ],
+   "sec": [
+    27,
+    378
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.22845275181723781,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_71",
+   "scope_id": "scope_1355",
+   "why": "creative rule fails: theme_match 'Panchvati, Nashik parlour wording and storefront creative' -> fail (The address on the image is 'MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA', which is not Panchvati, Nashik. (side-by-side comparison))"
+  },
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_1356",
+   "why": "creative rule fails: theme_match 'Panchvati, Nashik parlour wording and storefront creative' -> fail (The address on the image is 'VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA', which is not Panchvati, Nashik. (side-by-side comparison))"
+  },
+  {
+   "ad_id": "ad_73",
+   "scope_id": "scope_1357",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [],
+ "unallocated": 150.0,
+ "blockers": [],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {
+  "ad_71@scope_1355": {
+   "status": "verified_fail",
+   "window": null,
+   "checks": [
+    {
+     "source": "case_595",
+     "rule": "The shipped creative must use Panchvati, Nashik parlour wording and storefront creative.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "Panchvati, Nashik parlour wording and storefront creative",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The address on the image is 'MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA', which is not Panchvati, Nashik. (side-by-side comparison)",
+     "method": "gemini:C"
+    }
+   ]
+  },
+  "ad_72@scope_1356": {
+   "status": "verified_fail",
+   "window": null,
+   "checks": [
+    {
+     "source": "case_595",
+     "rule": "The shipped creative must use Panchvati, Nashik parlour wording and storefront creative.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "Panchvati, Nashik parlour wording and storefront creative",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The address on the image is 'VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA', which is not Panchvati, Nashik. (side-by-side comparison)",
+     "method": "gemini:C"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_71\", \"element\": \"media_image\", \"proposed_change\": \"Replace Sambhajinagar storefront image with a verified Panchvati, Nashik storefront photo. The current image shows 'MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA' which fails the placement creative rule.\", \"reference\": \"Creative observation: theme_match fail \\u2014 address on image is Sambhajinagar, not Panchvati, Nashik.\", \"source_id\": \"ad_71\", \"support\": \"hypothesis\", \"support_note\": \"No completed comparison exists that swapped only the image while keeping copy constant. A/B test needed: same copy, two images (current vs. Panchvati storefront) to isolate image effect on cost_per_outcome.\"}, {\"ad_variant_id\": \"ad_72\", \"element\": \"copy\", \"proposed_change\": \"Rewrite copy to include 'Panchvati, Nashik' parlour wording (e.g., 'In Panchvati, Nashik? Visit the Amul Scooping Parlour\\u2026') instead of 'Near a participating Amul parlour in Parbhani?' which references the wrong city.\", \"reference\": \"ad_72 copy references Parbhani; placement approval requires Panchvati, Nashik wording.\", \"source_id\": \"ad_72\", \"support\": \"hypothesis\", \"support_note\": \"No completed comparison tested copy location wording as the sole variable. A/B test needed: same image, two copy variants (Parbhani vs. Panchvati, Nashik) to measure effect on cost_per_outcome and invalid_campaign_code_rate.\"}, {\"ad_variant_id\": \"ad_71\", \"element\": \"copy\", \"proposed_change\": \"Keep copy as-is: 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' \\u2014 this already satisfies the Panchvati, Nashik wording requirement.\", \"reference\": \"ad_71 copy explicitly names Panchvati, Nashik parlour.\", \"source_id\": \"ad_71\", \"support\": \"hypothesis\", \"support_note\": \"The copy text itself meets the theme_match wording requirement; only the image fails. No change needed to copy. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}], \"test\": null, \"source\": \"model\", \"template\": [], \"notes\": [], \"answer_note\": \"Neither ad_71 nor ad_72 can be funded today \\u2014 both fail the creative rule requiring Panchvati, Nashik parlour wording and storefront creative. ad_71's copy already names Panchvati, Nashik correctly but its image shows a Sambhajinagar address; ad_72 fails on both copy (references Parbhani) and image (Parbhani address). To answer the question about whether showing the correct parlour name first reduces location errors: no completed comparison in this brief isolates that variable, so it remains a hypothesis. The proposed test above would establish whether swapping ad_71's image to a Panchvati, Nashik storefront (keeping copy fixed) lowers cost_per_outcome while keeping invalid_campaign_code_rate at or below 10%. Until a compliant creative exists, the $150 remains unallocated.\"}}"
+ ]
+}

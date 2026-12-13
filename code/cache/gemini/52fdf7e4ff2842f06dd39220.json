@@ -1,0 +1,58 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Release the full $120 to ad_217 (Telugu, verified_pass) today \u2014 it is the only eligible creative and the completed comparison (ab-test_455) shows the English ad_216 delivered a lower cost per outcome ($5.47 vs $7.38) but is disqualified on a creative-rule failure (copy_language body-copy fail), so it cannot go live. The follow-up test below isolates the first sentence of the Telugu copy to probe whether the opening hook drives the cost gap, pending a clean creative-rule pass on any variant.",
+  "what_comparison_supports": "The full-version comparison (ab-test_455) supports a whole-version difference: the English presentation (ad_216) achieved $5.47 per qualifying outcome vs $7.38 for the Telugu presentation (ad_217), a 26% cost advantage, with both arms meeting the delivery-failure guardrail (7.46% and 7.81% respectively). Because the trust check scopes this as a full-version comparison (different languages, different presentations), no single element \u2014 language, opening line, or CTA \u2014 can be credited in isolation. The English ad's creative-rule failure (ad-limit_921: copy_language body-copy fail) blocks its release, so the comparison tells us the Telugu ad is the only compliant option today but leaves open whether a copy tweak within the Telugu ad can close the cost gap.",
+  "control": "ad_217 as it runs today: Telugu body copy '\u0c2b\u0c4d\u0c32\u0c3f\u0c2a\u0c4d\u200c\u0c15\u0c3e\u0c30\u0c4d\u0c1f\u0c4d\u200c\u0c32\u0c4b \u0c15\u0c4a\u0c24\u0c4d\u0c24\u0c35\u0c3e\u0c30\u0c3e? \u0c2f\u0c3e\u0c2a\u0c4d\u200c\u0c32\u0c4b \u0c2e\u0c4a\u0c26\u0c1f\u0c3f \u0c06\u0c30\u0c4d\u0c21\u0c30\u0c4d \u0c06\u0c2b\u0c30\u0c4d \u0c1a\u0c42\u0c38\u0c3f, \u0c2e\u0c40 \u0c2a\u0c3f\u0c28\u0c4d\u200c\u0c15\u0c4b\u0c21\u0c4d\u200c\u0c15\u0c41 \u0c21\u0c46\u0c32\u0c3f\u0c35\u0c30\u0c40 \u0c05\u0c2f\u0c4d\u0c2f\u0c47 \u0c38\u0c4d\u0c1f\u0c48\u0c32\u0c4d\u0c38\u0c4d\u200c\u0c28\u0c41 \u0c0e\u0c02\u0c1a\u0c41\u0c15\u0c4b\u0c02\u0c21\u0c3f.'; CTA 'Shop Now'; media image; placement scope_1301.",
+  "treatment": "ad_217 with the first sentence of the Telugu copy replaced. New copy: '\u0c2e\u0c40 \u0c2a\u0c3f\u0c28\u0c4d\u200c\u0c15\u0c4b\u0c21\u0c4d\u200c\u0c15\u0c41 \u0c21\u0c46\u0c32\u0c3f\u0c35\u0c30\u0c40 \u0c05\u0c2f\u0c4d\u0c2f\u0c47 \u0c15\u0c4a\u0c24\u0c4d\u0c24 \u0c38\u0c4d\u0c1f\u0c48\u0c32\u0c4d\u0c38\u0c4d \u0c07\u0c15\u0c4d\u0c15\u0c21 \u0c09\u0c28\u0c4d\u0c28\u0c3e\u0c2f\u0c3f! \u0c2f\u0c3e\u0c2a\u0c4d\u200c\u0c32\u0c4b \u0c2e\u0c4a\u0c26\u0c1f\u0c3f \u0c06\u0c30\u0c4d\u0c21\u0c30\u0c4d \u0c06\u0c2b\u0c30\u0c4d \u0c1a\u0c42\u0c38\u0c3f \u0c37\u0c3e\u0c2a\u0c4d \u0c1a\u0c47\u0c2f\u0c02\u0c21\u0c3f.' (Translation: 'New styles delivered to your PIN code are here! Check the first-order offer in the app and shop.') \u2014 leads with the product/delivery benefit instead of the 'New to Flipkart?' question, then folds the offer mention into the second sentence. CTA remains 'Shop Now'; media image unchanged.",
+  "changed_element": "First sentence of the copy (opening hook reordered from question-first to benefit-first within the Telugu language).",
+  "held_fixed": [
+   "CTA label 'Shop Now'",
+   "Language (Telugu)",
+   "Placement (scope_1301)",
+   "Offer (first-order offer in the app)",
+   "Destination (app)",
+   "Media image",
+   "Audience (eligible randomized cohort)",
+   "Offer terms (eligibility, price, quantity unchanged)"
+  ],
+  "success_rule": "Cost per qualifying outcome (first_paid_delivered_eligible_app_order) for the treatment arm at or below $7.38 (the control's observed rate), demonstrating the copy reorder does not degrade \u2014 and ideally improves \u2014 efficiency over the current Telugu ad.",
+  "guardrail": "first_order_delivery_failure_rate <= 10% for the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ab-test_455",
+    "supports": "Completed full-version comparison: ad_216 $5.47/outcome (93 outcomes), ad_217 $7.38/outcome (69 outcomes); both arms meet delivery-failure guardrail; scope is full_version so no single element credited."
+   },
+   {
+    "source_id": "ad_217",
+    "supports": "Current rollout-ready creative: Telugu copy, CTA 'Shop Now', verified_pass on creative rules (ad-limit_922 copy_language pass, text_anywhere pass)."
+   },
+   {
+    "source_id": "ad_216",
+    "supports": "English variant with lower cost per outcome but verified_fail on creative rule ad-limit_921 (copy_language body-copy fail), blocking release."
+   },
+   {
+    "source_id": "ad_88",
+    "supports": "Peer framing idea: Meesho ad_88 leads with a benefit hook ('Prices too good to scroll away') before the offer \u2014 format borrowed, not offer or claim."
+   },
+   {
+    "source_id": "ad_91",
+    "supports": "Peer framing idea: Meesho ad_91 leads with a benefit statement ('Get up to 35% off') before the offer \u2014 format borrowed, not offer or claim."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 4.64,
+  "input_tokens": 2221,
+  "output_tokens": 1043,
+  "thinking_tokens": 0,
+  "total_tokens": 3264,
+  "attempts": 1,
+  "media": "",
+  "key": "52fdf7e4ff2842f06dd39220",
+  "ts": "2026-12-13T08:36:24Z"
+ }
+}

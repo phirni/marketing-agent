@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements (ad_54 in scope_307 $60, ad_55 in scope_308 $73) from mature evidence, then use the $63 unallocated balance to run a Northeast test slot ($48) comparing ad_54 against a treatment that adds a concrete cost-ownership example to the first sentence of copy. No completed comparison exists in the brief, so this is a fresh test.",
+  "what_comparison_supports": "No completed comparison exists; this test will establish whether a concrete cost-ownership example in the opening copy lowers cost per attended qualified demo relative to the current ad_54 copy.",
+  "control": "ad_54 (image): copy \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\"; CTA \"Learn More\"; media image.",
+  "treatment": "ad_54 (image) with the first sentence of copy changed to: \"Your engineering team spent $4,200 on AI tokens last sprint \u2014 can you trace it to the project? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\"; CTA \"Learn More\"; media image.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "second sentence of copy",
+   "offer terms",
+   "placement (Northeast test slot)"
+  ],
+  "success_rule": "Cost per attended qualified Token Spend Management demo is lower for the treatment than for the control at statistical significance.",
+  "guardrail": "Qualified demo no-show rate for the treatment must remain at or below 20%.",
+  "citations": [
+   {
+    "source_id": "ad_54 in scope_307",
+    "supports": "Control baseline: $4.08 per outcome, 17.31% no-show rate, eligible"
+   },
+   {
+    "source_id": "ad_55 in scope_308",
+    "supports": "Rollout allocation reference: $5.10 per outcome, 18.00% no-show rate, eligible"
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Northeast test slot costs $48 of $63 available, confirming the test is runnable today"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.93,
+  "input_tokens": 1463,
+  "output_tokens": 468,
+  "thinking_tokens": 0,
+  "total_tokens": 1931,
+  "attempts": 1,
+  "media": "",
+  "key": "0a476dce02c7a410f3287e1f",
+  "ts": "2026-12-13T08:28:21Z"
+ }
+}

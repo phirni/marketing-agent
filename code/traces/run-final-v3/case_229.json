@@ -1,0 +1,138 @@
+{
+ "case_id": "case_229",
+ "request": {
+  "case_id": "case_229",
+  "campaign_id": "campaign_04",
+  "question": "Can we use Lindt to set an engagement target for the next creative test? Which client spend still makes sense for confirmed free-gift claims? Use delivery_2096 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-13",
+  "decision_deadline": "2026-12-15",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_21",
+   "scope_id": "scope_1177",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2093"
+   ],
+   "spend": 1011.24,
+   "outcome_reports": [
+    "outcome-report_4397"
+   ],
+   "outcomes": 126,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2143"
+   ],
+   "sec": [
+    16,
+    400
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1245995016019936,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_23",
+   "scope_id": "scope_1177",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2094"
+   ],
+   "spend": 1011.24,
+   "outcome_reports": [
+    "outcome-report_4399"
+   ],
+   "outcomes": 90,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2144"
+   ],
+   "sec": [
+    27,
+    468
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.08899964400142399,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_23",
+   "scope_id": "scope_1178",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2095"
+   ],
+   "spend": 1190.97,
+   "outcome_reports": [
+    "outcome-report_4401"
+   ],
+   "outcomes": 216,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2145"
+   ],
+   "sec": [
+    54,
+    1026
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.18136476989344819,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_23",
+   "scope_id": "scope_1178",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_21",
+   "scope_id": "scope_1177",
+   "usd": 135.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_21@scope_1177: $135 stopped by budget",
+  "ad_23@scope_1177: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_21\", \"B: ad_21 with a line borrowing the peer's angle: \\u201c\\ud83c\\udf81\\ud83c\\udf6b Find something they'll love this Christmas.\\u201d\"], \"varied\": [\"first line of the copy (peer-inspired)\"], \"held_fixed\": [\"audience\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Set the target from the client's own control arm, not the peer extract. Switch to B only if cost per confirmed eligible gift claim falls and rejected eligible area claim rate stays <= 8% after both arms settle.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Keep ad_21 as the sole active creative at $135 in scope_1177; it delivers confirmed_eligible_gift_claims at $8.03 vs ad_23's $11.24 and its rejection rate (4.00%) is well inside the 8% guardrail. No completed comparison exists in the brief, so launch the test below to explore whether a concrete delivery cue can lower cost per confirmed gift claim further.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The trust check confirms this. ad_21 and ad_23 share identical copy and CTA but differ in cost-per-outcome ($8.03 vs $11.24); without a controlled comparison we cannot attribute the gap to any single element. The Lindt peer ad (ad_20) is not a benchmark\\u2014their outcome is engagement_interaction and fulfilled_paid_chocolate_gift_order, not confirmed_eligible_gift_claim (outcome-report_4403, outcome-report_4404).\", \"control\": \"ad_21 as it runs now: video with copy \\\"What if you could send a free gift, in secret, to someone special? Look out for a poster near you\\u2026\\\"; CTA \\\"Learn More\\\".\", \"treatment\": \"Same video and CTA \\\"Learn More\\\"; change the first sentence of the caption to: \\\"Your free gift bar is confirmed the moment we know it's headed to someone special.\\\" Inspired by Lindt ad_20's concrete delivery cue (\\\"delivered straight to their door\\\") which makes the outcome tangible and immediate.\", \"changed_element\": \"first sentence of the caption\", \"held_fixed\": [\"video creative\", \"CTA label (Learn More)\", \"second sentence of caption (Look out for a poster near you\\u2026)\", \"offer terms (free gift bar, eligibility, quantity)\", \"placement scope_1177\", \"daily budget $135\"], \"success_rule\": \"cost_per_outcome on confirmed_eligible_gift_claim drops below $8.03 (ad_21's current rate) with statistical confidence.\", \"guardrail\": \"rejected_eligible_area_claim_rate must remain at or below 8%.\", \"citations\": [{\"source_id\": \"ad_21\", \"supports\": \"Current best performer: $8.03 per confirmed_eligible_gift_claim, 4.00% rejection rate, eligible.\"}, {\"source_id\": \"ad_23\", \"supports\": \"Higher cost-per-outcome ($11.24) and higher rejection rate (5.77%) despite identical copy; not selected.\"}, {\"source_id\": \"ad_20\", \"supports\": \"Peer Lindt ad uses concrete delivery language (\\\"delivered straight to their door\\\") as the framing inspiration for the treatment caption change.\"}, {\"source_id\": \"outcome-report_4403\", \"supports\": \"Lindt engagement_interaction metric (1710) is not comparable to client's confirmed_eligible_gift_claim; benchmark unusable.\"}, {\"source_id\": \"outcome-report_4404\", \"supports\": \"Lindt fulfilled_paid_chocolate_gift_order (80) is a different outcome type; benchmark unusable.\"}, {\"source_id\": \"delivery_2096\", \"supports\": \"Reference extract confirming Lindt ad_20 copy, CTA, and delivery context used as peer inspiration source.\"}]}, \"violations\": [\"The treatment swaps in a different ad (ad_20); keep the control ad (ad_21) and change one element of it.\"]}, {\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Keep ad_21 live as the control; it already outperforms ad_23 on cost per confirmed gift claim ($8.03 vs $11.24) and sits well within the guardrail at 4.00% rejection rate. Launch a test that adds a concrete product-visual cue to ad_21's first caption sentence, inspired by Lindt's specificity about the gift arriving ready and wrapped (ad_20, delivery_2096), to see whether tangible detail lifts confirmed gift claims further.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The Lindt peer ad (ad_20, delivery_2096) is not a benchmark \\u2014 its outcome is engagement_interaction and fulfilled_paid_chocolate_gift_order, not the client's confirmed_eligible_gift_claim. It can only inspire a creative idea, not set a numeric target.\", \"control\": \"ad_21: video with copy \\\"What if you could send a free gift, in secret, to someone special? Look out for a poster near you\\u2026\\\"; CTA \\\"Learn More\\\".\", \"treatment\": \"ad_21 with the first sentence of the caption changed to: \\\"What if you could send a beautifully wrapped free gift, in secret, to someone special?\\\" \\u2014 the remaining copy, CTA, and video stay identical.\", \"changed_element\": \"First sentence of the caption: \\\"What if you could send a free gift, in secret, to someone special?\\\" becomes \\\"What if you could send a beautifully wrapped free gift, in secret, to someone special?\\\"\", \"held_fixed\": [\"CTA label (\\\"Learn More\\\")\", \"Video media\", \"Second sentence of copy (\\\"Look out for a poster near you\\u2026\\\")\", \"Offer terms (free gift, eligibility, quantity)\", \"Placement scope (scope_1177)\"], \"success_rule\": \"Cost per confirmed_eligible_gift_claim drops below $8.03 (ad_21's current rate) with statistical confidence.\", \"guardrail\": \"rejected_eligible_area_claim_rate must remain at or below 8%.\", \"citations\": [{\"source_id\": \"ad_20 (delivery_2096)\", \"supports\": \"Lindt's copy uses the concrete visual detail \\\"Beautifully wrapped gifts\\\" and \\\"Wrapped, ready and delivered straight to their door\\\" \\u2014 specificity about the gift's appearance that inspired adding \\\"beautifully wrapped\\\" to the client's caption.\"}, {\"source_id\": \"ad_21 in scope_1177\", \"supports\": \"Current control: $8.03 per confirmed_eligible_gift_claim, 4.00% rejection rate, eligible.\"}, {\"source_id\": \"ad_23 in scope_1177\", \"supports\": \"Comparison candidate: $11.24 per outcome, 5.77% rejection rate \\u2014 ad_21 is the stronger control.\"}, {\"source_id\": \"outcome-report_4403\", \"supports\": \"Lindt peer engagement_interaction metric (1710) \\u2014 confirms peer outcome type differs from client's confirmed_eligible_gift_claim; not usable as a benchmark.\"}]}, \"violations\": [\"Use the named reference extract delivery_2096 as the peer source and cite it.\"]}, {\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Keep ad_21 live at $135 in scope_1177; its $8.03 cost per confirmed eligible gift claim outperforms ad_23's $11.24, and its 4.00% rejected-eligible-area-claim rate is well under the 8% guardrail. No completed comparison exists for a creative change, so launch the test below to explore whether a delivery-specificity cue can lower cost per outcome further.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The only evidence is a whole-version difference between ad_21 and ad_23 (identical copy and CTA, different video), which supports ad_21's superior cost_per_outcome ($8.03 vs $11.24) but does not isolate any single creative element.\", \"control\": \"ad_21 as it runs today: video with copy \\\"What if you could send a free gift, in secret, to someone special? Look out for a poster near you\\u2026\\\" and CTA \\\"Learn More\\\".\", \"treatment\": \"Same video and CTA \\\"Learn More\\\" as ad_21, with one change to the first sentence of the caption: replace \\\"What if you could send a free gift, in secret, to someone special?\\\" with \\\"What if you could send a free gift, in secret, delivered straight to their door?\\\" \\u2014 adding a delivery-specificity cue inspired by the Lindt peer copy in delivery_2096 (\\\"delivered straight to their door\\\").\", \"changed_element\": \"First sentence of the caption\", \"held_fixed\": [\"video creative\", \"CTA label (Learn More)\", \"offer terms (free gift, eligibility, no price or quantity change)\", \"second sentence of caption (Look out for a poster near you\\u2026)\"], \"success_rule\": \"cost_per_outcome on confirmed_eligible_gift_claim drops below $8.03 (ad_21's current rate) with statistical confidence.\", \"guardrail\": \"rejected_eligible_area_claim_rate must remain at or below 8%.\", \"citations\": [{\"source_id\": \"delivery_2096\", \"supports\": \"Peer Lindt ad copy uses \\\"delivered straight to their door\\\" as a delivery-specificity cue; this framing is borrowed (not the offer or claim) to inspire the treatment caption change.\"}, {\"source_id\": \"ad_21\", \"supports\": \"Current control: $8.03 cost per confirmed_eligible_gift_claim, 4.00% rejected_eligible_area_claim_rate, eligible.\"}, {\"source_id\": \"ad_23\", \"supports\": \"Comparison ad at $11.24 cost per outcome; whole-version difference only, no single-element isolation.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

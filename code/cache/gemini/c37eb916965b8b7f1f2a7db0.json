@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_199",
+    "element": "Opening visual \u2014 group-chat problem frame",
+    "proposed_change": "Keep the 0.00\u20131.00s group-chat interface showing messages 'Anyone take my Thu close?' and 'Off Fri-Mon?' as the opening hook. This frame passed both visual_present and theme_match rules and anchors the awareness slot before the build-workflow transition.",
+    "reference": "ad-limit_807 pass: 'From 0.00 s to 1.00 s, a group chat interface is visible with messages like \"Anyone take my Thu close?\" and \"Off Fri-Mon?\"'",
+    "source_id": "ad_199",
+    "support": "established",
+    "support_note": "ab-test_126 compared ad_198 (scheduling dashboard, no group-chat visual) vs ad_199 (group-chat problem visible). ad_199 achieved $15.13/outcome vs $20.56 (26.4% lower cost_per_outcome) while meeting the secondary limit (6.45% \u2264 10%). The completed comparison changed the presentation and ad_199's version won on the primary metric."
+   },
+   {
+    "ad_variant_id": "ad_199",
+    "element": "Copy line",
+    "proposed_change": "Keep copy 'Build the assigned starter workflow, check that it works, and verify the URL after you publish.' \u2014 it is identical in both arms and the winning arm (ad_199) delivered the lower cost_per_outcome, so copy is not the differentiating factor but is validated in the winning context.",
+    "reference": "ad_199 copy: 'Build the assigned starter workflow, check that it works, and verify the URL after you publish.'",
+    "source_id": "ad_199",
+    "support": "established",
+    "support_note": "Both arms share identical copy; the completed comparison (ab-test_126) isolates the presentation/visual change. ad_199 won on cost_per_outcome with this copy, confirming it works in the winning creative context."
+   },
+   {
+    "ad_variant_id": "ad_198",
+    "element": "Opening visual \u2014 scheduling dashboard",
+    "proposed_change": "Do not go live. The scheduling-dashboard-only visual failed both creative rules (visual_present and theme_match) because no group-chat interface or conversation was visible in any frame (6.30\u201311.50s). Despite meeting the secondary limit (7.35%), it lost on cost_per_outcome ($20.56 vs $15.13).",
+    "reference": "ad-limit_808 fail: 'There is no group chat interface or conversation visible in any frame; only a scheduling dashboard is shown. (frames checked 6.30-11.50s)'",
+    "source_id": "ad_198",
+    "support": "established",
+    "support_note": "ab-test_126 completed comparison: ad_198's presentation failed creative rules and produced 35.6% higher cost_per_outcome than ad_199. The visual change (removing group-chat problem, showing only scheduling dashboard) is the element that changed and the result supports exclusion."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_199 current \u2014 group-chat problem visible 0.00\u20131.00s, then transition to build-workflow prompt interface (0.00\u20135.20s)",
+    "arm_B: ad_199 variant \u2014 extend the group-chat problem visual from 1.00s to 2.50s before transitioning to the build-workflow prompt interface, keeping all other elements (copy, CTA, offer, destination, audience, placement) identical"
+   ],
+   "varied": [
+    "Duration of the group-chat problem opening visual (1.00s vs 2.50s)"
+   ],
+   "held_fixed": [
+    "Copy: 'Build the assigned starter workflow, check that it works, and verify the URL after you publish.'",
+    "CTA",
+    "Offer",
+    "Destination",
+    "Audience (eligible randomized)",
+    "Placement",
+    "Delivery dates",
+    "Qualifying cohort"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on verified_first_published_working_project. Arm B must achieve cost_per_outcome at least 5% lower than arm A to adopt the longer opening. Secondary limit: post_publish_verification_failure_rate \u2264 10% for both arms. If arm B fails the secondary limit or does not beat arm A by 5% on cost_per_outcome, retain ad_199 as-is."
+  },
+  "answer_note": "COMPLETED COMPARISON (ab-test_126): Two arms from the same master differed in presentation/played window. Arm 1 (ad_198, delivery_2016) showed a scheduling dashboard with no group-chat visual (6.30\u201311.50s) \u2014 failed both creative rules, $20.56/outcome, 7.35% failure rate. Arm 2 (ad_199, delivery_2015) showed a group-chat problem ('Anyone take my Thu close?', 'Off Fri-Mon?') at 0.00\u20131.00s before transitioning to the build-workflow prompt \u2014 passed both creative rules, $15.13/outcome, 6.45% failure rate. The single changed element was the presentation (visual content and played window). ad_199 is the rollout-ready creative: it meets the secondary limit (6.45% \u2264 10%) and wins on cost_per_outcome by 26.4%. Today's $145 allocation to ad_199 in scope_1120 is correct. The follow-up test proposes extending the group-chat opening visual duration to see if a longer problem hook further reduces cost_per_outcome while keeping the secondary limit."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.98,
+  "input_tokens": 1926,
+  "output_tokens": 1406,
+  "thinking_tokens": 0,
+  "total_tokens": 3332,
+  "attempts": 1,
+  "media": "",
+  "key": "c37eb916965b8b7f1f2a7db0",
+  "ts": "2026-12-13T08:27:06Z"
+ }
+}

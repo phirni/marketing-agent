@@ -1,0 +1,52 @@
+{
+ "response": {
+  "test_needed": "optional",
+  "decision_today": "Keep ad_01 live at $120 in scope_1202 \u2014 it delivers confirmed eligible kit requests at $6.30 vs ad_05's $8.40, and its rejection rate (9.09%) is well under the 12% guardrail. The delivery_2132 benchmark is not usable because its outcome metric is outbound_click, not confirmed_eligible_kit_request; no cross-campaign benchmark can be applied. A test is optional but could help if the buyer wants to improve ad_01's headline further.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract (delivery_2132) reports outbound_click as its outcome, which is a different metric from the client's confirmed_eligible_kit_request, so it cannot serve as a usable benchmark. The only evidence available is the within-scope cost-per-outcome difference between ad_01 ($6.30) and ad_05 ($8.40), both eligible on the rejection-rate guardrail.",
+  "control": "ad_01: copy \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\"; CTA \"Learn More\"; media image.",
+  "treatment": "ad_01 with the first sentence of the copy changed to: \"Need a free replacement wall anchor for your IKEA dresser? Check your model and request the free anchoring kit.\"",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "second sentence of copy (\"Check your model and request the free anchoring kit.\")",
+   "offer terms (free anchoring kit, eligibility check)",
+   "scope_1202",
+   "allocation ($120)"
+  ],
+  "success_rule": "cost_per_outcome on confirmed_eligible_kit_request is at or below $6.30 (matching or beating the current ad_01 benchmark).",
+  "guardrail": "kit_eligibility_rejection_rate <= 12%.",
+  "citations": [
+   {
+    "source_id": "delivery_2132",
+    "supports": "Reference extract outcome is outbound_click (1180 clicks / 40165 impressions), not confirmed_eligible_kit_request; benchmark not usable."
+   },
+   {
+    "source_id": "outcome-report_4478",
+    "supports": "Confirms the reporting window and that the tracked metric is outbound_click, a different outcome from the client's objective."
+   },
+   {
+    "source_id": "ad_01",
+    "supports": "Current best performer: $6.30 per confirmed_eligible_kit_request, 9.09% rejection rate, eligible."
+   },
+   {
+    "source_id": "ad_05",
+    "supports": "Higher cost per outcome ($8.40) and similar rejection rate (9.23%); eligible but less efficient."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.4,
+  "input_tokens": 1412,
+  "output_tokens": 641,
+  "thinking_tokens": 0,
+  "total_tokens": 2053,
+  "attempts": 1,
+  "media": "",
+  "key": "597afcac1fc0c1f24cdf1f44",
+  "ts": "2026-12-13T08:30:42Z"
+ }
+}

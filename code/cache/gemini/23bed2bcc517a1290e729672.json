@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_216",
+    "element": "body_copy_language",
+    "proposed_change": "Keep English body copy as-is. The completed comparison ab-test_388 shows ad_216 (English) at $5.47/outcome vs ad_217 (Telugu) at $7.38/outcome \u2014 a 26% cost advantage on the primary metric. Both arms meet the \u226410% delivery-failure secondary limit (7.46% vs 7.81%).",
+    "reference": "ab-test_388: arm_02 (ad_216) $5.47/outcome, 93 outcomes; arm_01 (ad_217) $7.38/outcome, 69 outcomes. ad-limit_915 copy_language 'body copy' -> pass.",
+    "source_id": "ab-test_388",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_388 changed exactly the body-copy language (English vs Telugu) with audience, placement, offer, destination, and CTA held fixed. English arm won on cost_per_outcome ($5.47 vs $7.38) and met the secondary limit (7.46% \u2264 10%). This is a completed, signed-off comparison."
+   },
+   {
+    "ad_variant_id": "ad_217",
+    "element": "body_copy_language",
+    "proposed_change": "Do not release ad_217. It fails the creative copy_language rule (ad-limit_916) and underperformed ad_216 by 35% on cost_per_outcome ($7.38 vs $5.47). The Telugu body copy is the single changed element and the losing arm.",
+    "reference": "ad-limit_916: copy_language 'body copy' -> fail. ab-test_388: arm_01 (ad_217) $7.38/outcome vs arm_02 (ad_216) $5.47/outcome.",
+    "source_id": "ab-test_388",
+    "support": "established",
+    "support_note": "Same completed comparison. ad_217 is excluded by creative rule and lost on the primary metric. No budget should be allocated to it."
+   },
+   {
+    "ad_variant_id": "ad_216",
+    "element": "cta",
+    "proposed_change": "Keep CTA 'Shop Now' unchanged. Both arms used the same CTA and it was not the varied element; no evidence to change it.",
+    "reference": "ADS section: ad_216 CTA 'Shop Now'; ad_217 CTA 'Shop Now'. Held fixed in ab-test_388.",
+    "source_id": "ab-test_388",
+    "support": "hypothesis",
+    "support_note": "CTA was held fixed in the completed test, so no comparison isolates its effect. A future test varying CTA text (e.g., 'Shop Now' vs 'Order Now') would be needed to establish a recommendation."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_216 creative as-is (English body copy, CTA 'Shop Now', current media image)",
+    "arm_B: ad_216 creative with a modified opening hook \u2014 replace 'New to Flipkart?' with a value-led opener such as 'First order on the Flipkart app?' \u2014 keeping the rest of the body copy, CTA 'Shop Now', media image, offer, destination, audience, and placement identical"
+   ],
+   "varied": [
+    "body_copy_opening_hook (first sentence of ad_216 copy)"
+   ],
+   "held_fixed": [
+    "CTA ('Shop Now')",
+    "media image",
+    "offer (first-order offer)",
+    "destination (app)",
+    "audience (eligible randomized cohort)",
+    "placement",
+    "delivery dates",
+    "body copy remainder after the opening hook"
+   ],
+   "decision_rule": "Primary: cost_per_outcome on first_paid_delivered_eligible_app_order \u2014 adopt the arm with the lower cost if the difference is \u226510% and statistically significant at 95% confidence. Secondary: first_order_delivery_failure_rate must remain \u226410% for the winning arm; if it exceeds 10%, retain the current creative regardless of cost. Minimum cell size: 50 outcomes per arm before calling the test."
+  },
+  "answer_note": "Completed comparison ab-test_388 changed exactly one element \u2014 body-copy language (English vs Telugu) \u2014 with audience, placement, offer, destination, and CTA held fixed. The English arm (ad_216) delivered 93 outcomes at $5.47 each vs 69 outcomes at $7.38 each for the Telugu arm (ad_217), a 26% cost advantage on the primary metric. Both arms met the \u226410% delivery-failure secondary limit (7.46% and 7.81% respectively). ad_217 also fails the creative copy_language rule (ad-limit_916). Recommendation: release ad_216 today at the fixed $120 allocation in scope_1273; do not release ad_217. The proposed follow-up A/B test varies only the opening hook of ad_216's English copy to see whether a value-led opener outperforms the current 'New to Flipkart?' question format, keeping all other elements fixed."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 9.54,
+  "input_tokens": 1740,
+  "output_tokens": 1299,
+  "thinking_tokens": 0,
+  "total_tokens": 3039,
+  "attempts": 1,
+  "media": "",
+  "key": "23bed2bcc517a1290e729672",
+  "ts": "2026-12-13T08:33:38Z"
+ }
+}

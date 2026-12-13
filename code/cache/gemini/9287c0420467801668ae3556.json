@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The completed comparison (ab-test_52) shows a whole-version difference ($4.35 vs $7.34 per outcome) but cannot be credited to the opening line alone because the assignment is not clean (refill delivery under the treatment label). No slot or date is available today; the test is not runnable until a creative-compliant version of ad_71 is produced and a clean assignment is confirmed. Reserve the next available slot for a clean A/B test of the opening line on a compliant ad_71.",
+  "what_comparison_supports": "The completed comparison supports a whole-version difference between the two ad variants (arm_02 at $4.35/outcome vs arm_01 at $7.34/outcome, both meeting the invalid-code guardrail). Because the assignment is not clean (refill delivery under the treatment label, no cross-list receipt or shopper key signed off), the difference cannot be attributed to the added opening line alone. A clean test is needed to isolate the copy change.",
+  "control": "ad_71 in a creative-compliant version: the supplied caption 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' displayed unchanged, the supplied CTA label displayed unchanged, the full uncropped storefront image displayed without cropping, and the Nashik store address shown (not the Sambhajinagar address). This cleared version must exist and pass all creative rules before the test runs.",
+  "treatment": "ad_71 in a creative-compliant version with one change: the opening line is replaced with 'Visit the Panchvati parlour in Nashik for this campaign.' followed by the original body 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' All other elements (CTA, media, storefront image uncropped, Nashik address) remain identical to the compliant control.",
+  "changed_element": "The first sentence of the copy: control opens with 'In Panchvati, Nashik?' while treatment opens with 'Visit the Panchvati parlour in Nashik for this campaign.' before the original body copy.",
+  "held_fixed": [
+   "CTA label (supplied CTA unchanged)",
+   "Media image (same storefront artwork)",
+   "Offer terms (same campaign, same eligible codes)",
+   "Market and channel",
+   "Creative compliance requirements (full uncropped storefront, Nashik address, supplied caption, supplied CTA)"
+  ],
+  "success_rule": "cost_per_outcome on verified_eligible_in_store_purchase is lower for the treatment (new opening line) than for the control (original opening line) at statistical significance.",
+  "guardrail": "invalid_campaign_code_rate <= 10% in both arms.",
+  "citations": [
+   {
+    "source_id": "ab-test_52",
+    "supports": "Completed comparison shows arm_01 $7.34/outcome vs arm_02 $4.35/outcome but assignment is not clean, so the difference cannot be credited to the copy change alone."
+   },
+   {
+    "source_id": "ad_71",
+    "supports": "Control ad copy and current creative failures (wrong address, CTA mismatch) that must be resolved before a compliant test can run."
+   },
+   {
+    "source_id": "ad_167",
+    "supports": "Treatment ad copy with the added opening line; also fails creative rules (wrong address, CTA mismatch) that must be resolved."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.97,
+  "input_tokens": 2510,
+  "output_tokens": 702,
+  "thinking_tokens": 0,
+  "total_tokens": 3212,
+  "attempts": 1,
+  "media": "",
+  "key": "9287c0420467801668ae3556",
+  "ts": "2026-12-13T08:25:32Z"
+ }
+}

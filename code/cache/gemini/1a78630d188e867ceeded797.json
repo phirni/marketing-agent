@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements (ad_102 in scope_323 at $51, ad_101 in scope_324 at $71) and use the remaining $54 in Los Angeles for a crop/framing test of ad_102. The test is feasible at exactly $27 per arm, meeting the minimum threshold.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test will compare cost_per_outcome on fulfilled paid featured tiramisu drink orders between a standard crop and a larger product crop of ad_102.",
+  "control": "ad_102 as it runs today: copy 'Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.' with the current product image framing.",
+  "treatment": "ad_102 with a larger product crop: the same copy and CTA, but the media image is reframed so the tiramisu drink fills approximately 70% of the frame (tighter crop on the cup and its toppings), making the product the dominant visual element.",
+  "changed_element": "the crop/framing of the product",
+  "held_fixed": [
+   "copy text",
+   "CTA",
+   "placement (Los Angeles)",
+   "audience targeting",
+   "offer terms"
+  ],
+  "success_rule": "Switch to the larger product crop if cost_per_outcome on fulfilled paid featured tiramisu drink orders is at least 15% lower than the control arm over the test period.",
+  "guardrail": "paid_pickup_cancellation_rate must remain at or below 8% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_102 in scope_323",
+    "supports": "Eligible control candidate with 4.17% cancellation rate and $5.05 cost per outcome; selected as the base ad for the crop test."
+   },
+   {
+    "source_id": "ad_101 in scope_323",
+    "supports": "Excluded from rollout due to 10.71% cancellation rate exceeding the 8% guardrail."
+   },
+   {
+    "source_id": "ad_101 in scope_324",
+    "supports": "Eligible for rollout in Orange County at $7.07 cost per outcome with 6.67% cancellation rate."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.7,
+  "input_tokens": 1492,
+  "output_tokens": 515,
+  "thinking_tokens": 0,
+  "total_tokens": 2007,
+  "attempts": 1,
+  "media": "",
+  "key": "1a78630d188e867ceeded797",
+  "ts": "2026-12-13T08:35:51Z"
+ }
+}

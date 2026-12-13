@@ -1,0 +1,142 @@
+{
+ "case_id": "case_578",
+ "request": {
+  "case_id": "case_578",
+  "campaign_id": "campaign_23",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for first completed assigned test-mode checkouts. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_107 only if the current cohort has a settled count of zero. Credit the merchant\u2019s first completed checkout on the assigned Payment Link in test mode.",
+  "as_of": "2026-10-21",
+  "decision_deadline": "2026-10-24",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_assigned_test_mode_checkout",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "live_mode_misrouting_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "2"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_107",
+   "scope_id": "scope_632",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1278"
+   ],
+   "spend": 223.68,
+   "outcome_reports": [
+    "outcome-report_2688"
+   ],
+   "outcomes": 0,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1347"
+   ],
+   "sec": [
+    0,
+    564
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_108",
+   "scope_id": "scope_632",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": "ad-limit_124",
+   "pair_cap": 70.0,
+   "deliveries": [
+    "delivery_1279"
+   ],
+   "spend": 265.64,
+   "outcome_reports": [
+    "outcome-report_2686"
+   ],
+   "outcomes": 52,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1348"
+   ],
+   "sec": [
+    0,
+    380
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.19575365155850025,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_107",
+   "scope_id": "scope_633",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1280"
+   ],
+   "spend": 111.84,
+   "outcome_reports": [
+    "outcome-report_2690"
+   ],
+   "outcomes": 8,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1349"
+   ],
+   "sec": [
+    0,
+    204
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.07153075822603719,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_107",
+   "scope_id": "scope_632",
+   "why": "no confirmed qualifying outcomes"
+  },
+  {
+   "ad_id": "ad_107",
+   "scope_id": "scope_633",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_108",
+   "scope_id": "scope_632",
+   "usd": 70.0,
+   "reason": "stopped by ad limit ad-limit_124",
+   "projected": null
+  }
+ ],
+ "unallocated": 70.0,
+ "blockers": [
+  "ad_108@scope_632: $70 stopped by ad limit ad-limit_124"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_107\", \"B: ad_107 with follow-up creative\"], \"varied\": [\"follow-up creative\"], \"held_fixed\": [\"audience\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per first completed assigned test mode checkout falls and live mode misrouting rate stays <= 2%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"no\", \"decision_today\": \"No follow-up creative test for ad_107 is warranted. The account note conditions one on a settled count of zero, but ad_107's 0 outcomes on $223.68 is a single full-version comparison with no completed head-to-head in the brief; it does not isolate a creative element as the cause. Continue running ad_108 as the primary ad and revisit only if ad_107 accumulates additional spend without outcomes or a controlled comparison becomes available.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. ad_107's 0 outcomes on $223.68 versus ad_108's 52 outcomes on $265.64 is a whole-version difference between two distinct ads; it cannot be attributed to any single creative element (copy, CTA, media, scene order, etc.). The trust check confirms no completed comparison.\", \"control\": \"\", \"treatment\": \"\", \"changed_element\": \"\", \"held_fixed\": [], \"success_rule\": \"\", \"guardrail\": \"live_mode_misrouting_rate <= 2%\", \"citations\": [{\"source_id\": \"ad_107\", \"supports\": \"0 outcomes on $223.68; misrouting 0/564 = 0.00%; excluded for no confirmed qualifying outcomes\"}, {\"source_id\": \"ad_108\", \"supports\": \"52 outcomes on $265.64 ($5.11 each); misrouting 0/380 = 0.00%; eligible\"}, {\"source_id\": \"TRUST CHECK\", \"supports\": \"No completed comparison in the brief; single-element credit is not available from a full-version comparison\"}]}, \"violations\": [\"The request asks for a test or comparison; test_needed cannot be 'no'. Design it (and say if it cannot run today).\"]}, {\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"ad_107 has 0 outcomes on $223.68 with no confirmed qualifying outcomes, so the account note's condition for a follow-up creative test is met. The test below cannot run today because no price, slot, or date is given; the buyer must confirm budget and timing before launch.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The data shows ad_107 produced 0 outcomes on $223.68 while ad_108 produced 52 outcomes at $5.11 each, but this is a whole-version difference across two distinct ads \\u2014 it does not isolate which single element caused the gap. A controlled single-element test on ad_108 is needed to identify a fixable lever.\", \"control\": \"ad_108 as it runs now: video with copy \\\"Start with a Payment Link instead of building a checkout page. Create a link and try a payment in Stripe test mode.\\\" CTA \\\"Sign Up\\\".\", \"treatment\": \"ad_108 with the first sentence of the caption changed to: \\\"Skip the checkout page build \\u2014 share a Payment Link and collect your first test payment today.\\\" All other elements (remaining caption, CTA, video, scene order) remain identical to the control.\", \"changed_element\": \"First sentence of the caption\", \"held_fixed\": [\"CTA label (Sign Up)\", \"video media and scene order\", \"remaining caption text after the first sentence\", \"offer terms (test-mode Payment Link workflow)\"], \"success_rule\": \"cost_per_outcome on first_completed_assigned_test_mode_checkout drops below $5.11 (ad_108's current rate) with statistical confidence.\", \"guardrail\": \"live_mode_misrouting_rate must remain at or below 2%.\", \"citations\": [{\"source_id\": \"ad_107\", \"supports\": \"0 outcomes on $223.68; no confirmed qualifying outcomes \\u2014 triggers the account note's condition for a follow-up test.\"}, {\"source_id\": \"ad_108\", \"supports\": \"52 outcomes at $5.11 each; serves as the control baseline for the new test.\"}, {\"source_id\": \"ad_110\", \"supports\": \"Peer framing idea: benefit-first opening sentence (\\\"makes it easy to get your business set up\\\") adapted to a copy-format change, not a borrowed offer.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

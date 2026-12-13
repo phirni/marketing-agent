@@ -1,0 +1,54 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Reserve the full $145 on ad_196 in scope_1122 \u2014 it is the only eligible creative (ad_197 fails the 'Same phones proposition visible' rule at 7.20\u201311.60s). The completed comparison shows a whole-version cost-per-outcome advantage for ad_197 ($23.07 vs $31.57), but because the arms differ in both CTA and presentation window, no single element can be credited; the guardrail (transfer failure \u2264 10%) is met by both arms. The proposed follow-up test isolates the CTA label on the compliant ad_196 creative to determine whether the CTA alone drives the outcome gap.",
+  "what_comparison_supports": "The full-version comparison (ab-test_127) shows ad_197 achieved a lower cost per outcome ($23.07 vs $31.57) and a slightly lower transfer failure rate (6.45% vs 7.35%), but the arms differ in CTA label ('Shop Now' vs 'Learn More') and in the played video window (7.20\u201311.60s vs 1.70\u20135.40s), so the result supports only a whole-version difference \u2014 no single element (CTA or scene timing) can be isolated as the driver.",
+  "control": "ad_196 as it runs today: video creative with on-screen text 'Same phones.' visible throughout 1.70\u20135.40s, caption 'Check which of your household's unlocked phones qualify before transferring four lines.', CTA 'Learn More', destination and offer unchanged.",
+  "treatment": "ad_196 with one change: replace the CTA label 'Learn More' with 'Shop Now'. All other elements \u2014 video creative, on-screen 'Same phones.' text, caption copy, destination, offer, audience, and placement \u2014 remain identical to the control.",
+  "changed_element": "CTA label: 'Learn More' \u2192 'Shop Now'",
+  "held_fixed": [
+   "on-screen text 'Same phones.' visible throughout the video (ad-limit_795 requirement)",
+   "caption copy: 'Check which of your household's unlocked phones qualify before transferring four lines.'",
+   "video creative and played window 1.70\u20135.40s",
+   "CTA label position and style (only the text changes)",
+   "destination URL",
+   "offer terms (four lines, port-in within seven days of ad click)",
+   "audience: eligible randomized DFW cohort",
+   "placement: scope_1122"
+  ],
+  "success_rule": "Cost per outcome on four_distinct_lines_active_and_ports_complete is at least 15% lower than the ad_196 control baseline of $31.57 (i.e., \u2264 $26.83) with statistical significance at p < 0.05.",
+  "guardrail": "number_transfer_failure_rate must remain \u2264 10%.",
+  "citations": [
+   {
+    "source_id": "ad_196",
+    "supports": "Eligible creative; passes all ad-limit rules including 'Same phones proposition visible' at 1.70\u20135.40s; baseline cost per outcome $31.57; transfer failure rate 7.35%."
+   },
+   {
+    "source_id": "ad_197",
+    "supports": "Excluded creative; fails ad-limit_796 'Same phones proposition visible' rule \u2014 on-screen text only shows pricing without mentioning unlocked phones (frames 7.20\u201311.60s)."
+   },
+   {
+    "source_id": "ab-test_127",
+    "supports": "Full-version comparison result: ad_197 $23.07/outcome vs ad_196 $31.57/outcome; both arms meet \u226410% transfer failure guardrail; scope is full_version so no single element can be credited."
+   },
+   {
+    "source_id": "video-segment_532",
+    "supports": "CTA clicks concentrated in 2.88\u20134.33s segment (59 clicks) within ad_196's played window, suggesting CTA visibility is a key interaction point."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.47,
+  "input_tokens": 2464,
+  "output_tokens": 919,
+  "thinking_tokens": 0,
+  "total_tokens": 3383,
+  "attempts": 1,
+  "media": "",
+  "key": "d5b0cc5d1fede7d92cbd717f",
+  "ts": "2026-12-13T08:27:11Z"
+ }
+}

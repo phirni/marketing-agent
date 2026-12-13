@@ -1,0 +1,59 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_209 is the only eligible creative and is the sole allocation in scope_1277 ($160); it can go live today. The completed A/B (ab-test_397) shows ad_209 outperforms ad_208 on cost per retained outcome ($10.55 vs. $7.84), but ad_208 is disqualified on creative rules (illegible flavor label at 0.00\u20131.00s), so the cost advantage is not actionable. The substitution-rate guardrail is met by both arms (6.52% and 7.41%, both \u226410%). A follow-up test on ad_209's scene order is warranted to improve its cost-per-outcome.",
+  "what_comparison_supports": "The full-version comparison (ab-test_397) supports that ad_209 delivers a higher cost per retained outcome ($10.55 vs. $7.84) than ad_208, but ad_208 fails creative rules (flavor label illegible at 0.00\u20131.00s per ad-limit_873), making it ineligible for rollout. Both arms meet the substitution-rate guardrail. The comparison credits only the whole version difference, not any single element, because the arms use different media assets (scope: full_version).",
+  "control": "ad_209 as currently running: video with scene order video-segment_612 (0.00\u20131.00s, 15,685 plays, 61 CTA clicks) \u2192 video-segment_613 (1.00\u20132.22s, 12,391 plays, 102 CTA clicks) \u2192 video-segment_614 (2.22\u20133.10s, 9,724 plays, 82 CTA clicks). Copy: \"Check which featured HERSHEY'S Creme Bars are available at a participating retailer.\" CTA: \"Shop Now.\" Flavor labels 'Salted Caramel Creme' and 'Affogato' clearly legible throughout (ad-limit_874 pass).",
+  "treatment": "ad_209 with the scene order changed: move video-segment_613 (the segment with the highest CTA click density at 102 clicks in 1.22s) to the opening position (0.00\u20131.22s), followed by video-segment_612 (1.22\u20132.22s), then video-segment_614 (2.22\u20133.10s). All other elements\u2014copy, CTA, offer, destination, audience, placement, and creative compliance\u2014are identical to the control.",
+  "changed_element": "The order of scenes inside the played window: video-segment_613 moves from position 2 (1.00\u20132.22s) to position 1 (0.00\u20131.22s), and video-segment_612 moves from position 1 (0.00\u20131.00s) to position 2 (1.22\u20132.22s).",
+  "held_fixed": [
+   "CTA label 'Shop Now'",
+   "Caption copy: \"Check which featured HERSHEY'S Creme Bars are available at a participating retailer.\"",
+   "Offer terms",
+   "Destination",
+   "Audience (eligible randomized cohort)",
+   "Placement (Northeast retail partner)",
+   "Creative compliance (legible flavor labels per ad-limit_874)",
+   "Total video duration (3.10s)",
+   "Spend allocation ($160 in scope_1277)"
+  ],
+  "success_rule": "Cost per retained order with featured Creme Bar drops below $10.55 (the control's current rate) with statistical significance at the same spend level.",
+  "guardrail": "featured_bar_substitution_rate must remain \u2264 10% (control baseline: 7.41%).",
+  "citations": [
+   {
+    "source_id": "ab-test_397",
+    "supports": "Full-version comparison result: ad_209 $10.55/outcome vs. ad_208 $7.84/outcome; both arms meet substitution guardrail."
+   },
+   {
+    "source_id": "ad_208",
+    "supports": "ad_208 disqualified: creative rule fails on illegible flavor label (ad-limit_873) at 0.00\u20131.00s."
+   },
+   {
+    "source_id": "ad_209",
+    "supports": "ad_209 eligible and passes creative rules; segment-level CTA data shows video-segment_613 has highest click density (102 clicks in 1.22s)."
+   },
+   {
+    "source_id": "ad-limit_874",
+    "supports": "ad_209 passes: flavor labels 'Salted Caramel Creme' and 'Affogato' clearly legible throughout 0.00\u20133.10s."
+   },
+   {
+    "source_id": "video-segment_613",
+    "supports": "Highest CTA click density in control: 102 clicks across 12,391\u21929,724 plays (1.00\u20132.22s), motivating its move to the opening position."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 7.51,
+  "input_tokens": 2429,
+  "output_tokens": 1174,
+  "thinking_tokens": 0,
+  "total_tokens": 3603,
+  "attempts": 1,
+  "media": "",
+  "key": "51c5117547930cbd924758a7",
+  "ts": "2026-12-13T08:34:06Z"
+ }
+}

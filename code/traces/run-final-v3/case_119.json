@@ -1,0 +1,142 @@
+{
+ "case_id": "case_119",
+ "request": {
+  "case_id": "case_119",
+  "campaign_id": "campaign_12",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for attended qualified demos. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero. Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-13",
+  "decision_deadline": "2026-01-17",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "20"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_54",
+   "scope_id": "scope_377",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_887"
+   ],
+   "spend": 268.44,
+   "outcome_reports": [
+    "outcome-report_1799"
+   ],
+   "outcomes": 0,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_956"
+   ],
+   "sec": [
+    27,
+    153
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_55",
+   "scope_id": "scope_377",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": "ad-limit_82",
+   "pair_cap": 65.0,
+   "deliveries": [
+    "delivery_888"
+   ],
+   "spend": 318.78,
+   "outcome_reports": [
+    "outcome-report_1797"
+   ],
+   "outcomes": 30,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_957"
+   ],
+   "sec": [
+    39,
+    216
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.09410878976096368,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_54",
+   "scope_id": "scope_378",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_889"
+   ],
+   "spend": 134.22,
+   "outcome_reports": [
+    "outcome-report_1801"
+   ],
+   "outcomes": 6,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_958"
+   ],
+   "sec": [
+    18,
+    106
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.044702726866338846,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_54",
+   "scope_id": "scope_377",
+   "why": "no confirmed qualifying outcomes"
+  },
+  {
+   "ad_id": "ad_54",
+   "scope_id": "scope_378",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_55",
+   "scope_id": "scope_377",
+   "usd": 65.0,
+   "reason": "stopped by ad limit ad-limit_82",
+   "projected": null
+  }
+ ],
+ "unallocated": 65.0,
+ "blockers": [
+  "ad_55@scope_377: $65 stopped by ad limit ad-limit_82"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_54\", \"B: ad_54 with follow-up creative\"], \"varied\": [\"follow-up creative\"], \"held_fixed\": [\"audience\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per attended qualified token spend demo falls and qualified demo no show rate stays <= 20%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"ad_54's cohort has a settled count of zero attended qualified demos, so the account note's condition is met and a follow-up creative test for ad_54 is warranted. Keep ad_55 in scope_377 at its $65 allocation and launch the ad_54 variant test alongside the $65 unallocated budget.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. ad_54 produced 0 outcomes on $268.44 while ad_55 produced 30 outcomes on $318.78 ($10.63 each), but this is a cross-ad observation, not a controlled test of a single element change. The no-show rates (17.65% vs 18.06%) are both within the 20% guardrail.\", \"control\": \"ad_54 as it runs today: copy \\\"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\\\"; CTA \\\"Learn More\\\"; media image.\", \"treatment\": \"ad_54 with the first sentence of the copy changed to: \\\"Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management.\\\" The remaining copy (\\\"Explore it in a demo.\\\"), CTA (\\\"Learn More\\\"), and media image stay identical to the control.\", \"changed_element\": \"first sentence of the copy\", \"held_fixed\": [\"CTA label (Learn More)\", \"media image\", \"second sentence of copy (Explore it in a demo.)\", \"ad_55 allocation and creative\", \"scope_377 targeting\"], \"success_rule\": \"cost_per_outcome on attended_qualified_token_spend_demo for the ad_54 treatment must be at or below $10.63 (ad_55's current benchmark) to justify switching.\", \"guardrail\": \"qualified_demo_no_show_rate <= 20% for the ad_54 treatment cohort.\", \"citations\": [{\"source_id\": \"ad_54\", \"supports\": \"0 outcomes on $268.44; no-show rate 17.65%; current copy and CTA used as control baseline\"}, {\"source_id\": \"ad_55\", \"supports\": \"30 outcomes on $318.78 ($10.63 each); no-show rate 18.06%; copy framing borrowed for treatment first sentence\"}, {\"source_id\": \"case_119\", \"supports\": \"Account note condition (settled zero count) met, authorizing follow-up test for ad_54\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

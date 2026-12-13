@@ -1,0 +1,55 @@
+{
+ "response": {
+  "test_needed": "optional",
+  "decision_today": "The reference extract (delivery_2304) is not a usable benchmark because its outcome metric is landing_engaged_session, not retained_eligible_stack_case_order. With $0 unallocated, no additional spend is possible today; if budget frees up, ad_33 is the stronger candidate at $3.66/outcome vs ad_34 at $4.57/outcome, and a copy test on ad_33 could help improve cost_per_outcome further.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract (delivery_2304) measures landing_engaged_session and landing_page_session, which cannot serve as a benchmark for the client's retained_eligible_stack_case_order metric. The only usable signal is the within-campaign contrast between ad_33 ($3.66/outcome, 6.06% return rate) and ad_34 ($4.57/outcome, 6.82% return rate), both eligible.",
+  "control": "ad_33 as it runs now: copy \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\"; CTA \"None\"; media image.",
+  "treatment": "ad_33 with the first sentence of the copy changed to: \"Protect your phone in Stack Leatherette \u2014 available in colours to match your style.\"",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (None)",
+   "media image",
+   "product (Stack Leatherette case)",
+   "offer terms",
+   "scope_1328 targeting"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_stack_case_order drops below $3.66 (ad_33's current rate) with statistical confidence.",
+  "guardrail": "eligible_case_return_rate must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "delivery_2304",
+    "supports": "Reference extract uses landing_engaged_session and landing_page_session as outcomes, not retained_eligible_stack_case_order; benchmark not usable."
+   },
+   {
+    "source_id": "ad_33",
+    "supports": "Current best performer at $3.66/outcome with 6.06% eligible return rate."
+   },
+   {
+    "source_id": "ad_34",
+    "supports": "Secondary candidate at $4.57/outcome with 6.82% eligible return rate."
+   },
+   {
+    "source_id": "outcome-report_4839",
+    "supports": "Confirms reference extract outcome is landing_engaged_session (324), not a purchase/retention metric."
+   },
+   {
+    "source_id": "outcome-report_4840",
+    "supports": "Confirms reference extract outcome is landing_page_session (12258), not a purchase/retention metric."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.13,
+  "input_tokens": 1437,
+  "output_tokens": 614,
+  "thinking_tokens": 0,
+  "total_tokens": 2051,
+  "attempts": 1,
+  "media": "",
+  "key": "ecd3d6779b6d9dae44b69d32",
+  "ts": "2026-12-13T08:37:56Z"
+ }
+}

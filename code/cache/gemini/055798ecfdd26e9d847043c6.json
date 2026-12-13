@@ -1,0 +1,60 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The completed comparison (ab-test_246) supports a whole-version advantage for ad_207 ($11.27/outcome vs $15.26), but the scope is full_version \u2014 CTA, media asset, and presentation all differ simultaneously, so no single element can be credited. Neither ad passes creative rules today (ad_206 fails theme_match; ad_207 fails green-sweater and laptop-absent), so neither is rollout-ready. The $125 unallocated budget cannot fund a cost or timing claim today; the buyer should commission a corrected creative that satisfies all three creative rules before any new test is run.",
+  "what_comparison_supports": "The full-version comparison between ad_207 and ad_206 shows ad_207 delivered 35% lower cost per outcome ($11.27 vs $15.26) with a comparable failure rate (8.70% vs 8.96%). Because the arms differ in CTA label, media asset, and presentation window simultaneously, this result supports only a whole-version difference \u2014 no single element (CTA, copy, or visual) can be isolated as the driver.",
+  "control": "ad_206: video showing a man in a green sweater at a wooden table with no laptop visible (0.00\u20132.90s). Copy: \"Open the assigned starter repository, run the tests, then submit your first review.\" CTA: \"Open the starter exercise\".",
+  "treatment": "Same video asset as ad_206 (green-sweater presenter, no laptop, 0.00\u20132.90s). Change the first sentence of the caption from \"Open the assigned starter repository, run the tests, then submit your first review.\" to \"Watch a quick walkthrough of the starter exercise, then run the tests and submit your first review.\" CTA remains \"Open the starter exercise\".",
+  "changed_element": "First sentence of the caption (on-screen text line)",
+  "held_fixed": [
+   "CTA label 'Open the starter exercise'",
+   "Video asset (green-sweater presenter, wooden table, no laptop)",
+   "Audience (eligible randomized cohort)",
+   "Placement",
+   "Offer and destination",
+   "Delivery dates"
+  ],
+  "success_rule": "cost_per_outcome on first_submitted_review_of_passing_agent_change is at or below $15.26 (the control arm's rate) with a statistically meaningful improvement",
+  "guardrail": "first_exercise_test_failure_rate <= 12%",
+  "citations": [
+   {
+    "source_id": "ab-test_246",
+    "supports": "Whole-version comparison: ad_207 $11.27/outcome vs ad_206 $15.26/outcome; both arms meet the 12% failure-rate guardrail (8.70% and 8.96%)"
+   },
+   {
+    "source_id": "ad_206",
+    "supports": "Control creative details: green-sweater presenter, no laptop, copy and CTA as described; theme_match rule failure on interview-excerpt/dialogue-teaser"
+   },
+   {
+    "source_id": "ad_207",
+    "supports": "Alternative arm details: dark navy/black sweater, laptop with Apple logo visible, same copy but CTA 'Sign Up'; fails green-sweater and laptop-absent rules"
+   },
+   {
+    "source_id": "video-segment_594",
+    "supports": "ad_206 segment 0.00\u20130.93s: 7363 plays, 5816 remaining, 21 CTA clicks"
+   },
+   {
+    "source_id": "video-segment_595",
+    "supports": "ad_206 segment 0.93\u20132.07s: 5816 plays, 4565 remaining, 35 CTA clicks"
+   },
+   {
+    "source_id": "video-segment_596",
+    "supports": "ad_206 segment 2.07\u20132.90s: 4565 plays, 4049 remaining, 28 CTA clicks"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.38,
+  "input_tokens": 2525,
+  "output_tokens": 896,
+  "thinking_tokens": 0,
+  "total_tokens": 3421,
+  "attempts": 1,
+  "media": "",
+  "key": "055798ecfdd26e9d847043c6",
+  "ts": "2026-12-13T08:43:08Z"
+ }
+}

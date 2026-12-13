@@ -1,0 +1,65 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_33",
+    "element": "Card 2 (stand-alone single tile)",
+    "proposed_change": "Replace Card 2 with a multi-color card or remove it so no stand-alone single tile appears in the gallery sequence.",
+    "reference": "ad-limit_668: visual_absent 'stand-alone single tile' -> fail: Card 2 is a stand-alone single tile showing one case.",
+    "source_id": "ad-limit_668",
+    "support": "hypothesis",
+    "support_note": "ad_33 passes all other creative rules and achieves $4.42/outcome with 8.00% return rate, but no completed comparison isolates Card 2's effect on cost_per_outcome. Test: run ad_33 with Card 2 removed vs. current ad_33 and compare cost_per_outcome on retained_eligible_stack_case_order."
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "element": "Media type (single image \u2192 gallery)",
+    "proposed_change": "Convert from single in-hand image to a full Stack Leatherette gallery with a color-card opening card and a dark-red in-hand frame in a later card.",
+    "reference": "ad-limit_671: media_type 'full Stack Leatherette gallery' -> fail: served media is image; visual_present 'card showing several case colors as the opening card' -> fail; visual_present 'dark-red in-hand frame in a later card' -> fail.",
+    "source_id": "ad-limit_671",
+    "support": "hypothesis",
+    "support_note": "ad_34 fails all three creative rules as a single image. ad_33's gallery format passes two of three rules and delivers $4.42/outcome, but no completed comparison isolates media-type effect on cost_per_outcome. Test: run gallery version of ad_34 vs. current single-image ad_34."
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "element": "Opening card (color choices before fit detail)",
+    "proposed_change": "Add a gallery card showing several case colors as the opening card, directly addressing Product's request to show color choices before fit detail.",
+    "reference": "ad-limit_671: visual_present 'card showing several case colors as the opening card' -> fail: The image is a single photograph of a person holding a case, not a card showing several case colors.",
+    "source_id": "ad-limit_671",
+    "support": "hypothesis",
+    "support_note": "ad_33's gallery already has a color-card opening (Card 1 passes) and achieves $4.42/outcome at 8.00% return rate, but no completed comparison isolates opening-card order effect on cost_per_outcome. Test: A/B gallery with color-card first vs. fit-detail first."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_33 gallery with Card 2 (stand-alone single tile) removed \u2014 3-card gallery: color-card opening, fit-detail card, dark-red in-hand card",
+    "Arm B: ad_33 gallery as-is (current 4-card gallery including Card 2 stand-alone single tile)"
+   ],
+   "varied": [
+    "Presence of Card 2 (stand-alone single tile) in the gallery sequence"
+   ],
+   "held_fixed": [
+    "Ad copy: 'Find the Stack Leatherette case for your phone model and pick the colour that suits you.'",
+    "CTA: None",
+    "Placement: Mumbai slot / scope_1225",
+    "Budget: $150 unallocated split evenly ($75 per arm)",
+    "Color-card remains opening card; dark-red in-hand remains a later card"
+   ],
+   "decision_rule": "Primary: select the arm with lower cost_per_outcome on retained_eligible_stack_case_order. Secondary gate: eligible_case_return_rate must remain \u2264 10% for the winning arm; if it exceeds 10%, retain the arm with the lower return rate. Run until each arm reaches \u2265 50 outcomes or $75 spend, whichever comes first."
+  },
+  "answer_note": "Use the existing gallery (ad_33 format), not the in-hand shot alone (ad_34). ad_33 passes 3 of 4 creative rules and delivers $4.42/outcome at 8.00% return rate; ad_34 fails all 4 rules as a single image. The gallery already shows color choices as the opening card (Card 1 passes), satisfying Product's request. Cards that should survive a refresh: Card 1 (color-card opening \u2014 passes), Card 3 (dark-red in-hand \u2014 passes), and the gallery media type (passes). Card 2 (stand-alone single tile) should be removed or replaced \u2014 it is the sole rule failure for ad_33. Amount: $150 unallocated; proposed test splits $75/$75 across two arms. No completed comparison in the brief isolates any single element's effect on cost_per_outcome, so all recommendations are hypothesis-level pending the proposed test."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.63,
+  "input_tokens": 1282,
+  "output_tokens": 1190,
+  "thinking_tokens": 0,
+  "total_tokens": 2472,
+  "attempts": 1,
+  "media": "",
+  "key": "a91320330f5f715b74d7ec8e",
+  "ts": "2026-12-13T08:31:19Z"
+ }
+}

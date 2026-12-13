@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Run the current $95/$65 split across ad_41 (scope_1447) and ad_42 (scope_1448) as planned; the creative test is awaiting approval and no completed comparison exists, so it should not alter today's spend. Once approved, the test below will address whether showing the exact workflow earlier improves qualified orders.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test will provide evidence on whether front-loading the exact workflow scene in ad_41's video lowers cost_per_outcome on retained eligible Fold8 switcher orders without breaching the 10% return-rate guardrail.",
+  "control": "ad_41 as currently running: video with copy \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\" CTA \"Learn More\"; current scene order unchanged.",
+  "treatment": "ad_41 with one change: reorder the video so the exact workflow scene (showing conversations carrying over to the Galaxy Z Fold8) appears in the first third of the played window instead of later. The first sentence of the caption is rewritten to: \"Watch conversations carry over to the Galaxy Z Fold8 \u2014 here's exactly how.\" All other scenes, copy lines, CTA, and media type remain identical to the control.",
+  "changed_element": "the order or timing of a scene inside the played window",
+  "held_fixed": [
+   "CTA label (\"Learn More\")",
+   "media type (video)",
+   "copy lines other than the first sentence of the caption",
+   "scene content (same scenes, only timing reordered)",
+   "offer terms",
+   "targeting and audience"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_fold8_switcher_order is at least 10% lower for the treatment vs. control at statistical significance (p < 0.05).",
+  "guardrail": "eligible_fold8_return_rate for the treatment must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_41",
+    "supports": "Control ad with $5.43 cost_per_outcome and 5.56% return rate; eligible candidate in scope_1447."
+   },
+   {
+    "source_id": "ad_42",
+    "supports": "Eligible candidate in scope_1448 at $7.96 cost_per_outcome and 6.67% return rate; receives $65 of today's allocation."
+   },
+   {
+    "source_id": "ad_45",
+    "supports": "Excluded candidate (15% return rate exceeds 10% guardrail); not part of today's allocation."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.97,
+  "input_tokens": 1509,
+  "output_tokens": 582,
+  "thinking_tokens": 0,
+  "total_tokens": 2091,
+  "attempts": 1,
+  "media": "",
+  "key": "3640d149b478640083c8b3cc",
+  "ts": "2026-12-13T08:40:42Z"
+ }
+}

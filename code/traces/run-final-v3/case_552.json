@@ -1,0 +1,140 @@
+{
+ "case_id": "case_552",
+ "request": {
+  "case_id": "case_552",
+  "campaign_id": "campaign_14",
+  "question": "The latest performance deck credits one creative for eligible attributed first app opens. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-16",
+  "decision_deadline": "2026-09-18",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "5"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_63",
+   "scope_id": "scope_1013",
+   "eligible": true,
+   "scope_cap": 70.0,
+   "limit_id": "ad-limit_424",
+   "pair_cap": 70.0,
+   "deliveries": [
+    "delivery_1858"
+   ],
+   "spend": 1118.74,
+   "outcome_reports": [
+    "outcome-report_3905"
+   ],
+   "outcomes": 210,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1927"
+   ],
+   "sec": [
+    14,
+    546
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.18771117507195595,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_64",
+   "scope_id": "scope_1013",
+   "eligible": true,
+   "scope_cap": 70.0,
+   "limit_id": "ad-limit_425",
+   "pair_cap": 70.0,
+   "deliveries": [
+    "delivery_1859"
+   ],
+   "spend": 1118.74,
+   "outcome_reports": [
+    "outcome-report_3907"
+   ],
+   "outcomes": 126,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1928"
+   ],
+   "sec": [
+    30,
+    1150
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.11262670504317357,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_64",
+   "scope_id": "scope_1014",
+   "eligible": true,
+   "scope_cap": 35.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1860"
+   ],
+   "spend": 1188.6,
+   "outcome_reports": [
+    "outcome-report_3909"
+   ],
+   "outcomes": 84,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1929"
+   ],
+   "sec": [
+    14,
+    742
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.0706713780918728,
+   "notes": []
+  }
+ ],
+ "excluded": [],
+ "allocations": [
+  {
+   "ad_id": "ad_63",
+   "scope_id": "scope_1013",
+   "usd": 70.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_64",
+   "scope_id": "scope_1014",
+   "usd": 35.0,
+   "reason": "stopped by placement cap",
+   "projected": null
+  }
+ ],
+ "unallocated": 35.0,
+ "blockers": [
+  "ad_63@scope_1013: $70 stopped by placement cap",
+  "ad_64@scope_1013: nothing left (placement cap)",
+  "ad_64@scope_1014: $35 stopped by placement cap"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}"
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_221 is the only eligible creative and is approved to go live today at $160 in scope_1275. The completed comparison (ab-test_391) shows ad_220 delivered a lower cost-per-outcome ($6.04 vs $8.10) but is disqualified by a creative rule failure (no shared meal visible on the table), so the whole-version difference cannot be credited to any single element; the next test should isolate one element within the approved ad_221 to try to close the efficiency gap.",
+  "what_comparison_supports": "The full-version comparison (ab-test_391) shows ad_220 achieved $6.04/outcome vs ad_221 at $8.10/outcome, but because the arms used different media assets and played windows, this is a whole-version difference only. ad_220 fails the creative rule (no shared meal on table; only a single mug visible at 4.90\u201310.50s), so it cannot go live. No single element can be credited from this comparison.",
+  "control": "ad_221 as currently approved: video showing a table covered with plates of sandwiches, fruit, and drinks (5.40\u201310.40s), copy 'Check delivery for your ZIP code before building your first Amazon Grocery basket.', CTA 'Shop Now', played window 4.90\u201310.50s.",
+  "treatment": "ad_221 with one change: reorder the scene sequence inside the played window so that the shared-meal-table shot (currently 5.40\u201310.40s) appears earlier, starting at 4.90s instead of 5.40s, giving the hero visual 0.5s more exposure before the CTA-heavy segment. All other footage, copy, CTA, and timing remain identical.",
+  "changed_element": "the order or timing of a scene inside the played window",
+  "held_fixed": [
+   "CTA label 'Shop Now'",
+   "caption copy 'Check delivery for your ZIP code before building your first Amazon Grocery basket.'",
+   "audience (eligible randomized grocery customers)",
+   "placement (scope_1275)",
+   "offer terms",
+   "destination",
+   "creative rule compliance (shared meal table visibly on screen)",
+   "played window boundaries 4.90\u201310.50s"
+  ],
+  "success_rule": "cost_per_outcome on fulfilled_eligible_first_grocery_order is lower than $8.10 (the current ad_221 benchmark) with statistical confidence at the account's standard threshold.",
+  "guardrail": "substitution_rate <= 10%",
+  "citations": [
+   {
+    "source_id": "ad_221",
+    "supports": "Eligible creative at $8.10/outcome, substitution_rate 6.38%, passes creative rule with shared meal table visible 5.40\u201310.40s"
+   },
+   {
+    "source_id": "ad_220",
+    "supports": "Failed creative rule: no shared meal on table, only a single mug present (4.90\u201310.50s); cannot go live despite lower $6.04/outcome"
+   },
+   {
+    "source_id": "ab-test_391",
+    "supports": "Full-version comparison: different media assets and played windows; whole-version difference only, no single element creditable"
+   },
+   {
+    "source_id": "video-segment_616",
+    "supports": "ad_221 mid-segment 6.70\u20138.89s drives highest CTA clicks (70), suggesting the shared-meal visual benefits from earlier exposure"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 4.28,
+  "input_tokens": 2169,
+  "output_tokens": 800,
+  "thinking_tokens": 0,
+  "total_tokens": 2969,
+  "attempts": 1,
+  "media": "",
+  "key": "a16ace4241c47de932e589b0",
+  "ts": "2026-12-13T08:33:42Z"
+ }
+}

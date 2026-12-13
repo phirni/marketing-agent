@@ -1,0 +1,141 @@
+{
+ "case_id": "case_250",
+ "request": {
+  "case_id": "case_250",
+  "campaign_id": "campaign_12",
+  "question": "The account team credits a single creative edit for the improvement in attended qualified demos. What can we claim and where could we repeat it? Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-16",
+  "decision_deadline": "2026-01-20",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "20"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_161",
+   "scope_id": "scope_175",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_597"
+   ],
+   "spend": 291.06,
+   "outcome_reports": [
+    "outcome-report_1250"
+   ],
+   "outcomes": 75,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_689"
+   ],
+   "sec": [
+    21,
+    110
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.25767882910740053,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_54",
+   "scope_id": "scope_175",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_596"
+   ],
+   "spend": 291.06,
+   "outcome_reports": [
+    "outcome-report_1248"
+   ],
+   "outcomes": 33,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_688"
+   ],
+   "sec": [
+    39,
+    208
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.11337868480725624,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_55",
+   "scope_id": "scope_176",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_598"
+   ],
+   "spend": 247.41,
+   "outcome_reports": [
+    "outcome-report_1252"
+   ],
+   "outcomes": 90,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_690"
+   ],
+   "sec": [
+    34,
+    174
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3637686431429611,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_55",
+   "scope_id": "scope_176",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_161",
+   "scope_id": "scope_175",
+   "usd": 130.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_161@scope_175: $130 stopped by budget",
+  "ad_54@scope_175: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_250"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_161\", \"element\": \"cta\", \"proposed_change\": \"Keep CTA \\\"See Details\\\" \\u2014 it was part of the winning version in ab-test_250. Cannot isolate its individual contribution from the opening line.\", \"reference\": \"ab-test_250: CTA changed from \\\"Learn More\\\" to \\\"See Details\\\" as part of the full version change\", \"source_id\": \"ab-test_250\", \"support\": \"hypothesis\", \"support_note\": \"CTA change was part of the winning full version. Trust check explicitly states credit only the whole version, not any single element. The CTA contributed to the result but cannot be claimed independently. (Python: the comparison changed the whole version, so no single element is established.)\"}, {\"ad_variant_id\": \"ad_54\", \"element\": \"opening_line\", \"proposed_change\": \"Add the opening line \\\"See which team owns a charge before your next AI-spend review.\\\" to ad_54's copy to replicate the improvement seen in ad_161.\", \"reference\": \"ad_161 copy begins with this line; ad_54 lacks it\", \"source_id\": \"ab-test_250\", \"support\": \"hypothesis\", \"support_note\": \"The test changed two elements simultaneously (opening line + CTA). Adding only the opening line to ad_54 has not been tested in isolation. A test would need to vary only the opening line while holding CTA constant to establish this.\"}, {\"ad_variant_id\": \"ad_54\", \"element\": \"cta\", \"proposed_change\": \"Change CTA from \\\"Learn More\\\" to \\\"See Details\\\" to match the winning version in ab-test_250.\", \"reference\": \"ad_161 uses \\\"See Details\\\"; ad_54 uses \\\"Learn More\\\"\", \"source_id\": \"ab-test_250\", \"support\": \"hypothesis\", \"support_note\": \"CTA change was bundled with the opening-line change in ab-test_250. Its individual effect on cost_per_outcome is unestablished. A test varying only the CTA would be needed.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_161\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"See which team owns a charge before your next AI-spend review.\", \"source_id\": \"ad_161\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [\"dropped: credits a single element of a full-version comparison: Keep the opening line \\\"See which team owns a charge before your next AI-spend re\"], \"answer_note\": \"The account team can claim that the full creative version change (adding the opening line \\\"See which team owns a charge before your next AI-spend review.\\\" and switching CTA from \\\"Learn More\\\" to \\\"See Details\\\") improved attended qualified demos from $8.82 to $3.88 per outcome (56% reduction) with no-show rate within limits (19.09% \\u2264 20%). Per the trust check, credit belongs to the whole version, not either element alone. To repeat the improvement, the safest path is to replicate the full ad_161 version (both changes together) in other scopes. If isolating the opening line's contribution is desired, a follow-up test varying only the opening line while holding CTA constant is needed.\"}}"
+ ]
+}

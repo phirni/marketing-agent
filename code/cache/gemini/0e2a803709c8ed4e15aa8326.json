@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Run the current $60 / $90 / $10-unallocated split; ad_84 is excluded on substitution rate (14.95% > 10%) and no completed creative comparison exists to justify a change. The ZIP-availability-check ordering test is awaiting approval and should not affect today's spend.",
+  "what_comparison_supports": "Nothing yet \u2014 no completed comparison of ZIP-check placement exists in the brief. The test is pending approval and cannot inform today's allocation.",
+  "control": "ad_81 video as it currently runs: copy 'Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.'; CTA 'Shop Now'; video media.",
+  "treatment": "Same ad_81 video with one change: reorder the scene sequence so the ZIP-code availability-check scene plays before the basket-building example scene. The on-screen text lines, CTA, and all other scenes remain identical; only the playback order of these two scenes is swapped.",
+  "changed_element": "the order or timing of a scene inside the played window",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "on-screen text lines",
+   "media type (video)",
+   "offer terms",
+   "ad_82 in scope_1450 allocation"
+  ],
+  "success_rule": "Cost per fulfilled eligible first grocery order in scope_1449 drops below $3.91 (ad_81's current benchmark) with statistical significance.",
+  "guardrail": "Substitution rate must remain at or below 10% (ad_81 currently at 6.67%).",
+  "citations": [
+   {
+    "source_id": "ad_81",
+    "supports": "Control ad copy, CTA, and media type; current cost_per_outcome $3.91 and substitution_rate 6.67% in scope_1449."
+   },
+   {
+    "source_id": "ad_82",
+    "supports": "Current allocation context in scope_1450; cost_per_outcome $5.62 and substitution_rate 7.89%."
+   },
+   {
+    "source_id": "ad_84",
+    "supports": "Excluded candidate \u2014 substitution_rate 14.95% exceeds the 10% guardrail."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.93,
+  "input_tokens": 1430,
+  "output_tokens": 491,
+  "thinking_tokens": 0,
+  "total_tokens": 1921,
+  "attempts": 1,
+  "media": "",
+  "key": "0e2a803709c8ed4e15aa8326",
+  "ts": "2026-12-13T08:41:07Z"
+ }
+}

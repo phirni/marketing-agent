@@ -1,0 +1,42 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_46 has zero confirmed outcomes on $266.9 spent, meeting the account-note condition for a follow-up creative test. The test cannot run today because no price, slot, or date is given; the blocker is that allocation and scheduling must be confirmed before launch.",
+  "what_comparison_supports": "No completed comparison exists in the brief. ad_46's zero-outcome result on $266.9 is a standalone observation, not a controlled comparison against any variant.",
+  "control": "ad_47 (image): copy \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\"; CTA \"Download\"; media image.",
+  "treatment": "ad_47 (image) with the first sentence of the copy changed to: \"Planning an AI factory? Download the NVIDIA DGX guide for an overview of the systems and infrastructure choices you'll need to make.\" The remainder of the copy (\"\u2026for your infrastructure team.\"), CTA \"Download\", and media image are held fixed.",
+  "changed_element": "First sentence of the copy",
+  "held_fixed": [
+   "CTA label (Download)",
+   "Media image",
+   "Second sentence of the copy (\"\u2026for your infrastructure team.\")",
+   "Offer terms (NVIDIA DGX guide download)"
+  ],
+  "success_rule": "cost_per_outcome on unique_confirmed_ai_factory_guide_download is at or below $5.28 (ad_47's current rate) with a statistically meaningful sample of confirmed outcomes.",
+  "guardrail": "failed_guide_delivery_rate <= 8%",
+  "citations": [
+   {
+    "source_id": "ad_46",
+    "supports": "0 outcomes on $266.9 spent; failed_guide_delivery_rate 5.52%; excluded for no confirmed qualifying outcomes \u2014 triggers the account-note condition for a follow-up test."
+   },
+   {
+    "source_id": "ad_47",
+    "supports": "60 outcomes on $316.95 ($5.28 each); failed_guide_delivery_rate 5.31%; eligible \u2014 serves as control baseline for cost_per_outcome and guardrail."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.49,
+  "input_tokens": 1322,
+  "output_tokens": 437,
+  "thinking_tokens": 0,
+  "total_tokens": 1759,
+  "attempts": 1,
+  "media": "",
+  "key": "c358bfbefcf10f3f631cce27",
+  "ts": "2026-12-13T08:25:39Z"
+ }
+}

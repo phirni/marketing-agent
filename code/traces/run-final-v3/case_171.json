@@ -1,0 +1,188 @@
+{
+ "case_id": "case_171",
+ "request": {
+  "case_id": "case_171",
+  "campaign_id": "campaign_15",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should retailer availability appear before the festive montage? Placement approval requires the shipped creative to use weekend retailer availability multipack video. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_67",
+   "scope_id": "scope_1151",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2058"
+   ],
+   "spend": 546.98,
+   "outcome_reports": [
+    "outcome-report_4325"
+   ],
+   "outcomes": 119,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2113"
+   ],
+   "sec": [
+    21,
+    420
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.21755822882006653,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_68",
+   "scope_id": "scope_1151",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2059"
+   ],
+   "spend": 546.98,
+   "outcome_reports": [
+    "outcome-report_4327"
+   ],
+   "outcomes": 119,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2114"
+   ],
+   "sec": [
+    21,
+    350
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.21755822882006653,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_70",
+   "scope_id": "scope_1152",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2060"
+   ],
+   "spend": 649.53,
+   "outcome_reports": [
+    "outcome-report_4329"
+   ],
+   "outcomes": 161,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2115"
+   ],
+   "sec": [
+    49,
+    847
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.24787153788123722,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_67",
+   "scope_id": "scope_1151",
+   "why": "creative rule fails: theme_match 'weekend retailer availability multipack video' -> fail (Copy references 'holidays' not 'weekend', and frames show holiday-themed reindeer and Christmas decorations. (side-by-side comparison) (frames checked 0.00-6.02s))"
+  },
+  {
+   "ad_id": "ad_70",
+   "scope_id": "scope_1152",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_68",
+   "scope_id": "scope_1151",
+   "usd": 145.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_68@scope_1151: $145 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {
+  "ad_67@scope_1151": {
+   "status": "verified_fail",
+   "window": [
+    0.0,
+    6.02
+   ],
+   "checks": [
+    {
+     "source": "case_171",
+     "rule": "The shipped creative must use weekend retailer availability multipack video.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "weekend retailer availability multipack video",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "Copy references 'holidays' not 'weekend', and frames show holiday-themed reindeer and Christmas decorations. (side-by-side comparison) (frames checked 0.00-6.02s)",
+     "method": "gemini:C4"
+    }
+   ]
+  },
+  "ad_68@scope_1151": {
+   "status": "verified_pass",
+   "window": [
+    0.0,
+    6.02
+   ],
+   "checks": [
+    {
+     "source": "case_171",
+     "rule": "The shipped creative must use weekend retailer availability multipack video.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "weekend retailer availability multipack video",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "Copy explicitly states 'Picking up drinks for the weekend?' and 'Check whether the featured Red Bull multipack is available from your retailer.' (side-by-side comparison) (frames checked 0.00-6.02s)",
+     "method": "gemini:C4"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_68\", \"element\": \"copy \\u2014 weekend retailer availability framing\", \"proposed_change\": \"Keep as-is. Copy 'Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.' satisfies the weekend retailer availability multipack video theme requirement.\", \"reference\": \"ad_68 copy; verified_pass observation 0.00\\u20136.02s\", \"source_id\": \"ad_68\", \"support\": \"hypothesis\", \"support_note\": \"Side-by-side comparison confirmed ad_68 passes theme_match 'weekend retailer availability multipack video' (verified_pass). ad_67 failed the same check. ad_68 is the only eligible candidate and meets the secondary limit (6.00% \\u2264 8%). (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_68\", \"element\": \"CTA\", \"proposed_change\": \"Keep 'Learn more' CTA visible. No evidence in the brief that an alternative CTA outperforms it.\", \"reference\": \"ad_68 CTA field\", \"source_id\": \"ad_68\", \"support\": \"hypothesis\", \"support_note\": \"No completed comparison of CTA variants exists in the brief. A test would be needed to establish whether a different CTA improves cost_per_outcome.\"}, {\"ad_variant_id\": \"ad_68\", \"element\": \"video \\u2014 retailer availability before festive montage\", \"proposed_change\": \"Keep retailer availability messaging first in the video sequence. The copy already leads with 'Picking up drinks for the weekend?' before any visual montage, and the verified_pass confirms the creative meets the theme requirement in its current order.\", \"reference\": \"ad_68 verified_pass observation 0.00\\u20136.02s; copy order\", \"source_id\": \"ad_68\", \"support\": \"hypothesis\", \"support_note\": \"The current creative order (retailer availability copy first) already passes the theme_match rule. No evidence suggests reordering would improve the primary metric; the existing order is compliant and performing at $4.60/outcome. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_67\", \"element\": \"copy \\u2014 holiday framing\", \"proposed_change\": \"Do not fund. Copy 'Getting together over the holidays?' references 'holidays' not 'weekend' and frames show holiday-themed reindeer and Christmas decorations, failing the placement creative rule.\", \"reference\": \"ad_67 verified_fail observation 0.00\\u20136.02s\", \"source_id\": \"ad_67\", \"support\": \"hypothesis\", \"support_note\": \"Side-by-side comparison explicitly failed ad_67 on theme_match. Creative rule is a hard gate; no performance data can override it. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_68\", \"element\": \"weekend retailer availability multipack video\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"Copy explicitly states 'Picking up drinks for the weekend?' and 'Check whether the featured Red Bull multipack is availa\", \"source_id\": \"case_171\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [], \"answer_note\": \"Fund ad_68 in scope_1151 at the fixed $145 allocation. It is the only eligible creative: it passes the 'weekend retailer availability multipack video' theme rule (verified_pass, 0.00\\u20136.02s), delivers 119 outcomes at $4.60 each, and holds stock_related_cancellation_rate at 6.00% (within the 8% limit). Keep visible: (1) the weekend retailer availability copy ('Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.'), (2) the 'Learn more' CTA, and (3) the video's current sequence placing retailer availability messaging before any montage. Retailer availability should appear before the festive montage \\u2014 it already does in ad_68, and this ordering is what satisfies the theme_match rule. No test is proposed because ad_68 is the sole eligible candidate and the brief contains no second arm to compare against.\"}}"
+ ]
+}

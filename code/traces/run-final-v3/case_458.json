@@ -1,0 +1,143 @@
+{
+ "case_id": "case_458",
+ "request": {
+  "case_id": "case_458",
+  "campaign_id": "campaign_11",
+  "question": "Review the A/B report for net contribution from retained eligible playsets. Can the team apply the proposed creative edit in Northeast before the next flight? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": "125",
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": "26.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {
+  "*": 26.0
+ },
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_159",
+   "scope_id": "scope_169",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_588"
+   ],
+   "spend": 728.28,
+   "outcome_reports": [
+    "outcome-report_1232"
+   ],
+   "outcomes": 161,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_679"
+   ],
+   "sec": [
+    48,
+    678
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 4.747789311803153,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_50",
+   "scope_id": "scope_169",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_587"
+   ],
+   "spend": 728.28,
+   "outcome_reports": [
+    "outcome-report_1230"
+   ],
+   "outcomes": 98,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_678"
+   ],
+   "sec": [
+    43,
+    602
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 2.498654363706267,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_51",
+   "scope_id": "scope_170",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_589"
+   ],
+   "spend": 619.08,
+   "outcome_reports": [
+    "outcome-report_1234"
+   ],
+   "outcomes": 196,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_680"
+   ],
+   "sec": [
+    42,
+    602
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 7.231569425599276,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_51",
+   "scope_id": "scope_170",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_159",
+   "scope_id": "scope_169",
+   "usd": 125.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_159@scope_169: $125 stopped by budget",
+  "ad_50@scope_169: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_458"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_159\", \"element\": \"Opening line added to ad copy\", \"proposed_change\": \"Keep the opening line \\\"Check when the Cozy Cottage playset can arrive before ordering.\\\" in ad_159 for the next Northeast flight. The completed A/B test shows this edit drove 161 outcomes at $4.52 each vs. 98 outcomes at $7.43 each for the control, a 39% cost-per-outcome improvement, with late_gift_delivery_rate at 7.08% (within the 8% limit).\", \"reference\": \"ab-test_458: arm_02 (ad_159) 161 outcomes, $4.52/outcome, late_gift_delivery_rate 7.08%; arm_01 (ad_50) 98 outcomes, $7.43/outcome, late_gift_delivery_rate 7.14%\", \"source_id\": \"ab-test_458\", \"support\": \"established\", \"support_note\": \"Completed comparison changed exactly the opening line. Ad_159 outperformed ad_50 on the primary metric (net_value per outcome: $4.52 vs $7.43) and met the secondary limit (7.08% <= 8%). Same audience, platform, placement, media asset, offer, body copy, CTA, and spend.\"}, {\"ad_variant_id\": \"ad_50\", \"element\": \"Ad copy (control without opening line)\", \"proposed_change\": \"Retire ad_50 as the Northeast variant. Its copy lacks the opening delivery-check line and produced 64% higher cost per outcome ($7.43 vs $4.52) with no secondary-limit advantage.\", \"reference\": \"ab-test_458: arm_01 (ad_50) 98 outcomes, $7.43/outcome vs arm_02 (ad_159) 161 outcomes, $4.52/outcome\", \"source_id\": \"ab-test_458\", \"support\": \"established\", \"support_note\": \"Direct comparison in the completed test. Ad_50 is the control (no opening line); ad_159 is the treatment. The only varied element was the added opening line, and ad_159 won on the primary metric while both arms met the secondary limit.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_159\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Check when the Cozy Cottage playset can arrive before ordering.\", \"source_id\": \"ad_159\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"Yes, the team can apply the proposed creative edit (ad_159 with the opening line \\\"Check when the Cozy Cottage playset can arrive before ordering.\\\") in Northeast before the next flight. The completed A/B test (ab-test_458) isolated this single change and showed ad_159 delivered 161 qualifying outcomes at $4.52 each vs. 98 outcomes at $7.43 each for the control ad_50, a 39% reduction in cost per outcome. The secondary limit (late_gift_delivery_rate <= 8%) was met by both arms (7.08% and 7.14% respectively). The evidence is established and supports rolling ad_159 forward in Northeast.\"}}"
+ ]
+}

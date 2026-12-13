@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep the current allocation (ad_107 $80, ad_108 $60) running; ad_107 leads on cost per outcome ($3.47 vs $4.57) with zero misrouting on both. The test-mode-before-first-payment-interaction question is unsettled\u2014no completed comparison exists\u2014so design the A/B test below to run once the current test is approved.",
+  "what_comparison_supports": "Nothing yet. No completed comparison exists in the brief. The existing data only supports a whole-version difference between ad_107 and ad_108 on cost_per_outcome; it does not isolate whether showing test mode before the first payment interaction drives more first completed assigned test-mode checkouts.",
+  "control": "ad_107 as it runs today: video ad with copy \"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\" CTA \"Sign Up\". The video's current scene order is preserved.",
+  "treatment": "ad_107 with one change: reorder the video so the test-mode interface scene appears before the first payment-interaction scene (i.e., show the Stripe test-mode dashboard/toggle earlier in the video timeline, before any scene depicting a customer clicking Pay). The on-screen text line in that reordered scene reads: \"You're in test mode \u2014 no real charges.\" All other scenes, copy, CTA, and media type remain identical to the control.",
+  "changed_element": "the order or timing of a scene inside the played window",
+  "held_fixed": [
+   "CTA label (Sign Up)",
+   "media type (video)",
+   "caption copy",
+   "offer terms (test mode, Payment Link workflow)",
+   "ad_107 targeting scope_1419",
+   "shared budget cap ($140)"
+  ],
+  "success_rule": "Treatment achieves a lower cost_per_outcome on first_completed_assigned_test_mode_checkout than control at statistical significance (p < 0.05), justifying switching the rollout creative.",
+  "guardrail": "live_mode_misrouting_rate in the treatment arm must remain \u2264 2%.",
+  "citations": [
+   {
+    "source_id": "ad_107",
+    "supports": "Control ad copy, CTA, media type, and current performance ($3.47/outcome, 0% misrouting)"
+   },
+   {
+    "source_id": "ad_108",
+    "supports": "Peer performance context ($4.57/outcome, 0% misrouting) but not a valid single-element comparison"
+   },
+   {
+    "source_id": "case_386",
+    "supports": "Draft creative question: should test mode be shown before the first payment interaction?"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.37,
+  "input_tokens": 1512,
+  "output_tokens": 584,
+  "thinking_tokens": 0,
+  "total_tokens": 2096,
+  "attempts": 1,
+  "media": "",
+  "key": "774c81caa450a5dfdeb2ccaa",
+  "ts": "2026-12-13T08:33:22Z"
+ }
+}

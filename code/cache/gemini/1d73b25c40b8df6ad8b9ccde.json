@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_175",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Keep the opening line \"Picking up one tiramisu tea? Check which drinks your shop has available.\" as the standard pattern for featured-drink ads.",
+    "reference": "ab-test_378 showed ad_175 at $3.93/outcome vs ad_102 at $8.17/outcome (52% reduction), with cancellation rate 7.41% still under 8% limit.",
+    "source_id": "ab-test_378",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly one element (added opening line). Result: cost_per_outcome dropped from $8.17 to $3.93 on the primary metric; secondary limit (paid_pickup_cancellation_rate 7.41% <= 8%) met."
+   },
+   {
+    "ad_variant_id": "ad_175",
+    "element": "CTA label",
+    "proposed_change": "Test adding a CTA (e.g., \"Order Now\" or \"Find Your Shop\") to the winning copy variant, since the current \"None\" CTA may be leaving conversion efficiency on the table.",
+    "reference": "Both ad_102 and ad_175 ran with CTA \"None\"; no test in the brief varied CTA.",
+    "source_id": null,
+    "support": "hypothesis",
+    "support_note": "No completed comparison in the brief varied the CTA element. A test would need to hold copy constant and add vs. omit a CTA to establish whether a CTA improves cost_per_outcome while keeping cancellation rate <= 8%."
+   },
+   {
+    "ad_variant_id": "ad_175",
+    "element": "Media image",
+    "proposed_change": "Test an alternative image (e.g., lifestyle shot of the drink in-hand vs. product-only) to see if image creative can further reduce cost_per_outcome.",
+    "reference": "Both arms shared the same media asset; no image variation was tested.",
+    "source_id": null,
+    "support": "hypothesis",
+    "support_note": "No completed comparison varied the media image. A test holding copy and CTA fixed while swapping the image would be needed to establish whether image creative impacts cost_per_outcome."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_175 copy with CTA \"None\" (current winner)",
+    "Arm B: ad_175 copy with CTA \"Order Now\""
+   ],
+   "varied": [
+    "CTA label (None vs. Order Now)"
+   ],
+   "held_fixed": [
+    "Ad copy (ad_175 full copy including opening line)",
+    "Media image",
+    "Audience eligibility (Customers near participating shops browsing tiramisu tea)",
+    "Platform and placement (Instagram feed)",
+    "Delivery dates",
+    "Offer",
+    "Total arm spend"
+   ],
+   "decision_rule": "Adopt CTA variant if cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order is equal or lower than the no-CTA arm AND paid_pickup_cancellation_rate remains <= 8%. If cost_per_outcome is higher with CTA, retain no-CTA."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_378 isolated a single creative edit\u2014adding the opening line \"Picking up one tiramisu tea? Check which drinks your shop has available.\"\u2014and demonstrated a 52% reduction in cost_per_outcome ($8.17 \u2192 $3.93) with the secondary limit met (7.41% <= 8%). This pattern can be repeated for future featured-drink campaigns by front-loading copy with a shop-availability prompt before the flavor-choice question. The test was run in Los Angeles on 2026-07-12; replication in other markets or with other featured drinks would require a new test to confirm generalizability."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 7.2,
+  "input_tokens": 1339,
+  "output_tokens": 961,
+  "thinking_tokens": 0,
+  "total_tokens": 2300,
+  "attempts": 1,
+  "media": "",
+  "key": "1d73b25c40b8df6ad8b9ccde",
+  "ts": "2026-12-13T08:32:53Z"
+ }
+}

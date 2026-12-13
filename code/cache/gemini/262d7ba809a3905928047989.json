@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep the current $55 / $85 / $10 allocation; ad_121 is excluded on return rate (14.94% > 10% limit) and no completed comparison exists for the first-shot question. The proposed creative test is awaiting approval and should not shift today's spend until it clears.",
+  "what_comparison_supports": "Nothing yet \u2014 no completed comparison of first-shot ear-fit vs. current opening exists in the brief. The test must run before any creative conclusion can be drawn.",
+  "control": "ad_117 as it runs today: video opens on the use-case context (person in an everyday setting) before showing the ear fit, with copy \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\" and CTA \"Shop now\".",
+  "treatment": "Same ad_117 video with one change: reorder the first scene so the video opens on a close-up of the clip fitting onto the ear (ear-fit shot first), then cuts to the same use-case context that currently opens the video. All other scenes, copy, CTA, and duration remain identical.",
+  "changed_element": "the order or timing of a scene inside the played window (first shot now shows ear fit)",
+  "held_fixed": [
+   "use-case context scene (now second instead of first)",
+   "caption copy",
+   "CTA label (Shop now)",
+   "video duration",
+   "target audience",
+   "offer terms"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_soundgear_clips_order is lower for the treatment than the control at statistical significance (p < 0.05).",
+  "guardrail": "eligible_soundgear_clips_return_rate for the treatment must remain \u2264 10%.",
+  "citations": [
+   {
+    "source_id": "ad_117",
+    "supports": "Control ad with current first-shot order; 110 outcomes at $3.18 each, return rate 6.45% (eligible)."
+   },
+   {
+    "source_id": "ad_118",
+    "supports": "Second approved market ad; 75 outcomes at $4.66 each, return rate 6.67% (eligible)."
+   },
+   {
+    "source_id": "ad_121",
+    "supports": "Excluded candidate; return rate 14.94% exceeds 10% limit despite lower cost per outcome."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.79,
+  "input_tokens": 1595,
+  "output_tokens": 525,
+  "thinking_tokens": 0,
+  "total_tokens": 2120,
+  "attempts": 1,
+  "media": "",
+  "key": "262d7ba809a3905928047989",
+  "ts": "2026-12-13T08:31:44Z"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Allocate the remaining $130 per today's fixed split: $75 to ad_139 (scope_1435) and $55 to ad_140 (scope_1436). The draft creative test is awaiting approval; once approved, run the comparison below to answer whether a result verification cue improves completed practice runs.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The two ads differ in copy framing (ad_139 uses 'check the result' vs ad_140 uses 'verify its output') but this is a whole-version difference, not an isolated test of the verification cue element. A controlled single-element test is needed to isolate the effect of the result verification cue on cost_per_outcome for first_verified_assigned_workflow_after_install.",
+  "control": "ad_139 as it runs today: video with copy 'Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.' CTA 'Download'.",
+  "treatment": "ad_139 with one change to the first sentence of the caption: replace 'Try the release-notes workflow in the GitHub Copilot app.' with 'See the release-notes workflow output verified in the GitHub Copilot app.' The second sentence ('Run the assigned steps and check the result in your practice organization.') and all other elements remain identical.",
+  "changed_element": "the first sentence of the caption",
+  "held_fixed": [
+   "CTA label (Download)",
+   "media type (video)",
+   "second sentence of caption",
+   "ad_139 video creative and scene order",
+   "offer terms",
+   "scope_1435 targeting"
+  ],
+  "success_rule": "cost_per_outcome on first_verified_assigned_workflow_after_install is lower for the treatment than for the control at statistical significance (p < 0.05).",
+  "guardrail": "workflow_verification_failure_rate for the treatment must not exceed 12%.",
+  "citations": [
+   {
+    "source_id": "ad_139",
+    "supports": "Control ad copy, CTA, and current cost_per_outcome ($5.21) and verification failure rate (9.15%)."
+   },
+   {
+    "source_id": "ad_140",
+    "supports": "Comparison ad with different copy framing; whole-version difference only, not an isolated verification-cue test."
+   },
+   {
+    "source_id": "TODAY'S ALLOCATION",
+    "supports": "Fixed allocation of $75 to ad_139 and $55 to ad_140 within the $130 shared cap."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.1,
+  "input_tokens": 1397,
+  "output_tokens": 557,
+  "thinking_tokens": 0,
+  "total_tokens": 1954,
+  "attempts": 1,
+  "media": "",
+  "key": "b811b0fcef71d24504dfbbec",
+  "ts": "2026-12-13T08:37:34Z"
+ }
+}

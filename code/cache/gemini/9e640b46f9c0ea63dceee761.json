@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Maintain the current $80/$50 split across ad_97 (scope_1451) and ad_98 (scope_1452); the creative test is awaiting approval and no completed comparison exists, so it cannot affect today's spend. Once approved, run the test below to address whether moving the first-order cue earlier reduces low-intent installs.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The proposed test would provide evidence on whether surfacing the first-order cue earlier in the copy reduces low-intent installs (measured by cost per fulfilled first app order) while keeping seven-day uninstall rate within the 10% guardrail.",
+  "control": "ad_97 as it runs today: copy \"Looking for early-access drops? Check what's available in the PUMA app before placing your first order.\"; CTA \"Install Now\"; media image.",
+  "treatment": "ad_97 with the first sentence changed to lead with the first-order cue: \"Place your first order in the PUMA app and check what's available. Looking for early-access drops?\"; CTA \"Install Now\"; media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Install Now)",
+   "media image",
+   "second sentence / closing copy",
+   "offer terms",
+   "targeting and placement"
+  ],
+  "success_rule": "cost_per_outcome on fulfilled_first_app_order_from_new_install is lower for the treatment than the control at statistical significance (p < 0.05).",
+  "guardrail": "seven_day_uninstall_rate for the treatment must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_97",
+    "supports": "Control ad copy, CTA, and eligible status with $5.36 cost per outcome and 7.69% uninstall rate."
+   },
+   {
+    "source_id": "ad_98",
+    "supports": "Second eligible ad in scope_1452 at $8.24 cost per outcome and 6.76% uninstall rate."
+   },
+   {
+    "source_id": "ad_99",
+    "supports": "Excluded candidate; 15.00% uninstall rate exceeds the 10% guardrail despite lower cost per outcome."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.88,
+  "input_tokens": 1420,
+  "output_tokens": 500,
+  "thinking_tokens": 0,
+  "total_tokens": 1920,
+  "attempts": 1,
+  "media": "",
+  "key": "9e640b46f9c0ea63dceee761",
+  "ts": "2026-12-13T08:41:10Z"
+ }
+}

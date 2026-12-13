@@ -1,0 +1,242 @@
+{
+ "case_id": "case_192",
+ "request": {
+  "case_id": "case_192",
+  "campaign_id": "campaign_25",
+  "question": "JBL has one California open-ear placement. Look at the framing of the actual clips against the latest inventory note. Which version can we buy, what did the completed trial establish, and how would you test a single creative edit next? Count an eligible Soundgear Clips order once it is paid, fulfilled, and kept through the return window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-07-16",
+  "decision_deadline": "2026-07-19",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_200",
+   "scope_id": "scope_1161",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": "ad-limit_825",
+   "pair_cap": 150.0,
+   "deliveries": [
+    "delivery_2072"
+   ],
+   "spend": 685.71,
+   "outcome_reports": [
+    "outcome-report_5236"
+   ],
+   "outcomes": 51,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2125"
+   ],
+   "sec": [
+    20,
+    300
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.07437546484665529,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_201",
+   "scope_id": "scope_1161",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": "ad-limit_826",
+   "pair_cap": 150.0,
+   "deliveries": [
+    "delivery_2073"
+   ],
+   "spend": 685.71,
+   "outcome_reports": [
+    "outcome-report_5237"
+   ],
+   "outcomes": 69,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2126"
+   ],
+   "sec": [
+    20,
+    315
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.10062562891018069,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_181",
+   "scope_id": "scope_1162",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2074"
+   ],
+   "spend": 512.52,
+   "outcome_reports": [
+    "outcome-report_4358"
+   ],
+   "outcomes": 108,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2127"
+   ],
+   "sec": [
+    48,
+    678
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2107234839616015,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_200",
+   "scope_id": "scope_1161",
+   "why": "creative rule fails: visual_present 'side-on (profile) camera angle of the wearer' -> fail (shot log: three_quarter 0.40-4.40s)"
+  },
+  {
+   "ad_id": "ad_181",
+   "scope_id": "scope_1162",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_201",
+   "scope_id": "scope_1161",
+   "usd": 150.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_201@scope_1161: $150 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_192"
+ ],
+ "creative": {
+  "ad_200@scope_1161": {
+   "status": "verified_fail",
+   "window": [
+    0.4,
+    4.4
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_825",
+     "rule": "The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "side-on (profile) camera angle of the wearer",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "shot log: three_quarter 0.40-4.40s",
+     "method": "model-shot-log+python"
+    },
+    {
+     "source": "ad-limit_825",
+     "rule": "The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_present",
+      "target": "blue open-ear clip visible on the ear",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "A blue open-ear clip style earbud is clearly visible clipped onto her left ear in all frames. at 0.40-4.40s",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_825",
+     "rule": "The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving.",
+     "check": {
+      "id": "c3",
+      "kind": "visual_present",
+      "target": "a person (not just a hand) who is moving",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "A woman in pink workout attire and a hydration vest is seen jogging down a residential street throughout the clip. at 0.40-4.40s",
+     "method": "gemini:C4"
+    }
+   ]
+  },
+  "ad_201@scope_1161": {
+   "status": "verified_pass",
+   "window": [
+    31.7,
+    35.8
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_826",
+     "rule": "The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "side-on (profile) camera angle of the wearer",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "shot log: side_profile at 33.45-34.70s, 34.70-35.20s",
+     "method": "model-shot-log+python"
+    },
+    {
+     "source": "ad-limit_826",
+     "rule": "The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_present",
+      "target": "blue open-ear clip visible on the ear",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "A blue open-ear clip device is clearly visible on the ear of the woman in the pink top. at 33.45-34.70s",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_826",
+     "rule": "The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving.",
+     "check": {
+      "id": "c3",
+      "kind": "visual_present",
+      "target": "a person (not just a hand) who is moving",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "Multiple people are visible moving throughout the video, including two women walking together at the start and a woman running in the street. at 31.70-35.70s",
+     "method": "gemini:C4"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_201\", \"B: ad_201 with one follow-up\"], \"varied\": [\"one follow-up\"], \"held_fixed\": [\"audience (California Shoppers comparing open-ear earbuds for calls)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per retained eligible soundgear clips order falls and eligible soundgear clips return rate stays <= 10%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Scale ad_201 to the full $150 allocation in scope_1161; it is the only eligible version and delivered $9.94 per outcome vs. $13.45 for ad_200 (which fails the side-on profile camera-angle rule). The completed trial is a full-version comparison, so credit the whole ad_201 presentation, not any single scene or copy line. Launch a follow-up A/B test on the caption's first sentence to see if a benefit-forward opening can improve cost_per_outcome further.\", \"what_comparison_supports\": \"ab-test_192 is a full-version comparison (different presentations and played windows: ad_201 at 31.70\\u201335.80s vs. ad_200 at 0.40\\u20134.40s). It supports that the ad_201 version as a whole outperforms ad_200 on cost_per_outcome ($9.94 vs. $13.45) and that both arms meet the return-rate guardrail (6.35% and 6.67%, both \\u226410%). No single element within the creative can be credited from this comparison.\", \"control\": \"ad_201 as it runs today: video played at 31.70\\u201335.80s showing a side-profile shot of a woman in a pink top with a blue open-ear clip visible on her ear; caption first sentence: \\\"See how JBL Soundgear Clips sit on the ear during an everyday workout.\\\"; CTA \\\"Shop now\\\".\", \"treatment\": \"ad_201 with one change: replace the caption's first sentence with \\\"JBL Soundgear Clips stay put and let you hear the road during every run.\\\" All video segments (31.70\\u201335.80s), CTA label (\\\"Shop now\\\"), audience, placement, offer, and destination remain identical to the control.\", \"changed_element\": \"Caption first sentence (opening copy line)\", \"held_fixed\": [\"CTA label 'Shop now'\", \"Video creative and played window (31.70\\u201335.80s)\", \"Audience (eligible randomized cohort)\", \"Placement (California open-ear)\", \"Offer (Soundgear Clips purchase)\", \"Destination (product page)\", \"Side-on profile camera angle requirement\", \"Blue open-ear clip visible on ear\", \"Person moving on screen\"], \"success_rule\": \"cost_per_outcome on retained_eligible_soundgear_clips_order is lower for the treatment arm than the control arm at statistical significance (p < 0.05).\", \"guardrail\": \"eligible_soundgear_clips_return_rate \\u2264 10% in both arms.\", \"citations\": [{\"source_id\": \"ab-test_192\", \"supports\": \"Full-version comparison result: ad_201 $9.94/outcome vs. ad_200 $13.45/outcome; both arms meet return-rate guardrail.\"}, {\"source_id\": \"ad_201\", \"supports\": \"Eligible version with verified pass on all three visual rules; 69 outcomes on $685.71 spend.\"}, {\"source_id\": \"ad_200\", \"supports\": \"Fails creative rule ad-limit_825 (side-on profile camera angle); shot log shows three_quarter 0.40\\u20134.40s instead of required side_profile.\"}, {\"source_id\": \"ad-limit_825\", \"supports\": \"Creative rule requiring side-on profile camera angle; ad_200 fails because shot log records three_quarter angle.\"}, {\"source_id\": \"ad-limit_826\", \"supports\": \"Creative rules for ad_201: side-on profile at 33.45\\u201335.20s, blue clip visible, person moving \\u2014 all pass.\"}, {\"source_id\": \"ad_122\", \"supports\": \"Peer framing idea: Anker soundcore leads with product benefit ('clearest open-ear clip-on earbuds for calls') rather than a 'see how' demonstration frame.\"}, {\"source_id\": \"ad_119\", \"supports\": \"Peer framing idea: Anker soundcore uses style/benefit-led copy ('style meets clarity') rather than instructional framing.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {\"ab-test_192\": {\"assignment_clean\": true, \"scope\": \"full_version\"}}, \"feasibility\": null}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_201\", \"element\": \"camera_angle\", \"proposed_change\": \"Keep the side-profile camera angle (33.45\\u201335.20s) that satisfies ad-limit_825/826. This is the only framing that passes the creative rule and delivers the lower cost_per_outcome.\", \"reference\": \"shot log: side_profile at 33.45-34.70s, 34.70-35.20s; $9.94/outcome vs $13.45\", \"source_id\": \"ab-test_192\", \"support\": \"hypothesis\", \"support_note\": \"Completed comparison ab-test_192: ad_201 (side_profile) achieved $9.94/outcome vs ad_200 (three_quarter) at $13.45/outcome on the primary metric, and return rate 6.35% meets the \\u226410% secondary limit. ad_200 failed the creative rule on camera angle. (Python: the comparison changed the whole version, so no single element is established.)\"}, {\"ad_variant_id\": \"ad_200\", \"element\": \"camera_angle\", \"proposed_change\": \"Do not buy. The three_quarter angle (0.40\\u20134.40s) fails ad-limit_825 visual_present rule for 'side-on (profile) camera angle of the wearer.' Even though cost_per_outcome was $13.45 and return rate 6.67% passed, the creative rule violation makes it ineligible.\", \"reference\": \"ad-limit_825: visual_present 'side-on (profile) camera angle of the wearer' -> fail: shot log: three_quarter 0.40-4.40s\", \"source_id\": \"ab-test_192\", \"support\": \"hypothesis\", \"support_note\": \"Creative rule check in ab-test_192 confirmed ad_200 is ineligible. The three_quarter framing never switches to side_profile, so it cannot be bought regardless of performance. (Python: the comparison changed the whole version, so no single element is established.)\"}, {\"ad_variant_id\": \"ad_201\", \"element\": \"cta_click_density\", \"proposed_change\": \"Test extending the mid-segment (video-segment_562, 33.01\\u201334.61s) which has the highest CTA click density (78 clicks from 2,535 drop-offs \\u2248 3.08%) to see if a longer hold on the side-profile product shot improves outcomes further.\", \"reference\": \"video-segment_562 33.01-34.61s plays 11781->9246, CTA clicks 78\", \"source_id\": \"ad_201\", \"support\": \"hypothesis\", \"support_note\": \"Segment-level CTA click density is highest in video-segment_562 but no completed comparison varied segment duration. A/B test needed to confirm that extending this segment reduces cost_per_outcome.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_201\", \"element\": \"side-on (profile) camera angle of the wearer\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"shot log: side_profile at 33.45-34.70s, 34.70-35.20s\", \"source_id\": \"ad-limit_826\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [], \"answer_note\": \"Only ad_201 is buyable today. Completed trial ab-test_192 compared two arms: ad_201 (side_profile framing, 33.45\\u201335.20s) at $9.94/outcome with 6.35% return rate, and ad_200 (three_quarter framing, 0.40\\u20134.40s) at $13.45/outcome with 6.67% return rate. ad_200 failed the creative rule requiring a side-on profile camera angle and is ineligible. ad_201 passes all rules and meets the secondary return-rate limit. The trial established that the side-profile presentation is both compliant and 26% cheaper per outcome. Today's $150 allocation to ad_201 in scope_1161 is correct. The proposed follow-up test targets the highest-engagement segment (video-segment_562, 33.01\\u201334.61s, 78 CTA clicks) to see if extending dwell time on the product-visible side-profile frame further reduces cost_per_outcome.\"}}"
+ ]
+}

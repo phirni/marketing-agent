@@ -1,0 +1,60 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep ad_21 as the sole active creative at $135 in scope_1177; it delivers confirmed_eligible_gift_claims at $8.03 vs ad_23's $11.24 and its rejection rate (4.00%) is well inside the 8% guardrail. No completed comparison exists in the brief, so launch the test below to explore whether a concrete delivery cue can lower cost per confirmed gift claim further.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The trust check confirms this. ad_21 and ad_23 share identical copy and CTA but differ in cost-per-outcome ($8.03 vs $11.24); without a controlled comparison we cannot attribute the gap to any single element. The Lindt peer ad (ad_20) is not a benchmark\u2014their outcome is engagement_interaction and fulfilled_paid_chocolate_gift_order, not confirmed_eligible_gift_claim (outcome-report_4403, outcome-report_4404).",
+  "control": "ad_21 as it runs now: video with copy \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you\u2026\"; CTA \"Learn More\".",
+  "treatment": "Same video and CTA \"Learn More\"; change the first sentence of the caption to: \"Your free gift bar is confirmed the moment we know it's headed to someone special.\" Inspired by Lindt ad_20's concrete delivery cue (\"delivered straight to their door\") which makes the outcome tangible and immediate.",
+  "changed_element": "first sentence of the caption",
+  "held_fixed": [
+   "video creative",
+   "CTA label (Learn More)",
+   "second sentence of caption (Look out for a poster near you\u2026)",
+   "offer terms (free gift bar, eligibility, quantity)",
+   "placement scope_1177",
+   "daily budget $135"
+  ],
+  "success_rule": "cost_per_outcome on confirmed_eligible_gift_claim drops below $8.03 (ad_21's current rate) with statistical confidence.",
+  "guardrail": "rejected_eligible_area_claim_rate must remain at or below 8%.",
+  "citations": [
+   {
+    "source_id": "ad_21",
+    "supports": "Current best performer: $8.03 per confirmed_eligible_gift_claim, 4.00% rejection rate, eligible."
+   },
+   {
+    "source_id": "ad_23",
+    "supports": "Higher cost-per-outcome ($11.24) and higher rejection rate (5.77%) despite identical copy; not selected."
+   },
+   {
+    "source_id": "ad_20",
+    "supports": "Peer Lindt ad uses concrete delivery language (\"delivered straight to their door\") as the framing inspiration for the treatment caption change."
+   },
+   {
+    "source_id": "outcome-report_4403",
+    "supports": "Lindt engagement_interaction metric (1710) is not comparable to client's confirmed_eligible_gift_claim; benchmark unusable."
+   },
+   {
+    "source_id": "outcome-report_4404",
+    "supports": "Lindt fulfilled_paid_chocolate_gift_order (80) is a different outcome type; benchmark unusable."
+   },
+   {
+    "source_id": "delivery_2096",
+    "supports": "Reference extract confirming Lindt ad_20 copy, CTA, and delivery context used as peer inspiration source."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.2,
+  "input_tokens": 1572,
+  "output_tokens": 747,
+  "thinking_tokens": 0,
+  "total_tokens": 2319,
+  "attempts": 1,
+  "media": "",
+  "key": "72122850a83f26bfc9406323",
+  "ts": "2026-12-13T08:29:14Z"
+ }
+}

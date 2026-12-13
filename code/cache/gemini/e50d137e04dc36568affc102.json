@@ -1,0 +1,64 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_131",
+    "element": "copy",
+    "proposed_change": "Keep as-is. Copy 'New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.' passes the theme_match rule and meets the placement approval requirement for first sandbox publish walkthrough copy.",
+    "reference": "theme_match 'first sandbox publish walkthrough copy' -> pass",
+    "source_id": "case_572",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_131 passes the creative rule; ad_132 fails the same rule. ad_131 is the only eligible candidate. Cost per outcome $8.48, failure rate 7.84% (within 10% limit)."
+   },
+   {
+    "ad_variant_id": "ad_131",
+    "element": "copy \u2014 'draft to published' sequence",
+    "proposed_change": "Keep the 'draft to published' phrase visible and in its current position (after 'sandbox exercise'). The request asks whether draft-to-publish should appear before the high-level benefit; the current copy embeds it as the benefit itself ('take your first campaign from draft to published'), so no reorder is needed \u2014 the walkthrough sequence IS the benefit statement.",
+    "reference": "Copy explicitly mentions 'sandbox exercise' and 'first campaign from draft to published'",
+    "source_id": "case_572",
+    "support": "hypothesis",
+    "support_note": "No completed comparison in the brief tested a reordered version of this copy. To establish: A/B test current copy vs. a variant that leads with 'Take your first campaign from draft to published' before mentioning the sandbox exercise, measuring cost_per_outcome on verified_first_sandbox_campaign_published with failure rate \u2264 10%."
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "element": "copy",
+    "proposed_change": "Do not fund. Copy '3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads' fails the required theme_match for first sandbox publish walkthrough copy. No edit can rescue it under the current placement approval rule without becoming a different ad.",
+    "reference": "theme_match 'first sandbox publish walkthrough copy' -> fail",
+    "source_id": "case_572",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_132 fails the creative rule. It is excluded from the placement review."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_131_current: 'New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.'",
+    "ad_131_reordered: 'Take your first campaign from draft to published. New to LinkedIn Campaign Manager? Use the sandbox exercise to get started.'"
+   ],
+   "varied": [
+    "copy \u2014 sentence order (benefit-first vs. sandbox-first)"
+   ],
+   "held_fixed": [
+    "CTA ('Learn More')",
+    "media image",
+    "scope (scope_1337)",
+    "budget ($120/day on ad_131 slot)"
+   ],
+   "decision_rule": "Run for 14 days or until 200 impressions per arm. Ship the arm with lower cost_per_outcome on verified_first_sandbox_campaign_published, provided its first_sandbox_publish_failure_rate stays \u2264 10%. If both arms meet the limit, prefer the current copy (no change) unless the reordered variant improves cost_per_outcome by \u2265 15%."
+  },
+  "answer_note": "Fund ad_131 in scope_1337 \u2014 it is the only eligible ad (theme_match pass, $8.48/outcome, 7.84% failure rate within the 10% limit). Keep visible: the full copy referencing 'sandbox exercise' and 'first campaign from draft to published', the 'Learn More' CTA, and the media image. The 'draft to published' phrase already functions as the high-level benefit in the current copy structure, so no reorder is strictly required; a test is proposed to confirm whether benefit-first ordering improves cost_per_outcome. ad_132 is excluded and cannot be funded under the current creative rule."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 7.09,
+  "input_tokens": 1077,
+  "output_tokens": 995,
+  "thinking_tokens": 0,
+  "total_tokens": 2072,
+  "attempts": 1,
+  "media": "",
+  "key": "e50d137e04dc36568affc102",
+  "ts": "2026-12-13T08:38:49Z"
+ }
+}

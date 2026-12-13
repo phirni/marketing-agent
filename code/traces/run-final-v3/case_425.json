@@ -1,0 +1,167 @@
+{
+ "case_id": "case_425",
+ "request": {
+  "case_id": "case_425",
+  "campaign_id": "campaign_21",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled first app orders? Use delivery_2248 as the reference extract for this review. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-18",
+  "decision_deadline": "2026-10-22",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_97",
+   "scope_id": "scope_1286",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2248"
+   ],
+   "spend": 898.44,
+   "outcome_reports": [],
+   "outcomes": null,
+   "outcome_status": "unavailable",
+   "secondary_reports": [],
+   "sec": [
+    null,
+    null
+   ],
+   "sec_status": "unavailable",
+   "meets_limit": null,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_97",
+   "scope_id": "scope_1287",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2245"
+   ],
+   "spend": 951.36,
+   "outcome_reports": [
+    "outcome-report_4718"
+   ],
+   "outcomes": 168,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2272"
+   ],
+   "sec": [
+    48,
+    564
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.17658930373360243,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_98",
+   "scope_id": "scope_1287",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2246"
+   ],
+   "spend": 951.36,
+   "outcome_reports": [
+    "outcome-report_4720"
+   ],
+   "outcomes": 120,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2273"
+   ],
+   "sec": [
+    48,
+    612
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12613521695257315,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_98",
+   "scope_id": "scope_1288",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2247"
+   ],
+   "spend": 1120.32,
+   "outcome_reports": [
+    "outcome-report_4722"
+   ],
+   "outcomes": 288,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2274"
+   ],
+   "sec": [
+    87,
+    1160
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.25706940874035994,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_97",
+   "scope_id": "scope_1286",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_98",
+   "scope_id": "scope_1288",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_97",
+   "scope_id": "scope_1287",
+   "usd": 130.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_97@scope_1287: $130 stopped by budget",
+  "ad_98@scope_1287: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"The reference extract (delivery_2248) reports landing-page engagement metrics, not fulfilled first app orders, so it is not a usable benchmark for this client's cost-per-outcome goal. ad_97 is the stronger performer at $5.66 per fulfilled first app order vs. ad_98 at $7.93, and its 8.51% uninstall rate clears the 10% guardrail; keep ad_97 as control and test a sharper first sentence to try to lower cost further.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The reference extract (delivery_2248) measures landing_engaged_session and landing_page_session, which do not map to the client's primary metric of fulfilled_first_app_order_from_new_install, so it cannot serve as a benchmark. The only direct evidence is the candidate-level data showing ad_97 outperforms ad_98 on cost per outcome ($5.66 vs. $7.93) with both within the uninstall guardrail.\", \"control\": \"ad_97 image ad with copy: \\\"Looking for early-access drops? Check what's available in the PUMA app before placing your first order.\\\" CTA \\\"Install Now\\\"\", \"treatment\": \"ad_97 image ad with first sentence changed to: \\\"PUMA app members get first look at every drop.\\\" followed by unchanged remainder: \\\"Check what's available in the PUMA app before placing your first order.\\\" CTA \\\"Install Now\\\"\", \"changed_element\": \"first sentence of the copy\", \"held_fixed\": [\"CTA label (Install Now)\", \"media image\", \"second sentence of copy\", \"ad_97 creative format (image)\", \"scope_1287 placement\", \"Install Now CTA\"], \"success_rule\": \"cost_per_outcome on fulfilled_first_app_order_from_new_install drops below $5.66 (ad_97's current rate) with statistical confidence\", \"guardrail\": \"seven_day_uninstall_rate must remain at or below 10%\", \"citations\": [{\"source_id\": \"delivery_2248\", \"supports\": \"Reference extract uses landing_engaged_session and landing_page_session outcomes, not fulfilled_first_app_order_from_new_install; benchmark not usable for this client's metric\"}, {\"source_id\": \"outcome-report_4724\", \"supports\": \"Confirms the reference extract's outcome is landing_engaged_session (216), not the client's primary metric\"}, {\"source_id\": \"outcome-report_4725\", \"supports\": \"Confirms the reference extract's denominator is landing_page_session (8388), not app installs or fulfilled orders\"}, {\"source_id\": \"ad_97\", \"supports\": \"Current best performer at $5.66 per fulfilled first app order; 8.51% uninstall rate within guardrail\"}, {\"source_id\": \"ad_98\", \"supports\": \"Secondary performer at $7.93 per fulfilled first app order; 7.84% uninstall rate within guardrail\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

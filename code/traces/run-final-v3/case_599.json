@@ -1,0 +1,208 @@
+{
+ "case_id": "case_599",
+ "request": {
+  "case_id": "case_599",
+  "campaign_id": "campaign_13",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the instruction point to the preview and both publishing statuses? Placement approval requires the shipped creative to use calendar-first text proof with no checklist. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-09",
+  "decision_deadline": "2026-04-12",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_58",
+   "scope_id": "scope_1358",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2342"
+   ],
+   "spend": 581.98,
+   "outcome_reports": [
+    "outcome-report_4918"
+   ],
+   "outcomes": 105,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2356"
+   ],
+   "sec": [
+    42,
+    434
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.180418571084917,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_61",
+   "scope_id": "scope_1358",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2343"
+   ],
+   "spend": 581.98,
+   "outcome_reports": [
+    "outcome-report_4920"
+   ],
+   "outcomes": 105,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2357"
+   ],
+   "sec": [
+    35,
+    427
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.180418571084917,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_59",
+   "scope_id": "scope_1359",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2344"
+   ],
+   "spend": 614.25,
+   "outcome_reports": [
+    "outcome-report_4922"
+   ],
+   "outcomes": 147,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2358"
+   ],
+   "sec": [
+    77,
+    756
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.23931623931623933,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_61",
+   "scope_id": "scope_1358",
+   "why": "creative rule fails: theme_match 'calendar-first text proof' -> fail (Copy references 'scheduled post preview' and 'Scheduling checklist' but never mentions a calendar, so it does not carry the calendar-first message. (side-by-side comparison)); visual_absent 'checklist' -> fail (The ad copy includes the text 'Schedulin"
+  },
+  {
+   "ad_id": "ad_59",
+   "scope_id": "scope_1359",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_58",
+   "scope_id": "scope_1358",
+   "usd": 135.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_58@scope_1358: $135 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {
+  "ad_58@scope_1358": {
+   "status": "verified_pass",
+   "window": null,
+   "checks": [
+    {
+     "source": "case_599",
+     "rule": "The shipped creative must use calendar-first text proof with no checklist.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "calendar-first text proof",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "Copy 'Open on the calendar' directly references the calendar as the primary interface, matching the calendar-first text proof requirement. (side-by-side comparison)",
+     "method": "gemini:C"
+    },
+    {
+     "source": "case_599",
+     "rule": "The shipped creative must use calendar-first text proof with no checklist.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_absent",
+      "target": "checklist",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "Media type is text only; no checklist visual is present.",
+     "method": "gemini:C"
+    }
+   ]
+  },
+  "ad_61@scope_1358": {
+   "status": "verified_fail",
+   "window": null,
+   "checks": [
+    {
+     "source": "case_599",
+     "rule": "The shipped creative must use calendar-first text proof with no checklist.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "calendar-first text proof",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "Copy references 'scheduled post preview' and 'Scheduling checklist' but never mentions a calendar, so it does not carry the calendar-first message. (side-by-side comparison)",
+     "method": "gemini:C"
+    },
+    {
+     "source": "case_599",
+     "rule": "The shipped creative must use calendar-first text proof with no checklist.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_absent",
+      "target": "checklist",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The ad copy includes the text 'Scheduling checklist'.",
+     "method": "gemini:C"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_58\", \"element\": \"copy_line_1\", \"proposed_change\": \"Keep 'Schedule a test post' as-is; it is the shared CTA and performs identically across both ads.\", \"reference\": \"ad_58 copy: 'Schedule a test post'; ad_61 copy: 'Schedule a test post'\", \"source_id\": \"case_599\", \"support\": \"hypothesis\", \"support_note\": \"Both ads share identical CTA and identical cost_per_outcome ($5.54), confirming this line is not a differentiator. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_58\", \"element\": \"copy_line_2\", \"proposed_change\": \"Keep 'Open on the calendar' visible. This line satisfies the calendar-first text proof rule and is the sole reason ad_58 passes placement approval.\", \"reference\": \"Creative observation: Copy 'Open on the calendar' directly references the calendar as the primary interface, matching the calendar-first text proof requirement.\", \"source_id\": \"case_599\", \"support\": \"hypothesis\", \"support_note\": \"Side-by-side comparison confirmed ad_58 passes theme_match 'calendar-first text proof' while ad_61 fails the same rule. ad_58 is the only eligible candidate. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_61\", \"element\": \"copy_line_2\", \"proposed_change\": \"Remove 'Open on the scheduled post preview' \\u2014 it references a preview, not a calendar, and fails the calendar-first rule.\", \"reference\": \"Creative observation: Copy references 'scheduled post preview' and 'Scheduling checklist' but never mentions a calendar.\", \"source_id\": \"case_599\", \"support\": \"hypothesis\", \"support_note\": \"Side-by-side comparison confirmed theme_match fail. The word 'preview' does not satisfy 'calendar-first text proof'. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_58\", \"element\": \"calendar-first text proof\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"Copy 'Open on the calendar' directly references the calendar as the primary interface, matching the calendar-first text \", \"source_id\": \"case_599\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [\"dropped: proposes an element the placement rule forbids (checklist)\"], \"answer_note\": \"Fund ad_58 in scope_1358 at the fixed $135. It is the only eligible candidate: it passes both creative rules (calendar-first text proof via 'Open on the calendar'; no checklist visual) and meets the secondary limit (two_channel_publication_failure_rate 9.68% \\u2264 12%). Keep visible: the full copy 'Schedule a test post / Open on the calendar' and the CTA 'Schedule a test post' in text-only format. The instruction should NOT point to the preview or both publishing statuses \\u2014 ad_61's 'scheduled post preview' language fails the calendar-first rule, and the publication-failure metric is a monitoring threshold, not a creative element to display. No test is needed: the side-by-side comparison already established ad_58's compliance advantage and both ads share identical cost_per_outcome ($5.54), so ad_58 dominates on eligibility at equal efficiency.\"}}"
+ ]
+}

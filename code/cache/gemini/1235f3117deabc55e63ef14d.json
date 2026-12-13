@@ -1,0 +1,65 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_178",
+    "element": "opening_line_added_to_copy",
+    "proposed_change": "Keep the opening line \"Open the assigned Payment Link in test mode before starting checkout.\" as the lead sentence in ad_178. This is the element credited with the cost-per-outcome improvement.",
+    "reference": "ab-test_80: ad_178 achieved $4.40/outcome vs ad_107 $8.81/outcome (50% reduction) with misrouting 0.95% \u2264 2%.",
+    "source_id": "ab-test_80",
+    "support": "hypothesis",
+    "support_note": "The completed comparison changed two elements simultaneously (opening line added AND CTA changed from 'Sign Up' to 'Learn More'). The trust check explicitly states: 'credit only the whole version, not any single element.' A single-element test is needed to isolate the opening line's contribution."
+   },
+   {
+    "ad_variant_id": "ad_178",
+    "element": "CTA_button_text",
+    "proposed_change": "Keep CTA 'Learn More' in ad_178. It was part of the winning version, but its individual contribution is unconfirmed.",
+    "reference": "ab-test_80: CTA changed from 'Sign Up' (ad_107) to 'Learn More' (ad_178) alongside the copy addition.",
+    "source_id": "ab-test_80",
+    "support": "hypothesis",
+    "support_note": "CTA change was bundled with the copy change. Cannot attribute the 50% cost-per-outcome reduction to the CTA alone. A test holding copy constant and varying only the CTA would establish this."
+   },
+   {
+    "ad_variant_id": "ad_178",
+    "element": "full_version",
+    "proposed_change": "Retain ad_178 as the live creative. The full version (opening line + 'Learn More' CTA) is the validated winner at $4.40/outcome.",
+    "reference": "ab-test_80 result: arm_02 (ad_178) $4.40/outcome, 84 outcomes, misrouting 0.95%.",
+    "source_id": "ab-test_80",
+    "support": "established",
+    "support_note": "The completed A/B test compared the full version of ad_178 against the full version of ad_107 on the primary metric (cost_per_outcome) and the secondary limit (misrouting \u2264 2%). ad_178 won on both. The trust check allows crediting the whole version."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_178 copy (with opening line) + CTA 'Sign Up'",
+    "Arm B: ad_178 copy (with opening line) + CTA 'Learn More'"
+   ],
+   "varied": [
+    "CTA button text ('Sign Up' vs 'Learn More')"
+   ],
+   "held_fixed": [
+    "Ad copy (opening line + body copy identical in both arms)",
+    "Media asset (video)",
+    "Audience eligibility (Small merchants working through their assigned Payment Link exercise)",
+    "Platform and placement (LinkedIn feed, US Eastern)",
+    "Spend per arm"
+   ],
+   "decision_rule": "Select the arm with lower cost_per_outcome on first_completed_assigned_test_mode_checkout, provided live_mode_misrouting_rate \u2264 2% in both arms. If the difference is < 15%, retain 'Learn More' as the incumbent unless the alternative arm is significantly cheaper."
+  },
+  "answer_note": "The account team can claim that the full creative version of ad_178 (opening line 'Open the assigned Payment Link in test mode before starting checkout.' + CTA 'Learn More') is associated with a 50% reduction in cost per outcome ($4.40 vs $8.81) compared to ad_107, with misrouting well within limits. However, because the A/B test changed two elements simultaneously (copy addition and CTA swap), the trust check requires crediting only the whole version, not any single element. To repeat the win with confidence in which element drives it, run the proposed single-element test isolating the CTA. The opening line is the more likely driver (it adds task-specific instruction), but this remains a hypothesis until tested."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.65,
+  "input_tokens": 1360,
+  "output_tokens": 1041,
+  "thinking_tokens": 0,
+  "total_tokens": 2401,
+  "attempts": 1,
+  "media": "",
+  "key": "1235f3117deabc55e63ef14d",
+  "ts": "2026-12-13T08:26:17Z"
+ }
+}

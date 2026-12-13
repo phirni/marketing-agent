@@ -1,0 +1,41 @@
+{
+ "response": {
+  "test_needed": "no",
+  "decision_today": "ad_102 has 0 fulfilled paid featured-tiramisu-drink orders on $454.72 spend, but the account note conditions a follow-up creative test on a settled count of zero. The cohort has not yet settled \u2014 spend is still accruing and the observation window may not be closed \u2014 so the prerequisite for a test is not met. Hold ad_102, continue running ad_101 (eligible, $11.25/outcome), and revisit once the ad_102 cohort reaches a settled count.",
+  "what_comparison_supports": "No completed comparison exists in the brief. ad_101 shows 48 outcomes at $11.25 each with a 5.94% cancellation rate; ad_102 shows 0 outcomes on $454.72 with a 5.56% cancellation rate. This is a whole-version difference between two ads, not a controlled single-element comparison, and ad_102's zero may reflect an unsettled cohort rather than a creative failure.",
+  "control": "",
+  "treatment": "",
+  "changed_element": "",
+  "held_fixed": [],
+  "success_rule": "N/A \u2014 test prerequisite (settled zero count for ad_102) not yet met.",
+  "guardrail": "paid_pickup_cancellation_rate <= 8%",
+  "citations": [
+   {
+    "source_id": "ad_101",
+    "supports": "48 outcomes on $540 ($11.25 each); cancellation rate 5.94%; eligible"
+   },
+   {
+    "source_id": "ad_102",
+    "supports": "0 outcomes on $454.72; cancellation rate 5.56%; excluded \u2014 no confirmed qualifying outcomes"
+   },
+   {
+    "source_id": "TRUST CHECK",
+    "supports": "No completed comparison in the brief"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.61,
+  "input_tokens": 1378,
+  "output_tokens": 405,
+  "thinking_tokens": 0,
+  "total_tokens": 1783,
+  "attempts": 1,
+  "media": "",
+  "key": "097f9fa438c3677b1a87363d",
+  "ts": "2026-12-13T08:37:14Z"
+ }
+}

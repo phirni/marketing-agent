@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_58",
+    "element": "copy_line_1",
+    "proposed_change": "Keep 'Schedule a test post' as-is; it is the shared CTA and performs identically across both ads.",
+    "reference": "ad_58 copy: 'Schedule a test post'; ad_61 copy: 'Schedule a test post'",
+    "source_id": "case_599",
+    "support": "established",
+    "support_note": "Both ads share identical CTA and identical cost_per_outcome ($5.54), confirming this line is not a differentiator."
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "element": "copy_line_2",
+    "proposed_change": "Keep 'Open on the calendar' visible. This line satisfies the calendar-first text proof rule and is the sole reason ad_58 passes placement approval.",
+    "reference": "Creative observation: Copy 'Open on the calendar' directly references the calendar as the primary interface, matching the calendar-first text proof requirement.",
+    "source_id": "case_599",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_58 passes theme_match 'calendar-first text proof' while ad_61 fails the same rule. ad_58 is the only eligible candidate."
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "element": "media_type",
+    "proposed_change": "Keep text-only format. No checklist visual must be added; the current absence of checklist visuals satisfies the no-checklist rule.",
+    "reference": "Creative observation: Media type is text only; no checklist visual is present.",
+    "source_id": "case_599",
+    "support": "established",
+    "support_note": "visual_absent 'checklist' verified_pass for ad_58. Adding any checklist element would break compliance."
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "element": "copy_line_2",
+    "proposed_change": "Remove 'Open on the scheduled post preview' \u2014 it references a preview, not a calendar, and fails the calendar-first rule.",
+    "reference": "Creative observation: Copy references 'scheduled post preview' and 'Scheduling checklist' but never mentions a calendar.",
+    "source_id": "case_599",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed theme_match fail. The word 'preview' does not satisfy 'calendar-first text proof'."
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "element": "copy_line_3",
+    "proposed_change": "Remove 'Scheduling checklist' \u2014 it violates the no-checklist rule both as text and as a concept.",
+    "reference": "Creative observation: The ad copy includes the text 'Scheduling checklist'.",
+    "source_id": "case_599",
+    "support": "established",
+    "support_note": "visual_absent 'checklist' verified_fail for ad_61. The word 'checklist' in copy triggers the rule failure."
+   }
+  ],
+  "proposed_test": null,
+  "answer_note": "Fund ad_58 in scope_1358 at the fixed $135. It is the only eligible candidate: it passes both creative rules (calendar-first text proof via 'Open on the calendar'; no checklist visual) and meets the secondary limit (two_channel_publication_failure_rate 9.68% \u2264 12%). Keep visible: the full copy 'Schedule a test post / Open on the calendar' and the CTA 'Schedule a test post' in text-only format. The instruction should NOT point to the preview or both publishing statuses \u2014 ad_61's 'scheduled post preview' language fails the calendar-first rule, and the publication-failure metric is a monitoring threshold, not a creative element to display. No test is needed: the side-by-side comparison already established ad_58's compliance advantage and both ads share identical cost_per_outcome ($5.54), so ad_58 dominates on eligibility at equal efficiency."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.45,
+  "input_tokens": 1149,
+  "output_tokens": 962,
+  "thinking_tokens": 0,
+  "total_tokens": 2111,
+  "attempts": 1,
+  "media": "",
+  "key": "030a37911ef44b56b2439b1b",
+  "ts": "2026-12-13T08:39:59Z"
+ }
+}

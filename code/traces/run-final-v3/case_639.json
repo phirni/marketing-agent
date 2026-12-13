@@ -1,0 +1,146 @@
+{
+ "case_id": "case_639",
+ "request": {
+  "case_id": "case_639",
+  "campaign_id": "campaign_16",
+  "question": "The Panchvati, Nashik Amul parlour needs a rollout decision. Both arms use the same storefront image. Check the address visible in the asset and the account\u2019s production rule before authorizing spend. A rollout ad can use confirmed Panchvati copy with a creative that shows the correct location or displays no other store address. The storefront image must run in full because production is locked until after the deadline. No alternate artwork, crop, or text-only version is approved for this flight. What can go live, and what did the historical test isolate? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-22",
+  "decision_deadline": "2026-05-24",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_188",
+   "scope_id": "scope_1455",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2473",
+    "delivery_2475"
+   ],
+   "spend": 115.62,
+   "outcome_reports": [
+    "outcome-report_5182",
+    "outcome-report_5186"
+   ],
+   "outcomes": 27,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2484",
+    "secondary-report_2486"
+   ],
+   "sec": [
+    9,
+    107
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.233523611831863,
+   "notes": [
+    "pooled 2 deliveries"
+   ]
+  },
+  {
+   "ad_id": "ad_71",
+   "scope_id": "scope_1455",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2472"
+   ],
+   "spend": 115.62,
+   "outcome_reports": [
+    "outcome-report_5180"
+   ],
+   "outcomes": 16,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2483"
+   ],
+   "sec": [
+    10,
+    109
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.13838436256702993,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_1456",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2474"
+   ],
+   "spend": 98.27,
+   "outcome_reports": [
+    "outcome-report_5184"
+   ],
+   "outcomes": 32,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2485"
+   ],
+   "sec": [
+    11,
+    124
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.32563345883789563,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_1456",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_188",
+   "scope_id": "scope_1455",
+   "usd": 150.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_188@scope_1455: $150 stopped by budget",
+  "ad_71@scope_1455: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_639"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_188\", \"element\": \"ad_copy_language\", \"proposed_change\": \"Keep Marathi copy: \\\"\\u092a\\u0902\\u091a\\u0935\\u091f\\u0940, \\u0928\\u093e\\u0936\\u093f\\u0915\\u092e\\u0927\\u094d\\u092f\\u0947 \\u0906\\u0939\\u093e\\u0924? \\u0905\\u092e\\u0942\\u0932 \\u0938\\u094d\\u0915\\u0942\\u092a\\u093f\\u0902\\u0917 \\u092a\\u093e\\u0930\\u094d\\u0932\\u0930\\u0932\\u093e \\u092d\\u0947\\u091f \\u0926\\u094d\\u092f\\u093e \\u0906\\u0923\\u093f \\u0915\\u093e\\u0909\\u0902\\u091f\\u0930\\u0935\\u0930 \\u0924\\u0941\\u092e\\u091a\\u094d\\u092f\\u093e \\u0906\\u0935\\u0921\\u0940\\u091a\\u093e \\u092b\\u094d\\u0932\\u0947\\u0935\\u0930 \\u0928\\u093f\\u0935\\u0921\\u093e.\\\"\", \"reference\": \"ab-test_639: Marathi arm (ad_188) achieved $4.28/outcome vs English arm (ad_71) at $7.23/outcome \\u2014 40.8% lower cost_per_outcome. Invalid_campaign_code_rate 8.41% within 10% limit.\", \"source_id\": \"ab-test_639\", \"support\": \"established\", \"support_note\": \"Completed A/B test ab-test_639 isolated ad copy language (English\\u2192Marathi) with all other elements held fixed (audience, platform, placement, media asset, offer, destination, CTA label, spend). Marathi arm won on primary metric (cost_per_outcome) and met secondary limit.\"}, {\"ad_variant_id\": \"ad_71\", \"element\": \"ad_copy_language\", \"proposed_change\": \"Retire English copy: \\\"In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\\\" Do not roll out.\", \"reference\": \"ab-test_639: English arm (ad_71) cost $7.23/outcome vs Marathi arm $4.28/outcome; 68.7% higher cost_per_outcome.\", \"source_id\": \"ab-test_639\", \"support\": \"established\", \"support_note\": \"Completed comparison ab-test_639 changed exactly the copy language element. English arm lost on primary metric (cost_per_outcome) despite meeting secondary limit. No rollout warranted.\"}, {\"ad_variant_id\": \"ad_188\", \"element\": \"media_asset\", \"proposed_change\": \"Keep storefront image as-is; production is locked until after deadline. No crop, alternate artwork, or text-only version approved.\", \"reference\": null, \"source_id\": \"ab-test_639\", \"support\": \"hypothesis\", \"support_note\": \"Media asset was held fixed in ab-test_639 and both arms used the same storefront image. No test varied the image, so no change is possible or recommended. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_188\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"\\u092a\\u0902\\u091a\\u0935\\u091f\\u0940, \\u0928\\u093e\\u0936\\u093f\\u0915\\u092e\\u0927\\u094d\\u092f\\u0947 \\u0906\\u0939\\u093e\\u0924?\", \"source_id\": \"ad_188\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [\"unverified quote in reference -> removed: Brief states: 'The storefront image must run in full because\"], \"answer_note\": \"Roll out ad_188 (Marathi copy) only. The historical test (ab-test_639) isolated ad copy language as the single varied element, holding audience, platform, placement, media asset, offer, destination, CTA label, and spend fixed. Marathi copy delivered 40.8% lower cost_per_outcome ($4.28 vs $7.23) with invalid_campaign_code_rate within the 10% limit (8.41%). Both arms share the same storefront image; the address visible in the asset and the account's production rule must be verified before authorizing spend, but no alternate artwork is approved. ad_71 (English) should not go live. No new test is proposed because the completed comparison already established the winning element on the primary metric.\"}}"
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "case_id": "case_123",
+ "request": {
+  "case_id": "case_123",
+  "campaign_id": "campaign_22",
+  "question": "The account team credits a single creative edit for the improvement in fulfilled paid featured-drink orders. What can we claim and where could we repeat it? Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-25",
+  "decision_deadline": "2026-07-27",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_102",
+   "scope_id": "scope_217",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_660"
+   ],
+   "spend": 606.06,
+   "outcome_reports": [
+    "outcome-report_1376"
+   ],
+   "outcomes": 78,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_755"
+   ],
+   "sec": [
+    28,
+    424
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1287001287001287,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_176",
+   "scope_id": "scope_217",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_661"
+   ],
+   "spend": 606.06,
+   "outcome_reports": [
+    "outcome-report_1378"
+   ],
+   "outcomes": 162,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_756"
+   ],
+   "sec": [
+    36,
+    480
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.26730026730026735,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_101",
+   "scope_id": "scope_218",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_662"
+   ],
+   "spend": 515.16,
+   "outcome_reports": [
+    "outcome-report_1380"
+   ],
+   "outcomes": 192,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_757"
+   ],
+   "sec": [
+    42,
+    606
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3726997437689262,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_101",
+   "scope_id": "scope_218",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_176",
+   "scope_id": "scope_217",
+   "usd": 135.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_176@scope_217: $135 stopped by budget",
+  "ad_102@scope_217: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_123"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_176\", \"element\": \"full_version (opening line + CTA 'Learn More')\", \"proposed_change\": \"Keep as-is; this is the current in-scope creative and the winning arm.\", \"reference\": \"ad_176 achieved $3.74/outcome vs ad_102's $7.77/outcome (52% lower cost_per_outcome) with cancellation rate 7.50% \\u2264 8%.\", \"source_id\": \"ab-test_123\", \"support\": \"hypothesis\", \"support_note\": \"Completed A/B test ab-test_123 changed the full version (added opening line + CTA) and the result on the primary metric (cost_per_outcome) favors ad_176 while the secondary limit (cancellation \\u2264 8%) is met. Trust check confirms credit goes to the whole version, not any single element. (Python: the comparison changed the whole version, so no single element is established.)\"}, {\"ad_variant_id\": \"ad_102\", \"element\": \"full_version (no opening line, no CTA)\", \"proposed_change\": \"Retire or replace with ad_176's version; this creative is dominated on cost_per_outcome.\", \"reference\": \"ad_102 cost_per_outcome $7.77 vs ad_176 $3.74 in the same test.\", \"source_id\": \"ab-test_123\", \"support\": \"hypothesis\", \"support_note\": \"Completed comparison ab-test_123 directly shows ad_102 is 2.08\\u00d7 more expensive per outcome than ad_176 with both arms meeting the cancellation limit. (Python: the comparison changed the whole version, so no single element is established.)\"}, {\"ad_variant_id\": null, \"element\": \"opening_line + CTA combination (replication to other markets)\", \"proposed_change\": \"Replicate ad_176's full version (opening line 'Picking up one tiramisu tea? Check which drinks your shop has available.' + CTA 'Learn More') in other geographic scopes or audiences beyond Los Angeles.\", \"reference\": \"Test was run only in Los Angeles on 2026-07-12; no evidence yet for other markets.\", \"source_id\": \"ab-test_123\", \"support\": \"hypothesis\", \"support_note\": \"The test was limited to one market (Los Angeles) on one date. To establish replication, run the same A/B (ad_102 vs ad_176) in at least one additional market with equal spend and confirm cost_per_outcome improvement and cancellation \\u2264 8%.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_176\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Picking up one tiramisu tea?\", \"source_id\": \"ad_176\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"The account team can claim that the full creative version change (adding the opening line 'Picking up one tiramisu tea? Check which drinks your shop has available.' and the CTA 'Learn More') reduced cost_per_outcome from $7.77 to $3.74 (52% improvement) in Los Angeles, with cancellation rate within the 8% limit. The trust check explicitly states credit belongs to the whole version, not any single element, so the opening line and CTA cannot be individually credited. Replication to other markets is a hypothesis requiring a new A/B test in at least one additional geography before claiming generalizability.\"}}"
+ ]
+}

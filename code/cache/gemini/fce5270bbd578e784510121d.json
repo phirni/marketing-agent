@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep the current $70/$50 split between ad_46 and ad_47 within the $120 shared cap; ad_46 leads on cost per outcome ($4.52 vs $6.03) and failed-guide-delivery rate (3.03% vs 5.26%). The draft creative question about explicit audience sizing is awaiting approval\u2014once approved, run the test below to isolate that variable.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The existing performance gap between ad_46 and ad_47 is a full-version comparison (different copy, CTA, and audience framing), so it cannot isolate whether explicit audience sizing language is the driver of any difference.",
+  "control": "ad_46 as it runs today: copy \"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you'll need to make.\"; CTA \"Learn more\"; media image.",
+  "treatment": "ad_46 with the first sentence of the copy changed to: \"Sizing your AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you'll need to make.\" All other elements remain identical to the control.",
+  "changed_element": "First sentence of the copy\u2014replaces the generic \"Planning an AI factory?\" opener with an explicit audience/sizing cue (\"Sizing your AI factory?\") to test whether the sizing-guide-shows-its-audience framing improves cost per outcome.",
+  "held_fixed": [
+   "CTA label (\"Learn more\")",
+   "Media image",
+   "Second sentence of copy (\"Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you'll need to make.\")",
+   "Offer terms (NVIDIA DGX guide, no discount or price change)",
+   "Scope and audience targeting",
+   "Daily budget allocation"
+  ],
+  "success_rule": "Treatment achieves a lower cost per unique confirmed AI factory guide download than the control at the same budget level, with statistical confidence.",
+  "guardrail": "Failed guide delivery rate for the treatment must remain at or below 8%.",
+  "citations": [
+   {
+    "source_id": "ad_46",
+    "supports": "Control ad copy, CTA, and current cost-per-outcome baseline ($4.52)"
+   },
+   {
+    "source_id": "ad_47",
+    "supports": "Peer ad uses explicit sizing/audience language (\"Sizing your next AI deployment?\" / \"your infrastructure team\") and a Download CTA, providing a framing reference but not an isolated comparison"
+   },
+   {
+    "source_id": "TRUST CHECK",
+    "supports": "No completed comparison exists; the ad_46 vs ad_47 difference is a full-version comparison and cannot isolate the audience-sizing element"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.77,
+  "input_tokens": 1387,
+  "output_tokens": 596,
+  "thinking_tokens": 0,
+  "total_tokens": 1983,
+  "attempts": 1,
+  "media": "",
+  "key": "fce5270bbd578e784510121d",
+  "ts": "2026-12-13T08:34:23Z"
+ }
+}

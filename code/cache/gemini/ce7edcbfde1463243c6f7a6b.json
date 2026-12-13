@@ -1,0 +1,50 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_203 is the rollout-ready creative and should go live today at $130 in scope_1377; it passed both creative rules (generated draft with Highlights visible at 10.20\u201311.50s, no setup modal in frames 8.70\u201311.60s) and delivered $6.55/outcome vs. ad_202's $8.92. The completed comparison is a full-version difference (different played windows), so credit the whole ad_203 version, not any single scene or element. A follow-up A/B test on ad_203 is proposed below to isolate one element within the winning version.",
+  "what_comparison_supports": "ab-test_627 compared two full versions (ad_202 vs. ad_203) with different played windows; the trust check scopes this to a whole-version difference only. ad_203 delivered 64 outcomes at $6.55 each vs. ad_202's 47 at $8.92, and both arms met the \u226412% workflow_verification_failure_rate guardrail (8.16% and 8.20% respectively). Because the arms differ in presentation and played window, no single element (scene order, copy line, CTA timing) can be credited in isolation.",
+  "control": "ad_203 as currently served: video showing the generated release-notes draft with 'Release notes draft \u2014 August 17\u201321, 2026' heading and Highlights section visible at 10.20\u201311.50s, no setup modal, played window 8.70\u201311.60s. Copy: 'Run the assigned GitHub Copilot release-notes workflow and verify the result in your practice organization.' CTA: 'Download'.",
+  "treatment": "ad_203 with one change: replace the first sentence of the caption with 'See the generated release-notes draft and Highlights section, then verify the result in your practice organization.' All video frames, scene order, timing, CTA label, audience, placement, offer, and destination remain identical to ad_203.",
+  "changed_element": "First sentence of the caption",
+  "held_fixed": [
+   "CTA label 'Download'",
+   "video creative and scene order",
+   "played window 8.70\u201311.60s",
+   "eligible randomized audience",
+   "placement",
+   "offer terms",
+   "destination",
+   "ad_203's generated-draft-with-Highlights visual"
+  ],
+  "success_rule": "cost_per_outcome on first_verified_assigned_workflow_after_install is lower for the treatment than for the control (ad_203 baseline $6.55/outcome).",
+  "guardrail": "workflow_verification_failure_rate \u2264 12% in both arms.",
+  "citations": [
+   {
+    "source_id": "ad_203",
+    "supports": "Rollout-ready creative: passed creative rules ad-limit_838 (generated draft with Highlights visible at 10.20\u201311.50s; no setup modal in frames 8.70\u201311.60s); 64 outcomes at $6.55 each; workflow_verification_failure_rate 8.16%."
+   },
+   {
+    "source_id": "ad_202",
+    "supports": "Excluded creative: failed ad-limit_837 (no generated draft or Highlights section visible; setup modal shown without generated result at 3.20\u20136.10s); 47 outcomes at $8.92 each."
+   },
+   {
+    "source_id": "ab-test_627",
+    "supports": "Completed full-version comparison: ad_203 outperformed ad_202 on cost_per_outcome ($6.55 vs. $8.92); both arms met the \u226412% guardrail; scope is whole-version, not element-level."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 4.56,
+  "input_tokens": 2308,
+  "output_tokens": 857,
+  "thinking_tokens": 0,
+  "total_tokens": 3165,
+  "attempts": 1,
+  "media": "",
+  "key": "ce7edcbfde1463243c6f7a6b",
+  "ts": "2026-12-13T08:40:53Z"
+ }
+}

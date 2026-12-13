@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "optional",
+  "decision_today": "Continue running ad_61 at $67 in scope_366 and hold the $68 unallocated. A follow-up creative test for ad_58 is conditional on the current cohort settling at zero confirmed two-channel cross-post outcomes; if that count remains zero, a one-element copy test can be briefed. No completed comparison exists in the brief, so no prior evidence settles the question today.",
+  "what_comparison_supports": "Nothing. No completed comparison exists in the brief. The only observation is that ad_58 has 0 outcomes on $271.52 while ad_61 has 44 outcomes on $322.44, but this is a whole-version difference across two distinct ads, not a controlled single-element comparison. It does not isolate which element drives the gap.",
+  "control": "ad_58 as currently running: copy \"Schedule a test post\\nOpen on the calendar\"; CTA \"Schedule a test post\"; media none (text only).",
+  "treatment": "ad_58 with the first sentence of the copy changed to: \"Schedule a test post\\nOpen on the scheduled post preview\\nScheduling checklist\"; CTA \"Schedule a test post\"; media none (text only).",
+  "changed_element": "the first sentence of the copy",
+  "held_fixed": [
+   "CTA label (\"Schedule a test post\")",
+   "media (none, text only)",
+   "ad_61 allocation ($67 in scope_366)",
+   "unallocated budget ($68)",
+   "offer terms"
+  ],
+  "success_rule": "ad_58 treatment achieves a cost_per_outcome on first_confirmed_two_channel_cross_post at or below $7.33 (ad_61's current benchmark) with a settled count of at least one confirmed outcome.",
+  "guardrail": "two_channel_publication_failure_rate <= 12% for the ad_58 treatment cohort.",
+  "citations": [
+   {
+    "source_id": "ad_58",
+    "supports": "0 outcomes on $271.52; two_channel_publication_failure_rate 10.32%; excluded for no confirmed qualifying outcomes"
+   },
+   {
+    "source_id": "ad_61",
+    "supports": "44 outcomes on $322.44 ($7.33 each); two_channel_publication_failure_rate 10.11%; eligible; serves as cost benchmark"
+   },
+   {
+    "source_id": "TRUST CHECK",
+    "supports": "No completed comparison exists in the brief; no prior evidence settles the question"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.8,
+  "input_tokens": 1257,
+  "output_tokens": 550,
+  "thinking_tokens": 0,
+  "total_tokens": 1807,
+  "attempts": 1,
+  "media": "",
+  "key": "14a1a8ada399016c4d4c0e14",
+  "ts": "2026-12-13T08:26:47Z"
+ }
+}

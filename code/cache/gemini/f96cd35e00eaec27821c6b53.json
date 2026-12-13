@@ -1,0 +1,52 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The reference extract (delivery_2352) reports outbound_click, not retained_eligible_playset_order, so it is not a usable benchmark for this client's primary metric. ad_50 is the only eligible ad in scope and already runs at $125; run a single-element test on its first caption sentence to improve net_value on retained eligible playset orders while holding late_gift_delivery_rate at or below 8%.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract (delivery_2352) measures outbound_click only and cannot serve as a benchmark for retained_eligible_playset_order. ad_50 vs. ad_51 is a full-version comparison (different copy, CTA, and product), so no single element can be credited from that contrast.",
+  "control": "ad_50 video ad with caption: \"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\" CTA \"Shop now\"; media video.",
+  "treatment": "ad_50 video ad with caption first sentence changed to: \"Cozy Cottage playset fans\u2014here's what makes it a hit.\" followed by the unchanged second sentence: \"Take a closer look at the Cozy Cottage playset and check delivery before you order.\" CTA \"Shop now\"; media video.",
+  "changed_element": "first sentence of the caption",
+  "held_fixed": [
+   "CTA label (\"Shop now\")",
+   "media format (video)",
+   "second sentence of caption",
+   "product featured (Cozy Cottage playset)",
+   "ad_50 in scope_1364",
+   "allocation $125"
+  ],
+  "success_rule": "Higher net_value on retained_eligible_playset_order (paid, fulfilled orders for eligible playsets kept through the return window) per dollar spent compared to the control.",
+  "guardrail": "late_gift_delivery_rate must remain at or below 8%.",
+  "citations": [
+   {
+    "source_id": "delivery_2352",
+    "supports": "Reference extract outcome is outbound_click (2130 clicks / 83690 impressions), not retained_eligible_playset_order; benchmark not usable for this client's primary metric."
+   },
+   {
+    "source_id": "outcome-report_4939",
+    "supports": "Confirms the reference extract's reporting window (2026-11-12 through 2026-11-18) and that the metric is outbound_click only."
+   },
+   {
+    "source_id": "ad_50",
+    "supports": "Current control ad: eligible, $7.34 per outcome, late_gift_delivery_rate 4.44% (within 8% guardrail)."
+   },
+   {
+    "source_id": "ad_51",
+    "supports": "Alternative ad in scope but is a full-version comparison (different copy, CTA, product); no single element can be isolated."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 9.3,
+  "input_tokens": 1432,
+  "output_tokens": 639,
+  "thinking_tokens": 0,
+  "total_tokens": 2071,
+  "attempts": 1,
+  "media": "",
+  "key": "f96cd35e00eaec27821c6b53",
+  "ts": "2026-12-13T08:40:25Z"
+ }
+}

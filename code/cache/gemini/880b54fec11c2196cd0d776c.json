@@ -1,0 +1,76 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_172",
+    "element": "opening_line_copy",
+    "proposed_change": "Keep the opening line \"Check delivery for your PIN code before browsing the first-order offer.\" as the lead sentence in all first-order acquisition creatives.",
+    "reference": "ad_172 copy begins with PIN-code delivery check line; ad_85 omits it. Cost per outcome $3.85 vs $7.71 (50% reduction) at equal spend $863.12.",
+    "source_id": "ab-test_112",
+    "support": "hypothesis",
+    "support_note": "The completed comparison changed two elements simultaneously (opening line added AND CTA changed from 'Shop Now' to 'Learn More'). The trust check explicitly states: 'credit only the whole version, not any single element.' The 50% cost-per-outcome improvement cannot be attributed solely to the copy edit. A single-element test is needed to isolate the copy effect."
+   },
+   {
+    "ad_variant_id": "ad_172",
+    "element": "cta",
+    "proposed_change": "Keep CTA 'Learn More' rather than 'Shop Now' for first-order acquisition ads targeting new users.",
+    "reference": "ad_172 uses 'Learn More'; ad_85 uses 'Shop Now'. Whole-version test showed $3.85 vs $7.71 per outcome.",
+    "source_id": "ab-test_112",
+    "support": "hypothesis",
+    "support_note": "CTA change was bundled with the copy edit in ab-test_112. Cannot isolate CTA effect. A test holding copy constant and varying only CTA is needed to establish this independently."
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "element": "opening_line_copy",
+    "proposed_change": "Add the PIN-code delivery-check opening line from ad_172 to ad_85's copy to test whether the copy alone drives the improvement.",
+    "reference": "ad_85 copy starts directly with 'New to Flipkart? Check the first-order offer\u2026' without the PIN-code delivery-check lead-in present in ad_172.",
+    "source_id": "ab-test_112",
+    "support": "hypothesis",
+    "support_note": "No completed test isolates the copy edit. The proposed test below would establish whether the opening line alone reduces cost_per_outcome."
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "element": "cta",
+    "proposed_change": "Test changing CTA from 'Shop Now' to 'Learn More' while holding copy constant, to isolate CTA effect on cost_per_outcome.",
+    "reference": "ad_85 CTA 'Shop Now' vs ad_172 CTA 'Learn More'; bundled test showed whole-version improvement but cannot attribute to CTA alone.",
+    "source_id": "ab-test_112",
+    "support": "hypothesis",
+    "support_note": "CTA was not tested in isolation. The proposed test below would establish this."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_85 copy (no PIN-code opening line) + CTA 'Learn More'",
+    "Arm B: ad_172 copy (with PIN-code opening line) + CTA 'Learn More'"
+   ],
+   "varied": [
+    "opening_line_copy (presence of 'Check delivery for your PIN code before browsing the first-order offer.' as lead sentence)"
+   ],
+   "held_fixed": [
+    "CTA ('Learn More' in both arms)",
+    "media image",
+    "offer",
+    "audience eligibility (new Flipkart app shoppers checking PIN-code delivery)",
+    "platform and placement",
+    "delivery dates",
+    "total arm spend"
+   ],
+   "decision_rule": "If Arm B cost_per_outcome on first_paid_delivered_eligible_app_order is at least 20% lower than Arm A AND first_order_delivery_failure_rate <= 10% in both arms, adopt the PIN-code opening line as standard. If delivery failure rate exceeds 10% in either arm, reject regardless of cost_per_outcome."
+  },
+  "answer_note": "The account team credits a single creative edit, but ab-test_112 changed two elements simultaneously (added opening copy line AND changed CTA from 'Shop Now' to 'Learn More'). The trust check explicitly warns: 'credit only the whole version, not any single element.' The 50% cost-per-outcome improvement ($3.85 vs $7.71) is real and the delivery failure rate (8.85%) meets the 10% limit, but we cannot claim which edit caused it. The proposed test isolates the copy edit by holding CTA constant at 'Learn More' across both arms. If confirmed, the PIN-code delivery-check opening line can be repeated across all first-order acquisition creatives targeting new users."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.41,
+  "input_tokens": 1398,
+  "output_tokens": 1162,
+  "thinking_tokens": 0,
+  "total_tokens": 2560,
+  "attempts": 1,
+  "media": "",
+  "key": "880b54fec11c2196cd0d776c",
+  "ts": "2026-12-13T08:26:51Z"
+ }
+}

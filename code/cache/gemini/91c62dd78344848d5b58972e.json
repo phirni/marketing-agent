@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements (ad_75 in scope_315 at $69, ad_76 in scope_316 at $78) and use the remaining $57 to run a Greater London test slot comparing ad_75's soft booking cue against a sharper first-sentence booking cue. No completed comparison exists in the brief, so this test is needed to determine whether a clearer booking cue can improve cost per attended test drive while keeping dealer no-show rate at or below 18%.",
+  "what_comparison_supports": "No completed comparison exists. The brief contains only independent performance data for ad_75 and ad_76 across scopes; no head-to-head test of a booking-cue change has been run.",
+  "control": "ad_75 (image): copy \"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\"; CTA \"Learn More\"; media image.",
+  "treatment": "ad_75 (image) with the first sentence of the copy changed to: \"Book a Kangoo E-Tech electric test drive at a participating Renault dealer and see how it fits your workday.\" Second sentence and CTA \"Learn More\" remain unchanged; media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "second sentence of copy",
+   "offer terms (one attended Kangoo E-Tech test drive in the featured trim per eligible business)",
+   "placement (Greater London)"
+  ],
+  "success_rule": "Switch to the treatment if cost per attended eligible Kangoo E-Tech test drive is at least 15% lower than the control's $4.52 benchmark (i.e., \u2264 $3.84) with statistical confidence at the test's planned sample size.",
+  "guardrail": "Dealer no-show rate must remain at or below 18% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_75 in scope_315",
+    "supports": "Control benchmark: $4.52 cost per outcome, 16.00% no-show rate (eligible)."
+   },
+   {
+    "source_id": "ad_76 in scope_315",
+    "supports": "Excluded due to 20.69% no-show rate exceeding the 18% guardrail; illustrates risk of a booking-heavy cue without guardrail compliance."
+   },
+   {
+    "source_id": "ad_76 in scope_316",
+    "supports": "Eligible at $6.50 cost per outcome and 15.22% no-show rate; shows booking-cue copy can meet the guardrail in a different scope."
+   },
+   {
+    "source_id": "ad_77",
+    "supports": "Peer framing idea: Ford Pro uses a direct booking invitation ('Experience the\u2026') as a format reference for a clearer booking cue."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 6.16,
+  "input_tokens": 1516,
+  "output_tokens": 637,
+  "thinking_tokens": 0,
+  "total_tokens": 2153,
+  "attempts": 1,
+  "media": "",
+  "key": "91c62dd78344848d5b58972e",
+  "ts": "2026-12-13T08:39:38Z"
+ }
+}

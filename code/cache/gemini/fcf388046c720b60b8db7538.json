@@ -1,0 +1,58 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Launch ad_208 as the sole creative for the Northeast retail partner placement today; it is the only eligible arm and delivers $7.84 per retained outcome versus $10.55 for the excluded ad_209. The completed A/B is a full-version comparison (different media assets), so it supports the whole-version advantage but does not isolate which visual or timing element drives the lift\u2014run the proposed follow-up test to identify the specific driver.",
+  "what_comparison_supports": "ad_208 (delivery_1995) outperformed ad_209 (delivery_1996) on cost_per_outcome ($7.84 vs $10.55) and had a lower substitution rate (6.52% vs 7.41%), both within guardrails. Because the trust check scopes this as full_version (different media assets), the result credits the entire creative package, not any single scene, copy line, or timing change. ad_209 was additionally excluded for failing the visual_present rule (no train rider visibly holding the bar in frames 0.00\u20133.10s).",
+  "control": "ad_208 video as currently delivered: train rider visibly holding Hershey's Creme Bar throughout 0.00\u20133.10s; copy 'Check which featured HERSHEY'S Creme Bars are available at a participating retailer.'; CTA 'Shop Now'; no isolated pack shot.",
+  "treatment": "Identical ad_208 video with one change: reorder the played window so the close-up of the rider holding the Hershey's Creme Bar appears in the first 0.00\u20131.00s segment (currently the opening may establish the train interior before revealing the product). The product-holding shot moves to the lead position; all other scenes, copy, CTA, and timing of subsequent segments remain unchanged.",
+  "changed_element": "Order/timing of the first scene inside the played window (product-holding close-up moved to 0.00\u20131.00s lead position)",
+  "held_fixed": [
+   "CTA label 'Shop Now'",
+   "Caption copy 'Check which featured HERSHEY'S Creme Bars are available at a participating retailer.'",
+   "Audience (eligible randomized cohort)",
+   "Placement (Northeast retail partner)",
+   "Offer terms",
+   "Destination URL",
+   "Creative rule compliance (train rider visibly holding bar, no isolated pack shot)",
+   "Video asset identity (same ad_208 footage, only scene order altered)"
+  ],
+  "success_rule": "cost_per_outcome on retained_order_with_featured_creme_bar is at or below $7.84 (the current ad_208 benchmark) with statistical significance at the pilot's confidence threshold.",
+  "guardrail": "featured_bar_substitution_rate <= 10%",
+  "citations": [
+   {
+    "source_id": "ab-test_86",
+    "supports": "Full-version comparison result: ad_208 $7.84/outcome vs ad_209 $10.55/outcome; substitution rates 6.52% vs 7.41%; scope is full_version so no single element can be credited."
+   },
+   {
+    "source_id": "ad_208",
+    "supports": "Eligible creative with verified_pass on both rules; train rider visibly holding bar 0.00\u20133.00s; no isolated pack shot; 101 outcomes on $791.44."
+   },
+   {
+    "source_id": "ad_209",
+    "supports": "Excluded for visual_present fail: final shot does not show anyone holding the candy bar (frames 0.00\u20133.10s); 75 outcomes on $791.44."
+   },
+   {
+    "source_id": "video-segment_606",
+    "supports": "ad_208 opening segment 0.00\u20131.00s: 15070\u219211905 plays, 47 CTA clicks\u2014lowest click segment, suggesting product reveal timing may be suboptimal."
+   },
+   {
+    "source_id": "video-segment_607",
+    "supports": "ad_208 mid segment 1.00\u20132.22s: 11905\u21929343 plays, 79 CTA clicks\u2014highest click segment, indicating peak engagement when product is visible."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.57,
+  "input_tokens": 2302,
+  "output_tokens": 907,
+  "thinking_tokens": 0,
+  "total_tokens": 3209,
+  "attempts": 1,
+  "media": "",
+  "key": "fcf388046c720b60b8db7538",
+  "ts": "2026-12-13T08:26:21Z"
+ }
+}

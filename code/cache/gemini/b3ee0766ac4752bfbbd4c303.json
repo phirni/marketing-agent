@@ -1,0 +1,66 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_214",
+    "element": "media_image",
+    "proposed_change": "Keep the black iPhone render as-is. It passes both creative rules (dark device present, no silver front-and-back render) and delivers verified outcomes at $9.51 each with invalid_estimate_rate 4.76%.",
+    "reference": "ad-limit_903: visual_present 'dark device' -> pass; visual_absent 'silver-device front-and-back render' -> pass",
+    "source_id": "ab-test_93",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_93 confirms ad_214 passes creative rules and meets secondary limit (4.76% \u2264 8%). It is the only rollout-ready variant."
+   },
+   {
+    "ad_variant_id": "ad_215",
+    "element": "media_image",
+    "proposed_change": "Do not go live. The silver front-and-back render fails both creative rules: devices are white/silver (not dark) and the image shows a silver device front-and-back simultaneously. Despite lower CPA ($7.04), it is excluded.",
+    "reference": "ad-limit_904: visual_present 'dark device' -> fail; visual_absent 'silver-device front-and-back render' -> fail",
+    "source_id": "ab-test_93",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_93 confirms ad_215 fails creative rules. Exclusion is mandatory regardless of cost_per_outcome advantage."
+   },
+   {
+    "ad_variant_id": "ad_214",
+    "element": "copy",
+    "proposed_change": "Keep copy 'Check your current phone model and condition for an eligible trade-in estimate.' unchanged. No evidence in the brief that copy was varied or underperformed.",
+    "reference": "ad_214 copy line",
+    "source_id": "ab-test_93",
+    "support": "hypothesis",
+    "support_note": "Copy was held fixed across both arms; no isolated copy test exists. A future test varying copy could establish whether alternative wording improves CPA."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_214 with current black iPhone render (control)",
+    "arm_B: ad_214 with a new black iPhone render showing a different angle or screen content (e.g., trade-in value screen visible on device)"
+   ],
+   "varied": [
+    "media_image (the specific black iPhone render creative)"
+   ],
+   "held_fixed": [
+    "copy ('Check your current phone model and condition for an eligible trade-in estimate.')",
+    "CTA ('Check trade-in value')",
+    "audience (eligible randomized California trade-in cohort)",
+    "placement (scope_1108)",
+    "offer and destination",
+    "delivery dates and qualifying cohort"
+   ],
+   "decision_rule": "Primary: cost_per_outcome on first_completed_eligible_trade_in_estimate. Secondary limit: invalid_estimate_rate \u2264 8%. Promote arm_B only if it achieves a lower cost_per_outcome than arm_A at equal or greater spend, while invalid_estimate_rate stays \u2264 8%. If arm_B CPA is not lower, retain arm_A creative."
+  },
+  "answer_note": "SUMMARY OF PAST READOUT (ab-test_93): Two arms ran in scope_1108 with identical copy, CTA, audience, placement, offer, and destination. The single changed element was the media image. Arm_01 (ad_214) used a black iPhone render (dark device, no silver front-and-back); arm_02 (ad_215) used a silver iPhone front-and-back render. Results: ad_214 delivered 74 outcomes at $9.51 CPA (invalid_estimate_rate 4.76%); ad_215 delivered 100 outcomes at $7.04 CPA (invalid_estimate_rate 5.97%). Both met the \u22648% secondary limit. However, ad_215 fails the creative rule requiring a dark device and prohibiting a silver front-and-back render, so it is excluded from rollout. WHAT CAN GO LIVE TODAY: Only ad_214 (black iPhone render, copy 'Check your current phone model and condition for an eligible trade-in estimate.', CTA 'Check trade-in value') is rollout-ready. It passes all creative rules (ad-limit_903 verified_pass) and meets the secondary limit. Budget allocation remains fixed at $155 in scope_1108. VERIFIED TRADE-IN ESTIMATE COUNT: 1 (ad_214, eligible model and condition, per the request). The proposed follow-up A/B test varies only the black iPhone render image while holding all other elements fixed, with a decision rule on cost_per_outcome subject to the \u22648% invalid_estimate_rate cap."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.44,
+  "input_tokens": 1499,
+  "output_tokens": 1132,
+  "thinking_tokens": 0,
+  "total_tokens": 2631,
+  "attempts": 1,
+  "media": "",
+  "key": "b3ee0766ac4752bfbbd4c303",
+  "ts": "2026-12-13T08:26:37Z"
+ }
+}

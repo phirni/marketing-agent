@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_209",
+    "element": "wrapper_flavor_label_legibility",
+    "proposed_change": "Keep as-is. The 'Salted Caramel Creme' flavor label is clearly visible on the front of the wrapper from 0.00\u20131.25s, satisfying the creative rule and earning verified_pass. This legibility is the differentiator from ad_208.",
+    "reference": "ad-limit_874: 'The text Salted Caramel Creme is clearly visible on the front of the wrapper. at 0.00-1.25s'",
+    "source_id": "ad-limit_874",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_397 changed the presentation (different media assets). ad_209 (verified_pass) delivered 75 outcomes at $10.55 each with 7.41% substitution rate (\u226410%). ad_208 (verified_fail) delivered 101 outcomes at $7.84 each but failed the creative rule because the flavor label was illegible. The comparison is a whole-version trust check, so the result credits the full creative package, not a single element. ad_209 is the only eligible creative and is the sole rollout-ready option."
+   },
+   {
+    "ad_variant_id": "ad_208",
+    "element": "wrapper_flavor_label_legibility",
+    "proposed_change": "Do not go live. The 'Salted Caramel Creme' flavor text is not legible on the wrapper (frames 0.00\u20131.00s show only the HERSHEY'S logo; motion blur and angle at 0.00\u20130.25s obscure the label). Despite a lower cost_per_outcome ($7.84 vs $10.55), the creative fails the mandatory rule and cannot be approved.",
+    "reference": "ad-limit_873: 'the specific flavor text Salted Caramel Creme is not legible on the wrapper. (frames checked 0.00-1.00s)' and 'the flavor label on the wrapper is illegible due to motion blur and the angle. at 0.00-0.25s'",
+    "source_id": "ad-limit_873",
+    "support": "established",
+    "support_note": "The completed A/B test ab-test_397 confirmed ad_208 fails the creative rule (verified_fail). Its lower cost_per_outcome ($7.84) and lower substitution rate (6.52%) are noted but irrelevant: the creative is ineligible for placement regardless of performance. The trust check credits the whole version, so no single element from ad_208 can be extracted for reuse."
+   },
+   {
+    "ad_variant_id": "ad_209",
+    "element": "CTA_click_efficiency_by_segment",
+    "proposed_change": "Keep the current CTA 'Shop Now' and segment structure. Segment 1.00\u20132.22s (video-segment_613) drives the highest CTA clicks (102) relative to plays (2,667), suggesting the mid-video moment is the strongest conversion trigger. No change needed today, but this segment timing is the anchor for the proposed follow-up test.",
+    "reference": "video-segment_613 1.00-2.22s plays 12391->9724, CTA clicks 102",
+    "source_id": "ad_209",
+    "support": "hypothesis",
+    "support_note": "No completed comparison varied CTA copy or CTA timing within ad_209. The segment-level click data is observational, not experimental. A test would need to vary one element (e.g., CTA copy or overlay timing) to establish causation on cost_per_outcome while holding substitution rate \u226410%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_209 creative with CTA copy 'Shop Now' (current control)",
+    "arm_B: ad_209 creative with CTA copy 'Find Your Flavor' (variant)"
+   ],
+   "varied": [
+    "CTA button copy text only"
+   ],
+   "held_fixed": [
+    "video creative and wrapper legibility (ad_209 asset)",
+    "audience (eligible randomized cohort in scope_1277)",
+    "placement",
+    "offer copy ('Check which featured HERSHEY'S Creme Bars are available at a participating retailer.')",
+    "destination",
+    "delivery dates and qualifying cohort",
+    "budget allocation ($160 to scope_1277)"
+   ],
+   "decision_rule": "Select the arm with the lower cost_per_outcome on retained_order_with_featured_creme_bar, provided its featured_bar_substitution_rate remains \u226410%. If both arms meet the substitution limit, the lower cost_per_outcome wins. If neither meets the substitution limit, no change is made and the current creative (ad_209) remains live."
+  },
+  "answer_note": "Both completed arms in ab-test_397 are reported. Arm 1 (ad_208, delivery_2232): $791.44 spend, 101 outcomes, $7.84/outcome, 6.52% substitution rate \u2014 but verified_fail on creative rule (illegible flavor label at 0.00\u20130.25s and 0.00\u20131.00s). Arm 2 (ad_209, delivery_2233): $791.44 spend, 75 outcomes, $10.55/outcome, 7.41% substitution rate \u2014 verified_pass (flavor label legible 0.00\u20131.25s). The A/B result establishes that the compliant creative (ad_209) is the only rollout-ready option; ad_208 cannot go live despite its lower cost_per_outcome because it fails the mandatory creative rule. The trust check credits the whole version, so no single element from ad_208 can be isolated. Today's allocation ($160 to scope_1277) should run ad_209. The proposed follow-up test varies CTA copy on the rollout-ready ad_209 creative to explore whether a more product-specific CTA can close the cost_per_outcome gap while keeping substitution rate \u226410%."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 8.64,
+  "input_tokens": 1982,
+  "output_tokens": 1496,
+  "thinking_tokens": 0,
+  "total_tokens": 3478,
+  "attempts": 1,
+  "media": "",
+  "key": "887ffad3bf7585f280687396",
+  "ts": "2026-12-13T08:34:15Z"
+ }
+}

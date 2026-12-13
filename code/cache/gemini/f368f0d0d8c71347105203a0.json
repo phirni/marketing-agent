@@ -1,0 +1,41 @@
+{
+ "response": {
+  "test_needed": "no",
+  "decision_today": "No follow-up creative test for ad_21 can be committed today. The account note requires a settled count of zero confirmed free-gift claims before recommending a test; ad_21 currently shows 0 outcomes on $444.6 spent, but the brief provides no evidence that this cohort has reached a settled state. Continue running ad_23 (60 confirmed outcomes at $8.80 each, guardrail at 6.06%) and revisit ad_21 only once the cohort's claim-confirmation window closes and the zero count is confirmed as final.",
+  "what_comparison_supports": "No completed comparison exists in the brief. Ad_21's zero confirmed outcomes on $444.6 is a single-ad observation, not a controlled comparison, and the account note conditions any test recommendation on that count being settled \u2014 a status the brief does not confirm.",
+  "control": "",
+  "treatment": "",
+  "changed_element": "",
+  "held_fixed": [],
+  "success_rule": "",
+  "guardrail": "",
+  "citations": [
+   {
+    "source_id": "ad_21",
+    "supports": "0 confirmed outcomes on $444.6; rejected_eligible_area_claim_rate 5.97%; excluded from eligible pool due to no confirmed qualifying outcomes"
+   },
+   {
+    "source_id": "ad_23",
+    "supports": "60 confirmed outcomes at $8.80 each; rejected_eligible_area_claim_rate 6.06%; currently eligible and performing within guardrail"
+   },
+   {
+    "source_id": "account_note",
+    "supports": "Test for ad_21 recommended only if current cohort has a settled count of zero; gift claim counts once eligible participant receives confirmation that bar will be sent"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.05,
+  "input_tokens": 1358,
+  "output_tokens": 370,
+  "thinking_tokens": 0,
+  "total_tokens": 1728,
+  "attempts": 1,
+  "media": "",
+  "key": "f368f0d0d8c71347105203a0",
+  "ts": "2026-12-13T08:38:39Z"
+ }
+}

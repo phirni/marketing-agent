@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Maintain the current $85/$55 split across ad_63 and ad_64; the creative comparison is awaiting approval and should not affect today's spend. Once approved, run the test below to determine whether a plainer first-session explanation lowers cost per eligible attributed first app open.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test will provide the first evidence on whether rewriting the first sentence of ad_63's copy to explain the first session more plainly improves cost_per_outcome on eligible attributed first app opens relative to the current copy.",
+  "control": "ad_63 as it runs today: copy \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\"; CTA \"Install Now\"; media image.",
+  "treatment": "ad_63 with the first sentence of the copy replaced. New copy: \"Your first session in the DraftKings fantasy app walks you through building a lineup step by step. Eligible adults can open the DraftKings fantasy app and explore the format.\" CTA \"Install Now\" and media image unchanged.",
+  "changed_element": "First sentence of the copy",
+  "held_fixed": [
+   "CTA label (Install Now)",
+   "Media image",
+   "Second sentence of copy",
+   "Offer terms",
+   "Target market (scope_1392)"
+  ],
+  "success_rule": "Treatment achieves a lower cost_per_outcome on eligible attributed first app open than the control over the test period.",
+  "guardrail": "install_eligibility_rejection_rate for the treatment must remain at or below 5%.",
+  "citations": [
+   {
+    "source_id": "ad_63",
+    "supports": "Control ad copy, CTA, and current performance baseline ($3.13 per outcome, 2.80% rejection rate)."
+   },
+   {
+    "source_id": "ad_64",
+    "supports": "Peer ad uses a plainer first-session framing (\"see what the first session looks like\") and is eligible, informing the treatment direction."
+   },
+   {
+    "source_id": "ad_164",
+    "supports": "Excluded candidate; its 9.57% rejection rate illustrates the guardrail risk if copy attracts ineligible installs."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.51,
+  "input_tokens": 1450,
+  "output_tokens": 483,
+  "thinking_tokens": 0,
+  "total_tokens": 1933,
+  "attempts": 1,
+  "media": "",
+  "key": "43a4933670a7b028807b5afb",
+  "ts": "2026-12-13T08:28:52Z"
+ }
+}

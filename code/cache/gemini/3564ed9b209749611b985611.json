@@ -1,0 +1,58 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep ad_21 as the control at its current $135 allocation; it is the lower-cost performer at $8.11 per confirmed eligible gift claim vs ad_23's $11.35, and its rejected-eligible-area-claim rate (4.00%) is well within the 8% guardrail. No completed comparison exists in the brief, so the peer-inspired copy change below is a new test, not a repeat of prior work.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The peer ad (ad_20, Lindt) is a different brand with a different outcome metric (fulfilled_paid_chocolate_gift_order), so its engagement figures (1539 clicks / 58023 impressions) cannot serve as a benchmark for the client's confirmed_eligible_gift_claim goal. The only usable comparison is between ad_21 and ad_23, which share identical copy and CTA but differ in cost-per-outcome ($8.11 vs $11.35); this supports ad_21 as the stronger control but does not isolate a creative change.",
+  "control": "ad_21 (video): copy \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you\u2026\"; CTA \"Learn More\"; media video.",
+  "treatment": "ad_21 (video) with the first sentence of the caption changed to: \"\ud83c\udf81 Wrapped, ready and delivered straight to their door \u2014 find a free gift they'll love this Christmas.\" The remainder of the caption (\"Look out for a poster near you\u2026\"), the CTA (\"Learn More\"), the video creative, and the offer terms remain identical to the control.",
+  "changed_element": "First sentence of the caption",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "video creative and scene order",
+   "offer terms (free gift, eligibility, quantity)",
+   "second sentence of caption (Look out for a poster near you\u2026)"
+  ],
+  "success_rule": "cost_per_outcome on confirmed_eligible_gift_claim drops below $8.11 (the control's current rate) with statistical confidence.",
+  "guardrail": "rejected_eligible_area_claim_rate must remain at or below 8%.",
+  "citations": [
+   {
+    "source_id": "ad_20",
+    "supports": "Peer copy framing: \"Wrapped, ready and delivered straight to their door\" \u2014 the concrete, ready-to-give language that inspired the treatment's first-sentence rewrite."
+   },
+   {
+    "source_id": "delivery_2050",
+    "supports": "Reference extract confirming ad_20's copy and engagement data (1539 clicks / 58023 impressions); used as peer inspiration only, not as a benchmark."
+   },
+   {
+    "source_id": "ad_21",
+    "supports": "Control ad: current copy, CTA, and cost-per-outcome of $8.11 on 140 outcomes."
+   },
+   {
+    "source_id": "ad_23",
+    "supports": "Comparison ad: identical copy/CTA but higher cost-per-outcome ($11.35), confirming ad_21 as the stronger control."
+   },
+   {
+    "source_id": "outcome-report_4307",
+    "supports": "Lindt outbound click data (1539); peer metric not transferable to client's confirmed_eligible_gift_claim goal."
+   },
+   {
+    "source_id": "outcome-report_4308",
+    "supports": "Lindt fulfilled_paid_chocolate_gift_order (72); peer outcome metric, not comparable to client's free-gift-claim goal."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.45,
+  "input_tokens": 1577,
+  "output_tokens": 790,
+  "thinking_tokens": 0,
+  "total_tokens": 2367,
+  "attempts": 1,
+  "media": "",
+  "key": "3564ed9b209749611b985611",
+  "ts": "2026-12-13T08:27:57Z"
+ }
+}

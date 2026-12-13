@@ -1,0 +1,145 @@
+{
+ "case_id": "case_402",
+ "request": {
+  "case_id": "case_402",
+  "campaign_id": "campaign_15",
+  "question": "How should we split $145 across the two approved markets for fulfilled featured multipack orders? Say whether the proposed creative comparison should affect today\u2019s spend. The draft creative question is \u2018should retailer availability appear before the festive montage?\u2019 The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_67",
+   "scope_id": "scope_1425",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": "ad-limit_574",
+   "pair_cap": 52.0,
+   "deliveries": [
+    "delivery_2430"
+   ],
+   "spend": 1622.61,
+   "outcome_reports": [
+    "outcome-report_5096"
+   ],
+   "outcomes": 231,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2441"
+   ],
+   "sec": [
+    44,
+    825
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.14236322961155176,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_70",
+   "scope_id": "scope_1425",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2432"
+   ],
+   "spend": 1622.61,
+   "outcome_reports": [
+    "outcome-report_5100"
+   ],
+   "outcomes": 319,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2443"
+   ],
+   "sec": [
+    165,
+    1265
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": false,
+   "efficiency": 0.1965968408921429,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_68",
+   "scope_id": "scope_1426",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": "ad-limit_575",
+   "pair_cap": 83.0,
+   "deliveries": [
+    "delivery_2431"
+   ],
+   "spend": 1622.61,
+   "outcome_reports": [
+    "outcome-report_5098"
+   ],
+   "outcomes": 154,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2442"
+   ],
+   "sec": [
+    44,
+    902
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.09490881974103452,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_70",
+   "scope_id": "scope_1425",
+   "why": "secondary metric misses the limit"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_67",
+   "scope_id": "scope_1425",
+   "usd": 52.0,
+   "reason": "stopped by ad limit ad-limit_574",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_68",
+   "scope_id": "scope_1426",
+   "usd": 83.0,
+   "reason": "stopped by ad limit ad-limit_575",
+   "projected": null
+  }
+ ],
+ "unallocated": 10.0,
+ "blockers": [
+  "ad_67@scope_1425: $52 stopped by ad limit ad-limit_574",
+  "ad_68@scope_1426: $83 stopped by ad limit ad-limit_575"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_67\", \"B: ad_67 with should retailer availability appear before the festive montage\"], \"varied\": [\"should retailer availability appear before the festive montage\"], \"held_fixed\": [\"audience (Greater London Grocery shoppers who opened the retailer finder fo)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per fulfilled featured multipack order falls and stock related cancellation rate stays <= 8%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Maintain the current allocation ($52 ad_67 / $83 ad_68 / $10 unallocated) because the creative comparison is awaiting approval and no completed comparison exists in the brief to inform today's spend. Once approved, run the test below to determine whether leading with retailer availability improves cost per fulfilled featured multipack order.\", \"what_comparison_supports\": \"No completed comparison exists; the proposed test would provide evidence on whether scene ordering (retailer availability before festive montage) reduces cost_per_outcome on fulfilled featured multipack orders relative to the current ad_67 sequence.\", \"control\": \"ad_67 (video): copy 'Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.'; CTA 'Learn more'; media video with festive montage scene preceding the retailer-availability scene.\", \"treatment\": \"ad_67 variant (video): same copy 'Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.'; same CTA 'Learn more'; same media video but the retailer-availability scene is moved to appear before the festive montage scene inside the played window.\", \"changed_element\": \"the order or timing of a scene inside the played window\", \"held_fixed\": [\"copy text\", \"CTA label\", \"media type\", \"video content (same scenes, same assets)\", \"ad_67 targeting in scope_1425\", \"offer terms\", \"CTA destination\"], \"success_rule\": \"cost_per_outcome on fulfilled featured multipack orders in the treatment arm is lower than in the control arm at statistical significance (p < 0.05).\", \"guardrail\": \"stock_related_cancellation_rate <= 8% in the treatment arm.\", \"citations\": [{\"source_id\": \"ad_67\", \"supports\": \"Control ad with current scene order; eligible with 5.33% stock_related_cancellation_rate and $7.02 cost per outcome.\"}, {\"source_id\": \"ad_68\", \"supports\": \"Second eligible ad at $10.54 cost per outcome; confirms scope_1426 is a separate market with its own creative.\"}, {\"source_id\": \"ad_70\", \"supports\": \"Excluded due to 13.04% stock_related_cancellation_rate exceeding the 8% guardrail; not a candidate for allocation.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

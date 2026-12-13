@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "optional",
+  "decision_today": "The reference extract (delivery_2039) reports outbound_click, not retained_order_with_featured_creme_bar, so it is not a usable benchmark for this client's primary metric. Within the current scope, ad_127 leads on cost_per_outcome ($4.74 vs $5.79) and both ads clear the 10% substitution guardrail; keep ad_127 as the primary spend but consider a test to see whether ad_128's flavor-guidance copy can close the cost gap while maintaining substitution rates.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract (delivery_2039) measures outbound_click, which does not map to the client's primary metric (retained_order_with_featured_creme_bar), so it provides no usable benchmark. The only evidence is the current-scope cost_per_outcome difference between ad_127 ($4.74) and ad_128 ($5.79), which supports a whole-version difference favoring ad_127 on cost efficiency.",
+  "control": "ad_127: video ad with copy \"Pick up an Affogato HERSHEY'S Creme Bar on your next grocery order. Check availability at a participating retailer.\" CTA \"Shop Now\".",
+  "treatment": "ad_127 with the first sentence of the caption replaced by: \"Trying the HERSHEY'S Creme Bars? Start with Affogato on your next grocery order.\" The second sentence (\"Check availability at a participating retailer.\") and all other elements remain identical.",
+  "changed_element": "first sentence of the caption",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media type (video)",
+   "second sentence of caption",
+   "offer terms",
+   "targeting scope (scope_1136)"
+  ],
+  "success_rule": "cost_per_outcome on retained_order_with_featured_creme_bar is at or below $4.74 (matching or beating ad_127's current rate)",
+  "guardrail": "featured_bar_substitution_rate <= 10%",
+  "citations": [
+   {
+    "source_id": "delivery_2039",
+    "supports": "Reference extract reports outbound_click (3345 clicks), not retained_order_with_featured_creme_bar; benchmark is not usable for the client's primary metric."
+   },
+   {
+    "source_id": "outcome-report_4285",
+    "supports": "Confirms the reference extract's outcome metric is outbound_click, not the client's retained-order-with-featured-Creme-Bar metric."
+   },
+   {
+    "source_id": "ad_127",
+    "supports": "Current cost_per_outcome $4.74 and substitution rate 8.11% (below 10% guardrail); serves as the control baseline."
+   },
+   {
+    "source_id": "ad_128",
+    "supports": "Cost_per_outcome $5.79 and substitution rate 7.81%; demonstrates a flavor-guidance copy variant exists but is less cost-efficient in current scope."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.37,
+  "input_tokens": 1438,
+  "output_tokens": 651,
+  "thinking_tokens": 0,
+  "total_tokens": 2089,
+  "attempts": 1,
+  "media": "",
+  "key": "83e55f63c23daa9743157adc",
+  "ts": "2026-12-13T08:27:40Z"
+ }
+}

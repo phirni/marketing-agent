@@ -1,0 +1,41 @@
+{
+ "response": {
+  "test_needed": "no",
+  "decision_today": "No follow-up creative test is warranted because the account note requires a settled count of zero qualifying outcomes for ad_135 before recommending one, and ad_135's exclusion status ('no confirmed qualifying outcomes') does not confirm a settled zero. Continue running ad_136 at $62 in scope_469 and monitor ad_135's cohort until a definitive zero is confirmed; revisit the test decision only then.",
+  "what_comparison_supports": "No completed comparison exists in the brief. ad_136 is the only eligible ad with confirmed outcomes (44 outcomes at $11.88 each, 10.47% failure rate). ad_135 has 0 outcomes on $440.28 but is excluded with no confirmed qualifying outcomes, which does not establish a settled zero. No element-level or whole-version comparison can be credited.",
+  "control": "",
+  "treatment": "",
+  "changed_element": "",
+  "held_fixed": [],
+  "success_rule": "",
+  "guardrail": "",
+  "citations": [
+   {
+    "source_id": "ad_135",
+    "supports": "0 outcomes on $440.28; excluded with 'no confirmed qualifying outcomes' \u2014 does not confirm a settled zero count"
+   },
+   {
+    "source_id": "ad_136",
+    "supports": "44 outcomes on $522.84 ($11.88 each); first_exercise_test_failure_rate 10.47%; eligible \u2014 only viable ad in current allocation"
+   },
+   {
+    "source_id": "account_note",
+    "supports": "Follow-up creative test for ad_135 recommended only if current cohort has a settled count of zero; condition not yet met"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.91,
+  "input_tokens": 1308,
+  "output_tokens": 372,
+  "thinking_tokens": 0,
+  "total_tokens": 1680,
+  "attempts": 1,
+  "media": "",
+  "key": "19e10cf6928d0b1779002ec9",
+  "ts": "2026-12-13T08:30:55Z"
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "case_id": "case_337",
+ "request": {
+  "case_id": "case_337",
+  "campaign_id": "campaign_05",
+  "question": "The account team credits a single creative edit for the improvement in unique intended PDF downloads. What can we claim and where could we repeat it? Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+  "as_of": "2026-02-21",
+  "decision_deadline": "2026-02-24",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_149",
+   "scope_id": "scope_144",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_550"
+   ],
+   "spend": 525.42,
+   "outcome_reports": [
+    "outcome-report_1156"
+   ],
+   "outcomes": 156,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_640"
+   ],
+   "sec": [
+    45,
+    620
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2969053328765559,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_24",
+   "scope_id": "scope_144",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_549"
+   ],
+   "spend": 525.42,
+   "outcome_reports": [
+    "outcome-report_1154"
+   ],
+   "outcomes": 72,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_639"
+   ],
+   "sec": [
+    35,
+    470
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.13703323055841043,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_25",
+   "scope_id": "scope_145",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_551"
+   ],
+   "spend": 446.58,
+   "outcome_reports": [
+    "outcome-report_1158"
+   ],
+   "outcomes": 186,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_641"
+   ],
+   "sec": [
+    42,
+    576
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.4164987236329437,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_25",
+   "scope_id": "scope_145",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_149",
+   "scope_id": "scope_144",
+   "usd": 140.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_149@scope_144: $140 stopped by budget",
+  "ad_24@scope_144: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_337"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_149\", \"element\": \"Opening hook line\", \"proposed_change\": \"Keep the opening line \\\"Find out who owns each API before your next platform review.\\\" as the lead hook. This single addition to ad_24's copy produced a 54% cost-per-outcome reduction ($7.30 \\u2192 $3.37) with failed_guide_delivery_rate within limit (7.26% \\u2264 8%).\", \"reference\": \"ab-test_337: ad_149 (arm_02) added opening line vs ad_24 (arm_01) control; $3.37 vs $7.30 per outcome; delivery rate 7.26% vs 7.45%.\", \"source_id\": \"ab-test_337\", \"support\": \"established\", \"support_note\": \"Completed A/B test changed exactly one element (added opening line). Primary metric cost_per_outcome improved from $7.30 to $3.37 (54% reduction). Secondary limit failed_guide_delivery_rate 7.26% \\u2264 8% met. Scope isolated, same audience, platform, placement, dates, media, offer, CTA, and spend.\"}, {\"ad_variant_id\": \"ad_149\", \"element\": \"Opening hook line \\u2014 replication to other audiences\", \"proposed_change\": \"Replicate the opening-line pattern (a specific, pain-point question that frames the guide's value before the existing body copy) in other Postman guide ads targeting different ICPs or audiences. Test the hook in non-LinkedIn placements or non-US geos where the current ad_149 has not run.\", \"reference\": \"ab-test_337 tested only LinkedIn feed in United States on 2026-01-12 with audience \\\"Platform engineering leads reviewing API ownership\\\".\", \"source_id\": \"ab-test_337\", \"support\": \"hypothesis\", \"support_note\": \"The established test covers one platform (LinkedIn feed), one geo (US), one audience segment, and one date. To establish the hook generalizes, run a two-arm test in a new placement or audience: Arm A = current copy without hook, Arm B = copy with an analogous pain-point opening line. Hold all else fixed. Decision rule: adopt hook if cost_per_outcome improves \\u226520% and failed_guide_delivery_rate \\u2264 8%.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_149\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Find out who owns each API before your next platform review.\", \"source_id\": \"ad_149\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"The account team's claim is supported: the single creative edit \\u2014 adding the opening line \\\"Find out who owns each API before your next platform review.\\\" to ad_24's copy to create ad_149 \\u2014 is established (ab-test_337) as the driver of the improvement in unique intended PDF downloads. The edit cut cost_per_outcome from $7.30 to $3.37 (54% reduction) while keeping failed_guide_delivery_rate at 7.26% (within the \\u22648% limit). The test was run on LinkedIn feed in the US targeting platform engineering leads. To repeat the win, the hook pattern should be tested in additional placements, geos, or audience segments; no such replication test exists in the brief, so generalization remains a hypothesis.\"}}"
+ ]
+}

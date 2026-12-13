@@ -1,0 +1,167 @@
+{
+ "case_id": "case_573",
+ "request": {
+  "case_id": "case_573",
+  "campaign_id": "campaign_24",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified first published working projects? Use delivery_2321 as the reference extract for this review. Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-08",
+  "decision_deadline": "2026-02-11",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_113",
+   "scope_id": "scope_1339",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2321"
+   ],
+   "spend": 821.28,
+   "outcome_reports": [],
+   "outcomes": null,
+   "outcome_status": "unavailable",
+   "secondary_reports": [],
+   "sec": [
+    null,
+    null
+   ],
+   "sec_status": "unavailable",
+   "meets_limit": null,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_113",
+   "scope_id": "scope_1340",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2318"
+   ],
+   "spend": 869.64,
+   "outcome_reports": [
+    "outcome-report_4869"
+   ],
+   "outcomes": 204,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2335"
+   ],
+   "sec": [
+    36,
+    492
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2345798261349524,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_114",
+   "scope_id": "scope_1340",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2319"
+   ],
+   "spend": 869.64,
+   "outcome_reports": [
+    "outcome-report_4871"
+   ],
+   "outcomes": 156,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2336"
+   ],
+   "sec": [
+    36,
+    564
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1793845729267283,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_114",
+   "scope_id": "scope_1341",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2320"
+   ],
+   "spend": 1024.2,
+   "outcome_reports": [
+    "outcome-report_4873"
+   ],
+   "outcomes": 324,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2337"
+   ],
+   "sec": [
+    108,
+    1380
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3163444639718805,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_113",
+   "scope_id": "scope_1339",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_114",
+   "scope_id": "scope_1341",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_113",
+   "scope_id": "scope_1340",
+   "usd": 145.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_113@scope_1340: $145 stopped by budget",
+  "ad_114@scope_1340: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"optional\", \"decision_today\": \"The reference extract (delivery_2321) reports outbound_click, not verified_first_published_working_project, so it is not a usable benchmark for this client's primary metric. ad_113 is the stronger performer at $4.26 per outcome vs $5.57 for ad_114; keep it in scope_1340 and consider a caption-first-sentence test to see if a stronger hook can lower cost further.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The reference extract (delivery_2321) measures outbound_click (2112 clicks), which is a different metric from the client's verified_first_published_working_project and cannot serve as a benchmark. The only within-brief comparison is ad_113 ($4.26/outcome) vs ad_114 ($5.57/outcome), both full-version comparisons that support a whole-version difference favoring ad_113 but do not isolate which element drives it.\", \"control\": \"ad_113 video with caption first sentence: \\\"Ready to share your first Lovable project?\\\"\", \"treatment\": \"ad_113 video with caption first sentence changed to: \\\"Your first Lovable project is one verified workflow away.\\\"\", \"changed_element\": \"the first sentence of the caption\", \"held_fixed\": [\"video media\", \"CTA (None)\", \"remaining caption copy after the first sentence\", \"scope_1340\", \"ad_113 video scenes and timing\", \"offer terms\"], \"success_rule\": \"cost_per_verified_first_published_working_project drops below $4.26 (ad_113's current rate) with statistical confidence\", \"guardrail\": \"post_publish_verification_failure_rate must remain at or below 10%\", \"citations\": [{\"source_id\": \"delivery_2321\", \"supports\": \"Reference extract outcome is outbound_click (2112), not verified_first_published_working_project; benchmark not usable for this client's primary metric.\"}, {\"source_id\": \"outcome-report_4875\", \"supports\": \"Confirms reporting window 2026-01-01 through 2026-01-07 and that the reported outcome is outbound_click only.\"}, {\"source_id\": \"ad_113\", \"supports\": \"Current best performer at $4.26 per outcome; 7.32% post_publish_verification_failure_rate is within the 10% guardrail.\"}, {\"source_id\": \"ad_114\", \"supports\": \"Secondary performer at $5.57 per outcome; 6.38% post_publish_verification_failure_rate is within the 10% guardrail.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

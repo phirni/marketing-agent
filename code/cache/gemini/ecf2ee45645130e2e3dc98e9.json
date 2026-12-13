@@ -1,0 +1,49 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Book ad_41 in California today \u2014 it is the only version with a clean assignment and a verified $7.28 cost per retained eligible switcher order. The ab-test_596 comparison showed a large apparent gain for ad_156 but the assignment is contaminated by legacy CRM household overlap, so that gain cannot be carried forward; a clean rerun of the caption change is needed before crediting it.",
+  "what_comparison_supports": "ab-test_596 compared ad_41 vs ad_156 (caption with added first sentence) and showed ad_156 at $3.47/outcome vs ad_41 at $7.28/outcome, but the assignment is not clean \u2014 legacy CRM household mapping caused overlap between arms and the earlier treatment delivery contained only opt-in-reminder responders. The result supports nothing about the caption change; it is uninterpretable.",
+  "control": "ad_41: caption \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\"; CTA \"Learn More\"; video media.",
+  "treatment": "ad_156: caption \"See what happens to your group chats when you switch to the Fold8. Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\"; CTA \"Learn More\"; video media. Rerun with clean household-level assignment using current CRM mapping (no legacy overlap, no opt-in-reminder-only refill).",
+  "changed_element": "The first sentence of the caption: treatment adds \"See what happens to your group chats when you switch to the Fold8.\" before the original first sentence.",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "Video media asset",
+   "Original body copy (second sentence onward)",
+   "Offer and eligibility terms",
+   "Market (California)",
+   "Channel",
+   "Household eligibility audit criteria"
+  ],
+  "success_rule": "Treatment (ad_156) achieves cost_per_outcome on retained_eligible_fold8_switcher_order at or below $7.28 (the control benchmark) with clean household assignment, justifying the switch.",
+  "guardrail": "eligible_fold8_return_rate <= 10% in both arms.",
+  "citations": [
+   {
+    "source_id": "ab-test_596",
+    "supports": "Shows the caption-change comparison result ($3.47 vs $7.28) but assignment is not clean, so the gain cannot be credited to the change."
+   },
+   {
+    "source_id": "ad_41",
+    "supports": "Current control ad with verified $7.28 cost per outcome and 8.70% return rate under clean conditions."
+   },
+   {
+    "source_id": "ad_156",
+    "supports": "Treatment ad with added first caption sentence; candidate for clean rerun."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 6.23,
+  "input_tokens": 1729,
+  "output_tokens": 582,
+  "thinking_tokens": 0,
+  "total_tokens": 2311,
+  "attempts": 1,
+  "media": "",
+  "key": "ecf2ee45645130e2e3dc98e9",
+  "ts": "2026-12-13T08:39:48Z"
+ }
+}

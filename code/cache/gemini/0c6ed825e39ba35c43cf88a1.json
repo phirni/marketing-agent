@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep the current allocation (ad_85 $70, ad_86 $35, $15 unallocated) and submit the PIN-code eligibility test for approval. The $120 remaining budget is already reflected in today's fixed allocation; no completed comparison exists in the brief to inform a switch yet.",
+  "what_comparison_supports": "Nothing yet \u2014 no completed comparison exists in the brief. The pending test will show whether stating PIN-code eligibility in the first sentence reduces mismatched clicks (clicks that don't lead to eligible orders) and improves cost per first paid delivered eligible app order.",
+  "control": "ad_85 as it runs now: copy \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_85 with the first sentence changed to: \"New to Flipkart? Enter your PIN code to see if the first-order offer applies to your area.\"; CTA \"Shop Now\"; media image unchanged.",
+  "changed_element": "The first sentence of the copy \u2014 rewritten to lead with PIN-code eligibility check rather than the first-order offer.",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media image",
+   "second sentence of copy (first-order offer reference)",
+   "offer terms (eligibility, price, quantity)",
+   "ad_86 copy and placement",
+   "shared cap amount"
+  ],
+  "success_rule": "Cost per first paid delivered eligible app order on the treatment is at least 10% lower than the control's current $2.19, with statistical significance at p < 0.05.",
+  "guardrail": "First-order delivery failure rate on the treatment must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_85",
+    "supports": "Control ad copy and current cost per outcome ($2.19) and delivery failure rate (7.97%)"
+   },
+   {
+    "source_id": "ad_86",
+    "supports": "Secondary ad context; cost per outcome $2.82 and delivery failure rate 7.79%"
+   },
+   {
+    "source_id": "ad_91",
+    "supports": "Peer framing idea: Meesho leads with a concrete first-order benefit cue; format borrowed, not offer terms"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.29,
+  "input_tokens": 1535,
+  "output_tokens": 506,
+  "thinking_tokens": 0,
+  "total_tokens": 2041,
+  "attempts": 1,
+  "media": "",
+  "key": "0c6ed825e39ba35c43cf88a1",
+  "ts": "2026-12-13T08:37:59Z"
+ }
+}

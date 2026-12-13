@@ -1,0 +1,46 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_107 has 0 outcomes on $223.68 with no confirmed qualifying outcomes, so the account note's condition for a follow-up creative test is met. The test below cannot run today because no price, slot, or date is given; the buyer must confirm budget and timing before launch.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The data shows ad_107 produced 0 outcomes on $223.68 while ad_108 produced 52 outcomes at $5.11 each, but this is a whole-version difference across two distinct ads \u2014 it does not isolate which single element caused the gap. A controlled single-element test on ad_108 is needed to identify a fixable lever.",
+  "control": "ad_108 as it runs now: video with copy \"Start with a Payment Link instead of building a checkout page. Create a link and try a payment in Stripe test mode.\" CTA \"Sign Up\".",
+  "treatment": "ad_108 with the first sentence of the caption changed to: \"Skip the checkout page build \u2014 share a Payment Link and collect your first test payment today.\" All other elements (remaining caption, CTA, video, scene order) remain identical to the control.",
+  "changed_element": "First sentence of the caption",
+  "held_fixed": [
+   "CTA label (Sign Up)",
+   "video media and scene order",
+   "remaining caption text after the first sentence",
+   "offer terms (test-mode Payment Link workflow)"
+  ],
+  "success_rule": "cost_per_outcome on first_completed_assigned_test_mode_checkout drops below $5.11 (ad_108's current rate) with statistical confidence.",
+  "guardrail": "live_mode_misrouting_rate must remain at or below 2%.",
+  "citations": [
+   {
+    "source_id": "ad_107",
+    "supports": "0 outcomes on $223.68; no confirmed qualifying outcomes \u2014 triggers the account note's condition for a follow-up test."
+   },
+   {
+    "source_id": "ad_108",
+    "supports": "52 outcomes at $5.11 each; serves as the control baseline for the new test."
+   },
+   {
+    "source_id": "ad_110",
+    "supports": "Peer framing idea: benefit-first opening sentence (\"makes it easy to get your business set up\") adapted to a copy-format change, not a borrowed offer."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.26,
+  "input_tokens": 1444,
+  "output_tokens": 525,
+  "thinking_tokens": 0,
+  "total_tokens": 1969,
+  "attempts": 1,
+  "media": "",
+  "key": "33258a29264451a40f09dc76",
+  "ts": "2026-12-13T08:38:58Z"
+ }
+}

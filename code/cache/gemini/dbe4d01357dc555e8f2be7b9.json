@@ -1,0 +1,56 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the $58 (ad_21, scope_295) and $77 (ad_23, scope_296) London/West Midlands rollout now; ad_23 in scope_295 is excluded for breaching the 8% guardrail. The $46 unallocated funds the London video experiment (ad_21 treatment), which starts Dec 10 and reads out Dec 13 \u2014 both arms settle by the deadline.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The only evidence is historical: ad_21 in scope_295 delivered $4.67/outcome at 5.88% rejection rate; ad_23 in scope_296 delivered $6.22/outcome at 6.25% rejection rate. No test of an earlier prompt has been run.",
+  "control": "ad_21 (video) as it runs now: copy \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you\u2026\"; CTA \"Learn More\"; video with the poster-reveal scene in its current position in the played window.",
+  "treatment": "ad_21 (video) with one change: move the poster-reveal scene to the first 2 seconds of the played window (earlier prompt), so the viewer sees the physical poster immediately before the copy overlay. All other scenes, copy, CTA, and duration remain identical.",
+  "changed_element": "the order or timing of a scene inside the played window",
+  "held_fixed": [
+   "copy text",
+   "CTA label",
+   "media type (video)",
+   "total video duration",
+   "target audience (London)",
+   "offer terms (free gift, eligibility, quantity)"
+  ],
+  "success_rule": "cost_per_outcome on confirmed_eligible_gift_claim in the treatment arm is lower than the control arm's historical $4.67, with statistical confidence at the 95% level by Dec 13 readout.",
+  "guardrail": "rejected_eligible_area_claim_rate in the treatment arm must remain at or below 8%.",
+  "citations": [
+   {
+    "source_id": "ad_21 in scope_295",
+    "supports": "Baseline cost_per_outcome of $4.67 and guardrail rate of 5.88% for the control ad in London."
+   },
+   {
+    "source_id": "ad_23 in scope_295",
+    "supports": "Excluded from rollout: rejected_eligible_area_claim_rate 10.17% exceeds the 8% limit."
+   },
+   {
+    "source_id": "ad_23 in scope_296",
+    "supports": "Eligible for West Midlands rollout at $6.22/outcome and 6.25% rejection rate."
+   },
+   {
+    "source_id": "ad_20",
+    "supports": "Peer framing idea (direct gift prompt) \u2014 format inspiration only, not a benchmark."
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Test is runnable: $46 available, starts 2026-12-10, reads out 2026-12-13."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.74,
+  "input_tokens": 1445,
+  "output_tokens": 698,
+  "thinking_tokens": 0,
+  "total_tokens": 2143,
+  "attempts": 1,
+  "media": "",
+  "key": "dbe4d01357dc555e8f2be7b9",
+  "ts": "2026-12-13T08:27:36Z"
+ }
+}

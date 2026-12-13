@@ -1,0 +1,259 @@
+{
+ "case_id": "case_101",
+ "request": {
+  "case_id": "case_101",
+  "campaign_id": "campaign_22",
+  "question": "LA store ops has sent the final pickup availability note for CHAGEE. Which image can we put into the placement today, and what visual element should carry over to a refresh? Use the current cancellation review as well. A paid order counts once after a shop fulfills the featured tiramisu drink.",
+  "as_of": "2026-07-24",
+  "decision_deadline": "2026-07-26",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_101",
+   "scope_id": "scope_1113",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": "ad-limit_653",
+   "pair_cap": 135.0,
+   "deliveries": [
+    "delivery_2006"
+   ],
+   "spend": 709.17,
+   "outcome_reports": [
+    "outcome-report_4215"
+   ],
+   "outcomes": 161,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2069"
+   ],
+   "sec": [
+    21,
+    406
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.22702595992498273,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_102",
+   "scope_id": "scope_1113",
+   "eligible": true,
+   "scope_cap": 135.0,
+   "limit_id": "ad-limit_650",
+   "pair_cap": 135.0,
+   "deliveries": [
+    "delivery_2005"
+   ],
+   "spend": 709.17,
+   "outcome_reports": [
+    "outcome-report_4213"
+   ],
+   "outcomes": 161,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2068"
+   ],
+   "sec": [
+    21,
+    357
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.22702595992498273,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_106",
+   "scope_id": "scope_1114",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2007"
+   ],
+   "spend": 842.17,
+   "outcome_reports": [
+    "outcome-report_4217"
+   ],
+   "outcomes": 203,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2070"
+   ],
+   "sec": [
+    49,
+    896
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.24104396974482586,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_101",
+   "scope_id": "scope_1113",
+   "why": "creative rule fails: visual_present 'Da Hong Pao with Cap only' -> fail (The image features 'tearomisu Matcha Latte' drinks and does not show any Da Hong Pao tea.); visual_absent 'two served drinks' -> fail (The central image shows two distinct cups of drinks side-by-side.); visual_absent 'any matcha hero' -> fail (The "
+  },
+  {
+   "ad_id": "ad_106",
+   "scope_id": "scope_1114",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_102",
+   "scope_id": "scope_1113",
+   "usd": 135.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_102@scope_1113: $135 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {
+  "ad_101@scope_1113": {
+   "status": "verified_fail",
+   "window": null,
+   "checks": [
+    {
+     "source": "ad-limit_653",
+     "rule": "The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "Da Hong Pao with Cap only",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The image features 'tearomisu Matcha Latte' drinks and does not show any Da Hong Pao tea.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_653",
+     "rule": "The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_present",
+      "target": "single served cocoa-topped cup",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The drink on the right is a single cup topped with a brown layer labeled 'Silky cap'.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_653",
+     "rule": "The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement.",
+     "check": {
+      "id": "c3",
+      "kind": "visual_absent",
+      "target": "two served drinks",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The central image shows two distinct cups of drinks side-by-side.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_653",
+     "rule": "The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement.",
+     "check": {
+      "id": "c4",
+      "kind": "visual_absent",
+      "target": "any matcha hero",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The image prominently displays two green matcha drinks labeled 'tearomisu Matcha Latte'.",
+     "method": "gemini:C"
+    }
+   ]
+  },
+  "ad_102@scope_1113": {
+   "status": "verified_pass",
+   "window": null,
+   "checks": [
+    {
+     "source": "ad-limit_650",
+     "rule": "The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "Da Hong Pao with Cap only",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The image shows a single cup with a dark brown top layer, labeled 'Da Hong Pao Milk tea with Cap' and 'milky cap & cocoa dusting'.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_650",
+     "rule": "The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_present",
+      "target": "single served cocoa-topped cup",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The image features a single cup with a dark brown cocoa-dusted top layer.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_650",
+     "rule": "The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement.",
+     "check": {
+      "id": "c3",
+      "kind": "visual_absent",
+      "target": "two served drinks",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The image shows one cup of milk tea and a separate square graphic of tea liquid, not two served drinks.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_650",
+     "rule": "The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement.",
+     "check": {
+      "id": "c4",
+      "kind": "visual_absent",
+      "target": "any matcha hero",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "There is no green-colored drink or matcha beverage visible in the image; the drinks shown are brown and orange.",
+     "method": "gemini:C"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}"
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "response": {
+  "test_needed": "no",
+  "decision_today": "No follow-up creative test for ad_107 is warranted. The account note conditions one on a settled count of zero, but ad_107's 0 outcomes on $223.68 is a single full-version comparison with no completed head-to-head in the brief; it does not isolate a creative element as the cause. Continue running ad_108 as the primary ad and revisit only if ad_107 accumulates additional spend without outcomes or a controlled comparison becomes available.",
+  "what_comparison_supports": "No completed comparison exists in the brief. ad_107's 0 outcomes on $223.68 versus ad_108's 52 outcomes on $265.64 is a whole-version difference between two distinct ads; it cannot be attributed to any single creative element (copy, CTA, media, scene order, etc.). The trust check confirms no completed comparison.",
+  "control": "",
+  "treatment": "",
+  "changed_element": "",
+  "held_fixed": [],
+  "success_rule": "",
+  "guardrail": "live_mode_misrouting_rate <= 2%",
+  "citations": [
+   {
+    "source_id": "ad_107",
+    "supports": "0 outcomes on $223.68; misrouting 0/564 = 0.00%; excluded for no confirmed qualifying outcomes"
+   },
+   {
+    "source_id": "ad_108",
+    "supports": "52 outcomes on $265.64 ($5.11 each); misrouting 0/380 = 0.00%; eligible"
+   },
+   {
+    "source_id": "TRUST CHECK",
+    "supports": "No completed comparison in the brief; single-element credit is not available from a full-version comparison"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.48,
+  "input_tokens": 1400,
+  "output_tokens": 382,
+  "thinking_tokens": 0,
+  "total_tokens": 1782,
+  "attempts": 1,
+  "media": "",
+  "key": "8c530ee690fd646115bd3d19",
+  "ts": "2026-12-13T08:38:55Z"
+ }
+}

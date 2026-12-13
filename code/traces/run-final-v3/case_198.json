@@ -1,0 +1,167 @@
+{
+ "case_id": "case_198",
+ "request": {
+  "case_id": "case_198",
+  "campaign_id": "campaign_18",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled first grocery orders? Use delivery_2082 as the reference extract for this review. Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-05",
+  "decision_deadline": "2026-07-09",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_81",
+   "scope_id": "scope_1166",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2082"
+   ],
+   "spend": 1185.9,
+   "outcome_reports": [],
+   "outcomes": null,
+   "outcome_status": "unavailable",
+   "secondary_reports": [],
+   "sec": [
+    null,
+    null
+   ],
+   "sec_status": "unavailable",
+   "meets_limit": null,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_81",
+   "scope_id": "scope_1167",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2079"
+   ],
+   "spend": 1255.65,
+   "outcome_reports": [
+    "outcome-report_4368"
+   ],
+   "outcomes": 315,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2131"
+   ],
+   "sec": [
+    30,
+    480
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.25086608529446897,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_82",
+   "scope_id": "scope_1167",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2080"
+   ],
+   "spend": 1255.65,
+   "outcome_reports": [
+    "outcome-report_4370"
+   ],
+   "outcomes": 255,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2132"
+   ],
+   "sec": [
+    75,
+    945
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.20308206904790346,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_82",
+   "scope_id": "scope_1168",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2081"
+   ],
+   "spend": 1478.85,
+   "outcome_reports": [
+    "outcome-report_4372"
+   ],
+   "outcomes": 465,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2133"
+   ],
+   "sec": [
+    135,
+    1785
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.31443351252662544,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_81",
+   "scope_id": "scope_1166",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_82",
+   "scope_id": "scope_1168",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_81",
+   "scope_id": "scope_1167",
+   "usd": 160.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_81@scope_1167: $160 stopped by budget",
+  "ad_82@scope_1167: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Keep ad_81 in scope_1167 at $160 \\u2014 it delivers a lower cost per outcome ($3.99 vs $4.92) and a lower substitution rate (6.25% vs 7.94%) than ad_82. The delivery_2082 benchmark is not usable because it reports landing-page engagement metrics, not fulfilled first grocery orders. Run the test below to see whether a stronger opening line can push ad_81's cost-per-outcome even lower.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The reference extract (delivery_2082) tracks landing_engaged_session and landing_page_session, not the client's primary metric (fulfilled_eligible_first_grocery_order), so it provides no usable benchmark. The only evidence available is the within-scope_1167 performance gap between ad_81 and ad_82, which supports a whole-version difference (ad_81 outperforms ad_82 on both cost per outcome and substitution rate) but does not isolate which element drives the gap.\", \"control\": \"ad_81 as it runs today: video with copy \\\"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\\\" CTA \\\"Shop Now\\\".\", \"treatment\": \"Same video as ad_81 with one change: replace the first sentence of the caption with \\\"Your first Amazon Grocery delivery is ready to build.\\\" The remaining caption (\\\"Build your first Amazon Grocery basket and check delivery for your ZIP code.\\\"), CTA (\\\"Shop Now\\\"), and video creative stay identical.\", \"changed_element\": \"the first sentence of the caption\", \"held_fixed\": [\"CTA label (Shop Now)\", \"video creative\", \"second sentence of caption\", \"audience (scope_1167)\", \"offer terms\", \"placement\"], \"success_rule\": \"Cost per fulfilled eligible first grocery order drops below $3.99 (ad_81's current rate) with statistical confidence.\", \"guardrail\": \"Substitution rate must remain at or below 10%.\", \"citations\": [{\"source_id\": \"ad_81\", \"supports\": \"Current best performer: $3.99 cost per outcome, 6.25% substitution rate.\"}, {\"source_id\": \"ad_82\", \"supports\": \"Comparison ad: $4.92 cost per outcome, 7.94% substitution rate \\u2014 both worse than ad_81.\"}, {\"source_id\": \"delivery_2082\", \"supports\": \"Reference extract reports landing_engaged_session and landing_page_session, not fulfilled_eligible_first_grocery_order; benchmark is not usable.\"}, {\"source_id\": \"outcome-report_4374\", \"supports\": \"Confirms delivery_2082 outcome metric is landing_engaged_session (240), not the client's primary metric.\"}, {\"source_id\": \"outcome-report_4375\", \"supports\": \"Confirms delivery_2082 outcome metric is landing_page_session (9750), not the client's primary metric.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

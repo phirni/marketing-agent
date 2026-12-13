@@ -1,0 +1,55 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_13 is the stronger creative at $4.42 per first fulfilled order vs ad_12's $5.53, but no completed comparison exists in the brief, so the gap is unconfirmed. Run a single-element test on ad_13's video to see whether a concrete bundle framing (inspired by Dunkin's ad_17) can lower cost per outcome further while keeping uninstall rate under 10%.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The visible evidence shows ad_13 outperforming ad_12 on cost per outcome ($4.42 vs $5.53) and lower uninstall rate (6.52% vs 7.69%), but this is a full-version comparison (video vs text-only) and cannot isolate which element drives the difference. The Dunkin' peer ad_17 is not a benchmark (different brand, different goal measurement), so it can only inspire a creative idea, not set a target.",
+  "control": "ad_13 as it runs today: video creative with copy \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\" and CTA \"Install Now\".",
+  "treatment": "Same video and CTA \"Install Now\", but change the first sentence of the caption from \"On a tight break?\" to \"Your breakfast, your lunch, your dinner \u2014 all in one order.\" This mirrors Dunkin' ad_17's framing of bundling multiple meal occasions into a single convenient deal (\"Everything you want in one breakfast deal\").",
+  "changed_element": "First sentence of the caption",
+  "held_fixed": [
+   "video media",
+   "CTA label (Install Now)",
+   "second sentence of caption (\"Order in the Starbucks app and choose a pickup time at a participating store.\")",
+   "offer terms",
+   "audience scope_1266"
+  ],
+  "success_rule": "cost_per_outcome on first_fulfilled_attributed_app_order is lower than ad_13's current $4.42 benchmark",
+  "guardrail": "seven_day_uninstall_rate <= 10%",
+  "citations": [
+   {
+    "source_id": "ad_13",
+    "supports": "Current best performer at $4.42 per outcome and 6.52% uninstall rate; serves as control."
+   },
+   {
+    "source_id": "ad_12",
+    "supports": "Text-only variant at $5.53 per outcome; confirms video format advantage but cannot isolate element."
+   },
+   {
+    "source_id": "ad_17",
+    "supports": "Dunkin' peer ad inspired the multi-meal-occasion framing (\"Everything you want in one breakfast deal\") adapted to Starbucks' all-day ordering value proposition."
+   },
+   {
+    "source_id": "delivery_2218",
+    "supports": "Reference extract confirming Dunkin' engagement context (808 clicks / 37016 impressions) but not usable as a benchmark for Starbucks."
+   },
+   {
+    "source_id": "outcome-report_4662",
+    "supports": "Dunkin' first fulfilled order metric (80 orders) confirms peer measurement exists but is not transferable as a target."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.82,
+  "input_tokens": 1551,
+  "output_tokens": 687,
+  "thinking_tokens": 0,
+  "total_tokens": 2238,
+  "attempts": 1,
+  "media": "",
+  "key": "5bb64bdfb9a2088cc28895b6",
+  "ts": "2026-12-13T08:32:44Z"
+ }
+}

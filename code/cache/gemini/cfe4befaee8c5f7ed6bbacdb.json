@@ -1,0 +1,73 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_46",
+    "element": "headline_copy",
+    "proposed_change": "Keep as-is: 'Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you'll need to make.' This copy passes the theme_match rule for 'AI factory build and infrastructure guide message'.",
+    "reference": "Creative observation: theme_match 'AI factory build and infrastructure guide message' -> pass: The copy explicitly mentions 'Planning an AI factory?' and 'infrastructure choices', directly matching the required message.",
+    "source_id": "case_276",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_46 passes theme_match while ad_47 fails. ad_46 is the only eligible ad. Cost per outcome $4.45, failed_guide_delivery_rate 5.00% (within 8% limit)."
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "element": "CTA",
+    "proposed_change": "Keep 'Learn more' CTA visible. No evidence in the brief that a different CTA outperforms; changing it risks introducing untested copy.",
+    "reference": "ad_46 CTA is 'Learn more'; ad_47 CTA is 'Download'. No completed comparison isolates CTA effect on cost_per_outcome.",
+    "source_id": "case_276",
+    "support": "hypothesis",
+    "support_note": "No test in the brief varied CTA independently. A/B test of 'Learn more' vs 'Download' on ad_46 would be needed to establish CTA impact on cost_per_outcome."
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "element": "sizing_guide_audience_explicitness",
+    "proposed_change": "Do NOT add explicit sizing-guide audience language (e.g., 'for infrastructure teams') to ad_46. The current copy 'Planning an AI factory?' already passes theme_match. Adding sizing language risks drifting toward ad_47's failed theme ('Sizing your next AI deployment' / 'cost and capacity considerations').",
+    "reference": "ad_47 failed theme_match because copy focused on 'Sizing your next AI deployment' and 'cost and capacity considerations' \u2014 a different message than the AI factory build guide.",
+    "source_id": "case_276",
+    "support": "established",
+    "support_note": "The brief's side-by-side comparison directly shows that sizing-focused copy fails the required theme. Adding sizing audience language to ad_46 would risk the same failure. Keep the AI-factory-build framing."
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "element": "media_image",
+    "proposed_change": "Keep current media image. No observation in the brief flags image issues or compares image variants.",
+    "reference": "ad_46 listed with 'media image'; no creative observation addresses image performance or compliance.",
+    "source_id": "case_276",
+    "support": "hypothesis",
+    "support_note": "No image-level test exists in the brief. If image performance is a concern, a test swapping the image while holding copy fixed would be needed."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_46_current: copy 'Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you'll need to make.' + CTA 'Learn more'",
+    "ad_46_cta_download: same copy as ad_46_current + CTA 'Download'"
+   ],
+   "varied": [
+    "CTA text ('Learn more' vs 'Download')"
+   ],
+   "held_fixed": [
+    "headline copy",
+    "media image",
+    "placement (scope_1204)",
+    "budget per arm"
+   ],
+   "decision_rule": "Select the arm with lower cost_per_outcome on unique_confirmed_ai_factory_guide_download, provided failed_guide_delivery_rate stays <= 8% in both arms. If the CTA-change arm does not improve cost_per_outcome by at least 5%, retain 'Learn more'."
+  },
+  "answer_note": "Fund ad_46 in scope_1204 \u2014 it is the only eligible ad, passing the required 'AI factory build and infrastructure guide message' theme with $4.45 cost_per_outcome and 5.00% failed_guide_delivery_rate (well under the 8% limit). Keep visible: the headline 'Planning an AI factory?' framing, the infrastructure-choices language, and the current media image. Do NOT add explicit sizing-guide audience language \u2014 the brief's side-by-side comparison proves that sizing-focused copy ('Sizing your next AI deployment', 'cost and capacity considerations') fails the required theme. The proposed test isolates CTA text as the only untested variable worth exploring."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.11,
+  "input_tokens": 1085,
+  "output_tokens": 1138,
+  "thinking_tokens": 0,
+  "total_tokens": 2223,
+  "attempts": 1,
+  "media": "",
+  "key": "cfe4befaee8c5f7ed6bbacdb",
+  "ts": "2026-12-13T08:30:50Z"
+ }
+}

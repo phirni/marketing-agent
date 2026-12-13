@@ -1,0 +1,56 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep ad_81 in scope_1167 at $160 \u2014 it delivers a lower cost per outcome ($3.99 vs $4.92) and a lower substitution rate (6.25% vs 7.94%) than ad_82. The delivery_2082 benchmark is not usable because it reports landing-page engagement metrics, not fulfilled first grocery orders. Run the test below to see whether a stronger opening line can push ad_81's cost-per-outcome even lower.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract (delivery_2082) tracks landing_engaged_session and landing_page_session, not the client's primary metric (fulfilled_eligible_first_grocery_order), so it provides no usable benchmark. The only evidence available is the within-scope_1167 performance gap between ad_81 and ad_82, which supports a whole-version difference (ad_81 outperforms ad_82 on both cost per outcome and substitution rate) but does not isolate which element drives the gap.",
+  "control": "ad_81 as it runs today: video with copy \"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\" CTA \"Shop Now\".",
+  "treatment": "Same video as ad_81 with one change: replace the first sentence of the caption with \"Your first Amazon Grocery delivery is ready to build.\" The remaining caption (\"Build your first Amazon Grocery basket and check delivery for your ZIP code.\"), CTA (\"Shop Now\"), and video creative stay identical.",
+  "changed_element": "the first sentence of the caption",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "video creative",
+   "second sentence of caption",
+   "audience (scope_1167)",
+   "offer terms",
+   "placement"
+  ],
+  "success_rule": "Cost per fulfilled eligible first grocery order drops below $3.99 (ad_81's current rate) with statistical confidence.",
+  "guardrail": "Substitution rate must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_81",
+    "supports": "Current best performer: $3.99 cost per outcome, 6.25% substitution rate."
+   },
+   {
+    "source_id": "ad_82",
+    "supports": "Comparison ad: $4.92 cost per outcome, 7.94% substitution rate \u2014 both worse than ad_81."
+   },
+   {
+    "source_id": "delivery_2082",
+    "supports": "Reference extract reports landing_engaged_session and landing_page_session, not fulfilled_eligible_first_grocery_order; benchmark is not usable."
+   },
+   {
+    "source_id": "outcome-report_4374",
+    "supports": "Confirms delivery_2082 outcome metric is landing_engaged_session (240), not the client's primary metric."
+   },
+   {
+    "source_id": "outcome-report_4375",
+    "supports": "Confirms delivery_2082 outcome metric is landing_page_session (9750), not the client's primary metric."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.68,
+  "input_tokens": 1441,
+  "output_tokens": 685,
+  "thinking_tokens": 0,
+  "total_tokens": 2126,
+  "attempts": 1,
+  "media": "",
+  "key": "2e5b583f3a52313b43444462",
+  "ts": "2026-12-13T08:28:46Z"
+ }
+}

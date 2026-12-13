@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The delivery_2180 benchmark is not usable because its outcome metric (landing_engaged_session) does not match the client's target metric (unique_confirmed_ai_factory_guide_download). ad_46 is the stronger candidate at $4.86/outcome vs $6.07 for ad_47, and its failed_guide_delivery_rate (4.08%) is well within the 8% guardrail. Run a copy test on ad_46's first sentence to see if a more action-oriented opener can lower cost per confirmed download further.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract (delivery_2180) reports landing_engaged_session and landing_page_session, not the client's unique_confirmed_ai_factory_guide_download, so it cannot serve as a benchmark for this objective.",
+  "control": "ad_46 in scope_1238: copy \"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you'll need to make.\"; CTA \"Learn more\"; media image.",
+  "treatment": "ad_46 in scope_1238 with first sentence changed to: \"Download the NVIDIA DGX AI factory guide to map the systems and infrastructure choices ahead of your next deployment.\"; CTA \"Learn more\"; media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn more)",
+   "media image",
+   "second sentence of copy",
+   "ad_47 (not in test)",
+   "scope_1238 targeting"
+  ],
+  "success_rule": "cost_per_outcome on unique_confirmed_ai_factory_guide_download is lower for the treatment than the control at statistical significance (p < 0.05).",
+  "guardrail": "failed_guide_delivery_rate <= 8% for the treatment arm.",
+  "citations": [
+   {
+    "source_id": "delivery_2180",
+    "supports": "Reference extract confirms ad_46 copy and CTA; outcome metric is landing_engaged_session, not unique_confirmed_ai_factory_guide_download, so benchmark is not usable."
+   },
+   {
+    "source_id": "outcome-report_4579",
+    "supports": "Confirms delivery_2180 outcome is landing_engaged_session (84), not the client's target metric."
+   },
+   {
+    "source_id": "outcome-report_4580",
+    "supports": "Confirms delivery_2180 denominator is landing_page_session (2193), not the client's target metric."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.13,
+  "input_tokens": 1450,
+  "output_tokens": 551,
+  "thinking_tokens": 0,
+  "total_tokens": 2001,
+  "attempts": 1,
+  "media": "",
+  "key": "4cba24f827f2fa98fa1018c3",
+  "ts": "2026-12-13T08:31:46Z"
+ }
+}

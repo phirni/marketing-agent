@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements (ad_92 in scope_319 at $52, ad_93 in scope_320 at $70) up to their caps, then use the remaining $62 to run a California test slot ($54 needed: $27/arm + $6 setup) comparing ad_92's current copy against a size-cue variant. No completed comparison exists in the brief, so this is a fresh test; the review date of 2026-09-23 is the cutoff for evidence maturity.",
+  "what_comparison_supports": "Nothing yet \u2014 no completed comparison exists in the brief. The test will determine whether surfacing a size cue earlier in the copy reduces cost per retained eligible Air Monarch IV order relative to the current ad_92 copy.",
+  "control": "ad_92 (image): copy \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_92 (image): copy \"Your size is in stock. See available sizes for the Nike Air Monarch IV.\"; CTA \"Shop Now\"; media image.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA (\"Shop Now\")",
+   "media image",
+   "product (Nike Air Monarch IV)",
+   "offer terms",
+   "ad_92 identity"
+  ],
+  "success_rule": "Cost per retained eligible Air Monarch IV order in the treatment arm is lower than in the control arm (i.e., treatment cost_per_outcome < control cost_per_outcome).",
+  "guardrail": "Eligible Air Monarch IV return rate in the treatment arm must remain <= 10%.",
+  "citations": [
+   {
+    "source_id": "ad_92 in scope_319",
+    "supports": "Control ad is eligible with 7.55% return rate and $3.54 cost per outcome; serves as the baseline for the test."
+   },
+   {
+    "source_id": "ad_93 in scope_319",
+    "supports": "Excluded from rollout due to 13.11% return rate exceeding the 10% guardrail."
+   },
+   {
+    "source_id": "ad_93 in scope_320",
+    "supports": "Eligible for rollout in scope_320 at $4.84 cost per outcome with 8.16% return rate."
+   },
+   {
+    "source_id": "ad_93",
+    "supports": "CTA \"See available sizes\" demonstrates a size cue in the CTA; the test moves this cue into the first sentence of ad_92's copy instead."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.41,
+  "input_tokens": 1469,
+  "output_tokens": 552,
+  "thinking_tokens": 0,
+  "total_tokens": 2021,
+  "attempts": 1,
+  "media": "",
+  "key": "0df61ac3ff88f6436e21fa05",
+  "ts": "2026-12-13T08:26:55Z"
+ }
+}

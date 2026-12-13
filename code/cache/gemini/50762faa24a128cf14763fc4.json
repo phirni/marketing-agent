@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep the current $70/$50 split running; ad_46 is the lower-cost performer at $4.52 per outcome vs $6.03 for ad_47, and both pass the 8% guardrail. The sizing-guide audience question is a draft creative idea awaiting approval\u2014no completed comparison exists in the brief, so a new test is needed to answer it.",
+  "what_comparison_supports": "Nothing yet. No completed comparison exists in the brief. The draft question about whether the sizing guide should show its audience more explicitly is untested; a new A/B test on ad_47's copy is required to generate evidence.",
+  "control": "ad_47 as it runs now: copy \"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\"; CTA \"Download\"; media image.",
+  "treatment": "ad_47 with the first sentence of the copy changed to: \"Building an AI factory? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\" All other elements (CTA, media, offer terms) remain identical to the control.",
+  "changed_element": "First sentence of the copy",
+  "held_fixed": [
+   "CTA label (Download)",
+   "Media (image)",
+   "Offer terms (NVIDIA DGX guide, no price/discount/eligibility change)",
+   "Second sentence of copy",
+   "Scope and audience targeting"
+  ],
+  "success_rule": "Cost per unique confirmed AI factory guide download on the treatment is at least 15% lower than the control's rolling cost-per-outcome ($6.03) over a statistically meaningful sample.",
+  "guardrail": "Failed guide delivery rate on the treatment must remain at or below 8%.",
+  "citations": [
+   {
+    "source_id": "ad_46",
+    "supports": "Lower cost-per-outcome ($4.52) and low failed delivery rate (3.03%) justify keeping it in the current split."
+   },
+   {
+    "source_id": "ad_47",
+    "supports": "Higher cost-per-outcome ($6.03) and the draft question about audience framing make it the logical candidate for a copy-level test."
+   },
+   {
+    "source_id": "case_401",
+    "supports": "Shared cap of $120 effective 2026-08-18; allocation is fixed at $70/$50 with $0 unallocated."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 5.77,
+  "input_tokens": 1387,
+  "output_tokens": 528,
+  "thinking_tokens": 0,
+  "total_tokens": 1915,
+  "attempts": 1,
+  "media": "",
+  "key": "50762faa24a128cf14763fc4",
+  "ts": "2026-12-13T08:43:49Z"
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "case_id": "case_128",
+ "request": {
+  "case_id": "case_128",
+  "campaign_id": "campaign_02",
+  "question": "Review the A/B report for net fulfilled featured Apple units. Can the team apply the proposed creative edit in Twin Cities before the next flight? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": "125",
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "6"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_09",
+   "scope_id": "scope_133",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_532"
+   ],
+   "spend": 814.87,
+   "outcome_reports": [
+    "outcome-report_1120"
+   ],
+   "outcomes": 91,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_621"
+   ],
+   "sec": [
+    35,
+    637
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.11167425478910746,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_145",
+   "scope_id": "scope_133",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_533"
+   ],
+   "spend": 814.87,
+   "outcome_reports": [
+    "outcome-report_1122"
+   ],
+   "outcomes": 154,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_622"
+   ],
+   "sec": [
+    null,
+    784
+   ],
+   "sec_status": "pending",
+   "meets_limit": null,
+   "efficiency": 0.18898720041233572,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_11",
+   "scope_id": "scope_134",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_534"
+   ],
+   "spend": 692.65,
+   "outcome_reports": [
+    "outcome-report_1124"
+   ],
+   "outcomes": 189,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_624"
+   ],
+   "sec": [
+    42,
+    868
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.27286508337544213,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_145",
+   "scope_id": "scope_133",
+   "why": "secondary metric pending at cutoff"
+  },
+  {
+   "ad_id": "ad_11",
+   "scope_id": "scope_134",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_09",
+   "scope_id": "scope_133",
+   "usd": 125.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_09@scope_133: $125 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_128"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_145\", \"element\": \"Opening copy line\", \"proposed_change\": \"Adopt ad_145's opening line 'Check holiday pickup availability for this Apple Watch before you order.' as the new creative for the Twin Cities flight. This edit produced 154 net fulfilled featured Apple units vs. 91 for the control (+69%) at identical spend ($814.87), reducing cost per outcome from $8.95 to $5.29. Apply only after its late_gift_fulfillment_rate settles <= 6%.\", \"reference\": \"ab-test_128: arm_02 (ad_145) delivered 154 qualifying outcomes at $5.29 each vs. arm_01 (ad_09) 91 outcomes at $8.95 each, same spend, same audience, same placement.\", \"source_id\": \"ab-test_128\", \"support\": \"hypothesis\", \"support_note\": \"The primary metric (net fulfilled featured Apple units) strongly favors ad_145, but the secondary limit (late_gift_fulfillment_rate \\u2264 6%) is pending for ad_145 at cutoff. A completed comparison must confirm the secondary metric before the edit can be applied with established support. Test: run ad_145 in Twin Cities for the next flight and measure late_gift_fulfillment_rate; if \\u2264 6%, the edit is established.\"}, {\"ad_variant_id\": \"ad_09\", \"element\": \"Opening copy line\", \"proposed_change\": \"Add the pickup-availability opening line from ad_145 ('Check holiday pickup availability for this Apple Watch before you order.') to the current ad_09 copy. The control copy opens directly with the product name and offer; the test showed that leading with a practical pickup-availability hook increases net fulfilled units.\", \"reference\": \"ad_09 copy begins 'Apple Watch Series 12. Buy now & save 5%\\u2026'; ad_145 prepends 'Check holiday pickup availability for this Apple Watch before you order.'\", \"source_id\": \"ab-test_128\", \"support\": \"hypothesis\", \"support_note\": \"Same as above\\u2014primary metric result is strong but secondary metric (late_gift_fulfillment_rate) is pending for the variant. Confirm secondary metric \\u2264 6% before applying.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_09\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Apple Watch Series 12.\", \"source_id\": \"ad_09\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"The team cannot yet apply the proposed creative edit in Twin Cities before the next flight. The A/B test (ab-test_128) shows ad_145 (with the pickup-availability opening line) delivered 69% more net fulfilled featured Apple units (154 vs. 91) at the same spend, but the secondary metric\\u2014late_gift_fulfillment_rate \\u2264 6%\\u2014is still pending for ad_145 at the cutoff date. Until that secondary metric is confirmed, the edit cannot be approved under the stated decision criteria. Recommended action: wait for the late_gift_fulfillment_rate data to finalize; if it lands at or below 6%, apply the ad_145 copy immediately for the next flight.\"}}"
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The completed test shows ad_219 (white/navy shoe) delivered a lower cost per outcome ($5.57 vs $7.51) with both arms meeting the return-rate guardrail, but ad_219 fails the creative rule requiring an all-black shoe image (ad-limit_934), so it cannot go live as-is. Today, keep ad_218 live on the $125 allocation and launch a follow-up A/B test that swaps the product image to a white/navy Air Monarch IV while updating the creative rule to match the actual approved SKU presentation.",
+  "what_comparison_supports": "The full-version comparison (ab-test_588) supports that the ad_219 presentation (white/navy shoe image) achieved a lower cost per retained eligible Air Monarch IV order ($5.57 vs $7.51) and a comparable return rate (7.02% vs 7.14%), both within the \u226410% guardrail. Because the scope is full_version (different media assets), this result credits the whole ad version, not any single element in isolation.",
+  "control": "ad_218: copy 'See available sizes for the Nike Air Monarch IV before ordering.', CTA 'Shop Now', media image showing an all-black sneaker (verified_pass on ad-limit_934).",
+  "treatment": "ad_218 with one change: replace the media image with the white/navy Air Monarch IV shoe image (the same image used in ad_219). Copy remains 'See available sizes for the Nike Air Monarch IV before ordering.' CTA remains 'Shop Now'.",
+  "changed_element": "The product image (crop/framing of the product) \u2014 swap from the all-black sneaker to the white/navy Air Monarch IV sneaker.",
+  "held_fixed": [
+   "CTA label 'Shop Now'",
+   "Copy: 'See available sizes for the Nike Air Monarch IV before ordering.'",
+   "Audience (eligible randomized audience)",
+   "Placement (California retailer inventory reservation)",
+   "Offer",
+   "Destination",
+   "Delivery dates and qualifying cohort"
+  ],
+  "success_rule": "Cost per retained eligible Air Monarch IV order on the treatment arm is lower than the control arm's $7.51 benchmark.",
+  "guardrail": "Eligible Air Monarch IV return rate on the treatment arm must remain \u2264 10%.",
+  "citations": [
+   {
+    "source_id": "ab-test_588",
+    "supports": "Full-version comparison result: ad_218 $7.51/outcome, ad_219 $5.57/outcome; return rates 7.14% and 7.02% both within guardrail."
+   },
+   {
+    "source_id": "ad-limit_934",
+    "supports": "Creative rule requiring visual_present 'all-black shoe' and visual_absent 'white SKU shoe' \u2014 ad_218 passes, ad_219 fails."
+   },
+   {
+    "source_id": "ad_218",
+    "supports": "Current rollout-ready creative: copy, CTA, and all-black shoe image verified_pass."
+   },
+   {
+    "source_id": "ad_219",
+    "supports": "Alternative creative with white/navy shoe image; verified_fail on ad-limit_933 but lower cost per outcome."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.75,
+  "input_tokens": 2033,
+  "output_tokens": 719,
+  "thinking_tokens": 0,
+  "total_tokens": 2752,
+  "attempts": 1,
+  "media": "",
+  "key": "f7ef884f814b00b31201ee68",
+  "ts": "2026-12-13T08:39:20Z"
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_102 is the stronger performer at $3.92/outcome vs $4.97 for ad_101, but both ads share identical copy and CTA, so the difference is purely creative-driven and worth isolating further. Run a headline test inspired by Gong cha Vietnam's playful, emoji-accented framing to see if a more energetic opening line can push cost_per_outcome below $3.92 while keeping cancellation rate under 8%.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The trust check confirms this. The observed cost difference between ad_101 and ad_102 is attributable to the full-version creative difference (image), not to any single isolated element.",
+  "control": "ad_102 as it runs today: copy \"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\"; CTA \"None\"; current media image.",
+  "treatment": "Same ad_102 with one change: replace the first sentence of the copy with \"\u2728 Which tiramisu tea is YOUR vibe? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\" \u2014 adding an emoji and a more playful, identity-driven hook inspired by Gong cha Vietnam's ad_105 style (emoji-led, personality-forward opening).",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (None)",
+   "media image",
+   "second sentence of copy (\"Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\")",
+   "offer terms (participating CHAGEE shop, two drink choices)",
+   "ad_102 allocation in scope_1164 ($135)"
+  ],
+  "success_rule": "cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order drops below $3.92 (ad_102's current rate) with statistical confidence.",
+  "guardrail": "paid_pickup_cancellation_rate must remain at or below 8%.",
+  "citations": [
+   {
+    "source_id": "ad_105",
+    "supports": "Peer creative from Gong cha Vietnam uses an emoji-led, playful headline (\"\ud83e\ude84TRIPLE MINT JOY \u2744\ufe0f\") with identity-driven framing; this inspired the treatment's emoji + \"YOUR vibe\" hook as a format/framing borrow, not a benchmark."
+   },
+   {
+    "source_id": "ad_102",
+    "supports": "Control ad; current cost_per_outcome $3.92 and cancellation rate 4.35% serve as the baseline to beat and guardrail reference."
+   },
+   {
+    "source_id": "ad_101",
+    "supports": "Comparator ad at $4.97/outcome; confirms ad_102 is the stronger control to build from."
+   },
+   {
+    "source_id": "delivery_2078",
+    "supports": "Reference extract confirming ad_102's delivery metrics (1408 clicks / 44880 impressions) and that its outcome metric is outbound_click, not the client's fulfilled-order goal."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.95,
+  "input_tokens": 1540,
+  "output_tokens": 683,
+  "thinking_tokens": 0,
+  "total_tokens": 2223,
+  "attempts": 1,
+  "media": "",
+  "key": "95cb7860d7e779ba0d5d439e",
+  "ts": "2026-12-13T08:28:38Z"
+ }
+}

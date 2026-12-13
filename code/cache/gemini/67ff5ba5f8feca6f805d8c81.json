@@ -1,0 +1,78 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_144",
+    "element": "opening_line_copy",
+    "proposed_change": "Keep the opening line 'Check your dresser model before requesting the free anchoring kit.' as the lead sentence in ad_144.",
+    "reference": "ab-test_393: ad_144 added this opening line vs ad_01 which lacked it; cost_per_outcome dropped from $7.74 to $3.57 (\u221253.9%) with rejection rate 10.89% \u2264 12%.",
+    "source_id": "ab-test_393",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_393 changed the opening line (plus CTA) and the result on the primary metric (cost_per_outcome $3.57 vs $7.74) meets the secondary limit (10.89% \u2264 12%). However, the test bundled two changes (opening line + CTA), so the credit is for the whole version, not the opening line alone."
+   },
+   {
+    "ad_variant_id": "ad_144",
+    "element": "CTA_button_text",
+    "proposed_change": "Keep CTA 'See Details' as paired with the new opening line; do not revert to 'Learn More'.",
+    "reference": "ab-test_393: CTA changed from 'Learn More' (ad_01) to 'See Details' (ad_144) alongside the copy edit; combined version delivered $3.57/outcome.",
+    "source_id": "ab-test_393",
+    "support": "established",
+    "support_note": "The completed comparison credits the whole version (opening line + CTA together). The CTA change is part of the winning package. Cannot isolate CTA effect alone from this test."
+   },
+   {
+    "ad_variant_id": "ad_01",
+    "element": "opening_line_copy",
+    "proposed_change": "Add the opening line 'Check your dresser model before requesting the free anchoring kit.' to ad_01's copy to replicate the improvement in other markets.",
+    "reference": "ab-test_393 showed the version with this opening line outperformed; ad_01 currently lacks it.",
+    "source_id": "ab-test_393",
+    "support": "hypothesis",
+    "support_note": "The test ran only in New York City on Instagram feed. Replication in other geos or placements is untested. A new test in a second market would establish whether the copy edit generalizes."
+   },
+   {
+    "ad_variant_id": "ad_01",
+    "element": "CTA_button_text",
+    "proposed_change": "Change CTA from 'Learn More' to 'See Details' to match the winning version.",
+    "reference": "ab-test_393: 'See Details' was part of the winning arm.",
+    "source_id": "ab-test_393",
+    "support": "hypothesis",
+    "support_note": "CTA was bundled with the copy change; its isolated effect is unknown. A follow-up test varying only the CTA would establish whether 'See Details' independently improves cost_per_outcome."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_144 copy (opening line + body) with CTA 'Learn More'",
+    "Arm B: ad_144 copy (opening line + body) with CTA 'See Details'"
+   ],
+   "varied": [
+    "CTA button text ('Learn More' vs 'See Details')"
+   ],
+   "held_fixed": [
+    "Opening line copy",
+    "Body copy",
+    "Media image",
+    "Audience (Dresser owners looking up anchoring instructions)",
+    "Platform and placement (Instagram feed)",
+    "Geography (New York City)",
+    "Delivery dates",
+    "Offer (free anchoring kit)",
+    "Total arm spend"
+   ],
+   "decision_rule": "Select the CTA variant with lower cost_per_outcome on confirmed_eligible_kit_requests, provided its kit_eligibility_rejection_rate remains \u2264 12%. If difference is not statistically significant at 95% confidence, retain 'See Details' as the incumbent winner from ab-test_393."
+  },
+  "answer_note": "The account team can claim that the creative edit (adding the opening line 'Check your dresser model before requesting the free anchoring kit.' and changing CTA to 'See Details') reduced cost_per_outcome from $7.74 to $3.57 (\u221253.9%) in New York City on Instagram feed, while keeping rejection rate at 10.89% (within the 12% limit). The test bundled two elements, so credit belongs to the whole version. To repeat the win, the recommended next step is a CTA isolation test to understand whether 'See Details' independently drives the improvement or whether the opening line alone suffices. The copy edit could also be tested in additional geos or placements to confirm generalizability beyond NYC Instagram feed."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.1,
+  "input_tokens": 1264,
+  "output_tokens": 1199,
+  "thinking_tokens": 0,
+  "total_tokens": 2463,
+  "attempts": 1,
+  "media": "",
+  "key": "67ff5ba5f8feca6f805d8c81",
+  "ts": "2026-12-13T08:33:59Z"
+ }
+}

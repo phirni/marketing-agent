@@ -1,0 +1,57 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_215 is the only eligible creative and should continue running at $155/day in scope_1299; it delivers $7.04 per outcome with a 5.97% invalid-estimate rate, well within guardrails. The completed comparison (ab-test_454) confirms ad_215 outperforms ad_214 on cost-per-outcome ($7.04 vs $9.51), but because the arms used different media assets (full-version scope), the result credits the whole creative package, not any single element\u2014so a controlled single-element test is needed to isolate which visual or copy change drives the advantage.",
+  "what_comparison_supports": "ab-test_454 shows ad_215 (light silver device finish, delivery_2263) achieved 100 outcomes at $7.04 each with 5.97% invalid-estimate rate, while ad_214 (black device, delivery_2262) achieved 74 outcomes at $9.51 each with 4.76% invalid-estimate rate. Both arms met the \u22648% invalid-estimate guardrail. Because the trust check scopes this as a full-version comparison (different media assets), the result supports only the whole-creative difference, not attribution to any single element such as device color, crop, or copy.",
+  "control": "ad_215 as currently running: copy 'Check your current phone model and condition for an eligible trade-in estimate.', CTA 'Check trade-in value', media image showing a light silver metallic device finish on the back of the phone (verified pass on ad-limit_910).",
+  "treatment": "ad_215 with one change: replace the current product image with a tighter crop/framing that centers the light silver device at a larger scale, filling more of the creative frame while keeping the same device, same finish, and same background. All copy, CTA, audience, placement, offer, and destination remain identical to ad_215.",
+  "changed_element": "the crop/framing of the product",
+  "held_fixed": [
+   "CTA label 'Check trade-in value'",
+   "copy 'Check your current phone model and condition for an eligible trade-in estimate.'",
+   "audience (eligible randomized cohort)",
+   "placement (California trade-in, scope_1299)",
+   "offer terms",
+   "destination",
+   "device finish (light silver metallic)"
+  ],
+  "success_rule": "cost_per_outcome on first_completed_eligible_trade_in_estimate must be at or below $7.04 (the current ad_215 benchmark) to justify switching.",
+  "guardrail": "invalid_estimate_rate must remain at or below 8%.",
+  "citations": [
+   {
+    "source_id": "ad_215",
+    "supports": "Current rollout-ready creative: $7.04/outcome, 5.97% invalid-estimate rate, verified light silver finish (ad-limit_910 pass)."
+   },
+   {
+    "source_id": "ad_214",
+    "supports": "Excluded creative: visual rule fail on light silver finish (ad-limit_909); $9.51/outcome, 4.76% invalid-estimate rate."
+   },
+   {
+    "source_id": "ab-test_454",
+    "supports": "Completed full-version comparison: ad_215 arm outperformed ad_214 on cost-per-outcome; scope is full_version so no single-element attribution is available."
+   },
+   {
+    "source_id": "ad-limit_910",
+    "supports": "Verified pass confirming light silver metallic finish visible on the back of the phone in ad_215."
+   },
+   {
+    "source_id": "ad-limit_909",
+    "supports": "Verified fail confirming no light silver finish visible in ad_214; device shown is black."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 4.67,
+  "input_tokens": 1860,
+  "output_tokens": 833,
+  "thinking_tokens": 0,
+  "total_tokens": 2693,
+  "attempts": 1,
+  "media": "",
+  "key": "b7cfed6c311199201a30bfbc",
+  "ts": "2026-12-13T08:36:10Z"
+ }
+}

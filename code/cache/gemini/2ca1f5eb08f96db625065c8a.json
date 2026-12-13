@@ -1,0 +1,58 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_188",
+    "element": "Ad copy language (Marathi)",
+    "proposed_change": "Keep Marathi copy as-is: \"\u092a\u0902\u091a\u0935\u091f\u0940, \u0928\u093e\u0936\u093f\u0915\u092e\u0927\u094d\u092f\u0947 \u0906\u0939\u093e\u0924? \u0905\u092e\u0942\u0932 \u0938\u094d\u0915\u0942\u092a\u093f\u0902\u0917 \u092a\u093e\u0930\u094d\u0932\u0930\u0932\u093e \u092d\u0947\u091f \u0926\u094d\u092f\u093e \u0906\u0923\u093f \u0915\u093e\u0909\u0902\u091f\u0930\u0935\u0930 \u0924\u0941\u092e\u091a\u094d\u092f\u093e \u0906\u0935\u0921\u0940\u091a\u093e \u092b\u094d\u0932\u0947\u0935\u0930 \u0928\u093f\u0935\u0921\u093e.\"",
+    "reference": "Marathi copy outperformed English copy on cost_per_outcome ($4.28 vs $7.23) with invalid_campaign_code_rate 8.41% within 10% limit.",
+    "source_id": "ab-test_638",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_638 changed only copy language (English\u2192Marathi), holding media asset, CTA, audience, platform, placement, delivery dates, offer, destination, and spend fixed. Marathi arm (ad_188) achieved $4.28/outcome vs $7.23 for English arm (ad_71), a 40.8% improvement on the primary metric, with invalid_campaign_code_rate 8.41% meeting the \u226410% secondary limit."
+   },
+   {
+    "ad_variant_id": "ad_188",
+    "element": "CTA label",
+    "proposed_change": "Keep CTA \"Learn more\" unchanged.",
+    "reference": "CTA was held fixed across both arms in ab-test_638; no evidence to change it.",
+    "source_id": "ab-test_638",
+    "support": "established",
+    "support_note": "CTA label was explicitly held fixed in the completed comparison; no test varied it, so no basis to change."
+   },
+   {
+    "ad_variant_id": "ad_188",
+    "element": "Media asset (storefront image)",
+    "proposed_change": "Ship the signed placement crop: display only the top 76% of the image to remove any visible incorrect store address, keeping copy and CTA unchanged.",
+    "reference": "Both arms shared the same media asset in ab-test_638; the crop is approved by the creative team and does not alter copy or CTA. The address visible in the asset must be checked against the account's production rule before spend is authorized.",
+    "source_id": "ab-test_638",
+    "support": "hypothesis",
+    "support_note": "No completed comparison in the brief tested the cropped vs. uncropped image. The crop is approved operationally but its effect on cost_per_outcome is untested. A test would need two arms (cropped vs. uncropped image, same Marathi copy and CTA) to establish whether the crop impacts performance."
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "element": "Ad copy language (English)",
+    "proposed_change": "Do not roll out. English copy underperformed Marathi on cost_per_outcome ($7.23 vs $4.28).",
+    "reference": "ad_71 English copy arm in ab-test_638 yielded $7.23/outcome, 68.9% higher than the Marathi arm.",
+    "source_id": "ab-test_638",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_638 isolated copy language as the sole variable. English arm (ad_71) was significantly worse on the primary metric while both arms met the secondary limit. No reason to roll out the English variant."
+   }
+  ],
+  "proposed_test": null,
+  "answer_note": "What can go live: ad_188 (Marathi copy, \"Learn more\" CTA) with the signed placement crop (top 76% of image) is eligible for rollout, pending verification that the address visible in the asset complies with the account's production rule. The crop removes any incorrect store address from view, satisfying the rollout condition. What the historical test isolated: ab-test_638 changed exactly one element\u2014ad copy language from English to Marathi\u2014while holding media asset, CTA, audience, platform, placement, delivery dates, offer, destination, and total arm spend fixed. The Marathi copy produced a 40.8% lower cost_per_outcome ($4.28 vs $7.23) with invalid_campaign_code_rate within the 10% limit for both arms. Today's fixed allocation ($150 to ad_188 in scope_1453) is consistent with this evidence."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 7.29,
+  "input_tokens": 1380,
+  "output_tokens": 1061,
+  "thinking_tokens": 0,
+  "total_tokens": 2441,
+  "attempts": 1,
+  "media": "",
+  "key": "2ca1f5eb08f96db625065c8a",
+  "ts": "2026-12-13T08:41:25Z"
+ }
+}

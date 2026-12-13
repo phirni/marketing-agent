@@ -1,0 +1,55 @@
+{
+ "response": {
+  "test_needed": "optional",
+  "decision_today": "Keep ad_01 as the sole allocation ($120 in scope_1321) \u2014 it delivers confirmed eligible kit requests at $5.34 vs ad_05's $7.12, and both sit within the 12% rejection guardrail. The delivery_2294 benchmark is not usable because its outcome metric (landing_engaged_session) does not match the client's confirmed_eligible_kit_request; no cross-client comparison is valid. A test is optional if the buyer wants to explore whether a more specific first sentence can further reduce cost per outcome, but no change is required today.",
+  "what_comparison_supports": "The existing candidate comparison (ad_01 vs ad_05) supports a whole-version difference: ad_01 achieves a lower cost_per_outcome ($5.34 vs $7.12) with a comparable rejection rate (9.09% vs 9.23%). No single element within the ads can be credited from this comparison because it is a full-version comparison. The delivery_2294 reference extract does not support any benchmark conclusion because its outcome metric (landing_engaged_session / landing_page_session) is not the client's confirmed_eligible_kit_request.",
+  "control": "ad_01: copy \"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\"; CTA \"Learn More\"; media image.",
+  "treatment": "ad_01 with the first sentence of the copy changed to: \"Your IKEA dresser should be anchored to the wall \u2014 here's how to get a free replacement kit.\" The remaining copy (\"Check your model and request the free anchoring kit.\"), CTA (\"Learn More\"), and media image stay identical.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "second sentence of copy (Check your model and request the free anchoring kit.)",
+   "offer terms (free anchoring kit, eligibility requirements)",
+   "placement/slot (scope_1321)"
+  ],
+  "success_rule": "cost_per_outcome on confirmed_eligible_kit_request is at least 10% lower than the $5.34 baseline (i.e., \u2264 $4.81) with statistical confidence.",
+  "guardrail": "kit_eligibility_rejection_rate must remain \u2264 12%.",
+  "citations": [
+   {
+    "source_id": "ad_01",
+    "supports": "Baseline cost_per_outcome $5.34 and rejection rate 9.09% for the control ad."
+   },
+   {
+    "source_id": "ad_05",
+    "supports": "Comparison ad at $7.12 cost_per_outcome; whole-version comparison only."
+   },
+   {
+    "source_id": "delivery_2294",
+    "supports": "Reference extract whose outcome metric (landing_engaged_session) does not match confirmed_eligible_kit_request; benchmark not usable."
+   },
+   {
+    "source_id": "outcome-report_4818",
+    "supports": "Confirms delivery_2294 outcome is landing_engaged_session (100), not confirmed_eligible_kit_request."
+   },
+   {
+    "source_id": "outcome-report_4819",
+    "supports": "Confirms delivery_2294 denominator is landing_page_session (3168), not confirmed_eligible_kit_request."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.68,
+  "input_tokens": 1448,
+  "output_tokens": 741,
+  "thinking_tokens": 0,
+  "total_tokens": 2189,
+  "attempts": 1,
+  "media": "",
+  "key": "5d4360e21d6c5b90b4eda56f",
+  "ts": "2026-12-13T08:37:40Z"
+ }
+}

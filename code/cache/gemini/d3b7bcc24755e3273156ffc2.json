@@ -1,0 +1,46 @@
+{
+ "response": {
+  "test_needed": "no",
+  "decision_today": "ad_46 has zero confirmed outcomes on $266.9 spent, but the account note conditions a follow-up creative test on a settled count of zero; no completed comparison exists in the brief to confirm the count is settled. Continue running ad_47 as the primary driver at $5.28/outcome and hold the $60 unallocated until the ad_46 cohort count is confirmed settled at zero.",
+  "what_comparison_supports": "No completed comparison exists in the brief. ad_46 shows 0 outcomes on $266.9 and ad_47 shows 60 outcomes at $5.28 each, but this is a cross-ad observation, not a controlled test of any single creative change.",
+  "control": "ad_47 (image): copy 'Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.'; CTA 'Download'; media image.",
+  "treatment": "",
+  "changed_element": "",
+  "held_fixed": [
+   "CTA label",
+   "media image",
+   "offer terms",
+   "ad_47 copy"
+  ],
+  "success_rule": "cost_per_outcome on unique_confirmed_ai_factory_guide_download is at or below $5.28 (ad_47 benchmark) with a statistically meaningful improvement.",
+  "guardrail": "failed_guide_delivery_rate <= 8%",
+  "citations": [
+   {
+    "source_id": "ad_46",
+    "supports": "0 outcomes on $266.9; failed_guide_delivery_rate 5.52%; excluded: no confirmed qualifying outcomes"
+   },
+   {
+    "source_id": "ad_47",
+    "supports": "60 outcomes on $316.95 ($5.28 each); failed_guide_delivery_rate 5.31%; eligible"
+   },
+   {
+    "source_id": "TRUST CHECK",
+    "supports": "No completed comparison in the brief"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.15,
+  "input_tokens": 1278,
+  "output_tokens": 377,
+  "thinking_tokens": 0,
+  "total_tokens": 1655,
+  "attempts": 1,
+  "media": "",
+  "key": "d3b7bcc24755e3273156ffc2",
+  "ts": "2026-12-13T08:25:37Z"
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "no",
+  "decision_today": "Do not fund either supplied caption for the next slot. Both ad_167 and ad_71 fail the signed storefront artwork clearance (ad-limit_706 / ad-limit_705): the storefront image is fully uncropped, the printed address is Sambhajinagar not Nashik, and the CTA is 'Learn more' rather than the supplied CTA. The completed comparison (ab-test_457) shows a whole-version difference ($4.35 vs $7.34 per outcome) but the assignment is not clean, so nothing can be credited to the opening line alone. Resolve the creative clearance failures before booking any slot.",
+  "what_comparison_supports": "The completed comparison (ab-test_457) supports a whole-version difference between the two ad variants \u2014 ad_167 achieved $4.35/outcome vs ad_71 at $7.34/outcome, with both meeting the invalid_campaign_code_rate guardrail (8.41% and 9.17% respectively). However, the assignment is not clean (roster reconciliation issues across treatment batches), so the difference cannot be causally attributed to the added opening line. No element-level credit is warranted.",
+  "control": "ad_167 as currently served (copy: 'Visit the Panchvati parlour in Nashik for this campaign. In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.'; CTA: 'Learn more'; media image with uncropped storefront and Sambhajinagar address).",
+  "treatment": "",
+  "changed_element": "",
+  "held_fixed": [
+   "offer terms",
+   "CTA",
+   "media image",
+   "market",
+   "channel"
+  ],
+  "success_rule": "cost_per_outcome on verified_eligible_in_store_purchase must be lower than the control arm's rate with a clean assignment.",
+  "guardrail": "invalid_campaign_code_rate <= 10%.",
+  "citations": [
+   {
+    "source_id": "ab-test_457",
+    "supports": "Whole-version comparison result: ad_167 $4.35/outcome vs ad_71 $7.34/outcome; assignment not clean so no element-level credit."
+   },
+   {
+    "source_id": "ad_167",
+    "supports": "Creative clearance failures: uncropped storefront, Sambhajinagar address instead of Nashik, CTA mismatch."
+   },
+   {
+    "source_id": "ad_71",
+    "supports": "Creative clearance failures: uncropped storefront graphic, Sambhajinagar address instead of Nashik, CTA mismatch."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.89,
+  "input_tokens": 2469,
+  "output_tokens": 561,
+  "thinking_tokens": 0,
+  "total_tokens": 3030,
+  "attempts": 1,
+  "media": "",
+  "key": "535036d71836f1ea4defaa93",
+  "ts": "2026-12-13T08:36:46Z"
+ }
+}

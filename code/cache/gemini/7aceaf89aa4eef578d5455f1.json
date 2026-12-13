@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_204",
+    "element": "CTA button text",
+    "proposed_change": "Test changing CTA from 'Learn More' to 'Sign Up' on the approved creative (ad_204) to see if the CTA alone drives the cost-per-outcome difference observed in the A/B test.",
+    "reference": "ad_204 CTA 'Learn More' vs ad_205 CTA 'Sign Up'; ad_205 achieved $7.87/outcome vs ad_204 $10.65/outcome",
+    "source_id": "ab-test_536",
+    "support": "hypothesis",
+    "support_note": "The A/B test changed both presentation and CTA simultaneously (Python trust check: 'the arms also differ in CTA; the arms show different presentations / played windows; different media assets'). The CTA effect cannot be isolated. A controlled test varying only the CTA on ad_204 is needed to establish whether 'Sign Up' alone improves cost_per_outcome."
+   },
+   {
+    "ad_variant_id": "ad_204",
+    "element": "Video presentation / creative asset",
+    "proposed_change": "Keep the current purple title card presentation (ad_204) as the rollout-ready creative. It is the only eligible version (passes both creative rules). Do not replace with ad_205's checkout-form presentation, which fails both visual rules.",
+    "reference": "ad_204 verified_pass: 'solid purple background with readable white text Start selling in minutes with payment links' at 20.70-24.40s; ad_205 verified_fail on both visual_present and visual_absent rules",
+    "source_id": "ab-test_536",
+    "support": "established",
+    "support_note": "ad_204 is the only eligible creative. ad_205 fails creative rule ad-limit_849 on both checks (no purple title card visible; checkout capture present). Despite ad_205's lower cost_per_outcome ($7.87 vs $10.65), it cannot go live. The completed comparison confirms ad_204 meets the secondary limit (0.00% misrouting <= 2%) and is the sole rollout candidate."
+   },
+   {
+    "ad_variant_id": "ad_204",
+    "element": "Mid-video segment CTA click density",
+    "proposed_change": "Monitor segment 21.91-23.40s (video-segment_586) which shows the highest CTA click density (26 clicks from 923 drop-offs = 2.82%). Consider extending or emphasizing the visual cue active during this window in future iterations.",
+    "reference": "video-segment_586: 21.91-23.40s, plays 4292->3369, CTA clicks 26 (highest of three segments)",
+    "source_id": "ab-test_536",
+    "support": "hypothesis",
+    "support_note": "Segment-level click density is observational, not a completed comparison. No test varied the creative within this window. A future test could extend or restructure the 21.91-23.40s segment to see if higher engagement translates to lower cost_per_outcome."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_204 creative with CTA 'Learn More' (current approved version)",
+    "Arm B: ad_204 creative with CTA 'Sign Up'"
+   ],
+   "varied": [
+    "CTA button text only ('Learn More' vs 'Sign Up')"
+   ],
+   "held_fixed": [
+    "Video creative asset (purple title card, 'Start selling in minutes with payment links')",
+    "Ad copy: 'Use the assigned Stripe Payment Link to complete a test-mode checkout.'",
+    "Audience (US Eastern Payment Link placement, eligible randomized cohort)",
+    "Placement (scope_1333)",
+    "Offer and destination",
+    "Delivery dates and qualifying cohort",
+    "Budget allocation ($140 ad_204 in scope_1333)"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on first_completed_assigned_test_mode_checkout. Arm B wins if its cost_per_outcome is lower than Arm A's $10.65 baseline. Secondary limit: live_mode_misrouting_rate must remain <= 2% for the winning arm. If Arm B meets both, switch CTA to 'Sign Up'; otherwise retain 'Learn More'."
+  },
+  "answer_note": "COMPLETED ARMS REPORT: Both arms delivered on equal spend ($362.20 each). Arm 1 (ad_204, delivery_2310): 34 outcomes, $10.65/outcome, 0.00% misrouting. Arm 2 (ad_205, delivery_2309): 46 outcomes, $7.87/outcome, 0.00% misrouting. WHAT CHANGED: The Python trust check confirms the arms differ in BOTH presentation (purple title card vs checkout form) AND CTA ('Learn More' vs 'Sign Up'), plus different played windows and media assets. No single element can be isolated from this result. ad_205 is excluded from rollout due to creative rule failures (no purple title card visible at 21.00-25.80s; checkout capture present). Only ad_204 is eligible to go live today. The proposed follow-up test isolates the CTA variable on the approved ad_204 creative to determine whether 'Sign Up' alone can close the $2.78/outcome gap."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.77,
+  "input_tokens": 2009,
+  "output_tokens": 1342,
+  "thinking_tokens": 0,
+  "total_tokens": 3351,
+  "attempts": 1,
+  "media": "",
+  "key": "7aceaf89aa4eef578d5455f1",
+  "ts": "2026-12-13T08:38:18Z"
+ }
+}

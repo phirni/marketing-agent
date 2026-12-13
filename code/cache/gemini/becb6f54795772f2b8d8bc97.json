@@ -1,0 +1,85 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_148",
+    "element": "Opening copy line",
+    "proposed_change": "Keep the opening line 'Find a participating Secret Santa poster to start your gift claim.' as the permanent lead-in for this offer format.",
+    "reference": "ad_148 copy: 'Find a participating Secret Santa poster to start your gift claim.'",
+    "source_id": "ab-test_134",
+    "support": "established",
+    "support_note": "ab-test_134 compared ad_21 (no opening line) vs ad_148 (with opening line) in Greater London. ad_148 achieved $3.37/outcome vs $7.67 (56% lower cost_per_outcome) with rejected_eligible_area_claim_rate 6.54% \u2264 8%. The test changed the whole version (opening line + CTA), so the result is established at the version level, not isolated to the copy line alone."
+   },
+   {
+    "ad_variant_id": "ad_148",
+    "element": "CTA",
+    "proposed_change": "Keep CTA 'See Details' as the standard for this offer format.",
+    "reference": "ad_148 CTA 'See Details' vs ad_21 CTA 'Learn More'",
+    "source_id": "ab-test_134",
+    "support": "established",
+    "support_note": "The trust check explicitly credits only the whole version, not any single element. The CTA change from 'Learn More' to 'See Details' was part of the winning version. Established at version level; isolated CTA effect untested."
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "element": "Opening copy line",
+    "proposed_change": "Add the opening line 'Find a participating Secret Santa poster to start your gift claim.' to ad_21's copy to match ad_148's winning version.",
+    "reference": "ad_21 currently lacks the opening line present in ad_148",
+    "source_id": "ab-test_134",
+    "support": "established",
+    "support_note": "The completed comparison shows the version with the opening line (ad_148) outperformed the version without it (ad_21) by 56% on cost_per_outcome ($3.37 vs $7.67) while meeting the secondary limit. Updating ad_21 to match the winning version is supported."
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "element": "CTA",
+    "proposed_change": "Change CTA from 'Learn More' to 'See Details' to match ad_148's winning version.",
+    "reference": "ad_21 CTA 'Learn More' vs ad_148 CTA 'See Details'",
+    "source_id": "ab-test_134",
+    "support": "established",
+    "support_note": "CTA change was part of the winning version in ab-test_134. Established at version level. Updating ad_21's CTA to 'See Details' aligns with the tested winner."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening copy line (repeat to other regions)",
+    "proposed_change": "Replicate the ad_148 version (opening line + 'See Details' CTA) in other geographic scopes beyond Greater London to test generalizability.",
+    "reference": "ab-test_134 ran only in Greater London; no evidence yet for other regions",
+    "source_id": "ab-test_134",
+    "support": "hypothesis",
+    "support_note": "The test was conducted only in Greater London. To establish the effect in other regions, run the same two-arm test (ad_21 vs ad_148 version) in at least one additional geographic scope with equivalent audience and spend."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_21 version (no opening line, CTA 'Learn More') in a new geographic scope (e.g., Greater Manchester)",
+    "Arm B: ad_148 version (opening line 'Find a participating Secret Santa poster to start your gift claim.', CTA 'See Details') in the same geographic scope"
+   ],
+   "varied": [
+    "Whole ad version: opening copy line and CTA text (same two elements as ab-test_134)"
+   ],
+   "held_fixed": [
+    "Audience eligibility (Adults near participating Secret Santa posters)",
+    "Platform and placement (Facebook feed)",
+    "Media asset (video)",
+    "Offer (free gift claim)",
+    "Body copy (original)",
+    "Delivery dates",
+    "Total arm spend (equal split)"
+   ],
+   "decision_rule": "Adopt the version with lower cost_per_outcome on confirmed_eligible_gift_claim, provided its rejected_eligible_area_claim_rate stays \u2264 8%. If both versions meet the secondary limit, adopt the lower cost_per_outcome. If neither meets the secondary limit, retain the control (ad_21 version) and investigate audience quality."
+  },
+  "answer_note": "The account team can claim that the ad_148 version\u2014adding the opening line 'Find a participating Secret Santa poster to start your gift claim.' and changing the CTA to 'See Details'\u2014reduced cost_per_outcome by 56% ($3.37 vs $7.67) in Greater London while keeping rejected_eligible_area_claim_rate at 6.54% (well under the 8% limit). However, the trust check explicitly states credit belongs to the whole version, not any single element; the isolated contribution of the copy line or the CTA cannot be claimed without a follow-up test. The effect was observed only in Greater London; a proposed test in a second region would establish generalizability. Today's allocation ($135 to ad_148 in scope_142) is fixed and already favors the winning version."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.47,
+  "input_tokens": 1334,
+  "output_tokens": 1409,
+  "thinking_tokens": 0,
+  "total_tokens": 2743,
+  "attempts": 1,
+  "media": "",
+  "key": "becb6f54795772f2b8d8bc97",
+  "ts": "2026-12-13T08:27:33Z"
+ }
+}

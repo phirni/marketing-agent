@@ -1,0 +1,59 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_198",
+    "element": "visual_present: populated weekly shift schedule",
+    "proposed_change": "Keep as-is. The weekly shift schedule titled 'This week' with staff Maya Chen and Leo Ramos is clearly visible at 6.30\u201311.40s, satisfying the creative rule. This is the only eligible creative and must be reserved for the workspace slot.",
+    "reference": "ad-limit_814: visual_present 'populated weekly shift schedule visible to viewers' -> pass at 6.30-11.40s",
+    "source_id": "ad_198",
+    "support": "established",
+    "support_note": "ab-test_228 completed: ad_198 achieved $20.56/outcome with 7.35% failure rate (meets \u226410%). ad_199 was cheaper ($15.13) but is excluded by creative rule failure. ad_198 is the only rollout-ready creative."
+   },
+   {
+    "ad_variant_id": "ad_199",
+    "element": "visual_present: populated weekly shift schedule",
+    "proposed_change": "Edit the 0.00\u20135.20s segment to include the populated weekly shift schedule before the prompt-only frames. Currently only the group chat and 'Ask Lovable...' input box are shown (1.00\u20135.20s), failing the visual_present rule. If the schedule were visible, ad_199's $15.13 cost_per_outcome (26% lower than ad_198) could make it the superior creative.",
+    "reference": "ad-limit_813: visual_present fail \u2014 'No populated weekly shift schedule is visible in any of the frames; only the group chat and the prompt input box are shown. (frames checked 0.00-5.20s)'",
+    "source_id": "ad_199",
+    "support": "hypothesis",
+    "support_note": "ad_199 outperformed ad_198 on cost_per_outcome ($15.13 vs $20.56) but cannot be credited because the comparison is a full_version trust check and ad_199 fails the creative rule. A test with the schedule visible in the early segment would establish whether the cost advantage holds when the creative rule is satisfied."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_199 edited \u2014 add populated weekly shift schedule visual to the 0.00\u20135.20s segment so it passes the visual_present rule; keep all other frames, copy, and CTA unchanged",
+    "arm_B: ad_198 as-is \u2014 current rollout-ready creative with schedule visible at 6.30\u201311.40s"
+   ],
+   "varied": [
+    "video segment 0.00\u20135.20s: add populated weekly shift schedule visual (ad_199 edited) vs. no change (ad_198)"
+   ],
+   "held_fixed": [
+    "copy: 'Build the assigned starter workflow, check that it works, and verify the URL after you publish.'",
+    "CTA: None",
+    "audience: same eligible randomized cohort",
+    "placement: same",
+    "offer: same",
+    "destination: same",
+    "delivery dates: same",
+    "budget: $145/day on scope_1174"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on verified_first_published_working_project. Select the arm with lower cost_per_outcome provided its post_publish_verification_failure_rate \u2264 10%. If ad_199-edited achieves \u2264 $20.56/outcome (matching ad_198's current rate) with failure rate \u2264 10%, switch to the edited ad_199. If it fails the creative rule again or exceeds $20.56/outcome, retain ad_198."
+  },
+  "answer_note": "COMPLETED COMPARISONS (ab-test_228): Two arms from the same master video, different played windows. Arm 1 (ad_198, delivery_2091): played 6.30\u201311.50s showing the populated weekly shift schedule titled 'This week' with staff Maya Chen and Leo Ramos \u2014 39 outcomes, $20.56/outcome, 7.35% failure rate. Arm 2 (ad_199, delivery_2090): played 0.00\u20135.20s showing only the group chat and 'Ask Lovable...' prompt input box \u2014 53 outcomes, $15.13/outcome, 6.45% failure rate. What changed: the presentation (played window and visible content). Ad copy, CTA, audience, placement, offer, and destination were held fixed. RESULT: ad_199 was cheaper per outcome but is excluded because it fails the creative rule (no populated weekly shift schedule visible). Ad_198 is the only eligible creative and is reserved for the workspace slot today at $145/day. The follow-up test proposes editing ad_199's early segment to include the schedule visual, which could unlock its 26% cost advantage if the creative rule is then satisfied."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.62,
+  "input_tokens": 1921,
+  "output_tokens": 1237,
+  "thinking_tokens": 0,
+  "total_tokens": 3158,
+  "attempts": 1,
+  "media": "",
+  "key": "3fda49fcde3a3ec39eed3fc6",
+  "ts": "2026-12-13T08:29:11Z"
+ }
+}

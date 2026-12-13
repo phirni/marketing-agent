@@ -1,0 +1,55 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The reference extract (delivery_2128) reports landing-page engagement metrics, not retained eligible playset orders, so it is not a usable benchmark for this client's objective. Run a single-element test on ad_50's first caption sentence to drive toward net_value on retained_eligible_playset_order while monitoring late_gift_delivery_rate.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract (delivery_2128) measures landing_engaged_session and landing_page_session \u2014 neither maps to the client's primary metric of retained_eligible_playset_order. The only within-brief signal is that ad_50 ($7.07/outcome, 4.44% late rate) outperforms ad_51 ($9.09/outcome, 6.52% late rate) on cost-per-outcome and guardrail, but this is a full-version comparison and cannot isolate which element drives the difference.",
+  "control": "ad_50 as-is: video with copy 'Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.' CTA 'Shop now'.",
+  "treatment": "ad_50 with the first sentence of the caption changed to: 'The Cozy Cottage playset ships fast \u2014 see what's inside before you order.' Remainder of caption, CTA ('Shop now'), video, and targeting unchanged.",
+  "changed_element": "First sentence of the caption",
+  "held_fixed": [
+   "CTA label (Shop now)",
+   "video creative",
+   "second sentence of caption (check delivery before you order)",
+   "targeting (scope_1199)",
+   "allocation ($125)"
+  ],
+  "success_rule": "Treatment achieves a lower cost per retained eligible playset order than control on the primary metric (net_value on retained_eligible_playset_order).",
+  "guardrail": "late_gift_delivery_rate for the treatment arm must remain at or below 8%.",
+  "citations": [
+   {
+    "source_id": "delivery_2128",
+    "supports": "Reference extract reports landing_engaged_session and landing_page_session, not retained_eligible_playset_order; benchmark not usable for this client's objective."
+   },
+   {
+    "source_id": "ad_50",
+    "supports": "Current control ad: $7.07/outcome, 4.44% late_gift_delivery_rate, eligible."
+   },
+   {
+    "source_id": "ad_51",
+    "supports": "Peer ad at $9.09/outcome and 6.52% late rate; full-version comparison only, cannot isolate element."
+   },
+   {
+    "source_id": "outcome-report_4469",
+    "supports": "Confirms reference extract outcome is landing_engaged_session, not the client's primary metric."
+   },
+   {
+    "source_id": "outcome-report_4470",
+    "supports": "Confirms reference extract outcome is landing_page_session, not the client's primary metric."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.86,
+  "input_tokens": 1473,
+  "output_tokens": 640,
+  "thinking_tokens": 0,
+  "total_tokens": 2113,
+  "attempts": 1,
+  "media": "",
+  "key": "fedc52469fbacd92ecf6521c",
+  "ts": "2026-12-13T08:30:38Z"
+ }
+}

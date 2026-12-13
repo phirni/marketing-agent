@@ -1,0 +1,40 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_174",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Keep the opening line \"Check the PUMA app for products you can order during the drop.\" before the existing body copy. This variant delivered 43% lower cost per outcome ($3.31 vs $5.80) with a lower uninstall rate (8.85% vs 9.47%).",
+    "reference": "ab-test_528: ad_174 (arm_02) achieved $3.31/outcome on 147 outcomes vs ad_97 (arm_01) at $5.80/outcome on 84 outcomes, equal spend $486.92. Both arms met the <=10% uninstall limit.",
+    "source_id": "ab-test_528",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_528 changed exactly the opening line. ad_174 won on the primary metric (cost_per_outcome $3.31 vs $5.80) and met the secondary limit (8.85% <= 10%). The comparison is complete and the result directly supports keeping the added opening line."
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "element": "Opening line in ad copy",
+    "proposed_change": "Add the opening line \"Check the PUMA app for products you can order during the drop.\" to match ad_174's copy structure, or retire ad_97 in favor of ad_174.",
+    "reference": "ab-test_528: ad_97 (arm_01) lacked the opening line and produced $5.80/outcome vs ad_174's $3.31/outcome.",
+    "source_id": "ab-test_528",
+    "support": "established",
+    "support_note": "The same completed test shows ad_97's copy (without the opening line) underperformed on cost_per_outcome by 75%. The evidence supports either editing ad_97 to match ad_174 or consolidating spend into ad_174."
+   }
+  ],
+  "proposed_test": null,
+  "answer_note": "Yes, the team can apply the proposed creative edit in Colorado before the next flight. The completed A/B test (ab-test_528) isolated the single change\u2014adding the opening line \"Check the PUMA app for products you can order during the drop.\"\u2014and ad_174 (with the line) outperformed ad_97 (without it) on the primary metric by 43% ($3.31 vs $5.80 per fulfilled first app order from new install) while also improving the secondary metric (8.85% vs 9.47% seven-day uninstall rate, both within the <=10% limit). The test was run in Colorado on Instagram feed with equal spend, audience, and delivery dates, making the result directly applicable. No further test is needed; the evidence is established."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.95,
+  "input_tokens": 1223,
+  "output_tokens": 723,
+  "thinking_tokens": 0,
+  "total_tokens": 1946,
+  "attempts": 1,
+  "media": "",
+  "key": "abc6b931bb1d8cde15f493e8",
+  "ts": "2026-12-13T08:38:02Z"
+ }
+}

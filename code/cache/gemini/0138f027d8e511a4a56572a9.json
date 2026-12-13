@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep the current allocation (ad_46 $70, ad_47 $35, $15 unallocated) running; ad_46 is the more efficient variant at $4.83/outcome vs $6.45. The draft creative question about explicit sizing-guide audience targeting is awaiting approval\u2014once approved, run the test below to isolate whether audience-explicit copy drives lower cost per confirmed download.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test would isolate whether adding an explicit audience cue ('for infrastructure teams') to ad_46's copy reduces cost per unique confirmed AI factory guide download relative to the current general-audience framing.",
+  "control": "ad_46 as currently running: copy 'Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you'll need to make.' CTA 'Learn more', media image.",
+  "treatment": "ad_46 with first sentence changed to: 'Sizing your AI factory? Download the NVIDIA DGX guide for an overview of the systems and infrastructure choices your team will need to make.' CTA 'Learn more', media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label ('Learn more')",
+   "media image",
+   "second sentence of copy",
+   "offer terms (NVIDIA DGX guide, no discount or price change)",
+   "ad_47 allocation and copy"
+  ],
+  "success_rule": "Treatment achieves cost_per_outcome on unique_confirmed_ai_factory_guide_download at least 15% lower than control's $4.83 benchmark (i.e., \u2264 $4.11) over the test period.",
+  "guardrail": "failed_guide_delivery_rate for the treatment must remain \u2264 8%.",
+  "citations": [
+   {
+    "source_id": "ad_46",
+    "supports": "Control copy, CTA, and current cost_per_outcome of $4.83; failed_guide_delivery_rate 3.03% well under 8% guardrail."
+   },
+   {
+    "source_id": "ad_47",
+    "supports": "Peer ad uses audience-explicit framing ('for your infrastructure team') and 'Download' CTA; provides framing reference but at higher cost ($6.45) and higher failed delivery (5.26%)."
+   },
+   {
+    "source_id": "TRUST CHECK",
+    "supports": "No completed comparison exists, so a new test is needed rather than relying on prior results."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.48,
+  "input_tokens": 1388,
+  "output_tokens": 536,
+  "thinking_tokens": 0,
+  "total_tokens": 1924,
+  "attempts": 1,
+  "media": "",
+  "key": "0138f027d8e511a4a56572a9",
+  "ts": "2026-12-13T08:31:56Z"
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The completed comparison shows ad_187 at $3.55/outcome vs ad_139 at $6.55/outcome with both arms meeting the 12% failure guardrail, but the assignment is not clean, so the difference cannot be credited to the added caption line. Run a follow-up test with a clean single-roster assignment to isolate the effect of the opening-line change before committing further spend.",
+  "what_comparison_supports": "The comparison shows a whole-version difference between ad_187 and ad_139 on cost_per_outcome ($3.55 vs $6.55) and both arms pass the workflow_verification_failure_rate guardrail (10.48% and 10.87% respectively), but the assignment is not clean so the difference cannot be attributed to the single caption-line change.",
+  "control": "ad_187: caption \"Verify the assigned workflow result before finishing the exercise. Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\"; CTA \"Download\"; video media.",
+  "treatment": "ad_187 with the first sentence of the caption changed to: \"Complete the assigned workflow and verify your result in the GitHub Copilot app.\" followed by \"Run the assigned steps and check the result in your practice organization.\"; CTA \"Download\"; video media.",
+  "changed_element": "the first sentence of the caption",
+  "held_fixed": [
+   "CTA label (Download)",
+   "video media",
+   "second sentence of caption (Run the assigned steps and check the result in your practice organization.)",
+   "market, channel, and delivery settings",
+   "offer terms"
+  ],
+  "success_rule": "cost_per_outcome on first_verified_assigned_workflow_after_install is at least 20% lower than the control arm at statistical significance (p < 0.05).",
+  "guardrail": "workflow_verification_failure_rate <= 12% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ab-test_355",
+    "supports": "Completed comparison showing ad_187 vs ad_139 results and the assignment-cleanliness failure that prevents crediting the caption change."
+   },
+   {
+    "source_id": "ad_187",
+    "supports": "Current rollout-ready ad copy and CTA used as the control baseline."
+   },
+   {
+    "source_id": "ad_139",
+    "supports": "Original ad without the added opening line, used as the comparison arm in the completed test."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.1,
+  "input_tokens": 1688,
+  "output_tokens": 613,
+  "thinking_tokens": 0,
+  "total_tokens": 2301,
+  "attempts": 1,
+  "media": "",
+  "key": "f1ad7f1cb970594675313478",
+  "ts": "2026-12-13T08:32:16Z"
+ }
+}

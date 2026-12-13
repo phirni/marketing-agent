@@ -1,0 +1,182 @@
+{
+ "case_id": "case_157",
+ "request": {
+  "case_id": "case_157",
+  "campaign_id": "campaign_21",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Does moving the first-order cue earlier reduce low-intent installs? Placement approval requires the shipped creative to use first app order browsing wording and visual. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-16",
+  "decision_deadline": "2026-10-20",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_97",
+   "scope_id": "scope_1141",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2044"
+   ],
+   "spend": 513.18,
+   "outcome_reports": [
+    "outcome-report_4295"
+   ],
+   "outcomes": 114,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2101"
+   ],
+   "sec": [
+    24,
+    324
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.22214427686191981,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_98",
+   "scope_id": "scope_1141",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2045"
+   ],
+   "spend": 513.18,
+   "outcome_reports": [
+    "outcome-report_4297"
+   ],
+   "outcomes": 114,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2102"
+   ],
+   "sec": [
+    24,
+    342
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.22214427686191981,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_99",
+   "scope_id": "scope_1142",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2046"
+   ],
+   "spend": 625.02,
+   "outcome_reports": [
+    "outcome-report_4299"
+   ],
+   "outcomes": 150,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2103"
+   ],
+   "sec": [
+    55,
+    759
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.23999232024575215,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_97",
+   "scope_id": "scope_1141",
+   "why": "creative rule fails: theme_match 'first app order browsing wording and visual' -> fail (Copy mentions 'first order' but not 'first app order', and the image shows models in a lifestyle setting with no phone or app interface visible. (side-by-side comparison))"
+  },
+  {
+   "ad_id": "ad_99",
+   "scope_id": "scope_1142",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_98",
+   "scope_id": "scope_1141",
+   "usd": 130.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_98@scope_1141: $130 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {
+  "ad_97@scope_1141": {
+   "status": "verified_fail",
+   "window": null,
+   "checks": [
+    {
+     "source": "case_157",
+     "rule": "The shipped creative must use first app order browsing wording and visual.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "first app order browsing wording and visual",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "Copy mentions 'first order' but not 'first app order', and the image shows models in a lifestyle setting with no phone or app interface visible. (side-by-side comparison)",
+     "method": "gemini:C"
+    }
+   ]
+  },
+  "ad_98@scope_1141": {
+   "status": "verified_pass",
+   "window": null,
+   "checks": [
+    {
+     "source": "case_157",
+     "rule": "The shipped creative must use first app order browsing wording and visual.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "first app order browsing wording and visual",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "Copy explicitly says 'place your first app order' and the image shows a person actively using a smartphone, matching the app browsing context. (side-by-side comparison)",
+     "method": "gemini:C"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_98\", \"element\": \"copy \\u2014 first app order wording\", \"proposed_change\": \"Keep as-is. Copy 'Shopping PUMA on your phone? Open the app to browse what's available and place your first app order.' explicitly uses the required phrase 'first app order' and passes the placement creative rule.\", \"reference\": \"Copy explicitly says 'place your first app order' and the image shows a person actively using a smartphone, matching the app browsing context.\", \"source_id\": \"case_157\", \"support\": \"hypothesis\", \"support_note\": \"Side-by-side comparison verified ad_98 passes theme_match 'first app order browsing wording and visual'. It is the only eligible ad in scope_1141 and should remain funded. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_98\", \"element\": \"media image \\u2014 smartphone/app browsing visual\", \"proposed_change\": \"Keep as-is. The image shows a person actively using a smartphone, satisfying the visual half of the placement rule.\", \"reference\": \"the image shows a person actively using a smartphone, matching the app browsing context\", \"source_id\": \"case_157\", \"support\": \"hypothesis\", \"support_note\": \"Verified pass in side-by-side comparison. The visual element is required for placement approval and is confirmed present. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_97\", \"element\": \"copy \\u2014 first app order wording\", \"proposed_change\": \"Do not fund. Copy says 'first order' not 'first app order', failing the placement creative rule. If revisited, revise copy to include exact phrase 'first app order'.\", \"reference\": \"Copy mentions 'first order' but not 'first app order'\", \"source_id\": \"case_157\", \"support\": \"hypothesis\", \"support_note\": \"Verified fail on theme_match. Ad is excluded from placement review regardless of its $4.50 cost_per_outcome. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_97\", \"element\": \"media image \\u2014 app browsing visual\", \"proposed_change\": \"Do not fund. Image shows models in a lifestyle setting with no phone or app interface visible, failing the visual requirement. If revisited, replace with an image showing a person browsing the app on a smartphone.\", \"reference\": \"the image shows models in a lifestyle setting with no phone or app interface visible\", \"source_id\": \"case_157\", \"support\": \"hypothesis\", \"support_note\": \"Verified fail on theme_match. Both copy and image fail; ad_97 cannot be approved for placement. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_98\", \"element\": \"first app order browsing wording and visual\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"Copy explicitly says 'place your first app order' and the image shows a person actively using a smartphone, matching the\", \"source_id\": \"case_157\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [], \"answer_note\": \"Fund ad_98 in scope_1141 \\u2014 it is the only eligible ad, passing the placement rule with copy that explicitly says 'place your first app order' and an image showing a person using a smartphone. Keep both elements visible as-is. ad_97 fails on both copy ('first order' not 'first app order') and image (lifestyle models, no phone/app visible) and cannot be funded. The brief contains no completed comparison that isolates cue position, so the hypothesis that moving the first-order cue earlier reduces low-intent installs (and thus lowers cost_per_outcome while keeping uninstall rate \\u226410%) is untested; the proposed test above would establish it.\"}}"
+ ]
+}

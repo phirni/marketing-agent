@@ -1,0 +1,167 @@
+{
+ "case_id": "case_240",
+ "request": {
+  "case_id": "case_240",
+  "campaign_id": "campaign_29",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first submitted reviews of passing agent changes? Use delivery_2106 as the reference extract for this review. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-10",
+  "decision_deadline": "2026-10-13",
+  "budget_usd": "125",
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_135",
+   "scope_id": "scope_1183",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2106"
+   ],
+   "spend": 401.96,
+   "outcome_reports": [],
+   "outcomes": null,
+   "outcome_status": "unavailable",
+   "secondary_reports": [],
+   "sec": [
+    null,
+    null
+   ],
+   "sec_status": "unavailable",
+   "meets_limit": null,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_135",
+   "scope_id": "scope_1184",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2103"
+   ],
+   "spend": 425.6,
+   "outcome_reports": [
+    "outcome-report_4418"
+   ],
+   "outcomes": 76,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2152"
+   ],
+   "sec": [
+    16,
+    160
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.17857142857142858,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_136",
+   "scope_id": "scope_1184",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2104"
+   ],
+   "spend": 425.6,
+   "outcome_reports": [
+    "outcome-report_4420"
+   ],
+   "outcomes": 60,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2153"
+   ],
+   "sec": [
+    20,
+    204
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.14097744360902256,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_136",
+   "scope_id": "scope_1185",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2105"
+   ],
+   "spend": 501.24,
+   "outcome_reports": [
+    "outcome-report_4422"
+   ],
+   "outcomes": 116,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2154"
+   ],
+   "sec": [
+    44,
+    476
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2314260633628601,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_135",
+   "scope_id": "scope_1183",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_136",
+   "scope_id": "scope_1185",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_135",
+   "scope_id": "scope_1184",
+   "usd": 125.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_135@scope_1184: $125 stopped by budget",
+  "ad_136@scope_1184: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"The delivery_2106 benchmark is not usable \\u2014 its outcome metric is landing_engaged_session, not first_submitted_review_of_passing_agent_change. ad_135 is the stronger candidate at $5.60/outcome vs $7.09 for ad_136, and its 10.00% failure rate is within the 12% guardrail; keep it as control and test a caption change that foregrounds the review-submission action.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The reference extract (delivery_2106) reports landing_engaged_session and landing_page_session, which do not match the client's primary metric (first_submitted_review_of_passing_agent_change), so it provides no usable benchmark. The only evidence available is the candidate-level cost-per-outcome comparison: ad_135 at $5.60 vs ad_136 at $7.09, both within the failure-rate guardrail.\", \"control\": \"ad_135 as-is: video with copy \\\"Run one prompt across multiple models. Pick the best output, then ship. Review your agent's work, faster. Review demos, not diffs.\\\" CTA \\\"Open the starter exercise\\\".\", \"treatment\": \"ad_135 with the first sentence of the caption changed to: \\\"Submit your first review once the assigned change passes the exercise tests.\\\" Remaining copy, CTA, media, and scene order unchanged.\", \"changed_element\": \"the first sentence of the caption\", \"held_fixed\": [\"CTA label (\\\"Open the starter exercise\\\")\", \"media type (video)\", \"scene order and timing\", \"remaining caption sentences (\\\"Pick the best output, then ship. Review your agent's work, faster. Review demos, not diffs.\\\")\", \"offer terms\", \"ad_135 in scope_1184\"], \"success_rule\": \"cost_per_outcome on first_submitted_review_of_passing_agent_change is lower for the treatment than for the control at statistical significance (p < 0.05).\", \"guardrail\": \"first_exercise_test_failure_rate <= 12% for the treatment arm.\", \"citations\": [{\"source_id\": \"delivery_2106\", \"supports\": \"Reference extract confirms ad_135 copy and CTA; outcome metrics are landing_engaged_session / landing_page_session, not the client's primary metric, so benchmark is not usable.\"}, {\"source_id\": \"outcome-report_4424\", \"supports\": \"Confirms outcome is landing_engaged_session (168), not first_submitted_review_of_passing_agent_change.\"}, {\"source_id\": \"outcome-report_4425\", \"supports\": \"Confirms outcome is landing_page_session (3096), not the client's primary metric.\"}, {\"source_id\": \"ad_135\", \"supports\": \"Candidate evidence: 76 outcomes at $5.60 each; failure rate 10.00%; eligible.\"}, {\"source_id\": \"ad_136\", \"supports\": \"Candidate evidence: 60 outcomes at $7.09 each; failure rate 9.80%; eligible.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

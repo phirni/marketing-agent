@@ -1,0 +1,109 @@
+{
+ "case_id": "case_522",
+ "request": {
+  "case_id": "case_522",
+  "campaign_id": "campaign_20",
+  "question": "Can we commit the last $125 today? The client needs retained eligible Air Monarch IV orders and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+  "as_of": "2026-09-23",
+  "decision_deadline": "2026-09-26",
+  "budget_usd": "125",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": 8,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_92",
+   "scope_id": "scope_600",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1227"
+   ],
+   "spend": 81.98,
+   "outcome_reports": [
+    "outcome-report_2570"
+   ],
+   "outcomes": null,
+   "outcome_status": "pending",
+   "secondary_reports": [
+    "secondary-report_1296"
+   ],
+   "sec": [
+    6,
+    76
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_93",
+   "scope_id": "scope_600",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": "ad-limit_116",
+   "pair_cap": 62.0,
+   "deliveries": [
+    "delivery_1228"
+   ],
+   "spend": 81.98,
+   "outcome_reports": [
+    "outcome-report_2569"
+   ],
+   "outcomes": 10,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1297"
+   ],
+   "sec": [
+    4,
+    52
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1219809709685289,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_92",
+   "scope_id": "scope_600",
+   "why": "primary outcome pending at cutoff"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_93",
+   "scope_id": "scope_600",
+   "usd": 62.0,
+   "reason": "stopped by ad limit ad-limit_116",
+   "projected": null
+  }
+ ],
+ "unallocated": 63.0,
+ "blockers": [
+  "ad_93@scope_600: $62 stopped by ad limit ad-limit_116"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}"
+ ]
+}

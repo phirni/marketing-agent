@@ -1,0 +1,67 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Scale ad_201 to the full $150 allocation in scope_1161; it is the only eligible version and delivered $9.94 per outcome vs. $13.45 for ad_200 (which fails the side-on profile camera-angle rule). The completed trial is a full-version comparison, so credit the whole ad_201 presentation, not any single scene or copy line. Launch a follow-up A/B test on the caption's first sentence to see if a benefit-forward opening can improve cost_per_outcome further.",
+  "what_comparison_supports": "ab-test_192 is a full-version comparison (different presentations and played windows: ad_201 at 31.70\u201335.80s vs. ad_200 at 0.40\u20134.40s). It supports that the ad_201 version as a whole outperforms ad_200 on cost_per_outcome ($9.94 vs. $13.45) and that both arms meet the return-rate guardrail (6.35% and 6.67%, both \u226410%). No single element within the creative can be credited from this comparison.",
+  "control": "ad_201 as it runs today: video played at 31.70\u201335.80s showing a side-profile shot of a woman in a pink top with a blue open-ear clip visible on her ear; caption first sentence: \"See how JBL Soundgear Clips sit on the ear during an everyday workout.\"; CTA \"Shop now\".",
+  "treatment": "ad_201 with one change: replace the caption's first sentence with \"JBL Soundgear Clips stay put and let you hear the road during every run.\" All video segments (31.70\u201335.80s), CTA label (\"Shop now\"), audience, placement, offer, and destination remain identical to the control.",
+  "changed_element": "Caption first sentence (opening copy line)",
+  "held_fixed": [
+   "CTA label 'Shop now'",
+   "Video creative and played window (31.70\u201335.80s)",
+   "Audience (eligible randomized cohort)",
+   "Placement (California open-ear)",
+   "Offer (Soundgear Clips purchase)",
+   "Destination (product page)",
+   "Side-on profile camera angle requirement",
+   "Blue open-ear clip visible on ear",
+   "Person moving on screen"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_soundgear_clips_order is lower for the treatment arm than the control arm at statistical significance (p < 0.05).",
+  "guardrail": "eligible_soundgear_clips_return_rate \u2264 10% in both arms.",
+  "citations": [
+   {
+    "source_id": "ab-test_192",
+    "supports": "Full-version comparison result: ad_201 $9.94/outcome vs. ad_200 $13.45/outcome; both arms meet return-rate guardrail."
+   },
+   {
+    "source_id": "ad_201",
+    "supports": "Eligible version with verified pass on all three visual rules; 69 outcomes on $685.71 spend."
+   },
+   {
+    "source_id": "ad_200",
+    "supports": "Fails creative rule ad-limit_825 (side-on profile camera angle); shot log shows three_quarter 0.40\u20134.40s instead of required side_profile."
+   },
+   {
+    "source_id": "ad-limit_825",
+    "supports": "Creative rule requiring side-on profile camera angle; ad_200 fails because shot log records three_quarter angle."
+   },
+   {
+    "source_id": "ad-limit_826",
+    "supports": "Creative rules for ad_201: side-on profile at 33.45\u201335.20s, blue clip visible, person moving \u2014 all pass."
+   },
+   {
+    "source_id": "ad_122",
+    "supports": "Peer framing idea: Anker soundcore leads with product benefit ('clearest open-ear clip-on earbuds for calls') rather than a 'see how' demonstration frame."
+   },
+   {
+    "source_id": "ad_119",
+    "supports": "Peer framing idea: Anker soundcore uses style/benefit-led copy ('style meets clarity') rather than instructional framing."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.3,
+  "input_tokens": 2563,
+  "output_tokens": 949,
+  "thinking_tokens": 0,
+  "total_tokens": 3512,
+  "attempts": 1,
+  "media": "",
+  "key": "bb7326698d8e4ad4d8cbe3a4",
+  "ts": "2026-12-13T08:28:30Z"
+ }
+}

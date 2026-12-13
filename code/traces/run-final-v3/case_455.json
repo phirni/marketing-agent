@@ -1,0 +1,212 @@
+{
+ "case_id": "case_455",
+ "request": {
+  "case_id": "case_455",
+  "campaign_id": "campaign_19",
+  "question": "The Hyderabad account has two near-identical first-order assets. Check the actual delivered message and the current placement handoff before releasing the budget. State what the comparison supports and a useful next test inside the approved language. Credit one first app order once it is paid, delivered, and eligible for the campaign. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-11-19",
+  "decision_deadline": "2026-11-22",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_216",
+   "scope_id": "scope_1301",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": "ad-limit_921",
+   "pair_cap": 120.0,
+   "deliveries": [
+    "delivery_2265"
+   ],
+   "spend": 509.04,
+   "outcome_reports": [
+    "outcome-report_5268"
+   ],
+   "outcomes": 93,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2290"
+   ],
+   "sec": [
+    35,
+    469
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1826968411126827,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_217",
+   "scope_id": "scope_1301",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": "ad-limit_922",
+   "pair_cap": 120.0,
+   "deliveries": [
+    "delivery_2266"
+   ],
+   "spend": 509.04,
+   "outcome_reports": [
+    "outcome-report_5269"
+   ],
+   "outcomes": 69,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2291"
+   ],
+   "sec": [
+    35,
+    448
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.13554926921263555,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_90",
+   "scope_id": "scope_1302",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2267"
+   ],
+   "spend": 446.16,
+   "outcome_reports": [
+    "outcome-report_4763"
+   ],
+   "outcomes": 132,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2292"
+   ],
+   "sec": [
+    42,
+    570
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.29585798816568043,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_216",
+   "scope_id": "scope_1301",
+   "why": "creative rule fails: copy_language 'body copy' -> fail (body copy: 'New to Flipkart? Check the first-order offer in the app and shop styles that can')"
+  },
+  {
+   "ad_id": "ad_90",
+   "scope_id": "scope_1302",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_217",
+   "scope_id": "scope_1301",
+   "usd": 120.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_217@scope_1301: $120 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_455"
+ ],
+ "creative": {
+  "ad_216@scope_1301": {
+   "status": "verified_fail",
+   "window": null,
+   "checks": [
+    {
+     "source": "ad-limit_921",
+     "rule": "The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language.",
+     "check": {
+      "id": "c1",
+      "kind": "copy_language",
+      "target": "body copy",
+      "window": "played",
+      "value": "Telugu"
+     },
+     "result": "fail",
+     "evidence": "body copy: 'New to Flipkart? Check the first-order offer in the app and shop styles that can'",
+     "method": "python"
+    },
+    {
+     "source": "ad-limit_921",
+     "rule": "The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language.",
+     "check": {
+      "id": "c2",
+      "kind": "text_anywhere",
+      "target": "offer explanation in the body copy",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The ad copy text 'Check the first-order offer in the app' explains the offer.",
+     "method": "gemini:C"
+    }
+   ]
+  },
+  "ad_217@scope_1301": {
+   "status": "verified_pass",
+   "window": null,
+   "checks": [
+    {
+     "source": "ad-limit_922",
+     "rule": "The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language.",
+     "check": {
+      "id": "c1",
+      "kind": "copy_language",
+      "target": "body copy",
+      "window": "played",
+      "value": "Telugu"
+     },
+     "result": "pass",
+     "evidence": "body copy: '\u0c2b\u0c4d\u0c32\u0c3f\u0c2a\u0c4d\\u200c\u0c15\u0c3e\u0c30\u0c4d\u0c1f\u0c4d\\u200c\u0c32\u0c4b \u0c15\u0c4a\u0c24\u0c4d\u0c24\u0c35\u0c3e\u0c30\u0c3e? \u0c2f\u0c3e\u0c2a\u0c4d\\u200c\u0c32\u0c4b \u0c2e\u0c4a\u0c26\u0c1f\u0c3f \u0c06\u0c30\u0c4d\u0c21\u0c30\u0c4d \u0c06\u0c2b\u0c30\u0c4d \u0c1a\u0c42\u0c38\u0c3f, \u0c2e\u0c40 \u0c2a\u0c3f\u0c28\u0c4d\\u200c\u0c15\u0c4b\u0c21\u0c4d\\u200c\u0c15\u0c41 \u0c21\u0c46\u0c32\u0c3f'",
+     "method": "python"
+    },
+    {
+     "source": "ad-limit_922",
+     "rule": "The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language.",
+     "check": {
+      "id": "c2",
+      "kind": "text_anywhere",
+      "target": "offer explanation in the body copy",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The ad copy mentions '\u0c2f\u0c3e\u0c2a\u0c4d\u200c\u0c32\u0c4b \u0c2e\u0c4a\u0c26\u0c1f\u0c3f \u0c06\u0c30\u0c4d\u0c21\u0c30\u0c4d \u0c06\u0c2b\u0c30\u0c4d' (first order offer in the app).",
+     "method": "gemini:C"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_217\", \"B: ad_217 with one follow-up\"], \"varied\": [\"one follow-up\"], \"held_fixed\": [\"audience (Hyderabad Shoppers comparing styles eligible for their first)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per first paid delivered eligible app order falls and first order delivery failure rate stays <= 10%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Release the full $120 to ad_217 (Telugu, verified_pass) today \\u2014 it is the only eligible creative and the completed comparison (ab-test_455) shows the English ad_216 delivered a lower cost per outcome ($5.47 vs $7.38) but is disqualified on a creative-rule failure (copy_language body-copy fail), so it cannot go live. The follow-up test below isolates the first sentence of the Telugu copy to probe whether the opening hook drives the cost gap, pending a clean creative-rule pass on any variant.\", \"what_comparison_supports\": \"The full-version comparison (ab-test_455) supports a whole-version difference: the English presentation (ad_216) achieved $5.47 per qualifying outcome vs $7.38 for the Telugu presentation (ad_217), a 26% cost advantage, with both arms meeting the delivery-failure guardrail (7.46% and 7.81% respectively). Because the trust check scopes this as a full-version comparison (different languages, different presentations), no single element \\u2014 language, opening line, or CTA \\u2014 can be credited in isolation. The English ad's creative-rule failure (ad-limit_921: copy_language body-copy fail) blocks its release, so the comparison tells us the Telugu ad is the only compliant option today but leaves open whether a copy tweak within the Telugu ad can close the cost gap.\", \"control\": \"ad_217 as it runs today: Telugu body copy '\\u0c2b\\u0c4d\\u0c32\\u0c3f\\u0c2a\\u0c4d\\u200c\\u0c15\\u0c3e\\u0c30\\u0c4d\\u0c1f\\u0c4d\\u200c\\u0c32\\u0c4b \\u0c15\\u0c4a\\u0c24\\u0c4d\\u0c24\\u0c35\\u0c3e\\u0c30\\u0c3e? \\u0c2f\\u0c3e\\u0c2a\\u0c4d\\u200c\\u0c32\\u0c4b \\u0c2e\\u0c4a\\u0c26\\u0c1f\\u0c3f \\u0c06\\u0c30\\u0c4d\\u0c21\\u0c30\\u0c4d \\u0c06\\u0c2b\\u0c30\\u0c4d \\u0c1a\\u0c42\\u0c38\\u0c3f, \\u0c2e\\u0c40 \\u0c2a\\u0c3f\\u0c28\\u0c4d\\u200c\\u0c15\\u0c4b\\u0c21\\u0c4d\\u200c\\u0c15\\u0c41 \\u0c21\\u0c46\\u0c32\\u0c3f\\u0c35\\u0c30\\u0c40 \\u0c05\\u0c2f\\u0c4d\\u0c2f\\u0c47 \\u0c38\\u0c4d\\u0c1f\\u0c48\\u0c32\\u0c4d\\u0c38\\u0c4d\\u200c\\u0c28\\u0c41 \\u0c0e\\u0c02\\u0c1a\\u0c41\\u0c15\\u0c4b\\u0c02\\u0c21\\u0c3f.'; CTA 'Shop Now'; media image; placement scope_1301.\", \"treatment\": \"ad_217 with the first sentence of the Telugu copy replaced. New copy: '\\u0c2e\\u0c40 \\u0c2a\\u0c3f\\u0c28\\u0c4d\\u200c\\u0c15\\u0c4b\\u0c21\\u0c4d\\u200c\\u0c15\\u0c41 \\u0c21\\u0c46\\u0c32\\u0c3f\\u0c35\\u0c30\\u0c40 \\u0c05\\u0c2f\\u0c4d\\u0c2f\\u0c47 \\u0c15\\u0c4a\\u0c24\\u0c4d\\u0c24 \\u0c38\\u0c4d\\u0c1f\\u0c48\\u0c32\\u0c4d\\u0c38\\u0c4d \\u0c07\\u0c15\\u0c4d\\u0c15\\u0c21 \\u0c09\\u0c28\\u0c4d\\u0c28\\u0c3e\\u0c2f\\u0c3f! \\u0c2f\\u0c3e\\u0c2a\\u0c4d\\u200c\\u0c32\\u0c4b \\u0c2e\\u0c4a\\u0c26\\u0c1f\\u0c3f \\u0c06\\u0c30\\u0c4d\\u0c21\\u0c30\\u0c4d \\u0c06\\u0c2b\\u0c30\\u0c4d \\u0c1a\\u0c42\\u0c38\\u0c3f \\u0c37\\u0c3e\\u0c2a\\u0c4d \\u0c1a\\u0c47\\u0c2f\\u0c02\\u0c21\\u0c3f.' (Translation: 'New styles delivered to your PIN code are here! Check the first-order offer in the app and shop.') \\u2014 leads with the product/delivery benefit instead of the 'New to Flipkart?' question, then folds the offer mention into the second sentence. CTA remains 'Shop Now'; media image unchanged.\", \"changed_element\": \"First sentence of the copy (opening hook reordered from question-first to benefit-first within the Telugu language).\", \"held_fixed\": [\"CTA label 'Shop Now'\", \"Language (Telugu)\", \"Placement (scope_1301)\", \"Offer (first-order offer in the app)\", \"Destination (app)\", \"Media image\", \"Audience (eligible randomized cohort)\", \"Offer terms (eligibility, price, quantity unchanged)\"], \"success_rule\": \"Cost per qualifying outcome (first_paid_delivered_eligible_app_order) for the treatment arm at or below $7.38 (the control's observed rate), demonstrating the copy reorder does not degrade \\u2014 and ideally improves \\u2014 efficiency over the current Telugu ad.\", \"guardrail\": \"first_order_delivery_failure_rate <= 10% for the treatment arm.\", \"citations\": [{\"source_id\": \"ab-test_455\", \"supports\": \"Completed full-version comparison: ad_216 $5.47/outcome (93 outcomes), ad_217 $7.38/outcome (69 outcomes); both arms meet delivery-failure guardrail; scope is full_version so no single element credited.\"}, {\"source_id\": \"ad_217\", \"supports\": \"Current rollout-ready creative: Telugu copy, CTA 'Shop Now', verified_pass on creative rules (ad-limit_922 copy_language pass, text_anywhere pass).\"}, {\"source_id\": \"ad_216\", \"supports\": \"English variant with lower cost per outcome but verified_fail on creative rule ad-limit_921 (copy_language body-copy fail), blocking release.\"}, {\"source_id\": \"ad_88\", \"supports\": \"Peer framing idea: Meesho ad_88 leads with a benefit hook ('Prices too good to scroll away') before the offer \\u2014 format borrowed, not offer or claim.\"}, {\"source_id\": \"ad_91\", \"supports\": \"Peer framing idea: Meesho ad_91 leads with a benefit statement ('Get up to 35% off') before the offer \\u2014 format borrowed, not offer or claim.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {\"ab-test_455\": {\"assignment_clean\": true, \"scope\": \"full_version\"}}, \"feasibility\": null}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_217\", \"element\": \"body_copy_language\", \"proposed_change\": \"Keep Telugu body copy as-is; it is the rollout-ready creative.\", \"reference\": \"ad_217 copy: '\\u0c2b\\u0c4d\\u0c32\\u0c3f\\u0c2a\\u0c4d\\u200c\\u0c15\\u0c3e\\u0c30\\u0c4d\\u0c1f\\u0c4d\\u200c\\u0c32\\u0c4b \\u0c15\\u0c4a\\u0c24\\u0c4d\\u0c24\\u0c35\\u0c3e\\u0c30\\u0c3e? \\u0c2f\\u0c3e\\u0c2a\\u0c4d\\u200c\\u0c32\\u0c4b \\u0c2e\\u0c4a\\u0c26\\u0c1f\\u0c3f \\u0c06\\u0c30\\u0c4d\\u0c21\\u0c30\\u0c4d \\u0c06\\u0c2b\\u0c30\\u0c4d \\u0c1a\\u0c42\\u0c38\\u0c3f, \\u0c2e\\u0c40 \\u0c2a\\u0c3f\\u0c28\\u0c4d\\u200c\\u0c15\\u0c4b\\u0c21\\u0c4d\\u200c\\u0c15\\u0c41 \\u0c21\\u0c46\\u0c32\\u0c3f\\u0c35\\u0c30\\u0c40 \\u0c05\\u0c2f\\u0c4d\\u0c2f\\u0c47 \\u0c38\\u0c4d\\u0c1f\\u0c48\\u0c32\\u0c4d\\u0c38\\u0c4d\\u200c\\u0c28\\u0c41 \\u0c0e\\u0c02\\u0c1a\\u0c41\\u0c15\\u0c4b\\u0c02\\u0c21\\u0c3f.' \\u2014 verified_pass on ad-limit_922; $5.47 lower CPA than ad_216 despite compliance failure on that arm.\", \"source_id\": \"ab-test_455\", \"support\": \"hypothesis\", \"support_note\": \"Completed comparison ab-test_455 changed language (English vs Telugu) with audience, placement, offer, destination, and CTA held fixed. Telugu arm (ad_217) passed compliance (ad-limit_922) and delivered 69 outcomes at $7.38; English arm (ad_216) failed creative rule ad-limit_921 and delivered 93 outcomes at $5.47. Both arms met the delivery-failure secondary limit (7.46% and 7.81%, both \\u226410%). The English arm's lower CPA is moot because it cannot go live \\u2014 it fails the creative rule. Among compliant creatives, Telugu is the only option and is rollout-ready. (Python: the comparison changed the whole version, so no single element is established.)\"}, {\"ad_variant_id\": \"ad_216\", \"element\": \"body_copy_language\", \"proposed_change\": \"Retire or rewrite ad_216; it fails creative rule ad-limit_921 (copy_language 'body copy' \\u2192 fail) and cannot go live regardless of its lower CPA.\", \"reference\": \"ad_216 observation: 'copy_language body copy -> fail: body copy: New to Flipkart? Check the first-order offer in the app and shop styles that can'\", \"source_id\": \"ab-test_455\", \"support\": \"hypothesis\", \"support_note\": \"The creative observation for ad_216 in scope_1301 is tagged [verified_fail] on ad-limit_921. No budget can be released to this asset until the copy-language rule is satisfied. Its 93 outcomes at $5.47 CPA are not actionable. (Python: the comparison changed the whole version, so no single element is established.)\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_217\", \"element\": \"body copy\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"body copy: '\\u0c2b\\u0c4d\\u0c32\\u0c3f\\u0c2a\\u0c4d\\\\u200c\\u0c15\\u0c3e\\u0c30\\u0c4d\\u0c1f\\u0c4d\\\\u200c\\u0c32\\u0c4b \\u0c15\\u0c4a\\u0c24\\u0c4d\\u0c24\\u0c35\\u0c3e\\u0c30\\u0c3e? \\u0c2f\\u0c3e\\u0c2a\\u0c4d\\\\u200c\\u0c32\\u0c4b \\u0c2e\\u0c4a\\u0c26\\u0c1f\\u0c3f \\u0c06\\u0c30\\u0c4d\\u0c21\\u0c30\\u0c4d \\u0c06\\u0c2b\\u0c30\\u0c4d \\u0c1a\\u0c42\\u0c38\\u0c3f, \\u0c2e\\u0c40 \\u0c2a\\u0c3f\\u0c28\\u0c4d\\\\u200c\\u0c15\\u0c4b\\u0c21\\u0c4d\\\\u200c\\u0c15\\u0c41 \\u0c21\\u0c46\\u0c32\\u0c3f'\", \"source_id\": \"ad-limit_922\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [], \"answer_note\": \"COMPLETED COMPARISON (ab-test_455): Two arms were tested with identical audience, placement, offer, destination, and CTA ('Shop Now'). The single changed element was body-copy language \\u2014 ad_216 used English, ad_217 used Telugu. Results: ad_216 (English) delivered 93 outcomes at $5.47 CPA with 7.46% delivery-failure rate but FAILED creative rule ad-limit_921 (copy_language body copy \\u2192 fail). ad_217 (Telugu) delivered 69 outcomes at $7.38 CPA with 7.81% delivery-failure rate and PASSED all creative rules (ad-limit_922). Both arms met the \\u226410% delivery-failure secondary limit. WHAT CAN GO LIVE TODAY: Only ad_217 (Telugu) is rollout-ready; it is the sole compliant creative. Today's fixed allocation of $120 to ad_217 in scope_1301 is correct. ad_216 cannot receive budget due to its creative-rule failure. The English arm's lower CPA ($5.47 vs $7.38) is noted but not actionable. The proposed follow-up test varies CTA language to match the Telugu body copy, keeping all other elements fixed, to see whether full-language consistency improves CPA further.\"}}"
+ ]
+}

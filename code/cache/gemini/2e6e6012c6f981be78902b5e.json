@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Allocate $60 to ad_54/scope_307 and $73 to ad_55/scope_308 for rollout, then use the remaining $63 to fund a $48 Northeast test slot ($24 per arm plus $12 setup). The test is feasible today; no completed comparison exists, so the concrete cost-ownership example is untested.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test will determine whether adding a concrete cost-ownership example to ad_54's copy lowers cost per attended qualified demo relative to the current version.",
+  "control": "ad_54 as it runs today: copy \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\" CTA \"Learn More\" media image.",
+  "treatment": "ad_54 with the first sentence of the copy replaced by: \"When a marketing campaign runs 40% over budget, Ramp Token Spend Management shows exactly which team and project owns the overspend.\" Remainder of copy, CTA \"Learn More\", and media image unchanged.",
+  "changed_element": "First sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "Media image",
+   "Second sentence of copy (\"See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\")",
+   "Offer terms",
+   "Placement (Northeast test slot)"
+  ],
+  "success_rule": "Treatment arm achieves a lower cost per attended qualified Token Spend Management demo than the control arm.",
+  "guardrail": "Qualified demo no-show rate must remain at or below 20% in both arms.",
+  "citations": [
+   {
+    "source_id": "ad_54 in scope_307",
+    "supports": "Eligible control with $4.08 cost per outcome and 17.31% no-show rate"
+   },
+   {
+    "source_id": "ad_55 in scope_308",
+    "supports": "Eligible rollout placement at $5.10 cost per outcome and 18.00% no-show rate"
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "Northeast Test Slot costs $48 of $63 available, confirming the test is runnable"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.7,
+  "input_tokens": 1447,
+  "output_tokens": 464,
+  "thinking_tokens": 0,
+  "total_tokens": 1911,
+  "attempts": 1,
+  "media": "",
+  "key": "2e6e6012c6f981be78902b5e",
+  "ts": "2026-12-13T08:43:01Z"
+ }
+}

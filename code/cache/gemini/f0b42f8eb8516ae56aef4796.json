@@ -1,0 +1,62 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_220 is the approved creative and can go live today at $160 in scope_1289; it delivered $6.04/outcome vs. $8.10 for ad_221, and its substitution rate (7.41%) clears the 10% guardrail. The completed comparison is a full-version test (different media assets), so it credits the whole ad_220 version, not any single scene or copy element; the follow-up test below isolates one element within the rollout-ready ad_220.",
+  "what_comparison_supports": "ab-test_435 compared two full-version creatives (ad_220 vs. ad_221) with different media assets and played windows. ad_220 delivered 110 outcomes at $6.04 each vs. ad_221's 82 outcomes at $8.10 each on identical spend ($664.08). Both arms met the substitution guardrail (7.41% and 6.38%, respectively, both \u226410%). Because the scope is full_version, the result credits the entire ad_220 presentation \u2014 not any individual scene, copy line, or CTA \u2014 as the driver of the 25.4% cost-per-outcome advantage. ad_221 also failed both creative rules (no solo kitchen-counter sequence; family table version present), confirming it is not a viable alternative.",
+  "control": "ad_220 as currently approved: video showing a solo man at a kitchen counter preparing and drinking a green smoothie (7.40\u20139.40s), copy 'Check delivery for your ZIP code before building your first Amazon Grocery basket.', CTA 'Shop Now', played window 4.90\u201310.50s.",
+  "treatment": "ad_220 with one change: reorder the scene sequence so the solo kitchen-counter smoothie scene (currently 7.40\u20139.40s) moves to the front of the played window (4.90\u20136.70s), pushing the subsequent scenes later. All other scenes, copy, CTA, and duration remain identical.",
+  "changed_element": "the order of scenes inside the played window",
+  "held_fixed": [
+   "CTA label 'Shop Now'",
+   "caption copy 'Check delivery for your ZIP code before building your first Amazon Grocery basket.'",
+   "eligible randomized audience",
+   "placement (scope_1289)",
+   "offer and destination",
+   "total video duration and played window (4.90\u201310.50s)",
+   "all scenes present (same footage, reordered)",
+   "substitution_rate guardrail \u226410%"
+  ],
+  "success_rule": "cost_per_outcome on fulfilled_eligible_first_grocery_order in the treatment arm is at or below $6.04 (the control's current rate) with statistical confidence, justifying the scene reorder as an improvement or at minimum a non-regression.",
+  "guardrail": "substitution_rate \u2264 10% in the treatment arm; if substitution exceeds 10%, the reorder is rejected regardless of cost-per-outcome.",
+  "citations": [
+   {
+    "source_id": "ad_220",
+    "supports": "Rollout-ready creative: $6.04/outcome, 110 outcomes, substitution 7.41%, verified_pass on both creative rules, solo kitchen-counter scene at 7.40\u20139.40s."
+   },
+   {
+    "source_id": "ad_221",
+    "supports": "Excluded arm: $8.10/outcome, 82 outcomes, substitution 6.38%, verified_fail on both creative rules (no solo kitchen-counter; family table present at 5.40\u201310.40s)."
+   },
+   {
+    "source_id": "ab-test_435",
+    "supports": "Completed full-version comparison; assignment clean; scope full_version \u2014 credits whole version, not individual elements."
+   },
+   {
+    "source_id": "video-segment_624",
+    "supports": "ad_220 first segment (4.90\u20136.70s): 10902\u21928612 plays, 50 CTA clicks \u2014 lowest click segment, candidate for improvement via scene reorder."
+   },
+   {
+    "source_id": "video-segment_625",
+    "supports": "ad_220 second segment (6.70\u20138.89s): 8612\u21926759 plays, 83 CTA clicks \u2014 highest click segment, contains the solo kitchen-counter scene (7.40\u20139.40s)."
+   },
+   {
+    "source_id": "video-segment_626",
+    "supports": "ad_220 third segment (8.89\u201310.50s): 6759\u21925996 plays, 66 CTA clicks \u2014 mid-range engagement."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 10.8,
+  "input_tokens": 2292,
+  "output_tokens": 1071,
+  "thinking_tokens": 0,
+  "total_tokens": 3363,
+  "attempts": 1,
+  "media": "",
+  "key": "f0b42f8eb8516ae56aef4796",
+  "ts": "2026-12-13T08:35:35Z"
+ }
+}

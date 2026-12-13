@@ -1,0 +1,77 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_150",
+    "element": "Opening hook line added to ad copy",
+    "proposed_change": "Keep the opening line \"Find out who owns each API before your next platform review.\" as the lead sentence in all future variants of this guide ad. This edit, combined with the CTA change, drove cost_per_outcome from $6.73 to $3.10 (\u221254%).",
+    "reference": "ab-test_244: arm_02 (ad_150) $3.10/outcome vs arm_01 (ad_24) $6.73/outcome; failed_guide_delivery_rate 6.84% vs 7.45%, both \u22648%.",
+    "source_id": "ab-test_244",
+    "support": "established",
+    "support_note": "Completed randomized comparison ab-test_244 changed the whole version (opening line + CTA). The result supports the recommendation on cost_per_outcome ($3.10 vs $6.73) while meeting the secondary limit (6.84% \u2264 8%). However, the test credits the whole version, not the opening line alone."
+   },
+   {
+    "ad_variant_id": "ad_150",
+    "element": "CTA button text",
+    "proposed_change": "Keep CTA \"Learn More\" rather than \"Download\". The CTA change is part of the winning whole version; do not revert to \"Download\".",
+    "reference": "ab-test_244: ad_150 CTA \"Learn More\" vs ad_24 CTA \"Download\"; $3.10 vs $6.73 per outcome.",
+    "source_id": "ab-test_244",
+    "support": "established",
+    "support_note": "CTA change is part of the whole-version credit from ab-test_244. The test does not isolate the CTA effect from the opening-line effect, but the combined version won on the primary metric and met the secondary limit."
+   },
+   {
+    "ad_variant_id": "ad_24",
+    "element": "Opening hook line (missing)",
+    "proposed_change": "Add the opening line \"Find out who owns each API before your next platform review.\" to ad_24's copy to match the winning version, or retire ad_24 in favor of ad_150.",
+    "reference": "ad_24 lacks the opening line present in ad_150; cost_per_outcome $6.73 vs $3.10.",
+    "source_id": "ab-test_244",
+    "support": "established",
+    "support_note": "The completed comparison shows the version with the opening line (ad_150) outperforms the version without it (ad_24) by 54% on cost_per_outcome. Since the test credits the whole version, adding the opening line to ad_24 would effectively make it ad_150."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening hook line \u2014 repeat in other guide campaigns",
+    "proposed_change": "Replicate the pattern of a problem-awareness opening line (e.g., \"Find out who owns each API before your next platform review.\") in other gated-content ads targeting platform engineering leads. Test the pattern on a different guide offer to confirm it generalizes.",
+    "reference": "ab-test_244 showed the opening line + CTA change halved cost_per_outcome for the platform engineering guide.",
+    "source_id": "ab-test_244",
+    "support": "hypothesis",
+    "support_note": "The test was run on a single offer (Postman platform engineering guide) in one audience. To establish generalizability, run a two-arm test on a different guide: Arm A uses the existing copy, Arm B adds a problem-awareness opening line. Primary metric: cost_per_outcome; secondary limit: failed_guide_delivery_rate \u2264 8%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: existing ad copy for a different gated guide (no problem-awareness opening line), CTA \"Download\"",
+    "Arm B: same ad copy with a problem-awareness opening line added (pattern-matching \"Find out who owns each API before your next platform review.\"), CTA \"Learn More\""
+   ],
+   "varied": [
+    "Opening hook line (added in Arm B)",
+    "CTA text (\"Download\" in Arm A, \"Learn More\" in Arm B)"
+   ],
+   "held_fixed": [
+    "Audience segment (platform engineering leads or equivalent ICP)",
+    "Platform and placement (LinkedIn feed)",
+    "Media asset / image",
+    "Offer (gated guide)",
+    "Body copy (original, unchanged)",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Declare Arm B the winner if its cost_per_outcome on unique_confirmed_intended_guide_download is lower than Arm A's AND its failed_guide_delivery_rate \u2264 8%. If Arm B wins, adopt the opening-line + CTA pattern for that guide. If Arm A wins or the difference is not statistically significant at 95% confidence, retain the original pattern."
+  },
+  "answer_note": "The account team can claim that the whole-version edit (adding the opening line \"Find out who owns each API before your next platform review.\" and changing CTA from \"Download\" to \"Learn More\") is associated with a 54% reduction in cost_per_outcome ($6.73 \u2192 $3.10) on the platform engineering guide, with failed_guide_delivery_rate within limits (6.84% vs 7.45%, both \u22648%). The completed comparison ab-test_244 credits the whole version, not any single element, so the opening line and CTA change cannot be individually isolated. The pattern is repeatable: the proposed test would validate whether the problem-awareness opening line + \"Learn More\" CTA generalizes to a different guide offer. Today's allocation ($140 to ad_150 in scope_146) is unchanged."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.25,
+  "input_tokens": 1232,
+  "output_tokens": 1421,
+  "thinking_tokens": 0,
+  "total_tokens": 2653,
+  "attempts": 1,
+  "media": "",
+  "key": "b7c2f7c3cddb9a72b6cbf49c",
+  "ts": "2026-12-13T08:29:36Z"
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The completed Boston comparison (ab-test_01) shows the video ad (ad_13) achieves a lower cost per outcome ($6 vs $9) but its 12% seven-day uninstall rate breaches the 10% guardrail, disqualifying it in scope_110; the text ad (ad_12) passes the guardrail but costs more per outcome. The pending Seattle text result (ad_12 in scope_29) cannot change today's booking because its seven_day_uninstall_rate is still unreported at cutoff, so eligibility cannot be confirmed. Today, book ad_13 in scope_29 at $110 (eligible, $6/outcome, 3.33% uninstall) and ad_12 in scope_110 at $55 (eligible, $9/outcome, 4.00% uninstall), leaving $15 unallocated; then run the proposed opening-shot test to see whether a stronger first frame can lift video CTA engagement and lower cost per outcome further.",
+  "what_comparison_supports": "ab-test_01 (scope isolated, clean assignment) supports a whole-version difference: the video ad delivers a lower cost per outcome ($6 vs $9) but fails the uninstall guardrail (12% vs 4%), so neither version dominates on both metrics. The test does not isolate which video segment causes the high uninstall rate.",
+  "control": "ad_13 (video) as it runs today: opening shot is video-segment_01 (0.00\u20133.00 s), which shows the current first frame of the video. Copy: \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\" CTA: \"Install Now\".",
+  "treatment": "ad_13 (video) with one change: replace the opening shot (video-segment_01, 0.00\u20133.00 s) with a close-up of a hand tapping \"Order\" in the Starbucks app at a counter, replacing whatever scene currently occupies 0.00\u20133.00 s. All other segments (video-segment_02 through video-segment_472), copy, CTA, and offer remain identical.",
+  "changed_element": "The opening shot (first 0\u20133 seconds of the video, video-segment_01)",
+  "held_fixed": [
+   "caption copy",
+   "CTA label (\"Install Now\")",
+   "offer terms",
+   "audience (new eligible iPhone customers)",
+   "placement (Facebook feed)",
+   "video segments after 3.00 s (video-segment_02, video-segment_471, video-segment_472)",
+   "total arm spend",
+   "delivery dates"
+  ],
+  "success_rule": "Cost per first fulfilled attributed app order in the treatment arm is at least 20% lower than the control arm's $6.00 per outcome (i.e., \u2264 $4.80 per outcome).",
+  "guardrail": "Seven-day uninstall rate in the treatment arm must remain \u2264 10.0%.",
+  "citations": [
+   {
+    "source_id": "ab-test_01",
+    "supports": "Whole-version comparison: video $6/outcome but 12% uninstall (fails guardrail); text $9/outcome with 4% uninstall (passes guardrail)."
+   },
+   {
+    "source_id": "ad_13 in scope_29",
+    "supports": "Video ad eligible in Boston scope: $6/outcome, 3.33% uninstall; segment-level CTA data shows video-segment_02 (3\u20134 s) drives the most CTA clicks (36)."
+   },
+   {
+    "source_id": "ad_12 in scope_29",
+    "supports": "Text ad in Boston scope: $10/outcome but uninstall rate pending at cutoff, so eligibility cannot be confirmed today."
+   },
+   {
+    "source_id": "ad_12 in scope_110",
+    "supports": "Text ad eligible in Seattle scope: $9/outcome, 4.00% uninstall."
+   },
+   {
+    "source_id": "ad_13 in scope_110",
+    "supports": "Video ad excluded in Seattle scope: 12.00% uninstall rate misses the 10% guardrail."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 10.86,
+  "input_tokens": 1952,
+  "output_tokens": 928,
+  "thinking_tokens": 0,
+  "total_tokens": 2880,
+  "attempts": 1,
+  "media": "",
+  "key": "c8d88365a40b8f6533d6eef1",
+  "ts": "2026-12-13T08:44:15Z"
+ }
+}

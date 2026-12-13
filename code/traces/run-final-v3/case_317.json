@@ -1,0 +1,141 @@
+{
+ "case_id": "case_317",
+ "request": {
+  "case_id": "case_317",
+  "campaign_id": "campaign_06",
+  "question": "The account team credits a single creative edit for the improvement in households with four active lines and completed ports. What can we claim and where could we repeat it? Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-14",
+  "decision_deadline": "2026-03-18",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_151",
+   "scope_id": "scope_148",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_556"
+   ],
+   "spend": 475.56,
+   "outcome_reports": [
+    "outcome-report_1168"
+   ],
+   "outcomes": 108,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_646"
+   ],
+   "sec": [
+    44,
+    504
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.22710068130204392,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_28",
+   "scope_id": "scope_148",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_555"
+   ],
+   "spend": 475.56,
+   "outcome_reports": [
+    "outcome-report_1166"
+   ],
+   "outcomes": 52,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_645"
+   ],
+   "sec": [
+    24,
+    280
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.10934477247876188,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_29",
+   "scope_id": "scope_149",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_557"
+   ],
+   "spend": 404.24,
+   "outcome_reports": [
+    "outcome-report_1170"
+   ],
+   "outcomes": 128,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_647"
+   ],
+   "sec": [
+    32,
+    376
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3166435780724322,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_29",
+   "scope_id": "scope_149",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_151",
+   "scope_id": "scope_148",
+   "usd": 145.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_151@scope_148: $145 stopped by budget",
+  "ad_28@scope_148: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_317"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_151\", \"element\": \"Opening line in ad copy\", \"proposed_change\": \"Keep the opening line \\\"Check all four devices before you start switching your household.\\\" as the lead hook. It is the sole edit that drove cost_per_outcome from $9.15 to $4.40 (52% reduction) while keeping transfer failure rate at 8.73% (within 10% limit).\", \"reference\": \"ab-test_317: ad_151 added opening line vs ad_28 control; $4.40 vs $9.15 per outcome; failure rates 8.73% vs 8.57%.\", \"source_id\": \"ab-test_317\", \"support\": \"established\", \"support_note\": \"Completed A/B test changed exactly one element (added opening line). Primary metric cost_per_outcome improved 52% and secondary limit transfer_failure_rate 8.73% \\u2264 10% is met.\"}, {\"ad_variant_id\": \"ad_28\", \"element\": \"Opening line in ad copy\", \"proposed_change\": \"Add the opening line \\\"Check all four devices before you start switching your household.\\\" to ad_28's copy to match ad_151's winning variant, or retire ad_28 in favor of ad_151.\", \"reference\": \"ad_28 lacks the opening line present in ad_151; ab-test_317 shows the line alone accounts for the cost improvement.\", \"source_id\": \"ab-test_317\", \"support\": \"established\", \"support_note\": \"The only difference between ad_28 and ad_151 is the opening line. The test result directly supports adding it to ad_28 or replacing ad_28 with ad_151.\"}, {\"ad_variant_id\": null, \"element\": \"Opening line \\u2014 repeatability in other markets\", \"proposed_change\": \"Test the opening line \\\"Check all four devices before you start switching your household.\\\" in markets outside Dallas\\u2013Fort Worth to confirm the result is not geo-specific.\", \"reference\": \"ab-test_317 was run only in Dallas\\u2013Fort Worth on 2026-02-27; no cross-market evidence exists.\", \"source_id\": \"ab-test_317\", \"support\": \"hypothesis\", \"support_note\": \"The test was limited to one DMA. A two-arm test in a second market (control without opening line vs. treatment with opening line) would establish whether the 52% cost reduction replicates outside Dallas\\u2013Fort Worth.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_151\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Check all four devices before you start switching your household.\", \"source_id\": \"ad_151\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"The account team's claim is supported: the single creative edit \\u2014 adding the opening line \\\"Check all four devices before you start switching your household.\\\" \\u2014 is the only difference between ad_28 and ad_151, and ab-test_317 shows it cut cost_per_outcome from $9.15 to $4.40 (52% reduction) with transfer failure rate at 8.73% (within the 10% limit). This is an established result within Dallas\\u2013Fort Worth. To repeat the win, the opening line should be tested in additional DMAs using the proposed two-arm design. Today's allocation ($145 to ad_151 in scope_148) is unchanged.\"}}"
+ ]
+}

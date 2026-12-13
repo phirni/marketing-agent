@@ -1,0 +1,55 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep ad_54 as the sole allocation; it leads on cost_per_outcome ($4.60 vs $5.75) and its no-show rate (18.42%) is within the 20% guardrail. The delivery_2031 benchmark is not usable because its outcome metric (landing_engaged_session) does not match the client's primary metric (attended_qualified_token_spend_demo). A test of the first-sentence copy change is warranted to try to close the efficiency gap further while holding the stronger CTA and no-show profile.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract (delivery_2031) reports landing_engaged_session and landing_page_session, not attended_qualified_token_spend_demo, so it cannot serve as a benchmark for this client's primary metric.",
+  "control": "ad_54: copy \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\"; CTA \"Learn More\"; media image.",
+  "treatment": "ad_54 variant: first sentence changed to \"Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management.\"; second sentence and CTA \"Learn More\" and media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "second sentence of copy",
+   "CTA label (Learn More)",
+   "media image",
+   "scope_1130 targeting",
+   "ad_54 allocation ($130)"
+  ],
+  "success_rule": "cost_per_outcome on attended_qualified_token_spend_demo drops below $4.60 (the current ad_54 rate) with at least 30 outcomes accumulated.",
+  "guardrail": "qualified_demo_no_show_rate must remain at or below 20%.",
+  "citations": [
+   {
+    "source_id": "ad_54",
+    "supports": "Current best cost_per_outcome ($4.60) and no-show rate (18.42%) within guardrail; serves as control."
+   },
+   {
+    "source_id": "ad_55",
+    "supports": "First-sentence framing (\"Give Finance a clearer view of connected AI spend across supported providers\") and lower no-show rate (15.69%) suggest the copy angle may improve demo quality."
+   },
+   {
+    "source_id": "delivery_2031",
+    "supports": "Reference extract confirms outcome metric is landing_engaged_session, not attended_qualified_token_spend_demo; benchmark not usable."
+   },
+   {
+    "source_id": "outcome-report_4267",
+    "supports": "Confirms delivery_2031 outcome is landing_engaged_session (78), not the client's primary metric."
+   },
+   {
+    "source_id": "outcome-report_4268",
+    "supports": "Confirms delivery_2031 denominator is landing_page_session (1452), not demo outcomes."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.3,
+  "input_tokens": 1456,
+  "output_tokens": 637,
+  "thinking_tokens": 0,
+  "total_tokens": 2093,
+  "attempts": 1,
+  "media": "",
+  "key": "3b7406b8c3c40236f76c18dd",
+  "ts": "2026-12-13T08:27:29Z"
+ }
+}

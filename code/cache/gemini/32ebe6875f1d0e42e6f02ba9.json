@@ -1,0 +1,55 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_204 is the only eligible creative (ad_205 fails two visual rules) and can go live today on the assigned US Eastern Payment Link placement. The completed A/B result is a whole-version comparison only; the follow-up test below isolates one element on the approved ad_204 creative.",
+  "what_comparison_supports": "The completed comparison (ab-test_536) supports a whole-version difference: ad_205 delivered $7.87/outcome vs ad_204 at $10.65/outcome. Because the arms differ in CTA label, media assets, and played windows simultaneously, no single element (CTA, scene timing, or copy) can be credited. The result is a full-version signal only.",
+  "control": "ad_204 as it runs today: video showing a static purple title card with white text 'Start selling in minutes with payment links' (20.70\u201324.50s), copy 'Use the assigned Stripe Payment Link to complete a test-mode checkout.', CTA 'Learn More', US Eastern Payment Link placement.",
+  "treatment": "ad_204 with one change: replace the on-screen text line 'Start selling in minutes with payment links' with 'Complete your test-mode checkout with a Payment Link' on the same solid purple background, same font, same position, same timing (20.70\u201324.50s). All other elements remain identical.",
+  "changed_element": "The on-screen text line inside the purple title card scene (20.70\u201324.50s).",
+  "held_fixed": [
+   "CTA label 'Learn More'",
+   "Copy 'Use the assigned Stripe Payment Link to complete a test-mode checkout.'",
+   "Solid purple background",
+   "Video media type",
+   "US Eastern Payment Link placement",
+   "Eligible randomized audience",
+   "Offer and destination",
+   "Scene order and timing",
+   "Delivery dates"
+  ],
+  "success_rule": "cost_per_outcome on first_completed_assigned_test_mode_checkout is lower for the treatment arm than the control arm at statistical significance (p < 0.05).",
+  "guardrail": "live_mode_misrouting_rate <= 2% in both arms.",
+  "citations": [
+   {
+    "source_id": "ad_204",
+    "supports": "Eligible creative with verified_pass on both visual rules; 34 outcomes at $10.65 each; 0% misrouting."
+   },
+   {
+    "source_id": "ad_205",
+    "supports": "Excluded creative failing visual_present and visual_absent rules; 46 outcomes at $7.87 each; whole-version comparison only."
+   },
+   {
+    "source_id": "ab-test_536",
+    "supports": "Completed comparison is full_version scope; arms differ in CTA, media, and played windows; no single-element credit available."
+   },
+   {
+    "source_id": "ad-limit_850",
+    "supports": "ad_204 passes visual_present (purple title card readable) and visual_absent (no checkout capture) rules."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.06,
+  "input_tokens": 2509,
+  "output_tokens": 663,
+  "thinking_tokens": 0,
+  "total_tokens": 3172,
+  "attempts": 1,
+  "media": "",
+  "key": "32ebe6875f1d0e42e6f02ba9",
+  "ts": "2026-12-13T08:38:14Z"
+ }
+}

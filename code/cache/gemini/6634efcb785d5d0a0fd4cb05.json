@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep the current allocation (ad_72 $85, ad_71 $50, $15 unallocated) and direct the $15 unallocated into ad_72's scope_1413, which delivers verified eligible in-store purchases at $5.21 each versus ad_71's $6.78. The draft creative test\u2014showing the correct parlour name first to reduce location errors\u2014is awaiting approval; once approved, run it as a single-element A/B against ad_72.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The current evidence is a whole-version difference between ad_72 and ad_71 (different copy, different scope), which supports a whole-version cost-per-outcome advantage for ad_72 but cannot isolate whether leading with the correct parlour name reduces location errors or invalid campaign codes.",
+  "control": "ad_72 as it runs today: copy 'Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.' CTA 'Learn more'; media image.",
+  "treatment": "ad_72 with the first sentence of the copy changed to lead with the correct parlour name: 'Visit the Amul Scooping Parlour in Parbhani! Drop in to see the scoops and treats available in store.' CTA 'Learn more'; media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label ('Learn more')",
+   "media image",
+   "offer terms (eligibility, number of lines, price, quantity)",
+   "campaign code",
+   "scope_1413 targeting"
+  ],
+  "success_rule": "cost_per_outcome on verified_eligible_in_store_purchase is lower for the treatment than for the control at the same confidence level",
+  "guardrail": "invalid_campaign_code_rate <= 10%",
+  "citations": [
+   {
+    "source_id": "ad_72",
+    "supports": "Control ad copy, CTA, and current cost_per_outcome of $5.21 on verified eligible in-store purchases"
+   },
+   {
+    "source_id": "ad_71",
+    "supports": "Peer ad uses correct parlour name ('Amul Scooping Parlour') in copy, providing a framing reference for the treatment"
+   },
+   {
+    "source_id": "TRUST CHECK",
+    "supports": "No completed comparison exists; the whole-version difference between ad_72 and ad_71 cannot isolate the parlour-name-first effect"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.74,
+  "input_tokens": 1397,
+  "output_tokens": 539,
+  "thinking_tokens": 0,
+  "total_tokens": 1936,
+  "attempts": 1,
+  "media": "",
+  "key": "6634efcb785d5d0a0fd4cb05",
+  "ts": "2026-12-13T08:31:58Z"
+ }
+}

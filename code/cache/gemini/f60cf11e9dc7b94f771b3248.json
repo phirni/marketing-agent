@@ -1,0 +1,59 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_92 is the stronger performer at $4.72 per retained eligible Air Monarch IV order vs ad_93's $6.43, but no completed comparison exists in the brief to confirm statistical significance. Run a single-element creative test on ad_92's first sentence, borrowing the urgency framing from the New Balance peer ad (ad_95), to see if a sharper opening line can drive cost_per_outcome below $4.72 while keeping the return rate at or under 10%.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The two candidates (ad_92, ad_93) show a whole-version cost difference ($4.72 vs $6.43 per outcome), but neither has been tested against a single-element variant, and the New Balance peer data (delivery_2225) is not a usable benchmark for the client's retained_eligible_air_monarch_iv_order metric.",
+  "control": "ad_92 as it runs today: copy \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_92 with the first sentence of the copy changed to: \"Up to 40% off select Air Monarch IV styles \u2014 valid now through December 28, 2026.\" The second sentence (\"See available sizes for the Nike Air Monarch IV.\") and the CTA (\"Shop Now\") remain identical.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "second sentence of copy",
+   "CTA label (Shop Now)",
+   "media image",
+   "product (Nike Air Monarch IV)",
+   "offer terms (eligibility, price, quantity)"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_air_monarch_iv_order drops below $4.72 (ad_92's current rate) with statistical confidence.",
+  "guardrail": "eligible_air_monarch_iv_return_rate must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_92",
+    "supports": "Control ad copy, CTA, and current cost_per_outcome of $4.72 per retained eligible Air Monarch IV order."
+   },
+   {
+    "source_id": "ad_93",
+    "supports": "Comparison candidate at $6.43 per outcome; whole-version difference only, not a single-element comparison."
+   },
+   {
+    "source_id": "ad_95",
+    "supports": "Peer creative inspiration: urgency framing with a specific discount range and a clear end date (\"Take up to 40% off select styles. Valid in participating stores now through December 28, 2026.\")."
+   },
+   {
+    "source_id": "delivery_2225",
+    "supports": "Reference extract confirming ad_95's delivery metrics (705 clicks / 23,360 impressions); peer benchmark not usable for the client's outcome metric."
+   },
+   {
+    "source_id": "outcome-report_4676",
+    "supports": "New Balance outbound click count (705) in the peer delivery; confirms peer data is click-based, not order-based."
+   },
+   {
+    "source_id": "outcome-report_4677",
+    "supports": "New Balance verified_in_store_footwear_sale (40) is a different outcome type and cannot serve as a benchmark for retained_eligible_air_monarch_iv_order."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.04,
+  "input_tokens": 1561,
+  "output_tokens": 752,
+  "thinking_tokens": 0,
+  "total_tokens": 2313,
+  "attempts": 1,
+  "media": "",
+  "key": "f60cf11e9dc7b94f771b3248",
+  "ts": "2026-12-13T08:33:14Z"
+ }
+}

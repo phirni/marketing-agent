@@ -1,0 +1,146 @@
+{
+ "case_id": "case_412",
+ "request": {
+  "case_id": "case_412",
+  "campaign_id": "campaign_03",
+  "question": "Seattle needs one version of the Starbucks pickup ad for the next booking. Review the two delivery blocks behind the reported caption lift. Can we credit the new opening and promote it, or does the next test need a different assignment? Count the first paid app order from an attributed new install only when a participating store fulfills it.",
+  "as_of": "2026-06-05",
+  "decision_deadline": "2026-06-07",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_13",
+   "scope_id": "scope_135",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_535"
+   ],
+   "spend": 880.16,
+   "outcome_reports": [
+    "outcome-report_1126"
+   ],
+   "outcomes": 104,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_625"
+   ],
+   "sec": [
+    88,
+    1008
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.11816033448463915,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_146",
+   "scope_id": "scope_135",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_536",
+    "delivery_537"
+   ],
+   "spend": 880.1600000000001,
+   "outcome_reports": [
+    "outcome-report_1128",
+    "outcome-report_1130"
+   ],
+   "outcomes": 192,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_626",
+    "secondary-report_627"
+   ],
+   "sec": [
+    64,
+    720
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2181421559716415,
+   "notes": [
+    "pooled 2 deliveries"
+   ]
+  },
+  {
+   "ad_id": "ad_12",
+   "scope_id": "scope_136",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_538"
+   ],
+   "spend": 792.56,
+   "outcome_reports": [
+    "outcome-report_1132"
+   ],
+   "outcomes": 232,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_628"
+   ],
+   "sec": [
+    88,
+    960
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2927223175532452,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_12",
+   "scope_id": "scope_136",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_146",
+   "scope_id": "scope_135",
+   "usd": 130.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_146@scope_135: $130 stopped by budget",
+  "ad_13@scope_135: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_412"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_146\", \"B: ad_146 with one creative element (the single change named in the request)\"], \"varied\": [\"one creative element (the single change named in the request)\"], \"held_fixed\": [\"audience (Seattle iPhone users browsing pickup at nearby Starbucks s)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per first fulfilled attributed app order falls and seven day uninstall rate stays <= 10%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"The completed comparison shows ad_146 at $4.58/outcome vs ad_13 at $8.46/outcome, but the assignment is not clean, so the lift cannot be credited to the new opening line. Run a new test with a verified single-roster assignment to isolate the caption change before promoting it.\", \"what_comparison_supports\": \"The completed comparison (ab-test_412) shows a whole-version difference between ad_146 and ad_13 on cost_per_outcome ($4.58 vs $8.46) and both arms meet the uninstall guardrail, but the assignment is not clean (roster reconciliation issues across treatment batches), so no single element\\u2014including the new opening line\\u2014can be credited with the difference.\", \"control\": \"ad_146 as it runs today: copy \\\"Choose a pickup time in the Starbucks app before you leave. On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\\\"; CTA \\\"Install Now\\\"; media video.\", \"treatment\": \"ad_146 with the first sentence of the caption removed: copy \\\"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\\\"; CTA \\\"Install Now\\\"; media video.\", \"changed_element\": \"the first sentence of the caption\", \"held_fixed\": [\"CTA label (Install Now)\", \"media (video)\", \"offer terms (participating store, pickup time, Starbucks app)\", \"market (Seattle)\", \"channel\", \"original body copy (second sentence)\"], \"success_rule\": \"cost_per_outcome on first_fulfilled_attributed_app_order is at least 20% lower for the treatment (two-sentence caption) than for the control (single-sentence caption) with a clean single-roster assignment.\", \"guardrail\": \"seven_day_uninstall_rate <= 10% in both arms.\", \"citations\": [{\"source_id\": \"ab-test_412\", \"supports\": \"Completed comparison showing ad_146 vs ad_13 results and the assignment-cleanliness failure that prevents crediting the caption change.\"}, {\"source_id\": \"ad_146\", \"supports\": \"Current rollout-ready ad copy, CTA, and media used as the control baseline.\"}, {\"source_id\": \"ad_13\", \"supports\": \"Original single-sentence caption copy used to define the treatment variant.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {\"ab-test_412\": {\"assignment_clean\": false, \"scope\": \"isolated\"}}, \"feasibility\": null}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_146\", \"element\": \"Opening caption line\", \"proposed_change\": \"Keep the added opening line \\\"Choose a pickup time in the Starbucks app before you leave.\\\" in ad_146 for the next booking. The observed cost_per_outcome ($4.58 vs $8.46) and uninstall rate (8.89% \\u2264 10%) are favorable, but cannot yet be credited to this element alone.\", \"reference\": \"ab-test_412 result: arm_02 $4.58/outcome vs arm_01 $8.46/outcome; uninstall 8.89% meets \\u226410% limit\", \"source_id\": \"ab-test_412\", \"support\": \"hypothesis\", \"support_note\": \"The completed comparison ab-test_412 explicitly states the assignment was not clean, so the difference cannot be credited to the caption change. A clean re-test is needed to establish causality.\"}, {\"ad_variant_id\": \"ad_13\", \"element\": \"Opening caption line\", \"proposed_change\": \"Retain ad_13 copy as the control arm in the next test. No change to its copy.\", \"reference\": \"ad_13 copy: \\\"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\\\"\", \"source_id\": \"ab-test_412\", \"support\": \"hypothesis\", \"support_note\": \"Serves as baseline control for the clean re-test.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_146\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Choose a pickup time in the Starbucks app before you leave.\", \"source_id\": \"ad_146\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"The reported caption lift cannot be credited to the new opening line. Although ad_146 shows a 46% lower cost_per_outcome ($4.58 vs $8.46) and both arms meet the \\u226410% uninstall limit, the completed comparison ab-test_412 explicitly flags the assignment as not clean, invalidating causal attribution. The next test must re-run the same single-element comparison (opening caption line) on a verified clean roster before the change can be promoted. Today's $130 allocation to ad_146 in scope_135 is fixed and unchanged.\"}}"
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The delivery_2106 benchmark is not usable \u2014 its outcome metric is landing_engaged_session, not first_submitted_review_of_passing_agent_change. ad_135 is the stronger candidate at $5.60/outcome vs $7.09 for ad_136, and its 10.00% failure rate is within the 12% guardrail; keep it as control and test a caption change that foregrounds the review-submission action.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract (delivery_2106) reports landing_engaged_session and landing_page_session, which do not match the client's primary metric (first_submitted_review_of_passing_agent_change), so it provides no usable benchmark. The only evidence available is the candidate-level cost-per-outcome comparison: ad_135 at $5.60 vs ad_136 at $7.09, both within the failure-rate guardrail.",
+  "control": "ad_135 as-is: video with copy \"Run one prompt across multiple models. Pick the best output, then ship. Review your agent's work, faster. Review demos, not diffs.\" CTA \"Open the starter exercise\".",
+  "treatment": "ad_135 with the first sentence of the caption changed to: \"Submit your first review once the assigned change passes the exercise tests.\" Remaining copy, CTA, media, and scene order unchanged.",
+  "changed_element": "the first sentence of the caption",
+  "held_fixed": [
+   "CTA label (\"Open the starter exercise\")",
+   "media type (video)",
+   "scene order and timing",
+   "remaining caption sentences (\"Pick the best output, then ship. Review your agent's work, faster. Review demos, not diffs.\")",
+   "offer terms",
+   "ad_135 in scope_1184"
+  ],
+  "success_rule": "cost_per_outcome on first_submitted_review_of_passing_agent_change is lower for the treatment than for the control at statistical significance (p < 0.05).",
+  "guardrail": "first_exercise_test_failure_rate <= 12% for the treatment arm.",
+  "citations": [
+   {
+    "source_id": "delivery_2106",
+    "supports": "Reference extract confirms ad_135 copy and CTA; outcome metrics are landing_engaged_session / landing_page_session, not the client's primary metric, so benchmark is not usable."
+   },
+   {
+    "source_id": "outcome-report_4424",
+    "supports": "Confirms outcome is landing_engaged_session (168), not first_submitted_review_of_passing_agent_change."
+   },
+   {
+    "source_id": "outcome-report_4425",
+    "supports": "Confirms outcome is landing_page_session (3096), not the client's primary metric."
+   },
+   {
+    "source_id": "ad_135",
+    "supports": "Candidate evidence: 76 outcomes at $5.60 each; failure rate 10.00%; eligible."
+   },
+   {
+    "source_id": "ad_136",
+    "supports": "Candidate evidence: 60 outcomes at $7.09 each; failure rate 9.80%; eligible."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.78,
+  "input_tokens": 1484,
+  "output_tokens": 697,
+  "thinking_tokens": 0,
+  "total_tokens": 2181,
+  "attempts": 1,
+  "media": "",
+  "key": "99ce09bf537fdf04df132573",
+  "ts": "2026-12-13T08:29:29Z"
+ }
+}

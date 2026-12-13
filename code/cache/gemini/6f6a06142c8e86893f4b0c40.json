@@ -1,0 +1,58 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_68",
+    "element": "copy \u2014 weekend retailer availability framing",
+    "proposed_change": "Keep as-is. Copy 'Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.' satisfies the weekend retailer availability multipack video theme requirement.",
+    "reference": "ad_68 copy; verified_pass observation 0.00\u20136.02s",
+    "source_id": "ad_68",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_68 passes theme_match 'weekend retailer availability multipack video' (verified_pass). ad_67 failed the same check. ad_68 is the only eligible candidate and meets the secondary limit (6.00% \u2264 8%)."
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "element": "CTA",
+    "proposed_change": "Keep 'Learn more' CTA visible. No evidence in the brief that an alternative CTA outperforms it.",
+    "reference": "ad_68 CTA field",
+    "source_id": "ad_68",
+    "support": "hypothesis",
+    "support_note": "No completed comparison of CTA variants exists in the brief. A test would be needed to establish whether a different CTA improves cost_per_outcome."
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "element": "video \u2014 retailer availability before festive montage",
+    "proposed_change": "Keep retailer availability messaging first in the video sequence. The copy already leads with 'Picking up drinks for the weekend?' before any visual montage, and the verified_pass confirms the creative meets the theme requirement in its current order.",
+    "reference": "ad_68 verified_pass observation 0.00\u20136.02s; copy order",
+    "source_id": "ad_68",
+    "support": "established",
+    "support_note": "The current creative order (retailer availability copy first) already passes the theme_match rule. No evidence suggests reordering would improve the primary metric; the existing order is compliant and performing at $4.60/outcome."
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "element": "copy \u2014 holiday framing",
+    "proposed_change": "Do not fund. Copy 'Getting together over the holidays?' references 'holidays' not 'weekend' and frames show holiday-themed reindeer and Christmas decorations, failing the placement creative rule.",
+    "reference": "ad_67 verified_fail observation 0.00\u20136.02s",
+    "source_id": "ad_67",
+    "support": "established",
+    "support_note": "Side-by-side comparison explicitly failed ad_67 on theme_match. Creative rule is a hard gate; no performance data can override it."
+   }
+  ],
+  "proposed_test": null,
+  "answer_note": "Fund ad_68 in scope_1151 at the fixed $145 allocation. It is the only eligible creative: it passes the 'weekend retailer availability multipack video' theme rule (verified_pass, 0.00\u20136.02s), delivers 119 outcomes at $4.60 each, and holds stock_related_cancellation_rate at 6.00% (within the 8% limit). Keep visible: (1) the weekend retailer availability copy ('Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.'), (2) the 'Learn more' CTA, and (3) the video's current sequence placing retailer availability messaging before any montage. Retailer availability should appear before the festive montage \u2014 it already does in ad_68, and this ordering is what satisfies the theme_match rule. No test is proposed because ad_68 is the sole eligible candidate and the brief contains no second arm to compare against."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.55,
+  "input_tokens": 1132,
+  "output_tokens": 914,
+  "thinking_tokens": 0,
+  "total_tokens": 2046,
+  "attempts": 1,
+  "media": "",
+  "key": "6f6a06142c8e86893f4b0c40",
+  "ts": "2026-12-13T08:28:12Z"
+ }
+}

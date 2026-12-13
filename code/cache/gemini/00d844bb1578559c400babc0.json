@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep the current $80/$60 split; ad_24 delivers outcomes at $5.60 vs ad_25 at $8.00, but no completed comparison isolates whether finance-specific examples drive the gap. Once the pending test is approved, run the single-element comparison below to answer the draft creative question.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The observed cost-per-outcome difference between ad_24 and ad_25 is a whole-version comparison that bundles copy, audience framing, and guide edition together; it cannot isolate the effect of finance-specific examples alone.",
+  "control": "ad_24 as currently running: copy \"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\" CTA \"Download\" media image.",
+  "treatment": "ad_24 with the first sentence of the copy replaced: \"Building APIs in financial services? Download Postman's platform engineering guide for ways to improve API ownership and governance.\" CTA \"Download\" and media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (\"Download\")",
+   "media image",
+   "second sentence of the copy (\"Download Postman's platform engineering guide for ways to improve API ownership and governance.\")",
+   "guide offered (platform engineering guide)",
+   "scope_1400 audience",
+   "daily budget cap ($140 shared)"
+  ],
+  "success_rule": "cost_per_outcome on unique_confirmed_intended_guide_download for the treatment must be at or below $5.60 (the control's current rate) to justify switching.",
+  "guardrail": "failed_guide_delivery_rate must remain at or below 8% for the treatment variant.",
+  "citations": [
+   {
+    "source_id": "ad_24",
+    "supports": "Control copy, CTA, and media; current $5.60 cost-per-outcome baseline."
+   },
+   {
+    "source_id": "ad_25",
+    "supports": "Finance-specific framing exists in a different ad but is a full-version comparison, not an isolated element test."
+   },
+   {
+    "source_id": "TRUST CHECK",
+    "supports": "No completed comparison in the brief; the creative question remains unsettled."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.52,
+  "input_tokens": 1386,
+  "output_tokens": 488,
+  "thinking_tokens": 0,
+  "total_tokens": 1874,
+  "attempts": 1,
+  "media": "",
+  "key": "00d844bb1578559c400babc0",
+  "ts": "2026-12-13T08:30:16Z"
+ }
+}

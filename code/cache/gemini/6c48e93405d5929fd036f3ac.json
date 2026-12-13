@@ -1,0 +1,40 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_166",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Keep the added opening line \"Check participating retailers for the featured multipack before the holidays.\" before the existing body copy. This edit drove a 39% lower cost_per_outcome ($3.98 vs $6.54) with 64% more outcomes (161 vs 98) at identical spend ($641.41).",
+    "reference": "ab-test_561: arm_02 (ad_166) achieved $3.98/outcome on 161 outcomes vs arm_01 (ad_67) at $6.54/outcome on 98 outcomes, same spend $641.41.",
+    "source_id": "ab-test_561",
+    "support": "hypothesis",
+    "support_note": "The primary metric (cost_per_outcome) strongly favors ad_166, but the secondary limit (stock_related_cancellation_rate \u2264 8%) is pending for ad_166 at cutoff. Cannot mark established until cancellation rate is confirmed \u2264 8%. Test: allow the cancellation data to mature and confirm the rate before applying the edit to the live flight."
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "element": "Ad copy (control \u2014 no opening line)",
+    "proposed_change": "Retire the current control copy as the sole variant. If ad_166's cancellation rate clears the 8% threshold, replace ad_67's copy with ad_166's version (opening line + body). If cancellation rate exceeds 8%, retain ad_67 copy and investigate stock-related fulfillment issues separately.",
+    "reference": "ad_67 copy: \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\" \u2014 no opening line. CPO $6.54 vs $3.98 for ad_166.",
+    "source_id": "ab-test_561",
+    "support": "hypothesis",
+    "support_note": "Same dependency on ad_166's pending stock_related_cancellation_rate. If it clears \u2264 8%, the edit is established; if not, the edit cannot be applied."
+   }
+  ],
+  "proposed_test": null,
+  "answer_note": "The team cannot yet apply the proposed creative edit in Greater London before the next flight. The A/B test (ab-test_561) shows ad_166 (with added opening line \"Check participating retailers for the featured multipack before the holidays.\") dramatically outperforms ad_67 on cost_per_outcome ($3.98 vs $6.54, a 39% improvement), but the secondary metric \u2014 stock_related_cancellation_rate \u2264 8% \u2014 is still pending for ad_166 at the cutoff date. Until that rate is confirmed at or below 8%, the edit cannot be approved. Recommended action: wait for the cancellation data to mature (typically 7\u201314 days post-delivery). If the rate clears, apply ad_166's copy to the Greater London flight immediately. No new test is needed; the existing A/B result is sufficient once the secondary metric resolves."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.61,
+  "input_tokens": 1178,
+  "output_tokens": 757,
+  "thinking_tokens": 0,
+  "total_tokens": 1935,
+  "attempts": 1,
+  "media": "",
+  "key": "6c48e93405d5929fd036f3ac",
+  "ts": "2026-12-13T08:38:36Z"
+ }
+}

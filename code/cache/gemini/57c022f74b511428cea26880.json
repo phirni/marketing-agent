@@ -1,0 +1,52 @@
+{
+ "response": {
+  "test_needed": "optional",
+  "decision_today": "The reference extract (delivery_2321) reports outbound_click, not verified_first_published_working_project, so it is not a usable benchmark for this client's primary metric. ad_113 is the stronger performer at $4.26 per outcome vs $5.57 for ad_114; keep it in scope_1340 and consider a caption-first-sentence test to see if a stronger hook can lower cost further.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract (delivery_2321) measures outbound_click (2112 clicks), which is a different metric from the client's verified_first_published_working_project and cannot serve as a benchmark. The only within-brief comparison is ad_113 ($4.26/outcome) vs ad_114 ($5.57/outcome), both full-version comparisons that support a whole-version difference favoring ad_113 but do not isolate which element drives it.",
+  "control": "ad_113 video with caption first sentence: \"Ready to share your first Lovable project?\"",
+  "treatment": "ad_113 video with caption first sentence changed to: \"Your first Lovable project is one verified workflow away.\"",
+  "changed_element": "the first sentence of the caption",
+  "held_fixed": [
+   "video media",
+   "CTA (None)",
+   "remaining caption copy after the first sentence",
+   "scope_1340",
+   "ad_113 video scenes and timing",
+   "offer terms"
+  ],
+  "success_rule": "cost_per_verified_first_published_working_project drops below $4.26 (ad_113's current rate) with statistical confidence",
+  "guardrail": "post_publish_verification_failure_rate must remain at or below 10%",
+  "citations": [
+   {
+    "source_id": "delivery_2321",
+    "supports": "Reference extract outcome is outbound_click (2112), not verified_first_published_working_project; benchmark not usable for this client's primary metric."
+   },
+   {
+    "source_id": "outcome-report_4875",
+    "supports": "Confirms reporting window 2026-01-01 through 2026-01-07 and that the reported outcome is outbound_click only."
+   },
+   {
+    "source_id": "ad_113",
+    "supports": "Current best performer at $4.26 per outcome; 7.32% post_publish_verification_failure_rate is within the 10% guardrail."
+   },
+   {
+    "source_id": "ad_114",
+    "supports": "Secondary performer at $5.57 per outcome; 6.38% post_publish_verification_failure_rate is within the 10% guardrail."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.65,
+  "input_tokens": 1419,
+  "output_tokens": 594,
+  "thinking_tokens": 0,
+  "total_tokens": 2013,
+  "attempts": 1,
+  "media": "",
+  "key": "57c022f74b511428cea26880",
+  "ts": "2026-12-13T08:38:52Z"
+ }
+}

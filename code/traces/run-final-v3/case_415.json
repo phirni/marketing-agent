@@ -1,0 +1,141 @@
+{
+ "case_id": "case_415",
+ "request": {
+  "case_id": "case_415",
+  "campaign_id": "campaign_15",
+  "question": "Review the A/B report for fulfilled featured multipack orders. Can the team apply the proposed creative edit in Greater London before the next flight? Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_166",
+   "scope_id": "scope_185",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_612"
+   ],
+   "spend": 584.94,
+   "outcome_reports": [
+    "outcome-report_1280"
+   ],
+   "outcomes": 138,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_704"
+   ],
+   "sec": [
+    42,
+    636
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.23592163298799876,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_67",
+   "scope_id": "scope_185",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_611"
+   ],
+   "spend": 584.94,
+   "outcome_reports": [
+    "outcome-report_1278"
+   ],
+   "outcomes": 84,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_703"
+   ],
+   "sec": [
+    42,
+    576
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.14360447225356446,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_68",
+   "scope_id": "scope_186",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_613"
+   ],
+   "spend": 497.22,
+   "outcome_reports": [
+    "outcome-report_1282"
+   ],
+   "outcomes": 168,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_705"
+   ],
+   "sec": [
+    42,
+    642
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3378786050440449,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_68",
+   "scope_id": "scope_186",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_166",
+   "scope_id": "scope_185",
+   "usd": 145.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_166@scope_185: $145 stopped by budget",
+  "ad_67@scope_185: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_415"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_166\", \"element\": \"Opening line in ad copy\", \"proposed_change\": \"Keep the opening line \\\"Check participating retailers for the featured multipack before the holidays.\\\" as the lead sentence. This variant outperformed the control on cost_per_outcome ($4.24 vs $6.96) and had a lower stock_related_cancellation_rate (6.60% vs 7.29%).\", \"reference\": \"ab-test_415: ad_166 (arm_02) delivered 138 outcomes at $4.24 each vs ad_67 (arm_01) at 84 outcomes / $6.96 each, with cancellation rates 6.60% and 7.29% respectively, both within the \\u22648% limit.\", \"source_id\": \"ab-test_415\", \"support\": \"established\", \"support_note\": \"Completed A/B test ab-test_415 changed exactly the opening line. ad_166 won on the primary metric (cost_per_outcome $4.24 vs $6.96, a 39% improvement) and met the secondary limit (6.60% \\u2264 8%). The comparison isolated the copy change with all other elements held fixed.\"}, {\"ad_variant_id\": \"ad_67\", \"element\": \"Opening line in ad copy\", \"proposed_change\": \"Add the opening line \\\"Check participating retailers for the featured multipack before the holidays.\\\" to match ad_166's copy structure, or retire ad_67 in favor of ad_166.\", \"reference\": \"ab-test_415: ad_67 (arm_01) lacked the opening line and produced $6.96/outcome vs ad_166's $4.24/outcome.\", \"source_id\": \"ab-test_415\", \"support\": \"established\", \"support_note\": \"The same completed comparison shows ad_67 underperforms on cost_per_outcome. Since today's allocation is fixed and ad_67 is not currently funded, no budget action is needed; if ad_67 is ever reactivated, the copy edit is supported.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_166\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Check participating retailers for the featured multipack before the holidays.\", \"source_id\": \"ad_166\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"Yes, the team can apply the proposed creative edit in Greater London before the next flight. The completed A/B test (ab-test_415) isolated the addition of the opening line \\\"Check participating retailers for the featured multipack before the holidays.\\\" and showed ad_166 achieving a 39% lower cost_per_outcome ($4.24 vs $6.96) while keeping stock_related_cancellation_rate at 6.60%, well within the \\u22648% secondary limit. The test held audience, platform, placement, delivery dates, media asset, offer, body copy, CTA, and spend fixed, providing a clean causal read. Today's allocation already funds ad_166 at $145 in scope_185, so no budget reallocation is required.\"}}"
+ ]
+}

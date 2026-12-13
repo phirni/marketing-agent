@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The delivery_2331 benchmark is not usable \u2014 it reports outbound_click, not verified_eligible_in_store_purchase, so it cannot serve as a cost-per-outcome reference for this client. ad_72 is the stronger performer at $5.63/outcome vs ad_71's $7.68, but both are eligible and the gap warrants a focused test on ad_72's copy to see if a clearer in-store purchase cue can lower cost further.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The delivery_2331 extract measures outbound_click (1004 clicks / 43,600 impressions), which is a different metric from the client's objective of verified_eligible_in_store_purchase; it provides no usable cost-per-outcome benchmark. The only cross-ad observation is that ad_72 outperforms ad_71 on cost per outcome ($5.63 vs $7.68), but this is a whole-version comparison across different copy, CTA context, and geography (Parbhani vs Nashik), so no single element can be credited.",
+  "control": "ad_72 as it runs today: copy \"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\"; CTA \"Learn more\"; media image.",
+  "treatment": "ad_72 with the first sentence of the copy changed to: \"Near a participating Amul parlour in Parbhani? Show this ad at the counter for your scoops and treats.\" CTA \"Learn more\" and media image remain identical.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn more)",
+   "media image",
+   "target geography (Parbhani)",
+   "campaign code mechanics",
+   "offer terms (no price, quantity, or eligibility changes)"
+  ],
+  "success_rule": "cost_per_outcome on verified_eligible_in_store_purchase drops below $5.63 (the current ad_72 rate) with statistical confidence at the same or lower spend level.",
+  "guardrail": "invalid_campaign_code_rate must remain at or below 10% (current ad_72 rate is 7.50%).",
+  "citations": [
+   {
+    "source_id": "delivery_2331",
+    "supports": "Reference extract confirms ad_72's current copy and CTA; outcome metric is outbound_click (1004 clicks / 43,600 impressions), not verified_eligible_in_store_purchase, making it unusable as a cost-per-outcome benchmark."
+   },
+   {
+    "source_id": "outcome-report_4895",
+    "supports": "Confirms the reporting window (2026-04-15 through 2026-04-21) and that the reported outcome is outbound_click, not the client's target metric."
+   },
+   {
+    "source_id": "ad_72",
+    "supports": "Current best performer at $5.63 per verified eligible in-store purchase with 7.50% invalid campaign code rate; serves as control baseline."
+   },
+   {
+    "source_id": "ad_71",
+    "supports": "Secondary performer at $7.68 per outcome; whole-version comparison only, no single element attributable."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.63,
+  "input_tokens": 1420,
+  "output_tokens": 677,
+  "thinking_tokens": 0,
+  "total_tokens": 2097,
+  "attempts": 1,
+  "media": "",
+  "key": "04f7372c62aecf8ec9af1060",
+  "ts": "2026-12-13T08:39:14Z"
+ }
+}

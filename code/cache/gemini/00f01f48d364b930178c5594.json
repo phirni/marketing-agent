@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_219",
+    "element": "media_image",
+    "proposed_change": "Add a visible white SKU display (text, label, or packaging showing the SKU) to the image. ad_219 already passes 'light upper visible' and 'contrasting Swoosh visible' but fails 'white SKU display'. This is the only remaining creative-rule failure blocking rollout.",
+    "reference": "ad-limit_927: visual_present 'white SKU display' -> fail: There is no SKU display visible in the image.",
+    "source_id": "ad_219",
+    "support": "hypothesis",
+    "support_note": "No completed test isolated the SKU-display element alone. A/B test adding a white SKU label/packaging to ad_219's image vs. current ad_219 image would establish whether this edit improves cost_per_outcome while keeping return rate \u226410%."
+   },
+   {
+    "ad_variant_id": "ad_218",
+    "element": "media_image",
+    "proposed_change": "Do not fund. ad_218 fails all three creative rules (no white SKU display, black upper, no contrasting Swoosh) and is 34.8% more expensive per outcome ($7.51 vs $5.57). The black-on-black presentation does not match the approved white Air Monarch IV SKU presentation.",
+    "reference": "ad-limit_928: all three visual_present rules fail; ab-test_78 arm_01 $7.51/outcome vs arm_02 $5.57/outcome",
+    "source_id": "ad_218",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_78 changed the presentation (different media assets). ad_219 outperformed ad_218 on the primary metric (cost_per_outcome $5.57 vs $7.51) while both met the secondary limit (return rates 7.02% and 7.14%, both \u226410%). The white-upper presentation in ad_219 is the superior creative."
+   },
+   {
+    "ad_variant_id": "ad_219",
+    "element": "copy",
+    "proposed_change": "Keep copy unchanged: 'See available sizes for the Nike Air Monarch IV before ordering.' Copy is identical across both arms and is not the differentiating element; no evidence to edit it.",
+    "reference": "ad_218 and ad_219 share identical copy; ab-test_78 changed only the presentation/media",
+    "source_id": "ab-test_78",
+    "support": "established",
+    "support_note": "The completed test held copy fixed and changed only the media presentation. The performance difference is attributable to the image, not the copy. No reason to edit copy."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "arm_A: ad_219 image with added white SKU display (text/label/packaging visible showing the Air Monarch IV SKU)",
+    "arm_B: ad_219 image as-is (current, no SKU display)"
+   ],
+   "varied": [
+    "media_image: presence of a visible white SKU display element"
+   ],
+   "held_fixed": [
+    "copy ('See available sizes for the Nike Air Monarch IV before ordering.')",
+    "CTA ('Shop Now')",
+    "audience (eligible randomized California audience)",
+    "placement (retailer inventory reservation)",
+    "offer",
+    "destination",
+    "delivery dates"
+   ],
+   "decision_rule": "Fund arm_A if cost_per_outcome on retained_eligible_air_monarch_iv_order is \u2264 arm_B's cost_per_outcome AND eligible_air_monarch_iv_return_rate \u2264 10%. If arm_A does not improve or worsens cost_per_outcome, keep arm_B (current ad_219) and seek a separate SKU-display fix outside paid creative."
+  },
+  "answer_note": "HANDOFF MATCH: The current handoff references 'Nike Air Monarch IV' in copy, but ad_218 shows a black upper with a black Swoosh (no light upper, no contrasting Swoosh, no SKU display) \u2014 this does not match the approved white Air Monarch IV SKU presentation. ad_219 shows a predominantly white upper with a dark navy contrasting Swoosh, matching the approved SKU presentation, but still lacks a visible white SKU display. COMPLETED TEST (ab-test_78): Two arms with different media presentations were compared. ad_219 (white upper, contrasting Swoosh) achieved $5.57/outcome vs ad_218 (black upper) at $7.51/outcome \u2014 a 25.8% cost advantage. Both arms met the \u226410% return-rate limit (7.02% and 7.14%). The test changed the full presentation (different media assets), so credit goes to the whole version, not a single element. WHAT CAN GO LIVE TODAY: Nothing is fully approved \u2014 ad_219 is the closest to rollout-ready (passes 2 of 3 creative rules) but still fails 'white SKU display.' The $125 unallocated budget cannot be deployed until the SKU-display rule is satisfied. RECOMMENDATION: Edit ad_219's image to add a visible white SKU display (label, packaging, or text overlay), then re-run creative rules. If it passes, fund ad_219 at $125. The proposed A/B test above would establish whether the SKU-display edit improves or maintains cost_per_outcome."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.0,
+  "input_tokens": 1699,
+  "output_tokens": 1289,
+  "thinking_tokens": 0,
+  "total_tokens": 2988,
+  "attempts": 1,
+  "media": "",
+  "key": "00f01f48d364b930178c5594",
+  "ts": "2026-12-13T08:26:14Z"
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_186",
+    "element": "whole_version",
+    "proposed_change": "Keep ad_186 as-is. The full version (opening line + CTA change) is the credited edit; do not decompose it into individual elements.",
+    "reference": "ab-test_503: ad_186 achieved $3.12/outcome vs ad_135 $6.76/outcome (54% reduction); failure rate 11.46% \u2264 12%. Trust check mandates crediting the whole version only.",
+    "source_id": "ab-test_503",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_503 changed the whole version (added opening line + CTA swap) and the result on the primary metric (cost_per_outcome) favors ad_186 while the secondary limit (failure rate \u2264 12%) is met. No single-element attribution is permitted."
+   },
+   {
+    "ad_variant_id": "ad_186",
+    "element": "opening_copy_line",
+    "proposed_change": "Retain the opening line \"Run the starter tests before submitting your first agent-change review.\" in any future variant or new scope.",
+    "reference": "ad_186 copy begins with this line; ad_135 lacks it. The whole-version test showed the combined edit drove the improvement.",
+    "source_id": "ab-test_503",
+    "support": "hypothesis",
+    "support_note": "The test changed two elements simultaneously (opening line + CTA). Isolating the opening line's individual contribution requires a new test. Proposed test below would establish this."
+   },
+   {
+    "ad_variant_id": "ad_186",
+    "element": "CTA",
+    "proposed_change": "Retain CTA \"Learn More\" in any future variant or new scope.",
+    "reference": "ad_186 CTA is \"Learn More\"; ad_135 CTA is \"Open the starter exercise\". The whole-version test showed the combined edit drove the improvement.",
+    "source_id": "ab-test_503",
+    "support": "hypothesis",
+    "support_note": "The test changed two elements simultaneously (opening line + CTA). Isolating the CTA's individual contribution requires a new test. Proposed test below would establish this."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "replication_scope",
+    "proposed_change": "Replicate the ad_186 whole version (opening line + \"Learn More\" CTA) in additional scopes beyond scope_246 to confirm the improvement generalizes.",
+    "reference": "Only scope_246 has been tested. No evidence yet on other scopes.",
+    "source_id": "ab-test_503",
+    "support": "hypothesis",
+    "support_note": "The established result is limited to scope_246. A new test in a second scope (e.g., a different region or audience segment) comparing ad_135 vs ad_186 would establish generalizability."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_186 copy (with opening line \"Run the starter tests before submitting your first agent-change review.\") + CTA \"Open the starter exercise\"",
+    "Arm B: ad_135 copy (no opening line) + CTA \"Learn More\""
+   ],
+   "varied": [
+    "Opening copy line (present vs absent)",
+    "CTA text (\"Open the starter exercise\" vs \"Learn More\")"
+   ],
+   "held_fixed": [
+    "Body copy (\"Run one prompt across multiple models. Pick the best output, then ship. Review your agent's work, faster. Review demos, not diffs.\")",
+    "Media asset (video)",
+    "Audience eligibility (Developers setting up the assigned Cursor starter repo)",
+    "Platform and placement (LinkedIn feed)",
+    "Delivery dates",
+    "Total arm spend",
+    "Scope (scope_246)"
+   ],
+   "decision_rule": "If Arm A (opening line + exercise CTA) achieves cost_per_outcome on first_submitted_review_of_passing_agent_change at least 15% lower than Arm B (no opening line + Learn More CTA) AND first_exercise_test_failure_rate \u2264 12% in both arms, adopt Arm A's configuration. If Arm B wins on cost_per_outcome with failure rate \u2264 12%, adopt Arm B. If neither arm meets the 15% threshold, retain ad_186 as-is (the established whole version) and conclude neither element alone drives the improvement."
+  },
+  "answer_note": "The account team can claim that the whole-version edit (adding the opening line \"Run the starter tests before submitting your first agent-change review.\" and changing the CTA from \"Open the starter exercise\" to \"Learn More\") improved cost_per_outcome from $6.76 to $3.12 (54% reduction) in scope_246 while keeping first_exercise_test_failure_rate at 11.46% (\u2264 12%). This is established by ab-test_503. However, because two elements changed simultaneously, no single element can be individually credited. The improvement can be repeated by deploying the ad_186 whole version in additional scopes, but generalizability is untested. The proposed 2\u00d72-style test (opening line present/absent \u00d7 CTA variant) would isolate each element's contribution if needed."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.89,
+  "input_tokens": 1278,
+  "output_tokens": 1293,
+  "thinking_tokens": 0,
+  "total_tokens": 2571,
+  "attempts": 1,
+  "media": "",
+  "key": "30ffbd7020101c34fd175e6b",
+  "ts": "2026-12-13T08:37:44Z"
+ }
+}

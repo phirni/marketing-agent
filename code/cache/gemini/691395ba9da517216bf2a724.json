@@ -1,0 +1,56 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The reference extract (delivery_2248) reports landing-page engagement metrics, not fulfilled first app orders, so it is not a usable benchmark for this client's cost-per-outcome goal. ad_97 is the stronger performer at $5.66 per fulfilled first app order vs. ad_98 at $7.93, and its 8.51% uninstall rate clears the 10% guardrail; keep ad_97 as control and test a sharper first sentence to try to lower cost further.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract (delivery_2248) measures landing_engaged_session and landing_page_session, which do not map to the client's primary metric of fulfilled_first_app_order_from_new_install, so it cannot serve as a benchmark. The only direct evidence is the candidate-level data showing ad_97 outperforms ad_98 on cost per outcome ($5.66 vs. $7.93) with both within the uninstall guardrail.",
+  "control": "ad_97 image ad with copy: \"Looking for early-access drops? Check what's available in the PUMA app before placing your first order.\" CTA \"Install Now\"",
+  "treatment": "ad_97 image ad with first sentence changed to: \"PUMA app members get first look at every drop.\" followed by unchanged remainder: \"Check what's available in the PUMA app before placing your first order.\" CTA \"Install Now\"",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Install Now)",
+   "media image",
+   "second sentence of copy",
+   "ad_97 creative format (image)",
+   "scope_1287 placement",
+   "Install Now CTA"
+  ],
+  "success_rule": "cost_per_outcome on fulfilled_first_app_order_from_new_install drops below $5.66 (ad_97's current rate) with statistical confidence",
+  "guardrail": "seven_day_uninstall_rate must remain at or below 10%",
+  "citations": [
+   {
+    "source_id": "delivery_2248",
+    "supports": "Reference extract uses landing_engaged_session and landing_page_session outcomes, not fulfilled_first_app_order_from_new_install; benchmark not usable for this client's metric"
+   },
+   {
+    "source_id": "outcome-report_4724",
+    "supports": "Confirms the reference extract's outcome is landing_engaged_session (216), not the client's primary metric"
+   },
+   {
+    "source_id": "outcome-report_4725",
+    "supports": "Confirms the reference extract's denominator is landing_page_session (8388), not app installs or fulfilled orders"
+   },
+   {
+    "source_id": "ad_97",
+    "supports": "Current best performer at $5.66 per fulfilled first app order; 8.51% uninstall rate within guardrail"
+   },
+   {
+    "source_id": "ad_98",
+    "supports": "Secondary performer at $7.93 per fulfilled first app order; 7.84% uninstall rate within guardrail"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.07,
+  "input_tokens": 1453,
+  "output_tokens": 619,
+  "thinking_tokens": 0,
+  "total_tokens": 2072,
+  "attempts": 1,
+  "media": "",
+  "key": "691395ba9da517216bf2a724",
+  "ts": "2026-12-13T08:35:17Z"
+ }
+}

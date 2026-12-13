@@ -1,0 +1,145 @@
+{
+ "case_id": "case_89",
+ "request": {
+  "case_id": "case_89",
+  "campaign_id": "campaign_07",
+  "question": "Review the A/B report for retained eligible case orders. Can the team apply the proposed creative edit in Mumbai before the next flight? Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "as_of": "2026-05-16",
+  "decision_deadline": "2026-05-18",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_153",
+   "scope_id": "scope_154",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_565"
+   ],
+   "spend": 686.16,
+   "outcome_reports": [
+    "outcome-report_1186"
+   ],
+   "outcomes": 138,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_655"
+   ],
+   "sec": [
+    null,
+    522
+   ],
+   "sec_status": "pending",
+   "meets_limit": null,
+   "efficiency": 0.20111927247289263,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_33",
+   "scope_id": "scope_154",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_564"
+   ],
+   "spend": 686.16,
+   "outcome_reports": [
+    "outcome-report_1184"
+   ],
+   "outcomes": 84,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_654"
+   ],
+   "sec": [
+    54,
+    618
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1224204267226303,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_34",
+   "scope_id": "scope_155",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_566"
+   ],
+   "spend": 583.26,
+   "outcome_reports": [
+    "outcome-report_1188"
+   ],
+   "outcomes": 168,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_657"
+   ],
+   "sec": [
+    66,
+    708
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2880362102664335,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_153",
+   "scope_id": "scope_154",
+   "why": "secondary metric pending at cutoff"
+  },
+  {
+   "ad_id": "ad_34",
+   "scope_id": "scope_155",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_33",
+   "scope_id": "scope_154",
+   "usd": 150.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_33@scope_154: $150 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_89"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_153\", \"element\": \"ad_copy\", \"proposed_change\": \"Adopt ad_153's copy (adds opening line: \\\"Check your iPhone model before choosing a Stack Leatherette color.\\\") as the new creative for Mumbai before the next flight. Apply only after its eligible_case_return_rate settles <= 10%.\", \"reference\": \"ab-test_89: ad_153 achieved $4.97/outcome vs ad_33's $8.17/outcome (39% lower cost_per_outcome) on identical spend ($686.16) and audience. However, eligible_case_return_rate is pending at cutoff, so the secondary limit (<=10%) is unconfirmed.\", \"source_id\": \"ab-test_89\", \"support\": \"hypothesis\", \"support_note\": \"The completed A/B test changed exactly the ad copy (added opening line) and ad_153 won decisively on the primary metric (cost_per_outcome). But the secondary limit (eligible_case_return_rate <= 10%) is still pending for ad_153, so the recommendation cannot be marked established. A completed return-window measurement for ad_153 is needed to confirm the secondary limit before full rollout.\"}, {\"ad_variant_id\": \"ad_33\", \"element\": \"ad_copy\", \"proposed_change\": \"Retain ad_33 copy as fallback until ad_153's return rate is confirmed. Current copy: \\\"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\\\"\", \"reference\": \"ab-test_89: ad_33 eligible_case_return_rate 54/618 = 8.74% (meets <=10%); $8.17/outcome.\", \"source_id\": \"ab-test_89\", \"support\": \"hypothesis\", \"support_note\": \"ad_33 is the only variant with a confirmed secondary metric (8.74% <= 10%). It remains the safe default on today's fixed allocation ($150) until ad_153's return data clears. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_33\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\", \"source_id\": \"ad_33\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"The A/B test (ab-test_89) shows ad_153's added opening line drove a 39% lower cost_per_outcome ($4.97 vs $8.17) on equal spend. However, ad_153's eligible_case_return_rate is still pending at the 2026-05-16 cutoff, so the secondary limit (<=10%) cannot be verified. The team cannot yet confirm the creative edit is safe to apply in Mumbai before the next flight. Recommendation: wait for ad_153's return-window data to close. If the return rate lands at or below 10%, adopt ad_153's copy. Until then, ad_33 remains the only variant with both metrics confirmed. Today's allocation ($150 on ad_33) is unchanged.\"}}"
+ ]
+}

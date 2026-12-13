@@ -1,0 +1,287 @@
+{
+ "case_id": "case_236",
+ "request": {
+  "case_id": "case_236",
+  "campaign_id": "campaign_03",
+  "question": "Seattle has one pickup slot left. Which existing version can we book under the latest placement approval? Use the clip itself and the video segment report to recommend what to bring into the opening of a later test. Count only first paid app orders from attributed installs once a participating store fulfills them.",
+  "as_of": "2026-06-04",
+  "decision_deadline": "2026-06-06",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_12",
+   "scope_id": "scope_1179",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": "ad-limit_629",
+   "pair_cap": 130.0,
+   "deliveries": [
+    "delivery_2098"
+   ],
+   "spend": 666.32,
+   "outcome_reports": [
+    "outcome-report_4408"
+   ],
+   "outcomes": 104,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2147"
+   ],
+   "sec": [
+    24,
+    368
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.15608116220434626,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_13",
+   "scope_id": "scope_1179",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": "ad-limit_626",
+   "pair_cap": 105.0,
+   "deliveries": [
+    "delivery_2097"
+   ],
+   "spend": 666.32,
+   "outcome_reports": [
+    "outcome-report_4406"
+   ],
+   "outcomes": 104,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2146"
+   ],
+   "sec": [
+    32,
+    408
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.15608116220434626,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_146",
+   "scope_id": "scope_1180",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2099"
+   ],
+   "spend": 753.52,
+   "outcome_reports": [
+    "outcome-report_4410"
+   ],
+   "outcomes": 152,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2148"
+   ],
+   "sec": [
+    55,
+    750
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.20171992780549952,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_12",
+   "scope_id": "scope_1179",
+   "why": "creative rule fails: media_type 'mobile video' -> fail (served media is text_only); visual_present 'working pickup-time choice visible in the video itself' -> fail (Media is text only; no video or visual showing a working pickup-time choice in the app interface.); cta_equals 'destination unchanged' -> fail (served CTA i"
+  },
+  {
+   "ad_id": "ad_13",
+   "scope_id": "scope_1179",
+   "why": "creative rule fails: text_anywhere 'caption unchanged' -> fail (The ad copy text 'On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.' does not appear on screen; instead, different text like 'Coffee break? We've got you.' is shown. (frames checked 0.00-10.01s)); cta_equals 'de"
+  },
+  {
+   "ad_id": "ad_146",
+   "scope_id": "scope_1180",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [],
+ "unallocated": 130.0,
+ "blockers": [],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {
+  "ad_12@scope_1179": {
+   "status": "verified_fail",
+   "window": null,
+   "checks": [
+    {
+     "source": "ad-limit_629",
+     "rule": "Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.",
+     "check": {
+      "id": "c1",
+      "kind": "media_type",
+      "target": "mobile video",
+      "window": "played",
+      "value": "video"
+     },
+     "result": "fail",
+     "evidence": "served media is text_only",
+     "method": "python"
+    },
+    {
+     "source": "ad-limit_629",
+     "rule": "Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.",
+     "check": {
+      "id": "c2",
+      "kind": "text_anywhere",
+      "target": "app order-ahead message",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "Ad copy states 'Order in the Starbucks app and choose a pickup time at a participating store.'",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_629",
+     "rule": "Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.",
+     "check": {
+      "id": "c3",
+      "kind": "visual_present",
+      "target": "working pickup-time choice visible in the video itself",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "Media is text only; no video or visual showing a working pickup-time choice in the app interface.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_629",
+     "rule": "Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.",
+     "check": {
+      "id": "c4",
+      "kind": "text_anywhere",
+      "target": "caption unchanged",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The ad copy reads exactly: 'On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.' with no alterations.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_629",
+     "rule": "Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.",
+     "check": {
+      "id": "c5",
+      "kind": "cta_equals",
+      "target": "destination unchanged",
+      "window": "played",
+      "value": null
+     },
+     "result": "fail",
+     "evidence": "served CTA is 'Install Now'",
+     "method": "python"
+    }
+   ]
+  },
+  "ad_13@scope_1179": {
+   "status": "verified_fail",
+   "window": [
+    0.0,
+    10.005
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_626",
+     "rule": "Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.",
+     "check": {
+      "id": "c1",
+      "kind": "media_type",
+      "target": "mobile video",
+      "window": "played",
+      "value": "video"
+     },
+     "result": "pass",
+     "evidence": "served media is video",
+     "method": "python"
+    },
+    {
+     "source": "ad-limit_626",
+     "rule": "Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.",
+     "check": {
+      "id": "c2",
+      "kind": "text_anywhere",
+      "target": "app order-ahead message",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The on-screen text 'Order ahead in the app' is clearly visible from 2.50s to 4.00s. at 2.50-4.00s",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_626",
+     "rule": "Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.",
+     "check": {
+      "id": "c3",
+      "kind": "visual_present",
+      "target": "working pickup-time choice visible in the video itself",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "A visual UI element showing a 'Pickup time' selector with options like 'ASAP in 3-6 mins' and specific time slots is visible from 5.00s to 7.00s. at 5.00-7.00s",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_626",
+     "rule": "Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.",
+     "check": {
+      "id": "c4",
+      "kind": "text_anywhere",
+      "target": "caption unchanged",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The ad copy text 'On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.' does not appear on screen; instead, different text like 'Coffee break? We've got you.' is shown. (frames checked 0.00-10.01s)",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_626",
+     "rule": "Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.",
+     "check": {
+      "id": "c5",
+      "kind": "cta_equals",
+      "target": "destination unchanged",
+      "window": "played",
+      "value": null
+     },
+     "result": "fail",
+     "evidence": "served CTA is 'Install Now'",
+     "method": "python"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_12\", \"B: ad_12 with what to bring into the opening of a later\"], \"varied\": [\"what to bring into the opening of a later\"], \"held_fixed\": [\"audience\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per first fulfilled attributed app order falls and seven day uninstall rate stays <= 10%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Neither ad_12 nor ad_13 passes the latest placement approval (ad-limit_629 / ad-limit_626), so neither can be booked into the remaining Seattle pickup slot today. Launch a new test that carries ad_13's video format\\u2014specifically the pickup-time UI visual (5.0\\u20137.0 s) into the opening\\u2014paired with compliant on-screen caption text, to validate whether the format insight holds on cost_per_outcome before committing the $130 unallocated budget.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. Both ads share identical outcome counts (104 outcomes on $666.32, $6.41 each), so no performance difference between text-only and video can be inferred. The only actionable signal is qualitative: ad_13's video segment report shows the pickup-time UI visual (5.0\\u20137.0 s) retains 74% of viewers (4,990 of 6,772) and generates 244 CTA clicks\\u2014the highest per-second click rate\\u2014suggesting the visual is the engagement driver worth carrying forward.\", \"control\": \"ad_12: text-only ad with copy 'On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.' and CTA 'Install Now'.\", \"treatment\": \"Same ad_12 copy and CTA, but served as a mobile video whose opening frame (0.0\\u20133.0 s) shows the Starbucks app pickup-time selector UI (options like 'ASAP in 3\\u20136 mins' and specific time slots) with the on-screen caption 'On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.' displayed throughout. Remaining video segments follow ad_13's structure.\", \"changed_element\": \"the first sentence of the copy \\u2014 specifically, the opening visual treatment: the video opens with the pickup-time selector UI and the full ad copy rendered as on-screen caption from 0.0 s, replacing ad_12's text-only format and replacing ad_13's mismatched opening caption ('Coffee break? We've got you.').\", \"held_fixed\": [\"ad copy text (full sentence)\", \"CTA label 'Install Now'\", \"offer terms (participating store, pickup time, app order)\", \"measurement: first_fulfilled_attributed_app_order\"], \"success_rule\": \"cost_per_outcome on first_fulfilled_attributed_app_order is at or below $6.41 (the rate both candidates achieved in scope_1179).\", \"guardrail\": \"seven_day_uninstall_rate <= 10%.\", \"citations\": [{\"source_id\": \"ad_13\", \"supports\": \"Video segment 4.00\\u20137.80 s retains 74% of viewers and drives 244 CTA clicks (highest per-second rate), identifying the pickup-time UI visual as the key engagement moment to carry into the opening.\"}, {\"source_id\": \"ad_13\", \"supports\": \"ad-limit_626 confirms the pickup-time selector UI is visible 5.0\\u20137.0 s and the app order-ahead message is visible 2.5\\u20134.0 s, proving the video format can satisfy visual_present and text_anywhere rules when caption matches.\"}, {\"source_id\": \"ad_12\", \"supports\": \"ad-limit_629 confirms text-only format fails media_type and visual_present rules, establishing that a video treatment is required for placement approval.\"}, {\"source_id\": \"ad_13\", \"supports\": \"ad-limit_626 caption mismatch ('Coffee break? We've got you.' vs. required copy) is the sole remaining creative-rule failure to fix in the new treatment.\"}]}, \"violations\": [\"No supplied ad clears the placement (ad_12 fails it). Describe the control as a cleared version that must exist before the test runs.\"]}, {\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Neither ad_12 nor ad_13 clears the placement approval (ad_12 fails media_type, visual_present, and cta_equals; ad_13 fails caption and cta_equals), so a compliant version must be produced before any test runs. Once a cleared ad exists, the video-segment data from ad_13 suggests the pickup-time UI reveal at 5.0\\u20137.0s is the strongest moment to bring into the opening of a later test.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The video-segment report for ad_13 shows the highest CTA-click density during 4.00\\u20137.80s (244 clicks on 1,782 plays, ~13.7%), which overlaps the pickup-time selector visual at 5.0\\u20137.0s, but this is within-ad segment data, not a controlled comparison between versions.\", \"control\": \"A new ad that passes all placement rules (ad-limit_626): mobile video format, on-screen app order-ahead message, working pickup-time choice visible in the video, caption matching the ad copy exactly, and CTA matching the approved destination. This ad must be produced and verified before the test runs; it does not yet exist.\", \"treatment\": \"Same compliant ad as control, with one change: the opening 0\\u20133s shows the pickup-time selector UI (the 'Pickup time' screen with 'ASAP in 3-6 mins' and time slots) instead of whatever currently opens the video, moving the strongest visual moment from mid-video to the first frame.\", \"changed_element\": \"the first sentence of the copy\", \"held_fixed\": [\"CTA label and destination\", \"ad copy text (all sentences after the first)\", \"video length and total duration\", \"media type (mobile video)\", \"offer terms (participating store, pickup time, app order)\"], \"success_rule\": \"cost_per_outcome on first_fulfilled_attributed_app_order is lower for the treatment than for the control at statistical significance (p < 0.05).\", \"guardrail\": \"seven_day_uninstall_rate for the treatment must remain at or below 10%.\", \"citations\": [{\"source_id\": \"video-segment_451\", \"supports\": \"4.00\\u20137.80s segment has the highest CTA-click density (244 clicks on 1,782 plays), overlapping the pickup-time UI visual at 5.0\\u20137.0s.\"}, {\"source_id\": \"ad_13\", \"supports\": \"ad_13 passes media_type, app order-ahead message, and visual_present rules but fails caption and cta_equals; its video content provides the segment data used to identify the strongest visual moment.\"}, {\"source_id\": \"ad_12\", \"supports\": \"ad_12 fails media_type, visual_present, and cta_equals rules, confirming it cannot serve as a compliant control.\"}, {\"source_id\": \"ad-limit_626\", \"supports\": \"Defines the placement rules (media_type, text_anywhere, visual_present, caption, cta_equals) that any new ad must satisfy before testing.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

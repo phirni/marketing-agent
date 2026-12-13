@@ -1,0 +1,182 @@
+{
+ "case_id": "case_452",
+ "request": {
+  "case_id": "case_452",
+  "campaign_id": "campaign_16",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would showing the correct parlour name first reduce location errors? Placement approval requires the shipped creative to use Parbhani participating parlour wording and storefront creative. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-21",
+  "decision_deadline": "2026-05-23",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_71",
+   "scope_id": "scope_1296",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2259"
+   ],
+   "spend": 488.52,
+   "outcome_reports": [
+    "outcome-report_4747"
+   ],
+   "outcomes": 96,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2284"
+   ],
+   "sec": [
+    24,
+    312
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.19651191353475805,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_1297",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2260"
+   ],
+   "spend": 488.52,
+   "outcome_reports": [
+    "outcome-report_4749"
+   ],
+   "outcomes": 96,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2285"
+   ],
+   "sec": [
+    24,
+    300
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.19651191353475805,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_73",
+   "scope_id": "scope_1298",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2261"
+   ],
+   "spend": 565.98,
+   "outcome_reports": [
+    "outcome-report_4751"
+   ],
+   "outcomes": 132,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2286"
+   ],
+   "sec": [
+    54,
+    756
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2332237888264603,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_71",
+   "scope_id": "scope_1296",
+   "why": "creative rule fails: theme_match 'Parbhani participating parlour wording and storefront creative' -> fail (The copy and the address on the image ('WALUJ MAHANAGAR, MAHARASHTRA-431136') refer to Nashik, not Parbhani. (side-by-side comparison))"
+  },
+  {
+   "ad_id": "ad_73",
+   "scope_id": "scope_1298",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_1297",
+   "usd": 150.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_72@scope_1297: $150 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {
+  "ad_71@scope_1296": {
+   "status": "verified_fail",
+   "window": null,
+   "checks": [
+    {
+     "source": "case_452",
+     "rule": "The shipped creative must use Parbhani participating parlour wording and storefront creative.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "Parbhani participating parlour wording and storefront creative",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The copy and the address on the image ('WALUJ MAHANAGAR, MAHARASHTRA-431136') refer to Nashik, not Parbhani. (side-by-side comparison)",
+     "method": "gemini:C"
+    }
+   ]
+  },
+  "ad_72@scope_1297": {
+   "status": "verified_pass",
+   "window": null,
+   "checks": [
+    {
+     "source": "case_452",
+     "rule": "The shipped creative must use Parbhani participating parlour wording and storefront creative.",
+     "check": {
+      "id": "c1",
+      "kind": "theme_match",
+      "target": "Parbhani participating parlour wording and storefront creative",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The copy mentions 'Parbhani' and the image text explicitly states 'AMUL PARLOUR NOW OPEN AT ... PARBHANI, MAHARASHTRA'. (side-by-side comparison)",
+     "method": "gemini:C"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_72\", \"element\": \"copy \\u2014 location name\", \"proposed_change\": \"Keep 'Parbhani' as the first location word in the copy. Current copy 'Near a participating Amul parlour in Parbhani?' already leads with the correct city; do not move it later in the sentence.\", \"reference\": \"Creative observation confirms copy mentions 'Parbhani' and passes theme_match.\", \"source_id\": \"case_452\", \"support\": \"hypothesis\", \"support_note\": \"Side-by-side comparison in the brief shows ad_72 passes theme_match for 'Parbhani participating parlour wording and storefront creative' while ad_71 fails on the same rule. The completed comparison changed exactly the location element (Nashik vs Parbhani) and the result supports keeping Parbhani-first copy. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_72\", \"element\": \"media image \\u2014 storefront text\", \"proposed_change\": \"Keep the image with visible text 'AMUL PARLOUR NOW OPEN AT ... PARBHANI, MAHARASHTRA'. Do not swap to a generic or non-Parbhani storefront image.\", \"reference\": \"Creative observation confirms image text explicitly states Parbhani location.\", \"source_id\": \"case_452\", \"support\": \"hypothesis\", \"support_note\": \"Side-by-side comparison verified ad_72's image passes the storefront-creative rule; ad_71's image fails because it shows 'WALUJ MAHANAGAR, MAHARASHTRA-431136' (Nashik). The comparison changed exactly the image element and confirms Parbhani storefront imagery is required. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_71\", \"element\": \"copy \\u2014 location name\", \"proposed_change\": \"Retire ad_71. Its copy 'In Panchvati, Nashik? Visit the Amul Scooping Parlour\\u2026' references Nashik, not Parbhani, and cannot be approved under the placement rule.\", \"reference\": \"Creative observation: theme_match fail \\u2014 copy and image address refer to Nashik.\", \"source_id\": \"case_452\", \"support\": \"hypothesis\", \"support_note\": \"Completed side-by-side comparison changed the location element and confirmed ad_71 fails the creative rule. No edit can bring it into compliance without replacing both copy and image entirely, at which point it is a new ad. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_72\", \"element\": \"Parbhani participating parlour wording and storefront creative\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"The copy mentions 'Parbhani' and the image text explicitly states 'AMUL PARLOUR NOW OPEN AT ... PARBHANI, MAHARASHTRA'. \", \"source_id\": \"case_452\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [], \"answer_note\": \"Only ad_72 is eligible under the placement review; ad_71 is excluded because its copy and image reference Nashik, not Parbhani. Keep ad_72's Parbhani-first copy and Parbhani storefront image exactly as they are \\u2014 both elements are verified to pass the creative rule. Regarding whether showing the correct parlour name first reduces location errors: the brief contains no completed comparison that varied word order within a compliant ad, so this is a hypothesis. The proposed test above would establish whether brand-first copy lowers cost_per_outcome (a proxy for fewer location errors) while keeping invalid_campaign_code_rate \\u2264 10%. Today's $150 allocation to ad_72 in scope_1297 is unchanged.\"}}"
+ ]
+}

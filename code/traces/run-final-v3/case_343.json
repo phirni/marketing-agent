@@ -1,0 +1,190 @@
+{
+ "case_id": "case_343",
+ "request": {
+  "case_id": "case_343",
+  "campaign_id": "campaign_18",
+  "question": "Amazon Grocery wants the bigger contribution from its next Atlanta first-order placement. Check the signed per-basket contribution and the per-order offer credit as well as the approved substitution rate. Count one paid and fulfilled first grocery order per eligible customer. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-07-03",
+  "decision_deadline": "2026-07-07",
+  "budget_usd": "160",
+  "objective": "net_value",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "0.80",
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "blocks",
+ "value_terms": {
+  "ad_81": 6.1,
+  "ad_82": 9.4
+ },
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": {
+  "naive_per_dollar_block": {
+   "ad_id": "ad_82",
+   "scope_id": "scope_500",
+   "price": 160.0,
+   "projected_outcomes": 29,
+   "objective_value": 89.39999999999998,
+   "per_dollar_hist": 0.6116186460529398,
+   "fits_budget": true
+  },
+  "optimizer": [
+   {
+    "ad_id": "ad_81",
+    "scope_id": "scope_500",
+    "price": 160.0,
+    "projected_outcomes": 41,
+    "objective_value": 57.29999999999998,
+    "per_dollar_hist": 0.3656594050128836,
+    "fits_budget": true
+   },
+   {
+    "ad_id": "ad_82",
+    "scope_id": "scope_500",
+    "price": 160.0,
+    "projected_outcomes": 29,
+    "objective_value": 89.39999999999998,
+    "per_dollar_hist": 0.6116186460529398,
+    "fits_budget": true
+   }
+  ]
+ },
+ "candidates": [
+  {
+   "ad_id": "ad_81",
+   "scope_id": "scope_500",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": "ad-limit_755",
+   "pair_cap": 160.0,
+   "deliveries": [
+    "delivery_1075"
+   ],
+   "spend": 683.04,
+   "outcome_reports": [
+    "outcome-report_2230"
+   ],
+   "outcomes": 176,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1144"
+   ],
+   "sec": [
+    52,
+    650
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3656594050128836,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_82",
+   "scope_id": "scope_500",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": "ad-limit_757",
+   "pair_cap": 160.0,
+   "deliveries": [
+    "delivery_1076"
+   ],
+   "spend": 683.04,
+   "outcome_reports": [
+    "outcome-report_2232"
+   ],
+   "outcomes": 128,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1145"
+   ],
+   "sec": [
+    48,
+    664
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.6116186460529398,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_81",
+   "scope_id": "scope_501",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1077"
+   ],
+   "spend": 683.04,
+   "outcome_reports": [
+    "outcome-report_2235"
+   ],
+   "outcomes": 216,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1146"
+   ],
+   "sec": [
+    56,
+    768
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.6760365425158117,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_81",
+   "scope_id": "scope_501",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_82",
+   "scope_id": "scope_500",
+   "usd": 160.0,
+   "reason": "signed indivisible block",
+   "projected": {
+    "outcomes": 29,
+    "value": 89.39999999999998
+   }
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [],
+ "alternatives": [
+  {
+   "ad_id": "ad_81",
+   "scope_id": "scope_500",
+   "price": 160.0,
+   "projected_outcomes": 41,
+   "objective_value": 57.29999999999998,
+   "per_dollar_hist": 0.3656594050128836,
+   "fits_budget": true
+  },
+  {
+   "ad_id": "ad_82",
+   "scope_id": "scope_500",
+   "price": 160.0,
+   "projected_outcomes": 29,
+   "objective_value": 89.39999999999998,
+   "per_dollar_hist": 0.6116186460529398,
+   "fits_budget": true
+  }
+ ],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}"
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_47",
+    "element": "copy",
+    "proposed_change": "Keep as-is. Copy 'Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.' passes the theme_match rule and delivers $3.88 cost_per_outcome with 6.12% failed_guide_delivery_rate (under 8% limit).",
+    "reference": "ad_47 copy explicitly states 'explore cost and capacity considerations', which matches the required message.",
+    "source_id": "case_267",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_47 passes theme_match while ad_46 fails. ad_47 is the only eligible ad in scope_1194 and meets both the primary metric ($3.88/outcome) and secondary limit (6.12% \u2264 8%)."
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "element": "CTA",
+    "proposed_change": "Keep 'Download' CTA. It aligns with the guide-download objective and the copy's call to 'Download the NVIDIA DGX guide.'",
+    "reference": "ad_47 CTA 'Download' matches the outcome metric (unique_confirmed_ai_factory_guide_download).",
+    "source_id": "case_267",
+    "support": "established",
+    "support_note": "ad_47's Download CTA is consistent with the credited action (confirmed guide download) and the 6.12% failure rate is within the 8% limit, indicating the CTA-to-delivery path works."
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "element": "copy",
+    "proposed_change": "Do not fund. Copy 'systems and infrastructure choices' lacks the required terms 'cost' and 'capacity' and fails the placement creative rule. If revisited, rewrite to include explicit cost/capacity language.",
+    "reference": "theme_match 'cost and capacity sizing guide message' -> fail: The copy mentions 'systems and infrastructure choices' but does not include the specific terms 'cost' or 'capacity'.",
+    "source_id": "case_267",
+    "support": "established",
+    "support_note": "Verified fail on theme_match rule. Ad is ineligible for placement approval regardless of performance metrics."
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "element": "media image / audience visibility",
+    "proposed_change": "No change recommended. The brief contains no evidence that showing the audience more explicitly on the sizing guide image would improve cost_per_outcome or reduce failed_guide_delivery_rate. If desired, test via a dedicated A/B experiment (see proposed_test).",
+    "reference": "No saved creative observation addresses audience visibility in the media image for ad_47.",
+    "source_id": "case_267",
+    "support": "hypothesis",
+    "support_note": "No completed comparison in the brief varied audience visibility. A test would be needed to establish whether more explicit audience depiction improves the primary metric."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_47_current: media image as-is (current creative)",
+    "ad_47_audience_explicit: media image updated to show a more explicit target audience (e.g., infrastructure team members visible in context)"
+   ],
+   "varied": [
+    "media image (audience visibility)"
+   ],
+   "held_fixed": [
+    "copy ('Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.')",
+    "CTA ('Download')",
+    "placement (scope_1194)",
+    "budget allocation"
+   ],
+   "decision_rule": "Fund the arm with lower cost_per_outcome on unique_confirmed_ai_factory_guide_download, provided failed_guide_delivery_rate remains \u2264 8%. If difference is <10% on cost_per_outcome, retain current creative to avoid unnecessary change."
+  },
+  "answer_note": "Fund ad_47 in scope_1194 \u2014 it is the only eligible ad, passing the 'cost and capacity sizing guide message' theme_match rule with copy that explicitly states 'explore cost and capacity considerations.' Keep visible: the full copy referencing cost and capacity, the 'Download' CTA, and the media image. Do not fund ad_46 (fails creative rule). Regarding showing the audience more explicitly on the sizing guide: no evidence in the brief supports or refutes this change; a dedicated A/B test on the media image is proposed to evaluate impact on cost_per_outcome while holding copy, CTA, and placement fixed."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.62,
+  "input_tokens": 1059,
+  "output_tokens": 1096,
+  "thinking_tokens": 0,
+  "total_tokens": 2155,
+  "attempts": 1,
+  "media": "",
+  "key": "303de793a012b45a3bd4f64d",
+  "ts": "2026-12-13T08:30:21Z"
+ }
+}

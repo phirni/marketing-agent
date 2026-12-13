@@ -1,0 +1,64 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_72",
+    "element": "copy \u2014 location name",
+    "proposed_change": "Keep 'Parbhani' as the first location word in the copy. Current copy 'Near a participating Amul parlour in Parbhani?' already leads with the correct city; do not move it later in the sentence.",
+    "reference": "Creative observation confirms copy mentions 'Parbhani' and passes theme_match.",
+    "source_id": "case_452",
+    "support": "established",
+    "support_note": "Side-by-side comparison in the brief shows ad_72 passes theme_match for 'Parbhani participating parlour wording and storefront creative' while ad_71 fails on the same rule. The completed comparison changed exactly the location element (Nashik vs Parbhani) and the result supports keeping Parbhani-first copy."
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "element": "media image \u2014 storefront text",
+    "proposed_change": "Keep the image with visible text 'AMUL PARLOUR NOW OPEN AT ... PARBHANI, MAHARASHTRA'. Do not swap to a generic or non-Parbhani storefront image.",
+    "reference": "Creative observation confirms image text explicitly states Parbhani location.",
+    "source_id": "case_452",
+    "support": "established",
+    "support_note": "Side-by-side comparison verified ad_72's image passes the storefront-creative rule; ad_71's image fails because it shows 'WALUJ MAHANAGAR, MAHARASHTRA-431136' (Nashik). The comparison changed exactly the image element and confirms Parbhani storefront imagery is required."
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "element": "copy \u2014 location name",
+    "proposed_change": "Retire ad_71. Its copy 'In Panchvati, Nashik? Visit the Amul Scooping Parlour\u2026' references Nashik, not Parbhani, and cannot be approved under the placement rule.",
+    "reference": "Creative observation: theme_match fail \u2014 copy and image address refer to Nashik.",
+    "source_id": "case_452",
+    "support": "established",
+    "support_note": "Completed side-by-side comparison changed the location element and confirmed ad_71 fails the creative rule. No edit can bring it into compliance without replacing both copy and image entirely, at which point it is a new ad."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_72 as-is \u2014 copy 'Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.' with Parbhani storefront image.",
+    "Arm B (variant): ad_72 with copy reordered to lead with the brand \u2014 'Amul Scooping Parlour, Parbhani: drop in to see the scoops and treats available in store.' Same Parbhani storefront image, same CTA 'Learn more'."
+   ],
+   "varied": [
+    "Copy word order \u2014 brand-first ('Amul Scooping Parlour, Parbhani') vs location-first ('Near a participating Amul parlour in Parbhani')"
+   ],
+   "held_fixed": [
+    "Media image (Parbhani storefront with 'AMUL PARLOUR NOW OPEN AT \u2026 PARBHANI, MAHARASHTRA')",
+    "CTA ('Learn more')",
+    "Campaign code and landing page",
+    "Placement and audience targeting"
+   ],
+   "decision_rule": "Primary metric: cost_per_outcome on verified_eligible_in_store_purchase. Fund the arm with the lower cost_per_outcome provided its invalid_campaign_code_rate stays \u2264 10%. If both arms meet the secondary limit, select the lower cost_per_outcome; if the difference is < 10%, prefer the control (ad_72 as-is) for simplicity."
+  },
+  "answer_note": "Only ad_72 is eligible under the placement review; ad_71 is excluded because its copy and image reference Nashik, not Parbhani. Keep ad_72's Parbhani-first copy and Parbhani storefront image exactly as they are \u2014 both elements are verified to pass the creative rule. Regarding whether showing the correct parlour name first reduces location errors: the brief contains no completed comparison that varied word order within a compliant ad, so this is a hypothesis. The proposed test above would establish whether brand-first copy lowers cost_per_outcome (a proxy for fewer location errors) while keeping invalid_campaign_code_rate \u2264 10%. Today's $150 allocation to ad_72 in scope_1297 is unchanged."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.55,
+  "input_tokens": 1132,
+  "output_tokens": 1085,
+  "thinking_tokens": 0,
+  "total_tokens": 2217,
+  "attempts": 1,
+  "media": "",
+  "key": "eb6488b0d08ba6d09bf27042",
+  "ts": "2026-12-13T08:36:06Z"
+ }
+}

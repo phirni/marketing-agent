@@ -1,0 +1,60 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Neither ad_206 nor ad_207 clears the placement's creative rules as delivered, so nothing can go live today. A cleared version of ad_206's creative must first pass all three rules (green-sweater shot, no laptop, interview-excerpt theme match) before the proposed test can run. The completed comparison supports a whole-version cost advantage for ad_207's presentation ($11.27 vs $15.26 per outcome), but because the arms differ in CTA, media, and played window, no single element can be credited.",
+  "what_comparison_supports": "The full-version comparison (ab-test_246) shows ad_207's presentation delivered 42 outcomes at $11.27 each versus ad_206's 31 outcomes at $15.26 each, with both arms meeting the \u226412% failure-rate guardrail (8.70% and 8.96%). Because the arms differ in CTA label, media asset, and played window, this supports only a whole-version difference, not any single element's contribution.",
+  "control": "A cleared version of ad_206's creative that passes all three creative rules (green-sweater discussion shot present, no laptop in frame, interview-excerpt / dialogue-teaser theme match) while retaining the copy 'Open the assigned starter repository, run the tests, then submit your first review.', CTA 'Open the starter exercise', video media, same audience, placement, offer, destination, and delivery window. This cleared version must exist and pass creative review before the test runs.",
+  "treatment": "The same cleared ad_206 creative with one change: replace the first sentence of the caption from 'Open the assigned starter repository, run the tests, then submit your first review.' to 'Watch a peer walk through the starter exercise, then run the tests and submit your first review.' This reframes the opening line toward an interview-excerpt / dialogue-teaser theme while preserving the instructional CTA and offer.",
+  "changed_element": "The first sentence of the caption",
+  "held_fixed": [
+   "CTA label 'Open the starter exercise'",
+   "audience",
+   "placement",
+   "offer",
+   "destination",
+   "video media asset",
+   "green-sweater discussion shot (visual_present)",
+   "no laptop in frame (visual_absent)",
+   "delivery window",
+   "eligible randomized cohort"
+  ],
+  "success_rule": "cost_per_outcome on first_submitted_review_of_passing_agent_change is at least 15% lower for the treatment arm than the control arm, with statistical confidence at 95%.",
+  "guardrail": "first_exercise_test_failure_rate \u2264 12% in both arms.",
+  "citations": [
+   {
+    "source_id": "ab-test_246",
+    "supports": "Whole-version comparison: ad_207 arm $11.27/outcome (42 outcomes) vs ad_206 arm $15.26/outcome (31 outcomes); both arms meet \u226412% failure rate; scope is full_version so no single element credited."
+   },
+   {
+    "source_id": "ad_206",
+    "supports": "Control creative fails theme_match rule (copy describes technical task, not interview excerpt); passes green-sweater and no-laptop rules; CTA 'Open the starter exercise'; copy line 'Open the assigned starter repository, run the tests, then submit your first review.'"
+   },
+   {
+    "source_id": "ad_207",
+    "supports": "Fails all three creative rules (dark sweater not green, laptop visible, theme mismatch); CTA 'Sign Up'; same copy as ad_206."
+   },
+   {
+    "source_id": "ad-limit_855",
+    "supports": "ad_206 creative rules: green-sweater pass, no-laptop pass, theme_match fail."
+   },
+   {
+    "source_id": "ad-limit_856",
+    "supports": "ad_207 creative rules: green-sweater fail, laptop-absent fail, theme_match fail."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 6.62,
+  "input_tokens": 2572,
+  "output_tokens": 869,
+  "thinking_tokens": 0,
+  "total_tokens": 3441,
+  "attempts": 1,
+  "media": "",
+  "key": "602fd325a509d7b6656b72d1",
+  "ts": "2026-12-13T08:43:19Z"
+ }
+}

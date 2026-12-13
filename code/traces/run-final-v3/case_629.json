@@ -1,0 +1,109 @@
+{
+ "case_id": "case_629",
+ "request": {
+  "case_id": "case_629",
+  "campaign_id": "campaign_17",
+  "question": "Which additional spend can we actually use for attended eligible Kangoo E-Tech test drives before the next operating cutoff? Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+  "as_of": "2026-04-23",
+  "decision_deadline": "2026-04-27",
+  "budget_usd": "155",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "18"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_75",
+   "scope_id": "scope_1077",
+   "eligible": true,
+   "scope_cap": 120.0,
+   "limit_id": "ad-limit_484",
+   "pair_cap": 0.0,
+   "deliveries": [
+    "delivery_1955"
+   ],
+   "spend": 290.96,
+   "outcome_reports": [
+    "outcome-report_4109"
+   ],
+   "outcomes": 88,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2024"
+   ],
+   "sec": [
+    60,
+    384
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3024470717624416,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_76",
+   "scope_id": "scope_1078",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": "ad-limit_486",
+   "pair_cap": 77.0,
+   "deliveries": [
+    "delivery_1956"
+   ],
+   "spend": 290.96,
+   "outcome_reports": [
+    "outcome-report_4111"
+   ],
+   "outcomes": 64,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2025"
+   ],
+   "sec": [
+    44,
+    292
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.21996150673632117,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_75",
+   "scope_id": "scope_1077",
+   "why": "ad limit ad-limit_484 allows $0"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_76",
+   "scope_id": "scope_1078",
+   "usd": 77.0,
+   "reason": "stopped by ad limit ad-limit_486",
+   "projected": null
+  }
+ ],
+ "unallocated": 78.0,
+ "blockers": [
+  "ad_76@scope_1078: $77 stopped by ad limit ad-limit_486"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}"
+ ]
+}

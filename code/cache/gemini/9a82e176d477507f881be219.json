@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Allocate the $15 unallocated to ad_107 (scope_1429), which leads at $3.62 per outcome vs ad_108's $4.76, bringing ad_107's weekly budget to $95. The draft creative question about showing test mode before the first payment interaction is unsettled; the test below can resolve it once approved.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The current evidence is a whole-version difference between ad_107 and ad_108 on cost_per_outcome ($3.62 vs $4.76), but this does not isolate whether showing test mode earlier in the video causally improves first completed assigned test-mode checkouts.",
+  "control": "ad_107 as it runs today: video copy \"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\" CTA \"Sign Up\".",
+  "treatment": "ad_107 with one change: reorder the video so the test-mode scene (showing the Stripe test-mode toggle or badge) appears before the first payment-interaction scene, rather than after it. The caption first sentence is rewritten to: \"See the Payment Link workflow in test mode before you share your first link.\" CTA, remaining copy, and media type stay identical.",
+  "changed_element": "the order or timing of a scene inside the played window (test-mode scene moved before the first payment-interaction scene)",
+  "held_fixed": [
+   "CTA label (\"Sign Up\")",
+   "media type (video)",
+   "offer terms (test-mode checkout, Payment Link workflow)",
+   "ad_107 copy beyond the reordered scene and caption first sentence",
+   "scope_1429 targeting",
+   "ad_108 budget and creative"
+  ],
+  "success_rule": "Switch to the treatment if cost_per_outcome on first_completed_assigned_test_mode_checkout is lower than ad_107's current $3.62 at statistical significance (p < 0.05).",
+  "guardrail": "live_mode_misrouting_rate must remain \u2264 2%; if it exceeds 2%, do not switch regardless of cost_per_outcome.",
+  "citations": [
+   {
+    "source_id": "ad_107",
+    "supports": "Control ad; current best cost_per_outcome at $3.62; 0% misrouting rate; copy and CTA used as baseline."
+   },
+   {
+    "source_id": "ad_108",
+    "supports": "Comparison ad at $4.76 cost_per_outcome; whole-version difference only, not isolating test-mode timing."
+   },
+   {
+    "source_id": "case_416",
+    "supports": "Request names the creative question (mode shown before first payment interaction), $140 remaining budget, and shared cap history."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.79,
+  "input_tokens": 1513,
+  "output_tokens": 618,
+  "thinking_tokens": 0,
+  "total_tokens": 2131,
+  "attempts": 1,
+  "media": "",
+  "key": "9a82e176d477507f881be219",
+  "ts": "2026-12-13T08:35:09Z"
+ }
+}

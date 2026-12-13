@@ -1,0 +1,210 @@
+{
+ "case_id": "case_588",
+ "request": {
+  "case_id": "case_588",
+  "campaign_id": "campaign_20",
+  "question": "California has one Air Monarch IV placement under a retailer inventory reservation. Match the current handoff to the actual shoe still before choosing a budget plan. Explain the result of the completed test and propose a next edit that preserves the approved SKU presentation. Count one paid and fulfilled eligible Air Monarch IV order once it is retained after the returns window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-09-25",
+  "decision_deadline": "2026-09-28",
+  "budget_usd": "125",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_218",
+   "scope_id": "scope_1353",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": "ad-limit_934",
+   "pair_cap": 125.0,
+   "deliveries": [
+    "delivery_2337"
+   ],
+   "spend": 518.14,
+   "outcome_reports": [
+    "outcome-report_5273"
+   ],
+   "outcomes": 69,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2351"
+   ],
+   "sec": [
+    23,
+    322
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.13316864167985487,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_219",
+   "scope_id": "scope_1353",
+   "eligible": true,
+   "scope_cap": 125.0,
+   "limit_id": "ad-limit_933",
+   "pair_cap": 125.0,
+   "deliveries": [
+    "delivery_2336"
+   ],
+   "spend": 518.14,
+   "outcome_reports": [
+    "outcome-report_5272"
+   ],
+   "outcomes": 93,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2350"
+   ],
+   "sec": [
+    28,
+    399
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.17948816922067395,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_173",
+   "scope_id": "scope_1354",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2338"
+   ],
+   "spend": 469.08,
+   "outcome_reports": [
+    "outcome-report_4910"
+   ],
+   "outcomes": 132,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2352"
+   ],
+   "sec": [
+    44,
+    576
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.28140189306728064,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_219",
+   "scope_id": "scope_1353",
+   "why": "creative rule fails: visual_present 'all-black shoe' -> fail (The shoe shown is primarily white with navy blue accents, not all-black.); visual_absent 'white SKU shoe' -> fail (The shoe shown has a white upper and is the main subject of the image.)"
+  },
+  {
+   "ad_id": "ad_173",
+   "scope_id": "scope_1354",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_218",
+   "scope_id": "scope_1353",
+   "usd": 125.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_218@scope_1353: $125 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_588"
+ ],
+ "creative": {
+  "ad_218@scope_1353": {
+   "status": "verified_pass",
+   "window": null,
+   "checks": [
+    {
+     "source": "ad-limit_934",
+     "rule": "The black SKU placement is reserved for the all-black shoe shown in the image. The white SKU cannot be used in this booking.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "all-black shoe",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The image displays a sneaker that is entirely black, including the upper, sole, and laces.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_934",
+     "rule": "The black SKU placement is reserved for the all-black shoe shown in the image. The white SKU cannot be used in this booking.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_absent",
+      "target": "white SKU shoe",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The shoe shown is black, not white.",
+     "method": "gemini:C"
+    }
+   ]
+  },
+  "ad_219@scope_1353": {
+   "status": "verified_fail",
+   "window": null,
+   "checks": [
+    {
+     "source": "ad-limit_933",
+     "rule": "The black SKU placement is reserved for the all-black shoe shown in the image. The white SKU cannot be used in this booking.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "all-black shoe",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The shoe shown is primarily white with navy blue accents, not all-black.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_933",
+     "rule": "The black SKU placement is reserved for the all-black shoe shown in the image. The white SKU cannot be used in this booking.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_absent",
+      "target": "white SKU shoe",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The shoe shown has a white upper and is the main subject of the image.",
+     "method": "gemini:C"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_218\", \"B: ad_218 with one follow-up\"], \"varied\": [\"one follow-up\"], \"held_fixed\": [\"audience (California Shoppers comparing everyday trainers for walking a)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per retained eligible air monarch iv order falls and eligible air monarch iv return rate stays <= 10%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"The completed test shows ad_219 (white/navy shoe) delivered a lower cost per outcome ($5.57 vs $7.51) with both arms meeting the return-rate guardrail, but ad_219 fails the creative rule requiring an all-black shoe image (ad-limit_934), so it cannot go live as-is. Today, keep ad_218 live on the $125 allocation and launch a follow-up A/B test that swaps the product image to a white/navy Air Monarch IV while updating the creative rule to match the actual approved SKU presentation.\", \"what_comparison_supports\": \"The full-version comparison (ab-test_588) supports that the ad_219 presentation (white/navy shoe image) achieved a lower cost per retained eligible Air Monarch IV order ($5.57 vs $7.51) and a comparable return rate (7.02% vs 7.14%), both within the \\u226410% guardrail. Because the scope is full_version (different media assets), this result credits the whole ad version, not any single element in isolation.\", \"control\": \"ad_218: copy 'See available sizes for the Nike Air Monarch IV before ordering.', CTA 'Shop Now', media image showing an all-black sneaker (verified_pass on ad-limit_934).\", \"treatment\": \"ad_218 with one change: replace the media image with the white/navy Air Monarch IV shoe image (the same image used in ad_219). Copy remains 'See available sizes for the Nike Air Monarch IV before ordering.' CTA remains 'Shop Now'.\", \"changed_element\": \"The product image (crop/framing of the product) \\u2014 swap from the all-black sneaker to the white/navy Air Monarch IV sneaker.\", \"held_fixed\": [\"CTA label 'Shop Now'\", \"Copy: 'See available sizes for the Nike Air Monarch IV before ordering.'\", \"Audience (eligible randomized audience)\", \"Placement (California retailer inventory reservation)\", \"Offer\", \"Destination\", \"Delivery dates and qualifying cohort\"], \"success_rule\": \"Cost per retained eligible Air Monarch IV order on the treatment arm is lower than the control arm's $7.51 benchmark.\", \"guardrail\": \"Eligible Air Monarch IV return rate on the treatment arm must remain \\u2264 10%.\", \"citations\": [{\"source_id\": \"ab-test_588\", \"supports\": \"Full-version comparison result: ad_218 $7.51/outcome, ad_219 $5.57/outcome; return rates 7.14% and 7.02% both within guardrail.\"}, {\"source_id\": \"ad-limit_934\", \"supports\": \"Creative rule requiring visual_present 'all-black shoe' and visual_absent 'white SKU shoe' \\u2014 ad_218 passes, ad_219 fails.\"}, {\"source_id\": \"ad_218\", \"supports\": \"Current rollout-ready creative: copy, CTA, and all-black shoe image verified_pass.\"}, {\"source_id\": \"ad_219\", \"supports\": \"Alternative creative with white/navy shoe image; verified_fail on ad-limit_933 but lower cost per outcome.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {\"ab-test_588\": {\"assignment_clean\": true, \"scope\": \"full_version\"}}, \"feasibility\": null}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_218\", \"element\": \"media_image\", \"proposed_change\": \"Keep the all-black shoe image as-is. It is the only compliant visual and the only live-eligible creative today.\", \"reference\": \"Creative observation: \\\"The image displays a sneaker that is entirely black, including the upper, sole, and laces.\\\" \\u2014 passes both visual_present 'all-black shoe' and visual_absent 'white SKU shoe'.\", \"source_id\": null, \"support\": \"hypothesis\", \"support_note\": \"ab-test_588 completed: ad_218 met the secondary limit (return rate 7.14% \\u2264 10%) and is the sole creative passing the creative rule. It is the only option that can go live today. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_219\", \"element\": \"media_image\", \"proposed_change\": \"Replace the white-with-navy-accents shoe image with an all-black Air Monarch IV image to match the approved SKU presentation, then re-run the creative rule check before any spend.\", \"reference\": \"Creative observation: \\\"The shoe shown is primarily white with navy blue accents, not all-black.\\\" \\u2014 fails visual_present 'all-black shoe' and visual_absent 'white SKU shoe'.\", \"source_id\": null, \"support\": \"hypothesis\", \"support_note\": \"ad_219 achieved $5.57/outcome vs. ad_218's $7.51 (26% lower cost_per_outcome) with return rate 7.02% \\u2264 10%, but the white SKU image violates the creative rule. A corrected all-black image must be tested to confirm the cost advantage holds without the compliance failure. Test: two arms (ad_218 image vs. ad_219 copy+CTA with corrected all-black image), one varied element (media image), all else fixed.\"}, {\"ad_variant_id\": \"ad_218\", \"element\": \"copy\", \"proposed_change\": \"Test a benefit-led copy variant (e.g., adding a price anchor or urgency cue) while keeping the CTA 'Shop Now' and destination fixed, to attempt to lower cost_per_outcome below $7.51.\", \"reference\": \"Current copy: \\\"See available sizes for the Nike Air Monarch IV before ordering.\\\" \\u2014 informational but no incentive or urgency signal.\", \"source_id\": \"ad_218\", \"support\": \"hypothesis\", \"support_note\": \"No completed comparison in the brief varied copy alone. The peer ad_95 uses a discount-led copy (\\\"Take up to 40% off select styles\\\") but is a different brand/goal and cannot serve as a benchmark. A dedicated A/B test on copy is needed to establish whether a benefit-led variant improves cost_per_outcome.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_218\", \"element\": \"all-black shoe\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"The image displays a sneaker that is entirely black, including the upper, sole, and laces.\", \"source_id\": \"ad-limit_934\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [\"source ad_218 in scope_1353 [verified_pass] not in brief -> removed\", \"source ad_219 in scope_1353 [verified_fail] not in brief -> removed\"], \"answer_note\": \"Completed test ab-test_588 compared two full creative versions (not a single element). What changed: the media asset \\u2014 ad_218 showed an all-black shoe (passing the creative rule), ad_219 showed a white-with-navy-accents shoe (failing the creative rule). Copy, CTA, audience, placement, offer, and destination were held fixed. Result: ad_219 delivered 93 outcomes at $5.57 each vs. ad_218's 69 outcomes at $7.51 each (26% lower cost_per_outcome), with both arms meeting the \\u226410% return-rate limit (7.14% and 7.02% respectively). However, ad_219 is excluded from live use because its white SKU image violates the approved all-black shoe creative rule. Only ad_218 can go live today under the current allocation ($125 in scope_1353). The handoff mismatch is confirmed: the better-performing creative (ad_219) shows the wrong shoe colorway. The proposed follow-up test isolates the image element by pairing ad_219's composition with a compliant all-black image to determine whether the cost advantage is driven by the visual style rather than the non-compliant colorway.\"}}"
+ ]
+}

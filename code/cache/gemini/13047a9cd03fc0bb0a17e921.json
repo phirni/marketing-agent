@@ -1,0 +1,77 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_12",
+    "element": "media_format",
+    "proposed_change": "Keep text-only format. In the completed Boston comparison, text-only (ad_12) met the uninstall limit at 4.00% while video (ad_13) missed at 12.00%, despite video's lower cost per outcome ($6 vs $9). Text-only is the only format that passes both metrics in a completed comparison.",
+    "reference": "ab-test_01: arm_02 (ad_12) $9/outcome, uninstall 4.00% (meets \u226410%); arm_01 (ad_13) $6/outcome, uninstall 12.00% (misses \u226410%)",
+    "source_id": "ab-test_01",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_01 changed exactly the media element (video\u2192text) in Boston. Text-only met the secondary limit; video did not. Result directly supports keeping text-only."
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "element": "opening_shot_0-3s",
+    "proposed_change": "Replace the current 0.00\u20133.00s opening shot with a stronger visual hook. This segment retains only 58.5% of viewers (1180\u2192690) and generates just 14 CTA clicks (1.2% of viewers), the weakest engagement of any segment. A more compelling first frame could reduce early drop-off and lift downstream CTA clicks.",
+    "reference": "video-segment_01 0.00-3.00s: plays 1180\u2192690 (41.5% drop), CTA clicks 14",
+    "source_id": "ad_13",
+    "support": "hypothesis",
+    "support_note": "No completed comparison tested a different opening shot. The proposed test below would establish whether a new 0\u20133s hook improves cost_per_outcome while keeping seven_day_uninstall_rate \u226410%."
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "element": "mid_roll_3-4s",
+    "proposed_change": "Keep the 3.00\u20134.00s segment unchanged. It retains 84.1% of viewers (690\u2192580) and produces the highest CTA click count (36 clicks, 5.2% of viewers reaching this point), making it the strongest-performing segment in the video.",
+    "reference": "video-segment_02 3.00-4.00s: plays 690\u2192580, CTA clicks 36",
+    "source_id": "ad_13",
+    "support": "hypothesis",
+    "support_note": "No comparison tested removing or altering this segment. Retention is recommended based on observed segment data; a test would be needed to confirm its causal contribution."
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "element": "copy",
+    "proposed_change": "Keep copy unchanged. The copy \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\" is shared across both ads and both formats. In the completed comparison, copy was held fixed, so no evidence exists to change it. No peer-ad benchmark applies (Dunkin' ad_17 has a different goal and measurement).",
+    "reference": "ab-test_01 held copy fixed; ad_12 copy matches ad_13 copy",
+    "source_id": "ab-test_01",
+    "support": "hypothesis",
+    "support_note": "Copy was never varied in any completed test. A future test varying copy would be needed to establish whether changes improve cost_per_outcome."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_13 video with current opening shot (0.00\u20133.00s unchanged)",
+    "Arm B (treatment): ad_13 video with a new opening shot replacing 0.00\u20133.00s (e.g., a close-up of a barista handing off a branded cup with a bold text overlay), all other segments (3.00\u201310.01s) unchanged"
+   ],
+   "varied": [
+    "Opening shot (0.00\u20133.00s) visual content only"
+   ],
+   "held_fixed": [
+    "Copy: \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\"",
+    "CTA: \"Install Now\"",
+    "Video segments 3.00\u201310.01s",
+    "Audience: new eligible iPhone customers",
+    "Placement: Facebook feed",
+    "Market: Boston (scope_29)",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Run until each arm reaches \u226525 qualifying outcomes or 14 days, whichever comes first. Select the arm with the lower cost_per_outcome on first_fulfilled_attributed_app_order, provided its seven_day_uninstall_rate \u226410.0%. If the new opening shot arm has lower cost_per_outcome but uninstall rate exceeds 10.0%, retain the control. If both arms meet the uninstall limit, pick the lower cost_per_outcome."
+  },
+  "answer_note": "Today's $180 allocation is fixed and cannot be changed: ad_13 in scope_29 receives $110, ad_12 in scope_110 receives $55, $15 unallocated. The pending Seattle text result (ad_12 in scope_29, 9 outcomes at $10.00 each) cannot change today's booking because its seven_day_uninstall_rate is still pending at cutoff, making it ineligible under the \u226410.0% secondary limit; only ad_13 in scope_29 is eligible there (3.33% uninstall, $6.00/outcome). In scope_110, ad_13 is excluded (12.00% uninstall) and ad_12 is the only eligible option (4.00% uninstall, $9.00/outcome). The completed Boston comparison (ab-test_01) established that video drives lower cost_per_outcome ($6 vs $9) but fails the uninstall limit (12.00% vs 4.00%), creating a trade-off: the video is cheaper per outcome but attracts users who uninstall within seven days. The proposed test targets the weakest video segment (0.00\u20133.00s, 41.5% drop-off, only 14 CTA clicks) to see if a stronger opening hook can improve both retention and cost_per_outcome simultaneously."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.78,
+  "input_tokens": 1509,
+  "output_tokens": 1595,
+  "thinking_tokens": 0,
+  "total_tokens": 3104,
+  "attempts": 1,
+  "media": "",
+  "key": "13047a9cd03fc0bb0a17e921",
+  "ts": "2026-12-13T08:44:19Z"
+ }
+}

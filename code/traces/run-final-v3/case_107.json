@@ -1,0 +1,145 @@
+{
+ "case_id": "case_107",
+ "request": {
+  "case_id": "case_107",
+  "campaign_id": "campaign_09",
+  "question": "Samsung has a strong Fold8 challenger result. Decide which version earns the next California booking and which part of the gain can be carried forward. Use the experiment delivery and household eligibility audit to specify any rerun. Count the first paid and fulfilled switcher order still kept after the return window, once per eligible household.",
+  "as_of": "2026-03-27",
+  "decision_deadline": "2026-03-30",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_156",
+   "scope_id": "scope_160",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_574",
+    "delivery_575"
+   ],
+   "spend": 582.48,
+   "outcome_reports": [
+    "outcome-report_1204",
+    "outcome-report_1206"
+   ],
+   "outcomes": 168,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_665",
+    "secondary-report_666"
+   ],
+   "sec": [
+    80,
+    936
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.288421920065925,
+   "notes": [
+    "pooled 2 deliveries"
+   ]
+  },
+  {
+   "ad_id": "ad_41",
+   "scope_id": "scope_160",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_573"
+   ],
+   "spend": 582.48,
+   "outcome_reports": [
+    "outcome-report_1202"
+   ],
+   "outcomes": 80,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_664"
+   ],
+   "sec": [
+    48,
+    552
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1373437714599643,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_42",
+   "scope_id": "scope_161",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_576"
+   ],
+   "spend": 312.72,
+   "outcome_reports": [
+    "outcome-report_1208"
+   ],
+   "outcomes": 156,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_667"
+   ],
+   "sec": [
+    40,
+    465
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.498848810437452,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_42",
+   "scope_id": "scope_161",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_156",
+   "scope_id": "scope_160",
+   "usd": 160.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_156@scope_160: $160 stopped by budget",
+  "ad_41@scope_160: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_107"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_156\", \"B: ad_156 with one creative element (the single change named in the request)\"], \"varied\": [\"one creative element (the single change named in the request)\"], \"held_fixed\": [\"audience (California People switching to Fold8 who want to keep their c)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per retained eligible fold8 switcher order falls and eligible fold8 return rate stays <= 10%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"The completed comparison shows ad_156 at $3.47/outcome vs ad_41 at $7.28/outcome with both return rates under 10%, but the assignment is not clean, so the difference cannot be credited to the caption change. Book ad_156 for the next California slot and run a clean rerun to confirm the whole-version advantage before attributing the gain to the added first sentence.\", \"what_comparison_supports\": \"The comparison supports a whole-version difference between ad_156 and ad_41 (168 vs 80 outcomes at equal spend, both meeting the return-rate guardrail), but because the assignment is not clean, no single element\\u2014including the added first sentence\\u2014can be credited with the gain.\", \"control\": \"ad_156 as it runs today: video with caption \\\"See what happens to your group chats when you switch to the Fold8. Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\\\" CTA \\\"Learn More\\\".\", \"treatment\": \"ad_156 with the first sentence of the caption removed, reverting to the ad_41 caption: \\\"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\\\" CTA \\\"Learn More\\\", same video.\", \"changed_element\": \"The first sentence of the caption (removal of \\\"See what happens to your group chats when you switch to the Fold8.\\\")\", \"held_fixed\": [\"CTA (\\\"Learn More\\\")\", \"Video media\", \"Body copy (second and third sentences of caption)\", \"Offer terms\", \"Market (California)\", \"Channel\", \"Delivery dates\"], \"success_rule\": \"If ad_156 (with first sentence) retains a cost_per_outcome on retained_eligible_fold8_switcher_order at least 30% lower than the treatment (without first sentence) under a clean assignment, the added first sentence is confirmed as a driver of the gain and ad_156 earns the next booking.\", \"guardrail\": \"eligible_fold8_return_rate <= 10% for both arms\", \"citations\": [{\"source_id\": \"ab-test_107\", \"supports\": \"Completed comparison showing ad_156 at $3.47/outcome vs ad_41 at $7.28/outcome; assignment not clean so element-level attribution is blocked.\"}, {\"source_id\": \"ad_156\", \"supports\": \"Current control ad copy and CTA.\"}, {\"source_id\": \"ad_41\", \"supports\": \"Caption without the added first sentence, used as treatment baseline.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {\"ab-test_107\": {\"assignment_clean\": false, \"scope\": \"isolated\"}}, \"feasibility\": null}}"
+ ]
+}

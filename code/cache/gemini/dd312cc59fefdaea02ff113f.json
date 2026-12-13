@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "optional",
+  "decision_today": "Keep ad_97 in scope_1292 at $130 \u2014 it delivers fulfilled first app orders at $5.88 vs ad_98's $8.23 and its 8.51% uninstall rate is within the 10% guardrail. The delivery_2255 report cannot serve as a benchmark because its outcome metric is outbound_click, not fulfilled_first_app_order_from_new_install; if you want to improve ad_97's cost-per-outcome further, a copy test is worth queuing.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract (delivery_2255) reports outbound_click (2,980 clicks / 79,390 impressions), which is not the client's target metric (fulfilled_first_app_order_from_new_install), so it provides no usable benchmark for this objective. The only evidence available is the current in-flight candidate comparison: ad_97 outperforms ad_98 on cost_per_outcome ($5.88 vs $8.23) with both within the uninstall guardrail.",
+  "control": "ad_97 (image): copy \"Looking for early-access drops? Check what's available in the PUMA app before placing your first order.\"; CTA \"Install Now\"; media image.",
+  "treatment": "ad_97 variant (image): copy first sentence changed to \"Get first look at PUMA drops before anyone else.\"; remainder unchanged \u2014 \"Check what's available in the PUMA app before placing your first order.\"; CTA \"Install Now\"; media image.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Install Now)",
+   "media type (image)",
+   "second sentence of copy (Check what's available in the PUMA app before placing your first order.)",
+   "ad placement (scope_1292)",
+   "allocation ($130)"
+  ],
+  "success_rule": "cost_per_outcome on fulfilled_first_app_order_from_new_install drops below $5.88 (the current ad_97 rate) with statistical confidence.",
+  "guardrail": "seven_day_uninstall_rate must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "delivery_2255",
+    "supports": "Reference extract for ad_97; confirms copy and CTA match current rollout; outcome is outbound_click (2,980 clicks / 79,390 impressions), not the client's target metric."
+   },
+   {
+    "source_id": "outcome-report_4739",
+    "supports": "Confirms delivery_2255 outcome is outbound_click (2,980 paid outbound clicks, window 2026-09-10\u20132026-09-16); benchmark not usable for fulfilled_first_app_order_from_new_install."
+   },
+   {
+    "source_id": "ad_97",
+    "supports": "Current best candidate: $5.88 cost_per_outcome, 8.51% seven_day_uninstall_rate, eligible."
+   },
+   {
+    "source_id": "ad_98",
+    "supports": "Comparison candidate: $8.23 cost_per_outcome, 7.84% seven_day_uninstall_rate, eligible but more expensive per outcome."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.94,
+  "input_tokens": 1413,
+  "output_tokens": 791,
+  "thinking_tokens": 0,
+  "total_tokens": 2204,
+  "attempts": 1,
+  "media": "",
+  "key": "dd312cc59fefdaea02ff113f",
+  "ts": "2026-12-13T08:35:56Z"
+ }
+}

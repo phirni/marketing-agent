@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements (ad_58 in scope_311 $45, ad_61 in scope_312 $64) from the $174 total, leaving $65 unallocated. The $48 test slot in US Eastern fits within that balance and is feasible today. Launch the test to compare whether a dual-channel prompt reduces cost per two-channel outcome versus the current single-channel copy.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test will determine whether adding an explicit dual-channel instruction to the workspace prompt lowers cost_per_outcome on first_confirmed_two_channel_cross_post relative to the current ad_58 copy, while keeping the two_channel_publication_failure_rate at or below 12%.",
+  "control": "ad_58 (text only): copy \"Schedule a test post / Open on the calendar\"; CTA \"Schedule a test post\"; no media.",
+  "treatment": "ad_58 variant (text only): copy \"Publish to both channels / Open on the calendar\"; CTA \"Schedule a test post\"; no media. The first sentence changes from \"Schedule a test post\" to \"Publish to both channels\" to explicitly prompt dual-channel publishing.",
+  "changed_element": "The first sentence of the copy",
+  "held_fixed": [
+   "CTA label (\"Schedule a test post\")",
+   "Second sentence of copy (\"Open on the calendar\")",
+   "No media (text only)",
+   "Placement (US Eastern test slot)",
+   "Offer terms"
+  ],
+  "success_rule": "Switch to the treatment if its cost_per_outcome on first_confirmed_two_channel_cross_post is lower than the control's cost_per_outcome, with statistical confidence.",
+  "guardrail": "two_channel_publication_failure_rate must remain at or below 12% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_58 in scope_311",
+    "supports": "Baseline cost_per_outcome of $4.19 and failure rate of 9.43% for the control copy in the eligible placement."
+   },
+   {
+    "source_id": "ad_61 in scope_312",
+    "supports": "Eligible placement with $5.45 cost_per_outcome and 10.00% failure rate, confirming the secondary metric limit is achievable."
+   },
+   {
+    "source_id": "ad_61 in scope_311",
+    "supports": "Excluded due to 14.75% failure rate exceeding the 12% guardrail, reinforcing the need to monitor this metric in any test."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.77,
+  "input_tokens": 1367,
+  "output_tokens": 561,
+  "thinking_tokens": 0,
+  "total_tokens": 1928,
+  "attempts": 1,
+  "media": "",
+  "key": "0a048e4b63b9c8edcda5c587",
+  "ts": "2026-12-13T08:26:52Z"
+ }
+}

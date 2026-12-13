@@ -1,0 +1,145 @@
+{
+ "case_id": "case_195",
+ "request": {
+  "case_id": "case_195",
+  "campaign_id": "campaign_27",
+  "question": "How should we split $160 across the two approved markets for retained orders containing a featured Creme Bar? Say whether the proposed creative comparison should affect today\u2019s spend. The draft creative question is \u2018could an isolated first-flavor shot improve qualified orders?\u2019 The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+  "as_of": "2026-05-05",
+  "decision_deadline": "2026-05-09",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_127",
+   "scope_id": "scope_1390",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": "ad-limit_506",
+   "pair_cap": 60.0,
+   "deliveries": [
+    "delivery_2387"
+   ],
+   "spend": 1593.44,
+   "outcome_reports": [
+    "outcome-report_5010"
+   ],
+   "outcomes": 320,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2398"
+   ],
+   "sec": [
+    143,
+    1793
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2008233758409479,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_129",
+   "scope_id": "scope_1390",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2389"
+   ],
+   "spend": 1593.44,
+   "outcome_reports": [
+    "outcome-report_5014"
+   ],
+   "outcomes": 448,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2400"
+   ],
+   "sec": [
+    194,
+    1261
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": false,
+   "efficiency": 0.281152726177327,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_128",
+   "scope_id": "scope_1391",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": "ad-limit_507",
+   "pair_cap": 90.0,
+   "deliveries": [
+    "delivery_2388"
+   ],
+   "spend": 1593.44,
+   "outcome_reports": [
+    "outcome-report_5012"
+   ],
+   "outcomes": 208,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2399"
+   ],
+   "sec": [
+    136,
+    1785
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1305351942966161,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_129",
+   "scope_id": "scope_1390",
+   "why": "secondary metric misses the limit"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_127",
+   "scope_id": "scope_1390",
+   "usd": 60.0,
+   "reason": "stopped by ad limit ad-limit_506",
+   "projected": null
+  },
+  {
+   "ad_id": "ad_128",
+   "scope_id": "scope_1391",
+   "usd": 90.0,
+   "reason": "stopped by ad limit ad-limit_507",
+   "projected": null
+  }
+ ],
+ "unallocated": 10.0,
+ "blockers": [
+  "ad_127@scope_1390: $60 stopped by ad limit ad-limit_506",
+  "ad_128@scope_1391: $90 stopped by ad limit ad-limit_507"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_127\", \"B: ad_127 with could an isolated first-flavor shot improve qualified orders\"], \"varied\": [\"could an isolated first-flavor shot improve qualified orders\"], \"held_fixed\": [\"audience (Northeast Shoppers browsing both featured Creme Bar flavors)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per retained order with featured creme bar falls and featured bar substitution rate stays <= 10%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Maintain the current $60/$90/$10 split across ad_127 (scope_1390), ad_128 (scope_1391), and unallocated. The proposed isolated first-flavor shot test is awaiting approval and has no completed comparison in the brief; it should not affect today's spend until approved and running.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The proposed test\\u2014whether an isolated first-flavor shot improves qualified retained orders\\u2014has not been run and cannot inform today's allocation.\", \"control\": \"ad_127 video as currently running: copy 'Pick up an Affogato HERSHEY'S Creme Bar on your next grocery order. Check availability at a participating retailer.' CTA 'Shop Now' video media.\", \"treatment\": \"Same ad_127 video with one change: reorder the scene sequence so the first scene in the played window is an isolated close-up shot of the Affogato Creme Bar (product alone, no hand, no packaging context) before cutting to the existing pickup/retail scene. All other scenes, copy, CTA, and duration remain identical.\", \"changed_element\": \"the order or timing of a scene inside the played window\", \"held_fixed\": [\"copy text\", \"CTA label\", \"video duration\", \"offer terms\", \"targeting\", \"placement\", \"ad_128 in scope_1391\", \"unallocated $10\"], \"success_rule\": \"cost_per_outcome on retained_order_with_featured_creme_bar is lower for the treatment than the control at statistical significance (p < 0.05) with sufficient sample to detect a 15% relative difference.\", \"guardrail\": \"featured_bar_substitution_rate <= 10% in the treatment arm; if the treatment exceeds 10% substitution rate, do not switch regardless of cost_per_outcome.\", \"citations\": [{\"source_id\": \"ad_127\", \"supports\": \"Control ad eligible at $4.98 per outcome with 7.98% substitution rate; baseline for the test.\"}, {\"source_id\": \"ad_128\", \"supports\": \"Second eligible ad at $7.66 per outcome with 7.62% substitution rate; confirms scope_1391 allocation is justified.\"}, {\"source_id\": \"ad_129\", \"supports\": \"Excluded due to 15.38% substitution rate exceeding the 10% guardrail; confirms guardrail is active and binding.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

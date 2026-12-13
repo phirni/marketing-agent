@@ -1,0 +1,61 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_198 is the only eligible creative and can go live today at $20.56/outcome; its played window (6.30\u201311.50s) passes the populated-schedule visual rule, showing staff members Maya Chen and Leo Ramos with assigned shifts. The completed comparison is a full-version readout \u2014 ad_199's $15.13/outcome cannot be credited to any single element because the arms show entirely different presentations and played windows, and ad_199 fails the creative rule (no populated schedule visible in 0.00\u20135.20s). The follow-up test below isolates scene timing within ad_198 to see if earlier schedule exposure improves cost_per_outcome.",
+  "what_comparison_supports": "The full-version comparison (ab-test_228) supports that ad_199's presentation \u2014 showing only the group chat and prompt input box without a populated schedule \u2014 delivered a lower cost_per_outcome ($15.13 vs $20.56) and a lower post_publish_verification_failure_rate (6.45% vs 7.35%), but because the scope is full_version (different presentations and played windows), no single element can be credited. ad_199 is excluded from eligibility due to the creative rule failure on the populated weekly shift schedule visual.",
+  "control": "ad_198 as it runs today: video showing the populated weekly shift schedule (titled 'This week', with staff Maya Chen and Leo Ramos and assigned shifts) in the 6.30\u201311.50s played window, caption 'Build the assigned starter workflow, check that it works, and verify the URL after you publish.', CTA None.",
+  "treatment": "ad_198 with one change: reorder the scene sequence so the populated weekly shift schedule (currently appearing at 6.30s) is moved to the opening of the video (0.00s), preceding the group-chat and prompt-input scenes. The schedule scene retains the same visual content \u2014 'This week' title, Maya Chen and Leo Ramos with assigned shifts \u2014 but now leads the video rather than appearing mid-playback. All other scenes, copy, CTA, and duration remain identical.",
+  "changed_element": "The order/timing of the populated weekly shift schedule scene inside the played window (moved from 6.30s to 0.00s).",
+  "held_fixed": [
+   "CTA label (None)",
+   "Caption copy ('Build the assigned starter workflow, check that it works, and verify the URL after you publish.')",
+   "Audience (eligible randomized audience)",
+   "Placement (scope_1174)",
+   "Offer and destination",
+   "Video duration and total scene count",
+   "Visual content of each scene (same schedule, same group chat, same prompt input)"
+  ],
+  "success_rule": "cost_per_outcome on verified_first_published_working_project drops below $20.56 (ad_198's current rate) with statistical confidence.",
+  "guardrail": "post_publish_verification_failure_rate must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_198",
+    "supports": "Eligible creative; $20.56/outcome; passes populated-schedule visual rule at 6.30\u201311.50s showing 'This week' schedule with Maya Chen and Leo Ramos."
+   },
+   {
+    "source_id": "ad_199",
+    "supports": "Excluded for creative rule failure \u2014 no populated weekly shift schedule visible in 0.00\u20135.20s; only group chat and prompt input box shown."
+   },
+   {
+    "source_id": "ab-test_228",
+    "supports": "Full-version comparison: ad_199 arm $15.13/outcome vs ad_198 arm $20.56/outcome; both arms meet the 10% failure-rate guardrail; scope is full_version so no single element can be credited."
+   },
+   {
+    "source_id": "video-segment_549",
+    "supports": "ad_198 segment 6.30\u20137.96s: 17,299 plays, 13,666 completions, 67 CTA clicks \u2014 early schedule exposure segment."
+   },
+   {
+    "source_id": "video-segment_550",
+    "supports": "ad_198 segment 7.96\u20139.99s: 13,666 plays, 10,725 completions, 112 CTA clicks \u2014 mid-video segment with highest CTA click count."
+   },
+   {
+    "source_id": "video-segment_551",
+    "supports": "ad_198 segment 9.99\u201311.50s: 10,725 plays, 9,514 completions, 90 CTA clicks \u2014 late-video segment."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.72,
+  "input_tokens": 2362,
+  "output_tokens": 1167,
+  "thinking_tokens": 0,
+  "total_tokens": 3529,
+  "attempts": 1,
+  "media": "",
+  "key": "a64c22b6f9e6fafcb0eb0547",
+  "ts": "2026-12-13T08:29:06Z"
+ }
+}

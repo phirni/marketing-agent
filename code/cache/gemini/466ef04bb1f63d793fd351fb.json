@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep ad_21 live as the control; it already outperforms ad_23 on cost per confirmed gift claim ($8.03 vs $11.24) and sits well within the guardrail at 4.00% rejection rate. Launch a test that adds a concrete product-visual cue to ad_21's first caption sentence, inspired by Lindt's specificity about the gift arriving ready and wrapped (ad_20, delivery_2096), to see whether tangible detail lifts confirmed gift claims further.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The Lindt peer ad (ad_20, delivery_2096) is not a benchmark \u2014 its outcome is engagement_interaction and fulfilled_paid_chocolate_gift_order, not the client's confirmed_eligible_gift_claim. It can only inspire a creative idea, not set a numeric target.",
+  "control": "ad_21: video with copy \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you\u2026\"; CTA \"Learn More\".",
+  "treatment": "ad_21 with the first sentence of the caption changed to: \"What if you could send a beautifully wrapped free gift, in secret, to someone special?\" \u2014 the remaining copy, CTA, and video stay identical.",
+  "changed_element": "First sentence of the caption: \"What if you could send a free gift, in secret, to someone special?\" becomes \"What if you could send a beautifully wrapped free gift, in secret, to someone special?\"",
+  "held_fixed": [
+   "CTA label (\"Learn More\")",
+   "Video media",
+   "Second sentence of copy (\"Look out for a poster near you\u2026\")",
+   "Offer terms (free gift, eligibility, quantity)",
+   "Placement scope (scope_1177)"
+  ],
+  "success_rule": "Cost per confirmed_eligible_gift_claim drops below $8.03 (ad_21's current rate) with statistical confidence.",
+  "guardrail": "rejected_eligible_area_claim_rate must remain at or below 8%.",
+  "citations": [
+   {
+    "source_id": "ad_20 (delivery_2096)",
+    "supports": "Lindt's copy uses the concrete visual detail \"Beautifully wrapped gifts\" and \"Wrapped, ready and delivered straight to their door\" \u2014 specificity about the gift's appearance that inspired adding \"beautifully wrapped\" to the client's caption."
+   },
+   {
+    "source_id": "ad_21 in scope_1177",
+    "supports": "Current control: $8.03 per confirmed_eligible_gift_claim, 4.00% rejection rate, eligible."
+   },
+   {
+    "source_id": "ad_23 in scope_1177",
+    "supports": "Comparison candidate: $11.24 per outcome, 5.77% rejection rate \u2014 ad_21 is the stronger control."
+   },
+   {
+    "source_id": "outcome-report_4403",
+    "supports": "Lindt peer engagement_interaction metric (1710) \u2014 confirms peer outcome type differs from client's confirmed_eligible_gift_claim; not usable as a benchmark."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.91,
+  "input_tokens": 1619,
+  "output_tokens": 692,
+  "thinking_tokens": 0,
+  "total_tokens": 2311,
+  "attempts": 1,
+  "media": "",
+  "key": "466ef04bb1f63d793fd351fb",
+  "ts": "2026-12-13T08:29:16Z"
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_135 has zero confirmed qualifying outcomes on $440.28 spent, so the account note's condition for a follow-up creative test is met. A follow-up test can be designed now but cannot run today because no price, slot, or date is given to confirm availability.",
+  "what_comparison_supports": "No completed comparison exists in the brief. ad_135's zero outcomes on $440.28 is a standalone observation, not a controlled comparison against ad_136 or any variant. ad_136's 44 outcomes at $11.88 each is its own performance record, not a head-to-head result.",
+  "control": "ad_136 (video): copy \"Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.\"; CTA \"Sign Up\"; media video.",
+  "treatment": "ad_136 (video) with one on-screen text line changed: replace the line \"Check that the assigned change passes the exercise tests before submitting your first review.\" with \"Review demos, not diffs \u2014 your first review ships faster.\" All other copy, CTA, and media remain identical to ad_136.",
+  "changed_element": "One on-screen text line inside the video",
+  "held_fixed": [
+   "CTA label (\"Sign Up\")",
+   "Media type (video)",
+   "First sentence of caption (\"Try Cursor on the starter repository.\")",
+   "Offer terms",
+   "ad_136 copy except the changed on-screen text line"
+  ],
+  "success_rule": "cost_per_outcome on first_submitted_review_of_passing_agent_change is lower for the treatment than for ad_136's current $11.88 per outcome.",
+  "guardrail": "first_exercise_test_failure_rate must remain at or below 12% for the treatment cohort.",
+  "citations": [
+   {
+    "source_id": "ad_135",
+    "supports": "0 outcomes on $440.28; first_exercise_test_failure_rate 10.16%; excluded: no confirmed qualifying outcomes \u2014 triggers the account note condition for a follow-up test."
+   },
+   {
+    "source_id": "ad_136",
+    "supports": "44 outcomes on $522.84 ($11.88 each); first_exercise_test_failure_rate 10.47%; eligible \u2014 serves as the control baseline for cost_per_outcome and guardrail."
+   },
+   {
+    "source_id": "account_note",
+    "supports": "Recommend a follow-up creative test for ad_135 only if the current cohort has a settled count of zero; credit one review per eligible developer once the assigned change passes the tests and they submit the review."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.57,
+  "input_tokens": 1352,
+  "output_tokens": 559,
+  "thinking_tokens": 0,
+  "total_tokens": 1911,
+  "attempts": 1,
+  "media": "",
+  "key": "02a863df4786409e0639d771",
+  "ts": "2026-12-13T08:30:58Z"
+ }
+}

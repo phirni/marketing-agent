@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Neither ad_12 nor ad_13 clears the placement approval (ad_12 fails media_type, visual_present, and cta_equals; ad_13 fails caption and cta_equals), so a compliant version must be produced before any test runs. Once a cleared ad exists, the video-segment data from ad_13 suggests the pickup-time UI reveal at 5.0\u20137.0s is the strongest moment to bring into the opening of a later test.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The video-segment report for ad_13 shows the highest CTA-click density during 4.00\u20137.80s (244 clicks on 1,782 plays, ~13.7%), which overlaps the pickup-time selector visual at 5.0\u20137.0s, but this is within-ad segment data, not a controlled comparison between versions.",
+  "control": "A new ad that passes all placement rules (ad-limit_626): mobile video format, on-screen app order-ahead message, working pickup-time choice visible in the video, caption matching the ad copy exactly, and CTA matching the approved destination. This ad must be produced and verified before the test runs; it does not yet exist.",
+  "treatment": "Same compliant ad as control, with one change: the opening 0\u20133s shows the pickup-time selector UI (the 'Pickup time' screen with 'ASAP in 3-6 mins' and time slots) instead of whatever currently opens the video, moving the strongest visual moment from mid-video to the first frame.",
+  "changed_element": "the first sentence of the copy",
+  "held_fixed": [
+   "CTA label and destination",
+   "ad copy text (all sentences after the first)",
+   "video length and total duration",
+   "media type (mobile video)",
+   "offer terms (participating store, pickup time, app order)"
+  ],
+  "success_rule": "cost_per_outcome on first_fulfilled_attributed_app_order is lower for the treatment than for the control at statistical significance (p < 0.05).",
+  "guardrail": "seven_day_uninstall_rate for the treatment must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "video-segment_451",
+    "supports": "4.00\u20137.80s segment has the highest CTA-click density (244 clicks on 1,782 plays), overlapping the pickup-time UI visual at 5.0\u20137.0s."
+   },
+   {
+    "source_id": "ad_13",
+    "supports": "ad_13 passes media_type, app order-ahead message, and visual_present rules but fails caption and cta_equals; its video content provides the segment data used to identify the strongest visual moment."
+   },
+   {
+    "source_id": "ad_12",
+    "supports": "ad_12 fails media_type, visual_present, and cta_equals rules, confirming it cannot serve as a compliant control."
+   },
+   {
+    "source_id": "ad-limit_626",
+    "supports": "Defines the placement rules (media_type, text_anywhere, visual_present, caption, cta_equals) that any new ad must satisfy before testing."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.39,
+  "input_tokens": 2212,
+  "output_tokens": 696,
+  "thinking_tokens": 0,
+  "total_tokens": 2908,
+  "attempts": 1,
+  "media": "",
+  "key": "e53c716fb70c0ca99bb0b44c",
+  "ts": "2026-12-13T08:29:26Z"
+ }
+}

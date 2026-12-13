@@ -1,0 +1,53 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_207 is the rollout-ready creative and can go live today at $11.27 per outcome with an 8.70% failure rate, well under the 12% guardrail. The completed comparison is a full-version difference (CTA, media, and played window all differ), so it supports choosing ad_207 as the better overall package but does not isolate which element drove the win; a single-element follow-up test on ad_207 is needed to confirm the lever.",
+  "what_comparison_supports": "ab-test_379 is a full-version comparison: the arms differ in CTA label, media asset, and played window simultaneously. It supports a whole-version conclusion that ad_207 outperforms ad_206 on cost_per_outcome ($11.27 vs $15.26) and passes the failure-rate guardrail (8.70% vs 8.96%), but no single element (CTA, copy, or visual) can be credited with the difference.",
+  "control": "ad_207 as it runs today: video showing a presenter seated at a desk with an open laptop (0.00\u20133.00s), copy \"Open the assigned starter repository, run the tests, then submit your first review.\", CTA \"Sign Up\".",
+  "treatment": "ad_207 with one change: replace the first sentence of the caption from \"Open the assigned starter repository, run the tests, then submit your first review.\" to \"Run the tests in the assigned starter repository, then submit your first review.\" \u2014 leading with the action (run tests) rather than the navigation step (open the repository). All other elements remain identical: same video asset, same CTA \"Sign Up\", same placement, audience, offer, and destination.",
+  "changed_element": "First sentence of the caption copy",
+  "held_fixed": [
+   "CTA label (Sign Up)",
+   "Video creative and played window (0.00\u20133.00s)",
+   "Audience (eligible randomized cohort)",
+   "Placement",
+   "Offer terms",
+   "Destination",
+   "Second sentence of caption (\"then submit your first review.\")"
+  ],
+  "success_rule": "cost_per_outcome on first_submitted_review_of_passing_agent_change is at least 10% lower than the ad_207 baseline of $11.27 (i.e., \u2264 $10.14) with statistical confidence.",
+  "guardrail": "first_exercise_test_failure_rate \u2264 12% (current baseline 8.70%).",
+  "citations": [
+   {
+    "source_id": "ad_207",
+    "supports": "Rollout-ready creative: $11.27/outcome, 8.70% failure rate, verified_pass on both creative rules (laptop visible, solo framing)."
+   },
+   {
+    "source_id": "ad_206",
+    "supports": "Excluded arm: failed creative rule ad-limit_861 (no open laptop visible); $15.26/outcome."
+   },
+   {
+    "source_id": "ab-test_379",
+    "supports": "Full-version comparison showing ad_207 outperforms ad_206 on cost_per_outcome; scope is full_version so no single element can be credited."
+   },
+   {
+    "source_id": "ad-limit_862",
+    "supports": "ad_207 passes visual_present 'presenter visibly at an open laptop' at 0.00\u20132.90s and visual_absent 'discussion-only framing' at 0.00\u20133.00s."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 4.73,
+  "input_tokens": 2385,
+  "output_tokens": 862,
+  "thinking_tokens": 0,
+  "total_tokens": 3247,
+  "attempts": 1,
+  "media": "",
+  "key": "9b99eb2c3e3db1ca6bafec14",
+  "ts": "2026-12-13T08:43:43Z"
+ }
+}

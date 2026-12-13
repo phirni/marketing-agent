@@ -1,0 +1,318 @@
+{
+ "case_id": "case_52",
+ "request": {
+  "case_id": "case_52",
+  "campaign_id": "campaign_16",
+  "question": "Use the Nashik receipt pilot to reserve the next slot. The treatment looks better on the dashboard. Reconcile the assignment audit, paid receipts and rejected codes, state what can be credited to the new opening line, and give a clean comparison if needed. Count one paid receipt-verified purchase per eligible campaign code. Check the signed storefront artwork clearance for the next booking and say what must be displayed if you fund either supplied caption.",
+  "as_of": "2026-05-22",
+  "decision_deadline": "2026-05-24",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_167",
+   "scope_id": "scope_191",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": "ad-limit_704",
+   "pair_cap": 150.0,
+   "deliveries": [
+    "delivery_622"
+   ],
+   "spend": 211.32,
+   "outcome_reports": [
+    "outcome-report_1300"
+   ],
+   "outcomes": 24,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_715"
+   ],
+   "sec": [
+    15,
+    180
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1135718341851221,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_71",
+   "scope_id": "scope_191",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": "ad-limit_703",
+   "pair_cap": 150.0,
+   "deliveries": [
+    "delivery_621"
+   ],
+   "spend": 352.23,
+   "outcome_reports": [
+    "outcome-report_1298"
+   ],
+   "outcomes": 48,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_714"
+   ],
+   "sec": [
+    30,
+    327
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1362745933055106,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_192",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_624"
+   ],
+   "spend": 299.37,
+   "outcome_reports": [
+    "outcome-report_1304"
+   ],
+   "outcomes": 96,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_717"
+   ],
+   "sec": [
+    33,
+    372
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3206734141697565,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_167",
+   "scope_id": "scope_193",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_623"
+   ],
+   "spend": 140.91,
+   "outcome_reports": [
+    "outcome-report_1302"
+   ],
+   "outcomes": 57,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_716"
+   ],
+   "sec": [
+    12,
+    141
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.40451351926761764,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_167",
+   "scope_id": "scope_191",
+   "why": "creative rule fails: visual_present 'common storefront photo cropped to top 76% of its height' -> fail (The storefront photo is fully visible from the top sign down to the floor level and is not cropped at the bottom.); visual_absent 'full uncropped storefront image' -> fail (The image shows the complete storefront incl"
+  },
+  {
+   "ad_id": "ad_71",
+   "scope_id": "scope_191",
+   "why": "creative rule fails: visual_present 'common storefront photo cropped to top 76% of its height' -> fail (The storefront image appears to be a complete graphic composition rather than a photo cropped to a specific percentage of its height.); visual_absent 'full uncropped storefront image' -> fail (The storefront graphic i"
+  },
+  {
+   "ad_id": "ad_72",
+   "scope_id": "scope_192",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_167",
+   "scope_id": "scope_193",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [],
+ "unallocated": 150.0,
+ "blockers": [],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_52"
+ ],
+ "creative": {
+  "ad_167@scope_191": {
+   "status": "verified_fail",
+   "window": null,
+   "checks": [
+    {
+     "source": "ad-limit_704",
+     "rule": "For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "common storefront photo cropped to top 76% of its height",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The storefront photo is fully visible from the top sign down to the floor level and is not cropped at the bottom.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_704",
+     "rule": "For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_absent",
+      "target": "full uncropped storefront image",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The image shows the complete storefront including the top 'Amul' sign and the bottom seating area without any cropping.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_704",
+     "rule": "For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.",
+     "check": {
+      "id": "c3",
+      "kind": "visual_absent",
+      "target": "a store address other than the Nashik address",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The address printed at the bottom of the image is 'PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136', which is in Sambhajinagar, not Nashik.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_704",
+     "rule": "For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.",
+     "check": {
+      "id": "c4",
+      "kind": "text_anywhere",
+      "target": "supplied Nashik caption unchanged",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The text 'Visit the Panchvati parlour in Nashik' and 'In Panchvati, Nashik? Visit the Amul Scooping Parlour...' does not appear in the ad copy or on the image.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_704",
+     "rule": "For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.",
+     "check": {
+      "id": "c5",
+      "kind": "cta_equals",
+      "target": "supplied CTA unchanged",
+      "window": "played",
+      "value": null
+     },
+     "result": "fail",
+     "evidence": "served CTA is 'Learn more'",
+     "method": "python"
+    }
+   ]
+  },
+  "ad_71@scope_191": {
+   "status": "verified_fail",
+   "window": null,
+   "checks": [
+    {
+     "source": "ad-limit_703",
+     "rule": "For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "common storefront photo cropped to top 76% of its height",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The storefront image appears to be a complete graphic composition rather than a photo cropped to a specific percentage of its height.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_703",
+     "rule": "For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_absent",
+      "target": "full uncropped storefront image",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The storefront graphic is displayed fully without cropping, showing the entire sign and window area.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_703",
+     "rule": "For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.",
+     "check": {
+      "id": "c3",
+      "kind": "visual_absent",
+      "target": "a store address other than the Nashik address",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The text at the bottom reads 'PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136', which is not the Nashik address.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_703",
+     "rule": "For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.",
+     "check": {
+      "id": "c4",
+      "kind": "text_anywhere",
+      "target": "supplied Nashik caption unchanged",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The supplied caption 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' is present in the ad copy text.",
+     "method": "gemini:C"
+    },
+    {
+     "source": "ad-limit_703",
+     "rule": "For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.",
+     "check": {
+      "id": "c5",
+      "kind": "cta_equals",
+      "target": "supplied CTA unchanged",
+      "window": "played",
+      "value": null
+     },
+     "result": "fail",
+     "evidence": "served CTA is 'Learn more'",
+     "method": "python"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_167\", \"B: ad_167 with one creative element (the single change named in the request)\"], \"varied\": [\"one creative element (the single change named in the request)\"], \"held_fixed\": [\"audience\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per verified eligible in store purchase falls and invalid campaign code rate stays <= 10%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"The Nashik pilot's $4.35 vs $7.34 cost-per-outcome gap cannot be credited to the new opening line because the assignment is not clean (refill delivery under the treatment label, no cross-list receipt or shopper key signed off). Reserve the next slot for a clean A/B test of the opening line; do not fund either supplied caption until signed storefront artwork clearance is obtained \\u2014 the current artwork displays a Sambhajinagar address, not the Nashik address, and the CTA reads 'Learn more' instead of the supplied CTA, so both captions would fail creative rules as-is.\", \"what_comparison_supports\": \"The completed comparison (ab-test_52) shows ad_167 at $4.35/outcome vs ad_71 at $7.34/outcome with both arms meeting the invalid_campaign_code_rate guardrail (8.41% and 9.17% respectively). However, the assignment is not clean \\u2014 a refill delivery ran under the treatment label with separate scope, and no cross-list receipt or shopper key has been signed off \\u2014 so the difference cannot be attributed to the added opening line. The comparison supports only that a whole-version difference exists between the two deliveries, not that the copy change caused it.\", \"control\": \"ad_71: copy 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.'; CTA 'Learn more'; same media image.\", \"treatment\": \"ad_167: copy 'Visit the Panchvati parlour in Nashik for this campaign.\\\\nIn Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.'; CTA 'Learn more'; same media image. One added opening line before the existing copy.\", \"changed_element\": \"First sentence of the copy \\u2014 adds 'Visit the Panchvati parlour in Nashik for this campaign.' before the original first sentence.\", \"held_fixed\": [\"Media image (same storefront graphic)\", \"CTA label ('Learn more')\", \"Original body copy (second sentence unchanged)\", \"Offer terms (eligibility, number of lines, price, quantity)\", \"Market (Nashik)\", \"Channel\", \"Delivery dates\"], \"success_rule\": \"cost_per_outcome on verified_eligible_in_store_purchase is lower for the treatment (ad_167) than for the control (ad_71) at statistical significance, with assignment confirmed clean.\", \"guardrail\": \"invalid_campaign_code_rate <= 10% for both arms.\", \"citations\": [{\"source_id\": \"ab-test_52\", \"supports\": \"Completed comparison showing $4.35 vs $7.34 per outcome but assignment not clean (refill delivery under treatment label, no cross-list receipt key).\"}, {\"source_id\": \"ad_167\", \"supports\": \"Treatment ad copy with added opening line; creative observations show Sambhajinagar address on artwork and CTA mismatch.\"}, {\"source_id\": \"ad_71\", \"supports\": \"Control ad copy; creative observations show Sambhajinagar address on artwork and CTA mismatch.\"}, {\"source_id\": \"ad-limit_704\", \"supports\": \"Creative rule failures for ad_167: wrong address (Sambhajinagar not Nashik), supplied caption not found on image, CTA mismatch.\"}, {\"source_id\": \"ad-limit_703\", \"supports\": \"Creative rule failures for ad_71: wrong address (Sambhajinagar not Nashik), CTA mismatch; supplied caption text passes.\"}]}, \"violations\": [\"The treatment swaps in a different ad (ad_167); keep the control ad (ad_71) and change one element of it.\", \"No supplied ad clears the placement (ad_71 fails it). Describe the control as a cleared version that must exist before the test runs.\"]}, {\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"The completed comparison (ab-test_52) shows a whole-version difference ($4.35 vs $7.34 per outcome) but cannot be credited to the opening line alone because the assignment is not clean (refill delivery under the treatment label). No slot or date is available today; the test is not runnable until a creative-compliant version of ad_71 is produced and a clean assignment is confirmed. Reserve the next available slot for a clean A/B test of the opening line on a compliant ad_71.\", \"what_comparison_supports\": \"The completed comparison supports a whole-version difference between the two ad variants (arm_02 at $4.35/outcome vs arm_01 at $7.34/outcome, both meeting the invalid-code guardrail). Because the assignment is not clean (refill delivery under the treatment label, no cross-list receipt or shopper key signed off), the difference cannot be attributed to the added opening line alone. A clean test is needed to isolate the copy change.\", \"control\": \"ad_71 in a creative-compliant version: the supplied caption 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' displayed unchanged, the supplied CTA label displayed unchanged, the full uncropped storefront image displayed without cropping, and the Nashik store address shown (not the Sambhajinagar address). This cleared version must exist and pass all creative rules before the test runs.\", \"treatment\": \"ad_71 in a creative-compliant version with one change: the opening line is replaced with 'Visit the Panchvati parlour in Nashik for this campaign.' followed by the original body 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' All other elements (CTA, media, storefront image uncropped, Nashik address) remain identical to the compliant control.\", \"changed_element\": \"The first sentence of the copy: control opens with 'In Panchvati, Nashik?' while treatment opens with 'Visit the Panchvati parlour in Nashik for this campaign.' before the original body copy.\", \"held_fixed\": [\"CTA label (supplied CTA unchanged)\", \"Media image (same storefront artwork)\", \"Offer terms (same campaign, same eligible codes)\", \"Market and channel\", \"Creative compliance requirements (full uncropped storefront, Nashik address, supplied caption, supplied CTA)\"], \"success_rule\": \"cost_per_outcome on verified_eligible_in_store_purchase is lower for the treatment (new opening line) than for the control (original opening line) at statistical significance.\", \"guardrail\": \"invalid_campaign_code_rate <= 10% in both arms.\", \"citations\": [{\"source_id\": \"ab-test_52\", \"supports\": \"Completed comparison shows arm_01 $7.34/outcome vs arm_02 $4.35/outcome but assignment is not clean, so the difference cannot be credited to the copy change alone.\"}, {\"source_id\": \"ad_71\", \"supports\": \"Control ad copy and current creative failures (wrong address, CTA mismatch) that must be resolved before a compliant test can run.\"}, {\"source_id\": \"ad_167\", \"supports\": \"Treatment ad copy with the added opening line; also fails creative rules (wrong address, CTA mismatch) that must be resolved.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {\"ab-test_52\": {\"assignment_clean\": false, \"scope\": \"isolated\"}}, \"feasibility\": null}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_167\", \"element\": \"Storefront image address\", \"proposed_change\": \"Replace the Sambhajinagar address ('PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA-431136') with the correct Nashik/Panchvati address before any booking.\", \"reference\": \"ad-limit_704 visual_absent 'a store address other than the Nashik address' -> fail\", \"source_id\": \"ad_167\", \"support\": \"hypothesis\", \"support_note\": \"Creative observation directly confirms the image displays a Sambhajinagar address, not the Nashik address. This is a factual mismatch that must be corrected regardless of test outcome. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_71\", \"element\": \"Storefront image address\", \"proposed_change\": \"Replace the Sambhajinagar address with the correct Nashik/Panchvati address before any booking.\", \"reference\": \"ad-limit_703 visual_absent 'a store address other than the Nashik address' -> fail\", \"source_id\": \"ad_71\", \"support\": \"hypothesis\", \"support_note\": \"Creative observation directly confirms the image displays a Sambhajinagar address, not the Nashik address. Same defect as ad_167. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_71\", \"element\": \"CTA\", \"proposed_change\": \"Change CTA from 'Learn more' to the supplied CTA text to pass the cta_equals rule.\", \"reference\": \"ad-limit_703 cta_equals 'supplied CTA unchanged' -> fail: served CTA is 'Learn more'\", \"source_id\": \"ad_71\", \"support\": \"hypothesis\", \"support_note\": \"Creative observation confirms the served CTA does not match the supplied CTA. Both ads share this defect. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}], \"test\": null, \"source\": \"model\", \"template\": [], \"notes\": [\"dropped: keeps an element that fails the placement rule: Opening line (new caption)\"], \"answer_note\": \"RECONCILIATION: The ab-test_52 comparison shows arm_02 (ad_167, treatment with added opening line) at $4.35/outcome vs arm_01 (ad_71, control) at $7.34/outcome, with both arms meeting the invalid_campaign_code_rate limit (8.41% and 9.17% respectively). However, the assignment audit flags the comparison as NOT clean: arm_02 ran across delivery_622+delivery_623 (a refill delivery under the treatment label) while arm_01 ran only delivery_621. The supplemental store-code batch was invited from the open countertop QR list and contains repeat shoppers; no cross-list receipt or shopper key has been signed off. Therefore the $2.99/outcome difference cannot be credited to the new opening line alone. PAID RECEIPTS & REJECTED CODES: ad_167 had 27 invalid codes out of 321 (8.41%); ad_71 had 30 invalid codes out of 327 (9.17%). Both are within the 10% limit. ARTWORK CLEARANCE: Both ads display a Sambhajinagar address on the storefront image, not the Nashik address. This must be corrected before any booking. If either supplied caption is funded, the storefront image must display the correct Nashik/Panchvati store address (not the Sambhajinagar address currently shown). The supplied CTA must also be used (not 'Learn more'). A clean A/B test is designed above to establish whether the added opening line causally improves cost_per_outcome.\"}}"
+ ]
+}

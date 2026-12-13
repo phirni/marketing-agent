@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_54's cohort has a settled count of zero attended qualified demos, so the account note's condition is met and a follow-up creative test for ad_54 is warranted. Keep ad_55 in scope_377 at its $65 allocation and launch the ad_54 variant test alongside the $65 unallocated budget.",
+  "what_comparison_supports": "No completed comparison exists in the brief. ad_54 produced 0 outcomes on $268.44 while ad_55 produced 30 outcomes on $318.78 ($10.63 each), but this is a cross-ad observation, not a controlled test of a single element change. The no-show rates (17.65% vs 18.06%) are both within the 20% guardrail.",
+  "control": "ad_54 as it runs today: copy \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\"; CTA \"Learn More\"; media image.",
+  "treatment": "ad_54 with the first sentence of the copy changed to: \"Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management.\" The remaining copy (\"Explore it in a demo.\"), CTA (\"Learn More\"), and media image stay identical to the control.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "second sentence of copy (Explore it in a demo.)",
+   "ad_55 allocation and creative",
+   "scope_377 targeting"
+  ],
+  "success_rule": "cost_per_outcome on attended_qualified_token_spend_demo for the ad_54 treatment must be at or below $10.63 (ad_55's current benchmark) to justify switching.",
+  "guardrail": "qualified_demo_no_show_rate <= 20% for the ad_54 treatment cohort.",
+  "citations": [
+   {
+    "source_id": "ad_54",
+    "supports": "0 outcomes on $268.44; no-show rate 17.65%; current copy and CTA used as control baseline"
+   },
+   {
+    "source_id": "ad_55",
+    "supports": "30 outcomes on $318.78 ($10.63 each); no-show rate 18.06%; copy framing borrowed for treatment first sentence"
+   },
+   {
+    "source_id": "case_119",
+    "supports": "Account note condition (settled zero count) met, authorizing follow-up test for ad_54"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.39,
+  "input_tokens": 1282,
+  "output_tokens": 579,
+  "thinking_tokens": 0,
+  "total_tokens": 1861,
+  "attempts": 1,
+  "media": "",
+  "key": "871abb33f4a8582ac96fe539",
+  "ts": "2026-12-13T08:26:54Z"
+ }
+}

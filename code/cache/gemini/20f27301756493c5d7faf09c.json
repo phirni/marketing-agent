@@ -1,0 +1,52 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Maintain the current $90/$60 split between ad_117 (scope_1409) and ad_118 (scope_1410); ad_121 is excluded on the return-rate guardrail. The proposed first-shot creative comparison is awaiting approval and no completed comparison exists in the brief, so it cannot affect today's spend.",
+  "what_comparison_supports": "Nothing yet. No completed comparison exists in the brief; the proposed test is awaiting approval and has not produced results.",
+  "control": "ad_117 as it runs today: video opens on the use-case scene (person in an everyday setting) before cutting to the ear-fit close-up. Copy: \"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\" CTA: \"Shop now\".",
+  "treatment": "Same ad_117 video with one change: reorder the scene sequence so the first shot is the ear-fit close-up (clip seated on the ear), then cut to the use-case scene. Copy, CTA, and all other scenes remain identical.",
+  "changed_element": "the order or timing of a scene inside the played window",
+  "held_fixed": [
+   "caption copy",
+   "CTA label",
+   "use-case scene content",
+   "video duration",
+   "target audience",
+   "offer terms"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_soundgear_clips_order is lower for the treatment than the control at statistical significance (e.g., 95% confidence).",
+  "guardrail": "eligible_soundgear_clips_return_rate must remain at or below 10% for the treatment variant.",
+  "citations": [
+   {
+    "source_id": "ad_117",
+    "supports": "Control ad with $3.80 cost per outcome and 6.45% return rate; eligible on both metrics."
+   },
+   {
+    "source_id": "ad_118",
+    "supports": "Second eligible ad at $5.57 cost per outcome and 6.67% return rate; justifies the $60 allocation in scope_1410."
+   },
+   {
+    "source_id": "ad_121",
+    "supports": "Excluded: 14.94% return rate exceeds the 10% guardrail despite lowest cost per outcome ($2.78)."
+   },
+   {
+    "source_id": "ad_122",
+    "supports": "Peer format reference (Anker soundcore) showing product-first visual framing; idea only, not a benchmark."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.65,
+  "input_tokens": 1595,
+  "output_tokens": 552,
+  "thinking_tokens": 0,
+  "total_tokens": 2147,
+  "attempts": 1,
+  "media": "",
+  "key": "20f27301756493c5d7faf09c",
+  "ts": "2026-12-13T08:31:51Z"
+ }
+}

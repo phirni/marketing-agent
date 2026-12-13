@@ -1,0 +1,50 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_85 is the current best performer at $5.30/outcome vs ad_86 at $6.54, but the 6.25% delivery failure rate is close to the 10% guardrail ceiling. Run a creative test on ad_85's first sentence to improve engagement and lower cost per outcome while keeping delivery failure rate under 10%.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The peer Meesho ad (ad_91) is not a benchmark because it is a different brand; it can only inspire format or framing ideas.",
+  "control": "ad_85: copy \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_85 with first sentence changed to: \"Another reason to start shopping? \ud83e\udd29 Check the first-order offer in the Flipkart app and shop styles that can be delivered to your PIN code.\"; CTA \"Shop Now\"; media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media image",
+   "second sentence of copy (\"shop styles that can be delivered to your PIN code\")",
+   "offer terms (first-order offer)"
+  ],
+  "success_rule": "cost_per_outcome on first_paid_delivered_eligible_app_order drops below $5.30 (ad_85's current rate) with statistical significance.",
+  "guardrail": "first_order_delivery_failure_rate must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_85",
+    "supports": "Current control copy and $5.30/outcome baseline."
+   },
+   {
+    "source_id": "ad_91",
+    "supports": "Peer framing idea: opening with an engaging hook question (\"Another reason to try Meesho?\") paired with an emoji to boost engagement \u2014 borrowed as a framing device, not a benchmark."
+   },
+   {
+    "source_id": "delivery_2187",
+    "supports": "Reference extract confirming ad_91's copy structure and click volume (2248 clicks / 84552 impressions)."
+   },
+   {
+    "source_id": "outcome-report_4595",
+    "supports": "Peer outcome data (44 first_paid_delivered_eligible_app_orders) \u2014 not usable as benchmark but confirms peer campaign structure."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.69,
+  "input_tokens": 1696,
+  "output_tokens": 540,
+  "thinking_tokens": 0,
+  "total_tokens": 2236,
+  "attempts": 1,
+  "media": "",
+  "key": "c1aeabe7e5ff29535844b8b5",
+  "ts": "2026-12-13T08:31:54Z"
+ }
+}

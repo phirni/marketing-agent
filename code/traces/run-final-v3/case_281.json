@@ -1,0 +1,142 @@
+{
+ "case_id": "case_281",
+ "request": {
+  "case_id": "case_281",
+  "campaign_id": "campaign_29",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for first submitted reviews of passing agent changes. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_135 only if the current cohort has a settled count of zero. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-06",
+  "decision_deadline": "2026-10-09",
+  "budget_usd": "125",
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_135",
+   "scope_id": "scope_469",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1028"
+   ],
+   "spend": 440.28,
+   "outcome_reports": [
+    "outcome-report_2125"
+   ],
+   "outcomes": 0,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1097"
+   ],
+   "sec": [
+    52,
+    512
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_136",
+   "scope_id": "scope_469",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": "ad-limit_100",
+   "pair_cap": 62.0,
+   "deliveries": [
+    "delivery_1029"
+   ],
+   "spend": 522.84,
+   "outcome_reports": [
+    "outcome-report_2123"
+   ],
+   "outcomes": 44,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1098"
+   ],
+   "sec": [
+    36,
+    344
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.08415576466987988,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_135",
+   "scope_id": "scope_470",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1030"
+   ],
+   "spend": 220.16,
+   "outcome_reports": [
+    "outcome-report_2127"
+   ],
+   "outcomes": 8,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1099"
+   ],
+   "sec": [
+    20,
+    236
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.036337209302325583,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_135",
+   "scope_id": "scope_469",
+   "why": "no confirmed qualifying outcomes"
+  },
+  {
+   "ad_id": "ad_135",
+   "scope_id": "scope_470",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_136",
+   "scope_id": "scope_469",
+   "usd": 62.0,
+   "reason": "stopped by ad limit ad-limit_100",
+   "projected": null
+  }
+ ],
+ "unallocated": 63.0,
+ "blockers": [
+  "ad_136@scope_469: $62 stopped by ad limit ad-limit_100"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_135\", \"B: ad_135 with follow-up creative\"], \"varied\": [\"follow-up creative\"], \"held_fixed\": [\"audience\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per first submitted review of passing agent change falls and first exercise test failure rate stays <= 12%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"no\", \"decision_today\": \"No follow-up creative test is warranted because the account note requires a settled count of zero qualifying outcomes for ad_135 before recommending one, and ad_135's exclusion status ('no confirmed qualifying outcomes') does not confirm a settled zero. Continue running ad_136 at $62 in scope_469 and monitor ad_135's cohort until a definitive zero is confirmed; revisit the test decision only then.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. ad_136 is the only eligible ad with confirmed outcomes (44 outcomes at $11.88 each, 10.47% failure rate). ad_135 has 0 outcomes on $440.28 but is excluded with no confirmed qualifying outcomes, which does not establish a settled zero. No element-level or whole-version comparison can be credited.\", \"control\": \"\", \"treatment\": \"\", \"changed_element\": \"\", \"held_fixed\": [], \"success_rule\": \"\", \"guardrail\": \"\", \"citations\": [{\"source_id\": \"ad_135\", \"supports\": \"0 outcomes on $440.28; excluded with 'no confirmed qualifying outcomes' \\u2014 does not confirm a settled zero count\"}, {\"source_id\": \"ad_136\", \"supports\": \"44 outcomes on $522.84 ($11.88 each); first_exercise_test_failure_rate 10.47%; eligible \\u2014 only viable ad in current allocation\"}, {\"source_id\": \"account_note\", \"supports\": \"Follow-up creative test for ad_135 recommended only if current cohort has a settled count of zero; condition not yet met\"}]}, \"violations\": [\"The request asks for a test or comparison; test_needed cannot be 'no'. Design it (and say if it cannot run today).\"]}, {\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"ad_135 has zero confirmed qualifying outcomes on $440.28 spent, so the account note's condition for a follow-up creative test is met. A follow-up test can be designed now but cannot run today because no price, slot, or date is given to confirm availability.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. ad_135's zero outcomes on $440.28 is a standalone observation, not a controlled comparison against ad_136 or any variant. ad_136's 44 outcomes at $11.88 each is its own performance record, not a head-to-head result.\", \"control\": \"ad_136 (video): copy \\\"Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.\\\"; CTA \\\"Sign Up\\\"; media video.\", \"treatment\": \"ad_136 (video) with one on-screen text line changed: replace the line \\\"Check that the assigned change passes the exercise tests before submitting your first review.\\\" with \\\"Review demos, not diffs \\u2014 your first review ships faster.\\\" All other copy, CTA, and media remain identical to ad_136.\", \"changed_element\": \"One on-screen text line inside the video\", \"held_fixed\": [\"CTA label (\\\"Sign Up\\\")\", \"Media type (video)\", \"First sentence of caption (\\\"Try Cursor on the starter repository.\\\")\", \"Offer terms\", \"ad_136 copy except the changed on-screen text line\"], \"success_rule\": \"cost_per_outcome on first_submitted_review_of_passing_agent_change is lower for the treatment than for ad_136's current $11.88 per outcome.\", \"guardrail\": \"first_exercise_test_failure_rate must remain at or below 12% for the treatment cohort.\", \"citations\": [{\"source_id\": \"ad_135\", \"supports\": \"0 outcomes on $440.28; first_exercise_test_failure_rate 10.16%; excluded: no confirmed qualifying outcomes \\u2014 triggers the account note condition for a follow-up test.\"}, {\"source_id\": \"ad_136\", \"supports\": \"44 outcomes on $522.84 ($11.88 each); first_exercise_test_failure_rate 10.47%; eligible \\u2014 serves as the control baseline for cost_per_outcome and guardrail.\"}, {\"source_id\": \"account_note\", \"supports\": \"Recommend a follow-up creative test for ad_135 only if the current cohort has a settled count of zero; credit one review per eligible developer once the assigned change passes the tests and they submit the review.\"}]}, \"violations\": []}], \"flags\": [\"dropped citations not in the brief\"], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

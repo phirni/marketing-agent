@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The completed comparison shows ad_146 at $4.58/outcome vs ad_13 at $8.46/outcome, but the assignment is not clean, so the lift cannot be credited to the new opening line. Run a new test with a verified single-roster assignment to isolate the caption change before promoting it.",
+  "what_comparison_supports": "The completed comparison (ab-test_412) shows a whole-version difference between ad_146 and ad_13 on cost_per_outcome ($4.58 vs $8.46) and both arms meet the uninstall guardrail, but the assignment is not clean (roster reconciliation issues across treatment batches), so no single element\u2014including the new opening line\u2014can be credited with the difference.",
+  "control": "ad_146 as it runs today: copy \"Choose a pickup time in the Starbucks app before you leave. On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\"; CTA \"Install Now\"; media video.",
+  "treatment": "ad_146 with the first sentence of the caption removed: copy \"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\"; CTA \"Install Now\"; media video.",
+  "changed_element": "the first sentence of the caption",
+  "held_fixed": [
+   "CTA label (Install Now)",
+   "media (video)",
+   "offer terms (participating store, pickup time, Starbucks app)",
+   "market (Seattle)",
+   "channel",
+   "original body copy (second sentence)"
+  ],
+  "success_rule": "cost_per_outcome on first_fulfilled_attributed_app_order is at least 20% lower for the treatment (two-sentence caption) than for the control (single-sentence caption) with a clean single-roster assignment.",
+  "guardrail": "seven_day_uninstall_rate <= 10% in both arms.",
+  "citations": [
+   {
+    "source_id": "ab-test_412",
+    "supports": "Completed comparison showing ad_146 vs ad_13 results and the assignment-cleanliness failure that prevents crediting the caption change."
+   },
+   {
+    "source_id": "ad_146",
+    "supports": "Current rollout-ready ad copy, CTA, and media used as the control baseline."
+   },
+   {
+    "source_id": "ad_13",
+    "supports": "Original single-sentence caption copy used to define the treatment variant."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 5.04,
+  "input_tokens": 1767,
+  "output_tokens": 529,
+  "thinking_tokens": 0,
+  "total_tokens": 2296,
+  "attempts": 1,
+  "media": "",
+  "key": "221ea4c71053ae5c92955ee1",
+  "ts": "2026-12-13T08:34:48Z"
+ }
+}

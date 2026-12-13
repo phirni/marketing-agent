@@ -1,0 +1,173 @@
+{
+ "case_id": "case_596",
+ "request": {
+  "case_id": "case_596",
+  "campaign_id": "campaign_09",
+  "question": "Samsung has a strong Fold8 challenger result. Decide which version earns the next California booking and which part of the gain can be carried forward. Use the experiment delivery and household eligibility audit to specify any rerun. Count the first paid and fulfilled switcher order still kept after the return window, once per eligible household.",
+  "as_of": "2026-03-27",
+  "decision_deadline": "2026-03-30",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_156",
+   "scope_id": "scope_162",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_578"
+   ],
+   "spend": 349.44,
+   "outcome_reports": [
+    "outcome-report_1212"
+   ],
+   "outcomes": 40,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_669"
+   ],
+   "sec": [
+    48,
+    600
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.11446886446886446,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_41",
+   "scope_id": "scope_162",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_577"
+   ],
+   "spend": 582.48,
+   "outcome_reports": [
+    "outcome-report_1210"
+   ],
+   "outcomes": 80,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_668"
+   ],
+   "sec": [
+    48,
+    552
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1373437714599643,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_42",
+   "scope_id": "scope_163",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_580"
+   ],
+   "spend": 495.12,
+   "outcome_reports": [
+    "outcome-report_1216"
+   ],
+   "outcomes": 208,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_671"
+   ],
+   "sec": [
+    64,
+    744
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.42010017773469055,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_156",
+   "scope_id": "scope_164",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_579"
+   ],
+   "spend": 233.04,
+   "outcome_reports": [
+    "outcome-report_1214"
+   ],
+   "outcomes": 128,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_670"
+   ],
+   "sec": [
+    32,
+    336
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.5492619292825266,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_42",
+   "scope_id": "scope_163",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_156",
+   "scope_id": "scope_164",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_41",
+   "scope_id": "scope_162",
+   "usd": 160.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_41@scope_162: $160 stopped by budget",
+  "ad_156@scope_162: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_596"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_41\", \"B: ad_41 with one creative element (the single change named in the request)\"], \"varied\": [\"one creative element (the single change named in the request)\"], \"held_fixed\": [\"audience (California People switching to Fold8 who want to keep their c)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per retained eligible fold8 switcher order falls and eligible fold8 return rate stays <= 10%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"Book ad_41 in California today \\u2014 it is the only version with a clean assignment and a verified $7.28 cost per retained eligible switcher order. The ab-test_596 comparison showed a large apparent gain for ad_156 but the assignment is contaminated by legacy CRM household overlap, so that gain cannot be carried forward; a clean rerun of the caption change is needed before crediting it.\", \"what_comparison_supports\": \"ab-test_596 compared ad_41 vs ad_156 (caption with added first sentence) and showed ad_156 at $3.47/outcome vs ad_41 at $7.28/outcome, but the assignment is not clean \\u2014 legacy CRM household mapping caused overlap between arms and the earlier treatment delivery contained only opt-in-reminder responders. The result supports nothing about the caption change; it is uninterpretable.\", \"control\": \"ad_41: caption \\\"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\\\"; CTA \\\"Learn More\\\"; video media.\", \"treatment\": \"ad_156: caption \\\"See what happens to your group chats when you switch to the Fold8. Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\\\"; CTA \\\"Learn More\\\"; video media. Rerun with clean household-level assignment using current CRM mapping (no legacy overlap, no opt-in-reminder-only refill).\", \"changed_element\": \"The first sentence of the caption: treatment adds \\\"See what happens to your group chats when you switch to the Fold8.\\\" before the original first sentence.\", \"held_fixed\": [\"CTA label (Learn More)\", \"Video media asset\", \"Original body copy (second sentence onward)\", \"Offer and eligibility terms\", \"Market (California)\", \"Channel\", \"Household eligibility audit criteria\"], \"success_rule\": \"Treatment (ad_156) achieves cost_per_outcome on retained_eligible_fold8_switcher_order at or below $7.28 (the control benchmark) with clean household assignment, justifying the switch.\", \"guardrail\": \"eligible_fold8_return_rate <= 10% in both arms.\", \"citations\": [{\"source_id\": \"ab-test_596\", \"supports\": \"Shows the caption-change comparison result ($3.47 vs $7.28) but assignment is not clean, so the gain cannot be credited to the change.\"}, {\"source_id\": \"ad_41\", \"supports\": \"Current control ad with verified $7.28 cost per outcome and 8.70% return rate under clean conditions.\"}, {\"source_id\": \"ad_156\", \"supports\": \"Treatment ad with added first caption sentence; candidate for clean rerun.\"}]}, \"violations\": [\"The treatment swaps in a different ad (ad_156); keep the control ad (ad_41) and change one element of it.\"]}, {\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"The completed comparison shows ad_156 at $3.47/outcome vs ad_41 at $7.28/outcome, but the assignment is contaminated by legacy CRM household overlap, so the gain cannot be credited to the caption change. A clean rerun is needed: take ad_41 as the control and test only the added opening caption line as the single change, with household-level assignment verified before launch.\", \"what_comparison_supports\": \"The full-version comparison (ad_156 vs ad_41) shows a large cost-per-outcome difference ($3.47 vs $7.28) and both arms meet the return-rate guardrail, but because assignment is not clean (household overlap from legacy CRM mapping), no single element's contribution can be isolated. The result supports only that the two ad versions as wholes may differ; it does not confirm which copy change drives the gain.\", \"control\": \"ad_41 as it runs today: video with caption \\\"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\\\" CTA \\\"Learn More\\\".\", \"treatment\": \"ad_41 with one change: prepend the opening caption line so the full caption reads \\\"See what happens to your group chats when you switch to the Fold8. Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\\\" CTA \\\"Learn More\\\", same video, same media.\", \"changed_element\": \"The first sentence of the caption: add \\\"See what happens to your group chats when you switch to the Fold8.\\\" before the existing first sentence.\", \"held_fixed\": [\"CTA label (Learn More)\", \"Video media and design controls\", \"Original body copy (second and third sentences of caption)\", \"Offer and eligibility terms\", \"Market (California), channel, and delivery settings\"], \"success_rule\": \"Treatment arm achieves cost_per_outcome on retained_eligible_fold8_switcher_order at or below $7.28 (the control's current rate), demonstrating the caption addition does not degrade efficiency; a materially lower cost would justify switching.\", \"guardrail\": \"eligible_fold8_return_rate <= 10% in the treatment arm.\", \"citations\": [{\"source_id\": \"ab-test_596\", \"supports\": \"Completed comparison showing ad_156 vs ad_41 results and assignment contamination\"}, {\"source_id\": \"ad_41\", \"supports\": \"Control ad copy, CTA, and media\"}, {\"source_id\": \"ad_156\", \"supports\": \"Treatment ad copy showing the added opening line\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {\"ab-test_596\": {\"assignment_clean\": false, \"scope\": \"isolated\"}}, \"feasibility\": null}}"
+ ]
+}

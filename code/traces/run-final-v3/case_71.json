@@ -1,0 +1,242 @@
+{
+ "case_id": "case_71",
+ "request": {
+  "case_id": "case_71",
+  "campaign_id": "campaign_25",
+  "question": "JBL has one California open-ear placement. Look at the framing of the actual clips against the latest inventory note. Which version can we buy, what did the completed trial establish, and how would you test a single creative edit next? Count an eligible Soundgear Clips order once it is paid, fulfilled, and kept through the return window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-07-16",
+  "decision_deadline": "2026-07-19",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_200",
+   "scope_id": "scope_1094",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": "ad-limit_819",
+   "pair_cap": 150.0,
+   "deliveries": [
+    "delivery_1978"
+   ],
+   "spend": 685.71,
+   "outcome_reports": [
+    "outcome-report_5234"
+   ],
+   "outcomes": 51,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2044"
+   ],
+   "sec": [
+    20,
+    300
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.07437546484665529,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_201",
+   "scope_id": "scope_1094",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": "ad-limit_820",
+   "pair_cap": 150.0,
+   "deliveries": [
+    "delivery_1979"
+   ],
+   "spend": 685.71,
+   "outcome_reports": [
+    "outcome-report_5235"
+   ],
+   "outcomes": 69,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2045"
+   ],
+   "sec": [
+    20,
+    315
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.10062562891018069,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_181",
+   "scope_id": "scope_1095",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1980"
+   ],
+   "spend": 757.35,
+   "outcome_reports": [
+    "outcome-report_4161"
+   ],
+   "outcomes": 162,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2046"
+   ],
+   "sec": [
+    32,
+    452
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.21390374331550802,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_201",
+   "scope_id": "scope_1094",
+   "why": "creative rule fails: onscreen_text_present 'training caption' -> fail (No training-related captions or text overlays are visible in the video frames. (frames checked 31.70-35.80s)); visual_absent 'fit-only side profile' -> fail (shot log: side_profile at 33.45-34.70s, 34.70-35.20s)"
+  },
+  {
+   "ad_id": "ad_181",
+   "scope_id": "scope_1095",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_200",
+   "scope_id": "scope_1094",
+   "usd": 150.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_200@scope_1094: $150 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_71"
+ ],
+ "creative": {
+  "ad_200@scope_1094": {
+   "status": "verified_pass",
+   "window": [
+    0.4,
+    4.4
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_819",
+     "rule": "The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "forward-facing outdoor running footage",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "shot log: three_quarter/toward_camera at 0.40-4.40s",
+     "method": "model-shot-log+python"
+    },
+    {
+     "source": "ad-limit_819",
+     "rule": "The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement.",
+     "check": {
+      "id": "c2",
+      "kind": "onscreen_text_present",
+      "target": "training caption",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "On-screen text reads 'Signed up for a 5K with my runner sister... accidentally joined training camp'. at 0.40-4.40s",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_819",
+     "rule": "The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement.",
+     "check": {
+      "id": "c3",
+      "kind": "visual_absent",
+      "target": "fit-only side profile",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "shot log: three_quarter 0.40-4.40s",
+     "method": "model-shot-log+python"
+    }
+   ]
+  },
+  "ad_201@scope_1094": {
+   "status": "verified_fail",
+   "window": [
+    31.7,
+    35.8
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_820",
+     "rule": "The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "forward-facing outdoor running footage",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "shot log: three_quarter/toward_camera at 31.70-31.95s, 32.70-33.45s, 35.20-35.70s",
+     "method": "model-shot-log+python"
+    },
+    {
+     "source": "ad-limit_820",
+     "rule": "The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement.",
+     "check": {
+      "id": "c2",
+      "kind": "onscreen_text_present",
+      "target": "training caption",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "No training-related captions or text overlays are visible in the video frames. (frames checked 31.70-35.80s)",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_820",
+     "rule": "The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement.",
+     "check": {
+      "id": "c3",
+      "kind": "visual_absent",
+      "target": "fit-only side profile",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "shot log: side_profile at 33.45-34.70s, 34.70-35.20s",
+     "method": "model-shot-log+python"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_200\", \"B: ad_200 with one follow-up\"], \"varied\": [\"one follow-up\"], \"held_fixed\": [\"audience (California Shoppers comparing open-ear earbuds for calls)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per retained eligible soundgear clips order falls and eligible soundgear clips return rate stays <= 10%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"The completed trial (ab-test_71) is a full-version comparison across different played windows (ad_200 at 0.40\\u20134.40s vs. ad_201 at 31.70\\u201335.80s), so it supports only a whole-version difference \\u2014 ad_201's version delivered $9.94/outcome vs. ad_200's $13.45/outcome \\u2014 but no single element can be credited. ad_200 is the only eligible version (ad_201 fails two creative rules: training caption and fit-only side profile). Today, launch ad_200 as the sole buyable creative and begin the proposed A/B test below to isolate one element within the same played window.\", \"what_comparison_supports\": \"The completed comparison (ab-test_71) is a full-version comparison: the two arms show entirely different presentations and played windows (ad_200 at 0.40\\u20134.40s, ad_201 at 31.70\\u201335.80s). It supports a whole-version difference only \\u2014 ad_201's version achieved $9.94 per outcome vs. ad_200's $13.45 \\u2014 but no individual element (scene order, text line, or caption) can be credited. Additionally, ad_201 fails two creative rules (onscreen_text_present 'training caption' and visual_absent 'fit-only side profile'), making it ineligible regardless of performance.\", \"control\": \"ad_200 as it runs today: video played 0.40\\u20134.40s with on-screen text 'Signed up for a 5K with my runner sister... accidentally joined training camp', three_quarter/toward_camera footage throughout, CTA 'Shop now', caption 'See how JBL Soundgear Clips sit on the ear during an everyday workout.'\", \"treatment\": \"ad_200 with one change: replace the first sentence of the caption from 'See how JBL Soundgear Clips sit on the ear during an everyday workout.' to 'See how JBL Soundgear Clips stay put on the ear during an everyday workout.' All video frames, on-screen text, CTA, audience, placement, offer, and destination remain identical to the control.\", \"changed_element\": \"The first sentence of the caption \\u2014 swapping 'sit' for 'stay put' to emphasize retention during activity, borrowing the stability framing seen in peer ad_119 ('pairs the clearest calls with a look for every outfit') without borrowing any offer or third-party claim.\", \"held_fixed\": [\"CTA label 'Shop now'\", \"Video creative (all frames 0.40\\u20134.40s, three_quarter/toward_camera)\", \"On-screen text 'Signed up for a 5K with my runner sister... accidentally joined training camp'\", \"Audience (same eligible randomized cohort)\", \"Placement (California open-ear)\", \"Offer and destination\", \"Creative rules ad-limit_819\"], \"success_rule\": \"cost_per_outcome on retained_eligible_soundgear_clips_order is lower in the treatment arm than in the control arm at statistical significance (p < 0.05), justifying a switch.\", \"guardrail\": \"eligible_soundgear_clips_return_rate <= 10% in the treatment arm.\", \"citations\": [{\"source_id\": \"ad_200\", \"supports\": \"Control creative: copy, CTA, video segments 555\\u2013557, verified_pass on all three creative rules, 51 outcomes at $13.45 each, return rate 6.67%.\"}, {\"source_id\": \"ad_201\", \"supports\": \"Ineligible version: fails onscreen_text_present 'training caption' and visual_absent 'fit-only side profile'; 69 outcomes at $9.94 each but cannot go live.\"}, {\"source_id\": \"ab-test_71\", \"supports\": \"Completed full-version comparison; scope is full_version so only whole-version difference is creditable, not individual elements.\"}, {\"source_id\": \"ad-limit_819\", \"supports\": \"Creative rules that ad_200 passes: forward-facing outdoor running footage, no training caption violation, no fit-only side profile.\"}, {\"source_id\": \"ad-limit_820\", \"supports\": \"Creative rules that ad_201 fails: training caption absent (fail), side profile present at 33.45\\u201335.20s (fail).\"}, {\"source_id\": \"ad_119\", \"supports\": \"Peer framing reference: stability/retention language ('stay put') borrowed as a framing idea, not an offer or claim.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {\"ab-test_71\": {\"assignment_clean\": true, \"scope\": \"full_version\"}}, \"feasibility\": null}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_200\", \"element\": \"creative_version\", \"proposed_change\": \"Keep ad_200 as the only buyable version. It passes all creative rules (ad-limit_819) and is the sole eligible candidate in scope_1094. ad_201 is excluded on two rule failures.\", \"reference\": \"ad_200 verified_pass on ad-limit_819: forward-facing footage pass, training caption pass, no fit-only side profile pass. ad_201 verified_fail on ad-limit_820: training caption fail, fit-only side profile fail.\", \"source_id\": \"ab-test_71\", \"support\": \"hypothesis\", \"support_note\": \"Completed comparison ab-test_71 confirms ad_200 is eligible and ad_201 is excluded. ad_200 is the only version that can go live today. (Python: the comparison changed the whole version, so no single element is established.)\"}, {\"ad_variant_id\": \"ad_200\", \"element\": \"on-screen_text\", \"proposed_change\": \"Edit the on-screen caption from 'Signed up for a 5K with my runner sister... accidentally joined training camp' to a non-training framing (e.g., 'Signed up for a 5K with my runner sister... accidentally joined a workout challenge') to reduce training-caption risk while preserving the narrative hook.\", \"reference\": \"ad_200 observation at 0.40-4.40s: on-screen text reads 'Signed up for a 5K with my runner sister... accidentally joined training camp'. ad-limit_819 passed this, but ad_201 failed the same rule when no training caption was present, suggesting the rule is sensitive to training-related text. A non-training variant could broaden compliance.\", \"source_id\": \"ad_200\", \"support\": \"hypothesis\", \"support_note\": \"No completed test varied only the on-screen caption text. A/B test needed: two arms of ad_200, one with current caption, one with non-training caption, all else fixed, measured on cost_per_outcome with return_rate <=10%.\"}, {\"ad_variant_id\": \"ad_200\", \"element\": \"video_segment_556\", \"proposed_change\": \"Extend or re-edit the 1.68-3.24s segment (video-segment_556) which drives the highest CTA clicks (82) relative to its play window. Consider adding a product close-up or fit shot here to capitalize on peak engagement.\", \"reference\": \"video-segment_556 (1.68-3.24s): plays 10708->8404, CTA clicks 82 \\u2014 highest click count of any segment in ad_200.\", \"source_id\": \"ad_200\", \"support\": \"hypothesis\", \"support_note\": \"No completed comparison tested a different creative in this segment window. A/B test needed: current ad_200 vs. variant with enhanced mid-roll visual, same audience/placement/offer/CTA, measured on cost_per_outcome with return_rate <=10%.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_200\", \"element\": \"forward-facing outdoor running footage\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"shot log: three_quarter/toward_camera at 0.40-4.40s\", \"source_id\": \"ad-limit_819\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [], \"answer_note\": \"Only ad_200 can go live today \\u2014 it is the sole eligible candidate in scope_1094 (verified_pass on ad-limit_819). ad_201 is excluded despite a lower cost_per_outcome ($9.94 vs $13.45) because it fails two creative rules: no training caption detected in its played window (31.70-35.80s) and a fit-only side profile appears at 33.45-35.20s. The completed trial (ab-test_71) compared the full presentation of each version across the same audience, placement, and offer; it established that ad_200 is buyable and ad_201 is not, but it did not isolate a single creative element as the driver of the cost difference (trust check flagged full_version comparison). The proposed A/B test varies only the on-screen caption wording on the rollout-ready ad_200 to test whether removing training-related language from the caption improves or degrades cost_per_outcome while keeping return rate under 10%.\"}}"
+ ]
+}

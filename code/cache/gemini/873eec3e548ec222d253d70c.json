@@ -1,0 +1,66 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_196",
+    "element": "on-screen text ('Same phones.')",
+    "proposed_change": "Keep as-is. The 'Same phones.' text is clearly visible on screen throughout the entire video (1.70\u20135.40s), satisfying the BYOD creative rule and making ad_196 the only rollout-eligible cut.",
+    "reference": "ad-limit_795 text_anywhere check: 'The text \"Same phones.\" is clearly visible on screen throughout the entire video. at 1.70-5.40s'",
+    "source_id": "ad_196 in scope_1122 [verified_pass]",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_127 confirms ad_196 passes all creative rules and delivers 19 outcomes at $31.57 each with transfer failure rate 7.35% (\u226410%). It is the only eligible candidate."
+   },
+   {
+    "ad_variant_id": "ad_197",
+    "element": "on-screen text (price overlay)",
+    "proposed_change": "Edit: replace the on-screen text 'AT&T unlimited starting at $25 mo per line for 4 lines' with a BYOD-compatible message (e.g., 'Same phones.' or equivalent unlocked-phone proposition) so the creative passes the text_anywhere rule. The copy already references 'unlocked phones' but the visual does not reinforce it.",
+    "reference": "ad-limit_796 text_anywhere check: 'The ad copy mentions \"unlocked phones\" but the on-screen text only says \"AT&T unlimited starting at $25 mo per line for 4 lines\" without mentioning unlocked phones. (frames checked 7.20-11.60s)'",
+    "source_id": "ad_197 in scope_1122 [verified_fail]",
+    "support": "hypothesis",
+    "support_note": "ad_197 outperformed ad_196 on cost_per_outcome ($23.07 vs $31.57) and transfer failure rate (6.45% vs 7.35%), but the comparison is confounded: arms differ in CTA ('Shop Now' vs 'Learn More'), presentation, and played window (7.20\u201311.60s vs 1.70\u20135.40s). The trust check explicitly states 'credit only the whole version, not any single element.' A clean test with the on-screen text fixed and CTA held constant is needed to isolate the cause."
+   },
+   {
+    "ad_variant_id": "ad_196",
+    "element": "CTA",
+    "proposed_change": "Keep 'Learn More' for now. The completed comparison cannot attribute ad_197's lower cost_per_outcome to its 'Shop Now' CTA because the arms also differ in presentation and played window. Test CTA separately before changing.",
+    "reference": "ab-test_127 trust check: 'the arms also differ in CTA; the arms show different presentations / played windows'",
+    "source_id": "ab-test_127",
+    "support": "hypothesis",
+    "support_note": "ad_197's 'Shop Now' CTA coincided with 37% lower cost_per_outcome, but the confound (different presentation, different played window) prevents establishing causation. A controlled CTA test on the same video presentation is needed."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_196 creative (video 1.70\u20135.40s, 'Same phones.' on-screen text, CTA 'Learn More')",
+    "Arm B: identical ad_196 creative with CTA changed to 'Shop Now'"
+   ],
+   "varied": [
+    "CTA text only ('Learn More' \u2192 'Shop Now')"
+   ],
+   "held_fixed": [
+    "Video creative and on-screen text ('Same phones.' visible throughout)",
+    "Ad copy ('Check which of your household's unlocked phones qualify before transferring four lines.')",
+    "Audience (eligible randomized DFW households)",
+    "Placement (scope_1122 four-line placement)",
+    "Offer and destination",
+    "Delivery dates and qualifying cohort"
+   ],
+   "decision_rule": "Primary: select the arm with lower cost_per_outcome on four_distinct_lines_active_and_ports_complete. Secondary gate: the winning arm must maintain number_transfer_failure_rate \u2264 10%. If both arms meet the secondary limit, adopt the arm with the lower primary metric. If neither meets the secondary limit, retain the current creative (ad_196 as delivered) and investigate transfer-failure root cause before re-testing."
+  },
+  "answer_note": "Only ad_196 is rollout-ready today; ad_197 is excluded by creative rule ad-limit_796 (on-screen text fails 'Same phones proposition visible' at frames 7.20\u201311.60s). The completed comparison ab-test_127 shows ad_197 achieved $23.07/outcome vs ad_196's $31.57/outcome (37% lower) with both arms meeting the \u226410% transfer-failure limit, but the trust check flags that the arms differ in CTA, presentation, and played window, so no single element can be credited. Today's fixed allocation ($145 to ad_196 in scope_1122) should remain unchanged. The proposed follow-up A/B test isolates the CTA variable on the rollout-eligible ad_196 creative to determine whether 'Shop Now' can replicate ad_197's cost advantage without the compliance issue."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.42,
+  "input_tokens": 1971,
+  "output_tokens": 1327,
+  "thinking_tokens": 0,
+  "total_tokens": 3298,
+  "attempts": 1,
+  "media": "",
+  "key": "873eec3e548ec222d253d70c",
+  "ts": "2026-12-13T08:27:16Z"
+ }
+}

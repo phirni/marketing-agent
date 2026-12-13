@@ -1,0 +1,75 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_192",
+    "element": "CTA",
+    "proposed_change": "Change CTA from 'Learn More' to 'Install Now' (the only element ad_193 varied). Keep all other elements identical.",
+    "reference": "ad_192 CTA 'Learn More' vs ad_193 CTA 'Install Now'; ad_193 achieved $15.62/outcome vs ad_192 $21.19/outcome (26% lower CPA).",
+    "source_id": "ab-test_249",
+    "support": "hypothesis",
+    "support_note": "ab-test_249 changed the full presentation (CTA + video length + played window), not CTA alone. Trust check explicitly states 'credit only the whole version, not any single element.' A controlled A/B test isolating CTA on a compliant \u22644 s cut is needed to establish this."
+   },
+   {
+    "ad_variant_id": "ad_192",
+    "element": "on-screen text timing",
+    "proposed_change": "Keep the on-screen text 'Order ahead in the app' (visible 2.50\u20133.80 s). It passed theme_match and sits within the compliant 3.90 s window.",
+    "reference": "ad_192 observation: on-screen text 'Order ahead in the app' visible from 2.50 s to 3.80 s; theme_match pass.",
+    "source_id": "ad_192",
+    "support": "established",
+    "support_note": "Creative observation verified_pass confirms theme_match at 2.50\u20133.90 s. No comparison changed this element; it is confirmed working as-is."
+   },
+   {
+    "ad_variant_id": "ad_193",
+    "element": "video length / cut duration",
+    "proposed_change": "Do not run ad_193 as delivered. If its creative concept is reused, recut to \u22644 s to pass the placement slot rule.",
+    "reference": "ad_193 played 0.00\u201310.01 s vs max 4 s slot; ad-limit_772 fail. ad_193 also had higher uninstall rate (6.54% vs 5.13%).",
+    "source_id": "ab-test_249",
+    "support": "established",
+    "support_note": "ad_193 is excluded by creative rule (max_played_seconds fail). Its 10.01 s duration is non-compliant with the 4-second video slot. Cannot go live regardless of performance."
+   },
+   {
+    "ad_variant_id": "ad_192",
+    "element": "ad copy",
+    "proposed_change": "Keep copy 'Order in the Starbucks app and choose a pickup time at a participating store.' unchanged.",
+    "reference": "Identical copy in both arms; no comparison varied copy independently.",
+    "source_id": "ab-test_249",
+    "support": "hypothesis",
+    "support_note": "Copy was held fixed across both arms; no evidence to change or confirm superiority. Retain as baseline for future tests."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_192 creative (\u22644 s video, on-screen text 'Order ahead in the app' at 2.50\u20133.80 s, CTA 'Learn More', copy 'Order in the Starbucks app and choose a pickup time at a participating store.')",
+    "Arm B: identical video and copy as Arm A but CTA changed to 'Install Now'"
+   ],
+   "varied": [
+    "CTA text only: 'Learn More' (Arm A) vs 'Install Now' (Arm B)"
+   ],
+   "held_fixed": [
+    "Video creative and duration (\u22644 s, same on-screen text at 2.50\u20133.80 s)",
+    "Ad copy ('Order in the Starbucks app and choose a pickup time at a participating store.')",
+    "Audience (eligible randomized cohort)",
+    "Placement (Seattle pickup placement, video slot)",
+    "Offer and destination",
+    "Delivery dates and qualifying cohort"
+   ],
+   "decision_rule": "Select the arm with lower cost_per_outcome on first_fulfilled_attributed_app_order, provided its seven_day_uninstall_rate \u2264 10%. If Arm B (Install Now) achieves lower CPA while meeting the uninstall limit, adopt it. If uninstall rate exceeds 10% in either arm, retain the compliant lower-uninstall variant regardless of CPA."
+  },
+  "answer_note": "COMPLETED COMPARISON (ab-test_249): Two arms delivered at equal spend ($593.44 each). Arm 1 (ad_192, CTA 'Learn More', 3.90 s video): 28 outcomes, $21.19/outcome, uninstall 5.13% \u2014 eligible. Arm 2 (ad_193, CTA 'Install Now', 10.01 s video): 38 outcomes, $15.62/outcome, uninstall 6.54% \u2014 excluded (video exceeds 4 s slot). The comparison changed the full presentation (CTA + video length), so per the trust check we credit only the whole version, not any single element. WHAT CAN GO LIVE TODAY: Only ad_192 is rollout-ready (verified_pass, 3.90 s \u2264 4 s, theme_match confirmed). ad_193 cannot run as delivered. WHAT WAS ESTABLISHED: ad_192's full version works at $21.19/outcome with 5.13% uninstall; ad_193's full version produced lower CPA ($15.62) but is non-compliant. WHAT REMAINS UNKNOWN: Whether the CTA change alone ('Install Now') drives the CPA improvement, or whether the longer video / different segment structure is responsible. The proposed A/B test isolates CTA on a compliant \u22644 s cut to answer this."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.07,
+  "input_tokens": 1969,
+  "output_tokens": 1410,
+  "thinking_tokens": 0,
+  "total_tokens": 3379,
+  "attempts": 1,
+  "media": "",
+  "key": "9bd878233471f09a16bd2be2",
+  "ts": "2026-12-13T08:30:01Z"
+ }
+}

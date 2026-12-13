@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund ad_54 in scope_307 at $60 and ad_55 in scope_308 at $73 for rollout placements; the remaining $63 covers the $48 Northeast test slot (2 arms \u00d7 $24 media + $12 setup). No completed comparison exists in the brief, so the cost-ownership clarity question is unsettled and the test below is the right next step.",
+  "what_comparison_supports": "Nothing yet \u2014 no completed comparison exists in the brief. The only evidence is ad_54's whole-version performance ($4.08/outcome, 17.31% no-show) and ad_55's whole-version performance in scope_308 ($5.10/outcome, 18.00% no-show); neither isolates the effect of a concrete cost-ownership example.",
+  "control": "ad_54 as it runs today: copy \"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\"; CTA \"Learn More\"; media image.",
+  "treatment": "ad_54 with the first sentence of the copy replaced by a concrete cost-ownership example: \"When a marketing team's AI usage hits $4,200 in a month, finance sees it instantly \u2014 not at quarter-end. See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\" CTA \"Learn More\" and media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "second sentence of copy",
+   "offer terms",
+   "ad_54 in scope_307",
+   "ad_55 in scope_308"
+  ],
+  "success_rule": "Switch to the treatment if its cost per attended qualified Token Spend Management demo is lower than the control's $4.08 benchmark.",
+  "guardrail": "qualified_demo_no_show_rate must remain at or below 20% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_54 in scope_307",
+    "supports": "Control benchmark: $4.08 per outcome, 17.31% no-show rate, eligible."
+   },
+   {
+    "source_id": "ad_55 in scope_308",
+    "supports": "Rollout placement funded at $73; eligible at $5.10 per outcome, 18.00% no-show rate."
+   },
+   {
+    "source_id": "ad_55 in scope_307",
+    "supports": "Excluded from rollout: 23.33% no-show rate exceeds the 20% guardrail."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.74,
+  "input_tokens": 1404,
+  "output_tokens": 596,
+  "thinking_tokens": 0,
+  "total_tokens": 2000,
+  "attempts": 1,
+  "media": "",
+  "key": "dacc4aa157edf67c3bf4b50d",
+  "ts": "2026-12-13T08:28:17Z"
+ }
+}

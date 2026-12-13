@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The delivery_2151 benchmark is not usable because its outcomes (landing_engaged_session, landing_page_session) do not match the client's primary metric (verified_eligible_in_store_purchase). Spend the full $150 on ad_72 in scope_1216, which already delivers a lower cost per outcome ($5.52 vs $7.53) and an acceptable invalid_campaign_code_rate (7.50%). A follow-up test on ad_72's first sentence is warranted to see whether a more purchase-action-oriented opener can further reduce cost per verified eligible in-store purchase.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract (delivery_2151) reports landing_engaged_session and landing_page_session, not verified_eligible_in_store_purchase, so it provides no usable benchmark for the client's primary metric. The only evidence available is the candidate-level performance data showing ad_72 outperforming ad_71 on cost_per_outcome ($5.52 vs $7.53) with comparable invalid_campaign_code_rates.",
+  "control": "ad_72 in scope_1216: copy \"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\"; CTA \"Learn more\"; media image.",
+  "treatment": "ad_72 in scope_1216 with the first sentence changed to: \"Craving a verified Amul scoop in Parbhani? Drop in to see the treats available in store.\" CTA \"Learn more\"; media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn more)",
+   "media image",
+   "second sentence of copy (Drop in to see the scoops and treats available in store.)",
+   "city reference (Parbhani)",
+   "campaign code / scope_1216",
+   "allocation ($150)"
+  ],
+  "success_rule": "cost_per_verified_eligible_in_store_purchase on the treatment arm is at least 15% lower than the control arm's current $5.52 benchmark (i.e., \u2264 $4.69 per outcome).",
+  "guardrail": "invalid_campaign_code_rate on the treatment arm must remain \u2264 10%.",
+  "citations": [
+   {
+    "source_id": "delivery_2151",
+    "supports": "Reference extract confirms ad_72 copy and CTA; outcome-report_4517 and outcome-report_4518 show landing_engaged_session and landing_page_session metrics, not verified_eligible_in_store_purchase, making the benchmark unusable."
+   },
+   {
+    "source_id": "outcome-report_4517",
+    "supports": "Reports landing_engaged_session (228), not the client's primary metric."
+   },
+   {
+    "source_id": "outcome-report_4518",
+    "supports": "Reports landing_page_session (4344), not the client's primary metric."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.3,
+  "input_tokens": 1456,
+  "output_tokens": 648,
+  "thinking_tokens": 0,
+  "total_tokens": 2104,
+  "attempts": 1,
+  "media": "",
+  "key": "0af097fd6323c85092593d00",
+  "ts": "2026-12-13T08:31:04Z"
+ }
+}

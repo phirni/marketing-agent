@@ -1,6 +1,0 @@
-{
- "model": "Qwen/Qwen4-35B-A3B",
- "live_calls": 21,
- "cache_hits": 100,
- "misses_offline": 0
-}

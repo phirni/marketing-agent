@@ -1,0 +1,65 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_71",
+    "element": "media_image",
+    "proposed_change": "Replace Sambhajinagar storefront image with a verified Panchvati, Nashik storefront photo. The current image shows 'MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR, SAMBHAJINAGAR, MAHARASHTRA' which fails the placement creative rule.",
+    "reference": "Creative observation: theme_match fail \u2014 address on image is Sambhajinagar, not Panchvati, Nashik.",
+    "source_id": "ad_71",
+    "support": "hypothesis",
+    "support_note": "No completed comparison exists that swapped only the image while keeping copy constant. A/B test needed: same copy, two images (current vs. Panchvati storefront) to isolate image effect on cost_per_outcome."
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "element": "copy",
+    "proposed_change": "Rewrite copy to include 'Panchvati, Nashik' parlour wording (e.g., 'In Panchvati, Nashik? Visit the Amul Scooping Parlour\u2026') instead of 'Near a participating Amul parlour in Parbhani?' which references the wrong city.",
+    "reference": "ad_72 copy references Parbhani; placement approval requires Panchvati, Nashik wording.",
+    "source_id": "ad_72",
+    "support": "hypothesis",
+    "support_note": "No completed comparison tested copy location wording as the sole variable. A/B test needed: same image, two copy variants (Parbhani vs. Panchvati, Nashik) to measure effect on cost_per_outcome and invalid_campaign_code_rate."
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "element": "copy",
+    "proposed_change": "Keep copy as-is: 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' \u2014 this already satisfies the Panchvati, Nashik wording requirement.",
+    "reference": "ad_71 copy explicitly names Panchvati, Nashik parlour.",
+    "source_id": "ad_71",
+    "support": "established",
+    "support_note": "The copy text itself meets the theme_match wording requirement; only the image fails. No change needed to copy."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_71 copy + corrected Panchvati, Nashik storefront image",
+    "Arm B: ad_71 copy + current Sambhajinagar storefront image (control)"
+   ],
+   "varied": [
+    "media_image (storefront location)"
+   ],
+   "held_fixed": [
+    "copy text",
+    "CTA ('Learn more')",
+    "campaign code format",
+    "audience targeting",
+    "budget per arm"
+   ],
+   "decision_rule": "Fund Arm A if cost_per_outcome on verified_eligible_in_store_purchase is lower than Arm B AND invalid_campaign_code_rate <= 10%. If Arm A fails either threshold, do not fund; iterate on image selection."
+  },
+  "answer_note": "Neither ad_71 nor ad_72 can be funded today \u2014 both fail the creative rule requiring Panchvati, Nashik parlour wording and storefront creative. ad_71's copy already names Panchvati, Nashik correctly but its image shows a Sambhajinagar address; ad_72 fails on both copy (references Parbhani) and image (Parbhani address). To answer the question about whether showing the correct parlour name first reduces location errors: no completed comparison in this brief isolates that variable, so it remains a hypothesis. The proposed test above would establish whether swapping ad_71's image to a Panchvati, Nashik storefront (keeping copy fixed) lowers cost_per_outcome while keeping invalid_campaign_code_rate at or below 10%. Until a compliant creative exists, the $150 remains unallocated."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 4.29,
+  "input_tokens": 1223,
+  "output_tokens": 949,
+  "thinking_tokens": 0,
+  "total_tokens": 2172,
+  "attempts": 1,
+  "media": "",
+  "key": "263d9e9af398e31344f0b2e3",
+  "ts": "2026-12-13T08:39:42Z"
+ }
+}

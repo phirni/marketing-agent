@@ -1,0 +1,173 @@
+{
+ "case_id": "case_541",
+ "request": {
+  "case_id": "case_541",
+  "campaign_id": "campaign_30",
+  "question": "For the Northeast GitHub exercise, reconstruct the opening-line experiment before we assign the next spend. Does the new line improve verified completion for this cohort, and what part of the design would you change if the evidence is inconclusive? Credit a developer\u2019s first verified result for the assigned workflow after installation.",
+  "as_of": "2026-11-14",
+  "decision_deadline": "2026-11-17",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_139",
+   "scope_id": "scope_250",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_711"
+   ],
+   "spend": 425.85,
+   "outcome_reports": [
+    "outcome-report_1478"
+   ],
+   "outcomes": 65,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_809"
+   ],
+   "sec": [
+    30,
+    276
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1526359046612657,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_187",
+   "scope_id": "scope_250",
+   "eligible": true,
+   "scope_cap": 130.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_712"
+   ],
+   "spend": 255.5,
+   "outcome_reports": [
+    "outcome-report_1480"
+   ],
+   "outcomes": 30,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_810"
+   ],
+   "sec": [
+    30,
+    270
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.11741682974559686,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_140",
+   "scope_id": "scope_251",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_714"
+   ],
+   "spend": 362.05,
+   "outcome_reports": [
+    "outcome-report_1484"
+   ],
+   "outcomes": 145,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_812"
+   ],
+   "sec": [
+    52,
+    460
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.4004971688993233,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_187",
+   "scope_id": "scope_252",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_713"
+   ],
+   "spend": 170.35,
+   "outcome_reports": [
+    "outcome-report_1482"
+   ],
+   "outcomes": 90,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_811"
+   ],
+   "sec": [
+    25,
+    255
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.5283240387437629,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_140",
+   "scope_id": "scope_251",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_187",
+   "scope_id": "scope_252",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_139",
+   "scope_id": "scope_250",
+   "usd": 130.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_139@scope_250: $130 stopped by budget",
+  "ad_187@scope_250: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_541"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_139\", \"B: ad_139 with one creative element (the single change named in the request)\"], \"varied\": [\"one creative element (the single change named in the request)\"], \"held_fixed\": [\"audience (Northeast Developers working through their first Copilot app)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per first verified assigned workflow after install falls and workflow verification failure rate stays <= 12%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"The completed comparison (ab-test_541) shows ad_187 at $3.55/outcome vs ad_139 at $6.55/outcome, but the assignment is not clean\\u2014replay accounts lack first-install eligibility checks and completion IDs cannot be joined to original subject keys\\u2014so the difference cannot be credited to the added verification line. Run a clean re-test with proper first-install eligibility gating before reallocating spend; today's $130 stays on ad_139.\", \"what_comparison_supports\": \"The comparison supports only a whole-version difference between ad_139 and ad_187 deliveries, not a causal credit to the added verification sentence, because the assignment is contaminated: replay accounts do not share the first-install eligibility check and workflow completion IDs cannot be joined back to original subject keys. The regular treatment block was recorded separately, preventing a clean read.\", \"control\": \"ad_139: copy \\\"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\\\"; CTA \\\"Download\\\"; media video.\", \"treatment\": \"ad_139 with one change: prepend the verification cue to the caption so it reads \\\"Verify the assigned workflow result before finishing the exercise. Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\\\"; CTA \\\"Download\\\"; media video.\", \"changed_element\": \"The first sentence of the caption\\u2014prepend \\\"Verify the assigned workflow result before finishing the exercise.\\\" before the original opening line.\", \"held_fixed\": [\"CTA label (Download)\", \"Media type (video)\", \"Offer and eligibility terms\", \"Market and channel\", \"Body copy after the first sentence\", \"Delivery settings\"], \"success_rule\": \"cost_per_outcome on first_verified_assigned_workflow_after_install is at least 20% lower for the treatment than for the control, with a clean assignment (all accounts pass first-install eligibility check and completion IDs join to original subject keys).\", \"guardrail\": \"workflow_verification_failure_rate <= 12% for the treatment arm.\", \"citations\": [{\"source_id\": \"ab-test_541\", \"supports\": \"Prior comparison showed ad_187 at $3.55/outcome vs ad_139 at $6.55/outcome, but assignment is not clean due to replay accounts lacking first-install eligibility and unjoinable completion IDs.\"}, {\"source_id\": \"ad_139\", \"supports\": \"Current control ad with $6.55 cost_per_outcome and 10.87% workflow_verification_failure_rate (meets guardrail).\"}, {\"source_id\": \"ad_187\", \"supports\": \"Prior treatment ad with added verification sentence; $8.52 cost_per_outcome in live delivery and 11.11% failure rate.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {\"ab-test_541\": {\"assignment_clean\": false, \"scope\": \"isolated\"}}, \"feasibility\": null}}"
+ ]
+}

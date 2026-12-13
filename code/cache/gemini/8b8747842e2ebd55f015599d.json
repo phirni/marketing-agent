@@ -1,0 +1,73 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_67",
+    "element": "copy \u2014 festive get-together hook",
+    "proposed_change": "Keep visible as-is: \"Getting together over the holidays?\" explicitly satisfies the festive get-together theme requirement.",
+    "reference": "Copy explicitly mentions 'Getting together over the holidays?' and frames show festive visuals like reindeer antlers, string lights, and a sleigh.",
+    "source_id": "case_581",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_67 passes theme_match while ad_68 fails on the same element; ad_67 is the only eligible creative."
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "element": "copy \u2014 retailer availability line",
+    "proposed_change": "Keep visible but consider moving after the festive montage. Current copy places retailer mention in the same sentence as the festive hook; the festive hook should lead to satisfy placement approval and anchor the theme before the retailer call-to-action.",
+    "reference": "Copy: \"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\" \u2014 festive hook and retailer line are in one breath.",
+    "source_id": "case_581",
+    "support": "hypothesis",
+    "support_note": "No completed comparison in the brief tested ordering of festive hook vs. retailer line. To establish: run a two-arm test with retailer line moved after a 2s festive montage beat vs. current single-sentence layout, measuring cost_per_outcome on fulfilled_featured_multipack_order with stock_related_cancellation_rate \u2264 8%."
+   },
+   {
+    "ad_variant_id": "ad_67",
+    "element": "media type",
+    "proposed_change": "Keep as video. Video format passes the media_type rule and carries the festive visuals (reindeer antlers, string lights, sleigh) that support theme_match.",
+    "reference": "media_type 'video' -> pass: served media is video; frames show festive visuals like reindeer antlers, string lights, and a sleigh.",
+    "source_id": "case_581",
+    "support": "established",
+    "support_note": "Both ads pass media_type; video is required to carry the festive visuals that earn theme_match pass."
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "element": "copy \u2014 festive hook",
+    "proposed_change": "Do not fund. Replace \"Picking up drinks for the weekend?\" with a festive get-together phrase if this ad is to be revived. Current copy fails theme_match.",
+    "reference": "Copy references 'the weekend' rather than a holiday or festive get-together, despite sharing similar festive visuals.",
+    "source_id": "case_581",
+    "support": "established",
+    "support_note": "Verified fail on theme_match in side-by-side comparison at frames 0.00\u20136.02s. Ad is excluded from placement review."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_67_current",
+    "ad_67_retailer_after_montage"
+   ],
+   "varied": [
+    "copy ordering \u2014 retailer availability line moved after a dedicated festive montage beat vs. current single-sentence layout"
+   ],
+   "held_fixed": [
+    "media (same festive multipack video)",
+    "CTA ('Learn more')",
+    "scope (scope_1344)",
+    "budget ($145/day)"
+   ],
+   "decision_rule": "Fund the arm with lower cost_per_outcome on fulfilled_featured_multipack_order, provided stock_related_cancellation_rate stays \u2264 8%. If difference is within 10%, keep current layout to avoid unnecessary change."
+  },
+  "answer_note": "Fund ad_67 \u2014 it is the only eligible creative (verified_pass on theme_match and media_type). Keep all elements visible: the festive hook \"Getting together over the holidays?\", the retailer availability line, and the festive video visuals (reindeer antlers, string lights, sleigh). On the retailer-before-montage question: the brief does not contain a completed comparison testing that ordering, so the recommendation to keep the current layout is a hypothesis; the proposed test would establish whether reordering improves cost_per_outcome. ad_68 is excluded because its copy references \"the weekend\" instead of a festive get-together, failing the placement approval rule."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.8,
+  "input_tokens": 1177,
+  "output_tokens": 1009,
+  "thinking_tokens": 0,
+  "total_tokens": 2186,
+  "attempts": 1,
+  "media": "",
+  "key": "8b8747842e2ebd55f015599d",
+  "ts": "2026-12-13T08:39:11Z"
+ }
+}

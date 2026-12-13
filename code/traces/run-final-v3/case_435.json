@@ -1,0 +1,216 @@
+{
+ "case_id": "case_435",
+ "request": {
+  "case_id": "case_435",
+  "campaign_id": "campaign_18",
+  "question": "The Atlanta grocery account needs one approved first-basket creative. The archive includes masters with shared footage. Inspect the served playback windows and the latest handoff. Explain what ran, what the trial measured, and a clean next test for the placement. Count the first paid and fulfilled grocery order once per eligible customer. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-07-03",
+  "decision_deadline": "2026-07-07",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_220",
+   "scope_id": "scope_1289",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": "ad-limit_946",
+   "pair_cap": 160.0,
+   "deliveries": [
+    "delivery_2250"
+   ],
+   "spend": 664.08,
+   "outcome_reports": [
+    "outcome-report_5277"
+   ],
+   "outcomes": 110,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2276"
+   ],
+   "sec": [
+    32,
+    432
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1656426936513673,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_221",
+   "scope_id": "scope_1289",
+   "eligible": true,
+   "scope_cap": 160.0,
+   "limit_id": "ad-limit_945",
+   "pair_cap": 160.0,
+   "deliveries": [
+    "delivery_2249"
+   ],
+   "spend": 664.08,
+   "outcome_reports": [
+    "outcome-report_5276"
+   ],
+   "outcomes": 82,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2275"
+   ],
+   "sec": [
+    24,
+    376
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.12347909890374653,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_83",
+   "scope_id": "scope_1290",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2251"
+   ],
+   "spend": 520.26,
+   "outcome_reports": [
+    "outcome-report_4731"
+   ],
+   "outcomes": 150,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2277"
+   ],
+   "sec": [
+    60,
+    774
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2883173797716526,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_221",
+   "scope_id": "scope_1289",
+   "why": "creative rule fails: visual_present 'solo kitchen-counter sequence' -> fail (The video shows a close-up of a phone screen and a family dining table, but no solo kitchen counter sequence. (frames checked 4.90-10.50s)); visual_absent 'family table version' -> fail (A woman and two children are shown sitting together aroun"
+  },
+  {
+   "ad_id": "ad_83",
+   "scope_id": "scope_1290",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_220",
+   "scope_id": "scope_1289",
+   "usd": 160.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_220@scope_1289: $160 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_435"
+ ],
+ "creative": {
+  "ad_220@scope_1289": {
+   "status": "verified_pass",
+   "window": [
+    4.9,
+    10.5
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_946",
+     "rule": "The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "solo kitchen-counter sequence",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "A solo man is shown standing at a kitchen counter preparing and drinking a green smoothie. at 7.40-9.40s",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_946",
+     "rule": "The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_absent",
+      "target": "family table version",
+      "window": "played"
+     },
+     "result": "pass",
+     "evidence": "The video shows only a single person at a time; there is no family present at the table. (frames checked 4.90-10.50s)",
+     "method": "gemini:C4"
+    }
+   ]
+  },
+  "ad_221@scope_1289": {
+   "status": "verified_fail",
+   "window": [
+    4.9,
+    10.5
+   ],
+   "checks": [
+    {
+     "source": "ad-limit_945",
+     "rule": "The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute.",
+     "check": {
+      "id": "c1",
+      "kind": "visual_present",
+      "target": "solo kitchen-counter sequence",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "The video shows a close-up of a phone screen and a family dining table, but no solo kitchen counter sequence. (frames checked 4.90-10.50s)",
+     "method": "gemini:C4"
+    },
+    {
+     "source": "ad-limit_945",
+     "rule": "The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute.",
+     "check": {
+      "id": "c2",
+      "kind": "visual_absent",
+      "target": "family table version",
+      "window": "played"
+     },
+     "result": "fail",
+     "evidence": "A woman and two children are shown sitting together around a dining table with food. at 5.40-10.40s",
+     "method": "gemini:C4"
+    }
+   ]
+  }
+ },
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [\"A: current ad_220\", \"B: ad_220 with one follow-up\"], \"varied\": [\"one follow-up\"], \"held_fixed\": [\"audience (Atlanta Shoppers checking available slots for a first groc)\", \"placement\", \"offer\", \"CTA\", \"destination\", \"spend per arm\", \"delivery dates\"], \"decision_rule\": \"Randomize the eligible audience between arms. After both arms settle, switch to B only if cost per fulfilled eligible first grocery order falls and substitution rate stays <= 10%; otherwise keep A.\", \"affects_todays_allocation\": false}], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"ad_220 is the approved creative and can go live today at $160 in scope_1289; it delivered $6.04/outcome vs. $8.10 for ad_221, and its substitution rate (7.41%) clears the 10% guardrail. The completed comparison is a full-version test (different media assets), so it credits the whole ad_220 version, not any single scene or copy element; the follow-up test below isolates one element within the rollout-ready ad_220.\", \"what_comparison_supports\": \"ab-test_435 compared two full-version creatives (ad_220 vs. ad_221) with different media assets and played windows. ad_220 delivered 110 outcomes at $6.04 each vs. ad_221's 82 outcomes at $8.10 each on identical spend ($664.08). Both arms met the substitution guardrail (7.41% and 6.38%, respectively, both \\u226410%). Because the scope is full_version, the result credits the entire ad_220 presentation \\u2014 not any individual scene, copy line, or CTA \\u2014 as the driver of the 25.4% cost-per-outcome advantage. ad_221 also failed both creative rules (no solo kitchen-counter sequence; family table version present), confirming it is not a viable alternative.\", \"control\": \"ad_220 as currently approved: video showing a solo man at a kitchen counter preparing and drinking a green smoothie (7.40\\u20139.40s), copy 'Check delivery for your ZIP code before building your first Amazon Grocery basket.', CTA 'Shop Now', played window 4.90\\u201310.50s.\", \"treatment\": \"ad_220 with one change: reorder the scene sequence so the solo kitchen-counter smoothie scene (currently 7.40\\u20139.40s) moves to the front of the played window (4.90\\u20136.70s), pushing the subsequent scenes later. All other scenes, copy, CTA, and duration remain identical.\", \"changed_element\": \"the order of scenes inside the played window\", \"held_fixed\": [\"CTA label 'Shop Now'\", \"caption copy 'Check delivery for your ZIP code before building your first Amazon Grocery basket.'\", \"eligible randomized audience\", \"placement (scope_1289)\", \"offer and destination\", \"total video duration and played window (4.90\\u201310.50s)\", \"all scenes present (same footage, reordered)\", \"substitution_rate guardrail \\u226410%\"], \"success_rule\": \"cost_per_outcome on fulfilled_eligible_first_grocery_order in the treatment arm is at or below $6.04 (the control's current rate) with statistical confidence, justifying the scene reorder as an improvement or at minimum a non-regression.\", \"guardrail\": \"substitution_rate \\u2264 10% in the treatment arm; if substitution exceeds 10%, the reorder is rejected regardless of cost-per-outcome.\", \"citations\": [{\"source_id\": \"ad_220\", \"supports\": \"Rollout-ready creative: $6.04/outcome, 110 outcomes, substitution 7.41%, verified_pass on both creative rules, solo kitchen-counter scene at 7.40\\u20139.40s.\"}, {\"source_id\": \"ad_221\", \"supports\": \"Excluded arm: $8.10/outcome, 82 outcomes, substitution 6.38%, verified_fail on both creative rules (no solo kitchen-counter; family table present at 5.40\\u201310.40s).\"}, {\"source_id\": \"ab-test_435\", \"supports\": \"Completed full-version comparison; assignment clean; scope full_version \\u2014 credits whole version, not individual elements.\"}, {\"source_id\": \"video-segment_624\", \"supports\": \"ad_220 first segment (4.90\\u20136.70s): 10902\\u21928612 plays, 50 CTA clicks \\u2014 lowest click segment, candidate for improvement via scene reorder.\"}, {\"source_id\": \"video-segment_625\", \"supports\": \"ad_220 second segment (6.70\\u20138.89s): 8612\\u21926759 plays, 83 CTA clicks \\u2014 highest click segment, contains the solo kitchen-counter scene (7.40\\u20139.40s).\"}, {\"source_id\": \"video-segment_626\", \"supports\": \"ad_220 third segment (8.89\\u201310.50s): 6759\\u21925996 plays, 66 CTA clicks \\u2014 mid-range engagement.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {\"ab-test_435\": {\"assignment_clean\": true, \"scope\": \"full_version\"}}, \"feasibility\": null}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_221\", \"element\": \"Creative (family table version)\", \"proposed_change\": \"Retire ad_221. It failed both creative rules: the required solo kitchen-counter sequence was absent and the prohibited family table version was present (woman and two children at dining table, 5.40\\u201310.40s). It also underperformed on cost_per_outcome ($8.10 vs $6.04).\", \"reference\": \"ad-limit_945: visual_absent 'family table version' -> fail: A woman and two children are shown sitting together around a dining table with food. at 5.40-10.40s\", \"source_id\": \"ad_221\", \"support\": \"hypothesis\", \"support_note\": \"ad_221 failed creative rules ad-limit_945 on both checks and produced 34.1% higher cost_per_outcome ($8.10 vs $6.04) in the completed comparison ab-test_435. Substitution rate was within limit but the creative is non-compliant and less efficient. (Python: no completed comparison isolates this element, so it is a hypothesis.)\"}, {\"ad_variant_id\": \"ad_220\", \"element\": \"CTA segment (video-segment_625, 6.70\\u20138.89s)\", \"proposed_change\": \"Investigate whether the mid-video CTA moment (6.70\\u20138.89s) can be strengthened. It drew the highest CTA clicks (83) of any segment despite fewer plays (8612\\u21926759), suggesting strong intent at that point. Consider adding a visual CTA overlay or product cue at this timestamp in a follow-up test.\", \"reference\": \"video-segment_625 6.70-8.89s plays 8612->6759, CTA clicks 83\", \"source_id\": \"ad_220\", \"support\": \"hypothesis\", \"support_note\": \"No completed comparison isolated the CTA overlay element. The high click count at 6.70\\u20138.89s is observational. A test adding or enhancing a CTA cue at this timestamp would establish whether it improves cost_per_outcome.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_220\", \"element\": \"solo kitchen-counter sequence\", \"proposed_change\": \"Keep this element in the served creative.\", \"reference\": \"A solo man is shown standing at a kitchen counter preparing and drinking a green smoothie. at 7.40-9.40s\", \"source_id\": \"ad-limit_946\", \"support\": \"hypothesis\", \"support_note\": \"Required by the placement rule.\"}], \"notes\": [\"dropped: credits a single element of a full-version comparison: Keep ad_220 as the approved first-basket creative. The solo kitchen-counter sequ\"], \"answer_note\": \"WHAT RAN: Two video masters (ad_220, ad_221) shared the same copy ('Check delivery for your ZIP code before building your first Amazon Grocery basket.') and CTA ('Shop Now') but differed in visual content. ad_220 showed a solo man at a kitchen counter making a green smoothie (7.40\\u20139.40s); ad_221 showed a family (woman + two children) at a dining table (5.40\\u201310.40s). Both played 4.90\\u201310.50s. WHAT THE TRIAL MEASURED: ab-test_435 compared the two full creative versions in a randomized eligible-audience experiment. ad_220 achieved $6.04/outcome (110 outcomes, $664.08 spend, substitution 7.41%); ad_221 achieved $8.10/outcome (82 outcomes, $664.08 spend, substitution 6.38%). Both met the \\u226410% substitution limit. ad_220 was 25.5% cheaper per outcome. The trust check flagged this as a full_version comparison (different media assets), so credit goes to the whole creative, not any single element. WHAT CAN GO LIVE TODAY: ad_220 is the only compliant and better-performing creative. It passed both creative rules (solo kitchen-counter present, family table absent). Allocate the fixed $160 to ad_220 in scope_1289. ad_221 is non-compliant (failed both visual rules) and should be retired. FOLLOW-UP TEST: Because the completed comparison changed the entire presentation, a single-element test is needed. The proposed A/B test adds a mid-video CTA overlay at 6.70\\u20138.89s (the segment with the highest CTA clicks at 83) to ad_220, holding all other elements fixed, to isolate whether a visual CTA cue at that timestamp further reduces cost_per_outcome.\"}}"
+ ]
+}

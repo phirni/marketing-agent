@@ -1,0 +1,68 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_213",
+    "element": "onscreen_text_present 'model-check caption'",
+    "proposed_change": "Add a visible on-screen caption referencing model-checking (e.g., 'Check your model') to the image, matching the ad copy 'Check your dresser model before you request IKEA's free wall-anchoring kit.'",
+    "reference": "ad-limit_891: onscreen_text_present 'model-check caption' -> fail: The only on-screen text is 'Anchoring furniture keeps homes safer'; there is no text mentioning checking a model.",
+    "source_id": "ad_213",
+    "support": "hypothesis",
+    "support_note": "ad_213 is the lower-cost arm ($14.07/outcome) but fails the model-check caption rule. No completed comparison tested adding this caption. A/B test adding vs. omitting the model-check caption on ad_213's creative would establish whether the fix improves cost_per_outcome while keeping rejection rate \u226412%."
+   },
+   {
+    "ad_variant_id": "ad_213",
+    "element": "written anchoring safety headline",
+    "proposed_change": "Keep the existing headline 'Anchoring furniture keeps homes safer' \u2014 it passes the creative rule and is present in the winning arm.",
+    "reference": "ad-limit_891: onscreen_text_present 'written anchoring safety headline' -> pass: The text 'Anchoring furniture keeps homes safer' is clearly written at the top of the image.",
+    "source_id": "ad_213",
+    "support": "established",
+    "support_note": "ab-test_305 showed ad_213 (with this headline) at $14.07/outcome vs. ad_212 (without) at $19.15/outcome; rejection rate 8.82% \u2264 12%. The headline is a confirmed pass element in the lower-cost arm."
+   },
+   {
+    "ad_variant_id": "ad_213",
+    "element": "demonstration-only tilt visual",
+    "proposed_change": "Keep the flat-standing dresser visual (no tilt hazard) \u2014 it passes the creative rule and is present in the winning arm.",
+    "reference": "ad-limit_891: visual_absent 'demonstration-only tilt visual' -> pass: The dresser in the background is standing flat on the floor; there is no visual demonstration of it tilting.",
+    "source_id": "ad_213",
+    "support": "established",
+    "support_note": "ab-test_305 showed ad_213 (flat dresser, no tilt) at $14.07/outcome vs. ad_212 (tilting dresser) at $19.15/outcome; rejection rate 8.82% \u2264 12%. The compliant visual is confirmed in the lower-cost arm."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_213 creative as-is (headline 'Anchoring furniture keeps homes safer', flat dresser, no model-check caption)",
+    "Arm B: ad_213 creative with added on-screen model-check caption (e.g., 'Check your model before you request') overlaid on the same image"
+   ],
+   "varied": [
+    "onscreen_text_present 'model-check caption' \u2014 added in Arm B only"
+   ],
+   "held_fixed": [
+    "written anchoring safety headline ('Anchoring furniture keeps homes safer')",
+    "demonstration-only tilt visual (flat dresser, no tilt)",
+    "CTA 'Learn More'",
+    "audience",
+    "placement (NY wall-anchoring)",
+    "offer (free wall-anchoring kit)",
+    "destination",
+    "delivery dates"
+   ],
+   "decision_rule": "Primary: cost_per_outcome on confirmed_eligible_kit_request \u2014 Arm B must be \u2264 Arm A ($14.07). Secondary: kit_eligibility_rejection_rate \u2264 12% for Arm B. If Arm B meets both, adopt; if Arm B fails primary or secondary, retain Arm A."
+  },
+  "answer_note": "Completed comparison ab-test_305 changed the full creative presentation (different media assets). Arm_01 (ad_213) won on cost_per_outcome at $14.07 vs. $19.15, with rejection rate 8.82% \u2264 12%. ad_213 passes two of three creative rules (safety headline present, no tilt visual) but fails the model-check caption rule. Nothing can go live today because ad_213 still fails one trafficking rule. The single proposed edit is adding a visible model-check caption to ad_213's image to clear the remaining rule; this is a hypothesis pending A/B test. All other elements (headline, flat-dresser visual, CTA, audience, placement, offer, destination) are held fixed."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 2.9,
+  "input_tokens": 1672,
+  "output_tokens": 1042,
+  "thinking_tokens": 0,
+  "total_tokens": 2714,
+  "attempts": 1,
+  "media": "",
+  "key": "63bb5e50ae57c7d43bb0a969",
+  "ts": "2026-12-13T08:31:30Z"
+ }
+}

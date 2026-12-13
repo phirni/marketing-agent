@@ -1,0 +1,41 @@
+{
+ "response": {
+  "test_needed": "no",
+  "decision_today": "ad_113 has not yet reached a settled count of zero verified first published working projects, so the precondition for a follow-up creative test is not met; continue monitoring ad_113's outcome count and hold the $73 unallocated until the cohort settles. ad_114 is performing at $9.10 per outcome and should continue running as-is.",
+  "what_comparison_supports": "No completed comparison exists in the brief. ad_113 shows 0 outcomes on $383.05 with a 7.41% post-publish verification failure rate, but the cohort has not settled to a confirmed zero, so no conclusion about a whole-version difference can be drawn yet.",
+  "control": "",
+  "treatment": "",
+  "changed_element": "",
+  "held_fixed": [],
+  "success_rule": "",
+  "guardrail": "",
+  "citations": [
+   {
+    "source_id": "ad_113",
+    "supports": "0 outcomes on $383.05; post_publish_verification_failure_rate 7.41%; excluded: no confirmed qualifying outcomes"
+   },
+   {
+    "source_id": "ad_114",
+    "supports": "50 outcomes on $454.85 ($9.10 each); post_publish_verification_failure_rate 7.48%; eligible"
+   },
+   {
+    "source_id": "TRUST CHECK",
+    "supports": "No completed comparison in the brief"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 0.94,
+  "input_tokens": 1284,
+  "output_tokens": 305,
+  "thinking_tokens": 0,
+  "total_tokens": 1589,
+  "attempts": 1,
+  "media": "",
+  "key": "83ed3d3d98e154a8d0a31106",
+  "ts": "2026-12-13T08:27:00Z"
+ }
+}

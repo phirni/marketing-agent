@@ -1,0 +1,142 @@
+{
+ "case_id": "case_366",
+ "request": {
+  "case_id": "case_366",
+  "campaign_id": "campaign_06",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for households with four active lines and completed ports. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_28 only if the current cohort has a settled count of zero. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-11",
+  "decision_deadline": "2026-03-15",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_28",
+   "scope_id": "scope_517",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1101"
+   ],
+   "spend": 518.6,
+   "outcome_reports": [
+    "outcome-report_2291"
+   ],
+   "outcomes": null,
+   "outcome_status": "pending",
+   "secondary_reports": [
+    "secondary-report_1170"
+   ],
+   "sec": [
+    50,
+    635
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_29",
+   "scope_id": "scope_517",
+   "eligible": true,
+   "scope_cap": null,
+   "limit_id": "ad-limit_106",
+   "pair_cap": 72.0,
+   "deliveries": [
+    "delivery_1102"
+   ],
+   "spend": 615.8,
+   "outcome_reports": [
+    "outcome-report_2290"
+   ],
+   "outcomes": 60,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1171"
+   ],
+   "sec": [
+    40,
+    530
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.09743423189347192,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_28",
+   "scope_id": "scope_518",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1103"
+   ],
+   "spend": 259.3,
+   "outcome_reports": [
+    "outcome-report_2294"
+   ],
+   "outcomes": 10,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_1172"
+   ],
+   "sec": [
+    24,
+    292
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.03856536829926726,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_28",
+   "scope_id": "scope_517",
+   "why": "primary outcome pending at cutoff"
+  },
+  {
+   "ad_id": "ad_28",
+   "scope_id": "scope_518",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_29",
+   "scope_id": "scope_517",
+   "usd": 72.0,
+   "reason": "stopped by ad limit ad-limit_106",
+   "projected": null
+  }
+ ],
+ "unallocated": 73.0,
+ "blockers": [
+  "ad_29@scope_517: $72 stopped by ad limit ad-limit_106"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [{\"status\": \"proposed\", \"comparison_id\": null, \"arms\": [], \"varied\": [], \"held_fixed\": [], \"decision_rule\": \"No follow-up test for ad_28: the account note requires a settled count of zero, and the current cohort count is pending.\"}], \"path\": \"template\"}}"
+ ]
+}

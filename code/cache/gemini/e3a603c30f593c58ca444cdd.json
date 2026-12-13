@@ -1,0 +1,50 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Neither ad_12 nor ad_13 passes the latest placement approval (ad-limit_629 / ad-limit_626), so neither can be booked into the remaining Seattle pickup slot today. Launch a new test that carries ad_13's video format\u2014specifically the pickup-time UI visual (5.0\u20137.0 s) into the opening\u2014paired with compliant on-screen caption text, to validate whether the format insight holds on cost_per_outcome before committing the $130 unallocated budget.",
+  "what_comparison_supports": "No completed comparison exists in the brief. Both ads share identical outcome counts (104 outcomes on $666.32, $6.41 each), so no performance difference between text-only and video can be inferred. The only actionable signal is qualitative: ad_13's video segment report shows the pickup-time UI visual (5.0\u20137.0 s) retains 74% of viewers (4,990 of 6,772) and generates 244 CTA clicks\u2014the highest per-second click rate\u2014suggesting the visual is the engagement driver worth carrying forward.",
+  "control": "ad_12: text-only ad with copy 'On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.' and CTA 'Install Now'.",
+  "treatment": "Same ad_12 copy and CTA, but served as a mobile video whose opening frame (0.0\u20133.0 s) shows the Starbucks app pickup-time selector UI (options like 'ASAP in 3\u20136 mins' and specific time slots) with the on-screen caption 'On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.' displayed throughout. Remaining video segments follow ad_13's structure.",
+  "changed_element": "the first sentence of the copy \u2014 specifically, the opening visual treatment: the video opens with the pickup-time selector UI and the full ad copy rendered as on-screen caption from 0.0 s, replacing ad_12's text-only format and replacing ad_13's mismatched opening caption ('Coffee break? We've got you.').",
+  "held_fixed": [
+   "ad copy text (full sentence)",
+   "CTA label 'Install Now'",
+   "offer terms (participating store, pickup time, app order)",
+   "measurement: first_fulfilled_attributed_app_order"
+  ],
+  "success_rule": "cost_per_outcome on first_fulfilled_attributed_app_order is at or below $6.41 (the rate both candidates achieved in scope_1179).",
+  "guardrail": "seven_day_uninstall_rate <= 10%.",
+  "citations": [
+   {
+    "source_id": "ad_13",
+    "supports": "Video segment 4.00\u20137.80 s retains 74% of viewers and drives 244 CTA clicks (highest per-second rate), identifying the pickup-time UI visual as the key engagement moment to carry into the opening."
+   },
+   {
+    "source_id": "ad_13",
+    "supports": "ad-limit_626 confirms the pickup-time selector UI is visible 5.0\u20137.0 s and the app order-ahead message is visible 2.5\u20134.0 s, proving the video format can satisfy visual_present and text_anywhere rules when caption matches."
+   },
+   {
+    "source_id": "ad_12",
+    "supports": "ad-limit_629 confirms text-only format fails media_type and visual_present rules, establishing that a video treatment is required for placement approval."
+   },
+   {
+    "source_id": "ad_13",
+    "supports": "ad-limit_626 caption mismatch ('Coffee break? We've got you.' vs. required copy) is the sole remaining creative-rule failure to fix in the new treatment."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 4.62,
+  "input_tokens": 2166,
+  "output_tokens": 819,
+  "thinking_tokens": 0,
+  "total_tokens": 2985,
+  "attempts": 1,
+  "media": "",
+  "key": "e3a603c30f593c58ca444cdd",
+  "ts": "2026-12-13T08:29:23Z"
+ }
+}

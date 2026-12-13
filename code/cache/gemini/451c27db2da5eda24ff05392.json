@@ -1,0 +1,57 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_194 is the only rollout-ready creative: it passes both creative rules (Fold8 screen visible at 7.80\u201311.30s, 'Quick Share' label at 9.05\u201311.30s) and its return rate (7.46%) clears the 10% guardrail. The completed comparison is a full-version comparison across different presentations and played windows, so the $2.90 cost-per-outcome gap ($11.24 vs $8.34) cannot be attributed to any single element; a follow-up test on ad_194's own creative is needed to isolate which change drives the lift.",
+  "what_comparison_supports": "The full-version comparison (ab-test_456) supports that ad_195's presentation achieved a lower cost_per_outcome ($8.34 vs $11.24) and a lower return rate (6.56% vs 7.46%) than ad_194's presentation, but because the arms differ in both creative content and played window (7.80\u201312.00s vs 0.00\u20135.20s), no single element can be credited. ad_195 also fails both creative rules (screen not visible, no Quick Share label), making it ineligible for rollout regardless of performance.",
+  "control": "ad_194 as it runs today: video played 7.80\u201312.00s showing the Fold8 screen with clock interface then photo gallery, 'Quick Share' label visible at 9.05\u201311.30s; caption 'Explore what you can do on the Galaxy Z Fold8.'; CTA 'Learn More'.",
+  "treatment": "ad_194 with one change: reorder the scene sequence inside the played window so that the Quick Share feature demonstration (currently at 9.05\u201311.30s) moves to the first scene (7.80\u20139.15s), front-loading the feature proof before the photo gallery. The caption, CTA, offer, destination, audience, and placement remain identical.",
+  "changed_element": "the order or timing of a scene inside the played window",
+  "held_fixed": [
+   "CTA label 'Learn More'",
+   "caption copy 'Explore what you can do on the Galaxy Z Fold8.'",
+   "audience (eligible randomized switcher households)",
+   "placement (scope_1303)",
+   "offer and destination",
+   "creative rules (Fold8 screen visible, Quick Share label present)",
+   "video media type"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_fold8_switcher_order is at or below $11.24 (ad_194's current rate) with a statistically significant improvement, confirming the scene reorder drives the lift.",
+  "guardrail": "eligible_fold8_return_rate <= 10%",
+  "citations": [
+   {
+    "source_id": "ad_194",
+    "supports": "Control creative: passes both creative rules; Fold8 screen visible 7.80\u201311.30s, Quick Share label 9.05\u201311.30s; current cost_per_outcome $11.24; return rate 7.46%."
+   },
+   {
+    "source_id": "ad_195",
+    "supports": "Comparison arm: fails both creative rules (screen not visible, no Quick Share label); lower cost_per_outcome $8.34 but ineligible for rollout; different played window (0.00\u20135.20s) prevents element-level attribution."
+   },
+   {
+    "source_id": "ab-test_456",
+    "supports": "Full-version comparison: assignment clean, scope full_version; supports whole-version difference only, not single-element credit."
+   },
+   {
+    "source_id": "video-segment_526",
+    "supports": "Highest CTA click segment (91 clicks) at 9.15\u201310.79s, coinciding with Quick Share label visibility (9.05\u201311.30s); supports front-loading this scene."
+   },
+   {
+    "source_id": "video-segment_525",
+    "supports": "Current first scene (7.80\u20139.15s) has only 54 CTA clicks despite 14918 plays; the weakest engagement segment, supporting the reorder rationale."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 4.92,
+  "input_tokens": 2397,
+  "output_tokens": 953,
+  "thinking_tokens": 0,
+  "total_tokens": 3350,
+  "attempts": 1,
+  "media": "",
+  "key": "451c27db2da5eda24ff05392",
+  "ts": "2026-12-13T08:36:33Z"
+ }
+}

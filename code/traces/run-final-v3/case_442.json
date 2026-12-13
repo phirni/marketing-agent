@@ -1,0 +1,353 @@
+{
+ "case_id": "case_442",
+ "request": {
+  "case_id": "case_442",
+  "campaign_id": "campaign_03",
+  "question": "Build tomorrow\u2019s Starbucks rollout to maximize expected first fulfilled app orders with $120 available. The signed media plan offers three fixed booking options. Seattle video: spend $60 on ad_13 in Seattle for 12 qualifying orders from 20 installs with 3 expected uninstalls. Boston text: spend $60 on ad_12 in Boston for 8 qualifying orders from 20 installs with 1 expected uninstall. Two-market bundle: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7. The bundle projects 1 uninstall from 12 Seattle installs and 1 from 18 Boston installs. Buy each option at most once. The bundle overlaps both standalone buys. The booking options and projected counts are fixed and cannot be prorated. Use the SQLite scope and current ad caps. Apply the 10% secondary limit to the rollout using its combined projected uninstall and install counts. There is also a 12% uninstall cap in every funded market. State the planned counts and which option you would book. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+  "as_of": "2026-06-02",
+  "decision_deadline": "2026-06-04",
+  "budget_usd": "120",
+  "objective": "max_confirmed_outcomes",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "options",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": {
+  "options": [
+   {
+    "name": "Seattle video",
+    "legs": [
+     {
+      "ad": "ad_13",
+      "region": "Seattle",
+      "usd": 60.0,
+      "outcomes": 12,
+      "installs": 20,
+      "uninstalls": 3
+     }
+    ]
+   },
+   {
+    "name": "Boston text",
+    "legs": [
+     {
+      "ad": "ad_12",
+      "region": "Boston",
+      "usd": 60.0,
+      "outcomes": 8,
+      "installs": 20,
+      "uninstalls": 1
+     }
+    ]
+   },
+   {
+    "name": "Two-market bundle",
+    "legs": [
+     {
+      "ad": "ad_13",
+      "region": "Seattle",
+      "usd": 42.0,
+      "outcomes": 10,
+      "installs": 12,
+      "uninstalls": 1
+     },
+     {
+      "ad": "ad_12",
+      "region": "Boston",
+      "usd": 58.0,
+      "outcomes": 7,
+      "installs": 18,
+      "uninstalls": 1
+     }
+    ],
+    "overlaps_all": true
+   }
+  ],
+  "plan_limit_pct": 10.0,
+  "market_limit_pct": 12.0
+ },
+ "greedy_check": {
+  "naive_greedy": {
+   "options": [
+    "Two-market bundle"
+   ],
+   "spend": 100.0,
+   "outcomes": 17
+  },
+  "optimizer": {
+   "options": [
+    "Two-market bundle"
+   ],
+   "spend": 100.0,
+   "outcomes": 17,
+   "installs": 30,
+   "uninstalls": 2,
+   "combined_rate_pct": 6.67,
+   "feasible": true,
+   "why_not": [],
+   "legs": [
+    {
+     "ad": "ad_13",
+     "region": "Seattle",
+     "usd": 42.0,
+     "outcomes": 10,
+     "installs": 12,
+     "uninstalls": 1
+    },
+    {
+     "ad": "ad_12",
+     "region": "Boston",
+     "usd": 58.0,
+     "outcomes": 7,
+     "installs": 18,
+     "uninstalls": 1
+    }
+   ]
+  }
+ },
+ "candidates": [
+  {
+   "ad_id": "ad_12",
+   "scope_id": "scope_293",
+   "eligible": true,
+   "scope_cap": 80.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_761"
+   ],
+   "spend": 105.0,
+   "outcome_reports": [
+    "outcome-report_1521"
+   ],
+   "outcomes": 30,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_830"
+   ],
+   "sec": [
+    7,
+    58
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": false,
+   "efficiency": 0.2857142857142857,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_13",
+   "scope_id": "scope_293",
+   "eligible": true,
+   "scope_cap": 80.0,
+   "limit_id": "ad-limit_19",
+   "pair_cap": 62.0,
+   "deliveries": [
+    "delivery_759"
+   ],
+   "spend": 105.0,
+   "outcome_reports": [
+    "outcome-report_1517"
+   ],
+   "outcomes": 23,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_828"
+   ],
+   "sec": [
+    4,
+    50
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.21904761904761905,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_12",
+   "scope_id": "scope_294",
+   "eligible": true,
+   "scope_cap": 64.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_760"
+   ],
+   "spend": 105.0,
+   "outcome_reports": [
+    "outcome-report_1519"
+   ],
+   "outcomes": 18,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_829"
+   ],
+   "sec": [
+    4,
+    48
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.17142857142857143,
+   "notes": []
+  }
+ ],
+ "excluded": [],
+ "allocations": [
+  {
+   "ad_id": "ad_13",
+   "scope_id": "scope_293",
+   "usd": 42.0,
+   "reason": "",
+   "projected": {
+    "outcomes": 10
+   }
+  },
+  {
+   "ad_id": "ad_12",
+   "scope_id": "scope_294",
+   "usd": 58.0,
+   "reason": "",
+   "projected": {
+    "outcomes": 7
+   }
+  }
+ ],
+ "unallocated": 20.0,
+ "blockers": [],
+ "alternatives": [
+  {
+   "options": [],
+   "spend": 0,
+   "outcomes": 0,
+   "installs": 0,
+   "uninstalls": 0,
+   "combined_rate_pct": null,
+   "feasible": true,
+   "why_not": [],
+   "legs": []
+  },
+  {
+   "options": [
+    "Seattle video"
+   ],
+   "spend": 60.0,
+   "outcomes": 12,
+   "installs": 20,
+   "uninstalls": 3,
+   "combined_rate_pct": 15.0,
+   "feasible": false,
+   "why_not": [
+    "Seattle 15.00% over 12% market cap",
+    "combined 15.00% over 10%"
+   ],
+   "legs": [
+    {
+     "ad": "ad_13",
+     "region": "Seattle",
+     "usd": 60.0,
+     "outcomes": 12,
+     "installs": 20,
+     "uninstalls": 3
+    }
+   ]
+  },
+  {
+   "options": [
+    "Boston text"
+   ],
+   "spend": 60.0,
+   "outcomes": 8,
+   "installs": 20,
+   "uninstalls": 1,
+   "combined_rate_pct": 5.0,
+   "feasible": true,
+   "why_not": [],
+   "legs": [
+    {
+     "ad": "ad_12",
+     "region": "Boston",
+     "usd": 60.0,
+     "outcomes": 8,
+     "installs": 20,
+     "uninstalls": 1
+    }
+   ]
+  },
+  {
+   "options": [
+    "Two-market bundle"
+   ],
+   "spend": 100.0,
+   "outcomes": 17,
+   "installs": 30,
+   "uninstalls": 2,
+   "combined_rate_pct": 6.67,
+   "feasible": true,
+   "why_not": [],
+   "legs": [
+    {
+     "ad": "ad_13",
+     "region": "Seattle",
+     "usd": 42.0,
+     "outcomes": 10,
+     "installs": 12,
+     "uninstalls": 1
+    },
+    {
+     "ad": "ad_12",
+     "region": "Boston",
+     "usd": 58.0,
+     "outcomes": 7,
+     "installs": 18,
+     "uninstalls": 1
+    }
+   ]
+  },
+  {
+   "options": [
+    "Seattle video",
+    "Boston text"
+   ],
+   "spend": 120.0,
+   "outcomes": 20,
+   "installs": 40,
+   "uninstalls": 4,
+   "combined_rate_pct": 10.0,
+   "feasible": false,
+   "why_not": [
+    "Seattle 15.00% over 12% market cap"
+   ],
+   "legs": [
+    {
+     "ad": "ad_13",
+     "region": "Seattle",
+     "usd": 60.0,
+     "outcomes": 12,
+     "installs": 20,
+     "uninstalls": 3
+    },
+    {
+     "ad": "ad_12",
+     "region": "Boston",
+     "usd": 60.0,
+     "outcomes": 8,
+     "installs": 20,
+     "uninstalls": 1
+    }
+   ]
+  }
+ ],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}"
+ ]
+}

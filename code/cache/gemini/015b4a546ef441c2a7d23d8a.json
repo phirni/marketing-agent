@@ -1,0 +1,87 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_207",
+    "element": "CTA",
+    "proposed_change": "Keep CTA 'Sign Up' \u2014 it is the winning arm's CTA and drove the lower cost per outcome ($11.27 vs $15.26).",
+    "reference": "ab-test_246 result: arm_01 (ad_207) $11.27/outcome vs arm_02 (ad_206) $15.26/outcome; CTA 'Sign Up' vs 'Open the starter exercise'",
+    "source_id": "ab-test_246",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_246 shows ad_207 with CTA 'Sign Up' achieved 26% lower cost_per_outcome while meeting the secondary limit (8.70% <= 12%). However, the trust check notes the arms differ in multiple elements (presentation, CTA, media assets), so credit is whole-version only; the CTA alone is not isolated."
+   },
+   {
+    "ad_variant_id": "ad_207",
+    "element": "presenter wardrobe",
+    "proposed_change": "Swap the dark navy/black sweater for a green sweater to satisfy the 'green-sweater discussion shot' visual rule and unblock production clearance.",
+    "reference": "ad-limit_856: 'The presenter is wearing a dark navy or black sweater, not a green sweater. (frames checked 0.00-3.00s)'",
+    "source_id": "ad-limit_856",
+    "support": "hypothesis",
+    "support_note": "No completed comparison isolates wardrobe color. Test: produce a variant of ad_207 with a green sweater, run against current ad_207 on cost_per_outcome with failure rate <= 12%."
+   },
+   {
+    "ad_variant_id": "ad_207",
+    "element": "laptop in frame",
+    "proposed_change": "Remove the Apple-logo laptop from the desk or angle the camera to exclude it, satisfying the 'laptop in frame' visual-absent rule.",
+    "reference": "ad-limit_856: 'An open laptop with an Apple logo is clearly visible on the desk in front of the presenter in all frames. at 0.00-2.90s'",
+    "source_id": "ad-limit_856",
+    "support": "hypothesis",
+    "support_note": "No completed comparison isolates laptop presence. Test: reshoot or crop ad_207 without the laptop, compare cost_per_outcome against current ad_207 with failure rate <= 12%."
+   },
+   {
+    "ad_variant_id": "ad_207",
+    "element": "ad copy / theme",
+    "proposed_change": "Rewrite the copy from the technical instruction 'Open the assigned starter repository, run the tests, then submit your first review.' to an interview-excerpt or dialogue-teaser format to satisfy the theme_match rule.",
+    "reference": "ad-limit_856: 'The ad copy and visuals present a direct instructional message rather than an interview excerpt or dialogue teaser.'",
+    "source_id": "ad-limit_856",
+    "support": "hypothesis",
+    "support_note": "No completed comparison isolates copy theme. Test: produce a dialogue-teaser variant of ad_207 copy, compare cost_per_outcome with failure rate <= 12%."
+   },
+   {
+    "ad_variant_id": "ad_206",
+    "element": "ad copy / theme",
+    "proposed_change": "Rewrite copy to an interview-excerpt or dialogue-teaser format; ad_206 passes visual rules (green sweater present, no laptop) but fails theme_match.",
+    "reference": "ad-limit_855: 'The ad copy describes a technical task, which does not match an interview excerpt or dialogue teaser. (frames checked 0.00-2.90s)'",
+    "source_id": "ad-limit_855",
+    "support": "hypothesis",
+    "support_note": "ad_206 already passes both visual rules. Fixing only the theme_match failure could unblock clearance without reshooting. Test: rewrite copy to dialogue-teaser, compare cost_per_outcome with failure rate <= 12%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_207 (current: dark sweater, laptop visible, instructional copy, CTA 'Sign Up')",
+    "ad_207-variant (green sweater, no laptop, instructional copy, CTA 'Sign Up')"
+   ],
+   "varied": [
+    "presenter wardrobe (navy/black \u2192 green)",
+    "laptop removal (visible \u2192 absent)"
+   ],
+   "held_fixed": [
+    "CTA 'Sign Up'",
+    "ad copy text",
+    "audience (Northeast Cursor account)",
+    "placement",
+    "offer",
+    "destination",
+    "delivery dates",
+    "media format (video)"
+   ],
+   "decision_rule": "Ship the green-sweater/no-laptop variant if cost_per_outcome is no worse than $11.27 AND first_exercise_test_failure_rate stays <= 12%. If cost_per_outcome is higher, retain current ad_207 and seek a production-clearance waiver for the two visual rules instead."
+  },
+  "answer_note": "COMPLETED ARMS: ad_207 (arm_01) \u2014 dark navy/black sweater, laptop with Apple logo visible, CTA 'Sign Up', instructional copy; $11.27/outcome, failure rate 8.70%. ad_206 (arm_02) \u2014 green sweater present, no laptop, CTA 'Open the starter exercise', same instructional copy; $15.26/outcome, failure rate 8.96%. Both arms meet the secondary limit (<= 12%). PRODUCTION CLEARANCE: Neither ad can go live today. ad_207 fails three rules (green-sweater visual, laptop-absent visual, theme_match). ad_206 fails one rule (theme_match). VIEWER PORTION: ad_206 played 0.00\u20132.90s; ad_207 played 0.00\u20133.00s. ad_207 is the clear performance winner at $11.27/outcome (26% cheaper). The single proposed test changes wardrobe and laptop presence on the winning creative to unblock clearance while holding CTA, copy, audience, placement, offer, and destination fixed. ad_206 is the faster path to clearance (only one rule to fix \u2014 theme_match) but costs more per outcome; if copy-only rewrite is preferred, that is a simpler test but on the weaker-performing arm."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.61,
+  "input_tokens": 2068,
+  "output_tokens": 1450,
+  "thinking_tokens": 0,
+  "total_tokens": 3518,
+  "attempts": 1,
+  "media": "",
+  "key": "015b4a546ef441c2a7d23d8a",
+  "ts": "2026-12-13T08:29:52Z"
+ }
+}

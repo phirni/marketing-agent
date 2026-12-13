@@ -1,0 +1,46 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep ad_21 live at $135 in scope_1177; its $8.03 cost per confirmed eligible gift claim outperforms ad_23's $11.24, and its 4.00% rejected-eligible-area-claim rate is well under the 8% guardrail. No completed comparison exists for a creative change, so launch the test below to explore whether a delivery-specificity cue can lower cost per outcome further.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The only evidence is a whole-version difference between ad_21 and ad_23 (identical copy and CTA, different video), which supports ad_21's superior cost_per_outcome ($8.03 vs $11.24) but does not isolate any single creative element.",
+  "control": "ad_21 as it runs today: video with copy \"What if you could send a free gift, in secret, to someone special? Look out for a poster near you\u2026\" and CTA \"Learn More\".",
+  "treatment": "Same video and CTA \"Learn More\" as ad_21, with one change to the first sentence of the caption: replace \"What if you could send a free gift, in secret, to someone special?\" with \"What if you could send a free gift, in secret, delivered straight to their door?\" \u2014 adding a delivery-specificity cue inspired by the Lindt peer copy in delivery_2096 (\"delivered straight to their door\").",
+  "changed_element": "First sentence of the caption",
+  "held_fixed": [
+   "video creative",
+   "CTA label (Learn More)",
+   "offer terms (free gift, eligibility, no price or quantity change)",
+   "second sentence of caption (Look out for a poster near you\u2026)"
+  ],
+  "success_rule": "cost_per_outcome on confirmed_eligible_gift_claim drops below $8.03 (ad_21's current rate) with statistical confidence.",
+  "guardrail": "rejected_eligible_area_claim_rate must remain at or below 8%.",
+  "citations": [
+   {
+    "source_id": "delivery_2096",
+    "supports": "Peer Lindt ad copy uses \"delivered straight to their door\" as a delivery-specificity cue; this framing is borrowed (not the offer or claim) to inspire the treatment caption change."
+   },
+   {
+    "source_id": "ad_21",
+    "supports": "Current control: $8.03 cost per confirmed_eligible_gift_claim, 4.00% rejected_eligible_area_claim_rate, eligible."
+   },
+   {
+    "source_id": "ad_23",
+    "supports": "Comparison ad at $11.24 cost per outcome; whole-version difference only, no single-element isolation."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.37,
+  "input_tokens": 1608,
+  "output_tokens": 605,
+  "thinking_tokens": 0,
+  "total_tokens": 2213,
+  "attempts": 1,
+  "media": "",
+  "key": "5e09cfcd294a011df7d212e5",
+  "ts": "2026-12-13T08:29:18Z"
+ }
+}

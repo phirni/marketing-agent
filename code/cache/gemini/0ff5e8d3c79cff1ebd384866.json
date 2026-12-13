@@ -1,0 +1,55 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Square's engagement_interaction and verified_first_merchant_payment metrics are not usable as benchmarks for the client's first_completed_assigned_test_mode_checkout goal (delivery_2159, outcome-report_4535, outcome-report_4536). No completed comparison exists in the brief, so run a new test: change the first sentence of ad_107's caption to borrow Square's ease-of-setup framing from ad_110, and measure cost_per_outcome on first_completed_assigned_test_mode_checkout with the misrouting guardrail.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The peer Square data (delivery_2159) reports engagement_interaction and verified_first_merchant_payment, which do not match the client's primary metric of first_completed_assigned_test_mode_checkout; it cannot serve as a benchmark.",
+  "control": "ad_107 (video). Caption first sentence: \"Try the Payment Link workflow in test mode.\" CTA: \"Sign Up\". Media: video.",
+  "treatment": "ad_107 (video). Caption first sentence changed to: \"Square makes it easy to get your business set up and ready to take payments \u2014 try the Payment Link workflow in test mode.\" CTA: \"Sign Up\". Media: video. All other elements identical to control.",
+  "changed_element": "the first sentence of the caption",
+  "held_fixed": [
+   "CTA label (Sign Up)",
+   "media type (video)",
+   "remaining caption copy after the first sentence",
+   "ad_107 in scope_1223",
+   "allocation ($140)"
+  ],
+  "success_rule": "cost_per_outcome on first_completed_assigned_test_mode_checkout is lower for the treatment than the control's $4.35 per outcome (ad_107 historical), with statistical confidence.",
+  "guardrail": "live_mode_misrouting_rate <= 2% for the treatment arm.",
+  "citations": [
+   {
+    "source_id": "delivery_2159",
+    "supports": "Square peer ad ad_110 copy and CTA; source of the ease-of-setup framing idea borrowed for the treatment caption."
+   },
+   {
+    "source_id": "outcome-report_4535",
+    "supports": "Square engagement_interaction metric (2354) \u2014 not usable as benchmark for client's first_completed_assigned_test_mode_checkout."
+   },
+   {
+    "source_id": "outcome-report_4536",
+    "supports": "Square verified_first_merchant_payment metric (99) \u2014 not usable as benchmark for client's first_completed_assigned_test_mode_checkout."
+   },
+   {
+    "source_id": "ad_107",
+    "supports": "Control ad copy, CTA, media, and historical cost_per_outcome of $4.35."
+   },
+   {
+    "source_id": "ad_110",
+    "supports": "Peer Square copy 'Square makes it easy to get your business set up and ready to take payments' \u2014 the specific detail inspiring the treatment's ease-of-setup framing."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.16,
+  "input_tokens": 1585,
+  "output_tokens": 636,
+  "thinking_tokens": 0,
+  "total_tokens": 2221,
+  "attempts": 1,
+  "media": "",
+  "key": "0ff5e8d3c79cff1ebd384866",
+  "ts": "2026-12-13T08:31:14Z"
+ }
+}

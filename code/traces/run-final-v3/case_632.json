@@ -1,0 +1,141 @@
+{
+ "case_id": "case_632",
+ "request": {
+  "case_id": "case_632",
+  "campaign_id": "campaign_17",
+  "question": "The account team credits a single creative edit for the improvement in attended eligible Kangoo E-Tech test drives. What can we claim and where could we repeat it? Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+  "as_of": "2026-04-25",
+  "decision_deadline": "2026-04-29",
+  "budget_usd": "155",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "18"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_168",
+   "scope_id": "scope_194",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_626"
+   ],
+   "spend": 461.32,
+   "outcome_reports": [
+    "outcome-report_1308"
+   ],
+   "outcomes": 104,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_719"
+   ],
+   "sec": [
+    72,
+    420
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.2254400416197,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_75",
+   "scope_id": "scope_194",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_625"
+   ],
+   "spend": 461.32,
+   "outcome_reports": [
+    "outcome-report_1306"
+   ],
+   "outcomes": 48,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_718"
+   ],
+   "sec": [
+    63,
+    378
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.10404924997832307,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_76",
+   "scope_id": "scope_195",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_627"
+   ],
+   "spend": 392.16,
+   "outcome_reports": [
+    "outcome-report_1310"
+   ],
+   "outcomes": 124,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_720"
+   ],
+   "sec": [
+    55,
+    320
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3161974704202366,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_76",
+   "scope_id": "scope_195",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_168",
+   "scope_id": "scope_194",
+   "usd": 155.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_168@scope_194: $155 stopped by budget",
+  "ad_75@scope_194: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_632"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_168\", \"element\": \"Opening copy line\", \"proposed_change\": \"Keep the opening line \\\"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\\\" as the lead sentence. This is the single element that changed between arms and drove a 54% cost-per-outcome reduction ($9.61 \\u2192 $4.44).\", \"reference\": \"ab-test_632: ad_168 added opening line vs ad_75 control; 104 outcomes at $4.44 vs 48 at $9.61 on equal $461.32 spend.\", \"source_id\": \"ab-test_632\", \"support\": \"established\", \"support_note\": \"Completed A/B test changed exactly one element (added opening line). Primary metric cost_per_outcome improved from $9.61 to $4.44. Secondary limit dealer_no_show_rate 17.14% \\u2264 18% met. All other elements held fixed.\"}, {\"ad_variant_id\": \"ad_75\", \"element\": \"Opening copy line\", \"proposed_change\": \"Add the opening line \\\"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\\\" to match ad_168, or retire ad_75 in favor of ad_168.\", \"reference\": \"ab-test_632: ad_75 is the control arm without the opening line; $9.61/outcome vs $4.44 for ad_168.\", \"source_id\": \"ab-test_632\", \"support\": \"established\", \"support_note\": \"Same completed comparison. ad_75 lacks the opening line and costs 2.16\\u00d7 more per outcome. Replacing or retiring ad_75 is directly supported.\"}, {\"ad_variant_id\": \"ad_168\", \"element\": \"CTA label\", \"proposed_change\": \"Test changing CTA from \\\"Learn More\\\" to \\\"Book Now\\\" (peer ad_77 uses \\\"Book Now\\\" for a test-drive offer). The opening line already references booking, so a booking-oriented CTA may reinforce action.\", \"reference\": null, \"source_id\": \"ad_77\", \"support\": \"hypothesis\", \"support_note\": \"No completed comparison in the brief varied CTA label. Peer ad is idea-only, not a benchmark. A test would be needed to establish whether a booking CTA improves cost_per_outcome while keeping dealer_no_show_rate \\u2264 18%.\"}, {\"ad_variant_id\": \"ad_168\", \"element\": \"Geographic / audience expansion\", \"proposed_change\": \"Replicate ad_168's opening-line creative in additional regions beyond Greater London to test whether the cost-per-outcome advantage holds outside the original test geography.\", \"reference\": \"ab-test_632 was run only in Greater London on 2025-08-01; no evidence yet on other regions.\", \"source_id\": \"ab-test_632\", \"support\": \"hypothesis\", \"support_note\": \"The established result is limited to Greater London. Expanding to other regions requires a new test to confirm the effect generalizes.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_168\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\", \"source_id\": \"ad_168\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [\"unverified quote in reference -> removed: ad_77 (Ford Pro UK) uses \\\"Book Now\\\" CTA for a test-drive off\"], \"answer_note\": \"The account team's claim is supported: ab-test_632 isolated a single creative edit\\u2014adding the opening line \\\"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\\\"\\u2014and it reduced cost per attended eligible Kangoo E-Tech test drive from $9.61 (ad_75) to $4.44 (ad_168), a 54% improvement, while dealer_no_show_rate stayed within the 18% limit (17.14%). This is an established finding. The edit can be repeated by ensuring ad_168's opening line is used wherever ad_75 currently runs. The next hypothesis to test is whether a booking-oriented CTA (\\\"Book Now\\\") further improves cost_per_outcome, inspired by peer ad_77, but no completed comparison in this brief supports that change yet.\"}}"
+ ]
+}

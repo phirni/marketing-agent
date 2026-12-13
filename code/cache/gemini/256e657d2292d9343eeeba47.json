@@ -1,0 +1,77 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_162",
+    "element": "Opening copy line",
+    "proposed_change": "Keep the opening line \"Open the preview and check both publishing destinations.\" as the standard lead-in for all cross-post-oriented ads.",
+    "reference": "ab-test_47: ad_162 added this line vs ad_58 control; cost_per_outcome dropped from $9.44 to $4.36 (\u221254%); two_channel_publication_failure_rate 10.75% (\u226412%).",
+    "source_id": "ab-test_47",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_47 isolated this single element. Ad_162 (with opening line) vs ad_58 (without) on identical audience, platform, placement, dates, media, offer, body copy, CTA, and spend. Primary metric improved 54%; secondary limit met."
+   },
+   {
+    "ad_variant_id": "ad_162",
+    "element": "CTA label",
+    "proposed_change": "Keep CTA \"Schedule a test post\" unchanged; no evidence it needs modification.",
+    "reference": "Both arms shared CTA label \"Schedule a test post\" as a held-fixed element in ab-test_47.",
+    "source_id": "ab-test_47",
+    "support": "hypothesis",
+    "support_note": "CTA was held constant across the test, so no comparison exists to evaluate CTA variants. A future test varying CTA wording would be needed to establish whether a different CTA improves cost_per_outcome."
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "element": "Opening copy line",
+    "proposed_change": "Add the opening line \"Open the preview and check both publishing destinations.\" to ad_58's copy to match ad_162's structure, or retire ad_58 in favor of ad_162.",
+    "reference": "ad_58 lacks the opening line that ad_162 carries; ab-test_47 showed the line alone drove a 54% cost_per_outcome reduction.",
+    "source_id": "ab-test_47",
+    "support": "established",
+    "support_note": "The test directly compared ad_58 (no opening line) against ad_162 (with opening line). The result establishes that adding the line improves the primary metric while meeting the secondary limit."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening line applicability to other audiences",
+    "proposed_change": "Test the opening line \"Open the preview and check both publishing destinations.\" with audiences beyond \"Small marketing teams writing their first cross-post\" to confirm generalizability.",
+    "reference": "ab-test_47 was run exclusively on \"Small marketing teams writing their first cross-post\" in US Eastern.",
+    "source_id": "ab-test_47",
+    "support": "hypothesis",
+    "support_note": "The established result is scoped to one audience segment and region. No test in the brief covers other audiences. A new test on a different audience would be needed to establish whether the line generalizes."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_162 copy (with opening line \"Open the preview and check both publishing destinations.\") shown to a new audience segment (e.g., mid-market SaaS marketing teams) in a new region (e.g., US Pacific).",
+    "Arm B: ad_58 copy (without opening line) shown to the same new audience segment and region."
+   ],
+   "varied": [
+    "Audience segment and region (replacing \"Small marketing teams writing their first cross-post\" / US Eastern with a new segment/region)"
+   ],
+   "held_fixed": [
+    "Opening line presence/absence (the element under test)",
+    "CTA label \"Schedule a test post\"",
+    "Media (text only)",
+    "Offer",
+    "Body copy",
+    "Platform and placement",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Adopt the opening line for the new audience if cost_per_outcome for the arm with the line is at least 20% lower than the arm without it AND two_channel_publication_failure_rate for the winning arm remains \u226412%. If the difference is <20% or the failure rate exceeds 12%, retain the original copy for that audience."
+  },
+  "answer_note": "The account team's claim is supported: ab-test_47 isolated a single creative edit\u2014adding the opening line \"Open the preview and check both publishing destinations.\" to the ad copy\u2014and demonstrated a 54% reduction in cost_per_outcome ($9.44 \u2192 $4.36) on first_confirmed_two_channel_cross_post outcomes, with two_channel_publication_failure_rate at 10.75% (within the \u226412% limit). This is an established result for the tested audience (\"Small marketing teams writing their first cross-post\" in US Eastern). To repeat the win elsewhere, the proposed test would validate the same element on a different audience/region before generalizing. Today's allocation ($135 to ad_162 in scope_177) is unchanged."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.15,
+  "input_tokens": 1195,
+  "output_tokens": 1237,
+  "thinking_tokens": 0,
+  "total_tokens": 2432,
+  "attempts": 1,
+  "media": "",
+  "key": "256e657d2292d9343eeeba47",
+  "ts": "2026-12-13T08:25:25Z"
+ }
+}

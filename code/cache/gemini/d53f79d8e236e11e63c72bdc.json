@@ -1,0 +1,59 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_149",
+    "element": "Opening hook line",
+    "proposed_change": "Keep the opening line \"Find out who owns each API before your next platform review.\" as the lead hook. This single addition to ad_24's copy produced a 54% cost-per-outcome reduction ($7.30 \u2192 $3.37) with failed_guide_delivery_rate within limit (7.26% \u2264 8%).",
+    "reference": "ab-test_337: ad_149 (arm_02) added opening line vs ad_24 (arm_01) control; $3.37 vs $7.30 per outcome; delivery rate 7.26% vs 7.45%.",
+    "source_id": "ab-test_337",
+    "support": "established",
+    "support_note": "Completed A/B test changed exactly one element (added opening line). Primary metric cost_per_outcome improved from $7.30 to $3.37 (54% reduction). Secondary limit failed_guide_delivery_rate 7.26% \u2264 8% met. Scope isolated, same audience, platform, placement, dates, media, offer, CTA, and spend."
+   },
+   {
+    "ad_variant_id": "ad_149",
+    "element": "Opening hook line \u2014 replication to other audiences",
+    "proposed_change": "Replicate the opening-line pattern (a specific, pain-point question that frames the guide's value before the existing body copy) in other Postman guide ads targeting different ICPs or audiences. Test the hook in non-LinkedIn placements or non-US geos where the current ad_149 has not run.",
+    "reference": "ab-test_337 tested only LinkedIn feed in United States on 2026-01-12 with audience \"Platform engineering leads reviewing API ownership\".",
+    "source_id": "ab-test_337",
+    "support": "hypothesis",
+    "support_note": "The established test covers one platform (LinkedIn feed), one geo (US), one audience segment, and one date. To establish the hook generalizes, run a two-arm test in a new placement or audience: Arm A = current copy without hook, Arm B = copy with an analogous pain-point opening line. Hold all else fixed. Decision rule: adopt hook if cost_per_outcome improves \u226520% and failed_guide_delivery_rate \u2264 8%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_24 copy (no opening hook) \u2014 \"Teams building the same API twice? Download Postman's platform engineering guide\u2026\"",
+    "Arm B: ad_149 copy (with opening hook) \u2014 \"Find out who owns each API before your next platform review. Teams building the same API twice? Download Postman's platform engineering guide\u2026\""
+   ],
+   "varied": [
+    "Opening hook line in ad copy"
+   ],
+   "held_fixed": [
+    "Audience eligibility",
+    "Platform and placement",
+    "Delivery dates",
+    "Media asset (image)",
+    "Offer (platform engineering guide)",
+    "Body copy (original)",
+    "CTA label (Download)",
+    "Total arm spend"
+   ],
+   "decision_rule": "Adopt the opening hook if cost_per_outcome on unique_confirmed_intended_guide_download is at least 20% lower in the hook arm AND failed_guide_delivery_rate \u2264 8% in both arms. If cost_per_outcome is not materially different or delivery rate exceeds 8%, retain the control copy."
+  },
+  "answer_note": "The account team's claim is supported: the single creative edit \u2014 adding the opening line \"Find out who owns each API before your next platform review.\" to ad_24's copy to create ad_149 \u2014 is established (ab-test_337) as the driver of the improvement in unique intended PDF downloads. The edit cut cost_per_outcome from $7.30 to $3.37 (54% reduction) while keeping failed_guide_delivery_rate at 7.26% (within the \u22648% limit). The test was run on LinkedIn feed in the US targeting platform engineering leads. To repeat the win, the hook pattern should be tested in additional placements, geos, or audience segments; no such replication test exists in the brief, so generalization remains a hypothesis."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.61,
+  "input_tokens": 1206,
+  "output_tokens": 1012,
+  "thinking_tokens": 0,
+  "total_tokens": 2218,
+  "attempts": 1,
+  "media": "",
+  "key": "d53f79d8e236e11e63c72bdc",
+  "ts": "2026-12-13T08:32:03Z"
+ }
+}

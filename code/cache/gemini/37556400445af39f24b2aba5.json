@@ -1,0 +1,48 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Maintain the current $95/$65 split across ad_81 (scope_1403) and ad_82 (scope_1404); the proposed creative comparison is awaiting approval and no completed comparison exists in the brief, so it should not affect today's spend. The test below is ready to brief once approved.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The proposed test would inform whether moving the ZIP availability check earlier in the video (before the basket example) improves cost per fulfilled eligible first grocery order for ad_81, but no evidence is available today to act on.",
+  "control": "ad_81 (video): copy 'Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.'; CTA 'Shop Now'; video plays basket-building example first, then ZIP availability check.",
+  "treatment": "ad_81 (video): same copy 'Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.'; same CTA 'Shop Now'; video reordered so the ZIP availability check scene appears before the basket-building example scene.",
+  "changed_element": "the order or timing of a scene inside the played window",
+  "held_fixed": [
+   "caption copy",
+   "CTA label",
+   "media type (video)",
+   "offer terms",
+   "target audience",
+   "ad_82 in scope_1404"
+  ],
+  "success_rule": "cost_per_outcome on fulfilled_eligible_first_grocery_order is lower for the treatment than the control at statistical significance (p < 0.05).",
+  "guardrail": "substitution_rate <= 10% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_81",
+    "supports": "Control ad with current scene order (basket example before ZIP check); eligible with $4.10 cost per outcome and 6.67% substitution rate."
+   },
+   {
+    "source_id": "ad_82",
+    "supports": "Second eligible ad in scope_1404 at $5.90 cost per outcome and 7.89% substitution rate; held fixed in today's allocation."
+   },
+   {
+    "source_id": "ad_84",
+    "supports": "Excluded due to substitution_rate 14.95% exceeding the 10% guardrail; not eligible for allocation."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.77,
+  "input_tokens": 1437,
+  "output_tokens": 517,
+  "thinking_tokens": 0,
+  "total_tokens": 1954,
+  "attempts": 1,
+  "media": "",
+  "key": "37556400445af39f24b2aba5",
+  "ts": "2026-12-13T08:31:33Z"
+ }
+}

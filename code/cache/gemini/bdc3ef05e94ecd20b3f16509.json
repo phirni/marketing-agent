@@ -1,0 +1,61 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The completed trial (ab-test_71) is a full-version comparison across different played windows (ad_200 at 0.40\u20134.40s vs. ad_201 at 31.70\u201335.80s), so it supports only a whole-version difference \u2014 ad_201's version delivered $9.94/outcome vs. ad_200's $13.45/outcome \u2014 but no single element can be credited. ad_200 is the only eligible version (ad_201 fails two creative rules: training caption and fit-only side profile). Today, launch ad_200 as the sole buyable creative and begin the proposed A/B test below to isolate one element within the same played window.",
+  "what_comparison_supports": "The completed comparison (ab-test_71) is a full-version comparison: the two arms show entirely different presentations and played windows (ad_200 at 0.40\u20134.40s, ad_201 at 31.70\u201335.80s). It supports a whole-version difference only \u2014 ad_201's version achieved $9.94 per outcome vs. ad_200's $13.45 \u2014 but no individual element (scene order, text line, or caption) can be credited. Additionally, ad_201 fails two creative rules (onscreen_text_present 'training caption' and visual_absent 'fit-only side profile'), making it ineligible regardless of performance.",
+  "control": "ad_200 as it runs today: video played 0.40\u20134.40s with on-screen text 'Signed up for a 5K with my runner sister... accidentally joined training camp', three_quarter/toward_camera footage throughout, CTA 'Shop now', caption 'See how JBL Soundgear Clips sit on the ear during an everyday workout.'",
+  "treatment": "ad_200 with one change: replace the first sentence of the caption from 'See how JBL Soundgear Clips sit on the ear during an everyday workout.' to 'See how JBL Soundgear Clips stay put on the ear during an everyday workout.' All video frames, on-screen text, CTA, audience, placement, offer, and destination remain identical to the control.",
+  "changed_element": "The first sentence of the caption \u2014 swapping 'sit' for 'stay put' to emphasize retention during activity, borrowing the stability framing seen in peer ad_119 ('pairs the clearest calls with a look for every outfit') without borrowing any offer or third-party claim.",
+  "held_fixed": [
+   "CTA label 'Shop now'",
+   "Video creative (all frames 0.40\u20134.40s, three_quarter/toward_camera)",
+   "On-screen text 'Signed up for a 5K with my runner sister... accidentally joined training camp'",
+   "Audience (same eligible randomized cohort)",
+   "Placement (California open-ear)",
+   "Offer and destination",
+   "Creative rules ad-limit_819"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_soundgear_clips_order is lower in the treatment arm than in the control arm at statistical significance (p < 0.05), justifying a switch.",
+  "guardrail": "eligible_soundgear_clips_return_rate <= 10% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ad_200",
+    "supports": "Control creative: copy, CTA, video segments 555\u2013557, verified_pass on all three creative rules, 51 outcomes at $13.45 each, return rate 6.67%."
+   },
+   {
+    "source_id": "ad_201",
+    "supports": "Ineligible version: fails onscreen_text_present 'training caption' and visual_absent 'fit-only side profile'; 69 outcomes at $9.94 each but cannot go live."
+   },
+   {
+    "source_id": "ab-test_71",
+    "supports": "Completed full-version comparison; scope is full_version so only whole-version difference is creditable, not individual elements."
+   },
+   {
+    "source_id": "ad-limit_819",
+    "supports": "Creative rules that ad_200 passes: forward-facing outdoor running footage, no training caption violation, no fit-only side profile."
+   },
+   {
+    "source_id": "ad-limit_820",
+    "supports": "Creative rules that ad_201 fails: training caption absent (fail), side profile present at 33.45\u201335.20s (fail)."
+   },
+   {
+    "source_id": "ad_119",
+    "supports": "Peer framing reference: stability/retention language ('stay put') borrowed as a framing idea, not an offer or claim."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.09,
+  "input_tokens": 2578,
+  "output_tokens": 1035,
+  "thinking_tokens": 0,
+  "total_tokens": 3613,
+  "attempts": 1,
+  "media": "",
+  "key": "bdc3ef05e94ecd20b3f16509",
+  "ts": "2026-12-13T08:25:50Z"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "response": {
+  "test_needed": "optional",
+  "decision_today": "ad_113 is the stronger performer at $6.08 per verified first published working project vs $9.40 for ad_114, so the current $82/$63 split already favors the better variant. The workflow-check timing test is awaiting approval and can be designed now but should not launch until approved; no cost or timing claims are made because no price, slot, or date is given.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test would isolate whether moving the workflow-check scene earlier in the video (before the publish/URL step rather than after) lowers cost_per_outcome on verified first published working projects.",
+  "control": "ad_113 video as currently running: copy 'Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.' with the workflow-check scene appearing after the publish step in the video sequence.",
+  "treatment": "ad_113 video with one change: move the workflow-check scene to appear before the publish step. The on-screen text line in that scene changes from 'Verify that the required workflow works, then publish it and check the URL.' to 'Check the required workflow first, then publish and verify your URL.' The video sequence now shows the workflow check before the publish action rather than after.",
+  "changed_element": "the order or timing of a scene inside the played window",
+  "held_fixed": [
+   "ad_113 video media",
+   "ad_113 CTA (None)",
+   "ad_113 caption first sentence",
+   "ad_113 scope_1385",
+   "ad_114 and scope_1386",
+   "shared cap of $145",
+   "offer terms (eligibility, number of lines, price, quantity)"
+  ],
+  "success_rule": "Switch to the treatment if cost_per_outcome on verified first published working projects is lower than the control's $6.08 benchmark at statistical significance.",
+  "guardrail": "post_publish_verification_failure_rate must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_113",
+    "supports": "Control ad copy and media type; $6.08 cost_per_outcome; 7.69% verification failure rate"
+   },
+   {
+    "source_id": "ad_114",
+    "supports": "Comparison ad at $9.40 cost_per_outcome; 7.45% verification failure rate"
+   },
+   {
+    "source_id": "case_143",
+    "supports": "Request names 'when workflow check' as the element to test; test is awaiting approval; shared cap is $145"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.35,
+  "input_tokens": 1394,
+  "output_tokens": 541,
+  "thinking_tokens": 0,
+  "total_tokens": 1935,
+  "attempts": 1,
+  "media": "",
+  "key": "9f4c97898c2a19d976f5c85b",
+  "ts": "2026-12-13T08:27:41Z"
+ }
+}

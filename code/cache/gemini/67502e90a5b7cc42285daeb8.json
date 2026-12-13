@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Keep ad_75 as the control at its current $155 allocation; it leads on cost-per-outcome ($5.01 vs $6.83) and both ads clear the 18% no-show guardrail. Launch a creative test that adds a concrete experience cue inspired by Ford Pro UK's 72-hour test-drive framing (ad_77) to ad_75's first sentence, changing only that element.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The peer delivery_2211 (ad_78) is not benchmarkable for the client's outcome metric (outbound_click and qualified_e_transit_enquiry are not attended_eligible_kangoo_e_tech_test_drive), so it can only inspire a creative framing, not set a target.",
+  "control": "ad_75: copy \"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\"; CTA \"Learn More\"; media image.",
+  "treatment": "ad_75 with first sentence changed to: \"Take a full working week with the Kangoo E-Tech electric. Get a closer look at the van before you book a test drive.\"; CTA \"Learn More\"; media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "media image",
+   "second sentence of copy",
+   "ad_75 allocation ($155 in scope_1261)",
+   "offer terms (eligibility, test-drive format)"
+  ],
+  "success_rule": "cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive drops below $5.01 (ad_75's current rate) with statistical confidence.",
+  "guardrail": "dealer_no_show_rate must remain at or below 18%.",
+  "citations": [
+   {
+    "source_id": "ad_75",
+    "supports": "Control ad; current cost_per_outcome $5.01 and dealer_no_show_rate 14.29%."
+   },
+   {
+    "source_id": "ad_77",
+    "supports": "Peer creative idea: Ford Pro UK's \"72-hour test drive\" framing for the Ranger Plug-In Hybrid inspired the concrete time-experience cue (\"full working week\") in the treatment."
+   },
+   {
+    "source_id": "delivery_2211",
+    "supports": "Reference extract named in request; confirms peer benchmark is not usable for the client's outcome metric."
+   },
+   {
+    "source_id": "ad_78",
+    "supports": "Peer ad in delivery_2211; its outcome (qualified_e_transit_enquiry) differs from the client's attended_eligible_kangoo_e_tech_test_drive, so it cannot set a target."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.7,
+  "input_tokens": 1636,
+  "output_tokens": 686,
+  "thinking_tokens": 0,
+  "total_tokens": 2322,
+  "attempts": 1,
+  "media": "",
+  "key": "67502e90a5b7cc42285daeb8",
+  "ts": "2026-12-13T08:32:26Z"
+ }
+}

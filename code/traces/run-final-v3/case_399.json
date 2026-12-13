@@ -1,0 +1,147 @@
+{
+ "case_id": "case_399",
+ "request": {
+  "case_id": "case_399",
+  "campaign_id": "campaign_26",
+  "question": "Review the A/B report for net contribution from retained Coastal Collection orders. Can the team apply the proposed creative edit in New York before the next flight? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-20",
+  "decision_deadline": "2026-06-23",
+  "budget_usd": "155",
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": "42.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "mode": "greedy",
+ "value_terms": {
+  "*": 42.0
+ },
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_123",
+   "scope_id": "scope_233",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_684"
+   ],
+   "spend": 373.4,
+   "outcome_reports": [
+    "outcome-report_1424"
+   ],
+   "outcomes": 65,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_780"
+   ],
+   "sec": [
+    16,
+    242
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 6.311194429566149,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_182",
+   "scope_id": "scope_233",
+   "eligible": true,
+   "scope_cap": 155.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_685"
+   ],
+   "spend": 373.4,
+   "outcome_reports": [
+    "outcome-report_1426"
+   ],
+   "outcomes": 110,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_781"
+   ],
+   "sec": [
+    null,
+    279
+   ],
+   "sec_status": "pending",
+   "meets_limit": null,
+   "efficiency": 11.372790573111946,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_124",
+   "scope_id": "scope_234",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_686"
+   ],
+   "spend": 317.45,
+   "outcome_reports": [
+    "outcome-report_1428"
+   ],
+   "outcomes": 135,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_783"
+   ],
+   "sec": [
+    30,
+    415
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 16.861080485115767,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_182",
+   "scope_id": "scope_233",
+   "why": "secondary metric pending at cutoff"
+  },
+  {
+   "ad_id": "ad_124",
+   "scope_id": "scope_234",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_123",
+   "scope_id": "scope_233",
+   "usd": 155.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_123@scope_233: $155 stopped by budget"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_399"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_182\", \"element\": \"ad_copy_opening_line\", \"proposed_change\": \"Keep the added opening line 'Check availability for the Coastal Collection open earbuds first.' in ad_182. It produced 110 outcomes at $3.39 each vs. 65 outcomes at $5.74 each for ad_123 on identical spend ($373.40), a 41% lower cost per outcome. Apply only after its coastal_collection_return_rate settles <= 8%.\", \"reference\": \"ab-test_399: arm_02 (ad_182) 110 qualifying outcomes, $3.39 per outcome vs arm_01 (ad_123) 65 qualifying outcomes, $5.74 per outcome\", \"source_id\": \"ab-test_399\", \"support\": \"hypothesis\", \"support_note\": \"The completed comparison changed exactly the ad copy (added opening line) and the primary metric (cost per outcome) strongly favors ad_182. However, the secondary metric (coastal_collection_return_rate) is still pending for ad_182 at cutoff, so the <=8% limit cannot be confirmed. A test to establish: wait for ad_182 return data to finalize; if return rate <=8%, the edit is established.\"}, {\"ad_variant_id\": \"ad_123\", \"element\": \"ad_copy_opening_line\", \"proposed_change\": \"Remove the current single-line copy and adopt the two-line structure from ad_182 (opening line added). The current copy underperforms on cost per outcome by 69% relative to the variant with the added line.\", \"reference\": \"ab-test_399: arm_01 (ad_123) $5.74/outcome vs arm_02 (ad_182) $3.39/outcome\", \"source_id\": \"ab-test_399\", \"support\": \"hypothesis\", \"support_note\": \"Same caveat as above: secondary metric pending for ad_182. Once return rate is confirmed <=8%, this edit can be applied to ad_123's copy in New York before the next flight.\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_123\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Looking for the open-ear option?\", \"source_id\": \"ad_123\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"The proposed creative edit (adding an opening line to ad copy) cannot yet be applied in New York before the next flight. While the primary metric strongly favors ad_182 (110 outcomes at $3.39 each vs. 65 outcomes at $5.74 each for ad_123 on equal $373.40 spend), the secondary limit (coastal_collection_return_rate <=8%) is still pending for ad_182 at the 2026-06-20 cutoff. The team should hold the edit until ad_182's return data resolves. If the return rate comes in at or below 8%, the edit is established and can be deployed immediately. No new test is needed\\u2014the existing ab-test_399 already isolates the variable; only the pending secondary metric blocks the decision.\"}}"
+ ]
+}

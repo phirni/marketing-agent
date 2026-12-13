@@ -107,3 +107,22 @@ tool=Lor (Mirendil), web app interface
 model=anthropic/claude-opus-5-5
 Known gaps: case_275 brief does not use the Ford Pro UK peer ad although it was in the brief; 'established' depends on keyword overlap between the element and the comparison's changed element. The session export was taken before this turn's final reply, so that reply is missing from agent-trace.zip.
 Note: summarized; no credentials appear in this log.
+
+## [2026-12-13T08:55:00Z] Test-proposal experiment (A vs B), guards, fresh review, promotion and final run
+
+User Prompt:
+(several turns, summarized) Run a small experiment on test proposals: freeze baseline A, 12-case development set and 8-case holdout grouped by campaign, answer key before outputs, version B with exact control/treatment routed to Qwen and Python feasibility, blind shuffled review, freeze before holdout. Then: reveal mapping, fix feasibility/prose contradictions, correct case_459 key from the signed roster, keep CTAs fixed in 612/394, use the named delivery in 106, separate the existing-report decision from a new test in 85, rerun dev before the locked regression set. Then option 1: ground offer/policy claims in client evidence, verify one experimental change against the actual control, preserve offer/CTA/placement, rerun known failures, freeze, score six fresh cases once; promote only if clean, then run 500 + 37 and verify; otherwise submit candidate v2.
+
+Agent Response Summary:
+Baseline A frozen (tag baseline-A, checkpoints/baseline-A). Answer key, split and fresh-case key in code/experiments/test_proposals/. B = agent/treatment.py (--tests v2). Dev fixes verified; case_459 key corrected (13 approved users/arm, no slot fits). Locked regression set scored once: A 30/40, B 36/40 but B added an unsupported "free returns" offer (case_161), so B was not promoted then. Added claim grounding, one-change check and approved-cue protection (B2, tag B2-frozen); known failures reran clean. Six fresh cases drawn after the freeze (seed 20261213) and scored once: A 26/30, B2 30/30, no new unsupported claims, unauthorized changes or feasibility contradictions -> promoted. Full run found one fabricated number (case_182, comma bug in the number check) and false-positive flags; fixed as bug fixes; designs that still break a hard rule after retries now fall back to the baseline proposal (1 case). Found and fixed a nondeterministic sort in comparison text (set order) so outputs reproduce across hash seeds. Final run run-final-v3: allocations and decision metrics identical to A in all 500; placeholder treatments 40 -> 0; samples 37/37; evaluator PASS 486 / WARN 14 / FAIL 0; cache-only rerun byte-identical (two hash seeds); total model cost of the run $0.155.
+
+Actions:
+- New: code/agent/treatment.py; experiments/test_proposals/{answer_key.md, split.json, fresh.json, holdout_scores.md, fresh_scores.md, before_after_case_612.md, review/dev_blind.md}
+- Changed: tests_design.py (feasibility: signed start date, slot choice, shortfall, blockers, summary), creative_answers.py (full-version credit guard, forbidden-element guard, pending-guardrail condition), compose.py (deterministic sort), main.py (--tests, full-file prepass for subsets), requirements_audit.py, README
+- Tags: baseline-A, B-frozen, B2-frozen, candidate-v3
+
+Context:
+tool=Lor (Mirendil), web app interface
+model=anthropic/claude-opus-5-5
+Kept separate: ab-test_161 assignment wording rule (Python calls it unrandomized only because the word "random" is absent).
+Note: summarized; no credentials appear in this log. The session export is taken before this turn's final reply.

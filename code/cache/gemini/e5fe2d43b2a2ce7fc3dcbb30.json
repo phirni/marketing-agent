@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_61",
+    "element": "copy_line_2_scheduled_post_preview",
+    "proposed_change": "Keep visible: 'Open on the scheduled post preview' \u2014 this line satisfies the scheduled-post preview wording requirement and is the element that differentiates ad_61 from ad_58.",
+    "reference": "Copy explicitly includes 'Open on the scheduled post preview', directly matching the required scheduled-post preview wording. (side-by-side comparison)",
+    "source_id": "case_326",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_61 passes theme_match on this line while ad_58 fails on the equivalent line ('Open on the calendar'). ad_61's two_channel_publication_failure_rate (8.20%) is within the 12% secondary limit."
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "element": "copy_line_3_scheduling_checklist",
+    "proposed_change": "Keep visible: 'Scheduling checklist' \u2014 this line satisfies the checklist visual_present requirement.",
+    "reference": "The ad copy includes the text 'Scheduling checklist'.",
+    "source_id": "case_326",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_61 passes visual_present 'checklist' on this line while ad_58 fails (text only, no checklist). ad_61's two_channel_publication_failure_rate (8.20%) is within the 12% secondary limit."
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "element": "copy_line_1_cta",
+    "proposed_change": "Keep visible: 'Schedule a test post' \u2014 shared CTA across both ads; no evidence it needs change.",
+    "reference": "CTA 'Schedule a test post' present in both ad_58 and ad_61.",
+    "source_id": "case_326",
+    "support": "hypothesis",
+    "support_note": "No comparison varied the CTA independently. To establish: test ad_61 with an alternative CTA (e.g., 'Preview your scheduled post') against current CTA, holding lines 2\u20133 fixed, on cost_per_outcome with failure rate \u2264 12%."
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "element": "copy_line_2_calendar_wording",
+    "proposed_change": "Do not fund ad_58. Its copy 'Open on the calendar' fails the scheduled-post preview wording rule. If repurposed, replace with ad_61's 'Open on the scheduled post preview'.",
+    "reference": "Copy says 'Open on the calendar' with no mention of a scheduled-post preview. (side-by-side comparison)",
+    "source_id": "case_326",
+    "support": "established",
+    "support_note": "Verified fail on theme_match. ad_58 is ineligible under placement approval rules."
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "element": "media_checklist_visual",
+    "proposed_change": "Do not fund ad_58. Its text-only media fails the checklist visual_present rule. If repurposed, add a checklist visual or adopt ad_61's text-based checklist reference.",
+    "reference": "Media type is text only; no checklist visual is present.",
+    "source_id": "case_326",
+    "support": "established",
+    "support_note": "Verified fail on visual_present 'checklist'. ad_58 is ineligible under placement approval rules."
+   }
+  ],
+  "proposed_test": null,
+  "answer_note": "Fund ad_61 in scope_1240 ($135 fixed allocation). It is the only eligible candidate: verified_pass on both creative rules (scheduled-post preview wording and checklist). Keep all three copy lines visible \u2014 'Schedule a test post', 'Open on the scheduled post preview', 'Scheduling checklist'. The instruction should point to the preview wording and both publishing statuses: ad_61's two_channel_publication_failure_rate is 8.20% (15/183), well within the 12% secondary limit, and its cost_per_outcome is $4.81. ad_58 is excluded on two verified creative rule failures and should not be funded. No test is needed because the completed side-by-side comparison already established that ad_61's creative elements satisfy both rules while meeting the secondary limit."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.14,
+  "input_tokens": 1117,
+  "output_tokens": 1056,
+  "thinking_tokens": 0,
+  "total_tokens": 2173,
+  "attempts": 1,
+  "media": "",
+  "key": "e5fe2d43b2a2ce7fc3dcbb30",
+  "ts": "2026-12-13T08:31:49Z"
+ }
+}

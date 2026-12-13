@@ -1,0 +1,56 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_97",
+    "element": "copy",
+    "proposed_change": "Keep as-is. Copy 'Looking for early-access drops? Check what's available in the PUMA app before placing your first order.' passes the placement creative rule and delivers the best cost_per_outcome ($4.27) while staying under the 10% uninstall ceiling (7.41%).",
+    "reference": "ad_97 copy; verified_pass observation; 133 outcomes on $567.63; seven_day_uninstall_rate 7.41%",
+    "source_id": "ad_97",
+    "support": "hypothesis",
+    "support_note": "No completed comparison in the brief varied copy placement of the early-access cue within ad_97. The brief confirms ad_97 is the only eligible ad and meets both metrics, but does not isolate whether moving the cue earlier (vs. current position) reduces low-intent installs. A test is needed to establish this."
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "element": "copy",
+    "proposed_change": "Do not fund. Copy 'Shopping PUMA on your phone? Open the app to browse what's available and place your first app order.' fails the required early-access drop wording and visual rule. Cannot be placed regardless of performance.",
+    "reference": "verified_fail observation: 'Copy mentions browse what's available but lacks any reference to early-access or drops.'",
+    "source_id": "ad_98",
+    "support": "established",
+    "support_note": "Side-by-side comparison confirmed ad_98 fails the creative rule. Excluded from placement review regardless of cost_per_outcome parity with ad_97."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_97 as-is \u2014 'Looking for early-access drops? Check what's available in the PUMA app before placing your first order.'",
+    "Arm B (early cue): ad_97 variant \u2014 'Looking for early-access drops? Check what's available in the PUMA app before placing your first order.' with the early-access drop phrase moved to the first sentence/visual focal point (e.g., headline or first line of copy) to test whether earlier exposure filters low-intent installs"
+   ],
+   "varied": [
+    "Position of the early-access drop cue within the ad copy (current mid-copy vs. first-position/lead)"
+   ],
+   "held_fixed": [
+    "CTA ('Install Now')",
+    "Media image",
+    "Scope (scope_1188)",
+    "Budget allocation ($130 to ad_97 slot)",
+    "Early-access drop wording and visual requirement (both arms must pass)"
+   ],
+   "decision_rule": "Ship Arm B if cost_per_outcome on fulfilled_first_app_order_from_new_install is equal or lower than Arm A AND seven_day_uninstall_rate remains <= 10%. Otherwise retain Arm A."
+  },
+  "answer_note": "Fund ad_97 in scope_1188 \u2014 it is the only eligible ad (passes early-access drop wording and visual rule; $4.27 cost_per_outcome; 7.41% seven_day_uninstall_rate under 10% ceiling). Keep visible: the exact copy 'Looking for early-access drops? Check what's available in the PUMA app before placing your first order.' and the CTA 'Install Now' with its media image. ad_98 is excluded because its copy lacks any reference to 'early-access' or 'drops' (verified_fail). Regarding whether moving the first-order cue earlier reduces low-intent installs: the brief contains no completed comparison that varied cue position, so this remains a hypothesis. The proposed test above would establish it."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.11,
+  "input_tokens": 1066,
+  "output_tokens": 871,
+  "thinking_tokens": 0,
+  "total_tokens": 1937,
+  "attempts": 1,
+  "media": "",
+  "key": "5a9a438e881e98783f798cce",
+  "ts": "2026-12-13T08:29:32Z"
+ }
+}

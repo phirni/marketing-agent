@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Allocate the full $120 as currently fixed: $70 to ad_85 (scope_1417) and $50 to ad_86 (scope_1418), reflecting ad_85's lower cost-per-outcome ($2.12 vs $2.72). The PIN-code eligibility test is awaiting approval and cannot launch today; once approved, run it as a single-element copy change on ad_85.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The current data only supports a whole-version difference between ad_85 and ad_86 on cost_per_outcome; it does not isolate whether stating PIN-code eligibility explicitly reduces mismatched clicks or improves cost_per_outcome.",
+  "control": "ad_85 (image): copy \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_85 (image): copy changed to \"New to Flipkart? Shop styles delivered to your PIN code and grab the first-order offer in the app.\"; CTA \"Shop Now\"; media image unchanged. The first sentence now leads with PIN-code delivery as a confirmed benefit rather than a check action.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media image",
+   "offer terms (first-order offer, eligibility, price, quantity)",
+   "ad_86 copy and creative",
+   "scope assignments (scope_1417, scope_1418)"
+  ],
+  "success_rule": "cost_per_outcome on first_paid_delivered_eligible_app_order for the treatment is at least 10% lower than the control's $2.12 benchmark, justifying a switch.",
+  "guardrail": "first_order_delivery_failure_rate for the treatment must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_85",
+    "supports": "Control ad copy, current cost_per_outcome ($2.12), and delivery failure rate (7.97%) used as baseline."
+   },
+   {
+    "source_id": "ad_86",
+    "supports": "Secondary ad context; its copy also references PIN-code checking, informing the test framing."
+   },
+   {
+    "source_id": "ad_91",
+    "supports": "Peer framing idea: Meesho leads with a direct benefit statement (discount + delivery) rather than a check-action, informing the treatment's lead-with-benefit structure."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.07,
+  "input_tokens": 1535,
+  "output_tokens": 557,
+  "thinking_tokens": 0,
+  "total_tokens": 2092,
+  "attempts": 1,
+  "media": "",
+  "key": "1e35f652005548f6216badf3",
+  "ts": "2026-12-13T08:33:11Z"
+ }
+}

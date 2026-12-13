@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_85 is the stronger performer at $5.23 per first paid delivered eligible app order vs ad_86's $6.46, and its delivery failure rate (6.25%) is well within the 10% guardrail. Run a creative test on ad_85's first sentence, borrowing the emoji-led benefit-listing format from peer ad_91 (delivery_1984) to see if a more engaging opening lifts engagement and lowers cost per outcome.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The only evidence is that ad_85 outperforms ad_86 on cost per outcome ($5.23 vs $6.46) and both clear the delivery-failure guardrail. The peer Meesho data (delivery_1984) is not a benchmark \u2014 it is a different brand with different goals and measurement.",
+  "control": "ad_85: copy \"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_85 with the first sentence replaced: \"\ud83d\udecd\ufe0f New to Flipkart? Get exclusive first-order deals! \u2705 Easy shopping \u2705 Fast delivery to your PIN code.\"; CTA \"Shop Now\"; media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media image",
+   "second sentence of copy (\"Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\")",
+   "offer terms",
+   "ad_85 in scope_1097 placement"
+  ],
+  "success_rule": "Cost per first paid delivered eligible app order drops below $5.23 (ad_85's current rate) with statistical confidence.",
+  "guardrail": "First-order delivery failure rate must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_85",
+    "supports": "Current control copy and $5.23 cost per outcome baseline"
+   },
+   {
+    "source_id": "ad_86",
+    "supports": "Comparison ad at $6.46 cost per outcome; ad_85 is the stronger performer"
+   },
+   {
+    "source_id": "ad_91",
+    "supports": "Peer creative format inspiration: emoji-led opening question, benefit list with checkmarks and icons (\ud83d\ude9a Free Delivery, \ud83d\udcb8 Cash-on-delivery, \u21a9\ufe0f Easy returns)"
+   },
+   {
+    "source_id": "delivery_1984",
+    "supports": "Reference extract confirming ad_91's engagement metrics (7868 interactions, 154 outcomes) \u2014 peer data only, not a benchmark"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.96,
+  "input_tokens": 1624,
+  "output_tokens": 601,
+  "thinking_tokens": 0,
+  "total_tokens": 2225,
+  "attempts": 1,
+  "media": "",
+  "key": "42411e5f7798484b76217087",
+  "ts": "2026-12-13T08:25:58Z"
+ }
+}

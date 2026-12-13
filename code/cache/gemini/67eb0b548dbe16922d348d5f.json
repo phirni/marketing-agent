@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The delivery_2286 report tracks outbound_click, not unique_confirmed_ai_factory_guide_download, so it is not a usable benchmark for this client's primary metric. ad_46 is the stronger performer at $4.80/outcome vs ad_47's $6.00/outcome with a healthy 4.08% failed-guide-delivery rate; keep it in scope_1315 and test a copy refinement to push cost-per-outcome lower.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract (delivery_2286) reports outbound_click (776 clicks), which is a different metric from the client's unique_confirmed_ai_factory_guide_download and cannot serve as a benchmark. The only available signal is the within-scope cost-per-outcome difference between ad_46 ($4.80) and ad_47 ($6.00), which is a whole-version comparison and does not isolate which element drives the gap.",
+  "control": "ad_46 in scope_1315: copy \"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you'll need to make.\"; CTA \"Learn more\"; media image.",
+  "treatment": "ad_46 in scope_1315 with the first sentence of the copy changed to: \"Sizing your next AI deployment? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you'll need to make.\" CTA \"Learn more\" and media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (\"Learn more\")",
+   "media image",
+   "second sentence of copy",
+   "offer terms",
+   "ad_46 in scope_1315"
+  ],
+  "success_rule": "cost_per_outcome on unique_confirmed_ai_factory_guide_download drops below $4.80 (the current ad_46 benchmark) with statistical confidence.",
+  "guardrail": "failed_guide_delivery_rate <= 8%",
+  "citations": [
+   {
+    "source_id": "delivery_2286",
+    "supports": "Reference extract reports outbound_click (776), not unique_confirmed_ai_factory_guide_download; benchmark not usable for the client's primary metric."
+   },
+   {
+    "source_id": "outcome-report_4801",
+    "supports": "Confirms the reference extract's outcome metric is outbound_click, not the client's target outcome."
+   },
+   {
+    "source_id": "ad_46",
+    "supports": "Current best performer at $4.80/outcome with 4.08% failed-guide-delivery rate; serves as control."
+   },
+   {
+    "source_id": "ad_47",
+    "supports": "Copy framing (\"Sizing your next AI deployment?\") and CTA (\"Download\") are the elements that differ; ad_47 costs $6.00/outcome, so its full version is not superior, but its opening framing is worth isolating."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.77,
+  "input_tokens": 1415,
+  "output_tokens": 648,
+  "thinking_tokens": 0,
+  "total_tokens": 2063,
+  "attempts": 1,
+  "media": "",
+  "key": "67eb0b548dbe16922d348d5f",
+  "ts": "2026-12-13T08:37:23Z"
+ }
+}

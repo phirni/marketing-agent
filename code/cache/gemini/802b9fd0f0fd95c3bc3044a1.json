@@ -1,0 +1,49 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_188",
+    "element": "ad_copy_language",
+    "proposed_change": "Keep Marathi copy: \"\u092a\u0902\u091a\u0935\u091f\u0940, \u0928\u093e\u0936\u093f\u0915\u092e\u0927\u094d\u092f\u0947 \u0906\u0939\u093e\u0924? \u0905\u092e\u0942\u0932 \u0938\u094d\u0915\u0942\u092a\u093f\u0902\u0917 \u092a\u093e\u0930\u094d\u0932\u0930\u0932\u093e \u092d\u0947\u091f \u0926\u094d\u092f\u093e \u0906\u0923\u093f \u0915\u093e\u0909\u0902\u091f\u0930\u0935\u0930 \u0924\u0941\u092e\u091a\u094d\u092f\u093e \u0906\u0935\u0921\u0940\u091a\u093e \u092b\u094d\u0932\u0947\u0935\u0930 \u0928\u093f\u0935\u0921\u093e.\"",
+    "reference": "ab-test_639: Marathi arm (ad_188) achieved $4.28/outcome vs English arm (ad_71) at $7.23/outcome \u2014 40.8% lower cost_per_outcome. Invalid_campaign_code_rate 8.41% within 10% limit.",
+    "source_id": "ab-test_639",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_639 isolated ad copy language (English\u2192Marathi) with all other elements held fixed (audience, platform, placement, media asset, offer, destination, CTA label, spend). Marathi arm won on primary metric (cost_per_outcome) and met secondary limit."
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "element": "ad_copy_language",
+    "proposed_change": "Retire English copy: \"In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\" Do not roll out.",
+    "reference": "ab-test_639: English arm (ad_71) cost $7.23/outcome vs Marathi arm $4.28/outcome; 68.7% higher cost_per_outcome.",
+    "source_id": "ab-test_639",
+    "support": "established",
+    "support_note": "Completed comparison ab-test_639 changed exactly the copy language element. English arm lost on primary metric (cost_per_outcome) despite meeting secondary limit. No rollout warranted."
+   },
+   {
+    "ad_variant_id": "ad_188",
+    "element": "media_asset",
+    "proposed_change": "Keep storefront image as-is; production is locked until after deadline. No crop, alternate artwork, or text-only version approved.",
+    "reference": "Brief states: 'The storefront image must run in full because production is locked until after the deadline. No alternate artwork, crop, or text-only version is approved for this flight.'",
+    "source_id": "ab-test_639",
+    "support": "established",
+    "support_note": "Media asset was held fixed in ab-test_639 and both arms used the same storefront image. No test varied the image, so no change is possible or recommended."
+   }
+  ],
+  "proposed_test": null,
+  "answer_note": "Roll out ad_188 (Marathi copy) only. The historical test (ab-test_639) isolated ad copy language as the single varied element, holding audience, platform, placement, media asset, offer, destination, CTA label, and spend fixed. Marathi copy delivered 40.8% lower cost_per_outcome ($4.28 vs $7.23) with invalid_campaign_code_rate within the 10% limit (8.41%). Both arms share the same storefront image; the address visible in the asset and the account's production rule must be verified before authorizing spend, but no alternate artwork is approved. ad_71 (English) should not go live. No new test is proposed because the completed comparison already established the winning element on the primary metric."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.11,
+  "input_tokens": 1366,
+  "output_tokens": 827,
+  "thinking_tokens": 0,
+  "total_tokens": 2193,
+  "attempts": 1,
+  "media": "",
+  "key": "802b9fd0f0fd95c3bc3044a1",
+  "ts": "2026-12-13T08:41:28Z"
+ }
+}

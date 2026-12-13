@@ -1,0 +1,141 @@
+{
+ "case_id": "case_80",
+ "request": {
+  "case_id": "case_80",
+  "campaign_id": "campaign_23",
+  "question": "The account team credits a single creative edit for the improvement in first completed assigned test-mode checkouts. What can we claim and where could we repeat it? Credit the merchant\u2019s first completed checkout on the assigned Payment Link in test mode.",
+  "as_of": "2026-10-24",
+  "decision_deadline": "2026-10-27",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_assigned_test_mode_checkout",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "live_mode_misrouting_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "2"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_107",
+   "scope_id": "scope_221",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_666"
+   ],
+   "spend": 369.9,
+   "outcome_reports": [
+    "outcome-report_1388"
+   ],
+   "outcomes": 42,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_761"
+   ],
+   "sec": [
+    3,
+    303
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.11354420113544202,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_178",
+   "scope_id": "scope_221",
+   "eligible": true,
+   "scope_cap": 140.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_667"
+   ],
+   "spend": 369.9,
+   "outcome_reports": [
+    "outcome-report_1390"
+   ],
+   "outcomes": 84,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_762"
+   ],
+   "sec": [
+    3,
+    315
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.22708840227088403,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_108",
+   "scope_id": "scope_222",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_668"
+   ],
+   "spend": 314.4,
+   "outcome_reports": [
+    "outcome-report_1392"
+   ],
+   "outcomes": 99,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_763"
+   ],
+   "sec": [
+    3,
+    267
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3148854961832061,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_108",
+   "scope_id": "scope_222",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_178",
+   "scope_id": "scope_221",
+   "usd": 140.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_178@scope_221: $140 stopped by budget",
+  "ad_107@scope_221: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [
+  "ab-test_80"
+ ],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"none (no test requested)\"}}",
+  "{\"creative_answer\": {\"recs\": [{\"ad_variant_id\": \"ad_178\", \"element\": \"opening_line_added_to_copy\", \"proposed_change\": \"Keep the opening line \\\"Open the assigned Payment Link in test mode before starting checkout.\\\" as the lead sentence in ad_178. This is the element credited with the cost-per-outcome improvement.\", \"reference\": \"ab-test_80: ad_178 achieved $4.40/outcome vs ad_107 $8.81/outcome (50% reduction) with misrouting 0.95% \\u2264 2%.\", \"source_id\": \"ab-test_80\", \"support\": \"hypothesis\", \"support_note\": \"The completed comparison changed two elements simultaneously (opening line added AND CTA changed from 'Sign Up' to 'Learn More'). The trust check explicitly states: 'credit only the whole version, not any single element.' A single-element test is needed to isolate the opening line's contribution.\"}, {\"ad_variant_id\": \"ad_178\", \"element\": \"CTA_button_text\", \"proposed_change\": \"Keep CTA 'Learn More' in ad_178. It was part of the winning version, but its individual contribution is unconfirmed.\", \"reference\": \"ab-test_80: CTA changed from 'Sign Up' (ad_107) to 'Learn More' (ad_178) alongside the copy addition.\", \"source_id\": \"ab-test_80\", \"support\": \"hypothesis\", \"support_note\": \"CTA change was bundled with the copy change. Cannot attribute the 50% cost-per-outcome reduction to the CTA alone. A test holding copy constant and varying only the CTA would establish this.\"}, {\"ad_variant_id\": \"ad_178\", \"element\": \"full_version\", \"proposed_change\": \"Retain ad_178 as the live creative. The full version (opening line + 'Learn More' CTA) is the validated winner at $4.40/outcome.\", \"reference\": \"ab-test_80 result: arm_02 (ad_178) $4.40/outcome, 84 outcomes, misrouting 0.95%.\", \"source_id\": \"ab-test_80\", \"support\": \"hypothesis\", \"support_note\": \"The completed A/B test compared the full version of ad_178 against the full version of ad_107 on the primary metric (cost_per_outcome) and the secondary limit (misrouting \\u2264 2%). ad_178 won on both. The trust check allows crediting the whole version. (Python: the comparison changed the whole version, so no single element is established.)\"}], \"test\": null, \"source\": \"model\", \"template\": [{\"ad_variant_id\": \"ad_178\", \"element\": \"opening line of the copy\", \"proposed_change\": \"Keep the current opening line; test changes in a controlled A/B.\", \"reference\": \"Open the assigned Payment Link in test mode before starting checkout.\", \"source_id\": \"ad_178\", \"support\": \"hypothesis\", \"support_note\": \"Not isolated by a completed comparison.\"}], \"notes\": [], \"answer_note\": \"The account team can claim that the full creative version of ad_178 (opening line 'Open the assigned Payment Link in test mode before starting checkout.' + CTA 'Learn More') is associated with a 50% reduction in cost per outcome ($4.40 vs $8.81) compared to ad_107, with misrouting well within limits. However, because the A/B test changed two elements simultaneously (copy addition and CTA swap), the trust check requires crediting only the whole version, not any single element. To repeat the win with confidence in which element drives it, run the proposed single-element test isolating the CTA. The opening line is the more likely driver (it adds task-specific instruction), but this remains a hypothesis until tested.\"}}"
+ ]
+}

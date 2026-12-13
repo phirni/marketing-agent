@@ -1,0 +1,67 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_164",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Keep the opening line \"Eligible adults can open the fantasy app to see the Battle Royale format.\" as the lead sentence. This single edit is the only varied element between ad_63 and ad_164 and is credited with the cost-per-outcome improvement.",
+    "reference": "ab-test_501: ad_164 $3.19/outcome vs ad_63 $6.63/outcome; rejection rates 3.74% vs 3.66%, both \u22645%.",
+    "source_id": "ab-test_501",
+    "support": "established",
+    "support_note": "Completed A/B test ab-test_501 changed exactly one element (added opening line). ad_164 achieved 52% lower cost_per_outcome ($3.19 vs $6.63) with 162 vs 78 outcomes at equal spend ($516.84). Secondary limit met (3.74% \u2264 5%). Scope isolated by trust check."
+   },
+   {
+    "ad_variant_id": "ad_63",
+    "element": "Opening line added to ad copy",
+    "proposed_change": "Add the opening line \"Eligible adults can open the fantasy app to see the Battle Royale format.\" to ad_63's copy to replicate the cost-per-outcome improvement observed in ad_164.",
+    "reference": "ad_63 currently lacks the opening line; ad_164 with the line outperformed it by 52% on cost_per_outcome.",
+    "source_id": "ab-test_501",
+    "support": "established",
+    "support_note": "The completed comparison directly shows that adding this opening line (the only varied element) reduced cost_per_outcome from $6.63 to $3.19 while keeping rejection rate under 5%. ad_63 is the control arm missing this edit."
+   },
+   {
+    "ad_variant_id": null,
+    "element": "Opening line in new placements or audiences",
+    "proposed_change": "Replicate the opening-line edit (\"Eligible adults can open the fantasy app to see the Battle Royale format.\") in any new creative built for additional placements, audiences, or geos beyond scope_181.",
+    "reference": "The edit was validated only in scope_181 on Facebook feed (designated area A) with audience \"Eligible adults exploring their first fantasy football app\" on 2026-08-30.",
+    "source_id": "ab-test_501",
+    "support": "hypothesis",
+    "support_note": "The test was run in a single placement, audience, and date. To establish the edit works in other contexts, run a new A/B test in the target placement varying only the opening line, holding all else fixed, and confirm cost_per_outcome improvement with rejection rate \u22645%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A: ad_164 copy (with opening line \"Eligible adults can open the fantasy app to see the Battle Royale format.\") in a new placement or audience not covered by ab-test_501",
+    "Arm B: ad_63 copy (without opening line) in the same new placement or audience"
+   ],
+   "varied": [
+    "Presence of the opening line \"Eligible adults can open the fantasy app to see the Battle Royale format.\""
+   ],
+   "held_fixed": [
+    "Body copy (\"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\")",
+    "CTA label (\"Install Now\")",
+    "Media asset",
+    "Audience eligibility criteria",
+    "Platform and placement",
+    "Delivery dates",
+    "Total arm spend"
+   ],
+   "decision_rule": "Adopt the opening line in the new placement if cost_per_outcome on eligible_attributed_first_app_open is lower for the arm with the opening line AND install_eligibility_rejection_rate \u2264 5% for that arm. If cost_per_outcome is not lower or rejection rate exceeds 5%, retain the original copy without the opening line."
+  },
+  "answer_note": "The account team's claim is supported: the single creative edit\u2014adding the opening line \"Eligible adults can open the fantasy app to see the Battle Royale format.\" to the ad copy\u2014is established (ab-test_501) as the driver of the improvement in eligible attributed first app opens. ad_164 (with the line) delivered $3.19/outcome vs $6.63/outcome for ad_63 (without), a 52% reduction, at equal spend and with rejection rates well under the 5% cap. The edit can be repeated in new placements or audiences, but its effectiveness outside the tested context (Facebook feed, designated area A, single audience, single date) remains a hypothesis until validated by a new test."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 3.69,
+  "input_tokens": 1247,
+  "output_tokens": 1179,
+  "thinking_tokens": 0,
+  "total_tokens": 2426,
+  "attempts": 1,
+  "media": "",
+  "key": "434a2f6b93ec2b947de58a5d",
+  "ts": "2026-12-13T08:37:37Z"
+ }
+}

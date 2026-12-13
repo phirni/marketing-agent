@@ -1,0 +1,167 @@
+{
+ "case_id": "case_57",
+ "request": {
+  "case_id": "case_57",
+  "campaign_id": "campaign_06",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for households with four active lines and completed ports? Use delivery_1967 as the reference extract for this review. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-15",
+  "decision_deadline": "2026-03-19",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_28",
+   "scope_id": "scope_1084",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1967"
+   ],
+   "spend": 404.44,
+   "outcome_reports": [],
+   "outcomes": null,
+   "outcome_status": "unavailable",
+   "secondary_reports": [],
+   "sec": [
+    null,
+    null
+   ],
+   "sec_status": "unavailable",
+   "meets_limit": null,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_28",
+   "scope_id": "scope_1085",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1964"
+   ],
+   "spend": 428.28,
+   "outcome_reports": [
+    "outcome-report_4128"
+   ],
+   "outcomes": 84,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2032"
+   ],
+   "sec": [
+    12,
+    180
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.19613337069207062,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_29",
+   "scope_id": "scope_1085",
+   "eligible": true,
+   "scope_cap": 145.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1965"
+   ],
+   "spend": 428.28,
+   "outcome_reports": [
+    "outcome-report_4130"
+   ],
+   "outcomes": 68,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2033"
+   ],
+   "sec": [
+    16,
+    240
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.1587746334173905,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_29",
+   "scope_id": "scope_1086",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_1966"
+   ],
+   "spend": 504.4,
+   "outcome_reports": [
+    "outcome-report_4132"
+   ],
+   "outcomes": 124,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2034"
+   ],
+   "sec": [
+    18,
+    224
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.24583663758921492,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_28",
+   "scope_id": "scope_1084",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_29",
+   "scope_id": "scope_1086",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_28",
+   "scope_id": "scope_1085",
+   "usd": 145.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_28@scope_1085: $145 stopped by budget",
+  "ad_29@scope_1085: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"The delivery_1967 benchmark is not usable because its outcome metric is outbound_click, not the client's four_distinct_lines_active_and_ports_complete. ad_28 currently outperforms ad_29 on cost_per_outcome ($5.10 vs $6.30) with an acceptable transfer failure rate (6.67%), so keep ad_28 as control and test a first-sentence copy change to see if we can improve its already-strong cost efficiency further.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The reference extract (delivery_1967) reports outbound_click as its outcome, which does not match the client's primary metric (four_distinct_lines_active_and_ports_complete), so it cannot serve as a usable benchmark. The only available comparison is ad_28 vs ad_29 on the correct metric, where ad_28 wins on cost_per_outcome ($5.10 vs $6.30) and both pass the transfer-failure guardrail (6.67% each).\", \"control\": \"ad_28 as-is: copy \\\"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\\\"; CTA \\\"Shop Now\\\"; media image.\", \"treatment\": \"ad_28 with the first sentence of the copy changed to: \\\"Four lines, four phones \\u2014 see if your household qualifies for the advertised AT&T unlimited plan.\\\" The second sentence (\\\"Review the terms before transferring your numbers.\\\") remains unchanged.\", \"changed_element\": \"first sentence of the copy\", \"held_fixed\": [\"CTA label (Shop Now)\", \"media type (image)\", \"second sentence of copy\", \"offer terms\", \"ad_28 in scope_1085\"], \"success_rule\": \"cost_per_outcome on four_distinct_lines_active_and_ports_complete is lower for the treatment than for the control (ad_28 current copy at $5.10/outcome).\", \"guardrail\": \"number_transfer_failure_rate <= 10% for the treatment arm.\", \"citations\": [{\"source_id\": \"delivery_1967\", \"supports\": \"Reference extract outcome is outbound_click (1044 clicks / 26876 impressions), not the client's four_distinct_lines_active_and_ports_complete metric; benchmark not usable.\"}, {\"source_id\": \"ad_28 in scope_1085\", \"supports\": \"84 outcomes on $428.28 ($5.10 each); transfer failure rate 6.67%; eligible \\u2014 current best performer.\"}, {\"source_id\": \"ad_29 in scope_1085\", \"supports\": \"68 outcomes on $428.28 ($6.30 each); transfer failure rate 6.67%; eligible \\u2014 inferior on cost_per_outcome.\"}]}, \"violations\": []}], \"flags\": [\"dropped citations not in the brief\"], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

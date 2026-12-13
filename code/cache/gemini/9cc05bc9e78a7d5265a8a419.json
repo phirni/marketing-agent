@@ -1,0 +1,58 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Neither ad_206 nor ad_207 can go live today: ad_206 fails theme_match 'interview excerpt / dialogue teaser' (ad-limit_855) and ad_207 fails both visual_present 'green-sweater discussion shot' (presenter wears dark navy/black, not green) and visual_absent 'laptop in frame' (Apple-logo laptop visible on desk) (ad-limit_856). The completed comparison supports a whole-version cost-per-outcome advantage for ad_207 ($11.27 vs $15.26), but because the arms differ in CTA, media asset, and presentation, no single element can be credited; a follow-up test on the rollout-ready creative is needed to isolate the driver.",
+  "what_comparison_supports": "The full-version comparison (ab-test_246) supports that the ad_207 package (dark-sweater presenter, laptop visible, 'Sign Up' CTA) delivered 35% lower cost per outcome ($11.27 vs $15.26) than the ad_206 package (green-sweater presenter, no laptop, 'Open the starter exercise' CTA). Both arms met the \u226412% failure-rate guardrail (8.70% and 8.96%). Because the arms differ in CTA label, media asset, and visual presentation simultaneously, the result credits only the whole version, not any single element.",
+  "control": "ad_206 (video): copy 'Open the assigned starter repository, run the tests, then submit your first review.'; CTA 'Open the starter exercise'; green-sweater presenter, no laptop in frame; played window 0.00\u20132.90s across three segments (video-segment_594 0.00\u20130.93s, video-segment_595 0.93\u20132.07s, video-segment_596 2.07\u20132.90s).",
+  "treatment": "ad_206 (video) with one change: replace the CTA label 'Open the starter exercise' with 'Sign Up'. All other elements remain identical \u2014 same copy line, same green-sweater presenter footage, same no-laptop scene, same three-segment timing (0.00\u20130.93s, 0.93\u20132.07s, 2.07\u20132.90s), same audience, placement, offer, destination, and media asset.",
+  "changed_element": "CTA label: 'Open the starter exercise' \u2192 'Sign Up'",
+  "held_fixed": [
+   "copy line ('Open the assigned starter repository, run the tests, then submit your first review.')",
+   "CTA action/destination (starter exercise signup)",
+   "media video asset (green-sweater presenter, no laptop)",
+   "scene order and timing (three segments 0.00\u20130.93s, 0.93\u20132.07s, 2.07\u20132.90s)",
+   "eligible randomized audience",
+   "placement",
+   "offer",
+   "delivery dates"
+  ],
+  "success_rule": "cost_per_outcome on first_submitted_review_of_passing_agent_change is at least 15% lower for the treatment arm than the control arm, with statistical significance at p < 0.05.",
+  "guardrail": "first_exercise_test_failure_rate \u2264 12% in both arms.",
+  "citations": [
+   {
+    "source_id": "ab-test_246",
+    "supports": "Whole-version result: ad_207 $11.27/outcome vs ad_206 $15.26/outcome; both arms meet \u226412% failure rate; scope is full_version so no single element credited."
+   },
+   {
+    "source_id": "ad_206",
+    "supports": "Control creative details: CTA 'Open the starter exercise', green-sweater presenter, no laptop, three-segment timing 0.00\u20132.90s."
+   },
+   {
+    "source_id": "ad_207",
+    "supports": "Treatment CTA label 'Sign Up' borrowed from the winning arm; ad_207 also had lower cost per outcome at $11.27."
+   },
+   {
+    "source_id": "ad-limit_855",
+    "supports": "ad_206 creative rule checks: passes visual_present green-sweater and visual_absent laptop; fails theme_match interview excerpt."
+   },
+   {
+    "source_id": "ad-limit_856",
+    "supports": "ad_207 creative rule checks: fails visual_present green-sweater (dark navy/black sweater) and visual_absent laptop (Apple-logo laptop visible); fails theme_match."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.82,
+  "input_tokens": 2536,
+  "output_tokens": 1037,
+  "thinking_tokens": 0,
+  "total_tokens": 3573,
+  "attempts": 1,
+  "media": "",
+  "key": "9cc05bc9e78a7d5265a8a419",
+  "ts": "2026-12-13T08:29:40Z"
+ }
+}

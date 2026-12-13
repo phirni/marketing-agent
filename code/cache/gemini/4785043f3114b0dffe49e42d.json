@@ -1,0 +1,64 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_50",
+    "element": "creative_theme_match",
+    "proposed_change": "Keep as-is. ad_50 passes the Country Home play-focused creative rule: frames show a child actively playing with the house and figures (0.00\u201315.02s). This is the only eligible ad under the placement review.",
+    "reference": "theme_match 'Country Home play-focused creative' -> pass: Copy names the 'Cozy Cottage playset' and frames show a child actively playing with the house and figures",
+    "source_id": "ad_50 in scope_1279 [verified_pass]",
+    "support": "established",
+    "support_note": "Creative rule verified pass in the brief; ad_50 is the only eligible candidate. No change needed."
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "element": "ad_copy_delivery_promise",
+    "proposed_change": "Keep the existing delivery-promise language 'check delivery before you order' visible. It is already present and may serve late gift shoppers. Do not remove or weaken it.",
+    "reference": "Copy: 'Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.'",
+    "source_id": "ad_50",
+    "support": "hypothesis",
+    "support_note": "No completed comparison in the brief isolates the delivery-promise callout's effect on late_gift_delivery_rate. A/B test proposed below would establish it."
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "element": "creative_theme_match",
+    "proposed_change": "Do not fund. ad_51 fails the creative rule: visuals are holiday/winter-themed (snow, Christmas tree, piano) and focus on product display rather than play. Cannot be used under the placement review regardless of performance.",
+    "reference": "theme_match 'Country Home play-focused creative' -> fail: visuals are holiday/winter-themed and focus on product display rather than play (0.00\u201330.02s)",
+    "source_id": "ad_51 in scope_1279 [verified_fail]",
+    "support": "established",
+    "support_note": "Creative rule verified fail in the brief. Excluded from placement review."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "Arm A (control): ad_50 as-is \u2014 copy 'Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.'",
+    "Arm B (treatment): ad_50 with strengthened delivery-promise callout \u2014 copy 'Shopping for a Calico Critters fan? Order by [date] for guaranteed delivery before the holidays. Take a closer look at the Cozy Cottage playset.' CTA and video unchanged."
+   ],
+   "varied": [
+    "ad_copy_delivery_promise (soft 'check delivery' vs. explicit deadline-driven delivery guarantee)"
+   ],
+   "held_fixed": [
+    "video creative (play-focused frames, 0.00\u201315.02s)",
+    "CTA ('Shop now')",
+    "placement (scope_1279)",
+    "budget ($125 split evenly across arms)"
+   ],
+   "decision_rule": "Primary metric: net_value on retained_eligible_playset_order. Fund the arm with higher net_value provided its late_gift_delivery_rate stays \u2264 8%. If both arms are within 5% on net_value, prefer the arm with the lower late_gift_delivery_rate. If neither arm meets the \u2264 8% late_gift_delivery_rate limit, pause and revisit creative."
+  },
+  "answer_note": "Only ad_50 is eligible under the placement review (verified_pass on Country Home play-focused creative). Fund ad_50 at the fixed $125 allocation. Keep visible: the play-focused video showing a child actively playing with the Cozy Cottage playset and figures, and the delivery-promise language 'check delivery before you order.' ad_51 is excluded (holiday/winter visuals, product-display focus, not play-focused). Regarding whether a delivery-promise callout helps late gift shoppers: ad_50 already includes a soft delivery nudge and its late_gift_delivery_rate is 5.77% (well under the 8% limit), but no completed comparison in the brief isolates the callout's effect. The proposed A/B test would establish whether a stronger, deadline-driven delivery promise further reduces late_gift_delivery_rate without sacrificing net_value."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 5.36,
+  "input_tokens": 1170,
+  "output_tokens": 1049,
+  "thinking_tokens": 0,
+  "total_tokens": 2219,
+  "attempts": 1,
+  "media": "",
+  "key": "4785043f3114b0dffe49e42d",
+  "ts": "2026-12-13T08:34:34Z"
+ }
+}

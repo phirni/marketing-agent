@@ -1,0 +1,53 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The completed comparison supports a whole-version difference: ad_207 ($11.27/outcome) outperformed ad_206 ($15.26/outcome), but because the arms differ in CTA, media asset, and presentation, no single element can be credited. Neither ad clears the placement today\u2014ad_206 fails theme_match and ad_207 fails visual_present and visual_absent\u2014so a new creative must be produced and pass all creative rules before any test runs. The buyer should brief a cleared version of the ad_207-style creative (dark-sweater presenter, laptop visible, instructional copy) with CTA 'Open the starter exercise' and then test one element within that cleared baseline.",
+  "what_comparison_supports": "The full-version comparison (ab-test_246) shows ad_207 delivered 35% lower cost per outcome ($11.27 vs $15.26) with a comparable failure rate (8.70% vs 8.96%). Because the arms differ in CTA label, media asset, and played window, this supports only a whole-version difference, not attribution to any single element.",
+  "control": "A new creative that must be produced and pass all creative rules before the test runs. It uses the ad_207-style video presentation (presenter at desk, instructional copy 'Open the assigned starter repository, run the tests, then submit your first review.') with CTA label 'Open the starter exercise'. This creative must clear theme_match, visual_present, and visual_absent rules before launch.",
+  "treatment": "The same cleared control creative with one change: replace the first sentence of the caption from 'Open the assigned starter repository, run the tests, then submit your first review.' to 'Run the tests, then submit your first review on the assigned starter repository.' This reorders the instructional sequence to lead with the action (running tests) rather than the location (opening the repository).",
+  "changed_element": "The first sentence of the caption (reordered to lead with the action verb 'Run the tests' instead of the location cue 'Open the assigned starter repository').",
+  "held_fixed": [
+   "CTA label 'Open the starter exercise'",
+   "audience (eligible randomized cohort)",
+   "placement",
+   "offer (starter exercise promo)",
+   "destination",
+   "video media asset and presentation",
+   "played window"
+  ],
+  "success_rule": "cost_per_outcome on first_submitted_review_of_passing_agent_change is at least 15% lower in the treatment arm than in the control arm, with statistical significance at p < 0.05.",
+  "guardrail": "first_exercise_test_failure_rate <= 12% in both arms.",
+  "citations": [
+   {
+    "source_id": "ab-test_246",
+    "supports": "Whole-version comparison: ad_207 $11.27/outcome vs ad_206 $15.26/outcome; failure rates 8.70% and 8.96% both under 12%."
+   },
+   {
+    "source_id": "ad_206",
+    "supports": "ad_206 fails theme_match creative rule; copy describes technical task not interview excerpt."
+   },
+   {
+    "source_id": "ad_207",
+    "supports": "ad_207 fails visual_present (no green sweater) and visual_absent (laptop visible); copy is instructional."
+   },
+   {
+    "source_id": "scope_1190",
+    "supports": "Both ads delivered in same scope with equal spend $473.16; segment-level play and click data available."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 5.08,
+  "input_tokens": 2572,
+  "output_tokens": 780,
+  "thinking_tokens": 0,
+  "total_tokens": 3352,
+  "attempts": 1,
+  "media": "",
+  "key": "047333ce1f4c88808dff0410",
+  "ts": "2026-12-13T08:43:13Z"
+ }
+}

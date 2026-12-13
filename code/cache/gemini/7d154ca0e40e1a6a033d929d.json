@@ -1,0 +1,55 @@
+{
+ "response": {
+  "test_needed": "optional",
+  "decision_today": "The reference extract (delivery_2155) is not a usable benchmark because its outcome metric is landing_engaged_session, not four_distinct_lines_active_and_ports_complete. ad_28 is the stronger candidate at $5.40/outcome vs $6.66 for ad_29, with both meeting the 10% transfer-failure guardrail; keep ad_28 in scope_1220. A copy test on the first sentence could sharpen the four-line message, but no cost or timing claim can be made without a price, slot, or date.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract (delivery_2155) reports landing_engaged_session and landing_page_session, which do not match the client's primary metric (four_distinct_lines_active_and_ports_complete), so it cannot serve as a benchmark. The only evidence available is the current in-flight comparison: ad_28 at $5.40/outcome vs ad_29 at $6.66/outcome, both with 6.67% transfer-failure rate.",
+  "control": "ad_28 (image): copy \"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_28 (image) with the first sentence of the copy changed to: \"Four lines, four phones \u2014 see if your household qualifies for the advertised AT&T unlimited plan.\" The second sentence (\"Review the terms before transferring your numbers.\") and the CTA (\"Shop Now\") and media (image) remain identical.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "second sentence of the copy",
+   "CTA label (Shop Now)",
+   "media type (image)",
+   "ad_28 in scope_1220",
+   "offer terms (four eligible phones, AT&T unlimited plan)"
+  ],
+  "success_rule": "cost_per_outcome on four_distinct_lines_active_and_ports_complete drops below $5.40 (the current ad_28 rate) with statistical confidence.",
+  "guardrail": "number_transfer_failure_rate must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "delivery_2155",
+    "supports": "Reference extract reports landing_engaged_session (145) and landing_page_session (3710), not the client's four_distinct_lines_active_and_ports_complete metric; benchmark is not usable."
+   },
+   {
+    "source_id": "outcome-report_4526",
+    "supports": "Confirms the reference outcome is landing_engaged_session, not the required primary metric."
+   },
+   {
+    "source_id": "outcome-report_4527",
+    "supports": "Confirms the reference denominator is landing_page_session, not the required primary metric."
+   },
+   {
+    "source_id": "ad_28",
+    "supports": "Current best candidate at $5.40/outcome with 6.67% transfer-failure rate; serves as control."
+   },
+   {
+    "source_id": "ad_29",
+    "supports": "Comparison candidate at $6.66/outcome with 6.67% transfer-failure rate; ad_28 outperforms on cost per outcome."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.79,
+  "input_tokens": 1465,
+  "output_tokens": 715,
+  "thinking_tokens": 0,
+  "total_tokens": 2180,
+  "attempts": 1,
+  "media": "",
+  "key": "7d154ca0e40e1a6a033d929d",
+  "ts": "2026-12-13T08:31:08Z"
+ }
+}

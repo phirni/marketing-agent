@@ -1,0 +1,167 @@
+{
+ "case_id": "case_152",
+ "request": {
+  "case_id": "case_152",
+  "campaign_id": "campaign_07",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for retained eligible case orders? Use delivery_2043 as the reference extract for this review. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "as_of": "2026-05-17",
+  "decision_deadline": "2026-05-19",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "mode": "greedy",
+ "value_terms": {},
+ "shared_caps": [],
+ "min_outcomes": null,
+ "booking_options": null,
+ "greedy_check": null,
+ "candidates": [
+  {
+   "ad_id": "ad_33",
+   "scope_id": "scope_1138",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2043"
+   ],
+   "spend": 310.3,
+   "outcome_reports": [],
+   "outcomes": null,
+   "outcome_status": "unavailable",
+   "secondary_reports": [],
+   "sec": [
+    null,
+    null
+   ],
+   "sec_status": "unavailable",
+   "meets_limit": null,
+   "efficiency": null,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_33",
+   "scope_id": "scope_1139",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2040"
+   ],
+   "spend": 328.55,
+   "outcome_reports": [
+    "outcome-report_4287"
+   ],
+   "outcomes": 100,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2098"
+   ],
+   "sec": [
+    10,
+    165
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3043676761527926,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_34",
+   "scope_id": "scope_1139",
+   "eligible": true,
+   "scope_cap": 150.0,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2041"
+   ],
+   "spend": 328.55,
+   "outcome_reports": [
+    "outcome-report_4289"
+   ],
+   "outcomes": 80,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2099"
+   ],
+   "sec": [
+    15,
+    220
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.24349414092223404,
+   "notes": []
+  },
+  {
+   "ad_id": "ad_34",
+   "scope_id": "scope_1140",
+   "eligible": false,
+   "scope_cap": null,
+   "limit_id": null,
+   "pair_cap": null,
+   "deliveries": [
+    "delivery_2042"
+   ],
+   "spend": 386.95,
+   "outcome_reports": [
+    "outcome-report_4291"
+   ],
+   "outcomes": 150,
+   "outcome_status": "confirmed",
+   "secondary_reports": [
+    "secondary-report_2100"
+   ],
+   "sec": [
+    40,
+    535
+   ],
+   "sec_status": "confirmed",
+   "meets_limit": true,
+   "efficiency": 0.3876469828143171,
+   "notes": []
+  }
+ ],
+ "excluded": [
+  {
+   "ad_id": "ad_33",
+   "scope_id": "scope_1138",
+   "why": "audience/placement not eligible"
+  },
+  {
+   "ad_id": "ad_34",
+   "scope_id": "scope_1140",
+   "why": "audience/placement not eligible"
+  }
+ ],
+ "allocations": [
+  {
+   "ad_id": "ad_33",
+   "scope_id": "scope_1139",
+   "usd": 150.0,
+   "reason": "stopped by budget",
+   "projected": null
+  }
+ ],
+ "unallocated": 0.0,
+ "blockers": [
+  "ad_33@scope_1139: $150 stopped by budget",
+  "ad_34@scope_1139: nothing left (budget)"
+ ],
+ "alternatives": [],
+ "ab_tests": [],
+ "creative": {},
+ "ambiguity": null,
+ "notes": [
+  "{\"treatment\": {\"template\": [], \"path\": \"qwen-structured\", \"attempts\": [{\"answer\": {\"test_needed\": \"yes\", \"decision_today\": \"The delivery_2043 benchmark is not usable because its outcome metric is outbound_click, not retained_eligible_stack_case_order, so it cannot serve as a cost-per-outcome reference for this client. Spend the full $150 on ad_33 (current best at $3.29 per outcome vs ad_34's $4.11) and run a headline test to try to improve cost_per_outcome further while keeping the return rate under 10%.\", \"what_comparison_supports\": \"No completed comparison exists in the brief. The reference extract (delivery_2043) reports outbound_click as its outcome, which does not match the client's target metric of retained_eligible_stack_case_order, so it provides no usable benchmark. The only evidence available is the current live performance of ad_33 ($3.29/outcome, 6.06% return rate) versus ad_34 ($4.11/outcome, 6.82% return rate), which shows ad_33 is the stronger performer but does not isolate which element drives the difference.\", \"control\": \"ad_33 as currently running: copy \\\"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\\\"; CTA \\\"None\\\"; media image.\", \"treatment\": \"ad_33 with one headline changed to: \\\"Stack Leatherette cases \\u2014 made for your phone, built to last.\\\"; all other elements (CTA \\\"None\\\", media image, copy body) remain identical to the control.\", \"changed_element\": \"one headline or on-screen text line\", \"held_fixed\": [\"CTA label (None)\", \"media image\", \"copy body text\", \"ad_33 placement in scope_1139\", \"budget allocation ($150)\"], \"success_rule\": \"cost_per_outcome on retained_eligible_stack_case_order drops below $3.29 (the current ad_33 rate) with statistical confidence.\", \"guardrail\": \"eligible_case_return_rate must remain at or below 10%.\", \"citations\": [{\"source_id\": \"delivery_2043\", \"supports\": \"Reference extract outcome is outbound_click (2165 clicks / 74380 impressions), not retained_eligible_stack_case_order; benchmark is not usable for this client's objective.\"}, {\"source_id\": \"outcome-report_4293\", \"supports\": \"Confirms the reporting window (2026-04-09 through 2026-04-15) and that the tracked metric is outbound_click, reinforcing the mismatch with the client's cost-per-outcome goal.\"}, {\"source_id\": \"ad_33\", \"supports\": \"Current best performer at $3.29 per outcome with 6.06% eligible_case_return_rate; serves as control baseline.\"}, {\"source_id\": \"ad_34\", \"supports\": \"Secondary performer at $4.11 per outcome with 6.82% return rate; confirms ad_33 is the stronger variant but does not isolate the driver.\"}]}, \"violations\": []}], \"flags\": [], \"trust\": {}, \"feasibility\": null}}"
+ ]
+}

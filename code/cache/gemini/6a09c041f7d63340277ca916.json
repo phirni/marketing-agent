@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The completed comparison shows ad_156 at $3.47/outcome vs ad_41 at $7.28/outcome, but the assignment is contaminated by legacy CRM household overlap, so the gain cannot be credited to the caption change. A clean rerun is needed: take ad_41 as the control and test only the added opening caption line as the single change, with household-level assignment verified before launch.",
+  "what_comparison_supports": "The full-version comparison (ad_156 vs ad_41) shows a large cost-per-outcome difference ($3.47 vs $7.28) and both arms meet the return-rate guardrail, but because assignment is not clean (household overlap from legacy CRM mapping), no single element's contribution can be isolated. The result supports only that the two ad versions as wholes may differ; it does not confirm which copy change drives the gain.",
+  "control": "ad_41 as it runs today: video with caption \"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\" CTA \"Learn More\".",
+  "treatment": "ad_41 with one change: prepend the opening caption line so the full caption reads \"See what happens to your group chats when you switch to the Fold8. Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\" CTA \"Learn More\", same video, same media.",
+  "changed_element": "The first sentence of the caption: add \"See what happens to your group chats when you switch to the Fold8.\" before the existing first sentence.",
+  "held_fixed": [
+   "CTA label (Learn More)",
+   "Video media and design controls",
+   "Original body copy (second and third sentences of caption)",
+   "Offer and eligibility terms",
+   "Market (California), channel, and delivery settings"
+  ],
+  "success_rule": "Treatment arm achieves cost_per_outcome on retained_eligible_fold8_switcher_order at or below $7.28 (the control's current rate), demonstrating the caption addition does not degrade efficiency; a materially lower cost would justify switching.",
+  "guardrail": "eligible_fold8_return_rate <= 10% in the treatment arm.",
+  "citations": [
+   {
+    "source_id": "ab-test_596",
+    "supports": "Completed comparison showing ad_156 vs ad_41 results and assignment contamination"
+   },
+   {
+    "source_id": "ad_41",
+    "supports": "Control ad copy, CTA, and media"
+   },
+   {
+    "source_id": "ad_156",
+    "supports": "Treatment ad copy showing the added opening line"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.88,
+  "input_tokens": 1777,
+  "output_tokens": 571,
+  "thinking_tokens": 0,
+  "total_tokens": 2348,
+  "attempts": 1,
+  "media": "",
+  "key": "6a09c041f7d63340277ca916",
+  "ts": "2026-12-13T08:39:51Z"
+ }
+}

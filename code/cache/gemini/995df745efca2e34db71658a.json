@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Fund the approved rollout placements (ad_92 in scope_319 $52, ad_93 in scope_320 $70) and run the California test slot with the remaining $62. The test is feasible at $54 ($27/arm + $6 setup). No completed comparison exists in the brief, so the size-cue question is fully unsettled.",
+  "what_comparison_supports": "Nothing yet. No completed comparison exists in the brief. Mature evidence shows ad_92 is eligible on both metrics ($3.54/outcome, 7.55% return rate) and ad_93 in scope_320 is eligible ($4.84/outcome, 8.16% return rate), but neither addresses whether an earlier size cue improves cost per retained order.",
+  "control": "ad_92 as it runs today: copy \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_92 with one change: replace the first sentence of the copy with \"Your size, your Nike Air Monarch IV. See available sizes.\" CTA \"Shop Now\" and media image remain identical.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "Media image",
+   "Product (Nike Air Monarch IV)",
+   "Offer terms",
+   "Second sentence (See available sizes for the Nike Air Monarch IV.)"
+  ],
+  "success_rule": "Treatment arm achieves a lower cost_per_outcome on retained_eligible_air_monarch_iv_order than the control arm.",
+  "guardrail": "Treatment arm eligible_air_monarch_iv_return_rate must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_92 in scope_319",
+    "supports": "Eligible control: $3.54/outcome, 7.55% return rate"
+   },
+   {
+    "source_id": "ad_93 in scope_320",
+    "supports": "Eligible alternative: $4.84/outcome, 8.16% return rate"
+   },
+   {
+    "source_id": "ad_93 in scope_319",
+    "supports": "Excluded: 13.11% return rate exceeds 10% limit"
+   },
+   {
+    "source_id": "FEASIBILITY",
+    "supports": "California test slot costs $54 of $62 available; test is runnable"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.27,
+  "input_tokens": 1531,
+  "output_tokens": 511,
+  "thinking_tokens": 0,
+  "total_tokens": 2042,
+  "attempts": 1,
+  "media": "",
+  "key": "995df745efca2e34db71658a",
+  "ts": "2026-12-13T08:26:57Z"
+ }
+}

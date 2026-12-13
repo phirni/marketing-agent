@@ -1,0 +1,54 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_204 is the only eligible creative (ad_205 fails two creative rules) and can go live today on the single US Eastern Payment Link placement at $140. The completed A/B result is a whole-version comparison only \u2014 the CTA, media asset, and played window all differ \u2014 so no single element can be credited; a controlled follow-up on ad_204 is needed to isolate the driver of its $10.65 cost per outcome.",
+  "what_comparison_supports": "The completed comparison (ab-test_536) supports a whole-version difference: ad_205 achieved $7.87 per outcome vs ad_204 at $10.65, but because the arms differ in CTA label ('Sign Up' vs 'Learn More'), media asset, and played window simultaneously, no single element can be isolated as the cause. The result is directional only and cannot be attributed to any one change.",
+  "control": "ad_204 as currently approved: video showing a static purple title card with white text 'Start selling in minutes with payment links' (20.70\u201324.50s), copy 'Use the assigned Stripe Payment Link to complete a test-mode checkout.', CTA 'Learn More'.",
+  "treatment": "ad_204 with one change: replace the on-screen text line 'Start selling in minutes with payment links' with 'Complete your first test-mode checkout with a Stripe Payment Link' on the same purple background, same timing (20.70\u201324.50s). All other elements \u2014 CTA 'Learn More', caption copy, video asset, placement, audience, offer, destination \u2014 remain identical.",
+  "changed_element": "One on-screen text line inside the played window: 'Start selling in minutes with payment links' \u2192 'Complete your first test-mode checkout with a Stripe Payment Link'.",
+  "held_fixed": [
+   "CTA label 'Learn More'",
+   "Caption copy 'Use the assigned Stripe Payment Link to complete a test-mode checkout.'",
+   "Video media asset and played window 20.70\u201324.50s",
+   "Purple background visual",
+   "Audience (same eligible randomized cohort)",
+   "Placement (US Eastern Payment Link)",
+   "Offer and destination",
+   "Creative rules ad-limit_850 (purple title card present, no checkout capture)"
+  ],
+  "success_rule": "cost_per_outcome on first_completed_assigned_test_mode_checkout drops below $10.65 (ad_204's current rate) with statistical significance at the same spend level.",
+  "guardrail": "live_mode_misrouting_rate must remain \u2264 2%.",
+  "citations": [
+   {
+    "source_id": "ad_204",
+    "supports": "Eligible creative; $10.65 per outcome; 0% misrouting; purple title card at 20.70\u201324.40s with text 'Start selling in minutes with payment links'."
+   },
+   {
+    "source_id": "ad_205",
+    "supports": "Excluded: fails visual_present (no purple title card) and visual_absent (checkout capture visible) creative rules; $7.87 per outcome is whole-version only."
+   },
+   {
+    "source_id": "ab-test_536",
+    "supports": "Trust check confirms full_version scope \u2014 CTA, media, and played window all differ; no single-element credit possible."
+   },
+   {
+    "source_id": "video-segment_586",
+    "supports": "Highest CTA click segment in ad_204 (26 clicks in 21.91\u201323.40s), suggesting mid-window engagement peak relevant to text-line timing."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.49,
+  "input_tokens": 2464,
+  "output_tokens": 795,
+  "thinking_tokens": 0,
+  "total_tokens": 3259,
+  "attempts": 1,
+  "media": "",
+  "key": "53f28617972360ae85df512a",
+  "ts": "2026-12-13T08:38:12Z"
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "response": {
+  "creative_recommendations": [
+   {
+    "ad_variant_id": "ad_38",
+    "element": "copy",
+    "proposed_change": "Keep as-is for California (scope_118). Copy emphasizes iPhone-to-iPhone trade-in with model/condition detail.",
+    "reference": "ad_38 in scope_118: 18 outcomes on $59 ($3.28 each); disqualification rate 5.26%",
+    "source_id": "ad_38_scope_118",
+    "support": "established",
+    "support_note": "Lowest cost_per_outcome among eligible ads in scope_118 ($3.28 vs $3.85 for ad_40); disqualification rate 5.26% well under 12% limit."
+   },
+   {
+    "ad_variant_id": "ad_40",
+    "element": "copy",
+    "proposed_change": "Keep as-is for New York (scope_90). Copy emphasizes iPhone-to-iPhone trade-in savings.",
+    "reference": "ad_40 in scope_90: 17 outcomes on $73 ($4.29 each); disqualification rate 5.56%",
+    "source_id": "ad_40_scope_90",
+    "support": "established",
+    "support_note": "Lowest cost_per_outcome among eligible ads in scope_90 ($4.29 vs $4.46 for ad_38); disqualification rate 5.56% well under 12% limit."
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "element": "CTA",
+    "proposed_change": "Test replacing 'Shop Now' with 'Check trade-in value' to align CTA with the estimate-focused copy.",
+    "reference": "ad_38 copy references 'trade-in estimate' but CTA says 'Shop Now'; ad_37 uses 'Check trade-in value' CTA",
+    "source_id": "ad_38_scope_90",
+    "support": "hypothesis",
+    "support_note": "No completed comparison isolates CTA effect. Test needed: same copy, two CTAs, measure cost_per_outcome with disqualification rate <=12%."
+   },
+   {
+    "ad_variant_id": "ad_40",
+    "element": "copy",
+    "proposed_change": "Test adding 'based on its model and condition' qualifier to reduce disqualification rate and potentially improve efficiency.",
+    "reference": "ad_38 copy includes 'based on its model and condition'; ad_40 copy omits it",
+    "source_id": "ad_40_scope_90",
+    "support": "hypothesis",
+    "support_note": "No completed comparison isolates the condition-qualifier phrase. Test needed: ad_40 copy with vs. without qualifier, measure cost_per_outcome with disqualification rate <=12%."
+   }
+  ],
+  "proposed_test": {
+   "arms": [
+    "ad_40 copy as-is: 'Save on a new iPhone 18 Pro by trading in your current iPhone.' + CTA 'Shop Now'",
+    "ad_40 copy with condition qualifier: 'Save on a new iPhone 18 Pro by trading in your current iPhone based on its model and condition.' + CTA 'Shop Now'"
+   ],
+   "varied": [
+    "copy (addition of 'based on its model and condition' qualifier)"
+   ],
+   "held_fixed": [
+    "CTA ('Shop Now')",
+    "media image",
+    "audience targeting",
+    "daily budget per market",
+    "landing page"
+   ],
+   "decision_rule": "Run in scope_90 (New York) where ad_40 is the selected variant. Select the arm with lower cost_per_outcome on first_completed_eligible_trade_in_estimate provided its trade_in_estimate_disqualification_rate remains <=12%. If both arms meet the limit, pick the lower cost_per_outcome. If neither meets the limit, retain the original ad_40 copy."
+  },
+  "answer_note": "Selected messages: California (scope_118) \u2192 ad_38 at $3.28/outcome, disqualification 5.26%; New York (scope_90) \u2192 ad_40 at $4.29/outcome, disqualification 5.56%. Both meet the <=12% secondary limit. The two selected messages emphasize different angles: ad_38 (California) emphasizes a personalized, condition-aware estimate process ('Check the trade-in estimate for your current iPhone based on its model and condition'), while ad_40 (New York) emphasizes savings on a specific new device ('Save on a new iPhone 18 Pro by trading in your current iPhone'). ad_37 was excluded in both markets due to 20% disqualification rate; ad_39 was excluded due to pending disqualification data at cutoff."
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "creative_answer",
+  "latency_s": 16.95,
+  "input_tokens": 1215,
+  "output_tokens": 1145,
+  "thinking_tokens": 0,
+  "total_tokens": 2360,
+  "attempts": 1,
+  "media": "",
+  "key": "db8534182ca1d9a6e8813f02",
+  "ts": "2026-12-13T08:44:36Z"
+ }
+}

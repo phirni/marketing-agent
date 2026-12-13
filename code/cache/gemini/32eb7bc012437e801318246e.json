@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "The delivery_2043 benchmark is not usable because its outcome metric is outbound_click, not retained_eligible_stack_case_order, so it cannot serve as a cost-per-outcome reference for this client. Spend the full $150 on ad_33 (current best at $3.29 per outcome vs ad_34's $4.11) and run a headline test to try to improve cost_per_outcome further while keeping the return rate under 10%.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The reference extract (delivery_2043) reports outbound_click as its outcome, which does not match the client's target metric of retained_eligible_stack_case_order, so it provides no usable benchmark. The only evidence available is the current live performance of ad_33 ($3.29/outcome, 6.06% return rate) versus ad_34 ($4.11/outcome, 6.82% return rate), which shows ad_33 is the stronger performer but does not isolate which element drives the difference.",
+  "control": "ad_33 as currently running: copy \"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\"; CTA \"None\"; media image.",
+  "treatment": "ad_33 with one headline changed to: \"Stack Leatherette cases \u2014 made for your phone, built to last.\"; all other elements (CTA \"None\", media image, copy body) remain identical to the control.",
+  "changed_element": "one headline or on-screen text line",
+  "held_fixed": [
+   "CTA label (None)",
+   "media image",
+   "copy body text",
+   "ad_33 placement in scope_1139",
+   "budget allocation ($150)"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_stack_case_order drops below $3.29 (the current ad_33 rate) with statistical confidence.",
+  "guardrail": "eligible_case_return_rate must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "delivery_2043",
+    "supports": "Reference extract outcome is outbound_click (2165 clicks / 74380 impressions), not retained_eligible_stack_case_order; benchmark is not usable for this client's objective."
+   },
+   {
+    "source_id": "outcome-report_4293",
+    "supports": "Confirms the reporting window (2026-04-09 through 2026-04-15) and that the tracked metric is outbound_click, reinforcing the mismatch with the client's cost-per-outcome goal."
+   },
+   {
+    "source_id": "ad_33",
+    "supports": "Current best performer at $3.29 per outcome with 6.06% eligible_case_return_rate; serves as control baseline."
+   },
+   {
+    "source_id": "ad_34",
+    "supports": "Secondary performer at $4.11 per outcome with 6.82% return rate; confirms ad_33 is the stronger variant but does not isolate the driver."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.08,
+  "input_tokens": 1397,
+  "output_tokens": 753,
+  "thinking_tokens": 0,
+  "total_tokens": 2150,
+  "attempts": 1,
+  "media": "",
+  "key": "32eb7bc012437e801318246e",
+  "ts": "2026-12-13T08:27:44Z"
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Maintain the current rollout allocation ($50 ad_63 / $80 ad_64 / $10 unallocated); the creative comparison is awaiting approval and no completed comparison exists in the brief, so it should not affect today's spend. Once approved, the test below will address whether a plainer first-session explanation improves verified opens.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The test would compare ad_63's current copy against a variant that more plainly explains what the first session looks like, measuring cost per eligible attributed first app open.",
+  "control": "ad_63 as currently running: copy \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\"; CTA \"Install Now\"; media image.",
+  "treatment": "Same ad as ad_63 with one change: replace the first sentence of the copy with \"Your first session in the DraftKings fantasy app walks you through building a lineup step by step.\" The second sentence (\"Eligible adults can open the DraftKings fantasy app and explore the format.\"), CTA (\"Install Now\"), and media image remain identical.",
+  "changed_element": "First sentence of the copy",
+  "held_fixed": [
+   "CTA label (Install Now)",
+   "Media image",
+   "Second sentence of copy",
+   "Offer terms (eligibility, price, quantity)",
+   "CTA button style"
+  ],
+  "success_rule": "Treatment achieves a lower cost per eligible attributed first app open than control at statistical significance (p < 0.05).",
+  "guardrail": "Install eligibility rejection rate for the treatment must remain at or below 5%.",
+  "citations": [
+   {
+    "source_id": "ad_63",
+    "supports": "Control ad copy and current performance ($3.03 per outcome, 2.80% rejection rate, eligible)."
+   },
+   {
+    "source_id": "ad_64",
+    "supports": "Reference for first-session framing language ('see what the first session looks like') used to inspire the treatment copy."
+   },
+   {
+    "source_id": "ad_164",
+    "supports": "Excluded candidate (9.57% rejection rate exceeds 5% guardrail); demonstrates that copy changes can inflate rejection rates."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 2.96,
+  "input_tokens": 1451,
+  "output_tokens": 457,
+  "thinking_tokens": 0,
+  "total_tokens": 1908,
+  "attempts": 1,
+  "media": "",
+  "key": "fe69ed3eace1cb10bf669b54",
+  "ts": "2026-12-13T08:40:02Z"
+ }
+}

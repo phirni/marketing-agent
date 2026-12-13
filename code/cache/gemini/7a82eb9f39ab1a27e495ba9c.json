@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "No completed comparison exists in the brief, so the engagement target from delivery_2225 (New Balance peer) is directional only \u2014 its outcome metric (verified_in_store_footwear_sale) does not match the client's retained_eligible_air_monarch_iv_order. Run the test below to find a lower-cost copy angle for ad_92 before setting a firm engagement target.",
+  "what_comparison_supports": "No completed comparison exists. The peer delivery_2225 provides a CTR reference (705 clicks / 23,360 impressions \u2248 3.0%) but its outcome metric is not comparable to the client's retained_eligible_air_monarch_iv_order, so it cannot serve as a benchmark.",
+  "control": "ad_92: copy \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"; CTA \"Shop Now\"; media image",
+  "treatment": "ad_92 with first sentence of copy changed to: \"Built for the work ahead. See available sizes for the Nike Air Monarch IV.\" CTA \"Shop Now\" and media image unchanged.",
+  "changed_element": "first sentence of the copy",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media image",
+   "product (Nike Air Monarch IV)",
+   "second sentence (See available sizes for the Nike Air Monarch IV.)",
+   "offer terms"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_air_monarch_iv_order drops below $4.72 (ad_92's current rate) with statistical confidence",
+  "guardrail": "eligible_air_monarch_iv_return_rate \u2264 10%",
+  "citations": [
+   {
+    "source_id": "ad_92",
+    "supports": "Control baseline: $4.72/outcome, 6.25% return rate, eligible"
+   },
+   {
+    "source_id": "ad_93",
+    "supports": "Alternative copy angle at $6.43/outcome; higher cost suggests copy alone may not close the gap"
+   },
+   {
+    "source_id": "delivery_2225",
+    "supports": "Peer engagement reference: 705 clicks / 23,360 impressions; outcome metric not comparable to client's retained_eligible_air_monarch_iv_order"
+   },
+   {
+    "source_id": "ad_95",
+    "supports": "Peer framing inspiration: direct, action-oriented language; borrowed as framing only, not offer or claim"
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 1.66,
+  "input_tokens": 1687,
+  "output_tokens": 493,
+  "thinking_tokens": 0,
+  "total_tokens": 2180,
+  "attempts": 1,
+  "media": "",
+  "key": "7a82eb9f39ab1a27e495ba9c",
+  "ts": "2026-12-13T08:33:19Z"
+ }
+}

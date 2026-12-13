@@ -1,0 +1,60 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "Neither ad_206 nor ad_207 clears the placement rules as served (ad_206 fails theme_match; ad_207 fails visual_present and visual_absent), so neither can go live today. A compliant creative must be produced that satisfies all three placement rules before any test runs. The completed comparison (ab-test_246) supports a whole-version cost advantage for ad_207 ($11.27 vs $15.26 per outcome) but cannot isolate which element drives it because CTA, media, and presentation all differ.",
+  "what_comparison_supports": "The full-version comparison (ab-test_246) shows ad_207 delivered 42 outcomes at $11.27 each versus ad_206's 31 outcomes at $15.26 each, with both arms meeting the failure-rate guardrail (8.70% and 8.96% respectively). Because the arms differ in CTA label, media asset, and played window simultaneously, the result credits only the whole-version difference; no single element can be isolated.",
+  "control": "A production-ready video that passes all three placement rules (visual_present 'green-sweater discussion shot', visual_absent 'laptop in frame', theme_match 'interview excerpt / dialogue teaser'), uses the copy 'Open the assigned starter repository, run the tests, then submit your first review.', and carries the CTA label 'Open the starter exercise'. This creative does not yet exist and must be produced and verified before the test launches.",
+  "treatment": "The same compliant control creative with one change: replace the first sentence of the caption from 'Open the assigned starter repository, run the tests, then submit your first review.' to 'Your first code review is one repo away\u2014open the starter exercise and submit it today.' All other elements remain identical.",
+  "changed_element": "first sentence of the caption",
+  "held_fixed": [
+   "CTA label 'Open the starter exercise'",
+   "audience (eligible randomized cohort)",
+   "placement",
+   "offer",
+   "destination",
+   "media video asset",
+   "scene order and timing",
+   "green-sweater discussion shot (required by placement rule)",
+   "no laptop in frame (required by placement rule)",
+   "interview excerpt / dialogue teaser theme (required by placement rule)"
+  ],
+  "success_rule": "cost_per_outcome on first_submitted_review_of_passing_agent_change is at least 15% lower in the treatment arm than in the control arm.",
+  "guardrail": "first_exercise_test_failure_rate <= 12% in both arms.",
+  "citations": [
+   {
+    "source_id": "ab-test_246",
+    "supports": "Whole-version result: ad_207 $11.27/outcome (42 outcomes) vs ad_206 $15.26/outcome (31 outcomes); both arms meet failure-rate guardrail."
+   },
+   {
+    "source_id": "ad_206",
+    "supports": "Current copy and CTA label; fails theme_match placement rule."
+   },
+   {
+    "source_id": "ad_207",
+    "supports": "Current copy and CTA 'Sign Up'; fails visual_present and visual_absent placement rules."
+   },
+   {
+    "source_id": "ad-limit_855",
+    "supports": "ad_206 passes visual_present (green sweater) and visual_absent (no laptop) but fails theme_match."
+   },
+   {
+    "source_id": "ad-limit_856",
+    "supports": "ad_207 fails all three placement rules (wrong sweater color, laptop visible, theme mismatch)."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 4.1,
+  "input_tokens": 2651,
+  "output_tokens": 772,
+  "thinking_tokens": 0,
+  "total_tokens": 3423,
+  "attempts": 1,
+  "media": "",
+  "key": "ff02a1b88ee46c6e8a08b586",
+  "ts": "2026-12-13T08:29:44Z"
+ }
+}

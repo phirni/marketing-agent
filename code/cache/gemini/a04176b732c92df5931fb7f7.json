@@ -1,0 +1,51 @@
+{
+ "response": {
+  "test_needed": "yes",
+  "decision_today": "ad_92 is the stronger performer at $4.72 per retained eligible Air Monarch IV order vs ad_93's $6.43, and both sit well under the 10% return-rate guardrail. Run a creative test on ad_92's headline to see if a more direct, urgency-framed line can lower cost per outcome further.",
+  "what_comparison_supports": "No completed comparison exists in the brief. The two current ads show a whole-version difference: ad_92 outperforms ad_93 on cost_per_outcome ($4.72 vs $6.43), but this is a full-version comparison, so no single element can be credited.",
+  "control": "ad_92: copy \"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\"; CTA \"Shop Now\"; media image.",
+  "treatment": "ad_92 with one change \u2014 replace the headline with: \"Up to 40% off select Air Monarch IV styles. See available sizes.\" Keep the CTA \"Shop Now\", the media image, and the second sentence unchanged.",
+  "changed_element": "first sentence of the copy (headline)",
+  "held_fixed": [
+   "CTA label (Shop Now)",
+   "media image",
+   "second sentence of copy",
+   "offer terms (eligibility, number of lines, price, quantity)",
+   "ad_92 in scope_1271 $125 allocation"
+  ],
+  "success_rule": "cost_per_outcome on retained_eligible_air_monarch_iv_order drops below $4.72 (ad_92's current rate) with statistical confidence.",
+  "guardrail": "eligible_air_monarch_iv_return_rate must remain at or below 10%.",
+  "citations": [
+   {
+    "source_id": "ad_92",
+    "supports": "Current best-performing ad at $4.72/outcome, 6.25% return rate; serves as control."
+   },
+   {
+    "source_id": "ad_93",
+    "supports": "Lower-performing ad at $6.43/outcome, 7.35% return rate; whole-version comparison only."
+   },
+   {
+    "source_id": "ad_95",
+    "supports": "Peer New Balance ad using a discount-led headline format ('Take up to 40% off select styles'); borrowed as framing inspiration only, not as a benchmark or offer."
+   },
+   {
+    "source_id": "delivery_2225",
+    "supports": "Reference extract confirming ad_95's engagement metrics (705 clicks / 23,600 impressions); peer data not usable as a benchmark for the client's outcome metric."
+   }
+  ]
+ },
+ "usage": {
+  "model": "Qwen/Qwen4-35B-A3B",
+  "backend": "modal-api",
+  "purpose": "treatment_design",
+  "latency_s": 3.16,
+  "input_tokens": 1697,
+  "output_tokens": 582,
+  "thinking_tokens": 0,
+  "total_tokens": 2279,
+  "attempts": 1,
+  "media": "",
+  "key": "a04176b732c92df5931fb7f7",
+  "ts": "2026-12-13T08:33:17Z"
+ }
+}
